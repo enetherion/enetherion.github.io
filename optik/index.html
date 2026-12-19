@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light Table — Lenses, Prisms &amp; Mirrors</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  .hud {
+    position: absolute; top: 12px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted); pointer-events: none; text-shadow: 0 1px 3px #000;
+  }
+  .panel {
+    width: 340px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  button.danger { border-color: #7a2f2f; color: #ff9a8a; }
+  .chips button { padding: 6px 10px; font-size: 13px; }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; vertical-align: -1px; margin-right: 5px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .selbox { background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+  .selbox .name { font-weight: 600; margin-bottom: 8px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .hud { flex-direction: column; gap: 3px; font-size: 12px; }
+    .hud > :last-child { opacity: .8; }
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 60vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Light Table: split white light into a rainbow, focus it with lenses and trap it in glass. Real ray tracing in your browser.">
+<meta property="og:description" content="Light Table: split white light into a rainbow, focus it with lenses and trap it in glass. Real ray tracing in your browser.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="main"></canvas>
+    <div class="hud"><span id="info"></span><span data-i18n="hint"></span></div>
+  </div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="selected"></div>
+    <div class="selbox" id="selbox"></div>
+
+    <div class="section" data-i18n="add"></div>
+    <div class="chips" id="addBtns"></div>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <div id="controls"></div>
+    <div class="chips"><button id="partialBtn" data-i18n="partial"></button></div>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations",    title: "Light Table",
+    tagline: "Bend, split and focus light with lenses, prisms and mirrors.",
+    share: "Share", copied: "Link copied!", copy_manual: "Copy this link:",
+    selected: "Selected", add: "Add", experiments: "Experiments", settings: "Glass",
+    nothing: "Tap an object to select it. Drag to move, drag the small round handle to rotate.",
+    del: "Delete", radius: "Curvature radius", focal: "Focal length (thin lens)", focalM: "Focal length (R/2)",
+    color: "Colour", c_white: "White", c_red: "Red", c_green: "Green", c_blue: "Blue",
+    o_laser: "Laser", o_beam: "Light beam", o_lamp: "Lamp", o_convex: "Convex lens", o_concave: "Concave lens",
+    o_prism: "Prism", o_block: "Glass block", o_mirror: "Mirror", o_cmirror: "Concave mirror", o_screen: "Screen",
+    p_prism: "Prism rainbow", p_lens: "Focusing lens", p_telescope: "Telescope", p_fiber: "Light pipe", p_dish: "Concave mirror", p_empty: "Empty table",
+    n: "Refractive index of glass", disp: "Colour splitting (dispersion)", partial: "Show partial reflections",
+    hint: "Drag: move · Handle: rotate · Wheel: rotate", rays: "rays",
+    about_h: "How does light bend?",
+    about1: "Light slows down in glass. When it crosses into glass at an angle, one side of the beam slows first and the beam turns, following Snell's law: n₁·sin θ₁ = n₂·sin θ₂. A lens is just glass shaped so every ray turns by the right amount to meet at one point, the focus (the F marks).",
+    about2: "Inside glass, light hitting the surface at a shallow enough angle cannot get out at all: it is totally reflected. That is how optical fibres carry the internet under the oceans. Try the “Light pipe” and tilt the laser.",
+    about3: "Glass bends violet light a little more than red, so a prism fans white light out into a rainbow. Newton did exactly this in 1666 and showed that white light is a mixture of all colours. Raindrops do the same thing in the sky."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar",    title: "Işık Masası",
+    tagline: "Mercek, prizma ve aynalarla ışığı kır, ayrıştır ve odakla.",
+    share: "Paylaş", copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    selected: "Seçili", add: "Ekle", experiments: "Deneyler", settings: "Cam",
+    nothing: "Seçmek için bir nesneye dokun. Taşımak için sürükle, döndürmek için küçük yuvarlak tutamacı sürükle.",
+    del: "Sil", radius: "Eğrilik yarıçapı", focal: "Odak uzaklığı (ince mercek)", focalM: "Odak uzaklığı (R/2)",
+    color: "Renk", c_white: "Beyaz", c_red: "Kırmızı", c_green: "Yeşil", c_blue: "Mavi",
+    o_laser: "Lazer", o_beam: "Işık demeti", o_lamp: "Lamba", o_convex: "İnce kenarlı mercek", o_concave: "Kalın kenarlı mercek",
+    o_prism: "Prizma", o_block: "Cam blok", o_mirror: "Ayna", o_cmirror: "Çukur ayna", o_screen: "Ekran",
+    p_prism: "Prizmada gökkuşağı", p_lens: "Odaklayan mercek", p_telescope: "Teleskop", p_fiber: "Işık borusu", p_dish: "Çukur ayna", p_empty: "Boş masa",
+    n: "Camın kırılma indisi", disp: "Renk ayrışması (dispersiyon)", partial: "Kısmi yansımaları göster",
+    hint: "Sürükle: taşı · Tutamaç: döndür · Tekerlek: döndür", rays: "ışın",
+    about_h: "Işık nasıl kırılır?",
+    about1: "Işık camda yavaşlar. Cama eğik girdiğinde demetin bir kenarı önce yavaşlar ve demet döner; buna Snell yasası denir: n₁·sin θ₁ = n₂·sin θ₂. Mercek, her ışını tam gereken kadar döndürüp hepsini tek bir noktada, odakta (F işaretleri) buluşturacak biçimde şekillendirilmiş camdır.",
+    about2: "Cam içindeki ışık yüzeye yeterince yatık açıyla çarparsa hiç dışarı çıkamaz: tamamen geri yansır. Okyanusların altından interneti taşıyan optik fiberler böyle çalışır. “Işık borusu” deneyini aç ve lazeri eğ.",
+    about3: "Cam, mor ışığı kırmızıdan biraz daha fazla kırar; bu yüzden prizma beyaz ışığı bir gökkuşağı gibi açar. Newton 1666'da tam olarak bunu yaptı ve beyaz ışığın bütün renklerin karışımı olduğunu gösterdi. Yağmur damlaları da gökyüzünde aynı şeyi yapar."
+  }
+};
+
+// =====================================================================
+// 2) RENK ve CAM
+// =====================================================================
+// Dalga boyunu (nm) ekran rengine çevir (yaklaşık görünür tayf)
+function wavelengthRGB(l) {
+  let r = 0, g = 0, b = 0;
+  if (l < 440) { r = -(l - 440) / 60; b = 1; }
+  else if (l < 490) { g = (l - 440) / 50; b = 1; }
+  else if (l < 510) { g = 1; b = -(l - 510) / 20; }
+  else if (l < 580) { r = (l - 510) / 70; g = 1; }
+  else if (l < 645) { r = 1; g = -(l - 645) / 65; }
+  else { r = 1; }
+  const f = l < 420 ? 0.3 + 0.7 * (l - 380) / 40 : l > 700 ? 0.3 + 0.7 * (780 - l) / 80 : 1;
+  return [r * f, g * f, b * f];
+}
+// Beyaz ışık = 7 renk. Her kanalın toplamı 1 olacak şekilde ölçeklenir; üst üste binince tam beyaz olur.
+const WHITE_WL = [410, 450, 490, 530, 570, 610, 650];
+const WHITE_RGB = (() => {
+  const raw = WHITE_WL.map(wavelengthRGB), sum = [0, 0, 0];
+  for (const c of raw) for (let i = 0; i < 3; i++) sum[i] += c[i];
+  return raw.map((c) => c.map((v, i) => v / sum[i]));
+})();
+const LASER_WL = { red: 650, green: 532, blue: 450 };
+
+// Cauchy denklemi: n(λ) = A + B/λ²  (λ mikrometre). A, 550 nm'deki indis olacak şekilde ayarlı.
+const CAUCHY_B = 0.0042;
+function nGlass(lambdaNm) {
+  const nA = parseFloat(inputs.n.value), B = CAUCHY_B * parseFloat(inputs.disp.value);
+  const l = lambdaNm / 1000;
+  return nA + B / (l * l) - B / (0.55 * 0.55);
+}
+
+// =====================================================================
+// 3) NESNELER
+// =====================================================================
+// Dünya birimi: ekranın kısa kenarı 800 birim. Konumlar ekranın merkezine göre.
+const TYPES = {
+  laser:   { kind: "source" },
+  beam:    { kind: "source" },
+  lamp:    { kind: "source" },
+  convex:  { kind: "glass",  R: 260, h: 190 },
+  concave: { kind: "glass",  R: 220, h: 190 },
+  prism:   { kind: "glass" },
+  block:   { kind: "glass" },
+  mirror:  { kind: "mirror" },
+  cmirror: { kind: "mirror", R: 420, h: 240 },
+  screen:  { kind: "screen" },
+};
+const ADD_ORDER = ["laser", "beam", "lamp", "convex", "concave", "prism", "block", "mirror", "cmirror", "screen"];
+
+// Nesnenin yerel (döndürülmemiş) şekli
+function localShape(o) {
+  const SEG = 48;
+  switch (o.type) {
+    case "convex": {
+      // İki küresel yüzeyli mercek; kenar kalınlığı 4
+      const h = o.h, R = Math.max(o.R, h / 2 + 1), e = 4, s0 = Math.sqrt(R * R - (h * h) / 4);
+      const right = [];
+      for (let i = 0; i <= SEG; i++) { const y = -h / 2 + (h * i) / SEG; right.push([e / 2 + Math.sqrt(R * R - y * y) - s0, y]); }
+      return right.concat(right.slice().reverse().map(([x, y]) => [-x, y]));
+    }
+    case "concave": {
+      const h = o.h, R = Math.max(o.R, h / 2 + 1), c = 8;
+      const right = [];
+      for (let i = 0; i <= SEG; i++) { const y = -h / 2 + (h * i) / SEG; right.push([c / 2 + R - Math.sqrt(R * R - y * y), y]); }
+      return right.concat(right.slice().reverse().map(([x, y]) => [-x, y]));
+    }
+    case "prism": { const s = o.w || 190, k = s / Math.sqrt(3); return [[0, -k], [s / 2, k / 2], [-s / 2, k / 2]]; }
+    case "block": { const w = o.w || 200, h = o.h || 120; return [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]; }
+    case "mirror": return [[0, -(o.h || 180) / 2], [0, (o.h || 180) / 2]];
+    case "cmirror": {
+      // Çukur ayna: −x yönüne bakar, eğrilik merkezi (−R, 0), odak (−R/2, 0)
+      const pts = [], R = Math.max(o.R, o.h / 2 + 1);
+      for (let i = 0; i <= SEG; i++) { const y = -o.h / 2 + (o.h * i) / SEG; pts.push([Math.sqrt(R * R - y * y) - R, y]); }
+      return pts;
+    }
+    case "screen": return [[0, -170], [0, 170]];
+  }
+  return [];
+}
+// Eğri yüzeylerin eğrilik merkezi (yerel koordinatta). side: +1 sağ yüzey, −1 sol yüzey.
+// Işın çarptığında normali bu merkezden hesaplarız; böylece yüzey küçük düz parçalardan
+// oluşsa bile kırılma/yansıma tam bir küreden olduğu gibi olur (odak doğru yerde çıkar).
+function arcCenter(o, side) {
+  const R = Math.max(o.R, o.h / 2 + 1);
+  if (o.type === "convex") { const s0 = Math.sqrt(R * R - (o.h * o.h) / 4); return [side * (2 - s0), 0]; }
+  if (o.type === "concave") return [side * (4 + R), 0];
+  if (o.type === "cmirror") return [-R, 0];
+  return null;
+}
+function toWorldPts(o, pts) {
+  const c = Math.cos(o.a), s = Math.sin(o.a);
+  return pts.map(([x, y]) => [o.x + x * c - y * s, o.y + x * s + y * c]);
+}
+
+// Işın izleme için bütün yüzeyleri doğru parçalarına çevir
+function buildSegments() {
+  const segs = [];
+  for (const o of objects) {
+    const kind = TYPES[o.type].kind;
+    if (kind === "source") continue;
+    const loc = localShape(o);
+    const p = toWorldPts(o, loc);
+    const closed = kind === "glass";
+    const curved = ["convex", "concave", "cmirror"].includes(o.type);
+    const centerW = (side) => { const c = arcCenter(o, side); return toWorldPts(o, [c])[0]; };
+    const cRight = curved ? centerW(1) : null, cLeft = curved ? centerW(-1) : null;
+    // Kapalı çokgenin yönünü bul (normaller dışarı baksın)
+    let area = 0;
+    if (closed) for (let i = 0; i < p.length; i++) { const [x1, y1] = p[i], [x2, y2] = p[(i + 1) % p.length]; area += x1 * y2 - x2 * y1; }
+    const sign = area > 0 ? 1 : -1;
+    const n = closed ? p.length : p.length - 1;
+    for (let i = 0; i < n; i++) {
+      const [ax, ay] = p[i], [bx, by] = p[(i + 1) % p.length];
+      const len = Math.hypot(bx - ax, by - ay) || 1;
+      const sg = { ax, ay, bx, by, nx: (sign * (by - ay)) / len, ny: (-sign * (bx - ax)) / len, kind, obj: o };
+      if (curved) {
+        // Hangi yüzeyde? (Merceğin üst/alt düz kenarları eğri değildir.)
+        const la = loc[i], lb = loc[(i + 1) % loc.length];
+        if (o.type === "cmirror") sg.c = cRight;
+        else if (la[0] * lb[0] > 0) sg.c = la[0] > 0 ? cRight : cLeft;
+      }
+      segs.push(sg);
+    }
+  }
+  return segs;
+}
+
+// Kaynaktan çıkan ışınlar
+function sourceRays(o) {
+  const rays = [], c = Math.cos(o.a), s = Math.sin(o.a);
+  const add = (x, y, dx, dy) => {
+    if (o.color === "white") WHITE_WL.forEach((wl, i) => rays.push({ x, y, dx, dy, I: 1, wl, rgb: WHITE_RGB[i] }));
+    else { const wl = LASER_WL[o.color]; rays.push({ x, y, dx, dy, I: 1, wl, rgb: wavelengthRGB(wl) }); }
+  };
+  if (o.type === "laser") add(o.x + 20 * c, o.y + 20 * s, c, s);
+  if (o.type === "beam") for (let i = 0; i < 13; i++) { const off = -54 + 9 * i; add(o.x - off * s + 8 * c, o.y + off * c + 8 * s, c, s); }
+  if (o.type === "lamp") for (let i = 0; i < 64; i++) { const a = (i / 64) * Math.PI * 2; add(o.x + 14 * Math.cos(a), o.y + 14 * Math.sin(a), Math.cos(a), Math.sin(a)); }
+  return rays;
+}
+
+// =====================================================================
+// 4) IŞIN İZLEME: Snell yasası, tam iç yansıma, Fresnel
+// =====================================================================
+function fresnel(cosi, n1, n2) {
+  const sint = (n1 / n2) * Math.sqrt(Math.max(0, 1 - cosi * cosi));
+  if (sint >= 1) return 1;
+  const cost = Math.sqrt(1 - sint * sint);
+  const rs = ((n1 * cosi - n2 * cost) / (n1 * cosi + n2 * cost)) ** 2;
+  const rp = ((n1 * cost - n2 * cosi) / (n1 * cost + n2 * cosi)) ** 2;
+  return (rs + rp) / 2;
+}
+
+let pathCount = 0, screenHits = [];
+function traceAll() {
+  const segs = buildSegments();
+  const paths = [];
+  screenHits = [];
+  const bx = W / 2 / SC + 20, by = H / 2 / SC + 20;
+  const MAX_DEPTH = 80, BUDGET = 30000;
+  let budget = BUDGET;
+  for (const o of objects) {
+    if (TYPES[o.type].kind !== "source") continue;
+    const stack = sourceRays(o).map((r) => ({ ...r, depth: 0, inside: null }));
+    while (stack.length && budget-- > 0) {
+      const r = stack.pop();
+      // En yakın kesişim
+      let best = null, bt = Infinity;
+      for (const sg of segs) {
+        const ex = sg.bx - sg.ax, ey = sg.by - sg.ay;
+        const den = r.dx * ey - r.dy * ex;
+        if (Math.abs(den) < 1e-12) continue;
+        const qx = sg.ax - r.x, qy = sg.ay - r.y;
+        const t = (qx * ey - qy * ex) / den, u = (qx * r.dy - qy * r.dx) / den;
+        if (t > 1e-6 && u >= 0 && u <= 1 && t < bt) { bt = t; best = sg; }
+      }
+      if (!best) {
+        // Ekran kenarına kadar git
+        const tx = r.dx > 0 ? (bx - r.x) / r.dx : r.dx < 0 ? (-bx - r.x) / r.dx : Infinity;
+        const ty = r.dy > 0 ? (by - r.y) / r.dy : r.dy < 0 ? (-by - r.y) / r.dy : Infinity;
+        const tt = Math.max(0, Math.min(tx, ty));
+        paths.push([r.x, r.y, r.x + r.dx * tt, r.y + r.dy * tt, r.rgb, r.I]);
+        continue;
+      }
+      const hx = r.x + r.dx * bt, hy = r.y + r.dy * bt;
+      paths.push([r.x, r.y, hx, hy, r.rgb, r.I]);
+      if (r.depth >= MAX_DEPTH || r.I < 0.01) continue;
+      let nx = best.nx, ny = best.ny;
+      if (best.c) {
+        // Gerçek küre normali; yönü parçanın normaliyle aynı tarafa baksın
+        let ux = hx - best.c[0], uy = hy - best.c[1];
+        const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
+        if (ux * nx + uy * ny < 0) { ux = -ux; uy = -uy; }
+        nx = ux; ny = uy;
+      }
+      const dot = r.dx * nx + r.dy * ny;
+      if (best.kind === "screen") { screenHits.push([hx, hy, r.rgb, r.I]); continue; }
+      if (best.kind === "mirror") {
+        // Yansıma: gelen açı = yansıyan açı
+        const rx = r.dx - 2 * dot * nx, ry = r.dy - 2 * dot * ny;
+        stack.push({ ...r, x: hx + rx * 1e-3, y: hy + ry * 1e-3, dx: rx, dy: ry, depth: r.depth + 1 });
+        continue;
+      }
+      // Cam: dışarıdan içeri mi, içeriden dışarı mı?
+      const entering = dot < 0;
+      const ng = nGlass(r.wl);
+      const n1 = entering ? 1 : ng, n2 = entering ? ng : 1;
+      if (!entering) { nx = -nx; ny = -ny; }          // normal gelen ışına baksın
+      const cosi = -(r.dx * nx + r.dy * ny);
+      const eta = n1 / n2, k = 1 - eta * eta * (1 - cosi * cosi);
+      const rx = r.dx + 2 * cosi * nx, ry = r.dy + 2 * cosi * ny;  // yansıma yönü
+      if (k < 0) {
+        // Tam iç yansıma
+        stack.push({ ...r, x: hx + rx * 1e-3, y: hy + ry * 1e-3, dx: rx, dy: ry, depth: r.depth + 1 });
+        continue;
+      }
+      const R = fresnel(cosi, n1, n2);
+      const tk = eta * cosi - Math.sqrt(k);
+      const tx = eta * r.dx + tk * nx, ty = eta * r.dy + tk * ny;
+      stack.push({ ...r, x: hx + tx * 1e-3, y: hy + ty * 1e-3, dx: tx, dy: ty, I: r.I * (1 - R), depth: r.depth + 1 });
+      if (showPartial && r.I * R > 0.02)
+        stack.push({ ...r, x: hx + rx * 1e-3, y: hy + ry * 1e-3, dx: rx, dy: ry, I: r.I * R, depth: r.depth + 1 });
+    }
+  }
+  pathCount = paths.length;
+  return paths;
+}
+
+// =====================================================================
+// 5) DENEYLER
+// =====================================================================
+const mk = (type, x, y, aDeg = 0, extra = {}) => ({ type, x, y, a: (aDeg * Math.PI) / 180, color: "white", R: TYPES[type].R, h: TYPES[type].h, ...extra });
+const PRESETS = {
+  prism: () => [mk("beam", -340, 0, -10, { color: "white" }), mk("prism", -40, 0, 0, { w: 280 }), mk("screen", 340, 140, 0)],
+  lens: () => [mk("beam", -330, 0, 0), mk("convex", -60, 0, 0)],
+  // Kepler teleskobu: iki merceğin odakları çakışır → giren paralel demet daha dar ve paralel çıkar
+  telescope: () => [mk("beam", -350, 0, 0, { color: "green" }), mk("convex", -200, 0, 0, { R: 300 }), mk("convex", 233, 0, 0, { R: 110, h: 150 })],
+  // Lazer camın ucundan girer; içeride yan yüzeylere yatık çarptığı için hiç dışarı çıkamaz
+  fiber: () => [mk("laser", -380, -56, 30, { color: "red" }), mk("block", 0, 0, 0, { w: 600, h: 60 })],
+  dish: () => [mk("beam", -330, 0, 0, { color: "white" }), mk("cmirror", 260, 0, 0)],
+  empty: () => [],
+};
+
+// =====================================================================
+// 6) DURUM
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+let objects = [], selected = null, showPartial = false, dirty = true, preset = "prism";
+const inputs = {};
+const CONTROLS = [
+  { key: "n",    min: 1.3, max: 2.4, step: 0.01, value: 1.5, dec: 2, unit: "" },
+  { key: "disp", min: 0,   max: 6,   step: 0.5,  value: 3,   dec: 1, unit: "×" },
+];
+
+function loadPreset(name) {
+  preset = name;
+  objects = PRESETS[name]();
+  selected = null; dirty = true;
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
+  renderSelBox();
+}
+
+// =====================================================================
+// 7) ÇİZİM
+// =====================================================================
+const stage = $("#stage"), canvas = $("#main"), ctx = canvas.getContext("2d");
+let W = 0, H = 0, SC = 1;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height; SC = Math.min(W, H) / 800;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  dirty = true;
+}
+const sx = (x) => W / 2 + x * SC, sy = (y) => H / 2 + y * SC;
+
+// Seçili mercek/aynanın odak uzaklığı
+function focalLength(o) {
+  const n = nGlass(550);
+  if (o.type === "convex") return 1 / ((n - 1) * (2 / o.R));
+  if (o.type === "concave") return -1 / ((n - 1) * (2 / o.R));
+  if (o.type === "cmirror") return o.R / 2;
+  return null;
+}
+const handlePos = (o) => {
+  const d = TYPES[o.type].kind === "source" ? 60 : (o.h || 190) / 2 + 34;
+  if (TYPES[o.type].kind === "source") return [o.x + d * Math.cos(o.a), o.y + d * Math.sin(o.a)];
+  return [o.x + d * Math.sin(o.a), o.y - d * Math.cos(o.a)];
+};
+
+function draw() {
+  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
+  // Hafif ızgara
+  ctx.strokeStyle = "rgba(255,255,255,.035)"; ctx.lineWidth = 1;
+  for (let x = ((W / 2) % (50 * SC)); x < W; x += 50 * SC) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = ((H / 2) % (50 * SC)); y < H; y += 50 * SC) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  // Nesneler (ışınların altında)
+  for (const o of objects) {
+    const kind = TYPES[o.type].kind;
+    if (kind === "glass") {
+      const p = toWorldPts(o, localShape(o));
+      ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)))); ctx.closePath();
+      ctx.fillStyle = "rgba(120,200,255,.13)"; ctx.fill();
+      ctx.strokeStyle = "rgba(170,225,255,.75)"; ctx.lineWidth = 1.5; ctx.stroke();
+    } else if (kind === "mirror" || kind === "screen") {
+      const p = toWorldPts(o, localShape(o));
+      ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))));
+      ctx.strokeStyle = kind === "mirror" ? "#dfe4ee" : "rgba(255,255,255,.35)";
+      ctx.lineWidth = kind === "mirror" ? 4 : 8; ctx.stroke();
+    }
+  }
+
+  // Işınlar: renkler toplanarak karışır (kırmızı + yeşil + mavi = beyaz)
+  const paths = traceAll();
+  ctx.globalCompositeOperation = "lighter";
+  ctx.lineWidth = 1.6;
+  for (const [x1, y1, x2, y2, rgb, I] of paths) {
+    ctx.strokeStyle = `rgba(${Math.round(255 * rgb[0])},${Math.round(255 * rgb[1])},${Math.round(255 * rgb[2])},${Math.min(1, I * 0.95)})`;
+    ctx.beginPath(); ctx.moveTo(sx(x1), sy(y1)); ctx.lineTo(sx(x2), sy(y2)); ctx.stroke();
+  }
+  // Ekrana düşen ışık
+  for (const [x, y, rgb, I] of screenHits) {
+    ctx.fillStyle = `rgba(${Math.round(255 * rgb[0])},${Math.round(255 * rgb[1])},${Math.round(255 * rgb[2])},${Math.min(1, I)})`;
+    ctx.beginPath(); ctx.arc(sx(x), sy(y), 3.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalCompositeOperation = "source-over";
+
+  // Kaynaklar
+  for (const o of objects) {
+    if (TYPES[o.type].kind !== "source") continue;
+    ctx.save(); ctx.translate(sx(o.x), sy(o.y)); ctx.rotate(o.a); ctx.scale(SC, SC);
+    const col = o.color === "white" ? "#ffffff" : `rgb(${wavelengthRGB(LASER_WL[o.color]).map((v) => Math.round(v * 255)).join(",")})`;
+    if (o.type === "laser") { ctx.fillStyle = "#2a3346"; ctx.fillRect(-22, -8, 40, 16); ctx.fillStyle = col; ctx.fillRect(16, -4, 5, 8); }
+    if (o.type === "beam") { ctx.fillStyle = "#2a3346"; ctx.fillRect(-14, -62, 20, 124); ctx.fillStyle = col; ctx.fillRect(4, -58, 4, 116); }
+    if (o.type === "lamp") { ctx.shadowColor = col; ctx.shadowBlur = 20; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; }
+    ctx.restore();
+  }
+
+  // Seçim: odak noktaları + döndürme tutamacı
+  if (selected) {
+    const f = focalLength(selected);
+    if (f !== null) {
+      const c = Math.cos(selected.a), s = Math.sin(selected.a);
+      const pts = selected.type === "cmirror" ? [-f] : [f, -f];
+      ctx.fillStyle = "#ffd36b"; ctx.font = "600 12px system-ui, sans-serif"; ctx.textAlign = "center";
+      for (const d of pts) {
+        const X = sx(selected.x + d * c), Y = sy(selected.y + d * s);
+        ctx.beginPath(); ctx.moveTo(X, Y - 6); ctx.lineTo(X + 6, Y); ctx.lineTo(X, Y + 6); ctx.lineTo(X - 6, Y); ctx.fill();
+        ctx.fillText("F", X, Y - 10);
+      }
+    }
+    const [hx, hy] = handlePos(selected);
+    ctx.strokeStyle = "#6ea8ff"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(sx(selected.x), sy(selected.y)); ctx.lineTo(sx(hx), sy(hy)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#6ea8ff"; ctx.beginPath(); ctx.arc(sx(hx), sy(hy), 7, 0, Math.PI * 2); ctx.fill();
+  }
+  $("#info").textContent = `${pathCount} ${t("rays")}`;
+  dirty = false;
+}
+
+function loop() { if (dirty) draw(); requestAnimationFrame(loop); }
+
+// =====================================================================
+// 8) ETKİLEŞİM
+// =====================================================================
+const toW = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left - W / 2) / SC, (e.clientY - r.top - H / 2) / SC]; };
+function pointInPoly(x, y, p) {
+  let inside = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [xi, yi] = p[i], [xj, yj] = p[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function distToPolyline(x, y, p) {
+  let d = Infinity;
+  for (let i = 0; i < p.length - 1; i++) {
+    const [ax, ay] = p[i], [bx, by] = p[i + 1], ex = bx - ax, ey = by - ay;
+    const u = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey || 1)));
+    d = Math.min(d, Math.hypot(x - ax - u * ex, y - ay - u * ey));
+  }
+  return d;
+}
+function hitTest(x, y) {
+  for (let i = objects.length - 1; i >= 0; i--) {
+    const o = objects[i], kind = TYPES[o.type].kind;
+    if (kind === "source") { if (Math.hypot(x - o.x, y - o.y) < (o.type === "beam" ? 60 : 24)) return o; continue; }
+    const p = toWorldPts(o, localShape(o));
+    if (kind === "glass" ? pointInPoly(x, y, p) || distToPolyline(x, y, p.concat([p[0]])) < 10 : distToPolyline(x, y, p) < 14) return o;
+  }
+  return null;
+}
+
+let drag = null;
+canvas.addEventListener("pointerdown", (e) => {
+  const [x, y] = toW(e);
+  canvas.setPointerCapture(e.pointerId);
+  if (selected) {
+    const [hx, hy] = handlePos(selected);
+    if (Math.hypot(x - hx, y - hy) < 16 / SC + 4) { drag = { mode: "rotate" }; return; }
+  }
+  const o = hitTest(x, y);
+  selected = o; dirty = true; renderSelBox();
+  if (o) drag = { mode: "move", ox: x - o.x, oy: y - o.y };
+});
+canvas.addEventListener("pointermove", (e) => {
+  const [x, y] = toW(e);
+  if (!drag) { canvas.style.cursor = hitTest(x, y) ? "grab" : "default"; return; }
+  canvas.style.cursor = "grabbing";
+  if (drag.mode === "move") { selected.x = x - drag.ox; selected.y = y - drag.oy; }
+  else if (TYPES[selected.type].kind === "source") selected.a = Math.atan2(y - selected.y, x - selected.x);
+  else selected.a = Math.atan2(x - selected.x, -(y - selected.y));
+  dirty = true;
+});
+const endDrag = () => { drag = null; };
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+canvas.addEventListener("wheel", (e) => {
+  if (!selected) return;
+  e.preventDefault();
+  selected.a += (e.deltaY > 0 ? 1 : -1) * (Math.PI / 180) * (e.shiftKey ? 1 : 3);
+  dirty = true;
+}, { passive: false });
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if ((e.key === "Delete" || e.key === "Backspace") && selected) { deleteSelected(); e.preventDefault(); }
+  if (selected && (e.key === "q" || e.key === "e")) { selected.a += (e.key === "e" ? 1 : -1) * Math.PI / 180; dirty = true; }
+});
+function deleteSelected() { objects = objects.filter((o) => o !== selected); selected = null; dirty = true; renderSelBox(); }
+
+// Seçili nesne paneli
+function renderSelBox() {
+  const box = $("#selbox");
+  if (!selected) { box.innerHTML = `<div class="muted">${t("nothing")}</div>`; return; }
+  const o = selected;
+  let html = `<div class="name">${t("o_" + o.type)}</div>`;
+  if (o.R !== undefined && ["convex", "concave", "cmirror"].includes(o.type)) {
+    html += `<label class="row"><span>${t("radius")}</span><output id="selROut"></output>
+      <input id="selR" type="range" min="${Math.ceil(o.h / 2 + 2)}" max="700" step="1" value="${o.R}"></label>
+      <div class="muted" id="selF"></div>`;
+  }
+  if (TYPES[o.type].kind === "source") {
+    html += `<div class="muted" style="margin-bottom:6px">${t("color")}</div><div class="chips">` +
+      ["white", "red", "green", "blue"].map((c) => {
+        const col = c === "white" ? "#fff" : `rgb(${wavelengthRGB(LASER_WL[c]).map((v) => Math.round(v * 255)).join(",")})`;
+        return `<button data-color="${c}" class="${o.color === c ? "on" : ""}"><span class="swatch" style="background:${col}"></span>${t("c_" + c)}</button>`;
+      }).join("") + `</div>`;
+  }
+  html += `<button class="danger" id="delBtn">${t("del")}</button>`;
+  box.innerHTML = html;
+  $("#delBtn").onclick = deleteSelected;
+  const r = $("#selR");
+  if (r) {
+    const upd = () => {
+      o.R = parseFloat(r.value); $("#selROut").textContent = o.R.toFixed(0);
+      const f = focalLength(o);
+      $("#selF").textContent = `${o.type === "cmirror" ? t("focalM") : t("focal")}: ${f.toFixed(0)}`;
+      dirty = true;
+    };
+    r.oninput = upd; upd();
+  }
+  box.querySelectorAll("[data-color]").forEach((b) => (b.onclick = () => { o.color = b.dataset.color; dirty = true; renderSelBox(); }));
+}
+
+// Ekle düğmeleri
+for (const type of ADD_ORDER) {
+  const b = document.createElement("button");
+  b.dataset.i18n = "o_" + type;
+  b.onclick = () => {
+    const o = mk(type, (Math.random() - 0.5) * 120, (Math.random() - 0.5) * 120, 0);
+    if (type === "laser") o.color = "red";
+    objects.push(o); selected = o; dirty = true; renderSelBox();
+  };
+  $("#addBtns").appendChild(b);
+}
+for (const key of Object.keys(PRESETS)) {
+  const b = document.createElement("button");
+  b.dataset.p = key; b.dataset.i18n = "p_" + key;
+  b.onclick = () => loadPreset(key);
+  $("#presets").appendChild(b);
+}
+for (const c of CONTROLS) {
+  const row = document.createElement("label");
+  row.className = "row";
+  row.innerHTML = `<span data-i18n="${c.key}"></span><output></output>
+    <input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;
+  const input = row.querySelector("input"), out = row.querySelector("output");
+  const v = parseFloat(url.get(c.key));
+  input.value = Number.isFinite(v) ? Math.min(c.max, Math.max(c.min, v)) : c.value;
+  const show = () => (out.textContent = Number(input.value).toFixed(c.dec) + c.unit);
+  show();
+  input.addEventListener("input", () => { show(); dirty = true; if (selected) renderSelBox(); });
+  inputs[c.key] = input;
+  $("#controls").appendChild(row);
+}
+$("#partialBtn").onclick = () => { showPartial = !showPartial; $("#partialBtn").classList.toggle("on", showPartial); dirty = true; };
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  document.title = t("title");
+  renderSelBox(); dirty = true;
+}
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+
+// =====================================================================
+// 9) PAYLAŞIM:  o=tür,x,y,açı,R,h,w,renk;...
+// =====================================================================
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  q.set("o", objects.map((o) => [o.type, Math.round(o.x), Math.round(o.y), Math.round((o.a * 180) / Math.PI), o.R ? Math.round(o.R) : "", o.h ? Math.round(o.h) : "", o.w ? Math.round(o.w) : "", o.color].join(",")).join(";"));
+  for (const c of CONTROLS) q.set(c.key, inputs[c.key].value);
+  if (showPartial) q.set("pr", "1");
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+function loadFromUrl() {
+  showPartial = url.get("pr") === "1";
+  $("#partialBtn").classList.toggle("on", showPartial);
+  if (!url.has("o")) return false;
+  objects = url.get("o").split(";").filter(Boolean).slice(0, 40).map((s) => {
+    const [type, x, y, a, R, h, w, color] = s.split(",");
+    if (!TYPES[type]) return null;
+    const extra = { color: ["white", "red", "green", "blue"].includes(color) ? color : "white" };
+    if (+R) extra.R = +R; if (+h) extra.h = +h; if (+w) extra.w = +w;
+    return mk(type, +x || 0, +y || 0, +a || 0, extra);
+  }).filter(Boolean);
+  preset = null;
+  return true;
+}
+
+// =====================================================================
+// 10) BAŞLAT
+// =====================================================================
+window.addEventListener("resize", resize);
+resize();
+if (!loadFromUrl()) loadPreset(PRESETS[url.get("p")] ? url.get("p") : "prism");
+applyLang();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

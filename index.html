@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Playground</title>
+<style>
+  :root { --bg: #0b0f17; --card: #121826; --text: #e6e9ef; --muted: #8b93a7; --accent: #6ea8ff; --border: #222b3d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 16px; }
+  header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+  h1 { font-size: 32px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 32px; }
+  button { background: #1b2335; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  a.card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .thumb { height: 150px; background: #05070d; display: grid; place-items: center; }
+  .card h2 { font-size: 18px; margin: 14px 16px 4px; }
+  .card p { color: var(--muted); font-size: 14px; margin: 0 16px 16px; line-height: 1.45; }
+  .tag { display: inline-block; font-size: 12px; color: var(--accent); margin: 0 16px 14px; }
+</style>
+<meta name="description" content="Physics Playground: free interactive physics simulations you can play with, change and share. Chaos, gravity, waves, light, quantum, relativity and more.">
+<meta property="og:description" content="Physics Playground: free interactive physics simulations you can play with, change and share. Chaos, gravity, waves, light, quantum, relativity and more.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 data-i18n="title"></h1>
+      <p class="sub" data-i18n="sub"></p>
+    </div>
+    <button id="lang"></button>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="cift-sarkac/">
+      <div class="thumb">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="25" r="3" fill="#e6e9ef"/>
+          <path d="M60 25 L30 60 L55 98" stroke="#c9d1e3" stroke-width="2"/>
+          <path d="M60 25 L38 66 L80 90" stroke="#f472b6" stroke-width="2" opacity=".8"/>
+          <circle cx="30" cy="60" r="6" fill="#6ea8ff"/><circle cx="55" cy="98" r="6" fill="#6ea8ff"/>
+          <circle cx="38" cy="66" r="6" fill="#f472b6"/><circle cx="80" cy="90" r="6" fill="#f472b6"/>
+        </svg>
+      </div>
+      <h2 data-i18n="dp_t"></h2>
+      <p data-i18n="dp_d"></p>
+      <span class="tag" data-i18n="dp_tag"></span>
+    </a>
+    <a class="card" href="yorunge/">
+      <div class="thumb">
+        <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+          <ellipse cx="70" cy="60" rx="30" ry="30" stroke="#5aa0ff" opacity=".5"/>
+          <ellipse cx="70" cy="60" rx="55" ry="50" stroke="#e0b48a" opacity=".5"/>
+          <circle cx="70" cy="60" r="9" fill="#ffd36b"/>
+          <circle cx="100" cy="60" r="4" fill="#5aa0ff"/>
+          <circle cx="33" cy="25" r="6" fill="#e0b48a"/>
+        </svg>
+      </div>
+      <h2 data-i18n="or_t"></h2>
+      <p data-i18n="or_d"></p>
+      <span class="tag" data-i18n="or_tag"></span>
+    </a>
+    <a class="card" href="dalgalar/">
+      <div class="thumb">
+        <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+          <rect x="44" y="10" width="4" height="36" fill="#bec4d2"/>
+          <rect x="44" y="54" width="4" height="12" fill="#bec4d2"/>
+          <rect x="44" y="74" width="4" height="36" fill="#bec4d2"/>
+          <path d="M14 20v80M26 20v80M38 20v80" stroke="#ff9a3c" stroke-width="3" opacity=".7"/>
+          <path d="M58 50a10 10 0 0 1 0 0M60 38a22 22 0 0 1 0 24M66 30a34 34 0 0 1 0 40M72 22a46 46 0 0 1 0 56" stroke="#6ea8ff" stroke-width="2.5" opacity=".8"/>
+          <path d="M60 58a22 22 0 0 1 0 24M66 50a34 34 0 0 1 0 40" stroke="#ff9a3c" stroke-width="2.5" opacity=".6"/>
+          <path d="M124 14v92" stroke="#ffd36b" stroke-width="1" opacity=".5"/>
+          <path d="M124 20q6 8 0 14q10 10 0 26q12 16 0 26q6 8 0 14" stroke="#ffd36b" stroke-width="2"/>
+        </svg>
+      </div>
+      <h2 data-i18n="wv_t"></h2>
+      <p data-i18n="wv_d"></p>
+      <span class="tag" data-i18n="wv_tag"></span>
+    </a>
+    <a class="card" href="elektrik/">
+      <div class="thumb">
+        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
+          <path d="M48 60H102M50 52C70 30 80 30 100 52M50 68C70 90 80 90 100 68M47 47C65 5 85 5 103 47M47 73C65 115 85 115 103 73" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+          <circle cx="40" cy="60" r="13" fill="#ff6b4a"/><text x="40" y="66" fill="#fff" font-size="18" font-weight="700" text-anchor="middle" font-family="system-ui">+</text>
+          <circle cx="110" cy="60" r="13" fill="#4f8cff"/><text x="110" y="66" fill="#fff" font-size="18" font-weight="700" text-anchor="middle" font-family="system-ui">−</text>
+        </svg>
+      </div>
+      <h2 data-i18n="el_t"></h2>
+      <p data-i18n="el_d"></p>
+      <span class="tag" data-i18n="el_tag"></span>
+    </a>
+    <a class="card" href="gaz/">
+      <div class="thumb">
+        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
+          <rect x="15" y="15" width="100" height="90" stroke="#3a4560" stroke-width="2"/>
+          <rect x="115" y="15" width="5" height="90" fill="#8b93a7"/><rect x="120" y="57" width="20" height="6" fill="#c3c9d6"/>
+          <circle cx="35" cy="35" r="4" fill="#4f8cff"/><circle cx="60" cy="28" r="4" fill="#ff6b4a"/><circle cx="90" cy="40" r="4" fill="#ffb84d"/>
+          <circle cx="45" cy="62" r="4" fill="#6ee7f9"/><circle cx="75" cy="70" r="4" fill="#ff6b4a"/><circle cx="100" cy="85" r="4" fill="#4f8cff"/>
+          <circle cx="30" cy="88" r="4" fill="#ffb84d"/><circle cx="60" cy="92" r="4" fill="#4f8cff"/><circle cx="95" cy="62" r="4" fill="#6ee7f9"/>
+          <path d="M75 70l9-6M60 28l-7 5M90 40l8 4" stroke="#fff" stroke-opacity=".5"/>
+        </svg>
+      </div>
+      <h2 data-i18n="gz_t"></h2>
+      <p data-i18n="gz_d"></p>
+      <span class="tag" data-i18n="gz_tag"></span>
+    </a>
+    <a class="card" href="optik/">
+      <div class="thumb">
+        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
+          <path d="M10 66L58 58" stroke="#fff" stroke-width="2.5"/>
+          <path d="M70 22L98 82H42Z" fill="rgba(120,200,255,.15)" stroke="#aae1ff" stroke-width="1.5"/>
+          <path d="M84 60L140 70" stroke="#ff3b3b" stroke-width="2"/><path d="M84 61L140 78" stroke="#ffb800" stroke-width="2"/>
+          <path d="M84 62L140 86" stroke="#4dff6a" stroke-width="2"/><path d="M84 63L140 94" stroke="#3b8cff" stroke-width="2"/>
+          <path d="M84 64L140 102" stroke="#a04dff" stroke-width="2"/>
+          <path d="M58 58L84 62" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+        </svg>
+      </div>
+      <h2 data-i18n="op_t"></h2>
+      <p data-i18n="op_d"></p>
+      <span class="tag" data-i18n="op_tag"></span>
+    </a>
+    <a class="card" href="kuantum/">
+      <div class="thumb">
+        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
+          <path d="M5 100H150" stroke="#3a4560"/>
+          <rect x="72" y="40" width="8" height="60" fill="rgba(160,170,190,.25)" stroke="#bec8dc"/>
+          <path d="M8 100C20 100 24 52 36 52S50 100 62 100" fill="rgba(110,168,255,.35)" stroke="#fff" stroke-width="1.5"/>
+          <path d="M84 100C92 100 96 84 104 84S114 100 122 100" fill="rgba(255,120,200,.35)" stroke="#fff" stroke-width="1.5"/>
+          <path d="M5 66H150" stroke="#ffd36b" stroke-dasharray="5 4"/>
+        </svg>
+      </div>
+      <h2 data-i18n="qt_t"></h2>
+      <p data-i18n="qt_d"></p>
+      <span class="tag" data-i18n="qt_tag"></span>
+    </a>
+    <a class="card" href="gorelilik/">
+      <div class="thumb">
+        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
+          <path d="M20 108L110 18M20 18L110 108" stroke="#ffd36b" stroke-opacity=".45" stroke-dasharray="4 4"/>
+          <path d="M40 112V8" stroke="#3b82f6" stroke-width="2"/>
+          <path d="M40 112L80 62L40 12" stroke="#c3c9d6" stroke-width="2"/>
+          <g fill="#3b82f6"><circle cx="40" cy="100" r="2.5"/><circle cx="40" cy="88" r="2.5"/><circle cx="40" cy="76" r="2.5"/><circle cx="40" cy="64" r="2.5"/><circle cx="40" cy="52" r="2.5"/><circle cx="40" cy="40" r="2.5"/><circle cx="40" cy="28" r="2.5"/></g>
+          <g fill="#c3c9d6"><circle cx="52" cy="97" r="2.5"/><circle cx="64" cy="82" r="2.5"/><circle cx="76" cy="67" r="2.5"/><circle cx="68" cy="47" r="2.5"/><circle cx="56" cy="32" r="2.5"/></g>
+          <path d="M100 60h36M128 54l8 6-8 6" stroke="#ff8a4a" stroke-width="2"/>
+        </svg>
+      </div>
+      <h2 data-i18n="rl_t"></h2>
+      <p data-i18n="rl_d"></p>
+      <span class="tag" data-i18n="rl_tag"></span>
+    </a>
+    <a class="card" href="ruzgar/">
+      <div class="thumb">
+        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
+          <circle cx="32" cy="60" r="11" fill="#c8ced9"/>
+          <ellipse cx="62" cy="48" rx="10" ry="7" fill="rgba(255,90,70,.75)"/><ellipse cx="86" cy="72" rx="11" ry="8" fill="rgba(60,140,255,.75)"/>
+          <ellipse cx="110" cy="47" rx="12" ry="8" fill="rgba(255,90,70,.6)"/><ellipse cx="134" cy="73" rx="12" ry="8" fill="rgba(60,140,255,.55)"/>
+          <path d="M4 40C30 40 40 34 62 42S96 70 112 50 140 44 150 46M4 80C30 80 40 86 62 78S96 52 112 70 140 76 150 74" stroke="#fff" stroke-opacity=".55"/>
+        </svg>
+      </div>
+      <h2 data-i18n="rz_t"></h2>
+      <p data-i18n="rz_d"></p>
+      <span class="tag" data-i18n="rz_tag"></span>
+    </a>
+    <a class="card" href="devre/">
+      <div class="thumb">
+        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
+          <circle cx="104" cy="40" r="26" fill="rgba(255,220,120,.25)"/>
+          <path d="M30 40H90M118 40H128V92H30V40" stroke="#c8a46a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="18" y="56" width="24" height="22" fill="#2a3346"/><rect x="18" y="56" width="24" height="10" fill="#ff6b4a"/>
+          <circle cx="104" cy="40" r="13" fill="#ffe48a" stroke="#dfe4ee" stroke-width="2"/>
+          <circle cx="50" cy="40" r="3" fill="#ffe08a"/><circle cx="128" cy="70" r="3" fill="#ffe08a"/><circle cx="80" cy="92" r="3" fill="#ffe08a"/>
+        </svg>
+      </div>
+      <h2 data-i18n="dv_t"></h2>
+      <p data-i18n="dv_d"></p>
+      <span class="tag" data-i18n="dv_tag"></span>
+    </a>
+  </div>
+</main>
+<script>
+const I18N = {
+  en: { title: "Physics Playground", sub: "Interactive simulations you can play with, change and share.",
+        dp_t: "Double Pendulum", dp_d: "Two rods, one hinge — tiny differences grow into completely different futures.", dp_tag: "Chaos · Mechanics",
+        or_t: "Gravity Sandbox", or_d: "Build your own solar system, throw planets and watch orbits emerge from Newton's law.", or_tag: "Gravity · Astronomy",
+        wv_t: "Wave Tank", wv_d: "Drop stones, draw walls and recreate Young's famous double-slit experiment.", wv_tag: "Waves · Light · Quantum",
+        el_t: "Electric Field Lab", el_d: "Place charges, reveal the invisible field around them and fire particles through it.", el_tag: "Electricity · Fields",
+        gz_t: "Gas Box", gz_d: "Watch temperature and pressure emerge from hundreds of colliding molecules — and see why mixed gases never unmix.", gz_tag: "Heat · Atoms · Entropy",
+        op_t: "Light Table", op_d: "Split white light into a rainbow, focus it with lenses, trap it in glass. Real ray tracing with Snell's law.", op_tag: "Optics · Light · Colour",
+        qt_t: "Quantum Tunnel", qt_d: "Solve the Schrödinger equation live and watch a particle pass through a wall it cannot climb.", qt_tag: "Quantum · Waves",
+        rl_t: "Relativity", rl_d: "Light clocks, the twin paradox and cosmic muons: see time slow down on a live spacetime diagram.", rl_tag: "Einstein · Space · Time",
+        rz_t: "Wind Tunnel", rz_d: "Real fluid dynamics: whirlpool streets behind cylinders, lift on wings, and any obstacle you draw.", rz_tag: "Fluids · Flight",
+        dv_t: "Circuit Workshop", dv_d: "Wire batteries, bulbs, switches and capacitors. Watch the current flow — and blow a bulb or two.", dv_tag: "Electricity · Circuits" },
+  tr: { title: "Fizik Oyun Alanı", sub: "Oynayabileceğin, değiştirebileceğin ve paylaşabileceğin etkileşimli simülasyonlar.",
+        dp_t: "Çift Sarkaç", dp_d: "İki çubuk, bir menteşe — küçücük farklar bambaşka geleceklere dönüşür.", dp_tag: "Kaos · Mekanik",
+        or_t: "Kütleçekim Kum Havuzu", or_d: "Kendi güneş sistemini kur, gezegen fırlat ve yörüngelerin Newton yasasından doğuşunu izle.", or_tag: "Kütleçekim · Astronomi",
+        wv_t: "Dalga Tankı", wv_d: "Taş at, duvar çiz ve Young'ın ünlü çift yarık deneyini kendin yap.", wv_tag: "Dalgalar · Işık · Kuantum",
+        el_t: "Elektrik Alanı Laboratuvarı", el_d: "Yük yerleştir, etraflarındaki görünmez alanı ortaya çıkar ve içinden parçacık fırlat.", el_tag: "Elektrik · Alanlar",
+        gz_t: "Gaz Kutusu", gz_d: "Yüzlerce çarpışan molekülden sıcaklığın ve basıncın doğuşunu izle; karışan gazların neden asla ayrışmadığını gör.", gz_tag: "Isı · Atomlar · Entropi",
+        op_t: "Işık Masası", op_d: "Beyaz ışığı gökkuşağına ayır, merceklerle odakla, camın içine hapset. Snell yasasıyla gerçek ışın izleme.", op_tag: "Optik · Işık · Renk",
+        qt_t: "Kuantum Tüneli", qt_d: "Schrödinger denklemini canlı çöz; bir parçacığın tırmanamadığı duvarın içinden geçişini izle.", qt_tag: "Kuantum · Dalgalar",
+        rl_t: "Görelilik", rl_d: "Işık saati, ikizler paradoksu ve kozmik müonlar: canlı uzay-zaman diyagramında zamanın yavaşlayışını gör.", rl_tag: "Einstein · Uzay · Zaman",
+        rz_t: "Rüzgâr Tüneli", rz_d: "Gerçek akışkanlar dinamiği: silindir ardında girdap yolu, kanatta kaldırma kuvveti ve kendi çizdiğin engeller.", rz_tag: "Akışkanlar · Uçuş",
+        dv_t: "Devre Atölyesi", dv_d: "Pil, ampul, anahtar ve kondansatör bağla. Akımın akışını izle; bir iki ampul patlatmak serbest.", dv_tag: "Elektrik · Devreler" }
+};
+let lang = new URLSearchParams(location.search).get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+function apply() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = I18N[lang][el.dataset.i18n]));
+  document.querySelector("#lang").textContent = lang === "en" ? "TR" : "EN";
+  document.querySelectorAll("a.card").forEach((a) => (a.href = a.getAttribute("href").split("?")[0] + "?lang=" + lang));
+  document.title = I18N[lang].title;
+}
+document.querySelector("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; apply(); };
+apply();
+</script>
+</body>
+</html>

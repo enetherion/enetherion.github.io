@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Sandbox — Build Your Own Solar System</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .hud {
+    position: absolute; top: 12px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted); pointer-events: none;
+  }
+  .zoom { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .zoom button { width: 38px; height: 38px; padding: 0; font-size: 20px; }
+  .panel {
+    width: 330px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .chips button { padding: 6px 10px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .hud { flex-direction: column; gap: 3px; font-size: 12px; }
+    .hud > :last-child { opacity: .8; }
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 62vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Gravity Sandbox: build your own solar system, throw planets and watch orbits emerge from Newton's law. Free interactive simulation.">
+<meta property="og:description" content="Gravity Sandbox: build your own solar system, throw planets and watch orbits emerge from Newton's law. Free interactive simulation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="main"></canvas>
+    <div class="hud">
+      <span id="info"></span>
+      <span data-i18n="hint"></span>
+    </div>
+    <div class="zoom">
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="play" class="primary"></button>
+      <button id="restart" data-i18n="restart"></button>
+      <button id="trailBtn" class="on" data-i18n="trail"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="add"></div>
+    <div class="chips" id="types"></div>
+    <label class="row">
+      <span data-i18n="mass"></span><output id="massOut"></output>
+      <input id="mass" type="range" min="-1" max="2" step="0.1" value="0">
+    </label>
+
+    <div class="section" data-i18n="scenes"></div>
+    <div class="chips" id="scenes"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <label class="row">
+      <span data-i18n="speed"></span><output id="speedOut"></output>
+      <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1">
+    </label>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+      <p data-i18n="about4"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations",    title: "Gravity Sandbox",
+    tagline: "Build your own solar system — and watch Newton take over.",
+    play: "Play", pause: "Pause", restart: "Restart", trail: "Trails", share: "Share",
+    copied: "Link copied!", copy_manual: "Copy this link:",
+    add: "Add to space", scenes: "Scenes", settings: "Settings", speed: "Speed",
+    asteroid: "Asteroid", moon: "Moon", planet: "Planet", giant: "Gas giant", star: "Star",
+    solar: "Solar system", binary: "Binary star", fig8: "Figure-8 (3 bodies)", empty: "Empty space",
+    hint: "Tap: circular orbit · Drag: throw", time: "Time", bodies: "Bodies",
+    about_h: "How does it work?",
+    about1: "Every body pulls on every other body with a force proportional to their masses and inversely proportional to the square of the distance between them — Newton's law of gravitation. Nothing else is programmed in: the orbits emerge on their own.",
+    about2: "Tap anywhere and the new body gets exactly the speed for a circular orbit around the heaviest object, v = √(GM/r). Drag instead and you choose the speed yourself: too slow and it falls in, too fast and it escapes. The dashed line predicts its path.",
+    about3: "The figure-8 orbit of three equal masses was found by computer in 1993 by Cris Moore, and proven to exist in 2000 by Chenciner and Montgomery. When bodies collide they merge, keeping their total momentum.",
+    about4: "Why don't the planets disturb each other much? Real planets are thousands of times lighter than their star, so a neighbour's pull is well under 1% of the star's. Turn the mass slider up and drop in a heavy planet: you'll see the other orbits wobble, drift, and sometimes get thrown out.",
+    mass: "Mass (vs. a star)"
+  },
+  tr: {
+    back: "← Tüm simülasyonlar",    title: "Kütleçekim Kum Havuzu",
+    tagline: "Kendi güneş sistemini kur — gerisini Newton halletsin.",
+    play: "Oynat", pause: "Duraklat", restart: "Baştan", trail: "İzler", share: "Paylaş",
+    copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    add: "Uzaya ekle", scenes: "Sahneler", settings: "Ayarlar", speed: "Hız",
+    asteroid: "Asteroit", moon: "Uydu", planet: "Gezegen", giant: "Gaz devi", star: "Yıldız",
+    solar: "Güneş sistemi", binary: "Çift yıldız", fig8: "Sekiz (3 cisim)", empty: "Boş uzay",
+    hint: "Dokun: dairesel yörünge · Sürükle: fırlat", time: "Zaman", bodies: "Cisim",
+    about_h: "Nasıl çalışıyor?",
+    about1: "Her cisim diğer tüm cisimleri, kütleleriyle doğru ve aralarındaki uzaklığın karesiyle ters orantılı bir kuvvetle çeker: Newton'un kütleçekim yasası. Başka hiçbir şey programlanmadı; yörüngeler kendiliğinden ortaya çıkıyor.",
+    about2: "Bir yere dokunursan yeni cisim, en ağır cismin etrafında dairesel yörünge için gereken hızı tam olarak alır: v = √(GM/r). Sürüklersen hızı sen seçersin: fazla yavaş olursa düşer, fazla hızlı olursa kaçar. Kesikli çizgi gideceği yolu tahmin eder.",
+    about3: "Üç eşit kütlenin sekiz şeklindeki yörüngesini 1993'te Cris Moore bilgisayarla buldu; böyle bir yörüngenin var olduğunu 2000'de Chenciner ve Montgomery matematiksel olarak kanıtladı. Cisimler çarpışınca toplam momentumlarını koruyarak birleşir.",
+    about4: "Gezegenler neden birbirini pek etkilemiyor? Gerçek gezegenler yıldızlarından binlerce kat hafiftir; komşu gezegenin çekimi yıldızınkinin %1'inden bile azdır. Kütle ayarını yükseltip ağır bir gezegen bırak: diğer yörüngelerin sallandığını, kaydığını, hatta bazen sistemden fırlatıldığını göreceksin.",
+    mass: "Kütle (yıldıza göre)"
+  }
+};
+
+// =====================================================================
+// 2) SABİTLER
+// =====================================================================
+const G = 1;              // Kütleçekim sabiti (simülasyon birimlerinde)
+const SOFT2 = 0.0001;     // Çok yakın geçişlerde sonsuz kuvveti önleyen küçük "yumuşatma"
+const H_STEP = 0.0005;    // En büyük fizik adımı
+const ETA = 0.03;         // Uyarlanır adım: yakın geçişlerde adım, geçiş süresinin %3'üne iner
+const H_MIN = 1e-6;       // En küçük adım
+const MAX_SUBSTEPS = 20000; // Kare başına en fazla adım (tarayıcı donmasın diye)
+const TRAIL_MAX = 600;    // İz uzunluğu (nokta sayısı)
+const MAX_BODIES = 40;
+const LAUNCH = 1.5;       // Sürükleme mesafesi -> fırlatma hızı çarpanı
+const PLANET_COLORS = ["#5aa0ff", "#4fd1a5", "#ff6b4a", "#c88cff", "#ffb84d", "#6ee7f9", "#f472b6"];
+
+// Eklenebilecek cisim türleri. Kütle oranları gerçeğe yakın tutuldu:
+// gezegenler yıldızdan binlerce kat hafif. (Ağır gezegenler birbirini savurur!)
+const TYPES = {
+  asteroid: { m: 0.001, color: "#a9a9a9" },
+  moon:     { m: 0.005, color: "#d6d6d6" },
+  planet:   { m: 0.03,  color: null },        // null = rastgele gezegen rengi
+  giant:    { m: 1,     color: "#e0b48a" },
+  star:     { m: 100,   color: "#ffd36b" },
+};
+
+// Cismin dünyadaki yarıçapı: kütlenin küp kökü (yoğunluk sabit varsayımı)
+const radiusW = (m) => 0.05 * Math.cbrt(m);
+
+function makeBody(x, y, vx, vy, m, color) {
+  return { x, y, vx, vy, m, r: radiusW(m), color, ax: 0, ay: 0, trail: [] };
+}
+
+// Kütlesi M olan merkezin etrafında r yarıçaplı dairesel yörüngede bir cisim
+function orbit(r, angle, M, m, color, sense = 1) {
+  const v = Math.sqrt((G * M) / r);
+  return makeBody(r * Math.cos(angle), r * Math.sin(angle),
+    -sense * v * Math.sin(angle), sense * v * Math.cos(angle), m, color);
+}
+
+// Sistemin toplam momentumunu sıfırla (yoksa bütün sistem ekrandan kayar)
+function zeroMomentum(list) {
+  let px = 0, py = 0, M = 0;
+  for (const b of list) { px += b.m * b.vx; py += b.m * b.vy; M += b.m; }
+  if (!M) return list;
+  for (const b of list) { b.vx -= px / M; b.vy -= py / M; }
+  return list;
+}
+
+// =====================================================================
+// 3) HAZIR SAHNELER
+// =====================================================================
+const SCENES = {
+  solar: () => {
+    const M = 100;
+    const list = [makeBody(0, 0, 0, 0, M, "#ffd36b")];
+    const planets = [[1.6, 0.01, "#b8b8b8", 0.3], [2.4, 0.04, "#e8c27a", 2.1], [3.3, 0.06, "#5aa0ff", 4.0],
+                     [4.4, 0.02, "#ff6b4a", 5.2], [7.5, 1, "#e0b48a", 1.0]];
+    for (const [r, m, c, a] of planets) list.push(orbit(r, a, M, m, c));
+    // Mavi gezegenin uydusu
+    const e = list[3], d = 0.09, a = 4.0, vm = Math.sqrt((G * e.m) / d);
+    list.push(makeBody(e.x + d * Math.cos(a), e.y + d * Math.sin(a),
+      e.vx - vm * Math.sin(a), e.vy + vm * Math.cos(a), 0.0005, "#d6d6d6"));
+    return { zoom: 8, bodies: zeroMomentum(list) };
+  },
+  binary: () => {
+    const v = Math.sqrt((G * 50 * 1) / 4); // İki yıldız: kütle 50, ara mesafe 2
+    const list = [
+      makeBody(-1, 0, 0, v, 50, "#ffd36b"),
+      makeBody(1, 0, 0, -v, 50, "#ff9f6b"),
+      orbit(5, 0, 100, 0.03, "#5aa0ff", -1),
+      orbit(8, Math.PI / 2, 100, 0.05, "#4fd1a5", -1),
+    ];
+    return { zoom: 9.5, bodies: zeroMomentum(list) };
+  },
+  fig8: () => {
+    // Chenciner–Montgomery başlangıç koşulları (G = 1, m = 1)
+    const vx = 0.466203685, vy = 0.43236573;
+    return { zoom: 1.5, bodies: [
+      makeBody(0.97000436, -0.24308753, vx, vy, 1, "#ff6b4a"),
+      makeBody(-0.97000436, 0.24308753, vx, vy, 1, "#4fd1a5"),
+      makeBody(0, 0, -2 * vx, -2 * vy, 1, "#6ea8ff"),
+    ]};
+  },
+  empty: () => ({ zoom: 8, bodies: [] }),
+};
+
+// =====================================================================
+// 4) FİZİK: Newton kütleçekimi + "leapfrog" entegrasyonu
+// =====================================================================
+// İvmeleri hesaplar. Aynı döngüde iki şeyi de ölçer:
+//  - minT2: en kısa "etkileşim süresi"nin karesi (uyarlanır adım için)
+//  - collided: herhangi iki cisim temas ediyor mu
+function computeAcc(list) {
+  let minT2 = Infinity, collided = false;
+  for (const b of list) { b.ax = 0; b.ay = 0; }
+  for (let i = 0; i < list.length; i++) {
+    const a = list[i];
+    for (let j = i + 1; j < list.length; j++) {
+      const b = list[j];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const r2 = dx * dx + dy * dy;
+      const d2 = r2 + SOFT2;
+      const d3 = d2 * Math.sqrt(d2);
+      const inv = G / d3;                         // G / r³
+      a.ax += b.m * dx * inv; a.ay += b.m * dy * inv;
+      b.ax -= a.m * dx * inv; b.ay -= a.m * dy * inv;
+      // Serbest düşüş süresi ve birbirinin yanından geçiş süresi: hangisi kısaysa
+      const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
+      const t2 = Math.min(d3 / (G * (a.m + b.m)), d2 / (dvx * dvx + dvy * dvy + 1e-12));
+      if (t2 < minT2) minT2 = t2;
+      const rs = a.r + b.r;
+      if (r2 < rs * rs) collided = true;
+    }
+  }
+  list.minT2 = minT2;
+  list.collided = collided;
+}
+
+// Uyarlanır adım: cisimler uzaktayken büyük, çok yakınken küçük adım.
+const stepSize = (list, hMax) => Math.max(H_MIN, Math.min(hMax, ETA * Math.sqrt(list.minT2)));
+
+// Simülasyonu "total" saniye ilerlet. Çarpışma her adımda kontrol edilir,
+// böylece hızlı cisimler birbirinin içinden geçemez.
+function advance(total) {
+  let done = 0, steps = 0;
+  while (total - done > 1e-12 && steps < MAX_SUBSTEPS) {
+    const h = Math.min(stepSize(bodies, H_STEP), total - done);
+    leap(bodies, h);
+    done += h; steps++;
+    if (bodies.collided) mergeCollisions();
+  }
+  return done;
+}
+
+// Leapfrog: yarım hız adımı -> konum adımı -> yeni ivme -> yarım hız adımı.
+// Enerjiyi uzun süre iyi koruduğu için yörüngeler bozulmaz.
+function leap(list, h) {
+  for (const b of list) { b.vx += b.ax * h / 2; b.vy += b.ay * h / 2; b.x += b.vx * h; b.y += b.vy * h; }
+  computeAcc(list);
+  for (const b of list) { b.vx += b.ax * h / 2; b.vy += b.ay * h / 2; }
+}
+
+// Çarpışan cisimleri birleştir (momentum korunur)
+function mergeCollisions() {
+  let merged = false;
+  for (let i = 0; i < bodies.length; i++) {
+    for (let j = i + 1; j < bodies.length; j++) {
+      const a = bodies[i], b = bodies[j];
+      if (Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r) {
+        const big = a.m >= b.m ? a : b, small = big === a ? b : a, M = a.m + b.m;
+        const ox = big.x, oy = big.y, oldR = big.r;
+        big.x = (a.x * a.m + b.x * b.m) / M;  big.y = (a.y * a.m + b.y * b.m) / M;
+        big.vx = (a.vx * a.m + b.vx * b.m) / M; big.vy = (a.vy * a.m + b.vy * b.m) / M;
+        big.m = M; big.r = radiusW(M);
+        // --- Yalnızca görsel: fizik yukarıda bitti ---
+        // Çizim, eski konumdan ve eski boyuttan yeni değerlere yumuşakça kayar (ani sıçrama yok)
+        big.offX = (big.offX || 0) + ox - big.x; big.offY = (big.offY || 0) + oy - big.y;
+        big.dispR = Math.max(big.dispR ?? oldR, oldR);
+        big.color = mixColor(big.color, small.color, small.m / M);
+        spawnImpact(big, small, ox, oy, oldR);
+        bodies.splice(bodies.indexOf(big === a ? b : a), 1);
+        merged = true; j = i; // tekrar kontrol et
+      }
+    }
+  }
+  // Çok uzaklara kaçanları sil
+  bodies = bodies.filter((b) => Math.hypot(b.x, b.y) < 300);
+  computeAcc(bodies); // ivmeleri ve adım bilgisini yeni listeye göre yenile
+}
+
+// ---------------------------------------------------------------------
+// ÇARPIŞMA EFEKTLERİ (yalnızca görsel; kütleçekime katılmaz)
+// ---------------------------------------------------------------------
+let impacts = [];   // { body, rx, ry, t0, k, color }  — parlama + şok halkası
+let debris = [];    // { body, x, y, vx, vy, life, age, color, size } — piksel cinsinden, cisimle birlikte gider
+
+function mixColor(c1, c2, w) {
+  const p = (c) => /^#[0-9a-f]{6}$/i.test(c) ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : null;
+  const A = p(c1), B = p(c2);
+  if (!A || !B) return c1;
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * w).toString(16).padStart(2, "0")).join("");
+}
+
+// Çarpışmanın şiddeti: küçük cismin kütlesine ve çarpma hızına göre 0.12–1 arası
+function spawnImpact(big, small, ox, oy, oldR) {
+  const vrel = Math.hypot(big.vx - small.vx, big.vy - small.vy);
+  const k = Math.max(0.12, Math.min(1, Math.log10(small.m * 1000 + 1) / 4.7 + Math.min(0.2, vrel / 60)));
+  // Temas noktası: büyük cismin yüzeyinde, küçük cisme bakan yerde
+  const dx = small.x - ox, dy = small.y - oy, d = Math.hypot(dx, dy) || 1;
+  const cx = ox + (dx / d) * oldR, cy = oy + (dy / d) * oldR;
+  const now = performance.now();
+  impacts.push({ body: big, rx: cx - big.x, ry: cy - big.y, t0: now, k, color: small.color });
+  if (impacts.length > 30) impacts.shift();
+  const n = Math.round(5 + 45 * k);
+  // Küçük cisim çarparsa parçalar çarpma yönünde bir koniye, benzer kütleler çarpışırsa her yöne saçılır
+  const spread = small.m / big.m > 0.3 ? Math.PI * 2 : 2.6;
+  for (let i = 0; i < n; i++) {
+    const a = Math.atan2(dy, dx) + (Math.random() - 0.5) * spread;
+    const sp = (30 + Math.random() * 170) * (0.4 + k);
+    debris.push({ body: big, rx: cx - big.x, ry: cy - big.y, x: 0, y: 0, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      life: 0.8 + Math.random() * 1.6 * (0.5 + k), age: 0, color: Math.random() < 0.5 ? small.color : "#fff2c4",
+      size: 0.8 + Math.random() * 1.8 * (0.5 + k) });
+  }
+  if (debris.length > 600) debris.splice(0, debris.length - 600);
+  big.heat = Math.min(1.2, (big.heat || 0) + k);
+}
+
+// Her karede görsel durumları ilerlet (gerçek zamanla, simülasyon hızından bağımsız)
+function updateVisuals(dt) {
+  const ease = 1 - Math.exp(-dt * 7);
+  for (const b of bodies) {
+    if (b.dispR !== undefined) { b.dispR += (b.r - b.dispR) * ease; if (Math.abs(b.dispR - b.r) < 1e-4) b.dispR = undefined; }
+    if (b.offX) { b.offX *= 1 - ease; b.offY *= 1 - ease; if (Math.hypot(b.offX, b.offY) < 1e-4) b.offX = b.offY = 0; }
+    if (b.heat) { b.heat *= Math.exp(-dt * 0.9); if (b.heat < 0.01) b.heat = 0; }
+  }
+  for (const p of debris) { p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; const f = Math.exp(-dt * 1.8); p.vx *= f; p.vy *= f; }
+  debris = debris.filter((p) => p.age < p.life);
+  const now = performance.now();
+  impacts = impacts.filter((e) => (now - e.t0) / 1000 < 0.6 + 1.4 * e.k);
+}
+
+function drawImpacts() {
+  const now = performance.now();
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  for (const e of impacts) {
+    const age = (now - e.t0) / 1000, dur = 0.6 + 1.4 * e.k, u = age / dur;
+    const [bx, by] = toScreen(e.body.x, e.body.y), s = scale();
+    const cx = bx + e.rx * s, cy = by + e.ry * s;
+    // Parlama (ilk anlarda)
+    const fl = Math.max(0, 1 - age / (0.15 + 0.35 * e.k));
+    if (fl > 0) {
+      const R = (12 + 70 * e.k) * (0.6 + 0.4 * (1 - fl));
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+      g.addColorStop(0, `rgba(255,255,240,${0.95 * fl})`); g.addColorStop(0.35, `rgba(255,210,120,${0.5 * fl})`); g.addColorStop(1, "rgba(255,120,40,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    }
+    // Şok halkası
+    const rr = 6 + (20 + 160 * e.k) * Math.sqrt(u);
+    ctx.strokeStyle = `rgba(255,220,160,${0.55 * e.k * (1 - u)})`; ctx.lineWidth = 1 + 3 * e.k * (1 - u);
+    ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+  }
+  for (const p of debris) {
+    const [bx, by] = toScreen(p.body.x, p.body.y), s = scale();
+    const a = 1 - p.age / p.life;
+    ctx.globalAlpha = a; ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(bx + p.rx * s + p.x, by + p.ry * s + p.y, p.size * (0.6 + 0.4 * a), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// Sürüklerken yeni cismin gideceği yolu tahmin et
+function predict(nb) {
+  const sim = bodies.map((b) => ({ x: b.x, y: b.y, vx: b.vx, vy: b.vy, m: b.m, r: b.r, ax: 0, ay: 0 }));
+  const p = { x: nb.x, y: nb.y, vx: nb.vx, vy: nb.vy, m: nb.m, r: radiusW(nb.m), ax: 0, ay: 0 };
+  // Dokunma modundaki küçük geri tepmeyi tahmine de uygula
+  if (nb.kick) for (const o of sim) { o.vx += nb.kick[0]; o.vy += nb.kick[1]; }
+  sim.push(p);
+  computeAcc(sim);
+  const pts = [[p.x, p.y]];
+  let time = 0, next = 0.01;
+  for (let k = 0; k < 1500 && time < 2.7; k++) {
+    const h = stepSize(sim, 0.003);
+    leap(sim, h); time += h;
+    if (time >= next) { pts.push([p.x, p.y]); next += 0.01; }
+    if (sim.collided && sim.some((o) => o !== p && Math.hypot(o.x - p.x, o.y - p.y) < o.r + p.r)) break;
+  }
+  pts.push([p.x, p.y]);
+  return pts;
+}
+
+// =====================================================================
+// 5) DURUM, DİL, URL
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+let bodies = [], zoom = 8, scene = "solar", type = "planet";
+let running = true, showTrail = true, simTime = 0;
+let drag = null; // { sx, sy, cx, cy, path }
+
+function loadScene(name) {
+  scene = name;
+  const s = SCENES[name]();
+  bodies = s.bodies; zoom = s.zoom; simTime = 0; impacts = []; debris = [];
+  computeAcc(bodies);
+  document.querySelectorAll("#scenes button").forEach((b) => b.classList.toggle("on", b.dataset.scene === name));
+}
+
+// Paylaşılan linkten cisimleri oku:  b=x,y,vx,vy,m,renk;x,y,...
+function loadFromUrl() {
+  const raw = url.get("b");
+  if (raw === null) return false;
+  bodies = raw.split(";").filter(Boolean).map((s) => {
+    const [x, y, vx, vy, m, c] = s.split(",");
+    return makeBody(+x, +y, +vx, +vy, Math.max(0.001, +m || 1), /^[0-9a-f]{6}$/i.test(c) ? "#" + c : "#5aa0ff");
+  }).slice(0, MAX_BODIES);
+  zoom = Math.min(200, Math.max(0.5, +url.get("z") || 8));
+  scene = null;
+  computeAcc(bodies);
+  return true;
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  document.title = t("title");
+  $("#play").textContent = running ? t("pause") : t("play");
+}
+
+// =====================================================================
+// 6) EKRAN ve ÇİZİM
+// =====================================================================
+const stage = $("#stage"), canvas = $("#main"), ctx = canvas.getContext("2d");
+let W = 0, H = 0, starfield = [];
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  starfield = Array.from({ length: Math.round((W * H) / 2500) }, () =>
+    [Math.random() * W, Math.random() * H, Math.random() * 0.6 + 0.2]);
+}
+
+const scale = () => Math.min(W, H) / 2 / zoom;               // piksel / dünya birimi
+const toScreen = (x, y) => [W / 2 + x * scale(), H / 2 + y * scale()];
+const toWorld = (sx, sy) => [(sx - W / 2) / scale(), (sy - H / 2) / scale()];
+// Ekranda görünen boyut = gerçek (fiziksel) boyut. Yalnızca çok küçük cisimler
+// görünür kalsın diye en fazla 5 piksellik bir alt sınır var. Böylece iki cisim
+// ekranda birbirine değdiği anda fizikte de çarpışır.
+const radiusPx = (m) => Math.max(Math.min(2 + 1.6 * Math.log10(m * 1000 + 1), 5), radiusW(m) * scale());
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  // Arka plan yıldızları
+  for (const [x, y, a] of starfield) { ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(x, y, 1, 1); }
+
+  // İzler
+  if (showTrail) {
+    ctx.lineWidth = 1.2;
+    for (const b of bodies) {
+      if (b.trail.length < 2) continue;
+      ctx.strokeStyle = b.color; ctx.globalAlpha = 0.45;
+      ctx.beginPath();
+      b.trail.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Cisimler
+  for (const b of bodies) {
+    const [sx, sy] = toScreen(b.x + (b.offX || 0), b.y + (b.offY || 0));
+    const r = Math.max(radiusPx(b.m), (b.dispR ?? b.r) * scale());
+    // Çarpışmadan sonra ısınan cisim: beyaz-sıcak bir hale, sonra yavaşça soğur
+    if (b.heat) {
+      const R = r * (1.6 + 2.2 * b.heat) + 8 * b.heat;
+      const g = ctx.createRadialGradient(sx, sy, r * 0.6, sx, sy, R);
+      g.addColorStop(0, `rgba(255,240,210,${Math.min(0.8, 0.7 * b.heat)})`); g.addColorStop(1, "rgba(255,150,60,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill();
+    }
+    if (b.m >= 50) { ctx.shadowColor = b.color; ctx.shadowBlur = 25; }
+    ctx.fillStyle = b.heat ? mixColor(b.color, "#fff8e8", Math.min(0.85, b.heat * 0.8)) : b.color;
+    ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+  drawImpacts();
+
+  // Sürükleme: ok + tahmini yol
+  if (drag) {
+    const c = typeColor();
+    if (drag.path) {
+      ctx.setLineDash([5, 6]); ctx.strokeStyle = c; ctx.globalAlpha = 0.8; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      drag.path.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+      ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(drag.sx, drag.sy); ctx.lineTo(drag.cx, drag.cy); ctx.stroke();
+    ctx.fillStyle = c;
+    ctx.beginPath(); ctx.arc(drag.sx, drag.sy, radiusPx(massOf()), 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+// =====================================================================
+// 7) ANA DÖNGÜ
+// =====================================================================
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  if (running && dt > 0) {
+    simTime += advance(dt * parseFloat($("#speed").value));
+    mergeCollisions(); // kare sonunda uzaklara kaçanları da temizle
+    for (const b of bodies) { b.trail.push([b.x, b.y]); if (b.trail.length > TRAIL_MAX) b.trail.shift(); }
+  }
+  if (drag) drag.path = predict(newBodyFromDrag());
+  updateVisuals(dt);
+  draw();
+  $("#info").textContent = `${t("time")}: ${simTime.toFixed(1)} · ${t("bodies")}: ${bodies.length}`;
+  requestAnimationFrame(frame);
+}
+
+// =====================================================================
+// 8) ETKİLEŞİM
+// =====================================================================
+let nextColor = PLANET_COLORS[Math.floor(Math.random() * PLANET_COLORS.length)];
+const typeColor = () => TYPES[type].color || nextColor;
+
+// Dokunulan noktada en baskın çekimi yapan cisim. m / r³ ölçütü, yakındaki bir
+// gezegenin uzaktaki yıldızı "yenmesini" sağlar: gezegenin yanına dokunursan uydu olur.
+function dominant(x, y) {
+  let best = null, score = -1;
+  for (const b of bodies) {
+    const r = Math.hypot(x - b.x, y - b.y) || 1e-6;
+    const s = b.m / (r * r * r);
+    if (s > score) { score = s; best = b; }
+  }
+  return best;
+}
+
+// Dokunma: baskın cismin etrafında tam dairesel yörünge.
+// İki cisim problemi: bağıl hız v = √(G(M+m)/r). Yeni cismin momentumunu dengelemek
+// için mevcut sisteme küçük bir geri tepme (kick) verilir; böylece sistem kaymaz.
+function circularLaunch(x, y, m) {
+  const c = dominant(x, y);
+  if (!c) return { vx: 0, vy: 0, kick: null };
+  const dx = x - c.x, dy = y - c.y, r = Math.hypot(dx, dy) || 1e-6;
+  // Dönüş yönü: sistemdeki diğer cisimlerle aynı yön (c'ye göre açısal momentumun işareti)
+  let L = 0;
+  for (const b of bodies) if (b !== c) L += b.m * ((b.x - c.x) * (b.vy - c.vy) - (b.y - c.y) * (b.vx - c.vx));
+  const sense = L < 0 ? -1 : 1;
+  const v = Math.sqrt((G * (c.m + m)) / r);
+  const ux = (-sense * dy) / r, uy = (sense * dx) / r;
+  const Ms = bodies.reduce((s, b) => s + b.m, 0);
+  const kx = (-m * (c.vx + v * ux)) / (Ms + m), ky = (-m * (c.vy + v * uy)) / (Ms + m);
+  return { vx: c.vx + kx + v * ux, vy: c.vy + ky + v * uy, kick: [kx, ky] };
+}
+
+// Kütle kaydırıcısı: seçilen türün kütlesini ×0,1 ile ×100 arasında değiştirir
+const massOf = () => TYPES[type].m * Math.pow(10, parseFloat($("#mass").value));
+
+function newBodyFromDrag() {
+  const [x, y] = toWorld(drag.sx, drag.sy);
+  const m = massOf();
+  const moved = Math.hypot(drag.cx - drag.sx, drag.cy - drag.sy) > 6;
+  if (moved) {
+    return { x, y, m, kick: null,
+      vx: ((drag.cx - drag.sx) / scale()) * LAUNCH, vy: ((drag.cy - drag.sy) / scale()) * LAUNCH };
+  }
+  return { x, y, m, ...circularLaunch(x, y, m) };
+}
+
+const pt = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+canvas.addEventListener("pointerdown", (e) => {
+  const [x, y] = pt(e);
+  drag = { sx: x, sy: y, cx: x, cy: y, path: null };
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", (e) => { if (drag) [drag.cx, drag.cy] = pt(e); });
+canvas.addEventListener("pointerup", () => {
+  if (!drag) return;
+  if (bodies.length < MAX_BODIES) {
+    const nb = newBodyFromDrag();
+    if (nb.kick) for (const b of bodies) { b.vx += nb.kick[0]; b.vy += nb.kick[1]; }
+    bodies.push(makeBody(nb.x, nb.y, nb.vx, nb.vy, nb.m, typeColor()));
+    computeAcc(bodies);
+    if (!TYPES[type].color) nextColor = PLANET_COLORS[Math.floor(Math.random() * PLANET_COLORS.length)];
+  }
+  drag = null;
+});
+canvas.addEventListener("pointercancel", () => (drag = null));
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  zoom = Math.min(200, Math.max(0.5, zoom * (e.deltaY > 0 ? 1.1 : 1 / 1.1)));
+}, { passive: false });
+$("#zoomIn").onclick = () => (zoom = Math.max(0.5, zoom / 1.25));
+$("#zoomOut").onclick = () => (zoom = Math.min(200, zoom * 1.25));
+
+// Cisim türü düğmeleri
+for (const [key, tp] of Object.entries(TYPES)) {
+  const b = document.createElement("button");
+  b.dataset.type = key;
+  b.innerHTML = `<span class="dot" style="background:${tp.color || "#5aa0ff"}"></span><span data-i18n="${key}"></span>`;
+  b.onclick = () => {
+    type = key;
+    document.querySelectorAll("#types button").forEach((x) => x.classList.toggle("on", x === b));
+    massShow();
+  };
+  if (key === type) b.classList.add("on");
+  $("#types").appendChild(b);
+}
+// Sahne düğmeleri
+for (const key of Object.keys(SCENES)) {
+  const b = document.createElement("button");
+  b.dataset.scene = key; b.dataset.i18n = key;
+  b.onclick = () => loadScene(key);
+  $("#scenes").appendChild(b);
+}
+
+$("#play").onclick = () => { running = !running; applyLang(); };
+$("#restart").onclick = () => loadScene(scene || "solar");
+$("#trailBtn").onclick = (e) => {
+  showTrail = !showTrail;
+  e.currentTarget.classList.toggle("on", showTrail);
+  for (const b of bodies) b.trail = [];
+};
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); massShow(); };
+const speedShow = () => ($("#speedOut").textContent = parseFloat($("#speed").value).toFixed(1) + "×");
+$("#speed").addEventListener("input", speedShow);
+// Kütleyi standart yıldıza (m = 100) göre yüzde olarak göster
+function massShow() {
+  const p = Number(((massOf() / 100) * 100).toPrecision(2));
+  const txt = p.toLocaleString(lang === "tr" ? "tr-TR" : "en-US", { maximumSignificantDigits: 2 });
+  $("#massOut").textContent = lang === "tr" ? "%" + txt : txt + "%";
+}
+$("#mass").addEventListener("input", massShow);
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+$("#share").onclick = async () => {
+  const r = (n) => +n.toFixed(3);
+  const q = new URLSearchParams();
+  q.set("b", bodies.map((b) => [r(b.x), r(b.y), r(b.vx), r(b.vy), r(b.m), b.color.slice(1)].join(",")).join(";"));
+  q.set("z", r(zoom)); q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); $("#play").click(); }
+});
+
+// =====================================================================
+// 9) BAŞLAT
+// =====================================================================
+const sp = parseFloat(url.get("speed"));
+if (Number.isFinite(sp)) $("#speed").value = sp;
+speedShow();
+massShow();
+if (!loadFromUrl()) loadScene(url.get("scene") in SCENES ? url.get("scene") : "solar");
+applyLang();
+window.addEventListener("resize", resize);
+resize();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

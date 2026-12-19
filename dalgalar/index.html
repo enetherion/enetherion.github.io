@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave Tank — Interference &amp; Double Slit</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .hud {
+    position: absolute; top: 12px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted); pointer-events: none;
+    text-shadow: 0 1px 3px #000;
+  }
+  .panel {
+    width: 330px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .chips button { padding: 6px 10px; font-size: 13px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .hud { flex-direction: column; gap: 3px; font-size: 12px; }
+    .hud > :last-child { opacity: .8; }
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 58vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Wave Tank: drop stones, draw walls and recreate Young's double-slit experiment. Free interactive wave simulation.">
+<meta property="og:description" content="Wave Tank: drop stones, draw walls and recreate Young's double-slit experiment. Free interactive wave simulation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="main"></canvas>
+    <div class="hud">
+      <span id="info"></span>
+      <span id="hint"></span>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="play" class="primary"></button>
+      <button id="calm" data-i18n="calm"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="view"></div>
+    <div class="chips" id="modes">
+      <button data-mode="wave" data-i18n="mode_wave"></button>
+      <button data-mode="int" data-i18n="mode_int"></button>
+    </div>
+
+    <div class="section" data-i18n="tools"></div>
+    <div class="chips" id="tools">
+      <button data-tool="drop" data-i18n="tool_drop"></button>
+      <button data-tool="source" data-i18n="tool_source"></button>
+      <button data-tool="wall" data-i18n="tool_wall"></button>
+      <button data-tool="erase" data-i18n="tool_erase"></button>
+    </div>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <div id="controls"></div>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations",    title: "Wave Tank",
+    tagline: "Make waves, block them, split them — and watch them add up.",
+    play: "Play", pause: "Pause", calm: "Calm water", share: "Share",
+    copied: "Link copied!", copy_manual: "Copy this link:",
+    view: "View", mode_wave: "Waves", mode_int: "Brightness",
+    tools: "Tools", tool_drop: "Drop", tool_source: "Source", tool_wall: "Wall", tool_erase: "Eraser",
+    experiments: "Experiments", settings: "Settings",
+    p_one: "One source", p_two: "Two sources", p_double: "Double slit", p_single: "Single slit",
+    p_dish: "Dish antenna", p_empty: "Empty tank",
+    lambda: "Wavelength", sep: "Distance between slits / sources", width: "Slit width", speed: "Speed",
+    hint_drop: "Tap: drop a stone", hint_source: "Tap: add a vibrating source (max 8)",
+    hint_wall: "Drag: draw a wall", hint_erase: "Drag: erase walls and sources",
+    time: "Time", screen: "Screen",
+    about_h: "What's happening?",
+    about1: "Where two crests meet, they add up into a bigger wave; where a crest meets a trough, they cancel out. This is interference. Switch to “Brightness” to see the average energy: bright stripes where waves reinforce each other, dark stripes where they cancel.",
+    about2: "In 1801 Thomas Young sent light through two narrow slits and saw exactly these stripes — proof that light behaves like a wave. The same pattern appears even when electrons are fired one at a time, which is one of the central mysteries of quantum physics.",
+    about3: "Try it: make the wavelength longer and the stripes spread apart; move the slits further apart and they squeeze together. The spacing follows Δy ≈ λL/d. In the “Dish antenna” experiment, a curved wall gathers the waves from its focus into a straight beam — just like a satellite dish, in reverse."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar",    title: "Dalga Tankı",
+    tagline: "Dalga yap, engelle, böl — ve nasıl toplandıklarını izle.",
+    play: "Oynat", pause: "Duraklat", calm: "Suyu durult", share: "Paylaş",
+    copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    view: "Görünüm", mode_wave: "Dalgalar", mode_int: "Parlaklık",
+    tools: "Araçlar", tool_drop: "Damla", tool_source: "Kaynak", tool_wall: "Duvar", tool_erase: "Silgi",
+    experiments: "Deneyler", settings: "Ayarlar",
+    p_one: "Tek kaynak", p_two: "İki kaynak", p_double: "Çift yarık", p_single: "Tek yarık",
+    p_dish: "Çanak anten", p_empty: "Boş tank",
+    lambda: "Dalga boyu", sep: "Yarıklar / kaynaklar arası mesafe", width: "Yarık genişliği", speed: "Hız",
+    hint_drop: "Dokun: taş at", hint_source: "Dokun: titreşen kaynak ekle (en fazla 8)",
+    hint_wall: "Sürükle: duvar çiz", hint_erase: "Sürükle: duvar ve kaynak sil",
+    time: "Zaman", screen: "Ekran",
+    about_h: "Ne oluyor?",
+    about1: "İki dalga tepesi buluşunca toplanıp daha büyük bir dalga olur; bir tepe bir çukurla buluşunca birbirini yok eder. Buna girişim denir. Ortalama enerjiyi görmek için “Parlaklık” görünümüne geç: dalgaların birbirini güçlendirdiği yerler parlak, sönümlediği yerler karanlık çizgiler oluşturur.",
+    about2: "1801'de Thomas Young ışığı iki dar yarıktan geçirdi ve tam olarak bu çizgileri gördü: ışığın dalga gibi davrandığının kanıtı. Aynı desen, elektronlar tek tek gönderildiğinde bile ortaya çıkar; bu, kuantum fiziğinin en temel gizemlerinden biridir.",
+    about3: "Dene: dalga boyunu uzatırsan çizgiler birbirinden uzaklaşır, yarıkları birbirinden uzaklaştırırsan çizgiler sıklaşır. Aralık yaklaşık Δy ≈ λL/d formülüne uyar. “Çanak anten” deneyinde eğri duvar, odağındaki kaynaktan çıkan dalgaları düz bir demete çevirir: uydu çanağının tersten çalışması gibi."
+  }
+};
+
+// =====================================================================
+// 2) AYARLAR
+// =====================================================================
+const CONTROLS = [
+  { key: "lambda", min: 8,  max: 40, step: 1, value: 16, unit: "", dec: 0 },
+  { key: "sep",    min: 10, max: 70, step: 1, value: 30, unit: "", dec: 0, rebuild: true },
+  { key: "width",  min: 2,  max: 20, step: 1, value: 5,  unit: "", dec: 0, rebuild: true },
+  { key: "speed",  min: 1,  max: 6,  step: 1, value: 3,  unit: "×", dec: 0 },
+];
+
+// Fizik sabitleri. Izgara: her hücre bir su noktası.
+const GX = 240;           // Yatay hücre sayısı (dikey sayı ekran oranına göre)
+const C = 0.5;            // Dalga hızı: adım başına 0,5 hücre
+const C2 = C * C;         // Sayısal kararlılık için C² ≤ 0,5 olmalı
+const SPONGE = 30;        // Kenarlarda dalgaları yutan "sünger" bölge (yansıma olmasın)
+const GAMMA_MAX = 0.5;    // Süngerin en dış kenardaki sürtünmesi
+const MAX_SOURCES = 8;
+
+// =====================================================================
+// 3) DURUM
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+let GY = 0, N = 0;
+let u, up, un, inten, wall, dA, dB; // alanlar (dA, dB: sünger katsayıları)
+let sources = [];                    // titreşen nokta kaynaklar {x, y}
+let plane = false;                   // soldan düz (paralel) dalga kaynağı
+let PX = SPONGE + 2;                 // düz kaynağın sütunu
+let steps = 0, running = true, mode = "wave", tool = "drop", preset = "two";
+
+const inputs = {};
+const P = () => Object.fromEntries(CONTROLS.map((c) => [c.key, parseFloat(inputs[c.key].value)]));
+
+function allocate() {
+  N = GX * GY;
+  u = new Float32Array(N); up = new Float32Array(N); un = new Float32Array(N);
+  inten = new Float32Array(N); wall = new Uint8Array(N);
+  dA = new Float32Array(N); dB = new Float32Array(N);
+  // Sünger: kenara yaklaştıkça sürtünme yavaşça artar (ani artış yansıma yapardı).
+  // Sürtünmeli dalga denklemi: u_tt + γ·u_t = c²·∇²u
+  for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
+    const d = Math.min(x, y, GX - 1 - x, GY - 1 - y);
+    const s = d < SPONGE ? (SPONGE - d) / SPONGE : 0;
+    const g = GAMMA_MAX * s * s;
+    dA[y * GX + x] = 1 / (1 + g / 2);
+    dB[y * GX + x] = 1 - g / 2;
+  }
+}
+function calm() { u.fill(0); up.fill(0); un.fill(0); inten.fill(0); steps = 0; }
+
+// =====================================================================
+// 4) FİZİK: 2 boyutlu dalga denklemi (sonlu farklar)
+//    yeni = 2·şimdi − önceki + c²·(komşuların toplamı − 4·şimdi)
+// =====================================================================
+function step(p) {
+  for (let y = 1; y < GY - 1; y++) {
+    let i = y * GX + 1;
+    for (let x = 1; x < GX - 1; x++, i++) {
+      if (wall[i]) { un[i] = 0; continue; }
+      const lap = u[i - 1] + u[i + 1] + u[i - GX] + u[i + GX] - 4 * u[i];
+      un[i] = (2 * u[i] - dB[i] * up[i] + C2 * lap) * dA[i];
+    }
+  }
+  [up, u, un] = [u, un, up];
+  steps++;
+
+  // Kaynaklar: belirli bir frekansta yukarı aşağı titreşen noktalar
+  const omega = (2 * Math.PI * C) / p.lambda;           // dalga boyu = 2πc/ω
+  const ramp = Math.min(1, steps / 60);                 // yumuşak başlangıç
+  const s = Math.sin(omega * steps) * ramp;
+  for (const src of sources) u[src.y * GX + src.x] = s;
+  // Düz kaynak "yumuşak": değeri ezmek yerine üstüne ekler. Böylece geri dönen
+  // dalgalar kaynağın içinden geçip süngerde kaybolur, ayna gibi yansımaz.
+  // Genlik 1 olsun diye ekleme miktarı: ayrık denklemden A = q / (2C²·sin k),
+  // k ise ayrık dağılım bağıntısından: sin(ω/2) = C·sin(k/2)
+  if (plane) {
+    const k = 2 * Math.asin(Math.min(1, Math.sin(omega / 2) / C));
+    const q = s * 2 * C2 * Math.sin(k);
+    for (let y = 0; y < GY; y++) { const i = y * GX + PX; if (!wall[i]) u[i] += q; }
+  }
+
+  // Parlaklık = zamanla ortalanmış enerji (u²)
+  for (let i = 0; i < N; i++) inten[i] = inten[i] * 0.99 + u[i] * u[i] * 0.01;
+}
+
+// Damla: suya atılan taş gibi tek seferlik bir tümsek
+function drop(cx, cy) {
+  for (let y = cy - 6; y <= cy + 6; y++) for (let x = cx - 6; x <= cx + 6; x++) {
+    if (x < 1 || y < 1 || x >= GX - 1 || y >= GY - 1) continue;
+    const r2 = (x - cx) ** 2 + (y - cy) ** 2;
+    const v = 1.6 * Math.exp(-r2 / 5);
+    u[y * GX + x] += v; up[y * GX + x] += v;
+  }
+}
+
+// =====================================================================
+// 5) DENEYLER (hazır düzenekler)
+// =====================================================================
+function paintWallRect(x0, y0, x1, y1) {
+  for (let y = Math.max(0, y0); y <= Math.min(GY - 1, y1); y++)
+    for (let x = Math.max(0, x0); x <= Math.min(GX - 1, x1); x++) wall[y * GX + x] = 1;
+}
+function slitWall(wx, gaps) {           // gaps: [[merkez, genişlik], ...]
+  paintWallRect(wx, 0, wx + 1, GY - 1);
+  for (const [c, w] of gaps) {
+    const y0 = Math.round(c - w / 2);
+    for (let y = y0; y < y0 + w; y++) for (let x = wx; x <= wx + 1; x++) if (y >= 0 && y < GY) wall[y * GX + x] = 0;
+  }
+}
+
+const PRESETS = {
+  one: () => { sources.push({ x: Math.round(GX * 0.5), y: Math.round(GY * 0.5) }); },
+  two: (p) => {
+    const x = Math.round(GX * 0.3), cy = GY / 2;
+    sources.push({ x, y: Math.round(cy - p.sep / 2) }, { x, y: Math.round(cy + p.sep / 2) });
+  },
+  double: (p) => {
+    plane = true;
+    slitWall(Math.round(GX * 0.32), [[GY / 2 - p.sep / 2, p.width], [GY / 2 + p.sep / 2, p.width]]);
+  },
+  single: (p) => {
+    plane = true;
+    slitWall(Math.round(GX * 0.32), [[GY / 2, p.width * 2]]);
+  },
+  dish: () => {
+    // Parabol ayna: x = xv − (y−yc)²/(4f), odak (xv − f, yc)
+    const xv = Math.round(GX * 0.82), yc = GY / 2, f = Math.round(GX * 0.12);
+    for (let y = 0; y < GY; y++) {
+      const dy = y - yc;
+      if (Math.abs(dy) > GY * 0.4) continue;
+      const x = Math.round(xv - (dy * dy) / (4 * f));
+      paintWallRect(x, y, x + 1, y);
+    }
+    sources.push({ x: xv - f, y: Math.round(yc) });
+  },
+  empty: () => {},
+};
+
+function loadPreset(name) {
+  preset = name;
+  wall.fill(0); sources = []; plane = false;
+  PRESETS[name](P());
+  calm();
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
+  setMode(name === "double" || name === "single" ? "int" : mode);
+}
+
+// =====================================================================
+// 6) ÇİZİM
+// =====================================================================
+const stage = $("#stage"), canvas = $("#main"), ctx = canvas.getContext("2d");
+const grid = document.createElement("canvas"), gctx = grid.getContext("2d");
+let W = 0, H = 0, img;
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+// Parlaklık renk skalası: koyu → mavi → camgöbeği → beyaz
+const STOPS = [[0, 5, 7, 13], [0.35, 30, 70, 200], [0.7, 90, 220, 255], [1, 255, 255, 255]];
+function ramp(v, out) {
+  for (let k = 1; k < STOPS.length; k++) {
+    if (v <= STOPS[k][0]) {
+      const a = STOPS[k - 1], b = STOPS[k], f = (v - a[0]) / (b[0] - a[0]);
+      out[0] = a[1] + (b[1] - a[1]) * f; out[1] = a[2] + (b[2] - a[2]) * f; out[2] = a[3] + (b[3] - a[3]) * f;
+      return;
+    }
+  }
+  out[0] = 255; out[1] = 255; out[2] = 255;
+}
+
+const tmp = [0, 0, 0];
+function render() {
+  const d = img.data;
+  for (let i = 0, j = 0; i < N; i++, j += 4) {
+    if (wall[i]) { d[j] = 190; d[j + 1] = 196; d[j + 2] = 210; d[j + 3] = 255; continue; }
+    if (mode === "wave") {
+      // Tepe = turuncu, çukur = mavi
+      const v = Math.tanh(u[i] * 2.2), a = Math.abs(v);
+      if (v > 0) { d[j] = 5 + 250 * a; d[j + 1] = 7 + 140 * a; d[j + 2] = 13 + 40 * a; }
+      else { d[j] = 5 + 60 * a; d[j + 1] = 7 + 150 * a; d[j + 2] = 13 + 242 * a; }
+    } else {
+      ramp(1 - Math.exp(-Math.sqrt(inten[i]) * 3.2), tmp);
+      d[j] = tmp[0]; d[j + 1] = tmp[1]; d[j + 2] = tmp[2];
+    }
+    d[j + 3] = 255;
+  }
+  gctx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(grid, 0, 0, W, H);
+
+  const sx = W / GX, sy = H / GY;
+  // Kaynaklar
+  ctx.fillStyle = "#ffffff";
+  for (const s of sources) { ctx.beginPath(); ctx.arc((s.x + 0.5) * sx, (s.y + 0.5) * sy, 4, 0, Math.PI * 2); ctx.fill(); }
+  if (plane) {
+    ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.setLineDash([4, 5]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo((PX + 0.5) * sx, 0); ctx.lineTo((PX + 0.5) * sx, H); ctx.stroke(); ctx.setLineDash([]);
+  }
+  // Parlaklık modunda sağda "ekran": o sütundaki parlaklık grafiği
+  if (mode === "int") drawScreen(sx, sy);
+}
+
+function drawScreen(sx, sy) {
+  const XS = GX - SPONGE - 6;
+  let max = 1e-9;
+  for (let y = SPONGE; y < GY - SPONGE; y++) max = Math.max(max, inten[y * GX + XS]);
+  const x0 = (XS + 0.5) * sx, span = W - x0 - 8;
+  ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0, H); ctx.stroke();
+  ctx.fillStyle = "rgba(5,7,13,.55)"; ctx.fillRect(x0 + 1, 0, W - x0, H);
+  ctx.strokeStyle = "#ffd36b"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let y = SPONGE; y < GY - SPONGE; y++) {
+    const px = x0 + (inten[y * GX + XS] / max) * span, py = (y + 0.5) * sy;
+    y === SPONGE ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.fillStyle = "#c3c9d6"; ctx.font = "12px system-ui, sans-serif";
+  ctx.fillText(t("screen"), x0 + 6, H - 10);
+}
+
+// =====================================================================
+// 7) ANA DÖNGÜ
+// =====================================================================
+function frame() {
+  const p = P();
+  if (running) for (let k = 0; k < p.speed; k++) step(p);
+  render();
+  $("#info").textContent = `${t("time")}: ${(steps / 60).toFixed(1)} s`;
+  requestAnimationFrame(frame);
+}
+
+// =====================================================================
+// 8) ETKİLEŞİM
+// =====================================================================
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
+}
+function setTool(tl) {
+  tool = tl;
+  document.querySelectorAll("#tools button").forEach((b) => b.classList.toggle("on", b.dataset.tool === tl));
+  $("#hint").textContent = t("hint_" + tl);
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  $("#play").textContent = running ? t("pause") : t("play");
+  $("#hint").textContent = t("hint_" + tool);
+  document.title = t("title");
+}
+
+// Ayar kaydırıcıları
+for (const c of CONTROLS) {
+  const row = document.createElement("label");
+  row.className = "row";
+  row.innerHTML = `<span data-i18n="${c.key}"></span><output></output>
+    <input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;
+  const input = row.querySelector("input"), out = row.querySelector("output");
+  const v = parseFloat(url.get(c.key));
+  input.value = Number.isFinite(v) ? Math.min(c.max, Math.max(c.min, v)) : c.value;
+  const show = () => (out.textContent = Number(input.value).toFixed(c.dec) + c.unit);
+  show();
+  input.addEventListener("input", () => {
+    show();
+    if (c.rebuild && ["two", "double", "single"].includes(preset)) loadPreset(preset);
+    if (c.key === "lambda") inten.fill(0);
+  });
+  inputs[c.key] = input;
+  $("#controls").appendChild(row);
+}
+
+// Deney düğmeleri
+for (const key of Object.keys(PRESETS)) {
+  const b = document.createElement("button");
+  b.dataset.p = key; b.dataset.i18n = "p_" + key;
+  b.onclick = () => loadPreset(key);
+  $("#presets").appendChild(b);
+}
+document.querySelectorAll("#modes button").forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
+document.querySelectorAll("#tools button").forEach((b) => (b.onclick = () => setTool(b.dataset.tool)));
+$("#play").onclick = () => { running = !running; applyLang(); };
+$("#calm").onclick = calm;
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+
+// Fare / parmak
+const cellOf = (e) => {
+  const r = canvas.getBoundingClientRect();
+  return [Math.floor(((e.clientX - r.left) / r.width) * GX), Math.floor(((e.clientY - r.top) / r.height) * GY)];
+};
+function brush(cx, cy, rad, fn) {
+  for (let y = cy - rad; y <= cy + rad; y++) for (let x = cx - rad; x <= cx + rad; x++)
+    if (x >= 0 && y >= 0 && x < GX && y < GY && (x - cx) ** 2 + (y - cy) ** 2 <= rad * rad) fn(y * GX + x);
+}
+function paintAt(cx, cy) {
+  if (tool === "wall") brush(cx, cy, 1, (i) => { wall[i] = 1; u[i] = up[i] = 0; });
+  if (tool === "erase") {
+    brush(cx, cy, 3, (i) => (wall[i] = 0));
+    sources = sources.filter((s) => (s.x - cx) ** 2 + (s.y - cy) ** 2 > 16);
+    if (plane && Math.abs(cx - PX) <= 3) plane = false;
+  }
+}
+let painting = null;
+canvas.addEventListener("pointerdown", (e) => {
+  const [x, y] = cellOf(e);
+  if (tool === "drop") drop(x, y);
+  else if (tool === "source") {
+    if (sources.length < MAX_SOURCES && x > 0 && y > 0 && x < GX - 1 && y < GY - 1 && !wall[y * GX + x]) sources.push({ x, y });
+  } else {
+    painting = [x, y]; paintAt(x, y);
+    canvas.setPointerCapture(e.pointerId);
+  }
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (!painting) return;
+  const [x, y] = cellOf(e), [px, py] = painting;
+  const n = Math.max(Math.abs(x - px), Math.abs(y - py), 1);
+  for (let k = 1; k <= n; k++) paintAt(Math.round(px + ((x - px) * k) / n), Math.round(py + ((y - py) * k) / n));
+  painting = [x, y];
+});
+const stopPaint = () => (painting = null);
+canvas.addEventListener("pointerup", stopPaint);
+canvas.addEventListener("pointercancel", stopPaint);
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); $("#play").click(); }
+});
+
+// =====================================================================
+// 9) PAYLAŞIM: düzenek (duvarlar + kaynaklar + ayarlar) linke yazılır
+// =====================================================================
+function encodeWalls() {
+  const runs = [];
+  for (let i = 0; i < N; ) {
+    if (!wall[i]) { i++; continue; }
+    const s = i; while (i < N && wall[i]) i++;
+    runs.push(s.toString(36) + "." + (i - s).toString(36));
+  }
+  return runs.join("-");
+}
+function decodeWalls(str, sgx, sgy) {
+  const src = new Uint8Array(sgx * sgy);
+  for (const r of str.split("-").filter(Boolean)) {
+    const [s, l] = r.split(".").map((v) => parseInt(v, 36));
+    for (let k = 0; k < l && s + k < src.length; k++) src[s + k] = 1;
+  }
+  // Farklı ekran oranına uyarlamak için yeniden örnekle
+  for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++)
+    wall[y * GX + x] = src[Math.floor((y * sgy) / GY) * sgx + Math.floor((x * sgx) / GX)];
+}
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  for (const c of CONTROLS) q.set(c.key, inputs[c.key].value);
+  q.set("g", `${GX}x${GY}`);
+  q.set("w", encodeWalls());
+  q.set("s", sources.map((s) => `${(s.x / GX).toFixed(3)},${(s.y / GY).toFixed(3)}`).join(";"));
+  if (plane) q.set("pl", "1");
+  q.set("m", mode); q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+
+function loadFromUrl() {
+  if (!url.has("w") && !url.has("s")) return false;
+  const [sgx, sgy] = (url.get("g") || "").split("x").map(Number);
+  if (url.get("w") && sgx > 0 && sgy > 0 && sgx * sgy < 1e6) decodeWalls(url.get("w"), sgx, sgy);
+  sources = (url.get("s") || "").split(";").filter(Boolean).slice(0, MAX_SOURCES).map((s) => {
+    const [fx, fy] = s.split(",").map(Number);
+    return { x: Math.min(GX - 2, Math.max(1, Math.round(fx * GX))), y: Math.min(GY - 2, Math.max(1, Math.round(fy * GY))) };
+  }).filter((s) => Number.isFinite(s.x) && Number.isFinite(s.y));
+  plane = url.get("pl") === "1";
+  preset = null;
+  setMode(url.get("m") === "int" ? "int" : "wave");
+  return true;
+}
+
+// =====================================================================
+// 10) BAŞLAT
+// =====================================================================
+window.addEventListener("resize", resize);
+resize();
+GY = Math.max(80, Math.min(400, Math.round((GX * H) / Math.max(W, 1))));
+grid.width = GX; grid.height = GY;
+img = gctx.createImageData(GX, GY);
+allocate();
+applyLang();
+setTool("drop");
+setMode("wave");
+if (!loadFromUrl()) loadPreset(PRESETS[url.get("p")] ? url.get("p") : "two");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

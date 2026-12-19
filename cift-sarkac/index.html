@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Pendulum — Chaos Playground</title>
+<style>
+  /* ---------- Renkler ve genel görünüm ---------- */
+  :root {
+    --bg: #0b0f17;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #main { touch-action: none; }
+  .hud {
+    position: absolute; top: 12px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted); pointer-events: none;
+  }
+  .panel {
+    width: 330px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .presets button { padding: 5px 9px; font-size: 13px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Telefon: sahne üstte, panel altta */
+  @media (max-width: 800px) {
+    .hud { flex-direction: column; gap: 3px; font-size: 12px; }
+    .hud > :last-child { opacity: .8; }
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 62vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Double Pendulum: two rods, one hinge. Watch tiny differences grow into completely different futures. A free interactive chaos simulation.">
+<meta property="og:description" content="Double Pendulum: two rods, one hinge. Watch tiny differences grow into completely different futures. A free interactive chaos simulation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="trail"></canvas>
+    <canvas id="main"></canvas>
+    <div class="hud">
+      <span id="time"></span>
+      <span data-i18n="hint"></span>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="play" class="primary"></button>
+      <button id="reset" data-i18n="reset"></button>
+      <button id="trailBtn" class="on" data-i18n="trail"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="setup"></div>
+    <div id="controls-setup"></div>
+
+    <div class="section" data-i18n="physics"></div>
+    <div class="presets">
+      <button data-g="9.81" data-i18n="earth"></button>
+      <button data-g="1.62" data-i18n="moon"></button>
+      <button data-g="3.71" data-i18n="mars"></button>
+      <button data-g="24.79" data-i18n="jupiter"></button>
+    </div>
+    <div id="controls-physics"></div>
+
+    <div class="section" data-i18n="about_h"></div>
+    <p class="about" data-i18n="about"></p>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER (iki dil). Yeni bir dil eklemek için buraya bir blok daha ekle.
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations",    title: "Double Pendulum",
+    tagline: "Two rods, one hinge — and pure chaos.",
+    play: "Play", pause: "Pause", reset: "Reset", trail: "Trail", share: "Share",
+    copied: "Link copied!", copy_manual: "Copy this link:",
+    setup: "Start", physics: "Physics",
+    count: "Pendulums", theta1: "Upper angle", theta2: "Lower angle",
+    L1: "Upper rod", L2: "Lower rod", m1: "Upper mass", m2: "Lower mass",
+    g: "Gravity", damping: "Friction", speed: "Speed",
+    earth: "Earth", moon: "Moon", mars: "Mars", jupiter: "Jupiter",
+    hint: "Drag the bobs to set a start", time: "Time",
+    about_h: "What am I looking at?",
+    about: "Start several pendulums only 0.001 radians apart. For a few seconds they move as one — then they split onto completely different paths. This extreme sensitivity to starting conditions is called chaos: the rules are simple and exact, yet long-term prediction is practically impossible. Try it with 20 or more pendulums."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar",    title: "Çift Sarkaç",
+    tagline: "İki çubuk, bir menteşe — ve saf kaos.",
+    play: "Oynat", pause: "Duraklat", reset: "Sıfırla", trail: "İz", share: "Paylaş",
+    copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    setup: "Başlangıç", physics: "Fizik",
+    count: "Sarkaç sayısı", theta1: "Üst açı", theta2: "Alt açı",
+    L1: "Üst çubuk", L2: "Alt çubuk", m1: "Üst kütle", m2: "Alt kütle",
+    g: "Yerçekimi", damping: "Sürtünme", speed: "Hız",
+    earth: "Dünya", moon: "Ay", mars: "Mars", jupiter: "Jüpiter",
+    hint: "Başlangıcı ayarlamak için topları sürükle", time: "Zaman",
+    about_h: "Ne görüyorum?",
+    about: "Birkaç sarkacı aralarında yalnızca 0,001 radyan fark olacak şekilde başlat. Birkaç saniye tek bir sarkaç gibi hareket ederler, sonra bambaşka yollara ayrılırlar. Başlangıç koşullarına bu aşırı hassasiyete kaos denir: kurallar basit ve kesindir, ama uzun vadede ne olacağını tahmin etmek pratikte imkânsızdır. 20 veya daha fazla sarkaçla dene."
+  }
+};
+
+// =====================================================================
+// 2) AYAR KAYDIRICILARI. Her satır bir kaydırıcı üretir.
+//    restart: değişince simülasyon baştan başlar.
+// =====================================================================
+const CONTROLS = [
+  { key: "count",   group: "setup",   min: 1,    max: 50,  step: 1,    value: 1,    unit: "",     dec: 0, restart: true },
+  { key: "theta1",  group: "setup",   min: -180, max: 180, step: 1,    value: 120,  unit: "°",    dec: 0, restart: true },
+  { key: "theta2",  group: "setup",   min: -180, max: 180, step: 1,    value: -10,  unit: "°",    dec: 0, restart: true },
+  { key: "L1",      group: "physics", min: 0.5,  max: 2,   step: 0.05, value: 1,    unit: " m",   dec: 2, clearTrail: true },
+  { key: "L2",      group: "physics", min: 0.5,  max: 2,   step: 0.05, value: 1,    unit: " m",   dec: 2, clearTrail: true },
+  { key: "m1",      group: "physics", min: 0.5,  max: 5,   step: 0.1,  value: 1,    unit: " kg",  dec: 1 },
+  { key: "m2",      group: "physics", min: 0.5,  max: 5,   step: 0.1,  value: 1,    unit: " kg",  dec: 1 },
+  { key: "g",       group: "physics", min: 0,    max: 25,  step: 0.01, value: 9.81, unit: " m/s²", dec: 2 },
+  { key: "damping", group: "physics", min: 0,    max: 0.5, step: 0.01, value: 0,    unit: "",     dec: 2 },
+  { key: "speed",   group: "physics", min: 0.1,  max: 3,   step: 0.1,  value: 1,    unit: "×",    dec: 1 },
+];
+
+const EPS = 0.001;          // Sarkaçlar arasındaki başlangıç farkı (radyan)
+const H_STEP = 1 / 600;     // Fizik adımı (saniye). Küçük = daha hassas.
+
+// =====================================================================
+// 3) DİL ve URL'den ayar okuma (paylaşılan linkler böyle açılır)
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  document.title = t("title") + " — Chaos Playground";
+  updatePlayLabel();
+}
+
+// Kaydırıcıları oluştur
+const inputs = {};
+for (const c of CONTROLS) {
+  const row = document.createElement("label");
+  row.className = "row";
+  row.innerHTML = `<span data-i18n="${c.key}"></span><output></output>
+    <input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;
+  const input = row.querySelector("input");
+  const out = row.querySelector("output");
+  const fromUrl = parseFloat(url.get(c.key));
+  input.value = Number.isFinite(fromUrl) ? Math.min(c.max, Math.max(c.min, fromUrl)) : c.value;
+  const show = () => (out.textContent = Number(input.value).toFixed(c.dec) + c.unit);
+  show();
+  input.addEventListener("input", () => {
+    show();
+    if (c.restart) reset();
+    if (c.clearTrail) clearTrail();
+  });
+  input.show = show;
+  inputs[c.key] = input;
+  $("#controls-" + c.group).appendChild(row);
+}
+
+function params() {
+  const p = {};
+  for (const c of CONTROLS) p[c.key] = parseFloat(inputs[c.key].value);
+  return p;
+}
+
+// =====================================================================
+// 4) FİZİK: Çift sarkacın hareket denklemleri (Lagrange mekaniğinden)
+//    t1, t2 = açılar (dikeyden), w1, w2 = açısal hızlar
+// =====================================================================
+function deriv(t1, t2, w1, w2, p) {
+  const { m1, m2, L1, L2, g, damping } = p;
+  const d = t1 - t2;
+  const den = 2 * m1 + m2 - m2 * Math.cos(2 * d);
+  const a1 =
+    (-g * (2 * m1 + m2) * Math.sin(t1)
+      - m2 * g * Math.sin(t1 - 2 * t2)
+      - 2 * Math.sin(d) * m2 * (w2 * w2 * L2 + w1 * w1 * L1 * Math.cos(d)))
+    / (L1 * den) - damping * w1;
+  const a2 =
+    (2 * Math.sin(d) *
+      (w1 * w1 * L1 * (m1 + m2) + g * (m1 + m2) * Math.cos(t1) + w2 * w2 * L2 * m2 * Math.cos(d)))
+    / (L2 * den) - damping * w2;
+  return [w1, w2, a1, a2];
+}
+
+// Runge-Kutta 4: denklemleri küçük zaman adımlarıyla hassas şekilde ilerletir
+function step(s, p, h) {
+  const k1 = deriv(s.t1, s.t2, s.w1, s.w2, p);
+  const k2 = deriv(s.t1 + h / 2 * k1[0], s.t2 + h / 2 * k1[1], s.w1 + h / 2 * k1[2], s.w2 + h / 2 * k1[3], p);
+  const k3 = deriv(s.t1 + h / 2 * k2[0], s.t2 + h / 2 * k2[1], s.w1 + h / 2 * k2[2], s.w2 + h / 2 * k2[3], p);
+  const k4 = deriv(s.t1 + h * k3[0], s.t2 + h * k3[1], s.w1 + h * k3[2], s.w2 + h * k3[3], p);
+  s.t1 += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+  s.t2 += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+  s.w1 += h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+  s.w2 += h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);
+}
+
+// =====================================================================
+// 5) ÇİZİM
+// =====================================================================
+const stage = $("#stage");
+const canvas = $("#main"), ctx = canvas.getContext("2d");
+const trail = $("#trail"), tctx = trail.getContext("2d");
+let W = 0, H = 0;
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  for (const [c, cx] of [[canvas, ctx], [trail, tctx]]) {
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  clearTrail();
+}
+
+const origin = () => ({ x: W / 2, y: H * 0.45 });
+const scaleFor = (p) => (Math.min(W, H) * 0.44) / (p.L1 + p.L2);
+
+function geom(s, p) {
+  const o = origin(), sc = scaleFor(p);
+  const x1 = o.x + p.L1 * sc * Math.sin(s.t1);
+  const y1 = o.y + p.L1 * sc * Math.cos(s.t1);
+  const x2 = x1 + p.L2 * sc * Math.sin(s.t2);
+  const y2 = y1 + p.L2 * sc * Math.cos(s.t2);
+  return { x1, y1, x2, y2 };
+}
+
+const colorOf = (i, n) => `hsl(${n === 1 ? 215 : Math.round((i / n) * 300)}, 90%, 62%)`;
+
+function clearTrail() {
+  tctx.clearRect(0, 0, W, H);
+  for (const s of pends) s.px = null;
+}
+
+function draw(p) {
+  ctx.clearRect(0, 0, W, H);
+  const o = origin();
+  const n = pends.length;
+  const r1 = 4 + 3 * Math.sqrt(p.m1), r2 = 4 + 3 * Math.sqrt(p.m2);
+  ctx.lineWidth = 2;
+  for (let i = n - 1; i >= 0; i--) {
+    const g = geom(pends[i], p);
+    const col = colorOf(i, n);
+    ctx.globalAlpha = n > 1 ? 0.75 : 1;
+    ctx.strokeStyle = n > 1 ? col : "#c9d1e3";
+    ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(g.x1, g.y1); ctx.lineTo(g.x2, g.y2); ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(g.x1, g.y1, r1, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(g.x2, g.y2, r2, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = "#e6e9ef";
+  ctx.beginPath(); ctx.arc(o.x, o.y, 4, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawTrail(p) {
+  // Eski izleri yavaşça sil
+  tctx.globalCompositeOperation = "destination-out";
+  tctx.fillStyle = "rgba(0,0,0,0.012)";
+  tctx.fillRect(0, 0, W, H);
+  tctx.globalCompositeOperation = "source-over";
+  tctx.lineWidth = 1.5;
+  const n = pends.length;
+  pends.forEach((s, i) => {
+    const g = geom(s, p);
+    if (s.px !== null) {
+      tctx.strokeStyle = colorOf(i, n);
+      tctx.beginPath(); tctx.moveTo(s.px, s.py); tctx.lineTo(g.x2, g.y2); tctx.stroke();
+    }
+    s.px = g.x2; s.py = g.y2;
+  });
+}
+
+// =====================================================================
+// 6) SİMÜLASYON DURUMU ve ANA DÖNGÜ
+// =====================================================================
+let pends = [];
+let running = true, showTrail = true, dragging = null, simTime = 0;
+const rad = (d) => (d * Math.PI) / 180;
+
+function setStart(t1, t2) {
+  const n = parseInt(inputs.count.value, 10);
+  pends = [];
+  for (let i = 0; i < n; i++) pends.push({ t1: t1 + i * EPS, t2, w1: 0, w2: 0, px: null, py: null });
+  simTime = 0;
+  clearTrail();
+}
+function reset() { setStart(rad(+inputs.theta1.value), rad(+inputs.theta2.value)); }
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  const p = params();
+  if (running && !dragging && dt > 0) {
+    const total = dt * p.speed;
+    const n = Math.max(1, Math.ceil(total / H_STEP));
+    const h = total / n;
+    for (let k = 0; k < n; k++) for (const s of pends) step(s, p, h);
+    simTime += total;
+    if (showTrail) drawTrail(p);
+  }
+  draw(p);
+  $("#time").textContent = `${t("time")}: ${simTime.toFixed(1)} s`;
+  requestAnimationFrame(frame);
+}
+
+// =====================================================================
+// 7) ETKİLEŞİM: butonlar, sürükleme, klavye, paylaşım
+// =====================================================================
+function updatePlayLabel() { $("#play").textContent = running ? t("pause") : t("play"); }
+$("#play").onclick = () => { running = !running; updatePlayLabel(); };
+$("#reset").onclick = reset;
+$("#trailBtn").onclick = (e) => {
+  showTrail = !showTrail;
+  e.currentTarget.classList.toggle("on", showTrail);
+  clearTrail();
+};
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+document.querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => {
+  inputs.g.value = b.dataset.g; inputs.g.show();
+}));
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  for (const c of CONTROLS) q.set(c.key, inputs[c.key].value);
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  history.replaceState(null, "", "?" + q.toString());
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+
+// Topları fareyle / parmakla sürükleyerek başlangıç konumu ayarla
+const pt = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 26;
+
+canvas.addEventListener("pointerdown", (e) => {
+  const m = pt(e), g = geom(pends[0], params());
+  if (near(m, { x: g.x2, y: g.y2 })) dragging = "b2";
+  else if (near(m, { x: g.x1, y: g.y1 })) dragging = "b1";
+  if (dragging) { canvas.setPointerCapture(e.pointerId); e.preventDefault(); }
+});
+canvas.addEventListener("pointermove", (e) => {
+  const m = pt(e), p = params(), g = geom(pends[0], p);
+  if (!dragging) {
+    canvas.style.cursor = near(m, { x: g.x2, y: g.y2 }) || near(m, { x: g.x1, y: g.y1 }) ? "grab" : "default";
+    return;
+  }
+  canvas.style.cursor = "grabbing";
+  let t1 = pends[0].t1, t2 = pends[0].t2;
+  if (dragging === "b1") { const o = origin(); t1 = Math.atan2(m.x - o.x, m.y - o.y); }
+  else t2 = Math.atan2(m.x - g.x1, m.y - g.y1);
+  inputs.theta1.value = Math.round((t1 * 180) / Math.PI); inputs.theta1.show();
+  inputs.theta2.value = Math.round((t2 * 180) / Math.PI); inputs.theta2.show();
+  setStart(t1, t2);
+});
+const endDrag = () => { if (dragging) { dragging = null; simTime = 0; canvas.style.cursor = "grab"; } };
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); $("#play").click(); }
+  if (e.key === "r" || e.key === "R") reset();
+});
+
+// =====================================================================
+// 8) BAŞLAT
+// =====================================================================
+window.addEventListener("resize", resize);
+applyLang();
+reset();
+resize();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

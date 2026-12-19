@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas Box — Molecules in Motion</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  .panel {
+    width: 340px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .chips button { padding: 6px 10px; font-size: 13px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .stat { background: #0d1320; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font-size: 18px; font-variant-numeric: tabular-nums; }
+  #chart { width: 100%; height: 150px; display: block; background: #0d1320; border: 1px solid var(--border); border-radius: 8px; }
+  .legend { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 58vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Gas Box: watch temperature and pressure emerge from hundreds of colliding molecules. Free interactive thermodynamics simulation.">
+<meta property="og:description" content="Gas Box: watch temperature and pressure emerge from hundreds of colliding molecules. Free interactive thermodynamics simulation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage"><canvas id="main"></canvas></div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="play" class="primary"></button>
+      <button id="restart" data-i18n="restart"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="measure"></div>
+    <div class="stats">
+      <div class="stat"><div class="k" data-i18n="s_T"></div><div class="v" id="sT">–</div></div>
+      <div class="stat"><div class="k" data-i18n="s_P"></div><div class="v" id="sP">–</div></div>
+      <div class="stat"><div class="k" data-i18n="s_ideal"></div><div class="v" id="sI">–</div></div>
+      <div class="stat"><div class="k" data-i18n="s_N"></div><div class="v" id="sN">–</div></div>
+      <div class="stat" id="sideStats" hidden style="grid-column:1/-1"><div class="k" data-i18n="s_sides"></div><div class="v" id="sS">–</div></div>
+    </div>
+    <canvas id="chart"></canvas>
+    <p class="legend" id="legend"></p>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="controls"></div>
+    <div class="chips">
+      <button id="bathBtn" data-i18n="bath"></button>
+      <button id="gravBtn" data-i18n="gravity"></button>
+      <button id="divBtn"></button>
+    </div>
+    <div id="controls"></div>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations",    title: "Gas Box",
+    tagline: "Hundreds of molecules bouncing around — and out comes temperature, pressure and the arrow of time.",
+    play: "Play", pause: "Pause", restart: "Restart", share: "Share",
+    copied: "Link copied!", copy_manual: "Copy this link:",
+    measure: "Measurements", s_T: "Temperature", s_P: "Pressure", s_ideal: "PV / NkT (ideal = 1)", s_N: "Molecules",
+    s_sides: "Left side / right side temperature",
+    experiments: "Experiments", controls: "Controls",
+    p_gas: "Gas", p_mix: "Two gases mixing", p_hotcold: "Hot meets cold", p_brown: "Brownian motion", p_atmos: "Atmosphere",
+    bath: "Heater (bottom wall)", gravity: "Gravity", div_on: "Remove divider", div_off: "Add divider",
+    N: "Number of molecules", T: "Heater / start temperature", vol: "Volume (piston)", speed: "Speed",
+    legend_speed: "Bars: measured speeds · Line: Maxwell–Boltzmann prediction",
+    legend_height: "Bars: molecules at each height · Line: barometric formula",
+    about_h: "What's going on?",
+    about1: "Temperature is nothing more than how fast the molecules move on average; the colours show each molecule's speed, from slow blue to fast red. Even at a fixed temperature the speeds are spread out in a very specific way, the Maxwell–Boltzmann distribution shown in the chart.",
+    about2: "Pressure is the push of countless tiny collisions with the walls. Double the molecules or the temperature and the pressure doubles: PV = NkT. Push the piston in quickly and the gas heats up, just like a bicycle pump; pull it out and the gas cools. The measured value sits slightly above 1 because real molecules take up space (van der Waals).",
+    about3: "In 1827 Robert Brown saw pollen grains jiggling in water. In 1905 Einstein explained it: invisible molecules keep kicking the grain from random sides, and Jean Perrin's measurements soon after convinced the world that atoms are real. And once two gases mix, you can wait forever: they never unmix by themselves. That is entropy, and the arrow of time."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar",    title: "Gaz Kutusu",
+    tagline: "Yüzlerce zıplayan molekül — ve onlardan doğan sıcaklık, basınç ve zamanın yönü.",
+    play: "Oynat", pause: "Duraklat", restart: "Baştan", share: "Paylaş",
+    copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    measure: "Ölçümler", s_T: "Sıcaklık", s_P: "Basınç", s_ideal: "PV / NkT (ideal = 1)", s_N: "Molekül",
+    s_sides: "Sol taraf / sağ taraf sıcaklığı",
+    experiments: "Deneyler", controls: "Kontroller",
+    p_gas: "Gaz", p_mix: "İki gazın karışması", p_hotcold: "Sıcak ve soğuk", p_brown: "Brown hareketi", p_atmos: "Atmosfer",
+    bath: "Isıtıcı (alt duvar)", gravity: "Yerçekimi", div_on: "Bölmeyi kaldır", div_off: "Bölme ekle",
+    N: "Molekül sayısı", T: "Isıtıcı / başlangıç sıcaklığı", vol: "Hacim (piston)", speed: "Hız",
+    legend_speed: "Çubuklar: ölçülen hızlar · Çizgi: Maxwell–Boltzmann tahmini",
+    legend_height: "Çubuklar: her yükseklikteki molekül sayısı · Çizgi: barometrik formül",
+    about_h: "Ne oluyor?",
+    about1: "Sıcaklık, moleküllerin ortalama ne kadar hızlı hareket ettiğinden başka bir şey değildir; renkler her molekülün hızını gösterir: yavaşlar mavi, hızlılar kırmızı. Sıcaklık sabitken bile hızlar çok belirli bir şekilde dağılır: grafikteki Maxwell–Boltzmann dağılımı.",
+    about2: "Basınç, duvarlara çarpan sayısız küçük çarpışmanın itmesidir. Molekül sayısını ya da sıcaklığı iki katına çıkarırsan basınç da iki katına çıkar: PV = NkT. Pistonu hızla içeri itersen gaz ısınır, tıpkı bisiklet pompası gibi; dışarı çekersen soğur. Ölçülen değer 1'in biraz üstündedir, çünkü gerçek moleküller yer kaplar (van der Waals).",
+    about3: "1827'de Robert Brown sudaki polen tanelerinin titrediğini gördü. 1905'te Einstein açıkladı: görünmez moleküller taneyi rastgele yönlerden tekmeliyordu. Kısa süre sonra Jean Perrin'in ölçümleri dünyayı atomların gerçek olduğuna ikna etti. Ve iki gaz bir kez karışınca sonsuza kadar bekleyebilirsin, kendi kendilerine asla ayrışmazlar. İşte entropi ve zamanın yönü budur."
+  }
+};
+
+// =====================================================================
+// 2) AYARLAR ve SABİTLER
+// =====================================================================
+const CONTROLS = [
+  { key: "N",     min: 50,   max: 800, step: 10,   value: 300, unit: "",   dec: 0, rebuild: true },
+  { key: "T",     min: 50,   max: 900, step: 10,   value: 300, unit: " K", dec: 0 },
+  { key: "vol",   min: 0.3,  max: 1,   step: 0.01, value: 1,   unit: "",   dec: 0, pct: true },
+  { key: "speed", min: 0.2,  max: 2,   step: 0.1,  value: 1,   unit: "×",  dec: 1 },
+];
+const V0 = 150;                          // 300 K'de tipik hız ölçeği (piksel/s)
+const kT = (T) => (V0 * V0 * T) / 300;   // k·T, simülasyon birimlerinde (molekül kütlesi = 1)
+const R_SMALL = 4, R_BROWN = 3;
+const BIG = { r: 14, m: 40 };            // Brown parçacığı: 40 kat ağır
+const PISTON_MAX_V = 260;                // pistonun en yüksek hızı (piksel/s)
+const PISTON_K = 4;                      // hedefe yaklaşma hızı (1/s): kalan mesafe × 4
+const G_ATMOS = 130;                     // atmosfer deneyindeki yerçekimi (piksel/s²)
+const MARGIN = 14, DIV_W = 3;
+
+// =====================================================================
+// 3) DURUM
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+let parts = [];          // {x, y, vx, vy, r, m, s (tür), side, big}
+let preset = "gas", running = true;
+let bath = false, gravity = false, divider = false, dividerX = 0, colorBySpecies = false;
+let L = 0, TOP = 0, RMAX = 0, B = 0, xp = 0, vp = 0;   // kutu ve piston
+let bigTrail = [];
+const inputs = {};
+const P = () => Object.fromEntries(CONTROLS.map((c) => [c.key, parseFloat(inputs[c.key].value)]));
+
+function gauss() {
+  let u = 0, v = 0;
+  while (!u) u = Math.random();
+  while (!v) v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+// Belirli bir bölgeye, birbirine değmeyen moleküller yerleştir (hızlar Maxwell dağılımından)
+function spawn(n, r, x0, x1, Tval, species, m = 1) {
+  const s = Math.sqrt(kT(Tval) / m);
+  for (let k = 0, tries = 0; k < n && tries < n * 200; tries++) {
+    const x = x0 + r + Math.random() * (x1 - x0 - 2 * r);
+    const y = TOP + r + Math.random() * (B - TOP - 2 * r);
+    if (parts.some((p) => (p.x - x) ** 2 + (p.y - y) ** 2 < (p.r + r + 1) ** 2)) continue;
+    parts.push({ x, y, vx: s * gauss(), vy: s * gauss(), r, m, s: species, side: 0, big: false });
+    k++;
+  }
+}
+
+// =====================================================================
+// 4) DENEYLER
+// =====================================================================
+const PRESETS = {
+  gas: (p) => { spawn(p.N, R_SMALL, L, xp, p.T, 0); },
+  mix: (p) => {
+    setDivider(true);
+    spawn(p.N / 2, R_SMALL, L, dividerX - DIV_W, p.T, 0);
+    spawn(p.N / 2, R_SMALL, dividerX + DIV_W, xp, p.T, 1);
+    colorBySpecies = true;
+  },
+  hotcold: (p) => {
+    setDivider(true);
+    spawn(p.N / 2, R_SMALL, L, dividerX - DIV_W, 700, 0);
+    spawn(p.N / 2, R_SMALL, dividerX + DIV_W, xp, 80, 0);
+  },
+  brown: (p) => {
+    // Titreme net görünsün diye kalabalık bir gaz: parçacık sık sık itilsin
+    const n = Math.max(p.N, 750);
+    inputs.N.value = n; inputs.N.show();
+    const cx = (L + xp) / 2, cy = (TOP + B) / 2;
+    parts.push({ x: cx, y: cy, vx: 0, vy: 0, r: BIG.r, m: BIG.m, s: 2, side: 0, big: true });
+    spawn(n, R_BROWN, L, xp, p.T, 0);
+  },
+  atmos: (p) => { gravity = true; bath = true; spawn(p.N, R_SMALL, L, xp, p.T, 0); },
+};
+
+function setDivider(on) {
+  divider = on;
+  if (on) {
+    dividerX = (L + xp) / 2;
+    for (const p of parts) p.side = p.x < dividerX ? -1 : 1;
+  }
+  syncButtons();
+}
+
+function loadPreset(name) {
+  preset = name;
+  parts = []; bigTrail = [];
+  bath = false; gravity = false; divider = false; colorBySpecies = false;
+  inputs.vol.value = 1; inputs.vol.show();
+  xp = targetPiston(); vp = 0;
+  PRESETS[name](P());
+  resetStats();
+  syncButtons();
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
+}
+
+// =====================================================================
+// 5) FİZİK
+// =====================================================================
+// Çarpışmaları hızlı bulmak için ızgara: her molekül yalnızca komşu hücrelere bakar
+let cellSize = 10, gw = 1, gh = 1, head = new Int32Array(1), next = new Int32Array(1);
+
+function collidePair(a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, rr = a.r + b.r;
+  const d2 = dx * dx + dy * dy;
+  if (d2 >= rr * rr || d2 === 0) return;
+  const d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+  const rel = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;   // yaklaşma hızı
+  // Üst üste binmeyi kütleye göre paylaşarak düzelt
+  const over = rr - d, wa = b.m / (a.m + b.m), wb = a.m / (a.m + b.m);
+  a.x -= nx * over * wa; a.y -= ny * over * wa;
+  b.x += nx * over * wb; b.y += ny * over * wb;
+  if (rel <= 0) return;
+  // Esnek çarpışma: momentum ve enerji korunur
+  const J = (2 * a.m * b.m * rel) / (a.m + b.m);
+  a.vx -= (J / a.m) * nx; a.vy -= (J / a.m) * ny;
+  b.vx += (J / b.m) * nx; b.vy += (J / b.m) * ny;
+}
+
+let impulse = 0, statTime = 0;   // basınç ölçümü için duvarlara verilen itme
+
+function walls(p, h, kTbath) {
+  // Sol duvar
+  if (p.x < L + p.r) { p.x = 2 * (L + p.r) - p.x; if (p.vx < 0) { if (!p.big) impulse += -2 * p.m * p.vx; p.vx = -p.vx; } }
+  // Piston (hareketli sağ duvar): yansıma pistonun hızına göre. İçeri itilirse molekül hızlanır = gaz ısınır
+  if (p.x > xp - p.r) {
+    p.x = 2 * (xp - p.r) - p.x;
+    const rel = p.vx - vp;
+    if (rel > 0) { if (!p.big) impulse += 2 * p.m * rel; p.vx = 2 * vp - p.vx; }
+  }
+  // Üst duvar
+  if (p.y < TOP + p.r) { p.y = 2 * (TOP + p.r) - p.y; if (p.vy < 0) { if (!p.big) impulse += -2 * p.m * p.vy; p.vy = -p.vy; } }
+  // Alt duvar: ısıtıcı açıksa molekül duvarın sıcaklığında yeni bir hızla geri döner
+  if (p.y > B - p.r) {
+    p.y = 2 * (B - p.r) - p.y;
+    if (p.vy > 0) {
+      const vin = p.vy;
+      if (bath && !p.big) {
+        const s = Math.sqrt(kTbath / p.m);
+        p.vy = -s * Math.sqrt(-2 * Math.log(1 - Math.random()));   // duvardan çıkış akısı dağılımı
+        p.vx = s * gauss();
+      } else p.vy = -p.vy;
+      if (!p.big) impulse += p.m * (vin - p.vy);
+    }
+  }
+  // Bölme
+  if (divider) {
+    if (p.side < 0 && p.x > dividerX - DIV_W - p.r) { p.x = 2 * (dividerX - DIV_W - p.r) - p.x; if (p.vx > 0) p.vx = -p.vx; }
+    if (p.side > 0 && p.x < dividerX + DIV_W + p.r) { p.x = 2 * (dividerX + DIV_W + p.r) - p.x; if (p.vx < 0) p.vx = -p.vx; }
+  }
+}
+
+function step(h, p) {
+  // Piston hedefe yumuşakça yaklaşır: hız, kalan mesafeyle orantılı (en fazla PISTON_MAX_V).
+  // Böylece yavaş itiş gerçekten yavaş olur; hızlı itiş ise gazı fazladan ısıtır.
+  const target = targetPiston();
+  vp = Math.max(-PISTON_MAX_V, Math.min(PISTON_MAX_V, (target - xp) * PISTON_K));
+  xp += vp * h;
+  const g = gravity ? G_ATMOS : 0;
+  const kTb = kT(p.T);
+  for (const q of parts) {
+    q.vy += g * h;
+    q.x += q.vx * h; q.y += q.vy * h;
+    walls(q, h, kTb);
+  }
+  // Izgara oluştur (büyük parçacık hariç)
+  gw = Math.max(1, Math.ceil((RMAX - L) / cellSize) + 1);
+  gh = Math.max(1, Math.ceil((B - TOP) / cellSize) + 1);
+  if (head.length < gw * gh) head = new Int32Array(gw * gh);
+  if (next.length < parts.length) next = new Int32Array(parts.length * 2);
+  head.fill(-1, 0, gw * gh);
+  for (let i = 0; i < parts.length; i++) {
+    const q = parts[i];
+    if (q.big) continue;
+    const cx = Math.min(gw - 1, Math.max(0, Math.floor((q.x - L) / cellSize)));
+    const cy = Math.min(gh - 1, Math.max(0, Math.floor((q.y - TOP) / cellSize)));
+    const c = cy * gw + cx;
+    next[i] = head[c]; head[c] = i;
+  }
+  // Aynı ve komşu hücrelerdeki çiftleri kontrol et (her çift bir kez)
+  for (let cy = 0; cy < gh; cy++) for (let cx = 0; cx < gw; cx++) {
+    for (let i = head[cy * gw + cx]; i !== -1; i = next[i]) {
+      for (let j = next[i]; j !== -1; j = next[j]) collidePair(parts[i], parts[j]);
+      for (const [ox, oy] of [[1, 0], [-1, 1], [0, 1], [1, 1]]) {
+        const nx = cx + ox, ny = cy + oy;
+        if (nx < 0 || ny >= gh || nx >= gw) continue;
+        for (let j = head[ny * gw + nx]; j !== -1; j = next[j]) collidePair(parts[i], parts[j]);
+      }
+    }
+  }
+  // Büyük (Brown) parçacık herkesle
+  for (const q of parts) if (q.big) for (const o of parts) if (o !== q) collidePair(q, o);
+  statTime += h;
+}
+
+function targetPiston() { return L + parseFloat(inputs.vol.value) * (RMAX - L); }
+
+// =====================================================================
+// 6) ÖLÇÜMLER
+// =====================================================================
+let hist = new Float32Array(30), lastStats = 0, histFresh = true;
+function resetStats() { impulse = 0; statTime = 0; hist.fill(0); histFresh = true; }
+
+function measure() {
+  const small = parts.filter((q) => !q.big);
+  const n = small.length || 1;
+  let ke = 0; for (const q of small) ke += 0.5 * q.m * (q.vx * q.vx + q.vy * q.vy);
+  const kTm = ke / n;                          // 2 boyutta: ortalama kinetik enerji = kT
+  const Tm = (300 * kTm) / (V0 * V0);
+  const perim = 2 * (xp - L) + 2 * (B - TOP);
+  const press = statTime > 0 ? impulse / (perim * statTime) : 0;   // kuvvet / uzunluk
+  const area = (xp - L) * (B - TOP);
+  $("#sT").textContent = `${Tm.toFixed(0)} K`;
+  $("#sP").textContent = (press / 100).toFixed(1);
+  $("#sI").textContent = gravity ? "–" : ((press * area) / (small.length * kTm)).toFixed(2);
+  $("#sN").textContent = small.length;
+  // Bölme varken iki tarafın sıcaklığı
+  const showSides = divider || preset === "hotcold";
+  $("#sideStats").hidden = !showSides;
+  if (showSides) {
+    const mid = divider ? dividerX : (L + xp) / 2;
+    const side = (f) => { const g = small.filter(f); let e = 0; for (const q of g) e += 0.5 * (q.vx * q.vx + q.vy * q.vy); return g.length ? (300 * e / g.length) / (V0 * V0) : 0; };
+    $("#sS").textContent = `${side((q) => q.x < mid).toFixed(0)} K / ${side((q) => q.x >= mid).toFixed(0)} K`;
+  }
+  impulse = 0; statTime = 0;
+  // Grafik verisi (hareketli ortalama)
+  const bins = hist.length, tmp = new Float32Array(bins);
+  if (gravity) {
+    for (const q of small) { const b = Math.floor(((B - q.y) / (B - TOP)) * bins); if (b >= 0 && b < bins) tmp[b]++; }
+  } else {
+    const vmax = 3.2 * Math.sqrt(2 * kTm || 1);
+    for (const q of small) { const b = Math.floor((Math.hypot(q.vx, q.vy) / vmax) * bins); if (b < bins) tmp[b]++; }
+    chart.vmax = vmax;
+  }
+  // İlk ölçümde doğrudan al (yoksa grafik sıfırdan yavaşça "dolar"), sonra yumuşat
+  const a = histFresh ? 1 : 0.2;
+  for (let i = 0; i < bins; i++) hist[i] = hist[i] * (1 - a) + (tmp[i] / n) * a;
+  histFresh = false;
+  chart.kTm = kTm; chart.n = n;
+  drawChart();
+}
+
+// =====================================================================
+// 7) ÇİZİM
+// =====================================================================
+const stage = $("#stage"), canvas = $("#main"), ctx = canvas.getContext("2d");
+const chartCanvas = $("#chart"), cctx = chartCanvas.getContext("2d");
+const chart = { vmax: 1, kTm: 1, n: 1 };
+let W = 0, H = 0;
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  const oldL = L, oldRange = RMAX - L || 1, oldTop = TOP, oldH = B - TOP || 1;
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  L = MARGIN; TOP = MARGIN; RMAX = W - MARGIN; B = H - MARGIN;
+  cellSize = 2 * R_SMALL + 2;
+  // Moleküllerin kutu içindeki göreli konumunu koru
+  for (const p of parts) {
+    p.x = L + ((p.x - oldL) / oldRange) * (RMAX - L);
+    p.y = TOP + ((p.y - oldTop) / oldH) * (B - TOP);
+  }
+  if (divider) dividerX = L + ((dividerX - oldL) / oldRange) * (RMAX - L);
+  xp = targetPiston();
+  const cr = chartCanvas.getBoundingClientRect();
+  chartCanvas.width = Math.round(cr.width * dpr); chartCanvas.height = Math.round(cr.height * dpr);
+  cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function speedColor(v) {
+  const f = Math.min(1, v / (2.6 * V0));
+  return `hsl(${220 - 220 * f}, 85%, ${55 + 10 * f}%)`;
+}
+
+function draw(p) {
+  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
+  // Kutu
+  ctx.fillStyle = "#0a0f1a"; ctx.fillRect(L, TOP, xp - L, B - TOP);
+  ctx.strokeStyle = "#3a4560"; ctx.lineWidth = 2; ctx.strokeRect(L, TOP, xp - L, B - TOP);
+  // Isıtıcı: alt duvar sıcaklığına göre renk
+  if (bath) {
+    const f = Math.min(1, p.T / 900);
+    ctx.strokeStyle = `hsl(${220 - 220 * f}, 90%, 60%)`; ctx.lineWidth = 5;
+    ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(xp, B); ctx.stroke(); ctx.shadowBlur = 0;
+  }
+  // Brown parçacığının izi
+  if (bigTrail.length > 1) {
+    ctx.strokeStyle = "rgba(255,211,107,.55)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); bigTrail.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+  }
+  // Moleküller
+  for (const q of parts) {
+    if (q.big) ctx.fillStyle = "#ffd36b";
+    else if (colorBySpecies) ctx.fillStyle = q.s === 0 ? "#ff6b4a" : "#4f8cff";
+    else ctx.fillStyle = speedColor(Math.hypot(q.vx, q.vy));
+    ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.fill();
+  }
+  // Bölme
+  if (divider) { ctx.fillStyle = "#bec4d2"; ctx.fillRect(dividerX - DIV_W, TOP, 2 * DIV_W, B - TOP); }
+  // Piston
+  ctx.fillStyle = "#8b93a7"; ctx.fillRect(xp, TOP, 6, B - TOP);
+  ctx.fillStyle = "#c3c9d6"; ctx.fillRect(xp + 6, (TOP + B) / 2 - 3, Math.max(0, RMAX - xp - 6), 6);
+  ctx.beginPath(); ctx.arc(xp + 3, (TOP + B) / 2, 10, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawChart() {
+  const w = chartCanvas.clientWidth, h = chartCanvas.clientHeight, bins = hist.length;
+  cctx.clearRect(0, 0, w, h);
+  const pad = 8, bw = (w - 2 * pad) / bins;
+  // Teorik eğri
+  const theory = new Float32Array(bins);
+  const k = chart.kTm || 1;
+  if (gravity) {
+    // Barometrik formül: n(h) ∝ exp(−m g h / kT)
+    const H0 = B - TOP, Z = (k / G_ATMOS) * (1 - Math.exp((-G_ATMOS * H0) / k));
+    for (let i = 0; i < bins; i++) {
+      const h0 = (i / bins) * H0, h1 = ((i + 1) / bins) * H0;
+      theory[i] = ((k / G_ATMOS) * (Math.exp((-G_ATMOS * h0) / k) - Math.exp((-G_ATMOS * h1) / k))) / Z;
+    }
+  } else {
+    // 2 boyutlu Maxwell–Boltzmann: f(v) = (v / kT) · exp(−v² / 2kT)
+    for (let i = 0; i < bins; i++) {
+      const v0 = (i / bins) * chart.vmax, v1 = ((i + 1) / bins) * chart.vmax;
+      theory[i] = Math.exp((-v0 * v0) / (2 * k)) - Math.exp((-v1 * v1) / (2 * k));
+    }
+  }
+  const max = Math.max(...hist, ...theory, 1e-6) * 1.1;
+  cctx.fillStyle = "rgba(110,168,255,.55)";
+  for (let i = 0; i < bins; i++) {
+    const bh = (hist[i] / max) * (h - 2 * pad);
+    cctx.fillRect(pad + i * bw + 1, h - pad - bh, bw - 2, bh);
+  }
+  cctx.strokeStyle = "#ffd36b"; cctx.lineWidth = 2; cctx.beginPath();
+  for (let i = 0; i < bins; i++) {
+    const x = pad + (i + 0.5) * bw, y = h - pad - (theory[i] / max) * (h - 2 * pad);
+    i ? cctx.lineTo(x, y) : cctx.moveTo(x, y);
+  }
+  cctx.stroke();
+  $("#legend").textContent = gravity ? t("legend_height") : t("legend_speed");
+}
+
+// =====================================================================
+// 8) ANA DÖNGÜ
+// =====================================================================
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 1 / 30);
+  last = now;
+  const p = P();
+  if (running && dt > 0) {
+    const total = dt * p.speed;
+    // Adım: en hızlı molekül bir adımda yarıçapının %40'ından fazla gitmesin
+    let vmax = 1; for (const q of parts) vmax = Math.max(vmax, Math.abs(q.vx) + Math.abs(q.vy));
+    vmax = Math.max(vmax, PISTON_MAX_V);
+    const n = Math.min(40, Math.max(1, Math.ceil((total * vmax) / (0.4 * R_BROWN))));
+    for (let k = 0; k < n; k++) step(total / n, p);
+    const big = parts.find((q) => q.big);
+    if (big) { bigTrail.push([big.x, big.y]); if (bigTrail.length > 3000) bigTrail.shift(); }
+  }
+  draw(p);
+  if (now - lastStats > 400) { lastStats = now; if (running) measure(); }
+  requestAnimationFrame(frame);
+}
+
+// =====================================================================
+// 9) ETKİLEŞİM
+// =====================================================================
+function syncButtons() {
+  $("#bathBtn").classList.toggle("on", bath);
+  $("#gravBtn").classList.toggle("on", gravity);
+  $("#divBtn").textContent = divider ? t("div_on") : t("div_off");
+  $("#divBtn").classList.toggle("on", divider);
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  $("#play").textContent = running ? t("pause") : t("play");
+  document.title = t("title");
+  syncButtons(); drawChart();
+}
+
+for (const c of CONTROLS) {
+  const row = document.createElement("label");
+  row.className = "row";
+  row.innerHTML = `<span data-i18n="${c.key}"></span><output></output>
+    <input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;
+  const input = row.querySelector("input"), out = row.querySelector("output");
+  const v = parseFloat(url.get(c.key));
+  input.value = Number.isFinite(v) ? Math.min(c.max, Math.max(c.min, v)) : c.value;
+  input.show = () => (out.textContent = c.pct ? Math.round(input.value * 100) + "%" : Number(input.value).toFixed(c.dec) + c.unit);
+  input.show();
+  input.addEventListener("input", () => {
+    input.show();
+    if (c.key === "vol" && divider) input.value = Math.max(input.value, (dividerX + 40 - L) / (RMAX - L));
+    if (c.rebuild) loadPreset(preset);
+  });
+  inputs[c.key] = input;
+  $("#controls").appendChild(row);
+}
+for (const key of Object.keys(PRESETS)) {
+  const b = document.createElement("button");
+  b.dataset.p = key; b.dataset.i18n = "p_" + key;
+  b.onclick = () => loadPreset(key);
+  $("#presets").appendChild(b);
+}
+$("#bathBtn").onclick = () => { bath = !bath; syncButtons(); };
+$("#gravBtn").onclick = () => { gravity = !gravity; histFresh = true; syncButtons(); };
+$("#divBtn").onclick = () => { setDivider(!divider); };
+$("#play").onclick = () => { running = !running; applyLang(); };
+$("#restart").onclick = () => loadPreset(preset);
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+
+// Pistonu fareyle sürükleme
+let draggingPiston = false;
+canvas.addEventListener("pointerdown", (e) => {
+  const x = e.clientX - canvas.getBoundingClientRect().left;
+  if (Math.abs(x - xp) < 24) { draggingPiston = true; canvas.setPointerCapture(e.pointerId); }
+});
+canvas.addEventListener("pointermove", (e) => {
+  const x = e.clientX - canvas.getBoundingClientRect().left;
+  canvas.style.cursor = draggingPiston || Math.abs(x - xp) < 24 ? "ew-resize" : "default";
+  if (!draggingPiston) return;
+  let f = (x - L) / (RMAX - L);
+  if (divider) f = Math.max(f, (dividerX + 40 - L) / (RMAX - L));
+  inputs.vol.value = Math.min(1, Math.max(0.3, f)); inputs.vol.show();
+});
+const endDrag = () => (draggingPiston = false);
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); $("#play").click(); }
+});
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  q.set("p", preset);
+  for (const c of CONTROLS) if (c.key !== "vol") q.set(c.key, inputs[c.key].value);
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+
+// =====================================================================
+// 10) BAŞLAT
+// =====================================================================
+window.addEventListener("resize", resize);
+resize();
+applyLang();
+loadPreset(PRESETS[url.get("p")] ? url.get("p") : "gas");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

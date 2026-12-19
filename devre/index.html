@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Workshop — Build and Test Electric Circuits</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  .warn {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    background: #7a1d1d; color: #ffd9d3; border: 1px solid #ff6b4a; border-radius: 8px;
+    padding: 8px 14px; font-weight: 600; font-size: 14px; display: none; pointer-events: none;
+  }
+  .panel {
+    width: 340px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  button.danger { border-color: #7a2f2f; color: #ff9a8a; }
+  .chips button { padding: 6px 10px; font-size: 13px; }
+  .selbox { background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+  .selbox .name { font-weight: 600; margin-bottom: 8px; }
+  .reads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .reads div { background: #121a2b; border-radius: 8px; padding: 6px 8px; font-size: 12px; color: var(--muted); }
+  .reads b { display: block; color: var(--text); font-size: 16px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 60vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Circuit Workshop: wire batteries, bulbs, switches and capacitors and watch the current flow. Free interactive circuit simulation.">
+<meta property="og:description" content="Circuit Workshop: wire batteries, bulbs, switches and capacitors and watch the current flow. Free interactive circuit simulation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage"><canvas id="main"></canvas><div class="warn" id="warn"></div></div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="clear" data-i18n="clear"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="tools"></div>
+    <div class="chips" id="tools"></div>
+    <div class="muted" id="toolHint" style="margin:-6px 0 10px"></div>
+
+    <div class="section" data-i18n="selected"></div>
+    <div class="selbox" id="selbox"></div>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <div class="chips"><button id="electronBtn"></button></div>
+    <div id="controls"></div>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations",    title: "Circuit Workshop",
+    tagline: "Wire up batteries, bulbs and switches. Watch the current flow.",
+    clear: "Clear board", share: "Share", copied: "Link copied!", copy_manual: "Copy this link:",
+    tools: "Tools", selected: "Selected", experiments: "Ready circuits", settings: "Settings",
+    t_hand: "Hand", t_wire: "Wire", t_battery: "Battery", t_resistor: "Resistor", t_bulb: "Bulb", t_switch: "Switch",
+    t_capacitor: "Capacitor", t_ammeter: "Ammeter", t_voltmeter: "Voltmeter", t_erase: "Erase",
+    h_hand: "Tap a part to select it. Tap a switch to flip it.", h_wire: "Drag along the dots to lay wire.",
+    h_part: "Tap between two dots to place it.", h_erase: "Tap or drag over parts to remove them.",
+    nothing: "Nothing selected. Pick the Hand tool and tap a part.",
+    V: "Voltage", I: "Current", P: "Power",
+    volt: "Battery voltage (V)", ohm: "Resistance (Ω)", farad: "Capacitance (F)",
+    flip: "Flip", del: "Delete", toggle: "Flip switch", fix: "Replace bulb", open: "open", closed: "closed",
+    burnt: "This bulb burnt out: too much power went through it.",
+    short: "Short circuit! The battery is pushing a huge current.",
+    p_basic: "Simple circuit", p_series: "Series bulbs", p_parallel: "Parallel bulbs", p_divider: "Voltage divider", p_rc: "Capacitor charging", p_short: "Short circuit", p_empty: "Empty board",
+    electrons_on: "Showing: electrons (move − to +)", electrons_off: "Showing: conventional current (+ to −)",
+    speed: "Time speed",
+    about_h: "How does it work?",
+    about1: "A battery pushes charge around a loop. Voltage (V) is how hard it pushes, current (I) is how much charge flows each second, resistance (R) is how hard the path is. Ohm's law ties them: V = I·R.",
+    about2: "In series, parts share the battery's push, so two bulbs glow dimmer. In parallel, each bulb gets the full push, so both glow brightly, and the battery works harder. At every junction, current in = current out (Kirchhoff).",
+    about3: "A capacitor stores charge like a tiny tank. Through a resistor it fills fast at first, then slower: after one time constant τ = R·C it is 63% full. Real batteries have a little internal resistance; with nothing else in the loop, a short circuit makes them dangerously hot."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar",    title: "Devre Atölyesi",
+    tagline: "Pilleri, ampulleri ve anahtarları bağla; akımın akışını izle.",
+    clear: "Tahtayı temizle", share: "Paylaş", copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    tools: "Araçlar", selected: "Seçili", experiments: "Hazır devreler", settings: "Ayarlar",
+    t_hand: "El", t_wire: "Kablo", t_battery: "Pil", t_resistor: "Direnç", t_bulb: "Ampul", t_switch: "Anahtar",
+    t_capacitor: "Kondansatör", t_ammeter: "Ampermetre", t_voltmeter: "Voltmetre", t_erase: "Sil",
+    h_hand: "Seçmek için bir parçaya dokun. Anahtara dokununca açılıp kapanır.", h_wire: "Kablo döşemek için noktaların üzerinden sürükle.",
+    h_part: "Yerleştirmek için iki noktanın arasına dokun.", h_erase: "Silmek için parçalara dokun ya da üzerlerinden sürükle.",
+    nothing: "Hiçbir şey seçili değil. El aracını seçip bir parçaya dokun.",
+    V: "Gerilim", I: "Akım", P: "Güç",
+    volt: "Pil gerilimi (V)", ohm: "Direnç (Ω)", farad: "Sığa (F)",
+    flip: "Çevir", del: "Sil", toggle: "Anahtarı aç/kapa", fix: "Ampulü değiştir", open: "açık", closed: "kapalı",
+    burnt: "Bu ampul patladı: üzerinden çok fazla güç geçti.",
+    short: "Kısa devre! Pil çok büyük bir akım veriyor.",
+    p_basic: "Basit devre", p_series: "Seri ampuller", p_parallel: "Paralel ampuller", p_divider: "Gerilim bölücü", p_rc: "Kondansatör dolumu", p_short: "Kısa devre", p_empty: "Boş tahta",
+    electrons_on: "Gösterilen: elektronlar (− uçtan + uca)", electrons_off: "Gösterilen: akım yönü (+ uçtan − uca)",
+    speed: "Zaman hızı",
+    about_h: "Nasıl çalışıyor?",
+    about1: "Pil, yükleri bir halka boyunca iter. Gerilim (V) ne kadar güçlü ittiğidir, akım (I) her saniye ne kadar yük aktığıdır, direnç (R) yolun ne kadar zorlu olduğudur. Ohm yasası üçünü bağlar: V = I·R.",
+    about2: "Seri bağlamada parçalar pilin itişini paylaşır; bu yüzden iki ampul daha sönük yanar. Paralel bağlamada her ampul itişin tamamını alır; ikisi de parlak yanar ama pil daha çok çalışır. Her kavşakta giren akım = çıkan akım (Kirchhoff).",
+    about3: "Kondansatör, yükü küçük bir depo gibi saklar. Bir direnç üzerinden önce hızlı, sonra giderek yavaş dolar: bir zaman sabiti τ = R·C sonunda %63 doludur. Gerçek pillerin küçük bir iç direnci vardır; döngüde başka bir şey yoksa kısa devre pili tehlikeli derecede ısıtır."
+  }
+};
+
+// =====================================================================
+// 2) TAHTA ve PARÇALAR
+// =====================================================================
+// Parçalar ızgaradaki iki komşu nokta arasına oturur. Anahtar: "x,y,h" (yatay) ya da "x,y,v" (dikey).
+const COLS = 10, ROWS = 8;
+const DEF = {
+  wire:      { G: 1e3 },
+  battery:   { value: 9,   r: 0.05 },   // iç direnç 0,05 Ω
+  resistor:  { value: 10 },
+  bulb:      { value: 10 },
+  switch:    {},
+  capacitor: { value: 0.5 },
+  ammeter:   { G: 1e3 },
+  voltmeter: { G: 1e-7 },              // 10 MΩ
+};
+const BULB_FULL = 8.1;   // W: bu güçte tam parlak (9 V / 10 Ω)
+const BULB_BURN = 40;    // W: bunun üstünde patlar
+const SHORT_I = 5;       // A: pil bundan fazla verirse uyarı
+
+let parts = new Map();
+const key = (x, y, o) => `${x},${y},${o}`;
+const ends = (p) => [[p.x, p.y], p.o === "h" ? [p.x + 1, p.y] : [p.x, p.y + 1]];
+function place(type, x, y, o, extra = {}) {
+  if (x < 0 || y < 0 || (o === "h" && x >= COLS - 1) || (o === "v" && y >= ROWS - 1) || x >= COLS || y >= ROWS) return null;
+  const p = { type, x, y, o, value: DEF[type].value, plus: "a", closed: type !== "switch" ? true : false, burnt: false, vc: 0, I: 0, V: 0, phase: 0, ...extra };
+  parts.set(key(x, y, o), p);
+  return p;
+}
+
+// =====================================================================
+// 3) DEVRE ÇÖZÜCÜ (düğüm gerilimleri yöntemi, her karede)
+// =====================================================================
+// Her parça: düğümler arasında iletkenlik G ve akım kaynağı J (Norton eşdeğeri).
+let dtSim = 1 / 60;
+function stamp(p) {
+  // Döndürür: { G, J } — J, a düğümünden b'ye doğru parçanın içinden geçen kaynak akımı
+  if (p.type === "switch" && !p.closed) return null;
+  if (p.type === "bulb" && p.burnt) return null;
+  switch (p.type) {
+    case "wire": case "ammeter": case "switch": return { G: DEF.wire.G, J: 0 };
+    case "voltmeter": return { G: DEF.voltmeter.G, J: 0 };
+    case "resistor": case "bulb": return { G: 1 / Math.max(0.1, p.value), J: 0 };
+    case "battery": {
+      // + ucu a ise pil, b'den a'ya doğru (içeriden) V/r akım iter
+      const G = 1 / DEF.battery.r, s = p.plus === "a" ? 1 : -1;
+      return { G, J: -s * p.value * G };
+    }
+    case "capacitor": {
+      // Geri Euler: C/dt iletkenliği ve önceki gerilimden gelen kaynak
+      const G = p.value / dtSim, s = p.plus === "a" ? 1 : -1;
+      return { G, J: -s * G * p.vc };
+    }
+  }
+  return null;
+}
+let nodeV = new Map();
+function solve() {
+  // Düğümleri numarala
+  const idx = new Map(), list = [];
+  const edges = [];
+  for (const p of parts.values()) {
+    const st = stamp(p);
+    const [A, B] = ends(p);
+    const ka = A.join(","), kb = B.join(",");
+    for (const k of [ka, kb]) if (!idx.has(k)) { idx.set(k, list.length); list.push(k); }
+    p._st = st; p._a = idx.get(ka); p._b = idx.get(kb);
+    if (st) edges.push(p);
+  }
+  const n = list.length;
+  // Bağlı bileşenler; her birinde bir düğüm toprak (0 V)
+  const parent = list.map((_, i) => i);
+  const find = (i) => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  for (const p of edges) parent[find(p._a)] = find(p._b);
+  const ground = new Set(), unk = new Array(n).fill(-1);
+  let m = 0;
+  for (let i = 0; i < n; i++) { const r = find(i); if (!ground.has(r)) { ground.add(r); } }
+  for (let i = 0; i < n; i++) if (!ground.has(i)) unk[i] = m++;
+  // Matris
+  const Gm = Array.from({ length: m }, () => new Float64Array(m + 1));
+  for (const p of edges) {
+    const { G, J } = p._st, a = unk[p._a], b = unk[p._b];
+    if (a >= 0) { Gm[a][a] += G; Gm[a][m] -= J; }
+    if (b >= 0) { Gm[b][b] += G; Gm[b][m] += J; }
+    if (a >= 0 && b >= 0) { Gm[a][b] -= G; Gm[b][a] -= G; }
+  }
+  // Gauss eleme (kısmi pivotlama)
+  for (let c = 0; c < m; c++) {
+    let piv = c;
+    for (let r = c + 1; r < m; r++) if (Math.abs(Gm[r][c]) > Math.abs(Gm[piv][c])) piv = r;
+    [Gm[c], Gm[piv]] = [Gm[piv], Gm[c]];
+    const d = Gm[c][c];
+    if (Math.abs(d) < 1e-15) continue;
+    for (let r = 0; r < m; r++) {
+      if (r === c) continue;
+      const f = Gm[r][c] / d;
+      if (f === 0) continue;
+      for (let k = c; k <= m; k++) Gm[r][k] -= f * Gm[c][k];
+    }
+  }
+  const v = new Float64Array(n);
+  for (let i = 0; i < n; i++) if (unk[i] >= 0) { const r = Gm[unk[i]]; v[i] = Math.abs(r[unk[i]]) > 1e-15 ? r[m] / r[unk[i]] : 0; }
+  nodeV = new Map(list.map((k, i) => [k, v[i]]));
+  // Her parçanın gerilimi ve akımı (a → b yönünde)
+  for (const p of parts.values()) {
+    const Va = v[p._a], Vb = v[p._b];
+    p.V = Va - Vb;
+    p.I = p._st ? p._st.G * (Va - Vb) + p._st.J : 0;
+    if (p.type === "capacitor") p.vc = (p.plus === "a" ? 1 : -1) * (Va - Vb);
+  }
+}
+
+// =====================================================================
+// 4) HAZIR DEVRELER
+// =====================================================================
+function loop(x0, y0, x1, y1) {
+  for (let x = x0; x < x1; x++) { place("wire", x, y0, "h"); place("wire", x, y1, "h"); }
+  for (let y = y0; y < y1; y++) { place("wire", x0, y, "v"); place("wire", x1, y, "v"); }
+}
+const PRESETS = {
+  basic() { loop(2, 2, 7, 5); place("battery", 2, 3, "v"); place("switch", 4, 2, "h", { closed: true }); place("bulb", 7, 3, "v"); },
+  series() { loop(2, 2, 7, 5); place("battery", 2, 3, "v"); place("bulb", 3, 2, "h"); place("bulb", 5, 2, "h"); place("ammeter", 4, 5, "h"); },
+  parallel() {
+    for (let x = 1; x < 7; x++) { place("wire", x, 2, "h"); place("wire", x, 5, "h"); }
+    for (let y = 2; y < 5; y++) place("wire", 1, y, "v");
+    place("battery", 1, 3, "v");
+    for (const x of [4, 7]) { place("ammeter", x, 2, "v"); place("bulb", x, 3, "v"); place("wire", x, 4, "v"); }
+    place("ammeter", 2, 5, "h");
+  },
+  divider() {
+    loop(2, 1, 7, 6); place("battery", 2, 3, "v");
+    place("resistor", 7, 2, "v", { value: 20 }); place("resistor", 7, 4, "v", { value: 10 });
+    place("wire", 7, 3, "h"); place("voltmeter", 8, 3, "v"); place("wire", 8, 4, "v"); place("wire", 8, 5, "v"); place("wire", 7, 6, "h");
+  },
+  rc() {
+    loop(2, 2, 7, 5); place("battery", 2, 3, "v"); place("switch", 3, 2, "h"); place("resistor", 5, 2, "h", { value: 10 });
+    place("capacitor", 7, 3, "v", { value: 0.5 });
+    place("wire", 7, 3, "h"); place("voltmeter", 8, 3, "v"); place("wire", 7, 4, "h");
+  },
+  short() { loop(2, 2, 7, 5); place("battery", 2, 3, "v"); place("bulb", 7, 3, "v"); place("wire", 4, 2, "v"); place("wire", 4, 3, "v"); place("wire", 4, 4, "v"); },
+  empty() {},
+};
+
+// =====================================================================
+// 5) DURUM
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+const TOOLS = ["hand", "wire", "battery", "resistor", "bulb", "switch", "capacitor", "ammeter", "voltmeter", "erase"];
+let tool = "hand", selected = null, preset = "basic", electrons = false;
+const speedIn = { value: 1 };
+
+function loadPreset(name) {
+  preset = name; parts = new Map(); selected = null;
+  PRESETS[name]();
+  syncUI(); renderSel();
+}
+
+// =====================================================================
+// 6) ÇİZİM
+// =====================================================================
+const stage = $("#stage"), canvas = $("#main"), ctx = canvas.getContext("2d");
+let W = 0, H = 0, S = 60, OX = 0, OY = 0;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  S = Math.min((W - 40) / (COLS - 1), (H - 60) / (ROWS - 1));
+  OX = (W - S * (COLS - 1)) / 2; OY = (H - S * (ROWS - 1)) / 2 + 10;
+}
+const gx = (x) => OX + x * S, gy = (y) => OY + y * S;
+const fmt = (v, u) => {
+  const a = Math.abs(v);
+  if (a >= 100) return v.toFixed(0) + " " + u;
+  if (a >= 10) return v.toFixed(1) + " " + u;
+  if (a >= 0.01 || a === 0) return v.toFixed(2) + " " + u;
+  return (v * 1000).toFixed(1) + " m" + u;
+};
+
+function drawPart(p, now) {
+  const [[ax, ay], [bx, by]] = ends(p);
+  const X1 = gx(ax), Y1 = gy(ay), X2 = gx(bx), Y2 = gy(by);
+  const cx = (X1 + X2) / 2, cy = (Y1 + Y2) / 2, ang = Math.atan2(Y2 - Y1, X2 - X1);
+  const L = S;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+  const lead = (h) => { ctx.strokeStyle = "#c8a46a"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(-h, 0); ctx.moveTo(h, 0); ctx.lineTo(L / 2, 0); ctx.stroke(); };
+  const sc = S / 60;
+  if (p === selected) { ctx.shadowColor = "#6ea8ff"; ctx.shadowBlur = 16; }
+  switch (p.type) {
+    case "wire": {
+      const hot = Math.min(1, Math.abs(p.I) / 20);
+      ctx.strokeStyle = hot > 0.25 ? `rgb(${200 + 55 * hot},${164 - 120 * hot},${106 - 80 * hot})` : "#c8a46a";
+      ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(L / 2, 0); ctx.stroke();
+      break;
+    }
+    case "battery": {
+      lead(14 * sc);
+      ctx.fillStyle = "#2a3346"; ctx.fillRect(-14 * sc, -13 * sc, 28 * sc, 26 * sc);
+      const s = p.plus === "b" ? 1 : -1;   // + ucunun yönü (yerel x)
+      ctx.fillStyle = "#ff6b4a"; ctx.fillRect(s > 0 ? 2 * sc : -14 * sc, -13 * sc, 12 * sc, 26 * sc);
+      ctx.fillStyle = "#e6e9ef"; ctx.font = `700 ${12 * sc}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.save(); ctx.rotate(-ang);
+      const vert = Math.abs(Math.sin(ang)) > 0.5;
+      ctx.textAlign = vert ? "right" : "center";
+      ctx.fillText(`${p.value.toFixed(p.value % 1 ? 1 : 0)} V`, vert ? -20 * sc : 0, vert ? 0 : 24 * sc);
+      ctx.textAlign = "center";
+      ctx.restore();
+      ctx.fillStyle = "#fff"; ctx.font = `700 ${11 * sc}px system-ui`;
+      ctx.save(); ctx.translate(s * 8 * sc, 0); ctx.rotate(-ang); ctx.fillText("+", 0, 0); ctx.restore();
+      ctx.save(); ctx.translate(-s * 8 * sc, 0); ctx.rotate(-ang); ctx.fillText("−", 0, 0); ctx.restore();
+      break;
+    }
+    case "resistor": {
+      lead(16 * sc);
+      ctx.strokeStyle = "#e6e9ef"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-16 * sc, 0);
+      for (let k = 0; k < 6; k++) ctx.lineTo((-16 + (k + 0.5) * 32 / 6) * sc, (k % 2 ? 7 : -7) * sc);
+      ctx.lineTo(16 * sc, 0); ctx.stroke();
+      ctx.save(); ctx.rotate(-ang); ctx.fillStyle = "#8b93a7"; ctx.font = `${11 * sc}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const vr = Math.abs(Math.sin(ang)) > 0.5;
+      ctx.textAlign = vr ? "left" : "center"; ctx.fillText(`${p.value} Ω`, vr ? 14 * sc : 0, vr ? 0 : -17 * sc); ctx.restore();
+      break;
+    }
+    case "bulb": {
+      lead(13 * sc);
+      const P = p.I * p.I * p.value, b = p.burnt ? 0 : Math.min(1.2, P / BULB_FULL);
+      if (b > 0.01) {
+        const g = ctx.createRadialGradient(0, 0, 2, 0, 0, 44 * sc * Math.sqrt(b));
+        g.addColorStop(0, `rgba(255,236,150,${0.9 * Math.min(1, b)})`); g.addColorStop(1, "rgba(255,200,80,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 44 * sc * Math.sqrt(b), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = p.burnt ? "#2b2b2b" : `rgb(${60 + 195 * Math.min(1, b)},${60 + 176 * Math.min(1, b)},${70 + 80 * Math.min(1, b)})`;
+      ctx.strokeStyle = "#dfe4ee"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 13 * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = p.burnt ? "#666" : "#5a4a2a"; ctx.lineWidth = 1.5; ctx.beginPath();
+      if (p.burnt) { ctx.moveTo(-6 * sc, -6 * sc); ctx.lineTo(6 * sc, 6 * sc); ctx.moveTo(6 * sc, -6 * sc); ctx.lineTo(-6 * sc, 6 * sc); }
+      else { ctx.moveTo(-8 * sc, 0); for (let k = 0; k < 4; k++) ctx.arc((-6 + k * 4) * sc, 0, 2 * sc, Math.PI, 0); }
+      ctx.stroke();
+      break;
+    }
+    case "switch": {
+      ctx.strokeStyle = "#c8a46a"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(-12 * sc, 0); ctx.moveTo(12 * sc, 0); ctx.lineTo(L / 2, 0); ctx.stroke();
+      ctx.fillStyle = "#dfe4ee"; ctx.beginPath(); ctx.arc(-12 * sc, 0, 3.5 * sc, 0, Math.PI * 2); ctx.arc(12 * sc, 0, 3.5 * sc, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = p.closed ? "#6ee7a0" : "#ff9a8a"; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(-12 * sc, 0);
+      const a = p.closed ? 0 : -0.6; ctx.lineTo(-12 * sc + 26 * sc * Math.cos(a), 26 * sc * Math.sin(a)); ctx.stroke();
+      break;
+    }
+    case "capacitor": {
+      lead(5 * sc);
+      ctx.strokeStyle = "#e6e9ef"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-5 * sc, -14 * sc); ctx.lineTo(-5 * sc, 14 * sc); ctx.moveTo(5 * sc, -14 * sc); ctx.lineTo(5 * sc, 14 * sc); ctx.stroke();
+      // Dolum çubuğu: 12 V'ta tam dolu
+      const q = Math.max(-1, Math.min(1, p.vc / 12));
+      ctx.save(); ctx.rotate(-ang);
+      ctx.fillStyle = "rgba(255,255,255,.1)"; ctx.fillRect(16 * sc, -14 * sc, 6 * sc, 28 * sc);
+      ctx.fillStyle = q >= 0 ? "#6ea8ff" : "#ff8a4a"; ctx.fillRect(16 * sc, 14 * sc - 28 * sc * Math.abs(q), 6 * sc, 28 * sc * Math.abs(q));
+      ctx.restore();
+      ctx.save(); ctx.translate((p.plus === "b" ? 1 : -1) * 11 * sc, -12 * sc); ctx.rotate(-ang); ctx.fillStyle = "#ff6b4a"; ctx.font = `700 ${11 * sc}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("+", 0, 0); ctx.restore();
+      break;
+    }
+    case "ammeter": case "voltmeter": {
+      lead(15 * sc);
+      ctx.fillStyle = "#0d1320"; ctx.strokeStyle = p.type === "ammeter" ? "#ffd36b" : "#6ee7f9"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 0, 15 * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.rotate(-ang); ctx.fillStyle = ctx.strokeStyle; ctx.font = `700 ${13 * sc}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(p.type === "ammeter" ? "A" : "V", 0, 1);
+      // Okuma etiketi
+      const txt = p.type === "ammeter" ? fmt(Math.abs(p.I), "A") : fmt(Math.abs(p.V), "V");
+      ctx.font = `700 ${12 * sc}px system-ui`;
+      const w = ctx.measureText(txt).width + 10;
+      const oy = Math.abs(Math.sin(ang)) > 0.5 ? 0 : -30 * sc, ox = Math.abs(Math.sin(ang)) > 0.5 ? 20 * sc + w / 2 : 0;
+      ctx.fillStyle = "rgba(13,19,32,.92)"; ctx.fillRect(ox - w / 2, oy - 10 * sc, w, 20 * sc);
+      ctx.fillStyle = p.type === "ammeter" ? "#ffd36b" : "#6ee7f9"; ctx.fillText(txt, ox, oy);
+      ctx.restore();
+      break;
+    }
+  }
+  ctx.restore();
+}
+
+// Akan yükler: her parçada akımla orantılı hızda kayan noktalar
+function drawCharges(dt) {
+  ctx.fillStyle = electrons ? "#7cc4ff" : "#ffe08a";
+  for (const p of parts.values()) {
+    if (p.type === "voltmeter") continue;
+    const I = p.I;
+    p.phase = (p.phase + (electrons ? -1 : 1) * Math.max(-8, Math.min(8, I * 0.9)) * dt) % 1;
+    if (Math.abs(I) < 1e-4) continue;
+    const [[ax, ay], [bx, by]] = ends(p);
+    const X1 = gx(ax), Y1 = gy(ay), X2 = gx(bx), Y2 = gy(by);
+    for (let k = 0; k < 3; k++) {
+      let s = (k / 3 + p.phase) % 1; if (s < 0) s += 1;
+      ctx.beginPath(); ctx.arc(X1 + (X2 - X1) * s, Y1 + (Y2 - Y1) * s, 3, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+
+let hover = null;
+function draw(dt) {
+  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
+  // Izgara noktaları
+  ctx.fillStyle = "rgba(255,255,255,.18)";
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { ctx.beginPath(); ctx.arc(gx(x), gy(y), 2.5, 0, Math.PI * 2); ctx.fill(); }
+  // Yerleştirme önizlemesi
+  if (hover && tool !== "hand" && tool !== "erase") {
+    const [[ax, ay], [bx, by]] = ends(hover);
+    ctx.strokeStyle = "rgba(110,168,255,.45)"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(gx(ax), gy(ay)); ctx.lineTo(gx(bx), gy(by)); ctx.stroke();
+  }
+  // Önce teller, sonra diğer parçalar (ampul parıltısı üstte kalsın)
+  for (const p of parts.values()) if (p.type === "wire") drawPart(p);
+  drawCharges(dt);
+  for (const p of parts.values()) if (p.type !== "wire") drawPart(p);
+  // Bağlantı noktaları (2'den fazla parça birleşiyorsa)
+  const deg = new Map();
+  for (const p of parts.values()) for (const e of ends(p)) { const k = e.join(","); deg.set(k, (deg.get(k) || 0) + 1); }
+  ctx.fillStyle = "#c8a46a";
+  for (const [k, d] of deg) if (d > 2) { const [x, y] = k.split(",").map(Number); ctx.beginPath(); ctx.arc(gx(x), gy(y), 5, 0, Math.PI * 2); ctx.fill(); }
+}
+
+// =====================================================================
+// 7) DÖNGÜ
+// =====================================================================
+let lastT = performance.now(), lastSel = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  dtSim = dt * parseFloat(speedIn.value) || 1 / 60;
+  solve();
+  // Ampul patlaması
+  for (const p of parts.values()) if (p.type === "bulb" && !p.burnt && p.I * p.I * p.value > BULB_BURN) { p.burnt = true; toast(t("burnt")); }
+  // Kısa devre uyarısı
+  const shortNow = [...parts.values()].some((p) => p.type === "battery" && Math.abs(p.I) > SHORT_I);
+  $("#warn").style.display = shortNow ? "block" : "none";
+  $("#warn").textContent = t("short");
+  draw(dt);
+  if (selected && now - lastSel > 150) { lastSel = now; updateReads(); }
+  requestAnimationFrame(frame);
+}
+
+// =====================================================================
+// 8) ETKİLEŞİM
+// =====================================================================
+function nearestEdge(px, py) {
+  const fx = (px - OX) / S, fy = (py - OY) / S;
+  let best = null, bd = 0.42;
+  const cand = [];
+  const x0 = Math.floor(fx), y0 = Math.floor(fy);
+  for (let y = y0 - 1; y <= y0 + 1; y++) for (let x = x0 - 1; x <= x0 + 1; x++) { cand.push([x, y, "h"]); cand.push([x, y, "v"]); }
+  for (const [x, y, o] of cand) {
+    if (x < 0 || y < 0 || x >= COLS || y >= ROWS || (o === "h" && x >= COLS - 1) || (o === "v" && y >= ROWS - 1)) continue;
+    const mx = o === "h" ? x + 0.5 : x, my = o === "h" ? y : y + 0.5;
+    const d = Math.hypot(fx - mx, fy - my);
+    if (d < bd) { bd = d; best = { x, y, o }; }
+  }
+  return best;
+}
+function nearestNode(px, py) {
+  const x = Math.round((px - OX) / S), y = Math.round((py - OY) / S);
+  if (x < 0 || y < 0 || x >= COLS || y >= ROWS) return null;
+  return Math.hypot(px - gx(x), py - gy(y)) < S * 0.35 ? [x, y] : null;
+}
+const pos = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+let drag = null;
+function markCustom() { if (preset !== "custom") { preset = "custom"; syncUI(); } }
+canvas.addEventListener("pointerdown", (e) => {
+  const [px, py] = pos(e);
+  canvas.setPointerCapture(e.pointerId);
+  if (tool === "wire") { const n = nearestNode(px, py); drag = { node: n }; if (!n) { const ed = nearestEdge(px, py); if (ed) { place("wire", ed.x, ed.y, ed.o); markCustom(); } } return; }
+  const ed = nearestEdge(px, py);
+  if (tool === "erase") { drag = { erase: true }; if (ed && parts.delete(key(ed.x, ed.y, ed.o))) { markCustom(); if (selected && !parts.has(key(selected.x, selected.y, selected.o))) { selected = null; renderSel(); } } return; }
+  if (tool === "hand") {
+    const p = ed && parts.get(key(ed.x, ed.y, ed.o));
+    selected = p || null;
+    if (p && p.type === "switch") p.closed = !p.closed;
+    renderSel(); return;
+  }
+  if (!ed) return;
+  const p = place(tool, ed.x, ed.y, ed.o);
+  if (p) { selected = p; markCustom(); renderSel(); }
+});
+canvas.addEventListener("pointermove", (e) => {
+  const [px, py] = pos(e);
+  hover = nearestEdge(px, py);
+  if (!drag) return;
+  if (drag.erase) { if (hover && parts.delete(key(hover.x, hover.y, hover.o))) markCustom(); return; }
+  if (tool === "wire") {
+    const n = nearestNode(px, py);
+    if (!n) return;
+    if (drag.node && (n[0] !== drag.node[0] || n[1] !== drag.node[1])) {
+      const [x0, y0] = drag.node, [x1, y1] = n;
+      if (Math.abs(x1 - x0) + Math.abs(y1 - y0) === 1) { place("wire", Math.min(x0, x1), Math.min(y0, y1), y0 === y1 ? "h" : "v"); markCustom(); }
+    }
+    drag.node = n;
+  }
+});
+const endDrag = () => { drag = null; };
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+canvas.addEventListener("pointerleave", () => (hover = null));
+
+// Seçili parça paneli
+function updateReads() {
+  const r = $("#reads"); if (!r || !selected) return;
+  const P = selected.type === "battery" ? selected.V * selected.I * (selected.plus === "a" ? -1 : 1) : selected.V * selected.I;
+  r.innerHTML = `<div>${t("V")}<b>${fmt(Math.abs(selected.V), "V")}</b></div><div>${t("I")}<b>${fmt(Math.abs(selected.I), "A")}</b></div><div>${t("P")}<b>${fmt(Math.abs(P), "W")}</b></div>`;
+}
+function renderSel() {
+  const box = $("#selbox");
+  if (!selected || !parts.has(key(selected.x, selected.y, selected.o))) { selected = null; box.innerHTML = `<div class="muted">${t("nothing")}</div>`; return; }
+  const p = selected;
+  let html = `<div class="name">${t("t_" + p.type)}${p.type === "switch" ? ` · ${t(p.closed ? "closed" : "open")}` : ""}</div><div class="reads" id="reads"></div>`;
+  const slider = (lab, min, max, step) => `<label class="row"><span>${t(lab)}</span><output id="selOut"></output><input id="selVal" type="range" min="${min}" max="${max}" step="${step}" value="${p.value}"></label>`;
+  if (p.type === "battery") html += slider("volt", 0, 24, 0.5);
+  if (p.type === "resistor" || p.type === "bulb") html += slider("ohm", 1, 100, 1);
+  if (p.type === "capacitor") html += slider("farad", 0.05, 2, 0.05);
+  if (p.type === "bulb" && p.burnt) html += `<div class="muted" style="margin-bottom:8px">${t("burnt")}</div>`;
+  html += `<div class="chips">`;
+  if (p.type === "battery" || p.type === "capacitor") html += `<button id="flipBtn">${t("flip")}</button>`;
+  if (p.type === "switch") html += `<button id="togBtn">${t("toggle")}</button>`;
+  if (p.type === "bulb" && p.burnt) html += `<button id="fixBtn">${t("fix")}</button>`;
+  html += `<button class="danger" id="delBtn">${t("del")}</button></div>`;
+  box.innerHTML = html;
+  const s = $("#selVal");
+  if (s) { const upd = () => { p.value = parseFloat(s.value); $("#selOut").textContent = p.value; }; s.oninput = () => { upd(); markCustom(); }; upd(); }
+  if ($("#flipBtn")) $("#flipBtn").onclick = () => { p.plus = p.plus === "a" ? "b" : "a"; markCustom(); };
+  if ($("#togBtn")) $("#togBtn").onclick = () => { p.closed = !p.closed; renderSel(); };
+  if ($("#fixBtn")) $("#fixBtn").onclick = () => { p.burnt = false; renderSel(); };
+  $("#delBtn").onclick = () => { parts.delete(key(p.x, p.y, p.o)); selected = null; markCustom(); renderSel(); };
+  updateReads();
+}
+
+for (const k of TOOLS) {
+  const b = document.createElement("button");
+  b.dataset.tool = k; b.dataset.i18n = "t_" + k;
+  b.onclick = () => { tool = k; syncUI(); };
+  $("#tools").appendChild(b);
+}
+for (const k of Object.keys(PRESETS)) {
+  const b = document.createElement("button");
+  b.dataset.p = k; b.dataset.i18n = "p_" + k;
+  b.onclick = () => loadPreset(k);
+  $("#presets").appendChild(b);
+}
+{
+  const row = document.createElement("label");
+  row.className = "row";
+  row.innerHTML = `<span data-i18n="speed"></span><output></output><input type="range" min="0.25" max="4" step="0.25" value="1">`;
+  const input = row.querySelector("input"), out = row.querySelector("output");
+  const v = parseFloat(url.get("speed")); if (Number.isFinite(v)) input.value = v;
+  const show = () => (out.textContent = Number(input.value).toFixed(2) + "×");
+  show(); input.oninput = show;
+  Object.defineProperty(speedIn, "value", { get: () => input.value });
+  $("#controls").appendChild(row);
+}
+$("#electronBtn").onclick = () => { electrons = !electrons; syncUI(); };
+$("#clear").onclick = () => loadPreset("empty");
+
+function syncUI() {
+  document.querySelectorAll("#tools button").forEach((b) => b.classList.toggle("on", b.dataset.tool === tool));
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === preset));
+  $("#toolHint").textContent = t(tool === "hand" ? "h_hand" : tool === "wire" ? "h_wire" : tool === "erase" ? "h_erase" : "h_part");
+  $("#electronBtn").textContent = electrons ? t("electrons_on") : t("electrons_off");
+  $("#electronBtn").classList.toggle("on", electrons);
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  document.title = t("title");
+  syncUI(); renderSel();
+}
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+
+// =====================================================================
+// 9) PAYLAŞIM:  c=tür:x:y:yön:değer:artı:kapalı_...
+// =====================================================================
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2200);
+}
+const TCODE = { wire: "w", battery: "b", resistor: "r", bulb: "l", switch: "s", capacitor: "c", ammeter: "a", voltmeter: "v" };
+const TDECODE = Object.fromEntries(Object.entries(TCODE).map(([k, v]) => [v, k]));
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  if (preset !== "custom") q.set("p", preset);
+  else q.set("c", [...parts.values()].map((p) => [TCODE[p.type], p.x, p.y, p.o, p.value ?? "", p.plus, p.closed ? 1 : 0].join(":")).join("_"));
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+function loadFromUrl() {
+  const c = url.get("c");
+  if (!c) return false;
+  parts = new Map();
+  for (const s of c.split("_").slice(0, 300)) {
+    const [tc, x, y, o, val, plus, cl] = s.split(":");
+    const type = TDECODE[tc];
+    if (!type || (o !== "h" && o !== "v")) continue;
+    const extra = { plus: plus === "b" ? "b" : "a", closed: cl === "1" };
+    const v = parseFloat(val); if (Number.isFinite(v) && DEF[type].value !== undefined) extra.value = Math.max(0, Math.min(100, v));
+    place(type, +x, +y, o, extra);
+  }
+  preset = "custom";
+  return true;
+}
+
+// =====================================================================
+// 10) BAŞLAT
+// =====================================================================
+window.addEventListener("resize", resize);
+resize();
+if (!loadFromUrl()) loadPreset(PRESETS[url.get("p")] ? url.get("p") : "basic");
+applyLang();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

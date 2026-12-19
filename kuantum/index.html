@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Tunnel — Schrödinger Equation Live</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  .hud {
+    position: absolute; top: 12px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted); pointer-events: none; text-shadow: 0 1px 3px #000;
+  }
+  .panel {
+    width: 340px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .chips button { padding: 6px 10px; font-size: 13px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .stat { background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font-size: 18px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .chartbox { background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 6px; }
+  #chart { width: 100%; height: 140px; display: block; }
+  .caption { font-size: 12px; color: var(--muted); margin: 6px 0 4px; line-height: 1.4; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; transition: opacity .2s; }
+  .row.off { opacity: .35; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .hud { flex-direction: column; gap: 3px; font-size: 12px; }
+    .hud > :last-child { opacity: .8; }
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 55vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Quantum Tunnel: solve the Schrödinger equation live and watch a particle pass through a wall it cannot climb.">
+<meta property="og:description" content="Quantum Tunnel: solve the Schrödinger equation live and watch a particle pass through a wall it cannot climb.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="main"></canvas>
+    <div class="hud"><span id="info"></span><span id="hint"></span></div>
+  </div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="play" class="primary"></button>
+      <button id="reset" data-i18n="reset"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="measure"></div>
+    <div class="stats">
+      <div class="stat"><div class="k" data-i18n="s_trans"></div><div class="v" id="vT">–</div></div>
+      <div class="stat"><div class="k" data-i18n="s_refl"></div><div class="v" id="vR">–</div></div>
+      <div class="stat"><div class="k" data-i18n="s_theory"></div><div class="v" id="vTh">–</div></div>
+      <div class="stat"><div class="k" data-i18n="s_total"></div><div class="v" id="vN">–</div></div>
+    </div>
+    <div class="chartbox"><canvas id="chart"></canvas></div>
+    <div class="caption" id="chartCap"></div>
+
+    <div class="section" data-i18n="tools"></div>
+    <div class="chips" id="tools"></div>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <div id="controls"></div>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations",    title: "Quantum Tunnel",
+    tagline: "A particle as a wave: watch it leak through walls it cannot climb.",
+    play: "Play", pause: "Pause", reset: "Restart", share: "Share",
+    copied: "Link copied!", copy_manual: "Copy this link:",
+    measure: "Measurements", s_trans: "Got through", s_refl: "Bounced back", s_theory: "Theory (get through)", s_total: "Total probability",
+    chart_cap: "Line: chance to get through at each energy (theory) · Shaded: energies inside the packet · Dot: measured",
+    chart_trap: "Here the particle is trapped: there is no “other side” to get through to.",
+    chart_free: "No obstacle: nothing to tunnel through. Watch the packet spread out instead.",
+    tools: "Tool (on the stage)", t_packet: "Fire particle", t_draw: "Draw wall", t_erase: "Erase",
+    h_packet: "Tap to fire right · drag left to fire left", h_draw: "Drag to draw the energy landscape", h_erase: "Drag to flatten the ground",
+    experiments: "Experiments",
+    p_tunnel: "Tunnelling", p_step: "Step", p_double: "Resonance", p_free: "Free particle", p_osc: "Oscillator", p_well: "Quantum well",
+    settings: "Settings",
+    E: "Particle energy", s: "Packet width", V0: "Wall height", a: "Wall width", speed: "Speed",
+    time: "time",
+    about_h: "What is going on?",
+    about1: "In quantum physics a particle is a wave of possibility. The glowing curve shows where the particle is likely to be; its colours show the wave's phase (how far through its cycle it is). The grey shape is the wall: an energy hill. The dashed line is the particle's energy.",
+    about2: "A ball could never roll over a hill higher than its energy. A quantum wave can: inside the wall it fades quickly but not to zero, so part of it appears on the other side. This tunnelling powers the Sun (protons tunnel together to fuse), makes flash memory work and lets microscopes see single atoms.",
+    about3: "Two walls make a trap with a leak. At special energies the wave bounces inside in step with itself and passes almost completely: resonance. The chart shows these peaks; the measured dot always sits under the theory line."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar",    title: "Kuantum Tüneli",
+    tagline: "Dalga olarak parçacık: tırmanamadığı duvarın içinden sızışını izle.",
+    play: "Oynat", pause: "Duraklat", reset: "Baştan", share: "Paylaş",
+    copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    measure: "Ölçümler", s_trans: "Geçen", s_refl: "Geri sekenler", s_theory: "Teori (geçme)", s_total: "Toplam olasılık",
+    chart_cap: "Çizgi: her enerjide geçme olasılığı (teori) · Gölge: paketteki enerjiler · Nokta: ölçülen",
+    chart_trap: "Burada parçacık kapana kısılmış: geçebileceği bir “öbür taraf” yok.",
+    chart_free: "Engel yok, tünellenecek bir şey de yok. Bunun yerine paketin nasıl yayıldığını izle.",
+    tools: "Araç (sahnede)", t_packet: "Parçacık fırlat", t_draw: "Duvar çiz", t_erase: "Sil",
+    h_packet: "Dokun: sağa fırlat · sola sürükle: sola fırlat", h_draw: "Enerji manzarasını çizmek için sürükle", h_erase: "Zemini düzleştirmek için sürükle",
+    experiments: "Deneyler",
+    p_tunnel: "Tünel etkisi", p_step: "Basamak", p_double: "Rezonans", p_free: "Serbest parçacık", p_osc: "Salınıcı", p_well: "Kuantum kuyusu",
+    settings: "Ayarlar",
+    E: "Parçacığın enerjisi", s: "Paket genişliği", V0: "Duvar yüksekliği", a: "Duvar kalınlığı", speed: "Hız",
+    time: "zaman",
+    about_h: "Ne oluyor?",
+    about1: "Kuantum fiziğinde parçacık bir olasılık dalgasıdır. Parlayan eğri parçacığın nerede bulunabileceğini, renkleri ise dalganın fazını (salınımının neresinde olduğunu) gösterir. Gri şekil duvardır: bir enerji tepesi. Kesikli çizgi parçacığın enerjisidir.",
+    about2: "Bir top, enerjisinden yüksek bir tepeyi asla aşamaz. Kuantum dalgası aşabilir: duvarın içinde hızla söner ama sıfıra inmez, bu yüzden bir kısmı öbür tarafta belirir. Güneş bu tünel etkisiyle yanar (protonlar tünelleyerek kaynaşır); flash bellekler bununla çalışır ve tünelleme mikroskopları tek tek atomları bununla görür.",
+    about3: "İki duvar, sızdıran bir tuzak oluşturur. Belirli enerjilerde dalga içeride kendisiyle uyum içinde gidip gelir ve neredeyse tamamen geçer: rezonans. Grafik bu tepeleri gösterir; ölçülen nokta hep teori çizgisinin üzerine düşer."
+  }
+};
+
+// =====================================================================
+// 2) SAYISAL KURULUM  (birimler: ħ = m = 1)
+// =====================================================================
+const N = 2048;            // ızgara noktası (FFT için 2'nin kuvveti)
+const L = 400;             // kutu uzunluğu
+const DX = L / N;
+const DT = 0.02;           // zaman adımı
+const XC = 200;            // sahnenin ortası
+const ABS = 40;            // iki kenardaki "emici" bölge (dalga geri sekmesin diye)
+const VMAX = 5;            // ekranda gösterilen en yüksek enerji
+const XV0 = 30, XV1 = 370; // ekranda görünen aralık
+const OMEGA = 0.05;        // salınıcının açısal frekansı
+const GAP = 10;            // rezonans deneyinde iki duvar arası
+
+const re = new Float64Array(N), im = new Float64Array(N);
+const V = new Float64Array(N);
+const expVr = new Float64Array(N), expVi = new Float64Array(N);
+const kinR = new Float64Array(N), kinI = new Float64Array(N);
+const absA = new Float64Array(N);
+
+// FFT tabloları
+const COS = new Float64Array(N / 2), SIN = new Float64Array(N / 2), REV = new Uint32Array(N);
+for (let k = 0; k < N / 2; k++) { COS[k] = Math.cos((2 * Math.PI * k) / N); SIN[k] = Math.sin((2 * Math.PI * k) / N); }
+{ const bits = Math.log2(N); for (let i = 0; i < N; i++) { let r = 0; for (let b = 0; b < bits; b++) r |= ((i >> b) & 1) << (bits - 1 - b); REV[i] = r; } }
+
+// Hızlı Fourier dönüşümü (konum ↔ momentum)
+function fft(ar, ai, inverse) {
+  for (let i = 0; i < N; i++) { const j = REV[i]; if (j > i) { let t = ar[i]; ar[i] = ar[j]; ar[j] = t; t = ai[i]; ai[i] = ai[j]; ai[j] = t; } }
+  for (let size = 2; size <= N; size <<= 1) {
+    const half = size >> 1, step = N / size;
+    for (let i = 0; i < N; i += size) {
+      for (let j = 0; j < half; j++) {
+        const k = j * step, wr = COS[k], wi = inverse ? SIN[k] : -SIN[k];
+        const a = i + j, b = a + half;
+        const tr = ar[b] * wr - ai[b] * wi, ti = ar[b] * wi + ai[b] * wr;
+        ar[b] = ar[a] - tr; ai[b] = ai[a] - ti; ar[a] += tr; ai[a] += ti;
+      }
+    }
+  }
+  if (inverse) for (let i = 0; i < N; i++) { ar[i] /= N; ai[i] /= N; }
+}
+
+// Kinetik enerji çarpanı: momentum uzayında e^{-i k² dt / 2}
+const KS = new Float64Array(N);
+for (let j = 0; j < N; j++) {
+  const k = ((2 * Math.PI) / L) * (j < N / 2 ? j : j - N);
+  KS[j] = k;
+  kinR[j] = Math.cos((-k * k * DT) / 2); kinI[j] = Math.sin((-k * k * DT) / 2);
+}
+// Kenarlardaki emici bölge: dalgayı yavaşça yutar
+const iAbsL = Math.ceil(ABS / DX), iAbsR = Math.floor((L - ABS) / DX);
+for (let i = 0; i < N; i++) {
+  const x = i * DX;
+  const d = x < ABS ? (ABS - x) / ABS : x > L - ABS ? (x - (L - ABS)) / ABS : 0;
+  absA[i] = Math.exp(-0.5 * d * d * DT);
+}
+function updateExpV() {
+  for (let i = 0; i < N; i++) { const ph = (-V[i] * DT) / 2; expVr[i] = Math.cos(ph); expVi[i] = Math.sin(ph); }
+}
+
+// =====================================================================
+// 3) ZAMAN ADIMI: "bölünmüş operatör" yöntemi (yarım potansiyel → kinetik → yarım potansiyel)
+// =====================================================================
+let lossL = 0, lossR = 0, simTime = 0;
+function halfV() {
+  for (let i = 0; i < N; i++) {
+    const a = re[i], b = im[i], c = expVr[i], s = expVi[i];
+    re[i] = a * c - b * s; im[i] = a * s + b * c;
+  }
+}
+function step() {
+  halfV();
+  fft(re, im, false);
+  for (let j = 0; j < N; j++) { const a = re[j], b = im[j]; re[j] = a * kinR[j] - b * kinI[j]; im[j] = a * kinI[j] + b * kinR[j]; }
+  fft(re, im, true);
+  halfV();
+  // Emici kenarlar: yutulan olasılığı hangi taraftan gittiyse oraya yaz
+  for (let i = 0; i < iAbsL; i++) { const f = absA[i], p = re[i] * re[i] + im[i] * im[i]; lossL += p * (1 - f * f) * DX; re[i] *= f; im[i] *= f; }
+  for (let i = iAbsR + 1; i < N; i++) { const f = absA[i], p = re[i] * re[i] + im[i] * im[i]; lossR += p * (1 - f * f) * DX; re[i] *= f; im[i] *= f; }
+  simTime += DT;
+}
+
+// =====================================================================
+// 4) TEORİ: aktarım matrisi ile geçme olasılığı T(E)
+// =====================================================================
+// Potansiyelin değiştiği bölge [featA, featB]; dışarıda sabit VL ve VR.
+let featA = -1, featB = -1, VL = 0, VR = 0, theoryOK = false;
+function findFeatures() {
+  const i0 = iAbsL, i1 = iAbsR;
+  VL = V[i0]; VR = V[i1];
+  featA = -1; featB = -1;
+  for (let i = i0; i <= i1; i++) if (Math.abs(V[i] - VL) > 1e-9) { featA = i; break; }
+  for (let i = i1; i >= i0; i--) if (Math.abs(V[i] - VR) > 1e-9) { featB = i; break; }
+  theoryOK = VL < VMAX && VR < VMAX && featA >= 0;
+}
+// Sağdan yalnızca giden dalga (e^{ikx}) varsayıp, Schrödinger denklemini hücre hücre sola doğru çöz.
+function transmission(E) {
+  if (E <= VL || E <= VR || featA < 0) return featA < 0 && E > VL ? 1 : 0;
+  const kL = Math.sqrt(2 * (E - VL)), kR = Math.sqrt(2 * (E - VR));
+  let pr = 1, pi = 0, dr = 0, di = kR;     // ψ = 1, ψ' = i kR
+  for (let i = featB; i >= featA; i--) {
+    const q2 = 2 * (E - V[i]);
+    let c, sq, qs;                           // geriye doğru DX kadar ilerleme matrisi
+    if (q2 > 1e-12) { const q = Math.sqrt(q2), x = q * DX; c = Math.cos(x); sq = Math.sin(x) / q; qs = q * Math.sin(x); }
+    else if (q2 < -1e-12) { const k = Math.sqrt(-q2), x = k * DX; c = Math.cosh(x); sq = Math.sinh(x) / k; qs = -k * Math.sinh(x); }
+    else { c = 1; sq = DX; qs = 0; }
+    const npr = c * pr - sq * dr, npi = c * pi - sq * di;
+    const ndr = qs * pr + c * dr, ndi = qs * pi + c * di;
+    pr = npr; pi = npi; dr = ndr; di = ndi;
+    if (!(Math.abs(pr) < 1e150 && Math.abs(dr) < 1e150)) return 0;  // çok kalın duvar: ~0
+  }
+  // Soldaki gelen dalganın genliği A
+  const Ar = (pr + di / kL) / 2, Ai = (pi - dr / kL) / 2;
+  const T = kR / kL / (Ar * Ar + Ai * Ai);
+  return Math.min(1, Math.max(0, T));
+}
+const CURVE_N = 300, curve = new Float64Array(CURVE_N + 1);
+function computeTheory() {
+  findFeatures();
+  for (let j = 0; j <= CURVE_N; j++) curve[j] = transmission((j / CURVE_N) * VMAX);
+}
+// Paketin içindeki bütün momentumlar üzerinden ortalama geçme olasılığı
+function packetTheory() {
+  if (!theoryOK || packet.k0 <= 0 || packet.x0 >= featA * DX) return null;
+  const sk = 1 / (packet.s * Math.SQRT2);
+  let sw = 0, st = 0;
+  for (let j = -60; j <= 60; j++) {
+    const k = packet.k0 + (j / 60) * 5 * sk;
+    const w = Math.exp(-((k - packet.k0) ** 2) * packet.s * packet.s);
+    sw += w; if (k > 0) st += w * transmission(k * k / 2 + VL);
+  }
+  return st / sw;
+}
+
+// =====================================================================
+// 5) DENEYLER ve PAKET
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+const inputs = {};
+const CONTROLS = [
+  { key: "E",     min: 0.1, max: 4,   step: 0.01, value: 1,   dec: 2 },
+  { key: "s",     min: 3,   max: 25,  step: 0.5,  value: 8,   dec: 1 },
+  { key: "V0",    min: 0,   max: 5,   step: 0.05, value: 1.3, dec: 2 },
+  { key: "a",     min: 0.4, max: 10,  step: 0.1,  value: 2,   dec: 1 },
+  { key: "speed", min: 5,   max: 150, step: 5,    value: 40,  dec: 0 },
+];
+const P = () => Object.fromEntries(CONTROLS.map((c) => [c.key, parseFloat(inputs[c.key].value)]));
+// Her deneyin kendi başlangıç ayarları
+const PRESET_DEFAULTS = {
+  tunnel: { E: 1, s: 8, V0: 1.3, a: 2 },
+  step:   { E: 1, s: 8, V0: 0.8 },
+  double: { s: 25, V0: 2, a: 0.6 },
+  free:   { E: 1, s: 4 },
+  osc:    {},
+  well:   { E: 1, s: 5 },
+};
+let preset = "tunnel";
+let packet = { x0: 100, k0: 1, s: 8 };
+let pScale = 1;   // |ψ|² ekran ölçeği
+
+function buildV() {
+  const p = P();
+  for (let i = 0; i < N; i++) {
+    const x = i * DX;
+    let v = 0;
+    switch (preset) {
+      case "tunnel": v = Math.abs(x - XC) < p.a / 2 ? p.V0 : 0; break;
+      case "step": v = x > XC ? p.V0 : 0; break;
+      case "double": {
+        const c1 = XC - GAP / 2 - p.a / 2, c2 = XC + GAP / 2 + p.a / 2;
+        v = Math.abs(x - c1) < p.a / 2 || Math.abs(x - c2) < p.a / 2 ? p.V0 : 0; break;
+      }
+      case "osc": v = Math.min(200, 0.5 * OMEGA * OMEGA * (x - XC) ** 2); break;
+      case "well": v = Math.abs(x - XC) > 40 ? 60 : 0; break;
+      case "custom": v = V[i]; break;
+      default: v = 0;
+    }
+    V[i] = v;
+  }
+  updateExpV();
+  computeTheory();
+}
+
+function setPacket(x0, k0, s) {
+  packet = { x0, k0, s };
+  let norm = 0;
+  for (let i = 0; i < N; i++) {
+    const x = i * DX, g = Math.exp(-((x - x0) ** 2) / (2 * s * s));
+    re[i] = g * Math.cos(k0 * x); im[i] = g * Math.sin(k0 * x);
+    norm += g * g * DX;
+  }
+  const f = 1 / Math.sqrt(norm);
+  let peak = 0;
+  for (let i = 0; i < N; i++) { re[i] *= f; im[i] *= f; peak = Math.max(peak, re[i] * re[i] + im[i] * im[i]); }
+  pScale = peak;
+  lossL = 0; lossR = 0; simTime = 0; measuredDot = null;
+}
+
+// Deneyin başlangıç paketi
+function startPacket() {
+  const p = P();
+  if (preset === "osc") { setPacket(XC - 40, 0, 1 / Math.sqrt(OMEGA)); return; }
+  if (preset === "well") { setPacket(XC - 15, Math.sqrt(2 * p.E), Math.min(p.s, 6)); return; }
+  const sd = p.s / Math.SQRT2;   // |ψ|²'nin standart sapması
+  let edge = XC;
+  if (featA >= 0) edge = featA * DX;
+  let x0 = preset === "free" ? XC - 80 : edge - 4 * sd - 8;
+  x0 = Math.max(x0, ABS + 3 * sd + 5);
+  setPacket(x0, Math.sqrt(2 * p.E), p.s);
+}
+
+function loadPreset(name, fromUrl = false) {
+  preset = name;
+  if (!fromUrl) {
+    const d = PRESET_DEFAULTS[name] || {};
+    for (const [k, v] of Object.entries(d)) { inputs[k].value = v; inputs[k].show(); }
+  }
+  buildV();
+  // Rezonans deneyi: teorideki en yüksek geçme tepesini bul ve enerjiyi oraya ayarla
+  if (name === "double" && !fromUrl) {
+    let best = 0, bestE = 1;
+    for (let E = 0.5; E <= 2.5; E += 0.002) { const T = transmission(E); if (T > best) { best = T; bestE = E; } }
+    inputs.E.value = bestE.toFixed(2); inputs.E.show();
+  }
+  startPacket();
+  syncUI();
+}
+
+// =====================================================================
+// 6) ÇİZİM
+// =====================================================================
+const stage = $("#stage"), canvas = $("#main"), ctx = canvas.getContext("2d");
+const chart = $("#chart"), cctx = chart.getContext("2d");
+let W = 0, H = 0, CW = 0, CH = 0;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cr = chart.getBoundingClientRect();
+  CW = cr.width; CH = cr.height;
+  chart.width = Math.round(CW * dpr); chart.height = Math.round(CH * dpr);
+  cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+const PL = 14, PT = 44;
+const plotB = () => H - 34, plotH = () => plotB() - PT;
+const xs = (x) => PL + ((x - XV0) / (XV1 - XV0)) * (W - 2 * PL);
+const xw = (px) => XV0 + ((px - PL) / (W - 2 * PL)) * (XV1 - XV0);
+const yV = (v) => plotB() - (v / VMAX) * plotH();
+
+let meanE = 0;
+function expectations() {
+  // <V> konumda, <K> momentum uzayında
+  let nrm = 0, ev = 0;
+  for (let i = 0; i < N; i++) { const p = re[i] * re[i] + im[i] * im[i]; nrm += p; ev += p * V[i]; }
+  const tr = Float64Array.from(re), ti = Float64Array.from(im);
+  fft(tr, ti, false);
+  let nk = 0, ek = 0;
+  for (let j = 0; j < N; j++) { const p = tr[j] * tr[j] + ti[j] * ti[j]; nk += p; ek += (p * KS[j] * KS[j]) / 2; }
+  return { norm: nrm * DX, E: nk > 0 ? ek / nk + (nrm > 0 ? ev / nrm : 0) : 0 };
+}
+
+function draw() {
+  const B = plotB();
+  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
+  // Emici kenarlar (soluk)
+  ctx.fillStyle = "rgba(255,255,255,.025)";
+  ctx.fillRect(xs(XV0), PT, xs(ABS) - xs(XV0), B - PT);
+  ctx.fillRect(xs(L - ABS), PT, xs(XV1) - xs(L - ABS), B - PT);
+  // Zemin çizgisi
+  ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, B + 0.5); ctx.lineTo(W, B + 0.5); ctx.stroke();
+
+  // Potansiyel (duvarlar)
+  ctx.beginPath(); ctx.moveTo(xs(XV0), B);
+  const i0 = Math.floor(XV0 / DX), i1 = Math.ceil(XV1 / DX);
+  for (let i = i0; i <= i1; i++) ctx.lineTo(xs(i * DX), Math.max(PT - 6, yV(V[i])));
+  ctx.lineTo(xs(XV1), B); ctx.closePath();
+  ctx.fillStyle = "rgba(160,170,190,.16)"; ctx.fill();
+  ctx.strokeStyle = "rgba(190,200,220,.7)"; ctx.lineWidth = 1.5; ctx.stroke();
+
+  // Olasılık yoğunluğu |ψ|², rengi fazı gösterir
+  // Ölçek: başlangıçtaki tepe yüksekliğin %62'si. Rezonansta olasılık birikip taşarsa ölçek küçülür
+  // (asla büyümez; böylece paketin yayılıp alçalması da görünür kalır).
+  let gmax = 0;
+  for (let i = 0; i < N; i++) { const p = re[i] * re[i] + im[i] * im[i]; if (p > gmax) gmax = p; }
+  if (gmax > pScale * 1.45) pScale = gmax / 1.45;
+  const amp = plotH() * 0.62 / pScale;
+  const cols = Math.ceil(W - 2 * PL);
+  ctx.beginPath();
+  let first = true;
+  for (let c = 0; c <= cols; c++) {
+    const xa = xw(PL + c), xb = xw(PL + c + 1);
+    let ia = Math.max(0, Math.floor(xa / DX)), ib = Math.min(N - 1, Math.max(ia, Math.floor(xb / DX)));
+    let pm = 0, im_ = ia;
+    for (let i = ia; i <= ib; i++) { const p = re[i] * re[i] + im[i] * im[i]; if (p > pm) { pm = p; im_ = i; } }
+    const y = Math.max(PT - 30, B - pm * amp);
+    if (B - y > 0.6) {
+      const hue = ((Math.atan2(im[im_], re[im_]) * 180) / Math.PI + 360) % 360;
+      ctx.fillStyle = `hsla(${hue.toFixed(0)},90%,60%,.85)`;
+      ctx.fillRect(PL + c, y, 1.2, B - y);
+    }
+    if (first) { ctx.moveTo(PL + c, y); first = false; } else ctx.lineTo(PL + c, y);
+  }
+  ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 1.3; ctx.stroke();
+
+  // Duvarların çizgisini dalganın üstüne bir kez daha çiz (ince duvarlar kaybolmasın)
+  ctx.beginPath();
+  for (let i = i0; i <= i1; i++) { const X = xs(i * DX), Y = Math.max(PT - 6, yV(V[i])); i === i0 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); }
+  ctx.strokeStyle = "rgba(220,228,240,.9)"; ctx.lineWidth = 1.6; ctx.stroke();
+  // Ekranda birkaç pikselden ince kalan duvarlar: en az 9 piksel genişliğinde, taranmış yarı saydam
+  // bir şerit olarak dalganın üstüne çiz. (Yalnızca görünüm; fizikteki genişlik değişmez.)
+  for (let i = i0; i <= i1; i++) {
+    if (!(V[i] > 0.02)) continue;
+    let j = i, vmax = V[i];
+    while (j + 1 <= i1 && V[j + 1] > 0.02) { j++; if (V[j] > vmax) vmax = V[j]; }
+    const xa = xs(i * DX), xb = xs((j + 1) * DX), wpx = xb - xa;
+    if (wpx < 9) {
+      const cx = (xa + xb) / 2, hw = 4.5, top = Math.max(PT - 6, yV(vmax));
+      ctx.fillStyle = "rgba(200,210,232,.30)"; ctx.fillRect(cx - hw, top, hw * 2, B - top);
+      ctx.save(); ctx.beginPath(); ctx.rect(cx - hw, top, hw * 2, B - top); ctx.clip();
+      ctx.strokeStyle = "rgba(235,240,250,.45)"; ctx.lineWidth = 1;
+      for (let y = top - 10; y < B + 10; y += 7) { ctx.beginPath(); ctx.moveTo(cx - hw, y + 9); ctx.lineTo(cx + hw, y); ctx.stroke(); }
+      ctx.restore();
+      ctx.strokeStyle = "rgba(235,240,250,.95)"; ctx.lineWidth = 1.4; ctx.strokeRect(cx - hw, top, hw * 2, B - top);
+    }
+    i = j;
+  }
+
+  // Ortalama enerji çizgisi
+  const ex = expectations();
+  meanE = ex.E;
+  if (meanE < VMAX) {
+    const y = yV(meanE);
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = "rgba(255,211,107,.8)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(PL, y); ctx.lineTo(W - PL, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#ffd36b"; ctx.font = "600 12px system-ui, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("E", PL + 4, y - 5);
+  }
+
+  // Fırlatma oku
+  if (drag && tool === "packet") {
+    const dir = drag.x1 < drag.x0 - 10 ? -1 : 1;
+    const X = xs(drag.x0), Y = B - 24;
+    ctx.strokeStyle = "#6ea8ff"; ctx.fillStyle = "#6ea8ff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + dir * 40, Y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X + dir * 48, Y); ctx.lineTo(X + dir * 38, Y - 6); ctx.lineTo(X + dir * 38, Y + 6); ctx.fill();
+  }
+  updateStats(ex.norm);
+}
+
+// Ölçümler
+let measuredDot = null, lastStats = 0;
+function regionProbs() {
+  if (!theoryOK) return null;
+  let pl = lossL, pr = lossR;
+  for (let i = 0; i < featA; i++) pl += (re[i] * re[i] + im[i] * im[i]) * DX;
+  for (let i = featB + 1; i < N; i++) pr += (re[i] * re[i] + im[i] * im[i]) * DX;
+  // Duvarın çevresinde kalan olasılık (paketin genişliği kadar pay ile)
+  const m = Math.ceil((3 * packet.s) / Math.SQRT2 / DX);
+  let near = 0;
+  for (let i = Math.max(0, featA - m); i <= Math.min(N - 1, featB + m); i++) near += (re[i] * re[i] + im[i] * im[i]) * DX;
+  return { T: pr, R: pl, near };
+}
+// Saçılma bitti mi? Paket duvara ulaşmış olmalı VE duvarın çevresi boşalmış olmalı.
+function scatterDone(rp) {
+  if (!rp || packet.k0 <= 0) return false;
+  const tArrive = Math.max(0, featA * DX - packet.x0) / packet.k0;
+  return simTime > tArrive && rp.near < 0.003;
+}
+function updateStats(norm) {
+  const now = performance.now();
+  if (now - lastStats < 120) return;
+  lastStats = now;
+  const pct = (v) => (v * 100).toFixed(1) + "%";
+  const rp = regionProbs(), th = packetTheory();
+  $("#vT").textContent = rp ? pct(rp.T) : "–";
+  $("#vR").textContent = rp ? pct(rp.R) : "–";
+  $("#vTh").textContent = th === null ? "–" : pct(th);
+  $("#vN").textContent = pct(norm + lossL + lossR);
+  // Saçılma bitince ölçülen noktayı grafiğe koy
+  if (th !== null && !measuredDot && scatterDone(rp)) measuredDot = { E: packet.k0 * packet.k0 / 2 + VL, T: rp.T };
+  $("#info").textContent = `${t("time")} ${simTime.toFixed(0)} · ⟨E⟩ = ${meanE.toFixed(2)}`;
+  drawChart();
+}
+
+function drawChart() {
+  const w = CW, h = CH, l = 30, r = 8, tp = 8, b = 20;
+  const gx = (E) => l + (E / VMAX) * (w - l - r), gy = (T) => h - b - T * (h - b - tp);
+  cctx.clearRect(0, 0, w, h);
+  cctx.font = "11px system-ui, sans-serif"; cctx.fillStyle = "#8b93a7"; cctx.strokeStyle = "rgba(255,255,255,.1)";
+  cctx.textAlign = "right";
+  for (const T of [0, 0.5, 1]) { cctx.beginPath(); cctx.moveTo(l, gy(T)); cctx.lineTo(w - r, gy(T)); cctx.stroke(); cctx.fillText(T * 100 + "%", l - 4, gy(T) + 4); }
+  cctx.textAlign = "center";
+  for (let E = 0; E <= VMAX; E++) cctx.fillText(E, gx(E), h - 5);
+  if (!theoryOK) {
+    $("#chartCap").textContent = featA < 0 && VL < VMAX ? t("chart_free") : t("chart_trap");
+    return;
+  }
+  $("#chartCap").textContent = t("chart_cap");
+  // Paketteki enerji dağılımı (gölge)
+  if (packet.k0 > 0) {
+    const sk = 1 / (packet.s * Math.SQRT2);
+    cctx.beginPath(); let started = false;
+    for (let j = -60; j <= 60; j++) {
+      const k = packet.k0 + (j / 60) * 4 * sk; if (k <= 0) continue;
+      const E = k * k / 2 + VL, wgt = Math.exp(-((k - packet.k0) ** 2) * packet.s * packet.s);
+      if (!started) { cctx.moveTo(gx(E), gy(0)); started = true; }
+      cctx.lineTo(gx(E), gy(wgt * 0.9));
+    }
+    cctx.lineTo(gx(((packet.k0 + 4 * sk) ** 2) / 2 + VL), gy(0)); cctx.closePath();
+    cctx.fillStyle = "rgba(255,211,107,.18)"; cctx.fill();
+  }
+  // Teori eğrisi
+  cctx.beginPath();
+  for (let j = 0; j <= CURVE_N; j++) { const X = gx((j / CURVE_N) * VMAX), Y = gy(curve[j]); j ? cctx.lineTo(X, Y) : cctx.moveTo(X, Y); }
+  cctx.strokeStyle = "#6ea8ff"; cctx.lineWidth = 1.6; cctx.stroke();
+  // Ölçülen
+  if (measuredDot) {
+    cctx.fillStyle = "#ffd36b"; cctx.beginPath(); cctx.arc(gx(measuredDot.E), gy(measuredDot.T), 4.5, 0, Math.PI * 2); cctx.fill();
+  }
+}
+
+// =====================================================================
+// 7) DÖNGÜ
+// =====================================================================
+let running = true;
+function loop() {
+  if (running) { const n = P().speed; for (let k = 0; k < n; k++) step(); }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+// =====================================================================
+// 8) ETKİLEŞİM
+// =====================================================================
+let tool = "packet", drag = null;
+const TOOLS = ["packet", "draw", "erase"];
+function evX(e) { const r = canvas.getBoundingClientRect(); return [xw(e.clientX - r.left), e.clientY - r.top]; }
+function paintV(xa, ya, xb, yb) {
+  const va = tool === "erase" ? 0 : Math.max(0, Math.min(VMAX, ((plotB() - ya) / plotH()) * VMAX));
+  const vb = tool === "erase" ? 0 : Math.max(0, Math.min(VMAX, ((plotB() - yb) / plotH()) * VMAX));
+  let ia = Math.round(xa / DX), ib = Math.round(xb / DX);
+  if (ia > ib) { [ia, ib] = [ib, ia]; }
+  for (let i = Math.max(iAbsL, ia - 1); i <= Math.min(iAbsR, ib + 1); i++) {
+    const u = ib === ia ? 0 : (i - Math.round(xa / DX)) / (Math.round(xb / DX) - Math.round(xa / DX));
+    V[i] = tool === "erase" ? 0 : va + (vb - va) * Math.max(0, Math.min(1, u));
+  }
+}
+canvas.addEventListener("pointerdown", (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  const [x, y] = evX(e);
+  drag = { x0: x, y0: y, x1: x, y1: y };
+  if (tool !== "packet") {
+    if (preset !== "custom") { preset = "custom"; syncUI(); }
+    paintV(x, y, x, y); updateExpV();
+  }
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  const [x, y] = evX(e);
+  if (tool !== "packet") { paintV(drag.x1, drag.y1, x, y); updateExpV(); }
+  drag.x1 = x; drag.y1 = y;
+});
+const endDrag = () => {
+  if (!drag) return;
+  if (tool === "packet") {
+    const p = P(), dir = drag.x1 < drag.x0 - 10 ? -1 : 1;
+    const x0 = Math.max(ABS + 5, Math.min(L - ABS - 5, drag.x0));
+    setPacket(x0, dir * Math.sqrt(2 * p.E), p.s);
+  } else computeTheory();
+  drag = null;
+};
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+
+// Panel
+for (const k of TOOLS) {
+  const b = document.createElement("button");
+  b.dataset.tool = k; b.dataset.i18n = "t_" + k;
+  b.onclick = () => { tool = k; syncUI(); };
+  $("#tools").appendChild(b);
+}
+for (const k of Object.keys(PRESET_DEFAULTS)) {
+  const b = document.createElement("button");
+  b.dataset.p = k; b.dataset.i18n = "p_" + k;
+  b.onclick = () => loadPreset(k);
+  $("#presets").appendChild(b);
+}
+for (const c of CONTROLS) {
+  const row = document.createElement("label");
+  row.className = "row"; row.dataset.key = c.key;
+  row.innerHTML = `<span data-i18n="${c.key}"></span><output></output>
+    <input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;
+  const input = row.querySelector("input"), out = row.querySelector("output");
+  const v = parseFloat(url.get(c.key));
+  input.value = Number.isFinite(v) ? Math.min(c.max, Math.max(c.min, v)) : c.value;
+  input.show = () => (out.textContent = Number(input.value).toFixed(c.dec));
+  input.show();
+  input.addEventListener("input", () => {
+    input.show();
+    if (c.key === "V0" || c.key === "a") { if (["tunnel", "step", "double"].includes(preset)) { buildV(); measuredDot = null; } }
+    else if (c.key === "E" || c.key === "s") startPacket();
+  });
+  inputs[c.key] = input;
+  $("#controls").appendChild(row);
+}
+function syncUI() {
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === preset));
+  document.querySelectorAll("#tools button").forEach((b) => b.classList.toggle("on", b.dataset.tool === tool));
+  const wallOn = ["tunnel", "step", "double"].includes(preset);
+  document.querySelector('[data-key="V0"]').classList.toggle("off", !wallOn);
+  document.querySelector('[data-key="a"]').classList.toggle("off", !(wallOn && preset !== "step"));
+  document.querySelector('[data-key="E"]').classList.toggle("off", preset === "osc");
+  $("#play").textContent = running ? t("pause") : t("play");
+  $("#hint").textContent = t("h_" + tool);
+}
+$("#play").onclick = () => { running = !running; syncUI(); };
+$("#reset").onclick = () => { if (preset === "custom") { const p = P(); setPacket(ABS + 40, Math.sqrt(2 * p.E), p.s); } else loadPreset(preset, true); };
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  document.title = t("title");
+  syncUI(); drawChart();
+}
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+
+// =====================================================================
+// 9) PAYLAŞIM  (çizilen duvarlar: 256 örnek × 2 karakter, 0.1 enerji adımı)
+// =====================================================================
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+const SAMPLES = 256;
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  q.set("p", preset);
+  for (const c of CONTROLS) q.set(c.key, inputs[c.key].value);
+  if (preset === "custom") {
+    let s = "";
+    for (let j = 0; j < SAMPLES; j++) {
+      const i = Math.round(iAbsL + ((iAbsR - iAbsL) * j) / (SAMPLES - 1));
+      s += Math.min(1295, Math.round(V[i] * 10)).toString(36).padStart(2, "0");
+    }
+    q.set("v", s);
+  }
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+
+// =====================================================================
+// 10) BAŞLAT
+// =====================================================================
+window.addEventListener("resize", () => { resize(); drawChart(); });
+resize();
+{
+  const p0 = url.get("p");
+  if (p0 === "custom" && /^[0-9a-z]{512}$/.test(url.get("v") || "")) {
+    const s = url.get("v");
+    V.fill(0);
+    for (let i = iAbsL; i <= iAbsR; i++) {
+      const j = Math.round(((i - iAbsL) / (iAbsR - iAbsL)) * (SAMPLES - 1));
+      V[i] = parseInt(s.substr(j * 2, 2), 36) / 10;
+    }
+    preset = "custom"; updateExpV(); computeTheory();
+    const p = P(); setPacket(ABS + 40, Math.sqrt(2 * p.E), p.s);
+    syncUI();
+  } else loadPreset(PRESET_DEFAULTS[p0] ? p0 : "tunnel", url.has("E"));
+}
+applyLang();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

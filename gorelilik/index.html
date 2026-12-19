@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relativity — Space, Time and the Speed of Light</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  .panel {
+    width: 340px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button:disabled { opacity: .35; cursor: default; }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .chips button { padding: 6px 10px; font-size: 13px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .stat { background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font-size: 18px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .caption { font-size: 13px; color: #c3c9d6; margin: 4px 0 6px; line-height: 1.45; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row.hide { display: none; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 75vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Relativity: light clocks, the twin paradox and cosmic muons on a live spacetime diagram. Free interactive simulation.">
+<meta property="og:description" content="Relativity: light clocks, the twin paradox and cosmic muons on a live spacetime diagram. Free interactive simulation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage"><canvas id="main"></canvas></div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="play" class="primary"></button>
+      <button id="reset" data-i18n="reset"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="viewfrom"></div>
+    <div class="chips" id="frames"></div>
+    <div class="chips"><button id="newtonBtn"></button></div>
+
+    <div class="section" data-i18n="measure"></div>
+    <div class="stats" id="stats"></div>
+    <div class="caption" id="caption"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <div id="controls"></div>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations",    title: "Relativity",
+    tagline: "Move fast enough and time itself bends. Einstein, live.",
+    play: "Play", pause: "Pause", reset: "Restart", share: "Share",
+    copied: "Link copied!", copy_manual: "Copy this link:",
+    experiments: "Experiments", viewfrom: "Seen from", measure: "Measurements", settings: "Settings",
+    p_clock: "Light clock", p_twins: "Twin paradox", p_simul: "Lightning on a train", p_muons: "Cosmic muons",
+    f_earth: "Earth", f_ship: "Ship", f_out: "Outgoing rocket", f_back: "Returning rocket", f_platform: "Platform", f_train: "Train", f_muon: "Muon",
+    newton_on: "Time dilation: ON", newton_off: "Time dilation: OFF (Newton)",
+    v: "Speed (fraction of light speed)", D: "Distance to the star (light-years)", N: "Number of muons", speed: "Playback speed",
+    gamma: "Time stretch γ", earthClock: "Earth clock", shipClock: "Ship clock", ratio: "Ratio",
+    homeTwin: "Twin at home", travTwin: "Travelling twin", theory: "Theory at reunion",
+    backT: "Back strike at", frontT: "Front strike at", diff: "Gap (theory)",
+    reached: "Reached the ground", thRel: "Theory (relativity)", thNewton: "Newton would say",
+    cap_clock: "Each clock ticks when its light pulse returns. Seen from Earth, the ship's light runs a longer zig-zag path, so its clock is slower by γ. Switch to “Ship”: now Earth's clock is the slow one. Both are right.",
+    cap_twins: "The travelling twin turns around; the one at home does not. That breaks the symmetry: when they meet, the traveller is younger in every frame. The dashed line shows what “now” means to the traveller; it jumps at the turnaround.",
+    cap_simul: "On the platform both strikes happen at once. On the train they do not: the front strike happens first. Neither is wrong: “at the same time” depends on how you move.",
+    cap_muons: "Muons are made 15 km up by cosmic rays and live only 2.2 µs on average. Without relativity almost none would reach the ground. Yet detectors see plenty: their clocks run slow. Seen from the muon, the atmosphere is squashed instead.",
+    diagram: "Spacetime diagram · time goes up · light moves at 45°",
+    click_hint: "Click the diagram to jump in time",
+    yr: "yr", ly: "ly", s: "s", ls: "light-s", us: "µs", km: "km", lus: "light-µs",
+    earth: "Earth", ship: "Ship", star: "Star", obsTrain: "Train rider", obsPlat: "Platform", ground: "Ground", top: "15 km",
+    about_h: "What is going on?",
+    about1: "Light always moves at the same speed, whoever measures it. Einstein realised that if this is true, time and space must stretch and squash to keep it so. Moving clocks tick slower (time dilation) and moving objects get shorter (length contraction), by the factor γ = 1/√(1 − v²/c²).",
+    about2: "The diagram below the scene is a map of space AND time. Each object draws a line (its worldline); light draws 45° lines. The dots on each worldline are ticks of that object's own clock: on fast movers they spread apart.",
+    about3: "This is not a trick of perception: GPS satellites correct their clocks for it every day, and particle accelerators rely on it."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar",    title: "Görelilik",
+    tagline: "Yeterince hızlı git; zamanın kendisi bükülsün. Einstein, canlı.",
+    play: "Oynat", pause: "Duraklat", reset: "Baştan", share: "Paylaş",
+    copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    experiments: "Deneyler", viewfrom: "Kimin gözünden", measure: "Ölçümler", settings: "Ayarlar",
+    p_clock: "Işık saati", p_twins: "İkizler paradoksu", p_simul: "Trende şimşek", p_muons: "Kozmik müonlar",
+    f_earth: "Dünya", f_ship: "Gemi", f_out: "Giden roket", f_back: "Dönen roket", f_platform: "Peron", f_train: "Tren", f_muon: "Müon",
+    newton_on: "Zaman genişlemesi: AÇIK", newton_off: "Zaman genişlemesi: KAPALI (Newton)",
+    v: "Hız (ışık hızına oranı)", D: "Yıldıza uzaklık (ışık yılı)", N: "Müon sayısı", speed: "Oynatma hızı",
+    gamma: "Zaman esnemesi γ", earthClock: "Dünya saati", shipClock: "Gemi saati", ratio: "Oran",
+    homeTwin: "Evdeki ikiz", travTwin: "Yolcu ikiz", theory: "Buluşmada teori",
+    backT: "Arka şimşek anı", frontT: "Ön şimşek anı", diff: "Fark (teori)",
+    reached: "Yere ulaşan", thRel: "Teori (görelilik)", thNewton: "Newton'a göre",
+    cap_clock: "Her saat, ışık atımı geri döndüğünde bir kez tıklar. Dünya'dan bakınca geminin ışığı daha uzun bir zikzak çizer; bu yüzden gemi saati γ kat yavaştır. “Gemi”ye geç: şimdi yavaş olan Dünya'nın saati. İkisi de haklı.",
+    cap_twins: "Yolcu ikiz geri döner, evdeki dönmez. Simetriyi bozan budur: buluştuklarında yolcu her bakış açısından daha gençtir. Kesikli çizgi yolcu için “şimdi”nin ne demek olduğunu gösterir; dönüş anında sıçrar.",
+    cap_simul: "Perondan bakınca iki şimşek aynı anda çakar. Trenden bakınca öyle değil: öndeki önce çakar. İkisi de yanlış değil; “aynı anda” nasıl hareket ettiğine bağlıdır.",
+    cap_muons: "Müonlar kozmik ışınlarla 15 km yükseklikte oluşur ve ortalama yalnızca 2,2 µs yaşar. Görelilik olmasaydı neredeyse hiçbiri yere ulaşamazdı. Oysa dedektörler bolca görür: saatleri yavaş işler. Müonun gözünden bakınca ise atmosfer basıklaşır.",
+    diagram: "Uzay-zaman diyagramı · zaman yukarı akar · ışık 45° gider",
+    click_hint: "Zamanda atlamak için diyagrama tıkla",
+    yr: "yıl", ly: "ışık yılı", s: "s", ls: "ışık-s", us: "µs", km: "km", lus: "ışık-µs",
+    earth: "Dünya", ship: "Gemi", star: "Yıldız", obsTrain: "Trendeki", obsPlat: "Perondaki", ground: "Yer", top: "15 km",
+    about_h: "Ne oluyor?",
+    about1: "Işık, kim ölçerse ölçsün hep aynı hızla gider. Einstein bunun doğru olması için zamanın ve uzayın esneyip büzülmesi gerektiğini fark etti. Hareket eden saatler yavaş işler (zaman genişlemesi), hareket eden cisimler kısalır (boy kısalması); ikisi de γ = 1/√(1 − v²/c²) kadar.",
+    about2: "Sahnenin altındaki diyagram uzayın VE zamanın haritasıdır. Her cisim bir çizgi (dünya çizgisi) çizer; ışık 45° çizgiler çizer. Dünya çizgilerindeki noktalar o cismin kendi saatinin tıklamalarıdır: hızlı gidenlerde aralar açılır.",
+    about3: "Bu bir algı yanılması değil: GPS uyduları saatlerini her gün buna göre düzeltir, parçacık hızlandırıcıları da buna güvenerek çalışır."
+  }
+};
+
+// =====================================================================
+// 2) GÖRELİLİK MATEMATİĞİ  (c = 1)
+// =====================================================================
+const gam = (v) => 1 / Math.sqrt(1 - v * v);
+// Lorentz dönüşümü: hızı B olan gözlemcinin koordinatları
+const boost = (t, x, B) => { const g = gam(B); return [g * (t - B * x), g * (x - B * t)]; };
+
+// Tekrarlanabilir rastgele sayı (paylaşılan linkte aynı müonlar çıksın)
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let r = Math.imul(seed ^ (seed >>> 15), 1 | seed); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+
+// Dünya çizgisi: Dünya çerçevesinde (t, x) noktaları; özzaman τ her noktada hesaplanır.
+function makeWL(o) {
+  const pts = o.pts.map(([t, x]) => ({ t, x }));
+  let tau = 0; pts[0].tau = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const dt = pts[i].t - pts[i - 1].t, dx = pts[i].x - pts[i - 1].x;
+    tau += Math.sqrt(Math.max(0, dt * dt - dx * dx)); pts[i].tau = tau;
+  }
+  // Saat, Dünya zamanı t = 0 anında 0 göstersin (çizgi o anı kapsıyorsa)
+  if (o.zero !== false && pts[0].t <= 0 && pts[pts.length - 1].t >= 0) {
+    for (let i = 1; i < pts.length; i++) if (pts[i].t >= 0) {
+      const a = pts[i - 1], b = pts[i], s = (0 - a.t) / (b.t - a.t || 1), tz = a.tau + s * (b.tau - a.tau);
+      pts.forEach((p) => (p.tau -= tz)); break;
+    }
+  }
+  return { ...o, pts };
+}
+
+// =====================================================================
+// 3) DENEYLER
+// =====================================================================
+const MU_TAU = 2.2;        // müonun ortalama ömrü (µs)
+const MU_H = 50;           // 15 km ≈ 50 ışık-µs
+const LS_KM = 0.299792;    // 1 ışık-µs = 0.2998 km
+
+const PRESETS = {
+  clock(p) {
+    const v = p.v, T = 8;
+    return {
+      tu: "yr", xu: "ly", tick: 1,
+      wls: [
+        makeWL({ id: "earth", type: "planet", lane: 0.44, pts: [[-60, 0], [60, 0]], clock: true, lightclock: true, label: "earth" }),
+        makeWL({ id: "ship", type: "ship", lane: 0.86, pts: [[-60, -60 * v], [60, 60 * v]], clock: true, lightclock: true, len: 1.2, main: true, label: "ship" }),
+      ],
+      events: [],
+      window: [[0, 0], [T, 0], [T, T * v]],
+      frames: [{ key: "earth", B: 0 }, { key: "ship", B: v }],
+    };
+  },
+  twins(p) {
+    const v = p.v, D = p.D, T = (2 * D) / v;
+    return {
+      tu: "yr", xu: "ly", tick: 1,
+      wls: [
+        makeWL({ id: "earth", type: "planet", lane: 0.32, pts: [[0, 0], [T + 1.5, 0]], clock: true, label: "earth" }),
+        makeWL({ id: "star", type: "star", lane: 0.32, pts: [[-4 * D - 20, D], [T + 40, D]], label: "star", zero: false }),
+        makeWL({ id: "trav", type: "ship", lane: 0.7, pts: [[0, 0], [T / 2, D], [T, 0], [T + 1.5, 0]], clock: true, len: 0.35 * D, main: true, label: "ship" }),
+      ],
+      events: [{ t: T / 2, x: D, kind: "turn" }],
+      window: [[0, 0], [T + 1, 0], [T / 2, D]],
+      frames: [{ key: "earth", B: 0 }, { key: "out", B: v }, { key: "back", B: -v }],
+    };
+  },
+  simul(p) {
+    const v = p.v, Lp = 4, g = gam(v), h = Lp / (2 * g);
+    const tA = h / (1 - v), tB = h / (1 + v);
+    const ph = (x0, dir) => makeWL({ id: "ph", type: "photon", lane: 0.5, pts: [[0, x0], [12, x0 + 12 * dir]], noBounds: true, zero: false });
+    return {
+      tu: "s", xu: "ls", tick: 1,
+      wls: [
+        makeWL({ id: "train", type: "train", lane: 0.5, pts: [[-30, -30 * v], [30, 30 * v]], len: Lp }),
+        makeWL({ id: "obsT", type: "person", lane: 0.5, pts: [[-30, -30 * v], [30, 30 * v]], clock: true, main: true, label: "obsTrain", color: "#ffb84d" }),
+        makeWL({ id: "obsP", type: "person", lane: 0.86, pts: [[-30, 0], [30, 0]], clock: true, label: "obsPlat", color: "#6ee7f9" }),
+        ph(-h, 1), ph(-h, -1), ph(h, 1), ph(h, -1),
+      ],
+      events: [{ t: 0, x: -h, kind: "flash", id: "back" }, { t: 0, x: h, kind: "flash", id: "front" }],
+      window: [[0, -h], [0, h], [tA, v * tA], [tB, v * tB], [h, 0], [-0.6, 0]],
+      frames: [{ key: "platform", B: 0 }, { key: "train", B: v }],
+      Lp,
+    };
+  },
+  muons(p) {
+    // Sabit tohum: paylaşılan linkte aynı müonlar çıkar. (Bozunma yine rastgele; küçük sayılarda
+    // teoriden birkaç puan sapma normaldir.)
+    const v = p.v, g = gam(v), tg = MU_H / v, R = rng(9);
+    const wls = [
+      makeWL({ id: "ground", type: "ground", pts: [[-1e4, 0], [1e4, 0]], label: "ground", zero: false }),
+      makeWL({ id: "top", type: "top", pts: [[-1e4, MU_H], [1e4, MU_H]], label: "top", zero: false }),
+    ];
+    const mu = [];
+    for (let i = 0; i < p.N; i++) {
+      const life = -MU_TAU * Math.log(1 - R());           // kendi saatine göre ömrü
+      const td = p.newton ? life : g * life;               // Dünya saatine göre ölüm anı
+      const end = Math.min(td, tg);
+      const w = makeWL({ id: "mu", type: "muon", pts: [[0, MU_H], [end, MU_H - v * end]], noBounds: true, lat: R(), hit: td >= tg });
+      wls.push(w); mu.push(w);
+    }
+    return {
+      tu: "us", xu: "km", tick: 1,
+      wls, events: [], mu,
+      window: [[0, MU_H], [tg * 1.06, 0], [0, 0]],
+      frames: [{ key: "earth", B: 0 }, { key: "muon", B: -v }],
+      vertical: true,
+    };
+  },
+};
+
+// =====================================================================
+// 4) DURUM
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+const CONTROLS = [
+  { key: "v",     min: 0.1, max: 0.999, step: 0.001, value: 0.8, dec: 3, for: ["clock", "twins", "simul", "muons"] },
+  { key: "D",     min: 1,   max: 10,    step: 0.5,   value: 4,   dec: 1, for: ["twins"] },
+  { key: "N",     min: 100, max: 1500,  step: 50,    value: 500, dec: 0, for: ["muons"] },
+  { key: "speed", min: 0.25, max: 3,    step: 0.25,  value: 1,   dec: 2, for: ["clock", "twins", "simul", "muons"] },
+];
+const PRESET_V = { clock: 0.8, twins: 0.8, simul: 0.6, muons: 0.995 };
+const inputs = {};
+const P = () => ({ ...Object.fromEntries(CONTROLS.map((c) => [c.key, parseFloat(inputs[c.key].value)])), newton });
+
+let preset = "clock", sim = null, frameKey = "earth", B = 0, newton = false;
+let Tv = 0, T0 = 0, T1 = 1, running = true;
+let bounds = { x0: 0, x1: 1 };
+let trails = new Map();
+
+// Seçili çerçeveye dönüştürülmüş noktalar
+function transformAll() {
+  for (const w of sim.wls) w.v = w.pts.map((p) => { const [tt, xx] = boost(p.t, p.x, B); return { t: tt, x: xx, tau: p.tau }; });
+  sim.evv = sim.events.map((e) => { const [tt, xx] = boost(e.t, e.x, B); return { ...e, tv: tt, xv: xx }; });
+  const ts = sim.window.map(([tt, xx]) => boost(tt, xx, B)[0]);
+  T0 = Math.min(...ts); T1 = Math.max(...ts);
+  const pad = (T1 - T0) * 0.04; T0 -= pad; T1 += pad;
+  // Sahnenin genişliği: bu zaman aralığında cisimlerin uğradığı yerler
+  let x0 = Infinity, x1 = -Infinity;
+  for (let k = 0; k <= 80; k++) {
+    const T = T0 + ((T1 - T0) * k) / 80;
+    for (const w of sim.wls) { if (w.noBounds) continue; const e = eventAt(w, T); if (e && Math.abs(e.x) < 1e3) { x0 = Math.min(x0, e.x); x1 = Math.max(x1, e.x); } }
+  }
+  for (const [tt, xx] of sim.window) { const [, x] = boost(tt, xx, B); x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
+  const m = Math.max(0.6, (x1 - x0) * 0.12);
+  bounds = { x0: x0 - m, x1: x1 + m };
+  trails = new Map();
+}
+// Seçili çerçevenin T anında bu dünya çizgisinin olayı (konum, özzaman, hız)
+function eventAt(w, T) {
+  const v = w.v;
+  if (T < v[0].t || T > v[v.length - 1].t) return null;
+  for (let i = 1; i < v.length; i++) {
+    const a = v[i - 1], b = v[i];
+    if (T <= b.t) {
+      const dt = b.t - a.t || 1e-12, s = (T - a.t) / dt;
+      return { x: a.x + s * (b.x - a.x), tau: a.tau + s * (b.tau - a.tau), u: (b.x - a.x) / dt };
+    }
+  }
+  return null;
+}
+
+function build(keepFrame = false) {
+  sim = PRESETS[preset](P());
+  if (!keepFrame || !sim.frames.find((f) => f.key === frameKey)) frameKey = sim.frames[0].key;
+  if (newton && preset === "muons") frameKey = "earth";
+  B = sim.frames.find((f) => f.key === frameKey).B;
+  transformAll();
+  Tv = T0;
+  syncUI();
+}
+
+// =====================================================================
+// 5) ÇİZİM
+// =====================================================================
+const stage = $("#stage"), canvas = $("#main"), ctx = canvas.getContext("2d");
+let W = 0, H = 0;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  trails = new Map();
+}
+// Bölgeler: üstte sahne, altta diyagram
+const SCENE = () => ({ x: 16, y: 16, w: W - 32, h: Math.max(160, H * (W < 600 ? 0.46 : 0.4)) });
+// Işık saatinin boyu sahneye göre (dar/kısa ekranlarda küçülür, yazılarla çakışmaz)
+const LC = () => { const h = SCENE().h; return { hh: Math.min(46, h * 0.15), gap: Math.min(30, h * 0.1) }; };
+const DIAG = () => { const s = SCENE(); return { x: 16, y: s.y + s.h + 34, w: W - 32, h: H - (s.y + s.h + 34) - 16 }; };
+const fmt = (v, d = 2) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(d);
+const unitT = () => t(sim.tu);
+
+function sceneX(x) { const s = SCENE(); return s.x + ((x - bounds.x0) / (bounds.x1 - bounds.x0)) * s.w; }
+function sceneAlt(x) { const s = SCENE(); return s.y + s.h - 18 - ((x - bounds.x0) / (bounds.x1 - bounds.x0)) * (s.h - 36); }
+
+function drawScene() {
+  const s = SCENE();
+  ctx.fillStyle = "#080b14"; ctx.fillRect(s.x, s.y, s.w, s.h);
+  ctx.strokeStyle = "#1b2335"; ctx.strokeRect(s.x + 0.5, s.y + 0.5, s.w - 1, s.h - 1);
+  ctx.save(); ctx.beginPath(); ctx.rect(s.x, s.y, s.w, s.h); ctx.clip();
+  if (sim.vertical) drawMuonScene(s); else drawLaneScene(s);
+  ctx.restore();
+  // Başlıkta çerçeve ve zaman
+  ctx.fillStyle = "#8b93a7"; ctx.font = "13px system-ui, sans-serif"; ctx.textAlign = "left";
+  ctx.fillText(`${t("f_" + frameKey)} · t = ${fmt(Tv)} ${unitT()}`, s.x + 10, s.y + 20);
+}
+
+function clockLabel(x, y, tau, color = "#e6e9ef") {
+  ctx.font = "600 13px system-ui, sans-serif"; ctx.textAlign = "center";
+  const txt = `⏱ ${fmt(tau)}`;
+  const w = ctx.measureText(txt).width + 12;
+  ctx.fillStyle = "rgba(13,19,32,.85)"; ctx.fillRect(x - w / 2, y - 15, w, 20);
+  ctx.fillStyle = color; ctx.fillText(txt, x, y);
+}
+
+function drawLaneScene(s) {
+  const pxPerUnit = s.w / (bounds.x1 - bounds.x0);
+  // Uzaklık cetveli
+  ctx.strokeStyle = "rgba(255,255,255,.06)";
+  for (let k = Math.ceil(bounds.x0); k <= bounds.x1; k++) { const X = sceneX(k); ctx.beginPath(); ctx.moveTo(X, s.y + 28); ctx.lineTo(X, s.y + s.h); ctx.stroke(); }
+  // Şimşekler
+  for (const e of sim.evv) {
+    if (e.kind !== "flash") continue;
+    const age = Tv - e.tv;
+    if (age >= 0 && age < (T1 - T0) * 0.08) {
+      const X = sceneX(e.xv), Y = s.y + s.h * 0.5, a = 1 - age / ((T1 - T0) * 0.08);
+      ctx.strokeStyle = `rgba(255,240,150,${a})`; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(X + 6, s.y + 30); ctx.lineTo(X - 6, Y - 40); ctx.lineTo(X + 4, Y - 40); ctx.lineTo(X - 4, Y - 10); ctx.stroke();
+      ctx.fillStyle = `rgba(255,240,150,${a * 0.25})`; ctx.beginPath(); ctx.arc(X, Y, 40, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  for (const w of sim.wls) {
+    const e = eventAt(w, Tv);
+    if (!e) continue;
+    const X = sceneX(e.x), Y = s.y + s.h * w.lane;
+    const gu = gam(Math.min(0.9999, Math.abs(e.u)));
+    if (w.type === "planet") {
+      ctx.fillStyle = "#3b82f6"; ctx.beginPath(); ctx.ellipse(X, Y, 18 / gu, 18, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.ellipse(X - 5 / gu, Y - 4, 6 / gu, 5, 0, 0, Math.PI * 2); ctx.fill();
+    } else if (w.type === "star") {
+      ctx.fillStyle = "#ffd36b"; ctx.shadowColor = "#ffd36b"; ctx.shadowBlur = 18;
+      ctx.beginPath(); ctx.ellipse(X, Y, 12 / gu, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    } else if (w.type === "ship") {
+      // Boy kısalması: hareket yönünde γ kat kısa
+      const len = Math.max(20, (w.len * pxPerUnit) / gu), dir = e.u >= 0 ? 1 : -1;
+      ctx.fillStyle = "#c3c9d6";
+      ctx.beginPath(); ctx.moveTo(X - (dir * len) / 2, Y - 11); ctx.lineTo(X + (dir * len) / 2 - dir * 10, Y - 11);
+      ctx.lineTo(X + (dir * len) / 2, Y); ctx.lineTo(X + (dir * len) / 2 - dir * 10, Y + 11); ctx.lineTo(X - (dir * len) / 2, Y + 11); ctx.closePath(); ctx.fill();
+      if (Math.abs(e.u) > 0.01) { ctx.fillStyle = "#ff8a4a"; ctx.beginPath(); ctx.moveTo(X - (dir * len) / 2, Y - 6); ctx.lineTo(X - (dir * len) / 2 - dir * 14, Y); ctx.lineTo(X - (dir * len) / 2, Y + 6); ctx.fill(); }
+    } else if (w.type === "train") {
+      const len = (w.len * pxPerUnit) / gu;
+      ctx.fillStyle = "#2a3550"; ctx.fillRect(X - len / 2, Y - 16, len, 32);
+      ctx.strokeStyle = "#6b7a99"; ctx.strokeRect(X - len / 2, Y - 16, len, 32);
+      ctx.fillStyle = "#9fb3d9";
+      const nwin = Math.max(2, Math.round(len / 26));
+      for (let k = 0; k < nwin; k++) ctx.fillRect(X - len / 2 + ((k + 0.25) * len) / nwin, Y - 10, (0.5 * len) / nwin, 8);
+    } else if (w.type === "person") {
+      ctx.fillStyle = w.color; ctx.beginPath(); ctx.arc(X, Y - 2, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(X - 2, Y + 3, 4, 10);
+      if (w.id === "obsP") { ctx.strokeStyle = "#3a4560"; ctx.beginPath(); ctx.moveTo(s.x, Y + 14); ctx.lineTo(s.x + s.w, Y + 14); ctx.stroke(); }
+    } else if (w.type === "photon") {
+      ctx.fillStyle = "#fff6b0"; ctx.shadowColor = "#fff6b0"; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.arc(X, Y, 4, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    }
+    // Işık saati: iki ayna arasında gidip gelen ışık; iz, seçili çerçevede çizilen yol
+    if (w.lightclock) {
+      const { hh, gap } = LC(), top = Y - gap - hh, mw = 34 / gu;
+      ctx.strokeStyle = "#dfe4ee"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(X - mw / 2, top); ctx.lineTo(X + mw / 2, top); ctx.moveTo(X - mw / 2, top + hh); ctx.lineTo(X + mw / 2, top + hh); ctx.stroke();
+      const ph = ((e.tau % sim.tick) + sim.tick) % sim.tick / sim.tick, f = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+      const py = top + hh - f * hh;
+      const tr = trails.get(w.id) || [];
+      // Yalnızca zaman ilerlediğinde nokta ekle (duraklatınca iz silinmesin)
+      if (!tr.length || Tv > tr[tr.length - 1][2] + 1e-9) tr.push([e.x, py, Tv]);
+      while (tr.length > 600) tr.shift();
+      trails.set(w.id, tr);
+      ctx.strokeStyle = "rgba(255,246,176,.55)"; ctx.lineWidth = 1.5; ctx.beginPath();
+      tr.forEach(([xx, yy], i) => (i ? ctx.lineTo(sceneX(xx), yy) : ctx.moveTo(sceneX(xx), yy))); ctx.stroke();
+      ctx.fillStyle = "#fff6b0"; ctx.shadowColor = "#fff6b0"; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(X, py, 4, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.lineWidth = 1;
+    }
+    if (w.clock) clockLabel(X, w.lightclock ? Y - LC().gap - LC().hh - 10 : Y - 24, e.tau, w.color || "#e6e9ef");
+    if (w.label && !w.clock) { ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui"; ctx.textAlign = "center"; ctx.fillText(t(w.label), X, Y + 30); }
+    if (w.label && w.clock) {
+      ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui";
+      // Işık saatli cisimlerde isim yana yazılır (alttaki saatle çakışmasın)
+      if (w.lightclock) { ctx.textAlign = "left"; ctx.fillText(t(w.label), X + 30, Y + 4); }
+      else { ctx.textAlign = "center"; ctx.fillText(t(w.label), X, Y + 34); }
+    }
+  }
+}
+
+function drawMuonScene(s) {
+  // Yer ve atmosferin tepesi (müonun gözünden bunlar yukarı doğru koşar)
+  for (const w of sim.wls) {
+    if (w.type !== "ground" && w.type !== "top") continue;
+    const e = eventAt(w, Tv); if (!e) continue;
+    const Y = sceneAlt(e.x);
+    if (w.type === "ground") { ctx.fillStyle = "#16301f"; ctx.fillRect(s.x, Y, s.w, s.h); ctx.strokeStyle = "#34d399"; }
+    else { ctx.fillStyle = "rgba(110,168,255,.06)"; ctx.fillRect(s.x, Y, s.w, sceneAlt(eventAt(sim.wls[0], Tv)?.x ?? 0) - Y); ctx.strokeStyle = "rgba(110,168,255,.6)"; }
+    ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(s.x, Y); ctx.lineTo(s.x + s.w, Y); ctx.stroke(); ctx.lineWidth = 1;
+    ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui"; ctx.textAlign = "right"; ctx.fillText(t(w.label), s.x + s.w - 8, Y - 6);
+  }
+  const fade = (T1 - T0) * 0.05;
+  for (const w of sim.mu) {
+    const X = s.x + 20 + w.lat * (s.w - 40);
+    const last = w.v[w.v.length - 1];
+    const e = eventAt(w, Tv);
+    if (e) { ctx.fillStyle = "#6ee7f9"; ctx.fillRect(X - 1.5, sceneAlt(e.x) - 1.5, 3, 3); }
+    else if (Tv > last.t) {
+      const Y = sceneAlt(last.x);
+      if (w.hit) {
+        // Yere ulaşan müon: yerin üstünde parlak nokta (müonun çerçevesinde yer de hareket ettiği için yeri izler)
+        const g = eventAt(sim.wls[0], Tv);
+        ctx.fillStyle = "#34d399"; ctx.fillRect(X - 2, sceneAlt(g ? g.x : last.x) - 4, 4, 4);
+      } else if (Tv - last.t < fade) {
+        ctx.fillStyle = `rgba(255,107,74,${1 - (Tv - last.t) / fade})`; ctx.beginPath(); ctx.arc(X, Y, 4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+}
+
+// Uzay-zaman diyagramı
+let dmap = null;
+function drawDiagram() {
+  const d = DIAG();
+  ctx.fillStyle = "#080b14"; ctx.fillRect(d.x, d.y, d.w, d.h);
+  ctx.strokeStyle = "#1b2335"; ctx.strokeRect(d.x + 0.5, d.y + 0.5, d.w - 1, d.h - 1);
+  ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left";
+  ctx.fillText(t("diagram"), d.x, d.y - 10);
+  // İpucu, başlıkla çakışacak kadar dar ekranlarda gizlenir
+  if (ctx.measureText(t("diagram")).width + ctx.measureText(t("click_hint")).width + 24 < d.w) { ctx.textAlign = "right"; ctx.fillText(t("click_hint"), d.x + d.w, d.y - 10); }
+  // Eşit ölçek: ışık tam 45°
+  const xr = bounds.x1 - bounds.x0, tr = T1 - T0;
+  const k = Math.min((d.w - 20) / xr, (d.h - 20) / tr);
+  const ox = d.x + d.w / 2 - ((bounds.x0 + bounds.x1) / 2) * k;
+  const oy = d.y + d.h / 2 + ((T0 + T1) / 2) * k;
+  const DX = (x) => ox + x * k, DY = (tt) => oy - tt * k;
+  dmap = { DX, DY, k, ox, oy };
+  ctx.save(); ctx.beginPath(); ctx.rect(d.x, d.y, d.w, d.h); ctx.clip();
+  // Izgara
+  ctx.strokeStyle = "rgba(255,255,255,.04)";
+  const step = tr > 30 ? 10 : tr > 12 ? 2 : 1;
+  for (let x = Math.ceil(bounds.x0 / step) * step - step * 20; x < bounds.x1 + step * 20; x += step) { ctx.beginPath(); ctx.moveTo(DX(x), d.y); ctx.lineTo(DX(x), d.y + d.h); ctx.stroke(); }
+  for (let tt = Math.floor(T0 / step) * step - step * 20; tt < T1 + step * 20; tt += step) { ctx.beginPath(); ctx.moveTo(d.x, DY(tt)); ctx.lineTo(d.x + d.w, DY(tt)); ctx.stroke(); }
+  // Işık konisi (başlangıç olayından)
+  const [ot, ox0] = boost(0, sim.vertical ? MU_H : 0, B);
+  ctx.strokeStyle = "rgba(255,211,107,.35)"; ctx.setLineDash([5, 5]);
+  ctx.beginPath(); ctx.moveTo(DX(ox0 - 1e3), DY(ot - 1e3)); ctx.lineTo(DX(ox0 + 1e3), DY(ot + 1e3));
+  ctx.moveTo(DX(ox0 + 1e3), DY(ot - 1e3)); ctx.lineTo(DX(ox0 - 1e3), DY(ot + 1e3)); ctx.stroke(); ctx.setLineDash([]);
+
+  // Dünya çizgileri ve saat tıklamaları
+  let muCount = 0;
+  for (const w of sim.wls) {
+    if (w.type === "muon") { if (muCount++ > 40) continue; }
+    const col = w.type === "photon" ? "rgba(255,246,176,.7)" : w.type === "muon" ? (w.hit ? "rgba(52,211,153,.35)" : "rgba(110,231,249,.25)") :
+      w.type === "planet" || w.id === "obsP" ? "#3b82f6" : w.type === "star" ? "#ffd36b" : w.type === "ground" ? "#34d399" : w.type === "top" ? "rgba(110,168,255,.6)" : w.id === "obsT" ? "#ffb84d" : "#c3c9d6";
+    if (w.type === "train") continue;
+    ctx.strokeStyle = col; ctx.lineWidth = w.main ? 2.2 : 1.5;
+    ctx.beginPath(); w.v.forEach((p, i) => (i ? ctx.lineTo(DX(p.x), DY(p.t)) : ctx.moveTo(DX(p.x), DY(p.t)))); ctx.stroke();
+    if (w.clock) {
+      // Kendi saatinin her tıklaması bir nokta
+      ctx.fillStyle = col;
+      for (let i = 1; i < w.v.length; i++) {
+        const a = w.v[i - 1], b = w.v[i];
+        for (let tk = Math.ceil(Math.min(a.tau, b.tau)); tk <= Math.max(a.tau, b.tau); tk += sim.tick) {
+          if (b.tau === a.tau) break;
+          const sx = (tk - a.tau) / (b.tau - a.tau);
+          ctx.beginPath(); ctx.arc(DX(a.x + sx * (b.x - a.x)), DY(a.t + sx * (b.t - a.t)), 2.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+  }
+  ctx.lineWidth = 1;
+  // Olaylar
+  for (const e of sim.evv) {
+    if (e.kind === "flash") { ctx.fillStyle = "#fff0a0"; ctx.beginPath(); ctx.arc(DX(e.xv), DY(e.tv), 6, 0, Math.PI * 2); ctx.fill(); }
+  }
+  // "Şimdi" çizgisi: bu çerçevede aynı anda olan her şey
+  ctx.strokeStyle = "#6ea8ff"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(d.x, DY(Tv)); ctx.lineTo(d.x + d.w, DY(Tv)); ctx.stroke();
+  // Ana cismin "şimdi"si (eğik kesikli çizgi): onun için aynı anda olanlar
+  const main = sim.wls.find((w) => w.main);
+  if (main) {
+    const e = eventAt(main, Tv);
+    if (e && Math.abs(e.u) > 0.005) {
+      ctx.strokeStyle = "rgba(255,184,77,.85)"; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.moveTo(DX(e.x - 1e3), DY(Tv - 1e3 * e.u)); ctx.lineTo(DX(e.x + 1e3), DY(Tv + 1e3 * e.u)); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+  // Cisimlerin şu anki olayı
+  for (const w of sim.wls) {
+    if (w.type === "muon" || w.type === "train" || w.type === "photon") continue;
+    const e = eventAt(w, Tv); if (!e) continue;
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(DX(e.x), DY(Tv), 4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  // Eksen etiketleri
+  ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui"; ctx.textAlign = "left";
+  ctx.fillText(`↑ ${t("f_" + frameKey)} t (${unitT()})`, d.x + 8, d.y + 16);
+  ctx.textAlign = "right"; ctx.fillText(`x (${t(sim.xu === "km" ? "lus" : sim.xu)}) →`, d.x + d.w - 8, d.y + d.h - 8);
+}
+
+// =====================================================================
+// 6) ÖLÇÜMLER
+// =====================================================================
+function stat(k, v) { return `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`; }
+let lastStats = 0;
+function readings() {
+  const p = P(), g = gam(p.v), u = unitT(), out = {};
+  const clk = (id) => { const w = sim.wls.find((x) => x.id === id); const e = w && eventAt(w, Tv); return e ? e.tau : null; };
+  if (preset === "clock") {
+    const a = clk("earth"), b = clk("ship");
+    out.cells = [[t("gamma"), fmt(g, 3)], [t("earthClock"), `${fmt(a)} ${u}`], [t("shipClock"), `${fmt(b)} ${u}`], [t("ratio"), b > 0.05 && a > 0.05 ? fmt(a / b, 3) : "–"]];
+    out.a = a; out.b = b;
+  } else if (preset === "twins") {
+    const a = clk("earth"), b = clk("trav"), T = (2 * p.D) / p.v;
+    out.cells = [[t("gamma"), fmt(g, 3)], [t("homeTwin"), a === null ? "–" : `${fmt(a)} ${u}`], [t("travTwin"), b === null ? "–" : `${fmt(b)} ${u}`], [t("theory"), `${fmt(T, 1)} / ${fmt(T / g, 1)}`]];
+    out.a = a; out.b = b;
+  } else if (preset === "simul") {
+    const [bk, fr] = sim.evv;
+    out.cells = [[t("gamma"), fmt(g, 3)], [t("backT"), `${fmt(bk.tv, 3)} ${u}`], [t("frontT"), `${fmt(fr.tv, 3)} ${u}`], [t("diff"), `${fmt(bk.tv - fr.tv, 3)} (${fmt(frameKey === "train" ? p.v * sim.Lp : 0, 3)})`]];
+    out.diff = bk.tv - fr.tv;
+  } else {
+    let hit = 0;
+    for (const w of sim.mu) { const last = w.v[w.v.length - 1]; if (w.hit && Tv >= last.t) hit++; }
+    const thR = Math.exp(-MU_H / (p.v * g * MU_TAU)), thN = Math.exp(-MU_H / (p.v * MU_TAU));
+    const pct = (x) => (x * 100 < 0.01 ? "≈0" : (x * 100).toFixed(1)) + "%";
+    out.cells = [[t("gamma"), fmt(g, 2)], [t("reached"), `${hit} (${pct(hit / sim.mu.length)})`], [t("thRel"), pct(thR)], [t("thNewton"), pct(thN)]];
+    out.hit = hit;
+  }
+  return out;
+}
+function updateStats() {
+  const now = performance.now();
+  if (now - lastStats < 100) return;
+  lastStats = now;
+  $("#stats").innerHTML = readings().cells.map(([k, v]) => stat(k, v)).join("");
+}
+
+// =====================================================================
+// 7) DÖNGÜ
+// =====================================================================
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  if (running) {
+    Tv += dt * ((T1 - T0) / 9) * P().speed;
+    if (Tv >= T1) { Tv = T1; running = false; syncUI(); }
+  }
+  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
+  drawScene(); drawDiagram(); updateStats();
+  requestAnimationFrame(loop);
+}
+
+// =====================================================================
+// 8) ETKİLEŞİM
+// =====================================================================
+canvas.addEventListener("pointerdown", (e) => {
+  const r = canvas.getBoundingClientRect(), y = e.clientY - r.top, d = DIAG();
+  if (!dmap || y < d.y || y > d.y + d.h) return;
+  canvas.setPointerCapture(e.pointerId);
+  scrub(y); running = false; syncUI();
+  const mv = (ev) => scrub(ev.clientY - r.top);
+  const up = () => { canvas.removeEventListener("pointermove", mv); canvas.removeEventListener("pointerup", up); };
+  canvas.addEventListener("pointermove", mv); canvas.addEventListener("pointerup", up);
+});
+function scrub(y) { Tv = Math.max(T0, Math.min(T1, (dmap.oy - y) / dmap.k)); trails = new Map(); }
+
+for (const k of Object.keys(PRESETS)) {
+  const b = document.createElement("button");
+  b.dataset.p = k; b.dataset.i18n = "p_" + k;
+  b.onclick = () => { preset = k; inputs.v.value = PRESET_V[k]; inputs.v.show(); newton = false; running = true; build(); };
+  $("#presets").appendChild(b);
+}
+for (const c of CONTROLS) {
+  const row = document.createElement("label");
+  row.className = "row"; row.dataset.key = c.key;
+  row.innerHTML = `<span data-i18n="${c.key}"></span><output></output>
+    <input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;
+  const input = row.querySelector("input"), out = row.querySelector("output");
+  const v = parseFloat(url.get(c.key));
+  input.value = Number.isFinite(v) ? Math.min(c.max, Math.max(c.min, v)) : c.value;
+  input.show = () => (out.textContent = Number(input.value).toFixed(c.dec) + (c.key === "v" ? " c" : c.key === "speed" ? "×" : ""));
+  input.show();
+  input.addEventListener("input", () => { input.show(); if (c.key !== "speed") { running = true; build(true); } });
+  inputs[c.key] = input;
+  $("#controls").appendChild(row);
+}
+$("#newtonBtn").onclick = () => { newton = !newton; running = true; build(true); };
+$("#play").onclick = () => { if (!running && Tv >= T1 - 1e-9) { Tv = T0; trails = new Map(); } running = !running; syncUI(); };
+$("#reset").onclick = () => { Tv = T0; trails = new Map(); running = true; syncUI(); };
+
+function syncUI() {
+  if (!sim) return;
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === preset));
+  const fr = $("#frames"); fr.innerHTML = "";
+  for (const f of sim.frames) {
+    const b = document.createElement("button");
+    b.textContent = t("f_" + f.key); b.classList.toggle("on", f.key === frameKey);
+    b.disabled = newton && f.key !== "earth";
+    b.onclick = () => { frameKey = f.key; B = f.B; transformAll(); Tv = T0; running = true; syncUI(); };
+    fr.appendChild(b);
+  }
+  $("#newtonBtn").style.display = preset === "muons" ? "" : "none";
+  $("#newtonBtn").textContent = newton ? t("newton_off") : t("newton_on");
+  $("#newtonBtn").classList.toggle("on", newton);
+  document.querySelectorAll("#controls .row").forEach((r) => r.classList.toggle("hide", !CONTROLS.find((c) => c.key === r.dataset.key).for.includes(preset)));
+  $("#caption").textContent = t("cap_" + preset);
+  $("#play").textContent = running ? t("pause") : t("play");
+  lastStats = 0;
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  document.title = t("title");
+  syncUI();
+}
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+
+// =====================================================================
+// 9) PAYLAŞIM
+// =====================================================================
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  q.set("p", preset); q.set("f", frameKey);
+  for (const c of CONTROLS) q.set(c.key, inputs[c.key].value);
+  if (newton) q.set("newton", "1");
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+
+// =====================================================================
+// 10) BAŞLAT
+// =====================================================================
+window.addEventListener("resize", resize);
+resize();
+preset = PRESETS[url.get("p")] ? url.get("p") : "clock";
+if (!url.has("v")) { inputs.v.value = PRESET_V[preset]; inputs.v.show(); }
+newton = url.get("newton") === "1";
+frameKey = url.get("f") || "earth";
+build(true);
+applyLang();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

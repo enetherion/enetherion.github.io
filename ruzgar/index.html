@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind Tunnel — Live Fluid Dynamics</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  .panel {
+    width: 340px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .chips button { padding: 6px 10px; font-size: 13px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .stat { background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font-size: 18px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .caption { font-size: 12px; color: var(--muted); margin: 2px 0 6px; line-height: 1.4; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row.hide { display: none; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .app { flex-direction: column; height: auto; }
+    .stage { height: min(62vh, calc(38.5vw + 170px)); flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Wind Tunnel: real fluid dynamics in your browser. Vortex streets behind cylinders, lift on wings and obstacles you draw.">
+<meta property="og:description" content="Wind Tunnel: real fluid dynamics in your browser. Vortex streets behind cylinders, lift on wings and obstacles you draw.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage"><canvas id="main"></canvas></div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="play" class="primary"></button>
+      <button id="reset" data-i18n="reset"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="measure"></div>
+    <div class="stats">
+      <div class="stat"><div class="k" data-i18n="s_re"></div><div class="v" id="vRe">–</div></div>
+      <div class="stat"><div class="k" data-i18n="s_st"></div><div class="v" id="vSt">–</div></div>
+      <div class="stat"><div class="k" data-i18n="s_cd"></div><div class="v" id="vCd">–</div></div>
+      <div class="stat"><div class="k" data-i18n="s_cl"></div><div class="v" id="vCl">–</div></div>
+    </div>
+    <div class="caption" id="stCap"></div>
+
+    <div class="section" data-i18n="view"></div>
+    <div class="chips" id="views"></div>
+    <div class="chips"><button id="smokeBtn" data-i18n="smoke"></button></div>
+
+    <div class="section" data-i18n="tools"></div>
+    <div class="chips" id="tools"></div>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <div id="controls"></div>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations",    title: "Wind Tunnel",
+    tagline: "Real fluid dynamics: whirlpools, wings and wakes, live.",
+    play: "Play", pause: "Pause", reset: "Restart", share: "Share",
+    copied: "Link copied!", copy_manual: "Copy this link:", unstable: "The flow blew up — it was too fast or too thin. Restarted.",
+    measure: "Measurements", s_re: "Reynolds number", s_st: "Strouhal (vortex rhythm)", s_cd: "Drag coefficient", s_cl: "Lift coefficient",
+    st_wait: "Waiting for the vortices to settle into a rhythm…",
+    st_th: "Experiments on real cylinders in open air give about {th} at this Reynolds number; the nearby tunnel walls push the value up a little (10–15%).",
+    st_none: "No steady vortex rhythm (below Re ≈ 47 the wake is calm).",
+    view: "Colour shows", v_curl: "Swirl", v_speed: "Speed", v_press: "Pressure", smoke: "Smoke lines",
+    tools: "Tool (on the tunnel)", t_draw: "Draw obstacle", t_erase: "Erase",
+    experiments: "Experiments", p_cyl: "Cylinder", p_wing: "Wing", p_plate: "Flat plate", p_car: "Car", p_empty: "Empty tunnel",
+    settings: "Settings", Re: "Reynolds number (low: honey · high: air)", U: "Wind speed", aoa: "Wing angle (°)", spf: "Simulation speed",
+    chart: "Lift (blue) and drag (orange) over time",
+    about_h: "What am I seeing?",
+    about1: "The tunnel is filled with millions of imaginary particles bumping into each other on a grid (the lattice Boltzmann method). From their collisions, real fluid behaviour emerges by itself: pressure, swirls and drag.",
+    about2: "Behind a cylinder, swirls peel off left and right in turn: a Kármán vortex street. You can see it in clouds behind islands, and it makes wires hum in the wind. The Reynolds number says whether a flow is syrupy (low) or lively (high).",
+    about3: "A tilted wing pushes air down, so the air pushes the wing up: lift. Tilt it too much and the flow tears off the top: the wing stalls."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar",    title: "Rüzgâr Tüneli",
+    tagline: "Gerçek akışkanlar dinamiği: girdaplar, kanatlar ve dümen suları, canlı.",
+    play: "Oynat", pause: "Duraklat", reset: "Baştan", share: "Paylaş",
+    copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:", unstable: "Akış kararsızlaştı (çok hızlı ya da çok akışkan). Baştan başlatıldı.",
+    measure: "Ölçümler", s_re: "Reynolds sayısı", s_st: "Strouhal (girdap ritmi)", s_cd: "Sürüklenme katsayısı", s_cl: "Kaldırma katsayısı",
+    st_wait: "Girdapların bir ritme oturması bekleniyor…",
+    st_th: "Açık havadaki gerçek silindir deneyleri bu Reynolds sayısında yaklaşık {th} verir; tünel duvarlarının yakınlığı değeri biraz (%10–15) yükseltir.",
+    st_none: "Düzenli bir girdap ritmi yok (Re ≈ 47'nin altında iz sakin kalır).",
+    view: "Renkler neyi gösteriyor", v_curl: "Dönme", v_speed: "Hız", v_press: "Basınç", smoke: "Duman çizgileri",
+    tools: "Araç (tünelde)", t_draw: "Engel çiz", t_erase: "Sil",
+    experiments: "Deneyler", p_cyl: "Silindir", p_wing: "Kanat", p_plate: "Düz levha", p_car: "Araba", p_empty: "Boş tünel",
+    settings: "Ayarlar", Re: "Reynolds sayısı (düşük: bal · yüksek: hava)", U: "Rüzgâr hızı", aoa: "Kanat açısı (°)", spf: "Simülasyon hızı",
+    chart: "Zamanla kaldırma (mavi) ve sürüklenme (turuncu)",
+    about_h: "Ne görüyorum?",
+    about1: "Tünel, bir ızgara üzerinde birbirine çarpan milyonlarca hayali parçacıkla dolu (lattice Boltzmann yöntemi). Onların çarpışmalarından gerçek akışkan davranışı kendiliğinden doğar: basınç, girdaplar, sürüklenme.",
+    about2: "Silindirin arkasında girdaplar sırayla sağdan ve soldan kopar: Kármán girdap yolu. Adaların ardındaki bulutlarda görülür; tellerin rüzgârda uğuldamasının sebebi de budur. Reynolds sayısı akışın bal gibi ağır mı (düşük) yoksa hareketli mi (yüksek) olduğunu söyler.",
+    about3: "Eğik duran kanat havayı aşağı iter, hava da kanadı yukarı iter: kaldırma kuvveti. Fazla eğersen akış kanadın üstünden kopar: kanat “stall” olur, yani tutunamaz."
+  }
+};
+
+// =====================================================================
+// 2) LATTICE BOLTZMANN (D2Q9)
+// =====================================================================
+const NX = 260, NY = 100, N = NX * NY;
+// 9 yön: dur, →, ↓, ←, ↑, ↘, ↙, ↖, ↗   (y aşağı doğru artar)
+const CX = [0, 1, 0, -1, 0, 1, -1, -1, 1];
+const CY = [0, 0, 1, 0, -1, 1, 1, -1, -1];
+const WT = [4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36];
+const OPP = [0, 3, 4, 1, 2, 7, 8, 5, 6];
+let f = new Float32Array(9 * N), f2 = new Float32Array(9 * N);
+const bar = new Uint8Array(N);
+const ux = new Float32Array(N), uy = new Float32Array(N), rho = new Float32Array(N);
+const NU_MIN = 0.004;
+
+let U0 = 0.1, omega = 1, nu = 0.02;
+let Fx = 0, Fy = 0;          // engele etkiyen kuvvet (son adım)
+
+function eq(i, r, vx, vy) {
+  const u2 = 1.5 * (vx * vx + vy * vy);
+  for (let d = 0; d < 9; d++) {
+    const cu = 3 * (CX[d] * vx + CY[d] * vy);
+    f[d * N + i] = WT[d] * r * (1 + cu + 0.5 * cu * cu - u2);
+  }
+}
+function initFlow() {
+  for (let i = 0; i < N; i++) { eq(i, 1, U0, 0); rho[i] = 1; ux[i] = bar[i] ? 0 : U0; uy[i] = 0; }
+  kick();
+}
+// Engelin arkasında tek seferlik küçük bir yan itiş: kusursuz simetrik akış girdap üretmeye
+// çok geç başlar; gerçek dünyadaki küçük düzensizliklerin yerini tutar. Kısa sürede sönümlenir.
+function kick() {
+  const L = Lchar;
+  for (let y = Math.round(probe.y); y < Math.min(NY - 1, probe.y + L / 2); y++)
+    for (let x = Math.max(1, Math.round(probe.x - 2 * L)); x < Math.min(NX - 1, probe.x); x++) {
+      const i = y * NX + x;
+      if (!bar[i]) eq(i, 1, U0, 0.12 * U0);
+    }
+}
+
+// Çarpışma: her hücre yerel dengeye doğru gevşer (viskozite buradan gelir)
+function collide() {
+  const w = omega;
+  for (let i = 0; i < N; i++) {
+    if (bar[i]) continue;
+    const f0 = f[i], f1 = f[N + i], f2_ = f[2 * N + i], f3 = f[3 * N + i], f4 = f[4 * N + i],
+          f5 = f[5 * N + i], f6 = f[6 * N + i], f7 = f[7 * N + i], f8 = f[8 * N + i];
+    const r = f0 + f1 + f2_ + f3 + f4 + f5 + f6 + f7 + f8;
+    const vx = (f1 - f3 + f5 - f6 - f7 + f8) / r;
+    const vy = (f2_ - f4 + f5 + f6 - f7 - f8) / r;
+    rho[i] = r; ux[i] = vx; uy[i] = vy;
+    const u2 = 1.5 * (vx * vx + vy * vy);
+    const a = (4 / 9) * r, b = r / 9, c = r / 36;
+    f[i]         = f0  + w * (a * (1 - u2) - f0);
+    let cu = 3 * vx;            f[N + i]     = f1  + w * (b * (1 + cu + 0.5 * cu * cu - u2) - f1);
+    cu = 3 * vy;                f[2 * N + i] = f2_ + w * (b * (1 + cu + 0.5 * cu * cu - u2) - f2_);
+    cu = -3 * vx;               f[3 * N + i] = f3  + w * (b * (1 + cu + 0.5 * cu * cu - u2) - f3);
+    cu = -3 * vy;               f[4 * N + i] = f4  + w * (b * (1 + cu + 0.5 * cu * cu - u2) - f4);
+    cu = 3 * (vx + vy);         f[5 * N + i] = f5  + w * (c * (1 + cu + 0.5 * cu * cu - u2) - f5);
+    cu = 3 * (-vx + vy);        f[6 * N + i] = f6  + w * (c * (1 + cu + 0.5 * cu * cu - u2) - f6);
+    cu = 3 * (-vx - vy);        f[7 * N + i] = f7  + w * (c * (1 + cu + 0.5 * cu * cu - u2) - f7);
+    cu = 3 * (vx - vy);         f[8 * N + i] = f8  + w * (c * (1 + cu + 0.5 * cu * cu - u2) - f8);
+  }
+}
+
+// Akış: parçacıklar komşu hücreye geçer; engele çarpanlar geri seker (momentum değişimi = kuvvet)
+// "Çekme" biçimi: her iç hücre, komşusundan kendine gelen parçacığı alır. Komşu engelse,
+// kendi gönderdiği parçacık geri sekmiş demektir.
+const OFF = CX.map((c, d) => CY[d] * NX + c);
+function stream() {
+  let fx = 0, fy = 0;
+  for (let y = 1; y < NY - 1; y++) {
+    for (let x = 1; x < NX - 1; x++) {
+      const j = y * NX + x;
+      if (bar[j]) continue;
+      f2[j] = f[j];
+      for (let d = 1; d < 9; d++) {
+        const s = j - OFF[d];
+        if (bar[s]) { const v = f[OPP[d] * N + j]; f2[d * N + j] = v; fx -= 2 * CX[d] * v; fy -= 2 * CY[d] * v; }
+        else f2[d * N + j] = f[d * N + s];
+      }
+    }
+  }
+  const t = f; f = f2; f2 = t;
+  Fx = fx; Fy = fy;
+  // Kenarlar: sol, üst ve alt kenarda sabit rüzgâr; sağ kenarda akış serbestçe çıkar
+  for (let x = 0; x < NX; x++) { eq(x, 1, U0, 0); eq((NY - 1) * NX + x, 1, U0, 0); }
+  for (let y = 1; y < NY - 1; y++) {
+    eq(y * NX, 1, U0, 0);
+    const a = y * NX + NX - 1, b = a - 1;
+    for (let d = 0; d < 9; d++) f[d * N + a] = f[d * N + b];
+  }
+}
+
+// =====================================================================
+// 3) ENGELLER ve DENEYLER
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+const CONTROLS = [
+  { key: "Re",  min: 10,   max: 300,  step: 5,     value: 100,  dec: 0, for: "all" },
+  { key: "U",   min: 0.04, max: 0.13, step: 0.005, value: 0.1,  dec: 3, for: "all" },
+  { key: "aoa", min: -10,  max: 30,   step: 1,     value: 8,    dec: 0, for: ["wing"] },
+  { key: "spf", min: 2,    max: 30,   step: 1,     value: 8,    dec: 0, for: "all" },
+];
+const inputs = {};
+const P = () => Object.fromEntries(CONTROLS.map((c) => [c.key, parseFloat(inputs[c.key].value)]));
+const PRESET_RE = { cyl: 100, wing: 200, plate: 100, car: 200, empty: 100 };
+let preset = "cyl";
+let Lchar = 14;                       // karakteristik uzunluk (Re için)
+let probe = { x: 0, y: 0 };           // girdap ritmini ölçen nokta
+
+function polyFill(pts) {
+  // Çokgenin içindeki hücreleri engel yap
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+    const px = x + 0.5, py = y + 0.5;
+    let inside = false;
+    for (let a = 0, b = pts.length - 1; a < pts.length; b = a++) {
+      const [xa, ya] = pts[a], [xb, yb] = pts[b];
+      if ((ya > py) !== (yb > py) && px < ((xb - xa) * (py - ya)) / (yb - ya) + xa) inside = !inside;
+    }
+    if (inside) bar[y * NX + x] = 1;
+  }
+}
+function buildBarriers() {
+  const p = P();
+  if (preset === "custom") return;
+  bar.fill(0);
+  const cy = NY / 2;          // tam ortada (simetri bozan şey başlangıçtaki küçük itiş: kick())
+  if (preset === "cyl") {
+    const D = 14, cx = 55; Lchar = D;
+    for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= (D / 2) ** 2) bar[y * NX + x] = 1;
+    probe = { x: cx + 3 * D, y: Math.round(cy) };
+  } else if (preset === "wing") {
+    // NACA 0012 kanat profili, açıyla döndürülmüş
+    // Ekranda y aşağı doğru: pozitif açı burnu yukarı kaldırır
+    const C = 60, th = 0.12, a = (p.aoa * Math.PI) / 180, x0 = 50, y0 = cy, pts = [];
+    const yt = (s) => 5 * th * C * (0.2969 * Math.sqrt(s) - 0.126 * s - 0.3516 * s * s + 0.2843 * s ** 3 - 0.1036 * s ** 4);
+    for (let k = 0; k <= 40; k++) { const s = (1 - Math.cos((Math.PI * k) / 40)) / 2; pts.push([s * C, -yt(s)]); }
+    for (let k = 40; k >= 0; k--) { const s = (1 - Math.cos((Math.PI * k) / 40)) / 2; pts.push([s * C, yt(s)]); }
+    const qc = C * 0.25;
+    polyFill(pts.map(([x, y]) => { const X = x - qc; return [x0 + qc + X * Math.cos(a) - y * Math.sin(a), y0 + X * Math.sin(a) + y * Math.cos(a)]; }));
+    Lchar = C;
+    probe = { x: x0 + C + 40, y: Math.round(y0) };
+  } else if (preset === "plate") {
+    const h = 22, cx = 55; Lchar = h;
+    for (let y = Math.round(cy - h / 2); y < Math.round(cy + h / 2); y++) for (let x = cx - 1; x <= cx + 1; x++) bar[y * NX + x] = 1;
+    probe = { x: cx + 3 * h, y: Math.round(cy) };
+  } else if (preset === "car") {
+    // Yandan görünüş: gövde + kabin + tekerlekler (zemin hareketli, gerçek rüzgâr tünelindeki gibi)
+    const g = NY - 12, x0 = 40;   // yerden yükseklik: altından da hava geçsin
+    polyFill([[x0, g - 6], [x0 + 4, g - 16], [x0 + 26, g - 18], [x0 + 38, g - 30], [x0 + 62, g - 30], [x0 + 76, g - 18], [x0 + 92, g - 16], [x0 + 94, g - 6]].map(([x, y]) => [x, y]));
+    for (const wx of [x0 + 18, x0 + 76]) for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) if ((x + 0.5 - wx) ** 2 + (y + 0.5 - (g - 4)) ** 2 <= 36) bar[y * NX + x] = 1;
+    Lchar = 30;
+    probe = { x: x0 + 130, y: g - 25 };
+  } else {
+    Lchar = 14; probe = { x: 150, y: NY / 2 };
+  }
+}
+// Kullanıcının çizdiği engel için ölçek ve ölçüm noktası
+function measureCustom() {
+  let y0 = NY, y1 = -1, x0 = NX, x1 = -1;
+  for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) if (bar[y * NX + x]) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
+  if (y1 < 0) { Lchar = 14; probe = { x: 150, y: NY / 2 }; return; }
+  Lchar = Math.max(4, y1 - y0 + 1);
+  probe = { x: Math.min(NX - 5, x1 + 2 * Lchar), y: Math.round((y0 + y1) / 2) };
+}
+function applyParams() {
+  const p = P();
+  U0 = p.U;
+  nu = Math.max(NU_MIN, (U0 * Lchar) / p.Re);
+  omega = 1 / (3 * nu + 0.5);
+}
+function effRe() { return (U0 * Lchar) / nu; }
+
+// =====================================================================
+// 4) ÖLÇÜM: Strouhal sayısı (girdap kopma frekansı) ve kuvvet katsayıları
+// =====================================================================
+const HIST = 12000;
+let series = new Float32Array(HIST), sN = 0, steps = 0;
+let cdAvg = 0, clAvg = 0, stMeasured = null;
+const chartCl = [], chartCd = [];
+function resetStats() { sN = 0; steps = 0; stMeasured = null; chartCl.length = 0; chartCd.length = 0; cdAvg = 0; clAvg = 0; }
+function recordProbe() {
+  const i = Math.round(probe.y) * NX + Math.round(probe.x);
+  series[sN % HIST] = uy[i]; sN++;
+}
+function computeSt() {
+  // Isınma süresi bitmeli; son penceredeki yukarı yönlü sıfır geçişlerinden periyot
+  const warm = Math.max(3000, (4 * NX) / U0);
+  if (steps < warm) return null;
+  const n = Math.min(sN, HIST, Math.round(steps - warm));
+  if (n < 800) return null;
+  let mean = 0;
+  for (let k = 0; k < n; k++) mean += series[(sN - n + k) % HIST];
+  mean /= n;
+  let amp = 0;
+  for (let k = 0; k < n; k++) amp = Math.max(amp, Math.abs(series[(sN - n + k) % HIST] - mean));
+  if (amp < 0.004 * U0 * 10) return "none";
+  const cross = [];
+  for (let k = 1; k < n; k++) {
+    const a = series[(sN - n + k - 1) % HIST] - mean, b = series[(sN - n + k) % HIST] - mean;
+    if (a < 0 && b >= 0) cross.push(k - 1 + a / (a - b));
+  }
+  if (cross.length < 3) return null;
+  const period = (cross[cross.length - 1] - cross[0]) / (cross.length - 1);
+  return (Lchar / period) / U0;
+}
+// Roshko (1954) deneysel bağıntısı, 50 < Re < 180
+const roshko = (Re) => 0.212 * (1 - 21.2 / Re);
+
+// =====================================================================
+// 5) ÇİZİM
+// =====================================================================
+const stage = $("#stage"), canvas = $("#main"), ctx = canvas.getContext("2d");
+const off = document.createElement("canvas"); off.width = NX; off.height = NY;
+const octx = off.getContext("2d"), img = octx.createImageData(NX, NY);
+let W = 0, H = 0, view = "curl", smoke = true, running = true;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+// Tünelin ekrandaki yeri (en-boy oranı korunur), altında grafik
+function tunnelRect() {
+  const pad = 14, chartH = Math.max(110, Math.min(200, H * 0.26));
+  const w = W - 2 * pad, h = Math.min((w * NY) / NX, H - chartH - 3 * pad - 20);
+  const ww = (h * NX) / NY;
+  return { x: (W - ww) / 2, y: pad, w: ww, h, chartY: pad + h + 34, chartH: Math.min(chartH, H - (pad + h + 34) - pad) };
+}
+
+// Renk paletleri (önceden hesaplanmış)
+function lerpC(a, b, s) { return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s]; }
+function makeDiverging(neg, mid, pos) {
+  const pal = new Uint8Array(512 * 3);
+  for (let k = 0; k < 512; k++) { const s = k / 511 * 2 - 1; const c = s < 0 ? lerpC(mid, neg, Math.pow(-s, 0.8)) : lerpC(mid, pos, Math.pow(s, 0.8)); pal.set(c.map(Math.round), k * 3); }
+  return pal;
+}
+function makeSeq(stops) {
+  const pal = new Uint8Array(512 * 3);
+  for (let k = 0; k < 512; k++) { const s = (k / 511) * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(s)); pal.set(lerpC(stops[i], stops[i + 1], s - i).map(Math.round), k * 3); }
+  return pal;
+}
+const PAL = {
+  curl: makeDiverging([60, 140, 255], [8, 11, 20], [255, 90, 70]),
+  speed: makeSeq([[8, 11, 30], [30, 70, 160], [40, 180, 200], [250, 220, 90], [255, 255, 240]]),
+  press: makeDiverging([120, 90, 255], [8, 11, 20], [255, 170, 60]),
+};
+
+function render() {
+  const data = img.data, pal = PAL[view];
+  const sCurl = 1 / (0.35 * U0 / 6 + 1e-9) * 0.5, sSpeed = 1 / (1.6 * U0), sP = 1 / (U0 * U0 * 1.4);
+  for (let y = 0; y < NY; y++) {
+    for (let x = 0; x < NX; x++) {
+      const i = y * NX + x, o = i * 4;
+      if (bar[i]) { data[o] = 200; data[o + 1] = 206; data[o + 2] = 218; data[o + 3] = 255; continue; }
+      let s;
+      if (view === "curl") {
+        const xl = x > 0 ? i - 1 : i, xr = x < NX - 1 ? i + 1 : i, yu = y > 0 ? i - NX : i, yd = y < NY - 1 ? i + NX : i;
+        const c = (uy[xr] - uy[xl]) - (ux[yd] - ux[yu]);   // ekranda saat yönünün tersi pozitif olacak şekilde
+        s = Math.max(-1, Math.min(1, -c * sCurl));
+        s = (s + 1) / 2;
+      } else if (view === "speed") {
+        s = Math.min(1, Math.hypot(ux[i], uy[i]) * sSpeed);
+      } else {
+        s = Math.max(-1, Math.min(1, ((rho[i] - 1) / 3) * sP));
+        s = (s + 1) / 2;
+      }
+      const k = Math.round(s * 511) * 3;
+      data[o] = pal[k]; data[o + 1] = pal[k + 1]; data[o + 2] = pal[k + 2]; data[o + 3] = 255;
+    }
+  }
+  octx.putImageData(img, 0, 0);
+}
+
+// Duman: soldan sıralar halinde bırakılan izleyiciler
+const MAXP = 2600;
+const px = new Float32Array(MAXP), py = new Float32Array(MAXP);
+let np = 0, smokeTick = 0;
+function advectSmoke(nsteps) {
+  if (!smoke) { np = 0; return; }
+  // Yeni duman: her 6 hücrede bir sıra
+  smokeTick += nsteps * U0;
+  while (smokeTick > 1.2) {
+    smokeTick -= 1.2;
+    for (let y = 4; y < NY - 4; y += 6) if (np < MAXP) { px[np] = 1.5; py[np] = y + 0.5; np++; }
+  }
+  for (let k = 0; k < np; k++) {
+    const x = px[k], y = py[k];
+    const ix = Math.min(NX - 2, Math.max(0, Math.floor(x - 0.5))), iy = Math.min(NY - 2, Math.max(0, Math.floor(y - 0.5)));
+    const fx = x - 0.5 - ix, fy = y - 0.5 - iy, i = iy * NX + ix;
+    const vx = (ux[i] * (1 - fx) + ux[i + 1] * fx) * (1 - fy) + (ux[i + NX] * (1 - fx) + ux[i + NX + 1] * fx) * fy;
+    const vy = (uy[i] * (1 - fx) + uy[i + 1] * fx) * (1 - fy) + (uy[i + NX] * (1 - fx) + uy[i + NX + 1] * fx) * fy;
+    px[k] = x + vx * nsteps; py[k] = y + vy * nsteps;
+    const j = Math.floor(py[k]) * NX + Math.floor(px[k]);
+    if (px[k] >= NX - 1 || px[k] < 0 || py[k] < 0 || py[k] >= NY || bar[j]) { np--; px[k] = px[np]; py[k] = py[np]; k--; }
+  }
+}
+
+function drawChart(r) {
+  const x0 = r.x, w = r.w, y0 = r.chartY, h = r.chartH;
+  if (h < 40) return;
+  ctx.fillStyle = "#080b14"; ctx.fillRect(x0, y0, w, h);
+  ctx.strokeStyle = "#1b2335"; ctx.strokeRect(x0 + 0.5, y0 + 0.5, w - 1, h - 1);
+  ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left";
+  ctx.fillText(t("chart"), x0, y0 - 8);
+  const n = chartCl.length;
+  if (n < 2) return;
+  // Ölçek son verilere göre (başlangıçtaki ani sıçrama grafiği ezmesin; o kısım kırpılır)
+  let m = 0.5;
+  for (let k = Math.floor(n * 0.4); k < n; k++) m = Math.max(m, Math.abs(chartCl[k]), Math.abs(chartCd[k]));
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
+  m = Math.min(m * 1.1, 8);
+  const Y = (v) => y0 + h / 2 - (v / m) * (h / 2 - 8);
+  ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.beginPath(); ctx.moveTo(x0, Y(0)); ctx.lineTo(x0 + w, Y(0)); ctx.stroke();
+  ctx.textAlign = "right"; ctx.fillText(m.toFixed(1), x0 + w - 4, y0 + 14); ctx.fillText("0", x0 + w - 4, Y(0) - 4);
+  for (const [arr, col] of [[chartCd, "#ffb84d"], [chartCl, "#6ea8ff"]]) {
+    ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.beginPath();
+    for (let k = 0; k < n; k++) { const X = x0 + (k / (CHART_N - 1)) * w; k ? ctx.lineTo(X, Y(arr[k])) : ctx.moveTo(X, Y(arr[k])); }
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.lineWidth = 1;
+}
+const CHART_N = 400;
+
+function draw() {
+  const r = tunnelRect();
+  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
+  render();
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(off, r.x, r.y, r.w, r.h);
+  // Duman
+  if (smoke) {
+    const sx = r.w / NX, sy = r.h / NY;
+    ctx.fillStyle = "rgba(255,255,255,.55)";
+    for (let k = 0; k < np; k++) ctx.fillRect(r.x + px[k] * sx - 0.8, r.y + py[k] * sy - 0.8, 1.6, 1.6);
+  }
+  // Kuvvet okları (engelin ortasından)
+  if (preset !== "empty" && steps > 400) {
+    let cx = 0, cy = 0, n = 0;
+    for (let y = 1; y < NY - 1; y += 2) for (let x = 1; x < NX - 1; x += 2) if (bar[y * NX + x]) { cx += x; cy += y; n++; }
+    if (n) {
+      cx = r.x + ((cx / n + 0.5) * r.w) / NX; cy = r.y + ((cy / n + 0.5) * r.h) / NY;
+      const sc = 22;
+      arrow(cx, cy, cx, cy - clAvg * sc, "#6ea8ff");
+      arrow(cx, cy, cx + cdAvg * sc, cy, "#ffb84d");
+    }
+  }
+  ctx.strokeStyle = "#1b2335"; ctx.strokeRect(r.x - 0.5, r.y - 0.5, r.w + 1, r.h + 1);
+  // Rüzgâr yönü
+  ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.font = "12px system-ui"; ctx.textAlign = "left";
+  ctx.fillText("→ → →", r.x + 6, r.y + 16);
+  drawChart(r);
+}
+function arrow(x0, y0, x1, y1, col) {
+  const L = Math.hypot(x1 - x0, y1 - y0); if (L < 4) return;
+  const ux_ = (x1 - x0) / L, uy_ = (y1 - y0) / L;
+  ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux_ * 8, y1 - uy_ * 8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux_ * 10 - uy_ * 6, y1 - uy_ * 10 + ux_ * 6); ctx.lineTo(x1 - ux_ * 10 + uy_ * 6, y1 - uy_ * 10 - ux_ * 6); ctx.fill();
+  ctx.lineWidth = 1;
+}
+
+// =====================================================================
+// 6) DÖNGÜ
+// =====================================================================
+function simulate(n) {
+  let sfx = 0, sfy = 0;
+  for (let k = 0; k < n; k++) { collide(); stream(); recordProbe(); sfx += Fx; sfy += Fy; steps++; }
+  const q = 0.5 * U0 * U0 * Lchar;
+  const cd = sfx / n / q, cl = -sfy / n / q;
+  // Kararsızlık kontrolü
+  if (!Number.isFinite(cd) || rho[(NY >> 1) * NX + NX - 3] > 2 || rho[(NY >> 1) * NX + NX - 3] < 0.2) {
+    toast(t("unstable")); initFlow(); resetStats(); return;
+  }
+  chartCd.push(cd); chartCl.push(cl);
+  if (chartCd.length > CHART_N) { chartCd.shift(); chartCl.shift(); }
+  // Ortalama katsayılar: son ~3000 adım
+  const m = Math.min(chartCd.length, Math.max(20, Math.round(3000 / n)));
+  cdAvg = 0; clAvg = 0;
+  for (let k = chartCd.length - m; k < chartCd.length; k++) { cdAvg += chartCd[k]; clAvg += chartCl[k]; }
+  cdAvg /= m; clAvg /= m;
+  advectSmoke(n);
+}
+let lastStats = 0;
+function updateStats() {
+  const now = performance.now();
+  if (now - lastStats < 250) return;
+  lastStats = now;
+  const Re = effRe();
+  $("#vRe").textContent = Re.toFixed(0);
+  const st = computeSt();
+  stMeasured = st;
+  $("#vSt").textContent = typeof st === "number" ? st.toFixed(3) : "–";
+  $("#vCd").textContent = steps > 2000 ? cdAvg.toFixed(2) : "–";
+  $("#vCl").textContent = steps > 2000 ? clAvg.toFixed(2) : "–";
+  let cap = st === null ? t("st_wait") : st === "none" ? t("st_none") : "";
+  if (preset === "cyl" && Re >= 50 && Re <= 180 && st !== "none") cap += (cap ? " " : "") + t("st_th").replace("{th}", roshko(Re).toFixed(3));
+  $("#stCap").textContent = cap;
+}
+function loop() {
+  if (running) simulate(P().spf);
+  draw();
+  updateStats();
+  requestAnimationFrame(loop);
+}
+
+// =====================================================================
+// 7) ETKİLEŞİM
+// =====================================================================
+let tool = "draw", drawing = null;
+function cellAt(e) {
+  const r = tunnelRect(), b = canvas.getBoundingClientRect();
+  return [((e.clientX - b.left - r.x) / r.w) * NX, ((e.clientY - b.top - r.y) / r.h) * NY];
+}
+function paint(x0, y0, x1, y1) {
+  const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)) + 1;
+  for (let s = 0; s <= n; s++) {
+    const x = x0 + ((x1 - x0) * s) / n, y = y0 + ((y1 - y0) * s) / n;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      if (dx * dx + dy * dy > 5) continue;
+      const X = Math.floor(x + dx), Y = Math.floor(y + dy);
+      if (X < 2 || X >= NX - 2 || Y < 1 || Y >= NY - 1) continue;
+      const i = Y * NX + X;
+      if (tool === "draw") { bar[i] = 1; }
+      else if (bar[i]) { bar[i] = 0; eq(i, 1, 0, 0); }
+    }
+  }
+}
+canvas.addEventListener("pointerdown", (e) => {
+  const [x, y] = cellAt(e);
+  if (x < 0 || x > NX || y < 0 || y > NY) return;
+  canvas.setPointerCapture(e.pointerId);
+  if (preset !== "custom") { preset = "custom"; syncUI(); }
+  drawing = [x, y]; paint(x, y, x, y);
+});
+canvas.addEventListener("pointermove", (e) => { if (!drawing) return; const [x, y] = cellAt(e); paint(drawing[0], drawing[1], x, y); drawing = [x, y]; });
+const endDraw = () => { if (!drawing) return; drawing = null; measureCustom(); applyParams(); resetStats(); };
+canvas.addEventListener("pointerup", endDraw);
+canvas.addEventListener("pointercancel", endDraw);
+
+function loadPreset(name, fromUrl = false) {
+  preset = name;
+  if (!fromUrl) { inputs.Re.value = PRESET_RE[name]; inputs.Re.show(); }
+  buildBarriers(); applyParams(); initFlow(); resetStats(); np = 0;
+  syncUI();
+}
+
+const VIEWS = ["curl", "speed", "press"];
+for (const k of VIEWS) {
+  const b = document.createElement("button");
+  b.dataset.v = k; b.dataset.i18n = "v_" + k;
+  b.onclick = () => { view = k; syncUI(); };
+  $("#views").appendChild(b);
+}
+for (const k of ["draw", "erase"]) {
+  const b = document.createElement("button");
+  b.dataset.tool = k; b.dataset.i18n = "t_" + k;
+  b.onclick = () => { tool = k; syncUI(); };
+  $("#tools").appendChild(b);
+}
+for (const k of Object.keys(PRESET_RE)) {
+  const b = document.createElement("button");
+  b.dataset.p = k; b.dataset.i18n = "p_" + k;
+  b.onclick = () => loadPreset(k);
+  $("#presets").appendChild(b);
+}
+for (const c of CONTROLS) {
+  const row = document.createElement("label");
+  row.className = "row"; row.dataset.key = c.key;
+  row.innerHTML = `<span data-i18n="${c.key}"></span><output></output>
+    <input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;
+  const input = row.querySelector("input"), out = row.querySelector("output");
+  const v = parseFloat(url.get(c.key));
+  input.value = Number.isFinite(v) ? Math.min(c.max, Math.max(c.min, v)) : c.value;
+  input.show = () => (out.textContent = Number(input.value).toFixed(c.dec));
+  input.show();
+  input.addEventListener("input", () => {
+    input.show();
+    if (c.key === "aoa") { buildBarriers(); initFlow(); resetStats(); np = 0; }
+    if (c.key !== "spf") { applyParams(); resetStats(); }
+  });
+  inputs[c.key] = input;
+  $("#controls").appendChild(row);
+}
+$("#smokeBtn").onclick = () => { smoke = !smoke; syncUI(); };
+$("#play").onclick = () => { running = !running; syncUI(); };
+$("#reset").onclick = () => { if (preset === "custom") { applyParams(); initFlow(); resetStats(); np = 0; } else loadPreset(preset, true); };
+
+function syncUI() {
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === preset));
+  document.querySelectorAll("#views button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
+  document.querySelectorAll("#tools button").forEach((b) => b.classList.toggle("on", b.dataset.tool === tool));
+  $("#smokeBtn").classList.toggle("on", smoke);
+  document.querySelectorAll("#controls .row").forEach((r) => { const c = CONTROLS.find((c) => c.key === r.dataset.key); r.classList.toggle("hide", c.for !== "all" && !c.for.includes(preset)); });
+  $("#play").textContent = running ? t("pause") : t("play");
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  document.title = t("title");
+  syncUI(); lastStats = 0;
+}
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+
+// =====================================================================
+// 8) PAYLAŞIM  (çizilen engeller: satır satır uzunluk kodlaması)
+// =====================================================================
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2200);
+}
+function encodeBar() {
+  const runs = []; let cur = 0, len = 0;
+  for (let i = 0; i < N; i++) { if (bar[i] === cur) len++; else { runs.push(len); cur = bar[i]; len = 1; } }
+  runs.push(len);
+  return runs.map((r) => r.toString(36)).join(".");
+}
+function decodeBar(s) {
+  const runs = s.split(".").map((r) => parseInt(r, 36));
+  if (runs.some((r) => !Number.isFinite(r) || r < 0)) return false;
+  let i = 0, cur = 0;
+  bar.fill(0);
+  for (const r of runs) { for (let k = 0; k < r && i < N; k++) bar[i++] = cur; cur ^= 1; }
+  return true;
+}
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  q.set("p", preset); q.set("view", view);
+  for (const c of CONTROLS) q.set(c.key, inputs[c.key].value);
+  if (preset === "custom") q.set("b", encodeBar());
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+
+// =====================================================================
+// 9) BAŞLAT
+// =====================================================================
+window.addEventListener("resize", resize);
+resize();
+if (VIEWS.includes(url.get("view"))) view = url.get("view");
+if (url.get("p") === "custom" && url.get("b") && decodeBar(url.get("b"))) {
+  preset = "custom"; measureCustom(); applyParams(); initFlow(); resetStats(); syncUI();
+} else loadPreset(PRESET_RE[url.get("p")] !== undefined ? url.get("p") : "cyl", url.has("Re"));
+applyLang();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
