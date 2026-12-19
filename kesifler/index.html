@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discoveries</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
+  header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+  h1 { font-size: 28px; margin: 4px 0 6px; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; }
+  .back { color: var(--muted); font-size: 13px; text-decoration: none; }
+  .back:hover { color: var(--accent); }
+  button {
+    background: #1b2335; color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .tabs { display: flex; gap: 8px; margin: 20px 0 12px; flex-wrap: wrap; }
+  .tabs button { font-size: 15px; padding: 9px 16px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .bar .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bar .chips button { font-size: 12.5px; padding: 5px 10px; }
+  input[type=search] {
+    flex: 1; min-width: 180px; background: #0d1320; color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-size: 14px;
+  }
+  .meta { color: var(--muted); font-size: 12.5px; margin: 6px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { border-color: #33415e; }
+  .img { aspect-ratio: 16/9; background: #0b0f17 center/cover no-repeat; position: relative; display: block; }
+  .img .credit { position: absolute; right: 6px; bottom: 5px; font-size: 10.5px; color: #dfe4ee; background: rgba(0,0,0,.55); padding: 1px 6px; border-radius: 4px; }
+  .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .src { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+  .badge { font-weight: 600; letter-spacing: .02em; }
+  .badge.makale { color: #c9a6ff; }
+  .badge.haber { color: #7dd3fc; }
+  .card h2 { font-size: 16px; line-height: 1.35; margin: 0; }
+  .card h2 a { color: var(--text); text-decoration: none; }
+  .card h2 a:hover { color: var(--accent); }
+  .authors { font-size: 12.5px; color: var(--muted); }
+  .summary { font-size: 13.5px; line-height: 1.5; color: #c3c9d6; margin: 0; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 4px; flex-wrap: wrap; }
+  .foot a { font-size: 13px; text-decoration: none; }
+  .try { color: #0b0f17; background: var(--accent); padding: 5px 10px; border-radius: 7px; font-weight: 600; }
+  .go { color: var(--accent); }
+  .more { display: block; margin: 20px auto 0; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  .classic { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .classic .year { font-size: 26px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .classic h2 { font-size: 16px; margin: 0; }
+  .classic .who { font-size: 13px; color: var(--muted); }
+  .classic p { font-size: 13.5px; line-height: 1.5; color: #c3c9d6; margin: 0; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 26px; line-height: 1.6; border-top: 1px solid var(--border); padding-top: 14px; }
+  .note a { color: var(--muted); }
+  @media (max-width: 600px) { h1 { font-size: 23px; } .grid { grid-template-columns: 1fr; } }
+</style>
+<meta name="description" content="Discoveries: the latest space and physics news from NASA, ESO, ESA/Webb, ESA/Hubble and NOIRLab, new research papers from arXiv, and the classic papers that changed physics, each linked to a simulation you can try.">
+<meta property="og:description" content="Discoveries: the latest space and physics news from NASA, ESO, ESA/Webb, ESA/Hubble and NOIRLab, new research papers from arXiv, and the classic papers that changed physics, each linked to a simulation you can try.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+      <h1 data-i18n="title"></h1>
+      <p class="sub" data-i18n="sub"></p>
+    </div>
+    <button id="lang"></button>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="haber" data-i18n="t_news"></button>
+    <button data-tab="makale" data-i18n="t_papers"></button>
+    <button data-tab="klasik" data-i18n="t_classic"></button>
+  </div>
+
+  <div id="feedArea">
+    <div class="bar">
+      <input type="search" id="q" data-i18n-ph="search">
+    </div>
+    <div class="bar"><div class="chips" id="srcChips"></div></div>
+    <div class="bar"><div class="chips" id="simChips"></div></div>
+    <div class="meta" id="meta"></div>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more" data-i18n="more"></button>
+  </div>
+  <div id="classicArea" hidden>
+    <div class="grid" id="classicGrid"></div>
+  </div>
+
+  <div class="note" id="note"></div>
+</main>
+
+<script>
+// =====================================================================
+// METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations", title: "Discoveries",
+    sub: "Fresh news from space agencies and observatories, brand-new research papers, and the classics that changed physics. Each one linked to a simulation you can try.",
+    t_news: "🔭 News", t_papers: "📄 New papers", t_classic: "📜 Classic papers",
+    search: "Search… (e.g. black hole, Mars, quantum)", more: "Show more",
+    all: "All", allTopics: "All topics", updated: "Updated", items: "items", none: "Nothing found.",
+    loadErr: "The news could not be loaded right now. Please try again later.",
+    tryIt: "Try it in a simulation →", read: "Read at source ↗", readPaper: "Read the paper ↗", learn: "Learn more ↗",
+    ago_m: "min ago", ago_h: "h ago", ago_d: "d ago", just: "just now",
+    note: "News and papers are collected automatically every hour and shown in their original language. Headlines link to the original source, where the full story lives. Images are shown only from sources that publish them under an open licence (ESO, ESA/Webb, ESA/Hubble, NOIRLab: CC BY 4.0), with their credit. Paper details come from arXiv (metadata CC0); arXiv papers are preprints and may not yet be peer-reviewed. This site is not affiliated with or endorsed by any of these organisations.",
+    sims: { "cift-sarkac": "Double Pendulum", yorunge: "Gravity", dalgalar: "Waves", elektrik: "Electric field", gaz: "Gas", optik: "Light", kuantum: "Quantum", gorelilik: "Relativity", ruzgar: "Wind tunnel", devre: "Circuits", manyetizma: "Magnetism", roket: "Rockets", karadelik: "Black hole", ses: "Sound" },
+  },
+  tr: {
+    back: "← Tüm simülasyonlar", title: "Keşifler",
+    sub: "Uzay ajanslarından ve gözlemevlerinden taze haberler, yeni çıkan bilimsel makaleler ve fiziği değiştiren klasikler. Her biri deneyebileceğin bir simülasyona bağlı.",
+    t_news: "🔭 Haberler", t_papers: "📄 Yeni makaleler", t_classic: "📜 Klasik makaleler",
+    search: "Ara… (ör. black hole, Mars, quantum)", more: "Daha fazla göster",
+    all: "Tümü", allTopics: "Tüm konular", updated: "Güncellendi", items: "öğe", none: "Bir şey bulunamadı.",
+    loadErr: "Haberler şu an yüklenemedi. Biraz sonra tekrar dene.",
+    tryIt: "Simülasyonda dene →", read: "Kaynakta oku ↗", readPaper: "Makaleyi oku ↗", learn: "Daha fazlası ↗",
+    ago_m: "dk önce", ago_h: "sa önce", ago_d: "gün önce", just: "az önce",
+    note: "Haberler ve makaleler her saat otomatik toplanır ve orijinal dillerinde (çoğunlukla İngilizce) gösterilir. Başlıklar, haberin tamamının bulunduğu asıl kaynağa gider. Görseller yalnızca açık lisansla yayınlayan kaynaklardan (ESO, ESA/Webb, ESA/Hubble, NOIRLab: CC BY 4.0), kredileriyle gösterilir. Makale bilgileri arXiv'den gelir (künye bilgileri CC0); arXiv makaleleri ön baskıdır ve henüz hakem değerlendirmesinden geçmemiş olabilir. Bu site bu kuruluşların hiçbiriyle bağlantılı değildir ve onlar tarafından onaylanmamıştır.",
+    sims: { "cift-sarkac": "Çift sarkaç", yorunge: "Kütleçekim", dalgalar: "Dalgalar", elektrik: "Elektrik alanı", gaz: "Gaz", optik: "Işık", kuantum: "Kuantum", gorelilik: "Görelilik", ruzgar: "Rüzgâr tüneli", devre: "Devreler", manyetizma: "Manyetizma", roket: "Roketler", karadelik: "Kara delik", ses: "Ses" },
+  },
+};
+
+// Fiziği değiştiren makaleler (açıklamalar bu site için yazıldı)
+const CLASSICS = [
+  { y: 1687, sim: "yorunge", url: "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica",
+    en: ["Principia", "Isaac Newton", "Three laws of motion and one law of gravity explain a falling apple, the Moon's orbit and the tides with the same mathematics."],
+    tr: ["Principia", "Isaac Newton", "Üç hareket yasası ve tek bir kütleçekim yasası; düşen elmayı, Ay'ın yörüngesini ve gelgitleri aynı matematikle açıklar."] },
+  { y: 1704, sim: "optik", url: "https://en.wikipedia.org/wiki/Opticks",
+    en: ["Opticks", "Isaac Newton", "White light is a mixture of all colours: a prism does not create the rainbow, it separates it."],
+    tr: ["Opticks (Optik)", "Isaac Newton", "Beyaz ışık bütün renklerin karışımıdır: prizma gökkuşağını yaratmaz, onu ayırır."] },
+  { y: 1803, sim: "dalgalar", url: "https://en.wikipedia.org/wiki/Young%27s_interference_experiment",
+    en: ["Experiments on light", "Thomas Young", "Light passing through two slits makes bright and dark stripes, as only waves can. A century later the same experiment became the heart of quantum physics."],
+    tr: ["Işık üzerine deneyler", "Thomas Young", "İki yarıktan geçen ışık, ancak dalgaların yapabileceği gibi aydınlık ve karanlık çizgiler oluşturur. Bir yüzyıl sonra aynı deney kuantum fiziğinin kalbi oldu."] },
+  { y: 1820, sim: "manyetizma", url: "https://en.wikipedia.org/wiki/Hans_Christian_%C3%98rsted",
+    en: ["Electric current deflects a compass", "Hans Christian Ørsted", "A four-page paper showed that electricity and magnetism are linked. Every electric motor started here."],
+    tr: ["Elektrik akımı pusulayı saptırır", "Hans Christian Ørsted", "Dört sayfalık bir makale, elektrik ile manyetizmanın bağlantılı olduğunu gösterdi. Bütün elektrik motorları burada başladı."] },
+  { y: 1845, sim: "devre", url: "https://en.wikipedia.org/wiki/Kirchhoff%27s_circuit_laws",
+    en: ["Kirchhoff's circuit laws", "Gustav Kirchhoff", "Two simple rules, written by a 21-year-old student, are enough to solve any electrical circuit."],
+    tr: ["Kirchhoff devre yasaları", "Gustav Kirchhoff", "21 yaşındaki bir öğrencinin yazdığı iki basit kural, her elektrik devresini çözmeye yeter."] },
+  { y: 1865, sim: "elektrik", url: "https://en.wikipedia.org/wiki/A_Dynamical_Theory_of_the_Electromagnetic_Field",
+    en: ["A Dynamical Theory of the Electromagnetic Field", "James Clerk Maxwell", "Electric and magnetic fields travel together as a wave at the speed of light, so light itself is an electromagnetic wave."],
+    tr: ["Elektromanyetik alanın dinamik kuramı", "James Clerk Maxwell", "Elektrik ve manyetik alanlar birlikte, ışık hızında bir dalga olarak yayılır; yani ışığın kendisi bir elektromanyetik dalgadır."] },
+  { y: 1872, sim: "gaz", url: "https://en.wikipedia.org/wiki/Kinetic_theory_of_gases",
+    en: ["Kinetic theory of gases", "Ludwig Boltzmann", "Temperature and pressure are nothing but countless molecules colliding, and entropy counts the ways they can be arranged."],
+    tr: ["Gazların kinetik kuramı", "Ludwig Boltzmann", "Sıcaklık ve basınç, sayısız molekülün çarpışmasından başka bir şey değildir; entropi de onların kaç farklı şekilde dizilebileceğini sayar."] },
+  { y: 1903, sim: "roket", url: "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation",
+    en: ["The rocket equation", "Konstantin Tsiolkovsky", "A schoolteacher worked out how much fuel a rocket needs to change its speed. Every space mission is still planned with it."],
+    tr: ["Roket denklemi", "Konstantin Tsiolkovsky", "Bir öğretmen, bir roketin hızını değiştirmek için ne kadar yakıt gerektiğini hesapladı. Her uzay görevi hâlâ bu denklemle planlanıyor."] },
+  { y: 1905, sim: "gorelilik", url: "https://en.wikipedia.org/wiki/Annus_mirabilis_papers",
+    en: ["On the Electrodynamics of Moving Bodies", "Albert Einstein", "The speed of light is the same for everyone, so time and space must stretch. Moving clocks run slow."],
+    tr: ["Hareketli cisimlerin elektrodinamiği üzerine", "Albert Einstein", "Işık hızı herkes için aynıdır, bu yüzden zaman ve uzay esnemek zorundadır. Hareket eden saatler yavaş işler."] },
+  { y: 1911, sim: "ruzgar", url: "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_vortex_street",
+    en: ["The vortex street", "Theodore von Kármán", "Behind a cylinder in a flow, whirlpools peel off left and right in a perfect rhythm. It makes power lines sing and once shook bridges."],
+    tr: ["Girdap yolu", "Theodore von Kármán", "Akış içindeki bir silindirin arkasında girdaplar sağa ve sola kusursuz bir ritimle kopar. Elektrik tellerini öttüren, bir zamanlar köprüleri sallayan budur."] },
+  { y: 1916, sim: "karadelik", url: "https://en.wikipedia.org/wiki/Schwarzschild_metric",
+    en: ["The Schwarzschild solution", "Karl Schwarzschild", "Written from the trenches of World War I, the first exact solution of Einstein's equations. Hidden inside it: the black hole."],
+    tr: ["Schwarzschild çözümü", "Karl Schwarzschild", "Birinci Dünya Savaşı'nın siperlerinde yazılan, Einstein denklemlerinin ilk kesin çözümü. İçinde saklı olan şey: kara delik."] },
+  { y: 1926, sim: "kuantum", url: "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+    en: ["Quantisation as an Eigenvalue Problem", "Erwin Schrödinger", "Particles are described by waves. The equation predicts strange things, like a particle passing through a wall it cannot climb."],
+    tr: ["Özdeğer problemi olarak kuantumlama", "Erwin Schrödinger", "Parçacıklar dalgalarla tanımlanır. Denklem tuhaf şeyler öngörür; örneğin bir parçacığın tırmanamadığı bir duvarın içinden geçmesi gibi."] },
+  { y: 1963, sim: "cift-sarkac", url: "https://en.wikipedia.org/wiki/Lorenz_system",
+    en: ["Deterministic Nonperiodic Flow", "Edward Lorenz", "A tiny rounding difference in a weather simulation led to a completely different forecast. The butterfly effect and chaos theory were born."],
+    tr: ["Deterministik periyodik olmayan akış", "Edward Lorenz", "Bir hava durumu simülasyonundaki minicik bir yuvarlama farkı bambaşka bir tahmine yol açtı. Kelebek etkisi ve kaos kuramı doğdu."] },
+  { y: 1636, sim: "ses", url: "https://en.wikipedia.org/wiki/Mersenne%27s_laws",
+    en: ["Harmonie universelle", "Marin Mersenne", "A string's pitch depends on its length, tension and thickness, by exact rules. Every instrument maker relies on them."],
+    tr: ["Harmonie universelle (Evrensel uyum)", "Marin Mersenne", "Bir telin sesinin yüksekliği uzunluğuna, gerginliğine ve kalınlığına kesin kurallarla bağlıdır. Her çalgı yapımcısı bunlara güvenir."] },
+];
+
+// =====================================================================
+// DURUM
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+let data = null, tab = ["haber", "makale", "klasik"].includes(url.get("t")) ? url.get("t") : "haber";
+let srcFilter = null, simFilter = url.get("sim") || null, query = "", shown = 24;
+
+// =====================================================================
+// YARDIMCILAR (beslemeden gelen metin her zaman textContent ile yazılır)
+// =====================================================================
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : null);
+function ago(iso) {
+  const d = new Date(iso); if (isNaN(d)) return "";
+  const m = (Date.now() - d) / 60000;
+  if (m < 2) return t("just");
+  if (m < 60) return Math.round(m) + " " + t("ago_m");
+  if (m < 48 * 60) return Math.round(m / 60) + " " + t("ago_h");
+  if (m < 14 * 1440) return Math.round(m / 1440) + " " + t("ago_d");
+  return d.toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" });
+}
+const simLink = (sim) => `../${sim}/?lang=${lang}`;
+
+// =====================================================================
+// ÇİZİM
+// =====================================================================
+function filtered() {
+  if (!data) return [];
+  const q = query.trim().toLowerCase();
+  return data.ogeler.filter((o) =>
+    o.tur === tab &&
+    (!srcFilter || o.kaynak === srcFilter) &&
+    (!simFilter || o.sim === simFilter) &&
+    (!q || (o.baslik + " " + (o.ozet || "") + " " + (o.yazar || "")).toLowerCase().includes(q)));
+}
+function card(o) {
+  const c = el("article", "card");
+  const link = safeUrl(o.link);
+  const img = safeUrl(o.gorsel);
+  if (img && link) {
+    const a = el("a", "img"); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.style.backgroundImage = `url("${img.replace(/"/g, "%22")}")`;
+    a.setAttribute("aria-label", o.baslik);
+    a.appendChild(el("span", "credit", "© " + (o.kredi || o.kaynak_ad)));
+    c.appendChild(a);
+  }
+  const b = el("div", "body");
+  const src = el("div", "src");
+  src.append(el("span", "badge " + o.tur, o.kaynak_ad), el("span", null, ago(o.tarih)));
+  b.appendChild(src);
+  const h = el("h2");
+  if (link) { const a = el("a", null, o.baslik); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer"; h.appendChild(a); }
+  else h.textContent = o.baslik;
+  b.appendChild(h);
+  if (o.yazar) b.appendChild(el("div", "authors", o.yazar));
+  if (o.ozet) b.appendChild(el("p", "summary", o.ozet));
+  const f = el("div", "foot");
+  if (o.sim && I18N[lang].sims[o.sim]) { const a = el("a", "try", t("tryIt")); a.href = simLink(o.sim); a.title = I18N[lang].sims[o.sim]; f.appendChild(a); }
+  else f.appendChild(el("span"));
+  if (link) { const a = el("a", "go", o.tur === "makale" ? t("readPaper") : t("read")); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer"; f.appendChild(a); }
+  b.appendChild(f);
+  c.appendChild(b);
+  return c;
+}
+function renderChips() {
+  const items = data ? data.ogeler.filter((o) => o.tur === tab) : [];
+  // kaynaklar
+  const srcs = [...new Map(items.map((o) => [o.kaynak, o.kaynak_ad])).entries()];
+  const sc = $("#srcChips"); sc.replaceChildren();
+  const mk = (label, on, fn) => { const b = el("button", on ? "on" : "", label); b.onclick = fn; return b; };
+  sc.appendChild(mk(t("all"), !srcFilter, () => { srcFilter = null; shown = 24; render(); }));
+  for (const [k, name] of srcs) sc.appendChild(mk(name, srcFilter === k, () => { srcFilter = k; shown = 24; render(); }));
+  // konular (simülasyonlar)
+  const counts = {}; for (const o of items) if (o.sim) counts[o.sim] = (counts[o.sim] || 0) + 1;
+  const tc = $("#simChips"); tc.replaceChildren();
+  tc.appendChild(mk(t("allTopics"), !simFilter, () => { simFilter = null; shown = 24; render(); }));
+  for (const [s, n] of Object.entries(counts).sort((a, b) => b[1] - a[1])) {
+    tc.appendChild(mk(`${I18N[lang].sims[s] || s} · ${n}`, simFilter === s, () => { simFilter = s; shown = 24; render(); }));
+  }
+}
+function renderClassics() {
+  const g = $("#classicGrid"); g.replaceChildren();
+  for (const c of [...CLASSICS].sort((a, b) => a.y - b.y)) {
+    const [title, who, text] = c[lang];
+    const box = el("article", "classic");
+    box.append(el("div", "year", c.y), el("h2", null, title), el("div", "who", who), el("p", null, text));
+    const f = el("div", "foot");
+    const a1 = el("a", "try", t("tryIt")); a1.href = simLink(c.sim);
+    const a2 = el("a", "go", t("learn")); a2.href = c.url; a2.target = "_blank"; a2.rel = "noopener noreferrer";
+    f.append(a1, a2); box.appendChild(f);
+    g.appendChild(box);
+  }
+}
+function render() {
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  $("#feedArea").hidden = tab === "klasik";
+  $("#classicArea").hidden = tab !== "klasik";
+  if (tab === "klasik") { renderClassics(); return; }
+  if (!data) return;
+  renderChips();
+  const list = filtered();
+  const g = $("#grid"); g.replaceChildren();
+  if (!list.length) g.appendChild(el("div", "empty", t("none")));
+  for (const o of list.slice(0, shown)) g.appendChild(card(o));
+  $("#more").hidden = list.length <= shown;
+  $("#meta").textContent = `${list.length} ${t("items")} · ${t("updated")}: ${ago(data.guncellendi)}`;
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = t(e.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-ph]").forEach((e) => (e.placeholder = t(e.dataset.i18nPh)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  $("#note").textContent = t("note");
+  document.title = t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
+  render();
+}
+
+// =====================================================================
+// OLAYLAR
+// =====================================================================
+document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => { tab = b.dataset.tab; srcFilter = null; simFilter = null; shown = 24; render(); }));
+$("#q").addEventListener("input", (e) => { query = e.target.value; shown = 24; render(); });
+$("#more").onclick = () => { shown += 24; render(); };
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+
+// =====================================================================
+// VERİ (önbellek: 10 dakikada bir yenilenir)
+// =====================================================================
+applyLang();
+fetch("../veri/kesifler.json?v=" + Math.floor(Date.now() / 600000))
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => { data = d; render(); })
+  .catch(() => { $("#grid").replaceChildren(el("div", "empty", t("loadErr"))); });
+setInterval(() => { if (data) render(); }, 60000);   // "x dk önce" yazıları güncel kalsın
+</script>
+</body>
+</html>

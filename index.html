@@ -20,6 +20,14 @@
   .card h2 { font-size: 18px; margin: 14px 16px 4px; }
   .card p { color: var(--muted); font-size: 14px; margin: 0 16px 16px; line-height: 1.45; }
   .tag { display: inline-block; font-size: 12px; color: var(--accent); margin: 0 16px 14px; }
+  .disc { display: block; background: linear-gradient(120deg, #142040, #1a1430); border: 1px solid #2d3a5c; border-radius: 14px; padding: 16px 18px; margin: -12px 0 24px; color: inherit; text-decoration: none; }
+  .disc:hover { border-color: var(--accent); }
+  .disc .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .disc b { font-size: 18px; }
+  .disc .go { color: var(--accent); font-size: 14px; }
+  .disc ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .disc li { font-size: 14px; color: #c3c9d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .disc li span { color: var(--muted); font-size: 12px; margin-right: 8px; }
 </style>
 <meta name="description" content="Physics Playground: free interactive physics simulations you can play with, change and share. Chaos, gravity, waves, light, quantum, relativity, magnetism, rockets, black holes, sound and more.">
 <meta property="og:description" content="Physics Playground: free interactive physics simulations you can play with, change and share. Chaos, gravity, waves, light, quantum, relativity, magnetism, rockets, black holes, sound and more.">
@@ -36,6 +44,11 @@
     </div>
     <button id="lang"></button>
   </header>
+
+  <a class="disc" id="disc" href="kesifler/">
+    <div class="top"><b data-i18n="disc_t"></b><span class="go" data-i18n="disc_go"></span></div>
+    <ul id="discList"></ul>
+  </a>
 
   <div class="grid">
     <a class="card" href="cift-sarkac/">
@@ -246,6 +259,7 @@ const I18N = {
         rl_t: "Relativity", rl_d: "Light clocks, the twin paradox and cosmic muons: see time slow down on a live spacetime diagram.", rl_tag: "Einstein · Space · Time",
         rz_t: "Wind Tunnel", rz_d: "Real fluid dynamics: whirlpool streets behind cylinders, lift on wings, and any obstacle you draw.", rz_tag: "Fluids · Flight",
         dv_t: "Circuit Workshop", dv_d: "Wire batteries, bulbs, switches and capacitors. Watch the current flow — and blow a bulb or two.", dv_tag: "Electricity · Circuits",
+        disc_t: "🔭 Discoveries: news and new papers", disc_go: "See all →",
         mg_t: "Magnetism Lab", mg_d: "Magnets, compasses and current-carrying wires: see the invisible field and send charged particles spiralling.", mg_tag: "Magnetism · Electricity",
         rk_t: "Rockets & Orbits", rk_d: "Fire Newton's cannon, fly the ISS orbit and head for the Moon, with real Earth and Moon numbers.", rk_tag: "Space · Gravity",
         bh_t: "Black Hole", bh_d: "Watch a black hole bend starlight into an Einstein ring, and see which light rays escape or fall in.", bh_tag: "Einstein · Astronomy",
@@ -261,6 +275,7 @@ const I18N = {
         rl_t: "Görelilik", rl_d: "Işık saati, ikizler paradoksu ve kozmik müonlar: canlı uzay-zaman diyagramında zamanın yavaşlayışını gör.", rl_tag: "Einstein · Uzay · Zaman",
         rz_t: "Rüzgâr Tüneli", rz_d: "Gerçek akışkanlar dinamiği: silindir ardında girdap yolu, kanatta kaldırma kuvveti ve kendi çizdiğin engeller.", rz_tag: "Akışkanlar · Uçuş",
         dv_t: "Devre Atölyesi", dv_d: "Pil, ampul, anahtar ve kondansatör bağla. Akımın akışını izle; bir iki ampul patlatmak serbest.", dv_tag: "Elektrik · Devreler",
+        disc_t: "🔭 Keşifler: haberler ve yeni makaleler", disc_go: "Tümünü gör →",
         mg_t: "Manyetizma Laboratuvarı", mg_d: "Mıknatıs, pusula ve akım taşıyan teller: görünmez alanı gör, yüklü parçacıkları sarmal çizdir.", mg_tag: "Manyetizma · Elektrik",
         rk_t: "Roket ve Yörünge", rk_d: "Newton'un topunu ateşle, ISS yörüngesinde uç ve Ay'a git. Dünya'nın ve Ay'ın gerçek sayılarıyla.", rk_tag: "Uzay · Kütleçekim",
         bh_t: "Kara Delik", bh_d: "Kara deliğin yıldız ışığını Einstein halkasına büküşünü izle; hangi ışınların kaçıp hangilerinin düştüğünü gör.", bh_tag: "Einstein · Astronomi",
@@ -273,7 +288,18 @@ function apply() {
   document.querySelector("#lang").textContent = lang === "en" ? "TR" : "EN";
   document.querySelectorAll("a.card").forEach((a) => (a.href = a.getAttribute("href").split("?")[0] + "?lang=" + lang));
   document.title = I18N[lang].title;
+  document.querySelector("#disc").href = "kesifler/?lang=" + lang;
 }
+// Keşifler şeridi: en yeni 3 haber başlığı (metin her zaman textContent ile)
+fetch("veri/kesifler.json?v=" + Math.floor(Date.now() / 600000)).then((r) => r.json()).then((d) => {
+  const ul = document.querySelector("#discList");
+  const seen = new Set(), pick = [];
+  for (const o of d.ogeler) if (o.tur === "haber" && !seen.has(o.kaynak) && pick.length < 3) { seen.add(o.kaynak); pick.push(o); }
+  for (const o of pick) {
+    const li = document.createElement("li"), sp = document.createElement("span");
+    sp.textContent = o.kaynak_ad; li.append(sp, document.createTextNode(o.baslik)); ul.appendChild(li);
+  }
+}).catch(() => {});
 document.querySelector("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; apply(); };
 apply();
 </script>
