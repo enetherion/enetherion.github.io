@@ -22,24 +22,31 @@ from email.utils import parsedate_to_datetime
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, "veri", "kesifler.json")
 UA = "PhysicsPlaygroundFeed/1.0 (+https://enetherion.github.io)"
-TUT = 240          # dosyada tutulacak en fazla kayıt
+TUT = 400          # dosyada tutulacak en fazla kayıt
 OZET_UZUNLUK = 320
 
 ARXIV = ("https://export.arxiv.org/api/query?search_query={q}"
          "&sortBy=submittedDate&sortOrder=descending&max_results={n}")
 
 KAYNAKLAR = [
-    # kimlik, ad, tür, url, izin, kredi
-    ("nasa", "NASA", "haber", "https://www.nasa.gov/news-release/feed/", "ozet", "NASA"),
-    ("eso", "ESO", "haber", "https://www.eso.org/public/news/feed/", "tam", "ESO (CC BY 4.0)"),
-    ("webb", "ESA/Webb", "haber", "https://esawebb.org/news/feed/", "tam", "ESA/Webb (CC BY 4.0)"),
-    ("hubble", "ESA/Hubble", "haber", "https://esahubble.org/news/feed/", "tam", "ESA/Hubble (CC BY 4.0)"),
-    ("noirlab", "NOIRLab", "haber", "https://noirlab.edu/public/news/feed/", "tam", "NOIRLab/NSF/AURA (CC BY 4.0)"),
-    ("esa", "ESA", "haber", "https://www.esa.int/rssfeed/Our_Activities/Space_Science", "baslik", "ESA"),
-    ("arxiv-astro", "arXiv · Astrophysics", "makale", ARXIV.format(q="cat:astro-ph.*", n=25), "ozet", "arXiv (CC0 metadata)"),
-    ("arxiv-quant", "arXiv · Quantum", "makale", ARXIV.format(q="cat:quant-ph", n=15), "ozet", "arXiv (CC0 metadata)"),
-    ("arxiv-gr", "arXiv · Gravity & Cosmology", "makale", ARXIV.format(q="cat:gr-qc", n=15), "ozet", "arXiv (CC0 metadata)"),
-    ("arxiv-phys", "arXiv · Physics", "makale", ARXIV.format(q="cat:physics.pop-ph+OR+cat:physics.flu-dyn+OR+cat:physics.optics", n=15), "ozet", "arXiv (CC0 metadata)"),
+    # kimlik, ad, tür, url, izin, kredi, filtre (True: yalnızca bir simülasyon konusuna uyanlar)
+    ("nasa", "NASA", "haber", "https://www.nasa.gov/news-release/feed/", "ozet", "NASA", True),
+    ("stsci", "STScI (Hubble/Webb)", "haber", "https://www.stsci.edu/contents/news-releases.rss", "ozet", "NASA/STScI", False),
+    ("eso", "ESO", "haber", "https://www.eso.org/public/news/feed/", "tam", "ESO (CC BY 4.0)", False),
+    ("webb", "ESA/Webb", "haber", "https://esawebb.org/news/feed/", "tam", "ESA/Webb (CC BY 4.0)", False),
+    ("hubble", "ESA/Hubble", "haber", "https://esahubble.org/news/feed/", "tam", "ESA/Hubble (CC BY 4.0)", False),
+    ("noirlab", "NOIRLab", "haber", "https://noirlab.edu/public/news/feed/", "tam", "NOIRLab/NSF/AURA (CC BY 4.0)", False),
+    ("esa", "ESA", "haber", "https://www.esa.int/rssfeed/Our_Activities/Space_Science", "baslik", "ESA", False),
+    ("aps", "APS Physics", "haber", "https://feeds.aps.org/rss/recent/physics.xml", "ozet", "APS Physics", False),
+    ("fnal", "Fermilab", "haber", "https://news.fnal.gov/feed/", "ozet", "Fermilab", True),
+    ("nist", "NIST", "haber", "https://www.nist.gov/news-events/news/rss.xml", "ozet", "NIST", True),
+    ("nsf", "NSF", "haber", "https://www.nsf.gov/rss/rss_www_news.xml", "ozet", "NSF", True),
+    ("arxiv-astro", "arXiv · Astrophysics", "makale", ARXIV.format(q="cat:astro-ph.*", n=25), "ozet", "arXiv (CC0 metadata)", False),
+    ("arxiv-quant", "arXiv · Quantum", "makale", ARXIV.format(q="cat:quant-ph", n=15), "ozet", "arXiv (CC0 metadata)", False),
+    ("arxiv-gr", "arXiv · Gravity & Cosmology", "makale", ARXIV.format(q="cat:gr-qc", n=15), "ozet", "arXiv (CC0 metadata)", False),
+    ("arxiv-matter", "arXiv · Matter", "makale", ARXIV.format(q="cat:cond-mat.supr-con+OR+cat:cond-mat.mes-hall+OR+cat:cond-mat.stat-mech", n=15), "ozet", "arXiv (CC0 metadata)", False),
+    ("arxiv-particle", "arXiv · Particles & Nuclei", "makale", ARXIV.format(q="cat:hep-ex+OR+cat:hep-ph+OR+cat:nucl-ex", n=15), "ozet", "arXiv (CC0 metadata)", False),
+    ("arxiv-phys", "arXiv · Physics", "makale", ARXIV.format(q="cat:physics.pop-ph+OR+cat:physics.flu-dyn+OR+cat:physics.optics", n=15), "ozet", "arXiv (CC0 metadata)", False),
 ]
 
 # Habere en uygun simülasyon (ilk eşleşen kazanır)
@@ -114,30 +121,44 @@ def sim_bul(metin):
 
 def ayristir(xml_metni):
     # NASA beslemesinde bir xmlns'den önce boşluk eksik: tolere et
-    xml_metni = re.sub(r'"(xmlns:)', r'" \1', xml_metni)
+    xml_metni = re.sub(r'"(xmlns:)', r'" \1', xml_metni.lstrip("\ufeff \t\r\n"))
     return ET.fromstring(xml_metni)
 
 
 A = "{http://www.w3.org/2005/Atom}"
 
 
-def rss_oku(kimlik, ad, tur, url, izin, kredi):
+def rss_oku(kimlik, ad, tur, url, izin, kredi, filtre=False):
     metin = indir(url)
     if not metin:
         return []
     try:
         kok = ayristir(metin)
-    except ET.ParseError as e:
-        print(f"  ! ayrıştırılamadı: {ad} ({e})", file=sys.stderr)
-        return []
+    except ET.ParseError:
+        # Bozuk besleme (ör. STScI içinde iç içe ikinci bir RSS var): <item> bloklarını tek tek kurtar
+        bloklar = re.findall(r"<item\b.*?</item>", metin, flags=re.S)
+        kok = ET.Element("rss")
+        for blk in bloklar:
+            try:
+                kok.append(ET.fromstring(blk.replace("<dc:", "<dc_").replace("</dc:", "</dc_")))
+            except ET.ParseError:
+                pass
+        if not len(kok):
+            print(f"  ! ayrıştırılamadı: {ad}", file=sys.stderr)
+            return []
     out = []
-    for it in kok.iter("item"):
-        baslik = temiz_metin(it.findtext("title"))
+    R1 = "{http://purl.org/rss/1.0/}"            # RSS 1.0 (RDF) beslemeleri, ör. APS
+    DC = "{http://purl.org/dc/elements/1.1/}"
+    ogeler = list(kok.iter("item")) or list(kok.iter(R1 + "item"))
+    for it in ogeler:
+        bul = lambda k: it.findtext(k) if it.find(k) is not None else it.findtext(R1 + k)
+        baslik = temiz_metin(bul("title"))
         baslik = re.sub(r"^(Science|Photo|Organization|Image|Video|Announcement) Release:\s*", "", baslik)
-        link = (it.findtext("link") or "").strip()
+        link = (bul("link") or "").strip()
         if not baslik or not link.startswith("http"):
             continue
-        aciklama = it.findtext("description") or ""
+        aciklama = bul("description") or ""
+        aciklama = re.sub(r"^\s*Author\(s\):\s*[^<\n]*?(?=<|\n|$)", "", aciklama)   # APS: yazar satırı
         gorsel = None
         enc = it.find("enclosure")
         if enc is not None and (enc.get("type") or "").startswith("image"):
@@ -150,7 +171,7 @@ def rss_oku(kimlik, ad, tur, url, izin, kredi):
             "id": kimlik + ":" + link,
             "kaynak": kimlik, "kaynak_ad": ad, "tur": tur,
             "baslik": baslik, "link": link,
-            "tarih": tarih(it.findtext("pubDate")),
+            "tarih": tarih(it.findtext("pubDate") or it.findtext(DC + "date") or it.findtext("dc_date")),
             "kredi": kredi,
         }
         # APOD açıklamasında sayfa menüsü var; günün görseli de çoğu zaman fotoğrafçının telifinde
@@ -162,13 +183,13 @@ def rss_oku(kimlik, ad, tur, url, izin, kredi):
             kayit["gorsel"] = gorsel
         kayit["sim"] = sim_bul(baslik + " " + (ozet or ""))
         # NASA akışında idari duyurular da var (ihale, ödül, kadro): yalnızca bilimle ilgili olanları al
-        if kimlik == "nasa" and not kayit["sim"] and not baslik.startswith("APOD"):
+        if filtre and not kayit["sim"] and not baslik.startswith("APOD"):
             continue
         out.append(kayit)
     return out
 
 
-def arxiv_oku(kimlik, ad, tur, url, izin, kredi):
+def arxiv_oku(kimlik, ad, tur, url, izin, kredi, filtre=False):
     metin = indir(url)
     if not metin:
         return []
