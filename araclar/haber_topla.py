@@ -244,6 +244,12 @@ def main():
     for o in yeni:
         birlesik[o["id"]] = o
     ogeler = sorted(birlesik.values(), key=lambda o: o.get("tarih") or "", reverse=True)
+    # Saklananlarda da kaynak başına sınır: hiçbir kaynak listeyi ele geçirmesin
+    sayac = {}
+    def sigar(o):
+        sayac[o["kaynak"]] = sayac.get(o["kaynak"], 0) + 1
+        return sayac[o["kaynak"]] <= KAYNAK_BASI * 2
+    ogeler = [o for o in ogeler if sigar(o)]
     # Her kaynaktan dengeli tut: haber ağırlıklı, makale sayısı sınırlı
     haber = [o for o in ogeler if o["tur"] == "haber"][:TUT // 2]
     makale = [o for o in ogeler if o["tur"] == "makale"][:TUT // 2]
