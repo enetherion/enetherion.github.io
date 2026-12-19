@@ -1,0 +1,37 @@
+# Keşifler sayfasının verisini her saat günceller (veri/kesifler.json).
+name: Keşifleri güncelle
+
+on:
+  schedule:
+    - cron: "17 * * * *"     # her saatin 17. dakikası (UTC)
+  workflow_dispatch:          # GitHub'da "Run workflow" ile elle de çalışır
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kesifler
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Haberleri ve makaleleri topla
+        run: python -I araclar/haber_topla.py
+      - name: Değiştiyse kaydet
+        run: |
+          if git diff --quiet -- veri/kesifler.json; then
+            echo "Yeni bir şey yok."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add veri/kesifler.json
+          git commit -m "Keşifler: otomatik güncelleme"
+          git push
