@@ -24,6 +24,7 @@ CIKTI = os.path.join(KOK, "veri", "kesifler.json")
 UA = "PhysicsPlaygroundFeed/1.0 (+https://enetherion.github.io)"
 TUT = 400          # dosyada tutulacak en fazla kayıt
 OZET_UZUNLUK = 320
+KAYNAK_BASI = 20   # bir haber kaynağından en fazla kayıt
 
 ARXIV = ("https://export.arxiv.org/api/query?search_query={q}"
          "&sortBy=submittedDate&sortOrder=descending&max_results={n}")
@@ -186,7 +187,9 @@ def rss_oku(kimlik, ad, tur, url, izin, kredi, filtre=False):
         if filtre and not kayit["sim"] and not baslik.startswith("APOD"):
             continue
         out.append(kayit)
-    return out
+    # Her kaynaktan yalnızca en yeni KAYNAK_BASI kayıt (bazı beslemeler tüm arşivini veriyor)
+    out.sort(key=lambda o: o.get("tarih") or "", reverse=True)
+    return out[:KAYNAK_BASI]
 
 
 def arxiv_oku(kimlik, ad, tur, url, izin, kredi, filtre=False):
