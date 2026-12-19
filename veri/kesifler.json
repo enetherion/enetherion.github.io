@@ -1,15 +1,22 @@
 {
-"guncellendi": "2026-12-19T14:38:39Z",
+"guncellendi": "2026-12-19T15:18:16Z",
 "kaynak_durumu": {
 "nasa": 7,
+"stsci": 1656,
 "eso": 10,
 "webb": 10,
 "hubble": 10,
 "noirlab": 10,
 "esa": 15,
+"aps": 100,
+"fnal": 7,
+"nist": 11,
+"nsf": 6,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
 "arxiv-gr": 15,
+"arxiv-matter": 15,
+"arxiv-particle": 15,
 "arxiv-phys": 15
 },
 "ogeler": [
@@ -97,6 +104,18 @@
 "sim": "yorunge"
 },
 {
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-125.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-125.html",
+"tarih": "2026-12-18T13:00:28Z",
+"kredi": "NASA/STScI",
+"ozet": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form",
+"sim": null
+},
+{
 "id": "webb:https://esawebb.org/news/weic2623/",
 "kaynak": "webb",
 "kaynak_ad": "ESA/Webb",
@@ -121,6 +140,18 @@
 "sim": "gaz"
 },
 {
+"id": "nist:https://www.nist.gov/news-events/news/2026/12/nist-report-assesses-wind-damage-hurricane-ians-landfall-florida",
+"kaynak": "nist",
+"kaynak_ad": "NIST",
+"tur": "haber",
+"baslik": "NIST Report Assesses Wind Damage From Hurricane Ian’s Landfall in Florida",
+"link": "https://www.nist.gov/news-events/news/2026/12/nist-report-assesses-wind-damage-hurricane-ians-landfall-florida",
+"tarih": "2026-12-18T12:00:00Z",
+"kredi": "NIST",
+"ozet": "The study identifies a need to better measure hurricane wind speeds, assess the prevalence of rainwater intrusion, and address the real-world performance of asphalt shingles to further inform the improvement of building codes.",
+"sim": "ruzgar"
+},
+{
 "id": "eso:https://www.eso.org/public/news/eso2616/",
 "kaynak": "eso",
 "kaynak_ad": "ESO",
@@ -132,6 +163,30 @@
 "ozet": "Using a fleet of telescopes, including the European Southern Observatory’s Very Large Telescope (ESO’s VLT), astronomers have identified an ancient star with a peculiar composition. The star, named DESI 1917, contains less than one-millionth of the Sun’s iron, making it one of the most iron-poor stars ever observed.…",
 "gorsel": "https://cdn.eso.org/images/screen/eso2616a.jpg",
 "sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.179",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "New Measurement of Nuclear Size",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.179",
+"tarih": "2026-12-18T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers have made the most precise measurement to date of the size of a nucleus in a difficult-to-measure region of the periodic table. [Physics 19, 179] Published Fri Dec 18, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.182",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "A Break in the Ice: Superconductivity Near Zero Degrees Celsius",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.182",
+"tarih": "2026-12-18T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A pressurized hydrogen-rich material exhibits a record-high superconducting transition at water-freezing temperatures, as measured by three independent teams. [Physics 19, 182] Published Fri Dec 18, 2026",
+"sim": "devre"
 },
 {
 "id": "arxiv:2612.29440",
@@ -174,8 +229,8 @@
 },
 {
 "id": "arxiv:2612.29436",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Neither Hermitian nor Markovian: memory and exceptional points in exact post-selected quantum dynamics",
 "link": "https://arxiv.org/abs/2612.29436",
@@ -187,8 +242,8 @@
 },
 {
 "id": "arxiv:2612.29433",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Imaging spin-glass formation one flip at a time",
 "link": "https://arxiv.org/abs/2612.29433",
@@ -226,8 +281,8 @@
 },
 {
 "id": "arxiv:2612.29426",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Quantum phase-space lithography",
 "link": "https://arxiv.org/abs/2612.29426",
@@ -252,8 +307,8 @@
 },
 {
 "id": "arxiv:2612.29419",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Squeezing and upconversion with adiabatic guiding-center control",
 "link": "https://arxiv.org/abs/2612.29419",
@@ -265,8 +320,8 @@
 },
 {
 "id": "arxiv:2612.29417",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Continuous non-invertible symmetries in the Potts model",
 "link": "https://arxiv.org/abs/2612.29417",
@@ -395,8 +450,8 @@
 },
 {
 "id": "arxiv:2612.29381",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
 "tur": "makale",
 "baslik": "3+1d SU(3) Yang-Mills with the theta-term using neural-network quantum states",
 "link": "https://arxiv.org/abs/2612.29381",
@@ -421,8 +476,8 @@
 },
 {
 "id": "arxiv:2612.29371",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "The Thermodynamic Value of Prediction with Quantum Memory",
 "link": "https://arxiv.org/abs/2612.29371",
@@ -457,6 +512,19 @@
 "ozet": "We search the Gaia DR4 epoch astrometry for dormant black holes in binaries with luminous companions. Among the 416 257 stars brighter than G=16 with RUWE>1.15 and no Gaia DR4 orbital solution, we look for those whose astrometric orbit requires a companion too massive to be an ordinary star. Our method does not rely…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik"
+},
+{
+"id": "arxiv:2612.29366",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Trapping and lensing of magnons from real-space quantum geometry",
+"link": "https://arxiv.org/abs/2612.29366",
+"yazar": "Giandomenico Palumbo",
+"tarih": "2026-12-17T18:43:33Z",
+"ozet": "We show that the real-space symplectic quantum metric of magnons governs trapping and lensing in a collinear ferromagnet. A smooth rotation of the anisotropy axes induces this metric without tilting any spin. At the band minimum its trace generates a potential whose sign depends on the dispersion of the pairing…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum"
 },
 {
 "id": "arxiv:2612.29352",
@@ -524,6 +592,19 @@
 "sim": "optik"
 },
 {
+"id": "arxiv:2612.29324",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Complete classification of distance-hereditary graphs and graph states: Local complementation orbits and entanglement classes",
+"link": "https://arxiv.org/abs/2612.29324",
+"yazar": "Lukas Haller, Roderich Moessner, Pieter W. Claeys",
+"tarih": "2026-12-17T18:24:59Z",
+"ozet": "The classification of graphs is an important problem in both graph theory and quantum information. Graphs support a notion of local equivalence through local complementation, with the corresponding graph states in quantum information supporting a similar notion of equivalence under stochastic local operations and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "yorunge"
+},
+{
 "id": "arxiv:2612.29317",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -535,6 +616,32 @@
 "ozet": "We present the first look at the population of galaxy-scale strong gravitational lenses discoverable with the Nancy Grace Roman Space Telescope, using 31 deg^2 of commissioning data. Applying a machine-learning lens finder adapted from Euclid to 1.3times10^7 cutouts, we identify 197 probable and 382 possible lenses.…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "optik"
+},
+{
+"id": "arxiv:2612.29316",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Optimal learning of quantum spin chains at any temperature",
+"link": "https://arxiv.org/abs/2612.29316",
+"yazar": "Leeseok Kim, Luis Pedro García-Pintos",
+"tarih": "2026-12-17T18:20:39Z",
+"ozet": "Learning the parameters of a many-body Hamiltonian from its Gibbs states is a fundamental task in quantum science. Despite substantial effort, whether optimal protocols exist across all temperature regimes has remained open even for one-dimensional (1D) systems. We close this gap by proposing a sample- and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum"
+},
+{
+"id": "arxiv:2612.29315",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Structure constants in conformal field theories from entanglement bootstrap",
+"link": "https://arxiv.org/abs/2612.29315",
+"yazar": "Joydeep Naskar",
+"tarih": "2026-12-17T18:20:31Z",
+"ozet": "We show how to estimate operator product expansion (OPE) coefficients of a conformal field theory (CFT) from a single critical ground state. Using the entanglement bootstrap, we reconstruct the dilatation operator from the modular Hamiltonians of spherical caps and compute matrix elements of microscopic densities…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum"
 },
 {
 "id": "arxiv:2612.29302",
@@ -559,6 +666,19 @@
 "yazar": "Ruijie Liu, Riccardo Demattè, Jidong Zhao",
 "tarih": "2026-12-17T18:08:34Z",
 "ozet": "This paper is concerned with the development of a unified CPU/GPU implementation of high-order finite-volume ADER schemes for the multidimensional compressible Euler equations on Cartesian meshes. The unified implementation achieves bitwise reproducibility between CPU and GPU computations. To avoid the high-order…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
+},
+{
+"id": "arxiv:2612.29293",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Three-loop soft anomalous dimension of three Maldacena-Wilson line in N=4 super Yang-Mills theory",
+"link": "https://arxiv.org/abs/2612.29293",
+"yazar": "Johannes M. Henn",
+"tarih": "2026-12-17T18:08:23Z",
+"ozet": "We compute the three-loop soft anomalous dimension of three timelike Maldacena-Wilson lines in N=4 super Yang-Mills theory, for generic cusp angles and scalar couplings. Individual webs have a K3 leading singularity. We show that it cancels between the webs with two three-point vertices and those with a four-point…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null
 },
@@ -590,8 +710,8 @@
 },
 {
 "id": "arxiv:2612.29289",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
 "tur": "makale",
 "baslik": "Seeding the First Galaxies through Primordial Black Hole Clustering",
 "link": "https://arxiv.org/abs/2612.29289",
@@ -600,6 +720,19 @@
 "ozet": "We study an effective mechanism by which stellar-mass primordial black holes (PBHs) assemble into massive seeds for the first galaxies, which naturally avoids the cosmic microwave background μ-distortion constraints associated with forming massive PBHs directly. Energy loss to the surrounding dark matter draws the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik"
+},
+{
+"id": "arxiv:2612.29288",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Two-Scale Nonlocal Hadronic Structure and CNI Sensitivity of the Forward $ρ$ Parameter in Elastic $pp$ Scattering",
+"link": "https://arxiv.org/abs/2612.29288",
+"yazar": "Sajida Abdulvahabova, Irada Afandiyeva, Ebru Copuroglu",
+"tarih": "2026-12-17T18:07:08Z",
+"ozet": "Two-scale hadronic structure and the Kundrat-Lokajicek (KL) and West-Yennie (WY) descriptions of Coulomb-nuclear interference (CNI) are well established, but, to our knowledge, their combined effect on the fitted forward ratio rho has not been quantified at fixed forward observables. We present such a controlled study…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "dalgalar"
 },
 {
 "id": "arxiv:2612.29282",
@@ -616,8 +749,8 @@
 },
 {
 "id": "arxiv:2612.29283",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
 "tur": "makale",
 "baslik": "Radiative Losses of Spinning Bodies at Fourth Post-Minkowskian Order",
 "link": "https://arxiv.org/abs/2612.29283",
@@ -626,6 +759,45 @@
 "ozet": "Gravitational-wave astronomy, now and with next-generation detectors, hinges on knowing how much energy and angular momentum spinning binaries radiate. We compute both losses in scattering at fourth post-Minkowskian order, exact in velocity and mass ratio, for aligned spins through quadratic order with general…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "dalgalar"
+},
+{
+"id": "arxiv:2612.29281",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "A half-integer power of the fine-structure constant resolves the helium ionization-energy anomaly",
+"link": "https://arxiv.org/abs/2612.29281",
+"yazar": "Andrzej Czarnecki, Mariusz Puchalski",
+"tarih": "2026-12-17T18:03:51Z",
+"ozet": "Helium spectroscopy provides a precision test of quantum electrodynamics (QED) in the simplest atom with electron correlation. The measured ionization energy of the 2,^3S_1 state in ^4He and ^3He exceeds the theory by nine standard deviations. This gap has prompted proposals of new forces between electrons and of…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum"
+},
+{
+"id": "arxiv:2612.29279",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "From chiral quark effective theory to color superconductivity: Matching onto the quark-meson-diquark model",
+"link": "https://arxiv.org/abs/2612.29279",
+"yazar": "Jens O. Andersen",
+"tarih": "2026-12-17T18:02:20Z",
+"ozet": "The Nambu-Jona-Lasinio (NJL) model is widely used as a low-energy effective model of QCD at finite temperature and density. The model is non-renormalizable in the sense that loop corrections generate ultraviolet divergences that cannot be removed by a redefinition of the parameters of the Lagrangian. The divergences…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "devre"
+},
+{
+"id": "arxiv:2612.29263",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Bootstrapping phase-space integrals via positivity constraints and dimensional recurrence relations",
+"link": "https://arxiv.org/abs/2612.29263",
+"yazar": "Andrey Pikelner",
+"tarih": "2026-12-17T17:55:44Z",
+"ozet": "We present a simple numerical method for the high-precision evaluation of phase-space master integrals. We use the positivity of a broad class of integrals at sufficiently large dimensions to obtain two-sided bounds on a common set of master integrals. We obtain these bounds by combining dimensional recurrence…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
 },
 {
 "id": "arxiv:2612.29260",
@@ -655,14 +827,27 @@
 },
 {
 "id": "arxiv:2612.29257",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
 "tur": "makale",
 "baslik": "Superradiance from Scattering Amplitudes",
 "link": "https://arxiv.org/abs/2612.29257",
 "yazar": "Rafael Aoude, Panagiotis Marinellis, Alexander Ochirov",
 "tarih": "2026-12-17T17:54:16Z",
 "ozet": "We present a quantum-field-theoretic description of charged and rotational superradiance using on-shell scattering amplitudes. We focus on dissipative massive-massless scattering and work in an effective theory valid at wavelengths much larger than the size of the compact object, encoding its internal-mode transitions…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum"
+},
+{
+"id": "arxiv:2612.29250",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Optimizing Majorana parity qubits in hybrid quantum-dot-based Kitaev chains",
+"link": "https://arxiv.org/abs/2612.29250",
+"yazar": "Miguel Alvarado, D. Michel Pino, Maria José Calderón +2",
+"tarih": "2026-12-17T17:51:48Z",
+"ozet": "Artificial Kitaev chains, built from quantum-dots coupled through superconductor-semiconductor hybrid segments, offer a bottom-up route to Majorana zero modes. Recent experiments have demonstrated sweet-spots, single-shot parity readout and coherent parity oscillations between two chains, realizing the first Majorana…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum"
 },
@@ -706,9 +891,22 @@
 "sim": "yorunge"
 },
 {
+"id": "arxiv:2612.29239",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Effective exchange magnetic field of a spin-asymmetric Anderson impurity",
+"link": "https://arxiv.org/abs/2612.29239",
+"yazar": "Pablo S. Cornaglia, Armando A. Aligia",
+"tarih": "2026-12-17T17:44:09Z",
+"ozet": "In several relevant experiments, including quantum dots coupled to ferromagnetic leads and magnetic molecules on surfaces studied by scanning tunneling microscopy combined with electron spin resonance, an exchange field induced by spin-polarized electrodes plays a central role. The appropriate theoretical framework is…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "manyetizma"
+},
+{
 "id": "arxiv:2612.29234",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "The Page curve in a random pure Gaussian model",
 "link": "https://arxiv.org/abs/2612.29234",
@@ -730,6 +928,19 @@
 "ozet": "We show that the pump-probe technique can be used for the dynamical creation and destruction of self-tuned bound states in the continuum (ST-BICs). To this end we address the inelastic scattering of wave packets by a pair of nonlinear Kerr-like defect states. Under the pump pulse excitation such states can self-adjust…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "dalgalar"
+},
+{
+"id": "arxiv:2612.29228",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Out-of-equilibrium entanglement Hamiltonian for free fermions with self-similar dynamics",
+"link": "https://arxiv.org/abs/2612.29228",
+"yazar": "Riccarda Bonsignori, Viktor Eisler, Stefano Scopa",
+"tarih": "2026-12-17T17:38:58Z",
+"ozet": "We study the entanglement Hamiltonian of a class of one-dimensional hard-core particle systems exhibiting self-similar dynamics under time-dependent external potentials. Our main example is a free-fermion chain subject to a driven linear potential, featuring an interface region with a time-dependent width. In this…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum"
 },
 {
 "id": "arxiv:2612.29224",
@@ -769,6 +980,19 @@
 "ozet": "Time-varying metamaterials and metasurfaces have been proposed as a powerful platform for controlling electromagnetic wave-matter interactions. Their unique properties include strong nonlinear behavior, nonreciprocal wave propagation, energy exchange between electromagnetic fields and modulation sources, low-loss…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "dalgalar"
+},
+{
+"id": "arxiv:2612.29193",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Yukawa-induced one-loop corrections to inflaton decay and its gravitational-wave background",
+"link": "https://arxiv.org/abs/2612.29193",
+"yazar": "Keyun Wu, AlexKen Lee",
+"tarih": "2026-12-17T17:23:35Z",
+"ozet": "We present an initial study of Yukawa-induced one-loop effects on stochastic gravitational waves (GWs) from inflaton decay, testing the radiative stability of a standard reheating source. For a scalar inflaton coupled to Dirac fermions, we calculate the corrections to the two-body decay width and the three-body…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik"
 },
 {
 "id": "arxiv:2612.29187",
@@ -836,6 +1060,19 @@
 "sim": "karadelik"
 },
 {
+"id": "arxiv:2612.29113",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Di-Higgs Beyond-Standard Model Benchmarks",
+"link": "https://arxiv.org/abs/2612.29113",
+"yazar": "Henning Bahl, Rafael Boto, Johannes Braathen +26",
+"tarih": "2026-12-17T16:47:04Z",
+"ozet": "While the LHC experiments have tested the Standard Model (SM) of particle physics with impressive precision, there is still ample room left for physics beyond the SM (BSM), which may reveal itself in signatures involving multiple scalars in the final state. Multi-scalar production processes are of particular interest…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
+},
+{
 "id": "arxiv:2612.29109",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -858,6 +1095,19 @@
 "yazar": "Tetsuro Asano, Daisuke Kawata, Natsuki Funakoshi +2",
 "tarih": "2026-12-17T16:40:24Z",
 "ozet": "Non-axisymmetric structures in the Galactic disc, such as spiral arms and the bar, excite breathing motions, that is, vertical compression and expansion of the disc about the Galactic mid-plane. The improved astrometry of the fourth Gaia data release (DR4) allows us to investigate the breathing structure in the inner…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
+},
+{
+"id": "arxiv:2612.29088",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Final-state rescattering mechanism of bottom-charmed baryon decays: $\\mathcal{B}_{bc}\\to\\mathcal{B}_{b}V$",
+"link": "https://arxiv.org/abs/2612.29088",
+"yazar": "Cai-Ping Jia, Hui-Chao Liu, Xiao-Hui Hu +3",
+"tarih": "2026-12-17T16:36:49Z",
+"ozet": "We present the first systematic study of final-state rescattering in nonleptonic bottom-charmed baryon decays into a singly bottomed baryon and a light vector meson, mathcal B_{bc}tomathcal B_bV, to identify channels for experimental searches. We combine factorized weak amplitudes with hadronic triangle rescattering…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null
 },
@@ -910,6 +1160,45 @@
 "yazar": "Kheir-Eddine Otmani, Abdelhalim Azzouz, Nourelhouda Groun +1",
 "tarih": "2026-12-17T16:04:53Z",
 "ozet": "For conservation laws with low viscosity, physics-informed neural networks (PINNs) typically predict smeared shocks, yet the exact solution has zero residual and is therefore a minimizer of the L^2 residual loss. A viscous shock can be described as a smooth transition between two states, characterized by its width and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
+},
+{
+"id": "arxiv:2612.29013",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Photon transverse momentum and interference in exclusive $J/ψ$ and $φ$ photoproduction in ultra-peripheral collisions with the Sartre event generator",
+"link": "https://arxiv.org/abs/2612.29013",
+"yazar": "Tobias Toll, Vaidehi Nattoja",
+"tarih": "2026-12-17T16:01:24Z",
+"ozet": "In ultra-peripheral collisions (UPCs), exclusive vector meson photoproduction is one of the cleanest probes of the gluon density at small x in protons and nuclei. A complete description must include the photon transverse momentum and, for identical beams, the interference between the amplitudes in which either beam…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik"
+},
+{
+"id": "arxiv:2612.28973",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Mixed QCD and electroweak corrections to Higgs boson decay to massive bottom quarks",
+"link": "https://arxiv.org/abs/2612.28973",
+"yazar": "Wen-Long Sang, Jian Wang, Yefan Wang",
+"tarih": "2026-12-17T15:49:22Z",
+"ozet": "We present a calculation of the mixed QCD and electroweak corrections to the Higgs boson decay into massive bottom quarks, including the previously neglected Hto bbar{b}Z contribution. The decay width is obtained from the Higgs self-energy using the optical theorem. After integration-by-parts reduction, the master…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik"
+},
+{
+"id": "arxiv:2612.28921",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Parton distribution functions from Gaussian processes: a Bayesian determination from Deep-Inelastic Scattering data",
+"link": "https://arxiv.org/abs/2612.28921",
+"yazar": "Luigi Del Debbio, Tommaso Giani, Luca Mantani +1",
+"tarih": "2026-12-17T15:27:31Z",
+"ozet": "We present a determination of the parton distribution functions (PDFs) of the proton from deep-inelastic scattering (DIS) data based on Gaussian processes (GPs), implemented in the open-source colibri framework. Each of the eight independent PDF combinations in the evolution basis is described by a GP with a…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null
 },
@@ -992,6 +1281,42 @@
 "sim": "ruzgar"
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.176",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Mechanical Device Learns from Environment",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.176",
+"tarih": "2026-12-17T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers have constructed complex spring structures that occupy different stiffness states in response to changes in external forces. [Physics 19, 176] Published Thu Dec 17, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s151",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Measuring Spin-Polarized Bosons at the Large Hadron Collider",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s151",
+"tarih": "2026-12-17T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "New results from the ATLAS experiment test the theory of electroweak symmetry breaking. [Physics 19, s151] Published Thu Dec 17, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s167",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Heaviest Gold Nuclei Are Tightly Bound",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s167",
+"tarih": "2026-12-17T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "New mass measurements of heavy, neutron-rich nuclei uncover surprising anomalies in binding energies. [Physics 19, s167] Published Thu Dec 17, 2026",
+"sim": null
+},
+{
 "id": "noirlab:http://noirlab.edu/public/news/noirlab2632/",
 "kaynak": "noirlab",
 "kaynak_ad": "NOIRLab",
@@ -1002,6 +1327,42 @@
 "kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
 "ozet": "Using the Gemini South telescope in Chile, an international team of astronomers has discovered the most chemically pristine galaxy ever. Named UMP-DLA-1, this galaxy has a chemical composition consisting almost entirely of hydrogen and helium created in the Big Bang. This makes it the first galaxy of a brand-new…",
 "gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2632a.jpg",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.175",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Reading a Tumor as a Material",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.175",
+"tarih": "2026-12-16T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Liquid-crystal physics offers clues to how invasive breast cancer organizes itself, potentially pointing to a prognostic tool and a possible avenue for treatment research. [Physics 19, 175] Published Wed Dec 16, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s158",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Antineutrinos Uncover Gaps in Interaction Models",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s158",
+"tarih": "2026-12-16T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Antineutrinos scatter from heavy nuclei less often than expected, with implications for upcoming neutrino experiments. [Physics 19, s158] Published Wed Dec 16, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s152",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Filling a Vessel with Ultracold Neutrons",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s152",
+"tarih": "2026-12-15T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new facility’s first production run breaks the record for accumulating and storing the low-energy particles. [Physics 19, s152] Published Tue Dec 15, 2026",
 "sim": null
 },
 {
@@ -1016,6 +1377,42 @@
 "sim": null
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.172",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Dawn of Nuclear Timekeeping",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.172",
+"tarih": "2026-12-14T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "This year, three teams have demonstrated the first working nuclear clocks, establishing a new platform for precision timekeeping and tests of fundamental physics. [Physics 19, 172] Published Mon Dec 14, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.174",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Highlights of the Year",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.174",
+"tarih": "2026-12-14T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Physics Magazine Editors pick their favorite stories from 2026. [Physics 19, 174] Published Mon Dec 14, 2026",
+"sim": null
+},
+{
+"id": "fnal:https://news.fnal.gov/2026/12/fermilabs-2026-building-toward-big-discoveries-and-leading-innovation/",
+"kaynak": "fnal",
+"kaynak_ad": "Fermilab",
+"tur": "haber",
+"baslik": "Fermilab’s 2026: Building toward big discoveries and leading innovation",
+"link": "https://news.fnal.gov/2026/12/fermilabs-2026-building-toward-big-discoveries-and-leading-innovation/",
+"tarih": "2026-12-13T21:00:00Z",
+"kredi": "Fermilab",
+"ozet": "New leadership. Underground construction. Breakthrough Prize. Major study of quantum materials. Here's how Fermilab moved closer to its biggest goals this year.",
+"sim": "kuantum"
+},
+{
 "id": "noirlab:http://noirlab.edu/public/news/noirlab2631/",
 "kaynak": "noirlab",
 "kaynak_ad": "NOIRLab",
@@ -1027,6 +1424,66 @@
 "ozet": "NSF–DOE Vera C. Rubin Observatory was officially inaugurated today at its mountaintop site in Chile, celebrating a major milestone for the international effort behind the observatory and its decade-long survey of the southern sky. The celebration of recent successes includes the discovery of almost 50,000 new…",
 "gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2631a.jpg",
 "sim": null
+},
+{
+"id": "fnal:https://wgntv.com/news/chicago-news/illinois-quantum-workforce-expected-to-expand-thanks-to-3m-google-investment/",
+"kaynak": "fnal",
+"kaynak_ad": "Fermilab",
+"tur": "haber",
+"baslik": "Illinois quantum workforce expected to expand thanks to $3M Google investment",
+"link": "https://wgntv.com/news/chicago-news/illinois-quantum-workforce-expected-to-expand-thanks-to-3m-google-investment/",
+"tarih": "2026-12-11T18:37:56Z",
+"kredi": "Fermilab",
+"ozet": "During the Chicago Quantum Summit, Google announced a $3 million investment over two years that’ll expand access to high-paying quantum and other advanced technology careers. Fermilab is part of the award that will help expand the Saturday Morning Quantum* program statewide.",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.173",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Modeling Fluctuations in Electric Power Grids",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.173",
+"tarih": "2026-12-11T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers characterized power fluctuations in two large electricity networks with a theoretical model—a tool that may be increasingly important with the growth of renewable energy. [Physics 19, 173] Published Fri Dec 11, 2026",
+"sim": "elektrik"
+},
+{
+"id": "fnal:https://news.fnal.gov/2026/12/fermilab-to-expand-quantum-education-program-for-students-across-illinois/",
+"kaynak": "fnal",
+"kaynak_ad": "Fermilab",
+"tur": "haber",
+"baslik": "Fermilab to expand quantum education program for students across Illinois",
+"link": "https://news.fnal.gov/2026/12/fermilab-to-expand-quantum-education-program-for-students-across-illinois/",
+"tarih": "2026-12-10T16:46:38Z",
+"kredi": "Fermilab",
+"ozet": "A new funding award from Google.org will enable Fermilab to scale its Saturday Morning Quantum* educational program statewide, increasing access to STEM learning opportunities and helping build a pipeline of talent for the growing quantum workforce in Illinois.",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s154",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Electrolyte Flow Gives Particles a Lift",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s154",
+"tarih": "2026-12-10T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Experiments confirm the existence of a long-range outward force acting on a charged particle as it glides along a wall. [Physics 19, s154] Published Thu Dec 10, 2026",
+"sim": "elektrik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s162",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Efficiency Boost for Particle Accelerators",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s162",
+"tarih": "2026-12-10T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new device accelerates electrons to high energies while limiting power demands and reducing operating costs. [Physics 19, s162] Published Thu Dec 10, 2026",
+"sim": "elektrik"
 },
 {
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
@@ -1064,6 +1521,54 @@
 "sim": "gaz"
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.170",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Snapshot: Roman’s Space Safari",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.170",
+"tarih": "2026-12-09T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "NASA’s Roman Space Telescope has released a first trove of images, featuring both wide views and closeups of stars and galaxies. [Physics 19, 170] Published Wed Dec 09, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s163",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Coffee Droplets Form Rings, Dunes, and Disks",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s163",
+"tarih": "2026-12-09T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Air blowing across an evaporating colloid droplet alters evaporation rates and internal fluid flows, which changes the resulting residue pattern. [Physics 19, s163] Published Wed Dec 09, 2026",
+"sim": "ruzgar"
+},
+{
+"id": "nsf:https://www.nsf.gov/news/nsf-launches-quantumx-grand-research-challenge-33m-national",
+"kaynak": "nsf",
+"kaynak_ad": "NSF",
+"tur": "haber",
+"baslik": "NSF launches Quantum+X Grand Research Challenge, a $33M national competition to put quantum computing to work",
+"link": "https://www.nsf.gov/news/nsf-launches-quantumx-grand-research-challenge-33m-national",
+"tarih": "2026-12-08T16:00:06Z",
+"kredi": "NSF",
+"ozet": "The U.S. National Science Foundation today launched the Quantum+X Grand Research Challenge, a three-year, $33 million national prize competition designed to close the large gap between rapidly...",
+"sim": "roket"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s148",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Tiny Detector Has Triple Vision",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s148",
+"tarih": "2026-12-08T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A single microscopic detector, combined with machine learning, can determine the brightness, color, and polarization of incoming light. [Physics 19, s148] Published Tue Dec 08, 2026",
+"sim": null
+},
+{
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/first-images-from-roman-space-telescope-unveiled",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -1075,6 +1580,66 @@
 "sim": "yorunge"
 },
 {
+"id": "fnal:https://news.fnal.gov/2026/12/fermilab-led-research-takes-the-noise-out-of-quantum-networking/",
+"kaynak": "fnal",
+"kaynak_ad": "Fermilab",
+"tur": "haber",
+"baslik": "Fermilab-led research takes the noise out of quantum networking",
+"link": "https://news.fnal.gov/2026/12/fermilab-led-research-takes-the-noise-out-of-quantum-networking/",
+"tarih": "2026-12-07T14:44:44Z",
+"kredi": "Fermilab",
+"ozet": "Fermilab scientists led research on sending pairs of entangled photons alongside conventional internet traffic more than 30 miles through fiber-optic cables. This achievement demonstrates the same telecommunications-based infrastructure already built for the internet can feasibly handle delicate quantum signals…",
+"sim": "kuantum"
+},
+{
+"id": "nsf:https://www.nsf.gov/news/nsf-launches-accelerated-bachelors-phd-program-fast-track",
+"kaynak": "nsf",
+"kaynak_ad": "NSF",
+"tur": "haber",
+"baslik": "NSF launches Accelerated Bachelor's to PhD program to fast-track the development of America's advanced STEM talent",
+"link": "https://www.nsf.gov/news/nsf-launches-accelerated-bachelors-phd-program-fast-track",
+"tarih": "2026-12-07T13:00:07Z",
+"kredi": "NSF",
+"ozet": "The U.S. National Science Foundation today announced the NSF Accelerated Bachelor's to PhD (NSF AccelPhD) program. This pilot initiative will support innovative bachelor's-to-doctorate pathways that enable students to earn both degrees in six years…",
+"sim": "roket"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.167",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Magnetars in Milliseconds",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.167",
+"tarih": "2026-12-07T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "High-resolution simulations of merging neutron stars show that these collisions can generate incredibly strong magnetic fields almost immediately. [Physics 19, 167] Published Mon Dec 07, 2026",
+"sim": "manyetizma"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.169",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Making the Quantum World Accessible: Quantum Tunneling Explained",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.169",
+"tarih": "2026-12-07T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Jorge Cham, creator of PHD Comics, illustrates how the quantum weirdness of the microscopic world can sneak into a circuit you can hold in your hand. [Physics 19, 169] Published Mon Dec 07, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.168",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Blood Spectrum Captures New Information",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.168",
+"tarih": "2026-12-04T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Data from thousands of participants suggest that the infrared spectrum of blood plasma carries rich biochemical information that could be used for diagnostic purposes. [Physics 19, 168] Published Fri Dec 04, 2026",
+"sim": "gaz"
+},
+{
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -1084,6 +1649,78 @@
 "tarih": "2026-12-04T08:05:56Z",
 "kredi": "ESA",
 "sim": "roket"
+},
+{
+"id": "fnal:https://news.fnal.gov/2026/12/a-minute-with-julian-delgado/",
+"kaynak": "fnal",
+"kaynak_ad": "Fermilab",
+"tur": "haber",
+"baslik": "A minute with Julian Delgado",
+"link": "https://news.fnal.gov/2026/12/a-minute-with-julian-delgado/",
+"tarih": "2026-12-03T15:51:31Z",
+"kredi": "Fermilab",
+"ozet": "Julian Delgado is a mechanical engineer at Fermilab. He helps design devices that could one day let quantum computers talk to each other across long distances. He also helps build parts for one of the lab's newest particle accelerators.",
+"sim": "kuantum"
+},
+{
+"id": "nsf:https://www.nsf.gov/news/podcast-lasers-so-powerful-we-cant-measure-them",
+"kaynak": "nsf",
+"kaynak_ad": "NSF",
+"tur": "haber",
+"baslik": "Podcast: Lasers so powerful we can't measure them",
+"link": "https://www.nsf.gov/news/podcast-lasers-so-powerful-we-cant-measure-them",
+"tarih": "2026-12-03T13:17:29Z",
+"kredi": "NSF",
+"ozet": "Thomas White discusses the NSF Diagnostics for Extreme Light collaboration and its goal of improving the ability to make precise measurements at current and future high-power laser facilities...",
+"sim": "optik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s155",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Modeling Radiation Damage in Nuclear Fusion Reactors",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s155",
+"tarih": "2026-12-03T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers have created a fusion-reactor model that helps to identify the effects of neutron irradiation on structural components. [Physics 19, s155] Published Thu Dec 03, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s156",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "X Rays Expose Entanglement",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s156",
+"tarih": "2026-12-03T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Experiments establish x-ray spectroscopy as a new way to investigate many-body quantum entanglement in solids. [Physics 19, s156] Published Thu Dec 03, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.164",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Keeping Time with Correlated Quantum Ticks",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.164",
+"tarih": "2026-12-02T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Calculations show that quantum correlations between a clock’s ticks can suppress the accumulation of timing errors, improving its precision over many ticks. [Physics 19, 164] Published Wed Dec 02, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s150",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Chiral Phonons on Simple Surfaces",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s150",
+"tarih": "2026-12-02T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Calculations reveal that the surfaces of symmetric crystals can host circular quantized lattice vibrations. [Physics 19, s150] Published Wed Dec 02, 2026",
+"sim": "ses"
 },
 {
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
@@ -1110,6 +1747,66 @@
 "sim": null
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.165",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Tying Bright Light in Knots",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.165",
+"tarih": "2026-12-01T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new type of knotted light structure can trap and move tiny particles. [Physics 19, 165] Published Tue Dec 01, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.166",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Snapshot: Fluid Spouts Made for a King",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.166",
+"tarih": "2026-12-01T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Studies of the jets produced by the fall of a liquid-filled container reveal beautiful crown-shaped liquid structures. [Physics 19, 166] Published Tue Dec 01, 2026",
+"sim": "ruzgar"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s153",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Learning Without Being Taught",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s153",
+"tarih": "2026-12-01T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A model shows how learning can emerge spontaneously, driven solely by exposure to data. [Physics 19, s153] Published Tue Dec 01, 2026",
+"sim": null
+},
+{
+"id": "fnal:https://www.technology.org/2026/11/18/fermilab-ibm-nvidia-quantum-codesign-platform-error-correction/",
+"kaynak": "fnal",
+"kaynak_ad": "Fermilab",
+"tur": "haber",
+"baslik": "Fermilab, IBM and Nvidia plan a quantum codesign platform for error correction",
+"link": "https://www.technology.org/2026/11/18/fermilab-ibm-nvidia-quantum-codesign-platform-error-correction/",
+"tarih": "2026-11-30T19:34:48Z",
+"kredi": "Fermilab",
+"ozet": "Fermilab, IBM and Nvidia are partnering to build a module quantum platform. Fermilab's role will focus on quantum error correction and on applications in high-energy and nuclear physics.",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.160",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Unruh Effect, Without the Acceleration",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.160",
+"tarih": "2026-11-30T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A phenomenon thought for decades to require an unattainable acceleration has been reproduced by modulating the internal clock of a trapped ion. [Physics 19, 160] Published Mon Nov 30, 2026",
+"sim": "elektrik"
+},
+{
 "id": "eso:https://www.eso.org/public/news/eso2614/",
 "kaynak": "eso",
 "kaynak_ad": "ESO",
@@ -1134,6 +1831,54 @@
 "sim": null
 },
 {
+"id": "fnal:https://news.fnal.gov/2026/11/energy-genesis-assembles-avengers-to-accelerate-american-science/",
+"kaynak": "fnal",
+"kaynak_ad": "Fermilab",
+"tur": "haber",
+"baslik": "Genesis Mission assembles Avengers to accelerate American science",
+"link": "https://news.fnal.gov/2026/11/energy-genesis-assembles-avengers-to-accelerate-american-science/",
+"tarih": "2026-11-25T15:32:22Z",
+"kredi": "Fermilab",
+"ozet": "Energy Under Secretary Darío Gil says the Genesis Mission launched 297 projects in its first year. Its goal is to double the productivity and impact of U.S. research and development within a decade.",
+"sim": "roket"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.158",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Creating Nature’s Magnetic Explosions in the Lab",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.158",
+"tarih": "2026-11-25T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new experiment decodes the small-scale physical processes responsible for large-scale, cosmic manifestations of magnetic reconnection. [Physics 19, 158] Published Wed Nov 25, 2026",
+"sim": "manyetizma"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s147",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Getting More Photons Out of Quantum Memory",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s147",
+"tarih": "2026-11-25T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new solid-state quantum memory combines multiple innovations to more efficiently store and retrieve photons. [Physics 19, s147] Published Wed Nov 25, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s157",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Protein Droplets Power Motorless Propulsion",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s157",
+"tarih": "2026-11-25T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new mechanism lets microscopic objects propel themselves using protein droplets without requiring molecular motors. [Physics 19, s157] Published Wed Nov 25, 2026",
+"sim": "gaz"
+},
+{
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/plato/meet-the-winners-of-plato-s-find-a-new-earth-art-challenge",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -1143,6 +1888,42 @@
 "tarih": "2026-11-24T10:21:57Z",
 "kredi": "ESA",
 "sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.161",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Free Electrons Get Bound in a Metal",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.161",
+"tarih": "2026-11-24T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers observe spatial confinement of electrons that would normally be conducting in a metal. [Physics 19, 161] Published Tue Nov 24, 2026",
+"sim": "elektrik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.163",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Quantum Computing with Location-Based Bits",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.163",
+"tarih": "2026-11-24T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers demonstrate quantum computing with ultracold atoms in an optical lattice in which information is stored in the atoms’ locations. [Physics 19, 163] Published Tue Nov 24, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s143",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Pulsar Data Mask Gravitational-Wave Secrets",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s143",
+"tarih": "2026-11-24T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "One promising test fails to distinguish between signals from supermassive black holes and those from primordial gravitational fluctuations. [Physics 19, s143] Published Tue Nov 24, 2026",
+"sim": "karadelik"
 },
 {
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
@@ -1169,6 +1950,18 @@
 "sim": "gaz"
 },
 {
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-135.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA’s Webb Shows How Supernova Dust Chronicles Star Evolution",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-135.html",
+"tarih": "2026-11-23T15:00:23Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA’s Webb Shows How Supernova Dust Chronicles Star Evolution",
+"sim": null
+},
+{
 "id": "webb:https://esawebb.org/news/weic2624/",
 "kaynak": "webb",
 "kaynak_ad": "ESA/Webb",
@@ -1182,6 +1975,42 @@
 "sim": null
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.157",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Symmetry Guides the Search for Magnetic Order",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.157",
+"tarih": "2026-11-23T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "New symmetry-based computational approaches could make it easier to identify magnetic materials for spintronic devices and other technologies. [Physics 19, 157] Published Mon Nov 23, 2026",
+"sim": "manyetizma"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.162",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "A Paradox That Still Puzzles Physicists",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.162",
+"tarih": "2026-11-23T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A survey of leading researchers finds broad agreement that information escapes from black holes—but little consensus on how, or whether the paradox is solved. [Physics 19, 162] Published Mon Nov 23, 2026",
+"sim": "karadelik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.159",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "A Half Century of Possible Solutions to the Information Paradox",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.159",
+"tarih": "2026-11-20T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "The fate of information falling into a black hole remains a mystery, albeit with many ideas for how to solve it. [Physics 19, 159] Published Fri Nov 20, 2026",
+"sim": "karadelik"
+},
+{
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/bepicolombo/10-winners-welcome-bepicolombo-to-mercury",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -1191,6 +2020,18 @@
 "tarih": "2026-11-20T08:30:00Z",
 "kredi": "ESA",
 "sim": "roket"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s144",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Efficient Algorithm Slashes Pulsar Discovery Time",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s144",
+"tarih": "2026-11-19T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers using a cryptography-based method have identified a previously unknown pulsar from sparse data. [Physics 19, s144] Published Thu Nov 19, 2026",
+"sim": null
 },
 {
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/seven-spacecraft-observatory-to-study-plasma-universe",
@@ -1204,6 +2045,30 @@
 "sim": "roket"
 },
 {
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-132.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA Data Clinches First-of-Its-Kind Stellar Merger",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-132.html",
+"tarih": "2026-11-18T16:00:22Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA Data Clinches First-of-Its-Kind Stellar Merger",
+"sim": null
+},
+{
+"id": "nist:https://www.nist.gov/news-events/news/2026/11/quantum-physics-can-verify-persons-location-nist-researchers-show",
+"kaynak": "nist",
+"kaynak_ad": "NIST",
+"tur": "haber",
+"baslik": "Quantum Physics Can Verify a Person’s Location, NIST Researchers Show",
+"link": "https://www.nist.gov/news-events/news/2026/11/quantum-physics-can-verify-persons-location-nist-researchers-show",
+"tarih": "2026-11-18T12:00:00Z",
+"kredi": "NIST",
+"ozet": "The technique offers the potential to protect infrastructure, safeguard financial institutions and prevent phishing.",
+"sim": "kuantum"
+},
+{
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/mars-express/in-the-shadow-of-volcanic-giants",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -1215,6 +2080,30 @@
 "sim": "yorunge"
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.154",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Art of Asking Questions: From Stephen Hawking to AI",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.154",
+"tarih": "2026-11-18T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A former collaborator of Stephen Hawking reflects on what his approach to research can teach us about doing science with AI. [Physics 19, 154] Published Wed Nov 18, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s146",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Controlling Single-Molecule Toroics",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s146",
+"tarih": "2026-11-18T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers have proposed a feasible way to manipulate the ring-like magnetic configurations of certain molecules. [Physics 19, s146] Published Wed Nov 18, 2026",
+"sim": "manyetizma"
+},
+{
 "id": "esa:https://www.esa.int/articles/prodex-at-40-advancing-european-space-science",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -1224,6 +2113,54 @@
 "tarih": "2026-11-17T12:03:28Z",
 "kredi": "ESA",
 "sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.156",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Hawking’s Black Hole Paradox Exposed Clash Between Physics Theories",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.156",
+"tarih": "2026-11-17T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Published 50 years ago, the information paradox dramatically illustrated the conflicts between general relativity and quantum mechanics. [Physics 19, 156] Published Tue Nov 17, 2026",
+"sim": "karadelik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s142",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Exposing Majorana Impostors",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s142",
+"tarih": "2026-11-17T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Measurements of quantum inductance could distinguish useful quasiparticles called Majorana zero modes from look-alike signals. [Physics 19, s142] Published Tue Nov 17, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.153",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Winding Spins Toward Better Quantum Sensing",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.153",
+"tarih": "2026-11-16T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Robust collective spin dynamics have been achieved in diamond by winding the spins into a nanoscale spiral and making their interactions symmetric. [Physics 19, 153] Published Mon Nov 16, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.155",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Quantum Dots Emit Photons in Desired Directions",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.155",
+"tarih": "2026-11-16T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers demonstrate directional control of a single-photon source by coupling two quantum dots together. [Physics 19, 155] Published Mon Nov 16, 2026",
+"sim": "kuantum"
 },
 {
 "id": "noirlab:http://noirlab.edu/public/news/noirlab2628/",
@@ -1250,6 +2187,18 @@
 "sim": null
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.152",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Surprising Origin of Uranus’ Moons and Rings",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.152",
+"tarih": "2026-11-12T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "New infrared observations tie the ice giant’s small moons and narrow rings to a past encounter with a visiting object from the Kuiper belt. [Physics 19, 152] Published Thu Nov 12, 2026",
+"sim": "yorunge"
+},
+{
 "id": "noirlab:http://noirlab.edu/public/news/noirlab2627/",
 "kaynak": "noirlab",
 "kaynak_ad": "NOIRLab",
@@ -1261,6 +2210,198 @@
 "ozet": "The oldest pair of compact quasars ever observed has been found only 900 million years after the Big Bang. Scientists say there is no theoretical explanation for how the pair of actively feeding black holes grew so massive at such an early time in the history of the Universe. The pair of quasars has been given the…",
 "gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2627a.jpg",
 "sim": "karadelik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s141",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Granular Matter Carries Hidden Memory",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s141",
+"tarih": "2026-11-10T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A memory phenomenon known as the anomalous Kovacs effect has been experimentally observed in a granular system for the first time. [Physics 19, s141] Published Tue Nov 10, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s149",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Gravitational-Wave Observations Implicate Failed Supernovae",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s149",
+"tarih": "2026-11-10T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Stars collapsing directly into black holes might explain the surprising number of merging black holes of about 10 solar masses. [Physics 19, s149] Published Tue Nov 10, 2026",
+"sim": "karadelik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.148",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Gurzhi Effect Reaches Three Dimensions",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.148",
+"tarih": "2026-11-09T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Measurements on micrometer-scale cadmium samples provide definitive evidence of an unusual charge-transport regime in a 3D metal. [Physics 19, 148] Published Mon Nov 09, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.150",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Snapshot: A Dragon Rouses out of the Sea Spray",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.150",
+"tarih": "2026-11-09T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "The violent breaking of waves is both visually spectacular and meteorologically impactful. [Physics 19, 150] Published Mon Nov 09, 2026",
+"sim": "dalgalar"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.151",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Why Brittle Solids Crack Under Pressure",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.151",
+"tarih": "2026-11-06T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Theory and experiments suggest that the mysterious fractures that appear when a brittle material is compressed result from a hidden buildup of internal tension. [Physics 19, 151] Published Fri Nov 06, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s137",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Images Capture Unusual Quantum Turbulence",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s137",
+"tarih": "2026-11-05T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Random tangles of vortex lines have been observed untangling in an ultracold gas. [Physics 19, s137] Published Thu Nov 05, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s145",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Probing Strangeness",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s145",
+"tarih": "2026-11-05T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Close encounters between kaons and deuterons help to elucidate quantum chromodynamics in a challenging mass range. [Physics 19, s145] Published Thu Nov 05, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.149",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Atomic Wave Simulates Black Hole Properties",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.149",
+"tarih": "2026-11-04T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Using sheets of light to corral waves of ultracold atoms, researchers have created an experimental platform for studying the event horizons of black holes. [Physics 19, 149] Published Wed Nov 04, 2026",
+"sim": "karadelik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s136",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "A Metal with Two Heat Carriers",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s136",
+"tarih": "2026-11-04T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Metals typically rely on electrons to transport heat, but one has been identified that conducts heat efficiently through both electrons and phonons. [Physics 19, s136] Published Wed Nov 04, 2026",
+"sim": "elektrik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s138",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Calculating Superconductors from Scratch",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s138",
+"tarih": "2026-11-03T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new formalism yields the quantities that characterize a conventional superconductor without adjustable parameters. [Physics 19, s138] Published Tue Nov 03, 2026",
+"sim": "devre"
+},
+{
+"id": "nsf:https://www.nsf.gov/news/podcast-laser-could-break-laws-physics",
+"kaynak": "nsf",
+"kaynak_ad": "NSF",
+"tur": "haber",
+"baslik": "Podcast: The laser that could break the laws of physics",
+"link": "https://www.nsf.gov/news/podcast-laser-could-break-laws-physics",
+"tarih": "2026-11-02T21:07:52Z",
+"kredi": "NSF",
+"ozet": "U.S. National Science Foundation-supported researcher Jonathan Zuegel discusses the future of high-powered laser research in the United States, the ambitious NSF Optical Parametric Amplifier Line (NSF OPAL) laser facility. NSF OPAL is designed to…",
+"sim": "optik"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-024.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA’s Hubble Uncovers Case of Missing Oxygen in Nearby Dwarf Galaxies",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-024.html",
+"tarih": "2026-11-02T15:00:27Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA’s Hubble Uncovers Case of Missing Oxygen in Nearby Dwarf Galaxies",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.146",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Using Pulsars to Probe Early Growth of Black Holes",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.146",
+"tarih": "2026-11-02T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers have used radio observations of rapidly spinning neutron stars to search for signals from supermassive black hole pairs at the dawn of galaxy formation. [Physics 19, 146] Published Mon Nov 02, 2026",
+"sim": "karadelik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.147",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Snapshot: New Company for Pluto?",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.147",
+"tarih": "2026-10-30T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "The Rubin Observatory has spotted a distant object that could join Pluto in the Solar System’s exclusive family of dwarf planets. [Physics 19, 147] Published Fri Oct 30, 2026",
+"sim": "yorunge"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s140",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Talking to Superconducting Qubits with Millimeter Waves",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s140",
+"tarih": "2026-10-30T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new device uses millimeter-wave radiation to accurately read the states of superconducting qubits without altering them. [Physics 19, s140] Published Fri Oct 30, 2026",
+"sim": "kuantum"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-025.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "Ghostly Cat’s Head Nebula Lurks Within Sight of NASA’s Hubble, Webb",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-025.html",
+"tarih": "2026-10-29T14:00:34Z",
+"kredi": "NASA/STScI",
+"ozet": "Ghostly Cat’s Head Nebula Lurks Within Sight of NASA’s Hubble, Webb",
+"sim": "gaz"
 },
 {
 "id": "webb:https://esawebb.org/news/weic2622/",
@@ -1289,6 +2430,78 @@
 "sim": "gaz"
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.145",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Schooling Fish May Have Just One Influencer",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.145",
+"tarih": "2026-10-29T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "By studying a real fish swimming among virtual fish, researchers uncover the rules that a fish follows when schooling. [Physics 19, 145] Published Thu Oct 29, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s133",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Odd and Even Effects Uncovered in Graphene",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s133",
+"tarih": "2026-10-29T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Experiments reveal a potentially useful odd–even dichotomy in the nonlinear Hall response of bilayer graphene. [Physics 19, s133] Published Thu Oct 29, 2026",
+"sim": "cift-sarkac"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.144",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Thought Experiment: Bright Visions of Future Energy",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.144",
+"tarih": "2026-10-28T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "More than a century after scientists envisioned artificial photosynthesis and fusion power, neither has achieved widespread use—but slow progress is no reason to give up. [Physics 19, 144] Published Wed Oct 28, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s135",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Light from Disordered Media",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s135",
+"tarih": "2026-10-28T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers have proposed that structural disorder can be harnessed to generate coherent, directional light from the passage of a charged particle. [Physics 19, s135] Published Wed Oct 28, 2026",
+"sim": "elektrik"
+},
+{
+"id": "nsf:https://www.nsf.gov/news/podcast-future-electronics-goes-beyond-circuit-boards",
+"kaynak": "nsf",
+"kaynak_ad": "NSF",
+"tur": "haber",
+"baslik": "Podcast: The future of electronics goes beyond circuit boards",
+"link": "https://www.nsf.gov/news/podcast-future-electronics-goes-beyond-circuit-boards",
+"tarih": "2026-10-27T20:23:58Z",
+"kredi": "NSF",
+"ozet": "NSF-supported researcher Ethan Secor discusses a specialized additive manufacturing technique, the materials involved, and the resulting circuits that can be customized for complex 3D surfaces...",
+"sim": "devre"
+},
+{
+"id": "nsf:https://www.nsf.gov/news/new-dwarf-planet-candidate-discovered-nsf-doe-rubin",
+"kaynak": "nsf",
+"kaynak_ad": "NSF",
+"tur": "haber",
+"baslik": "New dwarf planet candidate discovered by NSF–DOE Rubin Observatory",
+"link": "https://www.nsf.gov/news/new-dwarf-planet-candidate-discovered-nsf-doe-rubin",
+"tarih": "2026-10-27T18:51:35Z",
+"kredi": "NSF",
+"ozet": "NSF–DOE Vera C. Rubin Observatory has found a large object that scientists have identified as a possible dwarf planet. A preliminary data analysis shows that the object is orbiting in the outer reaches of the solar system beyond Pluto and may be one…",
+"sim": "yorunge"
+},
+{
 "id": "noirlab:http://noirlab.edu/public/news/noirlab2626/",
 "kaynak": "noirlab",
 "kaynak_ad": "NOIRLab",
@@ -1315,6 +2528,66 @@
 "sim": "yorunge"
 },
 {
+"id": "nist:https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+"kaynak": "nist",
+"kaynak_ad": "NIST",
+"tur": "haber",
+"baslik": "NIST Report Provides Guidelines for Transition to Post-Quantum Cryptography Standards",
+"link": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+"tarih": "2026-10-27T12:00:00Z",
+"kredi": "NIST",
+"ozet": "This report describes the timelines and migration activities for federal agencies, and it can serve as a key resource for technology providers and organizations that are developing their quantum-readiness road maps.",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.141",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "More Than One Way to Assemble Molecular Scaffolding",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.141",
+"tarih": "2026-10-27T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Experiments show that bundling of individual strands of an important protein polymer can occur through capillary forces, not just through molecular binding. [Physics 19, 141] Published Tue Oct 27, 2026",
+"sim": "gaz"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.140",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Promiscuity Opens Paths for Coevolution",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.140",
+"tarih": "2026-10-26T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Molecular “locks” that fit many “keys” may allow different plant mating strategies to coexist within a population of a single plant species. [Physics 19, 140] Published Mon Oct 26, 2026",
+"sim": "gaz"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.142",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Snapshot: Galactic Clack Resurrects a Cosmic Note",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.142",
+"tarih": "2026-10-26T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Low-frequency radio observations delineate filamentary structures at the heart of a cluster of galaxies. [Physics 19, 142] Published Mon Oct 26, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.143",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Tiny Particles Charge Like Capacitors",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.143",
+"tarih": "2026-10-23T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Lab experiments provide new details about the charge-transfer process that occurs in ash clouds and other collections of particles. [Physics 19, 143] Published Fri Oct 23, 2026",
+"sim": null
+},
+{
 "id": "noirlab:http://noirlab.edu/public/news/noirlab2625/",
 "kaynak": "noirlab",
 "kaynak_ad": "NOIRLab",
@@ -1328,6 +2601,90 @@
 "sim": "gaz"
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s134",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Surprising Feature in a Topological Superconductor Candidate",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s134",
+"tarih": "2026-10-22T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new hint of topological superconductivity has been identified in an iron-based superconductor. [Physics 19, s134] Published Thu Oct 22, 2026",
+"sim": "devre"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.132",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "A Quantum Cyclotron for Antimatter",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.132",
+"tarih": "2026-10-21T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A device that stores a single positron and controls its quantum states could measure its magnetic moment with unprecedented precision, testing a symmetry principle central to quantum field theory. [Physics 19, 132] Published Wed Oct 21, 2026",
+"sim": "manyetizma"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s129",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Putting Momentum Under the Microscope",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s129",
+"tarih": "2026-10-21T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new method lets quantum gas microscopes measure not only where atoms are but also how they move. [Physics 19, s129] Published Wed Oct 21, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s128",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Tuning Flat Bands",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s128",
+"tarih": "2026-10-20T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Flat bands harbor exotic electron physics. A new way of realizing them could make the physics more accessible. [Physics 19, s128] Published Tue Oct 20, 2026",
+"sim": "elektrik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.136",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Detecting the Kick of a Single Gas Molecule",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.136",
+"tarih": "2026-10-19T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "An experiment resolves the tiny momentum transferred from an individual gas molecule to a levitated nanoparticle. [Physics 19, 136] Published Mon Oct 19, 2026",
+"sim": "gaz"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s127",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Imaging with Zero Photons",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s127",
+"tarih": "2026-10-15T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A technique known as ghost imaging has been adapted so that an object can be imaged by discarding all photons that interact with it. [Physics 19, s127] Published Thu Oct 15, 2026",
+"sim": "optik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s132",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Illuminating Quantum Ferroelectrics",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s132",
+"tarih": "2026-10-14T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "An ultrafast optical technique uncovers new clues to the origin of bulk polarization in quantum ferroelectric materials. [Physics 19, s132] Published Wed Oct 14, 2026",
+"sim": "kuantum"
+},
+{
 "id": "noirlab:http://noirlab.edu/public/news/noirlab2623/",
 "kaynak": "noirlab",
 "kaynak_ad": "NOIRLab",
@@ -1338,6 +2695,42 @@
 "kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
 "ozet": "More than 90 NSF NOIRLab volunteers welcomed visitors from the Tohono O’odham Nation to NSF Kitt Peak National Observatory to enjoy an evening of cultural performances and educational activities.",
 "gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2623a.jpg",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.133",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Quantum Probability Requires Probability",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.133",
+"tarih": "2026-10-13T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new analysis reveals that all major derivations of the Born rule depend on a probabilistic assumption. [Physics 19, 133] Published Tue Oct 13, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s125",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Time Delay Probes Quantum Light",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s125",
+"tarih": "2026-10-13T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Photoelectron interference can reveal otherwise hidden properties of quantum light through an apparent attosecond time shift. [Physics 19, s125] Published Tue Oct 13, 2026",
+"sim": "kuantum"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-106.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "Webb Measures Distance to Farthest Fast Radio Burst, Suggesting Origin",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-106.html",
+"tarih": "2026-10-08T18:00:16Z",
+"kredi": "NASA/STScI",
+"ozet": "Webb Measures Distance to Farthest Fast Radio Burst, Suggesting Origin",
 "sim": null
 },
 {
@@ -1354,6 +2747,66 @@
 "sim": null
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s126",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "How To Arrange Hundreds of Atoms Between Two Mirrors",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s126",
+"tarih": "2026-10-08T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new device in which more than 600 atoms are manipulated within a single optical cavity could allow for the scaling up of neutral-atom quantum computers. [Physics 19, s126] Published Thu Oct 08, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s139",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Enzymes Strongly Affect Sequestered Biomolecules",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s139",
+"tarih": "2026-10-08T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Regions within a cell in which biomolecules are concentrated, called condensates, form different structures when enzymes are involved, according to experiments. [Physics 19, s139] Published Thu Oct 08, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.135",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Hybrid Quantum Computer Could Simulate Both Fermions and Bosons",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.135",
+"tarih": "2026-10-07T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Pairing superconducting qubits with microwave cavities could reduce the hardware requirements for quantum simulations of fundamental physics. [Physics 19, 135] Published Wed Oct 07, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.139",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "First Nuclear Clocks Kick Off a Precision Race",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.139",
+"tarih": "2026-10-07T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Two independent teams have built operating nuclear clocks—devices that might one day rival the best atomic clocks and offer new ways to probe fundamental physics. [Physics 19, 139] Published Wed Oct 07, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s123",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Quantum Light Leaves Its Fingerprint on Electrons",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s123",
+"tarih": "2026-10-07T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "When intense quantum light knocks electrons out of atoms, the statistics of the light can be transferred to the electrons. [Physics 19, s123] Published Wed Oct 07, 2026",
+"sim": "kuantum"
+},
+{
 "id": "noirlab:http://noirlab.edu/public/news/noirlab2624/",
 "kaynak": "noirlab",
 "kaynak_ad": "NOIRLab",
@@ -1365,6 +2818,18 @@
 "ozet": "The Gemini North telescope located on Maunakea in Hawai‘i has revealed the most detailed view yet of Pa 30, the likely remnant of the historic supernova seen in the year 1181. The new observations reveal that its famous “firework” filaments are not smooth streaks, but chains of tiny knots.",
 "gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2624a.jpg",
 "sim": null
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-129.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA's Webb Captures Commotion From Nebula’s Stellar Jets",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-129.html",
+"tarih": "2026-10-06T13:00:38Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA's Webb Captures Commotion From Nebula’s Stellar Jets",
+"sim": "gaz"
 },
 {
 "id": "webb:https://esawebb.org/news/weic2620/",
@@ -1380,6 +2845,42 @@
 "sim": "gaz"
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.138",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Nobel Prize: Neutrinos from Far, Far Away",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.138",
+"tarih": "2026-10-06T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Neutrino astronomy and the effort to build a cubic-kilometer-sized detector at the South Pole are recognized by the 2026 Nobel Prize in Physics. [Physics 19, 138] Published Tue Oct 06, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s122",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Elucidating Superconductivity with Ultrasound",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s122",
+"tarih": "2026-10-06T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers measured a crystal’s elastic modulus and sound attenuation to infer the properties of two superconducting states. [Physics 19, s122] Published Tue Oct 06, 2026",
+"sim": "devre"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-020.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "Suspected Second-generation Planet Solves NASA Hubble Cold Case",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-020.html",
+"tarih": "2026-10-05T15:00:42Z",
+"kredi": "NASA/STScI",
+"ozet": "Suspected Second-generation Planet Solves NASA Hubble Cold Case",
+"sim": "yorunge"
+},
+{
 "id": "hubble:https://esahubble.org/news/heic2613/",
 "kaynak": "hubble",
 "kaynak_ad": "ESA/Hubble",
@@ -1390,6 +2891,54 @@
 "kredi": "ESA/Hubble (CC BY 4.0)",
 "ozet": "For more than a quarter century, unidentified chemical signatures from a white dwarf star have lain dormant in the archive of the NASA/ESA Hubble Space Telescope, until diligent sleuthing by a young astronomer revealed something extraordinary: high amounts of the element niobium, and other unusual chemical abundances…",
 "gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2613a.jpg",
+"sim": "yorunge"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.130",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "A Little Noise Helps a Soft Valve Close",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.130",
+"tarih": "2026-10-05T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A simplified model of the heart’s mitral valve shows that flow fluctuations can cause a soft valve to close at about one-tenth the pressure required under steady flow. [Physics 19, 130] Published Mon Oct 05, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.131",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Rearranging Crystals from Within",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.131",
+"tarih": "2026-10-05T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Julian Klein and Frances Ross explain how electron microscopes are becoming tools for engineering defects inside crystalline materials. [Physics 19, 131] Published Mon Oct 05, 2026",
+"sim": "elektrik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.137",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Spinning Liquid into Solid",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.137",
+"tarih": "2026-10-02T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new technique for generating solid fibers from a liquid jet is easier to model—and thus easier to control—than past methods. [Physics 19, 137] Published Fri Oct 02, 2026",
+"sim": null
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-131.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA’s Webb Provides Crash Course on Planet-Shattering Collisions",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-131.html",
+"tarih": "2026-10-01T14:00:32Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA’s Webb Provides Crash Course on Planet-Shattering Collisions",
 "sim": "yorunge"
 },
 {
@@ -1406,6 +2955,222 @@
 "sim": "roket"
 },
 {
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.134",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Snapshot: In the Eye of the Beholder",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.134",
+"tarih": "2026-10-01T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "The shape of gold nanostructures changes depending on how they are imaged. [Physics 19, 134] Published Thu Oct 01, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s130",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Giant Permittivity of Nanoconfined Water",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s130",
+"tarih": "2026-10-01T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers have proposed that long-range molecular dipole correlations alter water’s electrical properties when it’s confined in a gap a few nanometers wide. [Physics 19, s130] Published Thu Oct 01, 2026",
+"sim": "gaz"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s131",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Simulating Particle Creation with Cold Atoms",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s131",
+"tarih": "2026-10-01T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers observe atoms trapped in an optical lattice mimicking particles created in a strong electric field. [Physics 19, s131] Published Thu Oct 01, 2026",
+"sim": "optik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.122",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Unexpected Ubiquity of the Phonon Thermal Hall Effect",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.122",
+"tarih": "2026-09-30T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "The discovery of a thermal version of the Hall effect in common semiconductors challenges our understanding of how magnetic fields and heat fluxes interact within solids. [Physics 19, 122] Published Wed Sep 30, 2026",
+"sim": "manyetizma"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s117",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Quantum Light Reveals How Solvents Affect Molecules",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s117",
+"tarih": "2026-09-30T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Pairs of photons provide a gentle way to measure the impact of a molecule’s environment on its ultrafast dynamics. [Physics 19, s117] Published Wed Sep 30, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s119",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Quasicrystalline Water Waves",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s119",
+"tarih": "2026-09-29T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A pattern of surface waves bestowed with fivefold symmetry hosts topological structures. [Physics 19, s119] Published Tue Sep 29, 2026",
+"sim": "dalgalar"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.128",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Beware the Funnel: When Simplifying Dynamics Can Mislead",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.128",
+"tarih": "2026-09-28T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Simplified models of systems with fast and slow dynamics can miss a narrow region of phase space—a “singular funnel”—leading to misleading predictions of the system’s behavior. [Physics 19, 128] Published Mon Sep 28, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s116",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Gallium Anomaly May Finally Be Explained",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s116",
+"tarih": "2026-09-24T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A decades-old neutrino mystery might be solved not by undiscovered physics but by improved calculations. [Physics 19, s116] Published Thu Sep 24, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s115",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "A Type-I Superconductor Breaks Time-Reversal Symmetry",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s115",
+"tarih": "2026-09-23T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A hallmark property of unconventional superconductivity has been discovered in a type-I superconductor, whereas it’s normally observed only in type-II materials. [Physics 19, s115] Published Wed Sep 23, 2026",
+"sim": "devre"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s121",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Realizing a Spin Chain",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s121",
+"tarih": "2026-09-22T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Researchers have gained access to the rich physics of a landmark model magnet by assembling a crystal out of organic magnetic molecules. [Physics 19, s121] Published Tue Sep 22, 2026",
+"sim": "manyetizma"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s124",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "How to Tell If Your Excitons Have Condensed",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s124",
+"tarih": "2026-09-22T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A newly predicted effect should provide a clean way to distinguish between a Bose-Einstein condensate of quasiparticles called excitons and a more mundane collection of these particles. [Physics 19, s124] Published Tue Sep 22, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.118",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Turbulent Life of a Vortex Line",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.118",
+"tarih": "2026-09-21T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A tabletop experiment using a classical water vortex supports a decades-old theory describing the decay of turbulence in quantum fluids. [Physics 19, 118] Published Mon Sep 21, 2026",
+"sim": "kuantum"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.127",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Collimating Positrons with Superconducting Magnets",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.127",
+"tarih": "2026-09-18T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A recent experiment points the way toward making the intense, energetic beams of positrons needed for next-generation electron–positron colliders. [Physics 19, 127] Published Fri Sep 18, 2026",
+"sim": "manyetizma"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.129",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Nanotube Material Has Perfect Memory",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.129",
+"tarih": "2026-09-18T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A carbon nanotube foam springs back to its initial state, regardless of the speed of the compression, a property that could lead to a new type of shock absorber. [Physics 19, 129] Published Fri Sep 18, 2026",
+"sim": null
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-407.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "STScI Scientists Part of Collaboration Receiving 2027 Berkeley Prize",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-407.html",
+"tarih": "2026-09-17T16:00:28Z",
+"kredi": "NASA/STScI",
+"ozet": "STScI Scientists Part of Collaboration Receiving 2027 Berkeley Prize",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s112",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Detecting How Earth Twists Spacetime",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s112",
+"tarih": "2026-09-17T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A proposed lab-based quantum sensor could precisely measure within seconds the warping of spacetime caused by Earth’s rotation. [Physics 19, s112] Published Thu Sep 17, 2026",
+"sim": "gorelilik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.124",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Bypassing the Speed Limit for Thermally Driven Demagnetization",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.124",
+"tarih": "2026-09-16T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "Contrary to expectations, the magnetization dynamics of a ferromagnet can be accelerated by increasing temperature, laser excitation, or magnetic field—a behavior that holds promise for high-speed spintronics. [Physics 19, 124] Published Wed Sep 16, 2026",
+"sim": "manyetizma"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-130.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA’s Webb Reveals Dynamic Panorama of Star Formation",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-130.html",
+"tarih": "2026-09-15T14:00:32Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA’s Webb Reveals Dynamic Panorama of Star Formation",
+"sim": null
+},
+{
 "id": "webb:https://esawebb.org/news/weic2619/",
 "kaynak": "webb",
 "kaynak_ad": "ESA/Webb",
@@ -1417,6 +3182,42 @@
 "ozet": "This starry view of the nearby star-forming region IC 348 is one of the largest images from the NASA/ESA/CSA James Webb Space Telescope released to the public so far. Using Webb, astronomers searched IC 348 for brown dwarfs, which are less massive than the smallest stars. The researchers discovered brown dwarfs just…",
 "gorsel": "https://cdn.esawebb.org/archives/images/screen/weic2619a.jpg",
 "sim": null
+},
+{
+"id": "nist:https://www.nist.gov/news-events/news/2026/09/nist-developed-quantum-sensors-improve-nuclear-monitoring",
+"kaynak": "nist",
+"kaynak_ad": "NIST",
+"tur": "haber",
+"baslik": "NIST-Developed Quantum Sensors Improve Nuclear Monitoring",
+"link": "https://www.nist.gov/news-events/news/2026/09/nist-developed-quantum-sensors-improve-nuclear-monitoring",
+"tarih": "2026-09-10T12:00:00Z",
+"kredi": "NIST",
+"ozet": "New X-ray measurements will allow scientists to more accurately monitor nuclear material at power plants and weapons facilities.",
+"sim": "kuantum"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-018.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA’s Hubble, Webb Find Far-out Solar System Objects ‘Remember’ Past",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-018.html",
+"tarih": "2026-09-08T14:00:24Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA’s Hubble, Webb Find Far-out Solar System Objects ‘Remember’ Past",
+"sim": "yorunge"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-022.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA's Hubble Tracks New Decagon Encircling Saturn’s South Pole",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-022.html",
+"tarih": "2026-09-02T18:00:28Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA's Hubble Tracks New Decagon Encircling Saturn’s South Pole",
+"sim": "yorunge"
 },
 {
 "id": "hubble:https://esahubble.org/news/heic2612/",
@@ -1432,6 +3233,18 @@
 "sim": "yorunge"
 },
 {
+"id": "nist:https://www.nist.gov/news-events/news/2026/08/nist-researchers-supersize-quantum-technology-help-detect-faint-photons",
+"kaynak": "nist",
+"kaynak_ad": "NIST",
+"tur": "haber",
+"baslik": "NIST Researchers Supersize Quantum Technology to Help Detect Faint Photons",
+"link": "https://www.nist.gov/news-events/news/2026/08/nist-researchers-supersize-quantum-technology-help-detect-faint-photons",
+"tarih": "2026-08-24T12:00:00Z",
+"kredi": "NIST",
+"ozet": "For cutting-edge technology, from quantum computing to deep-tissue imaging, detecting every single photon counts.",
+"sim": "kuantum"
+},
+{
 "id": "eso:https://www.eso.org/public/news/eso2612/",
 "kaynak": "eso",
 "kaynak_ad": "ESO",
@@ -1443,6 +3256,18 @@
 "ozet": "Astronomers have discovered the fastest known star in our galaxy, the Milky Way, orbiting the black hole at its centre. The star, named S301, was detected with the European Southern Observatory’s Very Large Telescope Interferometer (ESO’s VLTI) and reaches speeds of 25 000 km/s as it travels around the…",
 "gorsel": "https://cdn.eso.org/images/screen/eso2612a.jpg",
 "sim": "karadelik"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-015.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "Hubble Solves Merger Mystery From Milky Way’s Early Years",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-015.html",
+"tarih": "2026-08-17T15:00:25Z",
+"kredi": "NASA/STScI",
+"ozet": "Hubble Solves Merger Mystery From Milky Way’s Early Years",
+"sim": null
 },
 {
 "id": "hubble:https://esahubble.org/news/heic2611/",
@@ -1471,6 +3296,18 @@
 "sim": "karadelik"
 },
 {
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-127.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "Lion Nebula Roars to Life With NASA’s Webb",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-127.html",
+"tarih": "2026-08-10T14:00:27Z",
+"kredi": "NASA/STScI",
+"ozet": "Lion Nebula Roars to Life With NASA’s Webb",
+"sim": "gaz"
+},
+{
 "id": "webb:https://esawebb.org/news/weic2616/",
 "kaynak": "webb",
 "kaynak_ad": "ESA/Webb",
@@ -1484,6 +3321,30 @@
 "sim": "gaz"
 },
 {
+"id": "nist:https://www.nist.gov/news-events/news/2026/08/spooky-particles-transit-dc-suburbs-step-toward-quantum-network",
+"kaynak": "nist",
+"kaynak_ad": "NIST",
+"tur": "haber",
+"baslik": "‘Spooky’ Particles Transit DC Suburbs, a Step Toward a Quantum Network",
+"link": "https://www.nist.gov/news-events/news/2026/08/spooky-particles-transit-dc-suburbs-step-toward-quantum-network",
+"tarih": "2026-08-05T12:00:00Z",
+"kredi": "NIST",
+"ozet": "The achievement shows that fragile quantum entanglement can survive even in tough, real-world conditions.",
+"sim": "kuantum"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-109.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA Webb Explores Family Tree of Newly Discovered Distant Objects",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-109.html",
+"tarih": "2026-07-29T14:00:27Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA Webb Explores Family Tree of Newly Discovered Distant Objects",
+"sim": null
+},
+{
 "id": "eso:https://www.eso.org/public/news/eso2611/",
 "kaynak": "eso",
 "kaynak_ad": "ESO",
@@ -1494,6 +3355,18 @@
 "kredi": "ESO (CC BY 4.0)",
 "ozet": "At long last, astronomers have firm evidence that Betelgeuse, one of the most famous stars in the night sky, is not alone. Using the European Southern Observatory’s Very Large Telescope (ESO's VLT), a team led by French researcher Miguel Montargès obtained the clearest image ever of what likely is Betelgeuse B, the…",
 "gorsel": "https://cdn.eso.org/images/screen/eso2611a.jpg",
+"sim": null
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-019.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA's Hubble Shows Star Formation in Andromeda Galaxy Winding Down",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-019.html",
+"tarih": "2026-07-27T14:00:07Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA's Hubble Shows Star Formation in Andromeda Galaxy Winding Down",
 "sim": null
 },
 {
@@ -1510,6 +3383,18 @@
 "sim": "roket"
 },
 {
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-126.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA's Webb Discovers Hidden Planet in Famous Star System",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-126.html",
+"tarih": "2026-07-15T12:00:33Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA's Webb Discovers Hidden Planet in Famous Star System",
+"sim": "yorunge"
+},
+{
 "id": "eso:https://www.eso.org/public/news/eso2609/",
 "kaynak": "eso",
 "kaynak_ad": "ESO",
@@ -1523,6 +3408,30 @@
 "sim": "yorunge"
 },
 {
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-203.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA’s Roman Telescope Will Spot Distant Black Holes That Shred Stars",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-203.html",
+"tarih": "2026-07-14T14:00:32Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA’s Roman Telescope Will Spot Distant Black Holes That Shred Stars",
+"sim": "karadelik"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-017.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA’s Hubble Discovers First of Star Cluster’s Missing Black Holes",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-017.html",
+"tarih": "2026-07-13T14:00:32Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA’s Hubble Discovers First of Star Cluster’s Missing Black Holes",
+"sim": "karadelik"
+},
+{
 "id": "hubble:https://esahubble.org/news/heic2610/",
 "kaynak": "hubble",
 "kaynak_ad": "ESA/Hubble",
@@ -1534,6 +3443,30 @@
 "ozet": "The massive globular star cluster Omega Centauri has puzzled astronomers for decades. It should be filled with black holes left behind by exploding stars, yet evidence for them is scarce. Now, astronomers using archival data from the NASA/ESA Hubble Space Telescope and supportive observations from the NASA/ESA/CSA…",
 "gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2610a.jpg",
 "sim": "karadelik"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-406.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "First Completed Rocky Worlds Program Observations Open New Era in Exoplanet Studies",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-406.html",
+"tarih": "2026-07-09T14:00:31Z",
+"kredi": "NASA/STScI",
+"ozet": "First Completed Rocky Worlds Program Observations Open New Era in Exoplanet Studies",
+"sim": "yorunge"
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-120.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA Webb Uncovers Unusual Galaxy Shaped by Cosmic Collision",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-120.html",
+"tarih": "2026-07-06T14:00:38Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA Webb Uncovers Unusual Galaxy Shaped by Cosmic Collision",
+"sim": null
 },
 {
 "id": "webb:https://esawebb.org/news/weic2615/",
@@ -1562,6 +3495,30 @@
 "sim": "yorunge"
 },
 {
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-124.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA’s Webb Reveals Stars Sparking to Life in Cosmic Celebration",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-124.html",
+"tarih": "2026-07-02T14:00:33Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA’s Webb Reveals Stars Sparking to Life in Cosmic Celebration",
+"sim": null
+},
+{
+"id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-121.html",
+"kaynak": "stsci",
+"kaynak_ad": "STScI (Hubble/Webb)",
+"tur": "haber",
+"baslik": "NASA’s Webb Studies How Planet Survived Death of its Star",
+"link": "https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-121.html",
+"tarih": "2026-07-01T15:00:32Z",
+"kredi": "NASA/STScI",
+"ozet": "NASA’s Webb Studies How Planet Survived Death of its Star",
+"sim": "yorunge"
+},
+{
 "id": "eso:https://www.eso.org/public/news/eso2607/",
 "kaynak": "eso",
 "kaynak_ad": "ESO",
@@ -1573,71 +3530,6 @@
 "ozet": "A new European Southern Observatory (ESO) study has found that current proposals to launch over 1.7 million satellites into orbit, including extremely bright ones, would have “devastating consequences for astronomy.” According to the study, no more than 100 000 faint satellites, below naked eye visibility, should…",
 "gorsel": "https://cdn.eso.org/images/screen/eso2607a.jpg",
 "sim": "roket"
-},
-{
-"id": "hubble:https://esahubble.org/news/heic2609/",
-"kaynak": "hubble",
-"kaynak_ad": "ESA/Hubble",
-"tur": "haber",
-"baslik": "Hubble details early galaxy transforming neighbourhood",
-"link": "https://esahubble.org/news/heic2609/",
-"tarih": "2026-06-23T14:00:00Z",
-"kredi": "ESA/Hubble (CC BY 4.0)",
-"ozet": "Astronomers using the NASA/ESA Hubble Space Telescope have found something they never expected: ultraviolet light from a galaxy that existed just 1.4 billion years after the Big Bang. That galaxy contains tightly clustered young stars that produce ionising light capable of transforming the opaque, neutral gas within…",
-"gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2609a.jpg",
-"sim": "gaz"
-},
-{
-"id": "hubble:https://esahubble.org/news/heic2608/",
-"kaynak": "hubble",
-"kaynak_ad": "ESA/Hubble",
-"tur": "haber",
-"baslik": "Hubble dazzles with young stars in Trifid Nebula for 36th anniversary",
-"link": "https://esahubble.org/news/heic2608/",
-"tarih": "2026-04-20T14:00:00Z",
-"kredi": "ESA/Hubble (CC BY 4.0)",
-"ozet": "The NASA/ESA Hubble Space Telescope looked at a scene it first captured in 1997 in honour of its 36th anniversary: a small portion of a star-forming region about 5000 light-years away in the constellation Sagittarius, known as the Trifid Nebula. The image shows changes over incredibly short timescales and instills a…",
-"gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2608a.jpg",
-"sim": "gaz"
-},
-{
-"id": "hubble:https://esahubble.org/news/heic2607/",
-"kaynak": "hubble",
-"kaynak_ad": "ESA/Hubble",
-"tur": "haber",
-"baslik": "Hubble revisits Crab Nebula to track 25 years of expansion",
-"link": "https://esahubble.org/news/heic2607/",
-"tarih": "2026-03-23T14:00:00Z",
-"kredi": "ESA/Hubble (CC BY 4.0)",
-"ozet": "Nearly a millennium ago, astronomers witnessed a brilliant new star blazing in the sky — a supernova so bright it was visible in daylight for weeks. Today, its expanding remnant, the Crab Nebula, continues to evolve 6,500 light-years away. First linked to historical records by Edwin Hubble, the nebula has since been…",
-"gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2607a.jpg",
-"sim": "gaz"
-},
-{
-"id": "hubble:https://esahubble.org/news/heic2606/",
-"kaynak": "hubble",
-"kaynak_ad": "ESA/Hubble",
-"tur": "haber",
-"baslik": "Hubble unexpectedly catches comet breaking up",
-"link": "https://esahubble.org/news/heic2606/",
-"tarih": "2026-03-18T14:00:00Z",
-"kredi": "ESA/Hubble (CC BY 4.0)",
-"ozet": "Comet K1, whose full name is Comet C/2025 K1 (ATLAS), had just passed its closest approach to the Sun and was heading out of the Solar System. Though it had been intact just days before, K1 fragmented into at least four pieces while the NASA/ESA Hubble Space Telescope was watching. The odds of that happening while…",
-"gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2606a.jpg",
-"sim": "yorunge"
-},
-{
-"id": "hubble:https://esahubble.org/news/heic2605/",
-"kaynak": "hubble",
-"kaynak_ad": "ESA/Hubble",
-"tur": "haber",
-"baslik": "Hubble identifies one of darkest known galaxies",
-"link": "https://esahubble.org/news/heic2605/",
-"tarih": "2026-02-18T15:00:00Z",
-"kredi": "ESA/Hubble (CC BY 4.0)",
-"ozet": "Most galaxies in the nearby Universe are quite luminous, but some are so faint they’re nearly invisible. Astronomers, using the NASA/ESA Hubble Space Telescope in combination with other observatories, identified a galaxy that appears to be almost entirely dominated by dark matter with only a smattering of stars. The…",
-"gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2605a.jpg",
-"sim": null
 }
 ]
 }
