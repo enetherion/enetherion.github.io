@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound & Strings</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #main { touch-action: none; cursor: pointer; }
+  .hud {
+    position: absolute; top: 12px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted); pointer-events: none;
+    text-shadow: 0 1px 3px #000; font-variant-numeric: tabular-nums;
+  }
+  .note { position: absolute; top: 38px; left: 16px; font-size: 30px; font-weight: 700; color: var(--accent); pointer-events: none; font-variant-numeric: tabular-nums; }
+  .note small { font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .panel {
+    width: 330px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .chips button { padding: 6px 10px; font-size: 13px; }
+  .keys { display: flex; gap: 3px; margin-bottom: 14px; }
+  .keys button { flex: 1; padding: 18px 0 6px; font-size: 11px; background: #e6e9ef; color: #0b0f17; border-radius: 0 0 6px 6px; }
+  .keys button.on { background: var(--accent); }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .hud { flex-direction: column; gap: 3px; font-size: 12px; }
+    .hud > :last-child { opacity: .8; }
+    .note { top: 52px; font-size: 24px; }
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 60vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Sound & Strings: pluck a string and hear it, watch its standing waves in slow motion, see its harmonics, play notes and find out why octaves and chords sound good. Free interactive simulation with sound.">
+<meta property="og:description" content="Sound & Strings: pluck a string and hear it, watch its standing waves in slow motion, see its harmonics, play notes and find out why octaves and chords sound good. Free interactive simulation with sound.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="main"></canvas>
+    <div class="hud">
+      <span id="probe"></span>
+      <span id="hint"></span>
+    </div>
+    <div class="note" id="note"></div>
+  </div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="pluck" class="primary" data-i18n="pluck"></button>
+      <button id="mute"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="keys_h"></div>
+    <div class="keys" id="keys"></div>
+
+    <div class="section" data-i18n="harm_h"></div>
+    <div class="chips" id="harm"></div>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <label class="row">
+      <span data-i18n="tension"></span><output id="tenOut"></output>
+      <input id="ten" type="range" min="20" max="300" step="0.5" value="73">
+    </label>
+    <label class="row">
+      <span data-i18n="length"></span><output id="lenOut"></output>
+      <input id="len" type="range" min="0.2" max="1.2" step="0.005" value="0.65">
+    </label>
+    <label class="row">
+      <span data-i18n="thick"></span><output id="muOut"></output>
+      <input id="mu" type="range" min="0.5" max="20" step="0.1" value="2.0">
+    </label>
+    <label class="row">
+      <span data-i18n="slow"></span><output id="slowOut"></output>
+      <input id="slow" type="range" min="0.2" max="3" step="0.1" value="1">
+    </label>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations", title: "Sound & Strings",
+    tagline: "Pluck a string, see the waves hiding inside a single note.",
+    pluck: "Pluck ♪", sound_on: "🔊 Sound on", sound_off: "🔇 Sound off", share: "Share",
+    copied: "Link copied!", copy_manual: "Copy this link:",
+    keys_h: "Play a note (changes the tension)", harm_h: "Play one harmonic only",
+    experiments: "Experiments", settings: "Settings",
+    tension: "Tension", length: "String length", thick: "String thickness (mass per metre)", slow: "Slow motion",
+    p_guitar: "Guitar string (A)", p_middle: "Pluck in the middle", p_edge: "Pluck near the end", p_flag: "Touch the middle (harmonic)",
+    p_octave: "Half the length = octave", p_bass: "Thick bass string",
+    hint: "Tap the string: pluck it there · Drag: pull and let go",
+    string: "String (slowed down)", spectrum: "Harmonics (how loud each one is)", wave: "Sound wave (real speed, 20 ms)",
+    hz: "Hz", wavelen: "Wave speed on the string",
+    about_h: "What am I looking at?",
+    about1: "A plucked string does not vibrate in just one way. It vibrates as a whole (the fundamental), in halves, thirds, quarters... all at once. Each of these standing waves is a harmonic, at 2, 3, 4... times the fundamental frequency. The mix of harmonics is why a guitar and a piano playing the same note still sound different.",
+    about2: "Where you pluck decides the mix. Pluck in the middle and every even harmonic disappears (they all have a still point, a node, right there): the sound is soft and hollow. Pluck near the end and many harmonics join in: the sound is bright and twangy. Touch the string lightly in the middle and only the harmonics with a node there survive: guitarists call this a harmonic.",
+    about3: "The pitch follows one rule: frequency = (1 / 2L) × √(tension ÷ mass per metre). Tighten the string and the note goes up; shorten it (put your finger on a fret) and it goes up; make it thicker and it goes down. Halve the length and the frequency doubles: an octave. Notes whose frequencies make simple ratios like 2:1 or 3:2 share harmonics, which is why they sound good together."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar", title: "Ses ve Müzik",
+    tagline: "Bir teli çek, tek bir notanın içinde saklanan dalgaları gör.",
+    pluck: "Çek ♪", sound_on: "🔊 Ses açık", sound_off: "🔇 Ses kapalı", share: "Paylaş",
+    copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    keys_h: "Nota çal (gerginliği değiştirir)", harm_h: "Tek bir harmoniği çal",
+    experiments: "Deneyler", settings: "Ayarlar",
+    tension: "Gerginlik", length: "Tel uzunluğu", thick: "Tel kalınlığı (metre başına kütle)", slow: "Ağır çekim",
+    p_guitar: "Gitar teli (La)", p_middle: "Ortadan çek", p_edge: "Uca yakın çek", p_flag: "Ortasına dokun (flajole)",
+    p_octave: "Yarı uzunluk = oktav", p_bass: "Kalın bas teli",
+    hint: "Tele dokun: oradan çek · Sürükle: gerip bırak",
+    string: "Tel (ağır çekim)", spectrum: "Harmonikler (her birinin şiddeti)", wave: "Ses dalgası (gerçek hız, 20 ms)",
+    hz: "Hz", wavelen: "Teldeki dalga hızı",
+    about_h: "Ne görüyorum?",
+    about1: "Çekilen bir tel tek bir şekilde titreşmez. Aynı anda hem bütün olarak (temel titreşim), hem ikiye, üçe, dörde bölünerek titreşir. Bu duran dalgaların her biri bir harmoniktir ve temel frekansın 2, 3, 4... katında titreşir. Aynı notayı çalan gitar ile piyanonun farklı duyulmasının sebebi, bu harmoniklerin karışımıdır.",
+    about2: "Teli nereden çektiğin karışımı belirler. Ortadan çekersen çift harmoniklerin hepsi kaybolur (hepsinin tam orada hareketsiz bir noktası, düğümü vardır): ses yumuşak ve boğuk çıkar. Uca yakın çekersen pek çok harmonik katılır: ses parlak ve tınlayan olur. Teli ortasından hafifçe tutarsan yalnızca orada düğümü olan harmonikler hayatta kalır: gitaristler buna flajole der.",
+    about3: "Notanın yüksekliği tek bir kurala uyar: frekans = (1 / 2L) × √(gerginlik ÷ metre başına kütle). Teli gerersen nota incelir; kısaltırsan (parmağını perdeye basarsan) incelir; kalınlaştırırsan kalınlaşır. Uzunluğu yarıya indirirsen frekans iki katına çıkar: bir oktav. Frekansları 2:1 ya da 3:2 gibi basit oranlarda olan notalar harmoniklerini paylaşır; birlikte kulağa hoş gelmelerinin sebebi budur."
+  }
+};
+
+// =====================================================================
+// 2) FİZİK: titreşen tel
+// =====================================================================
+// Dalga denklemi çözümü: y(x,t) = Σ aₙ sin(nπx/L) cos(2π n f₁ t) e^(−γₙ t)
+// Temel frekans: f₁ = (1/2L) √(T/μ)
+const NH = 24;                    // izlenen harmonik sayısı
+const NOTE_NAMES = { en: ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"], tr: ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"] };
+const KEYS = [[0, "C4"], [2, "D4"], [4, "E4"], [5, "F4"], [7, "G4"], [9, "A4"], [11, "B4"], [12, "C5"]];
+
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+let amps = new Float64Array(NH + 1);   // aₙ (ilk anda)
+let age = 99;                          // son çekişten beri geçen gerçek süre (s)
+let visT = 0;                          // görsel (ağır çekim) zaman
+let soundOn = true, preset = "guitar", lastPluck = 0.2;
+let touchNode = null;                  // flajole: dokunulan nokta (0..1)
+let drag = null;
+
+const T = () => parseFloat($("#ten").value);                // N
+const L = () => parseFloat($("#len").value);                // m
+const MU = () => parseFloat($("#mu").value) / 1000;         // kg/m (arayüzde g/m)
+const f1 = () => Math.sqrt(T() / MU()) / (2 * L());
+const decay = (n) => 0.9 + 0.35 * n;                        // yüksek harmonikler daha çabuk söner (1/s)
+
+// Teli p noktasından (0..1) h yüksekliğinde üçgen şeklinde çekip bırakma:
+// aₙ = 2h sin(nπp) / (n²π² p (1−p))
+function pluckAt(p, h = 1) {
+  p = Math.min(0.97, Math.max(0.03, p));
+  lastPluck = p;
+  for (let n = 1; n <= NH; n++) {
+    let a = (2 * h * Math.sin(n * Math.PI * p)) / (n * n * Math.PI * Math.PI * p * (1 - p));
+    // Flajole: dokunulan noktada düğümü olmayan harmonikler sönümlenir
+    if (touchNode !== null && Math.abs(Math.sin(n * Math.PI * touchNode)) > 0.05) a = 0;
+    amps[n] = a;
+  }
+  start();
+}
+function pureHarmonic(n) {
+  amps.fill(0); amps[n] = 0.5; lastPluck = null; start();
+}
+function start() { age = 0; visT = 0; playSound(); }
+
+// =====================================================================
+// 3) SES (Web Audio: her harmonik bir sinüs, kendi hızında söner)
+// =====================================================================
+let actx = null, master = null, voices = [];
+function playSound() {
+  if (!soundOn) return;
+  try {
+    if (!actx) {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      master = actx.createDynamicsCompressor();
+      master.connect(actx.destination);
+    }
+    if (actx.state === "suspended") actx.resume();
+    const now = actx.currentTime;
+    for (const v of voices) { try { v.g.gain.cancelScheduledValues(now); v.g.gain.setTargetAtTime(0, now, 0.02); v.o.stop(now + 0.2); } catch {} }
+    voices = [];
+    const F = f1();
+    let norm = 0; for (let n = 1; n <= NH; n++) norm += Math.abs(amps[n]);
+    if (!norm) return;
+    for (let n = 1; n <= NH; n++) {
+      const a = amps[n] / norm;
+      if (Math.abs(a) < 0.002 || n * F > 16000) continue;
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.value = n * F;
+      const peak = 0.55 * Math.abs(a);
+      g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(peak, now + 0.004);
+      g.gain.setTargetAtTime(0, now + 0.004, 1 / decay(n) / 1.2);
+      o.connect(g); g.connect(master);
+      o.start(now); o.stop(now + 6);
+      voices.push({ o, g });
+    }
+  } catch (e) { /* ses desteklenmiyorsa sessiz devam et */ }
+}
+
+// =====================================================================
+// 4) ÇİZİM
+// =====================================================================
+const stage = $("#stage");
+const canvas = $("#main"), ctx = canvas.getContext("2d");
+let W = 0, H = 0;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+// Yerleşim: üstte tel, altta solda spektrum, sağda ses dalgası
+function layout() {
+  const pad = 28, top = 96;
+  const sH = Math.max(120, (H - top) * 0.52);
+  const str = { x0: pad + 10, x1: W - pad - 10, y: top + sH / 2, h: sH / 2 - 14 };
+  const by = top + sH + 18, bh = H - by - 22;
+  const half = W < 560 ? W - 2 * pad : (W - 3 * pad) / 2;
+  const spec = { x: pad, y: by, w: half, h: bh };
+  const wave = W < 560 ? null : { x: pad * 2 + half, y: by, w: half, h: bh };
+  return { str, spec, wave };
+}
+function stringY(x01, tt) {
+  // görsel zamanda: temel titreşim ~1,2 Hz'e yavaşlatılır, sönüm gerçek zamana göre
+  let y = 0;
+  for (let n = 1; n <= NH; n++) {
+    if (!amps[n]) continue;
+    y += amps[n] * Math.sin(n * Math.PI * x01) * Math.cos(2 * Math.PI * n * 1.2 * tt) * Math.exp(-decay(n) * age);
+  }
+  return y;
+}
+function draw() {
+  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
+  const { str, spec, wave } = layout();
+  const ampPx = str.h * 0.85;
+  // başlıklar
+  ctx.font = "12px system-ui, sans-serif"; ctx.fillStyle = "#8b93a7"; ctx.textAlign = "left";
+  ctx.fillText(t("string"), str.x0, str.y - str.h - 2);
+  // köprüler
+  ctx.fillStyle = "#5a4630";
+  for (const x of [str.x0, str.x1]) ctx.fillRect(x - 5, str.y - 14, 10, 28);
+  // dinlenme çizgisi
+  ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(str.x0, str.y); ctx.lineTo(str.x1, str.y); ctx.stroke();
+  // harmonik zarfı (hayalet): tek harmonik çalınıyorsa duran dalga zarfını göster
+  const nz = [...amps].map((a, i) => (a ? i : 0)).filter(Boolean);
+  if (nz.length === 1) {
+    const n = nz[0], A = Math.abs(amps[n]) * Math.exp(-decay(n) * age) * ampPx;
+    ctx.strokeStyle = "rgba(110,168,255,.25)"; ctx.setLineDash([4, 5]);
+    for (const s of [1, -1]) {
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) { const x = i / 200; const px = str.x0 + x * (str.x1 - str.x0); const py = str.y - s * A * Math.sin(n * Math.PI * x); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#ffb347";
+    for (let k = 1; k < n; k++) { ctx.beginPath(); ctx.arc(str.x0 + (k / n) * (str.x1 - str.x0), str.y, 4, 0, Math.PI * 2); ctx.fill(); }
+  }
+  // tel
+  const thick = 1.2 + parseFloat($("#mu").value) * 0.22;
+  const grad = ctx.createLinearGradient(0, str.y - 10, 0, str.y + 10);
+  grad.addColorStop(0, "#f4e3b5"); grad.addColorStop(1, "#b9975b");
+  ctx.strokeStyle = grad; ctx.lineWidth = thick;
+  ctx.beginPath();
+  if (drag) {
+    const px = str.x0 + drag.p * (str.x1 - str.x0);
+    ctx.moveTo(str.x0, str.y); ctx.lineTo(px, str.y - drag.h * ampPx); ctx.lineTo(str.x1, str.y);
+  } else {
+    for (let i = 0; i <= 300; i++) {
+      const x = i / 300, px = str.x0 + x * (str.x1 - str.x0);
+      const py = str.y - stringY(x, visT) * ampPx;
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+  }
+  ctx.stroke();
+  // flajole parmağı
+  if (touchNode !== null) {
+    const px = str.x0 + touchNode * (str.x1 - str.x0);
+    ctx.fillStyle = "rgba(255,200,160,.85)";
+    ctx.beginPath(); ctx.ellipse(px, str.y - 16, 9, 13, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  // spektrum
+  ctx.fillStyle = "#8b93a7"; ctx.fillText(t("spectrum"), spec.x, spec.y - 4);
+  ctx.strokeStyle = "#222b3d"; ctx.strokeRect(spec.x, spec.y, spec.w, spec.h);
+  const nShow = 16, bw = spec.w / nShow;
+  let maxA = 0; for (let n = 1; n <= nShow; n++) maxA = Math.max(maxA, Math.abs(amps[n]));
+  for (let n = 1; n <= nShow; n++) {
+    const a = maxA ? Math.abs(amps[n]) / maxA * Math.exp(-decay(n) * age) : 0;
+    const hgt = a * (spec.h - 22);
+    ctx.fillStyle = `hsl(${210 - n * 9},80%,62%)`;
+    ctx.fillRect(spec.x + (n - 1) * bw + 3, spec.y + spec.h - 16 - hgt, bw - 6, hgt);
+    ctx.fillStyle = "#8b93a7"; ctx.textAlign = "center"; ctx.font = "10px system-ui, sans-serif";
+    ctx.fillText(n, spec.x + (n - 0.5) * bw, spec.y + spec.h - 4);
+  }
+  ctx.textAlign = "left"; ctx.font = "12px system-ui, sans-serif";
+  // ses dalgası (gerçek zaman ölçeği, 20 ms)
+  if (wave) {
+    ctx.fillStyle = "#8b93a7"; ctx.fillText(t("wave"), wave.x, wave.y - 4);
+    ctx.strokeStyle = "#222b3d"; ctx.strokeRect(wave.x, wave.y, wave.w, wave.h);
+    const F = f1(), mid = wave.y + wave.h / 2;
+    let peak = 0; const vals = [];
+    for (let i = 0; i <= 400; i++) {
+      const tt = (i / 400) * 0.02;
+      let y = 0;
+      for (let n = 1; n <= NH; n++) if (amps[n]) y += amps[n] * Math.sin(n * Math.PI * 0.12) * Math.sin(2 * Math.PI * n * F * tt) * Math.exp(-decay(n) * age);
+      vals.push(y); peak = Math.max(peak, Math.abs(y));
+    }
+    const sc = peak > 1e-9 ? (wave.h / 2 - 8) / Math.max(peak, 0.05 * Math.exp(-age)) : 0;
+    ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 1.5; ctx.beginPath();
+    vals.forEach((y, i) => { const px = wave.x + (i / 400) * wave.w, py = mid - y * Math.min(sc, (wave.h / 2 - 8) / Math.max(peak, 1e-9)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    ctx.stroke();
+  }
+}
+function noteName(f) {
+  const m = 69 + 12 * Math.log2(f / 440), r = Math.round(m);
+  const cents = Math.round((m - r) * 100);
+  return { name: NOTE_NAMES[lang][((r % 12) + 12) % 12] + (Math.floor(r / 12) - 1), cents };
+}
+function updateNote() {
+  const F = f1(), nn = noteName(F);
+  $("#note").innerHTML = `${F.toFixed(1)} ${t("hz")}<small>${nn.name}${Math.abs(nn.cents) > 3 ? ` (${nn.cents > 0 ? "+" : ""}${nn.cents}¢)` : ""}</small>`;
+  $("#tenOut").textContent = T().toFixed(1) + " N";
+  $("#lenOut").textContent = (L() * 100).toFixed(1) + " cm";
+  $("#muOut").textContent = $("#mu").value + " g/m";
+  $("#slowOut").textContent = $("#slow").value + "×";
+  $("#probe").textContent = `${t("wavelen")}: ${Math.sqrt(T() / MU()).toFixed(0)} m/s`;
+  const midi = Math.round(69 + 12 * Math.log2(F / 440));
+  document.querySelectorAll("#keys button").forEach((b) => b.classList.toggle("on", +b.dataset.midi === midi && Math.abs(noteName(F).cents) < 5));
+}
+
+// =====================================================================
+// 5) ANA DÖNGÜ
+// =====================================================================
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  age += dt; visT += dt / parseFloat($("#slow").value);
+  draw();
+  requestAnimationFrame(frame);
+}
+
+// =====================================================================
+// 6) ETKİLEŞİM
+// =====================================================================
+const pt = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+canvas.addEventListener("pointerdown", (e) => {
+  const [sx, sy] = pt(e);
+  const { str } = layout();
+  if (sx < str.x0 || sx > str.x1) return;
+  canvas.setPointerCapture(e.pointerId);
+  const p = (sx - str.x0) / (str.x1 - str.x0);
+  drag = { p, h: Math.max(-1, Math.min(1, (str.y - sy) / (str.h * 0.85))), sy0: sy, moved: false };
+  if (Math.abs(drag.h) < 0.15) drag.h = 0.15;
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  const [sx, sy] = pt(e);
+  const { str } = layout();
+  drag.p = Math.min(0.97, Math.max(0.03, (sx - str.x0) / (str.x1 - str.x0)));
+  drag.h = Math.max(-1, Math.min(1, (str.y - sy) / (str.h * 0.85)));
+  if (Math.abs(sy - drag.sy0) > 6) drag.moved = true;
+});
+canvas.addEventListener("pointerup", () => {
+  if (!drag) return;
+  const h = drag.moved ? drag.h : 0.6;
+  pluckAt(drag.p, Math.abs(h) < 0.05 ? 0.05 * Math.sign(h || 1) : h);
+  drag = null; unmarkPreset();
+});
+canvas.addEventListener("pointercancel", () => (drag = null));
+
+// Klavye: istenen notanın frekansı için gerekli gerginlik  T = μ (2 L f)²
+for (const [semi, label] of KEYS) {
+  const b = document.createElement("button");
+  const midi = 60 + semi; b.dataset.midi = midi;
+  b.textContent = label.replace(/^[A-G]♯?/, (m) => NOTE_NAMES[lang][{ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[0]]]);
+  b.onclick = () => {
+    const f = 440 * Math.pow(2, (midi - 69) / 12);
+    let need = MU() * (2 * L() * f) ** 2;
+    if (need > 300 || need < 20) { // gerginlik sınır dışındaysa uzunluğu ayarla
+      $("#len").value = Math.min(1.2, Math.max(0.2, Math.sqrt(73 / MU()) / (2 * f)));
+      need = MU() * (2 * L() * f) ** 2;
+    }
+    $("#ten").value = Math.min(300, Math.max(20, need));
+    touchNode = null; updateNote(); pluckAt(lastPluck ?? 0.2, 0.6); unmarkPreset();
+  };
+  $("#keys").appendChild(b);
+}
+for (let n = 1; n <= 6; n++) {
+  const b = document.createElement("button");
+  b.textContent = n === 1 ? "1 (" + (lang === "tr" ? "temel" : "fund.") + ")" : String(n);
+  b.onclick = () => { touchNode = null; pureHarmonic(n); unmarkPreset(); };
+  $("#harm").appendChild(b);
+}
+const PRESETS = {
+  guitar: () => { set(71.6, 0.65, 3.5); touchNode = null; pluckAt(0.2, 0.6); },       // La (110 Hz), gitarın 5. teli
+  middle: () => { touchNode = null; pluckAt(0.5, 0.6); },
+  edge: () => { touchNode = null; pluckAt(0.06, 0.6); },
+  flag: () => { touchNode = 0.5; pluckAt(0.2, 0.6); },
+  octave: () => { touchNode = null; $("#len").value = (L() / 2 >= 0.2 ? L() / 2 : L() * 2).toFixed(3); updateNote(); pluckAt(0.2, 0.6); },
+  bass: () => { set(60.3, 0.86, 12);   // Mi (41,2 Hz), bas gitarın en kalın teli
+    touchNode = null; pluckAt(0.2, 0.7); },
+};
+function set(ten, len, mu) { $("#ten").value = ten; $("#len").value = len; $("#mu").value = mu; updateNote(); }
+function loadPreset(name) {
+  preset = name; PRESETS[name]();
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
+}
+function unmarkPreset() { preset = null; document.querySelectorAll("#presets button").forEach((b) => b.classList.remove("on")); }
+for (const key of Object.keys(PRESETS)) {
+  const b = document.createElement("button");
+  b.dataset.p = key; b.dataset.i18n = "p_" + key;
+  b.onclick = () => loadPreset(key);
+  $("#presets").appendChild(b);
+}
+for (const id of ["#ten", "#len", "#mu", "#slow"]) $(id).addEventListener("input", () => { updateNote(); unmarkPreset(); });
+for (const id of ["#ten", "#len", "#mu"]) $(id).addEventListener("change", () => pluckAt(lastPluck ?? 0.2, 0.5));
+$("#pluck").onclick = () => pluckAt(lastPluck ?? 0.2, 0.6);
+$("#mute").onclick = () => { soundOn = !soundOn; if (!soundOn && actx) for (const v of voices) try { v.o.stop(); } catch {} applyLang(); };
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); $("#pluck").click(); }
+});
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  $("#mute").textContent = soundOn ? t("sound_on") : t("sound_off");
+  $("#hint").textContent = t("hint");
+  document.querySelectorAll("#keys button").forEach((b, i) => (b.textContent = NOTE_NAMES[lang][KEYS[i][0] % 12] + (KEYS[i][0] >= 12 ? "5" : "4")));
+  $("#harm").firstChild.textContent = "1 (" + (lang === "tr" ? "temel" : "fund.") + ")";
+  document.title = t("title");
+  updateNote();
+}
+
+// =====================================================================
+// 7) PAYLAŞIM
+// =====================================================================
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  if (preset) q.set("p", preset);
+  q.set("T", $("#ten").value); q.set("L", $("#len").value); q.set("mu", $("#mu").value);
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+
+// =====================================================================
+// 8) BAŞLAT (ses, tarayıcı kuralı gereği ilk dokunuşta açılır)
+// =====================================================================
+window.addEventListener("resize", resize);
+resize();
+soundOn = false;                     // ilk yüklemede otomatik ses çalma
+loadPreset(PRESETS[url.get("p")] ? url.get("p") : "guitar");
+soundOn = true;
+for (const [k, id, lo, hi] of [["T", "#ten", 20, 300], ["L", "#len", 0.2, 1.2], ["mu", "#mu", 0.5, 20]]) {
+  const v = parseFloat(url.get(k)); if (Number.isFinite(v)) $(id).value = Math.max(lo, Math.min(hi, v));
+}
+applyLang();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

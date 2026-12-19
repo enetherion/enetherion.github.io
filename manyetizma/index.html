@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetism Lab</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #main { touch-action: none; cursor: crosshair; }
+  .hud {
+    position: absolute; top: 12px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted); pointer-events: none;
+    text-shadow: 0 1px 3px #000; font-variant-numeric: tabular-nums;
+  }
+  .panel {
+    width: 330px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .chips button { padding: 6px 10px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .ico { font-weight: 700; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .hud { flex-direction: column; gap: 3px; font-size: 12px; }
+    .hud > :last-child { opacity: .8; }
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 60vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Magnetism Lab: place magnets and current-carrying wires, see the magnetic field with compasses and field lines, and send charged particles spiralling. Free interactive simulation.">
+<meta property="og:description" content="Magnetism Lab: place magnets and current-carrying wires, see the magnetic field with compasses and field lines, and send charged particles spiralling. Free interactive simulation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="bg"></canvas>
+    <canvas id="main"></canvas>
+    <div class="hud">
+      <span id="probe"></span>
+      <span id="hint"></span>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="play" class="primary"></button>
+      <button id="clearParts" data-i18n="clear_parts"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="tools"></div>
+    <div class="chips" id="tools">
+      <button data-tool="magnet"><span class="ico" style="color:#ff6b6b">N</span><span class="ico" style="color:#5b9dff">S</span><span data-i18n="tool_magnet"></span></button>
+      <button data-tool="wout"><span class="ico" style="color:#ffb347">⊙</span><span data-i18n="tool_wout"></span></button>
+      <button data-tool="win"><span class="ico" style="color:#ffb347">⊗</span><span data-i18n="tool_win"></span></button>
+      <button data-tool="pplus"><span class="ico" style="color:#ffd36b">●</span><span data-i18n="tool_pplus"></span></button>
+      <button data-tool="pminus"><span class="ico" style="color:#7dd3fc">●</span><span data-i18n="tool_pminus"></span></button>
+      <button data-tool="erase" data-i18n="tool_erase"></button>
+    </div>
+    <label class="row">
+      <span data-i18n="strength"></span><output id="strOut"></output>
+      <input id="str" type="range" min="1" max="3" step="1" value="2">
+    </label>
+
+    <div class="section" data-i18n="show"></div>
+    <div class="chips" id="layers">
+      <button data-layer="lines" class="on" data-i18n="l_lines"></button>
+      <button data-layer="compass" class="on" data-i18n="l_compass"></button>
+      <button data-layer="map" class="on" data-i18n="l_map"></button>
+    </div>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <label class="row">
+      <span data-i18n="bz"></span><output id="bzOut"></output>
+      <input id="bz" type="range" min="-3" max="3" step="0.1" value="0">
+    </label>
+    <label class="row">
+      <span data-i18n="speed"></span><output id="speedOut"></output>
+      <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1">
+    </label>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations", title: "Magnetism Lab",
+    tagline: "Magnets, currents and the invisible field that links them.",
+    play: "Play", pause: "Pause", clear_parts: "Clear particles", share: "Share",
+    copied: "Link copied!", copy_manual: "Copy this link:",
+    tools: "Tools", tool_magnet: "Magnet", tool_wout: "Current out", tool_win: "Current in",
+    tool_pplus: "+ particle", tool_pminus: "− particle", tool_erase: "Eraser",
+    strength: "New magnet / current strength", show: "Show",
+    l_lines: "Field lines", l_compass: "Compasses", l_map: "Field strength",
+    experiments: "Experiments", settings: "Settings", speed: "Speed",
+    bz: "Field into/out of screen (for particles)",
+    p_bar: "Bar magnet", p_attract: "Opposite poles", p_repel: "Like poles", p_wire: "Current in a wire",
+    p_coil: "Electromagnet (coil)", p_cyclo: "Charged particles", p_earth: "Earth's field",
+    hint_magnet: "Tap: add magnet · Drag middle: move · Drag an end: rotate",
+    hint_wout: "Tap: wire with current toward you (⊙) · Drag to move",
+    hint_win: "Tap: wire with current away from you (⊗) · Drag to move",
+    hint_pplus: "Tap: drop + particle · Drag: throw", hint_pminus: "Tap: drop − particle · Drag: throw",
+    hint_erase: "Tap: remove magnets, wires and particles",
+    field: "Field", dir: "Direction", geo_n: "Geographic north", geo_s: "Geographic south",
+    about_h: "What am I looking at?",
+    about1: "Every magnet has a north (N) and a south (S) pole. Field lines leave the north pole and curve round into the south pole; each little compass needle turns to point along them (red end = north). Opposite poles pull, like poles push, and you can see why: between opposite poles the lines join up, between like poles they squeeze and turn away. Earth is a giant magnet too, and the pole near geographic north is in fact a magnetic south pole: that is why the red end of a compass points north.",
+    about2: "In 1820 Ørsted noticed that a wire carrying current deflects a compass. The field of a straight wire runs in circles around it (curl the fingers of your right hand, thumb along the current). Wind the wire into a coil and the circles add up into a strong, uniform field inside: an electromagnet. Motors, speakers, MRI scanners and scrapyard cranes are all built on this.",
+    about3: "A charge moving through a magnetic field feels a sideways push (the Lorentz force), so it does not speed up, it turns. In a field pointing into or out of the screen it runs in perfect circles: faster or lighter particles make bigger circles, and opposite charges circle the opposite way. Particle accelerators, old TV tubes and the northern lights all use this."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar", title: "Manyetizma Laboratuvarı",
+    tagline: "Mıknatıslar, akımlar ve onları birbirine bağlayan görünmez alan.",
+    play: "Oynat", pause: "Duraklat", clear_parts: "Parçacıkları sil", share: "Paylaş",
+    copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    tools: "Araçlar", tool_magnet: "Mıknatıs", tool_wout: "Akım dışarı", tool_win: "Akım içeri",
+    tool_pplus: "+ parçacık", tool_pminus: "− parçacık", tool_erase: "Silgi",
+    strength: "Yeni mıknatıs / akım gücü", show: "Göster",
+    l_lines: "Alan çizgileri", l_compass: "Pusulalar", l_map: "Alan şiddeti",
+    experiments: "Deneyler", settings: "Ayarlar", speed: "Hız",
+    bz: "Ekrana dik alan (parçacıklar için)",
+    p_bar: "Çubuk mıknatıs", p_attract: "Zıt kutuplar", p_repel: "Aynı kutuplar", p_wire: "Akım taşıyan tel",
+    p_coil: "Elektromıknatıs (bobin)", p_cyclo: "Yüklü parçacıklar", p_earth: "Dünya'nın alanı",
+    hint_magnet: "Dokun: mıknatıs ekle · Ortasından sürükle: taşı · Ucundan sürükle: döndür",
+    hint_wout: "Dokun: akımı sana doğru akan tel (⊙) · Sürükleyerek taşı",
+    hint_win: "Dokun: akımı senden uzağa akan tel (⊗) · Sürükleyerek taşı",
+    hint_pplus: "Dokun: + parçacık bırak · Sürükle: fırlat", hint_pminus: "Dokun: − parçacık bırak · Sürükle: fırlat",
+    hint_erase: "Dokun: mıknatıs, tel ve parçacık sil",
+    field: "Alan", dir: "Yön", geo_n: "Coğrafi kuzey", geo_s: "Coğrafi güney",
+    about_h: "Ne görüyorum?",
+    about1: "Her mıknatısın bir kuzey (N) ve bir güney (S) kutbu vardır. Alan çizgileri kuzey kutbundan çıkar ve kıvrılarak güney kutbuna girer; her küçük pusula iğnesi bu çizgilerin yönüne döner (kırmızı uç = kuzey). Zıt kutuplar çeker, aynı kutuplar iter. Nedenini görebilirsin: zıt kutupların arasında çizgiler birleşir, aynı kutupların arasında sıkışıp birbirinden kaçar. Dünya da dev bir mıknatıstır ve coğrafi kuzeye yakın olan kutbu aslında manyetik güney kutbudur. Pusulanın kırmızı ucunun kuzeyi göstermesinin nedeni budur.",
+    about2: "1820'de Ørsted, akım taşıyan bir telin yanındaki pusulanın saptığını fark etti. Düz bir telin alanı, telin etrafında çemberler çizer (sağ elinin başparmağı akım yönünde olacak şekilde parmaklarını kıvır). Teli bobin gibi sararsan bu çemberler toplanır ve içeride güçlü, düzgün bir alan oluşur: elektromıknatıs. Motorlar, hoparlörler, MR cihazları ve hurdalıklardaki vinçler bu ilkeyle çalışır.",
+    about3: "Manyetik alanda hareket eden bir yük, hareketine dik bir itme hisseder (Lorentz kuvveti). Bu yüzden hızlanmaz, döner. Ekrana dik bir alanda kusursuz çemberler çizer: daha hızlı ya da daha ağır parçacıklar daha büyük çember çizer, zıt yükler ise ters yönde döner. Parçacık hızlandırıcılar, eski tüplü televizyonlar ve kutup ışıkları bu etkiyi kullanır."
+  }
+};
+
+// =====================================================================
+// 2) SABİTLER ve DURUM
+// =====================================================================
+const MAG_L = 1.6, MAG_W = 0.42;   // mıknatıs boyu ve eni (dünya birimi)
+const POLE_IN = 0.14;              // kutup noktasının uçtan içeri uzaklığı
+const KW = 0.6;                    // tel alanı katsayısı: B = KW·I / r
+const WIRE_R = 0.13;               // tel çizim yarıçapı
+const MAX_OBJ = 16, MAX_PARTS = 30, TRAIL_MAX = 600, LAUNCH = 1.5;
+const COL = { n: "#ff5d5d", s: "#4f8cff", wire: "#ffb347", pplus: "#ffd36b", pminus: "#7dd3fc" };
+
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+let objs = [];       // {type:"mag", x, y, a, s, earth?} | {type:"wire", x, y, I}
+let parts = [];      // {x, y, vx, vy, q, trail}
+let tool = "magnet", preset = "bar", running = true;
+const layers = { lines: true, compass: true, map: true };
+let dirty = true, fieldLines = [];
+
+// =====================================================================
+// 3) FİZİK
+// =====================================================================
+// Mıknatıs: uçlarında zıt "manyetik yük" bulunan kutup modeli (dışarıdaki alan için doğru sonucu verir).
+function poles(m) {
+  const d = MAG_L / 2 - POLE_IN, c = Math.cos(m.a), s = Math.sin(m.a);
+  return [[m.x + d * c, m.y + d * s, m.s], [m.x - d * c, m.y - d * s, -m.s]];   // N (+), S (−)
+}
+// Düzlemdeki manyetik alan B = (Bx, By)
+function field(x, y) {
+  let bx = 0, by = 0;
+  for (const o of objs) {
+    if (o.type === "mag") {
+      for (const [px, py, q] of poles(o)) {
+        const dx = x - px, dy = y - py, r2 = dx * dx + dy * dy + 1e-4;
+        const inv = q / (r2 * Math.sqrt(r2));
+        bx += dx * inv; by += dy * inv;
+      }
+    } else {
+      // Düz tel (ekrana dik): alan çember şeklinde, B = KW·I / r.
+      // Ekranda y aşağı doğru; I > 0 akım bize doğru (⊙) -> çizgiler saat yönünün tersine.
+      const dx = x - o.x, dy = y - o.y, r2 = dx * dx + dy * dy + 1e-4;
+      const k = KW * o.I / r2;
+      bx += dy * k; by += -dx * k;
+    }
+  }
+  return [bx, by];
+}
+const insideMagnet = (m, x, y) => {
+  const c = Math.cos(m.a), s = Math.sin(m.a), dx = x - m.x, dy = y - m.y;
+  return Math.abs(dx * c + dy * s) < MAG_L / 2 && Math.abs(-dx * s + dy * c) < MAG_W / 2;
+};
+function blocked(x, y) {
+  for (const o of objs) {
+    if (o.type === "mag" ? insideMagnet(o, x, y) : Math.hypot(x - o.x, y - o.y) < WIRE_R * 0.9) return true;
+  }
+  return false;
+}
+function nearestSource(x, y) {
+  let d = Infinity;
+  for (const o of objs) {
+    if (o.type === "mag") for (const [px, py] of poles(o)) d = Math.min(d, Math.hypot(x - px, y - py));
+    else d = Math.min(d, Math.hypot(x - o.x, y - o.y));
+  }
+  return d;
+}
+
+// Alan çizgileri: eşit aralıklı akış çizgileri (Jobard-Lefer yöntemi, sadeleştirilmiş).
+// Yeni çizgi, başka çizgilere "dtest" mesafesinden fazla yaklaşınca durur.
+function traceLines(fast) {
+  const lines = [];
+  if (!objs.length) return lines;
+  const dsep = (fast ? 40 : 28) / U, dtest = dsep * 0.5;
+  const grid = new Map(), key = (x, y) => Math.floor(x / dsep) + "," + Math.floor(y / dsep);
+  const near = (x, y, id) => {
+    const gx = Math.floor(x / dsep), gy = Math.floor(y / dsep);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      const c = grid.get((gx + i) + "," + (gy + j));
+      if (!c) continue;
+      for (const p of c) if (p[2] !== id && (p[0] - x) ** 2 + (p[1] - y) ** 2 < dtest * dtest) return true;
+    }
+    return false;
+  };
+  const bx = W / 2 / U + 0.5, by = H / 2 / U + 0.5;
+  function half(x0, y0, dir, id) {
+    const pts = [];
+    let x = x0, y = y0, closed = false;
+    for (let n = 0; n < 1600; n++) {
+      const h = Math.max(0.01, Math.min(0.3 * dsep, 0.2 * nearestSource(x, y)));
+      let [ex, ey] = field(x, y); let m = Math.hypot(ex, ey);
+      if (m < 1e-6) break;
+      const mx = x + dir * ex / m * h / 2, my = y + dir * ey / m * h / 2;
+      [ex, ey] = field(mx, my); m = Math.hypot(ex, ey) || 1e-9;
+      x += dir * ex / m * h; y += dir * ey / m * h;
+      if (Math.abs(x) > bx || Math.abs(y) > by) break;
+      if (blocked(x, y)) { pts.push([x, y]); break; }
+      if (n > 15 && Math.hypot(x - x0, y - y0) < h * 1.2) { closed = true; break; }   // kapanan halka (tel)
+      if (near(x, y, id)) break;
+      pts.push([x, y]);
+    }
+    return { pts, closed };
+  }
+  function addLine(x0, y0) {
+    if (blocked(x0, y0) || near(x0, y0, -1)) return;
+    const id = lines.length;
+    const f = half(x0, y0, 1, id);
+    const b = f.closed ? { pts: [] } : half(x0, y0, -1, id);
+    const pts = [...b.pts.reverse(), [x0, y0], ...f.pts];
+    if (f.closed) pts.push([x0, y0]);
+    let len = 0;
+    for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (len < dsep * 1.5) return;
+    for (const p of pts) {
+      const k = key(p[0], p[1]);
+      if (!grid.has(k)) grid.set(k, []);
+      grid.get(k).push([p[0], p[1], id]);
+    }
+    lines.push({ pts, closed: f.closed });
+  }
+  // 1) Mıknatıs kuzey kutuplarının etrafından ve tellerin yanından tohumlar
+  for (const o of objs) {
+    if (o.type === "mag") {
+      const [n] = poles(o);
+      const k = fast ? 8 : 12 + 4 * o.s;
+      for (let i = 0; i < k; i++) {
+        const a = o.a + ((i + 0.5) / k - 0.5) * Math.PI * 1.9;
+        const r = POLE_IN + 0.12;
+        addLine(n[0] + r * Math.cos(a), n[1] + r * Math.sin(a));
+      }
+    } else {
+      for (let r = 0.35; r < 6; r += dsep * 1.05) addLine(o.x + r, o.y);
+    }
+  }
+  // 2) Boş kalan yerleri ızgara tohumlarıyla doldur
+  const step = dsep * 1.6;
+  for (let y = -by; y < by; y += step) for (let x = -bx; x < bx; x += step) addLine(x + step / 2, y + step / 2);
+  return lines;
+}
+
+// Parçacıklar sadece ekrana dik alanı (Bz) hisseder: F = q v × B -> hızın yönü döner, büyüklüğü değişmez.
+function bz() { return parseFloat($("#bz").value); }
+function advanceParticle(p, total) {
+  const B = bz();
+  let done = 0;
+  while (total - done > 1e-9) {
+    const h = Math.min(0.005, total - done);
+    const phi = p.q * B * h;                       // ekran koordinatında (y aşağı) saat yönünde dönüş, q·B > 0 için
+    const c = Math.cos(phi), s = Math.sin(phi);
+    const vx = p.vx * c - p.vy * s, vy = p.vx * s + p.vy * c;
+    p.x += (p.vx + vx) / 2 * h; p.y += (p.vy + vy) / 2 * h;
+    p.vx = vx; p.vy = vy;
+    done += h;
+  }
+}
+function predict(p0) {
+  const p = { ...p0 }, pts = [[p.x, p.y]];
+  for (let k = 0; k < 160; k++) {
+    advanceParticle(p, 0.03);
+    pts.push([p.x, p.y]);
+    if (Math.abs(p.x) > W / U || Math.abs(p.y) > H / U) break;
+  }
+  return pts;
+}
+
+// =====================================================================
+// 4) DENEYLER
+// =====================================================================
+const mag = (x, y, a, s = 2, extra = {}) => ({ type: "mag", x, y, a, s, ...extra });
+const wire = (x, y, I) => ({ type: "wire", x, y, I });
+const PRESETS = {
+  bar: () => { objs = [mag(0, 0, 0, 2)]; setBz(0); },
+  attract: () => { objs = [mag(-1.6, 0, 0, 2), mag(1.6, 0, 0, 2)]; setBz(0); },
+  repel: () => { objs = [mag(-1.6, 0, 0, 2), mag(1.6, 0, Math.PI, 2)]; setBz(0); },
+  wire: () => { objs = [wire(0, 0, 2)]; setBz(0); },
+  coil: () => {
+    // Bobinin kesiti: üst sırada akım bize doğru, alt sırada bizden uzağa -> içeride düzgün alan
+    objs = [];
+    for (let i = 0; i < 7; i++) { const x = -1.8 + i * 0.6; objs.push(wire(x, -0.8, 1), wire(x, 0.8, -1)); }
+    setBz(0);
+  },
+  cyclo: () => {
+    objs = []; setBz(1.5);
+    // Üç ortak merkezli çember: + yükler saat yönünde, − yük ters yönde döner; hızlı olan büyük çember çizer
+    parts.push(makePart(0, -1.2, 1.8, 0, 1), makePart(0, -0.6, 0.9, 0, 1), makePart(0, 1.6, 2.4, 0, -1));
+  },
+  earth: () => {
+    // Dünya'nın alanı: içindeki "mıknatısın" N kutbu güneyi gösterir, eksen ~11° eğik
+    objs = [mag(0, 0, Math.PI / 2 + 0.19, 3, { earth: true })];
+    setBz(0);
+  },
+};
+function makePart(x, y, vx, vy, q) { return { x, y, vx, vy, q, trail: [] }; }
+function loadPreset(name) {
+  preset = name; parts = [];
+  PRESETS[name]();
+  dirty = true;
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
+}
+function setBz(v) { $("#bz").value = v; bzShow(); }
+
+// =====================================================================
+// 5) ÇİZİM
+// =====================================================================
+const stage = $("#stage");
+const bg = $("#bg"), bctx = bg.getContext("2d");
+const canvas = $("#main"), ctx = canvas.getContext("2d");
+const mapCanvas = document.createElement("canvas"), mctx = mapCanvas.getContext("2d");
+let W = 0, H = 0, U = 100;
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  U = Math.min(W, H) / 8;
+  for (const [c, cx] of [[bg, bctx], [canvas, ctx]]) {
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  dirty = true;
+}
+const toScreen = (x, y) => [W / 2 + x * U, H / 2 + y * U];
+const toWorld = (sx, sy) => [(sx - W / 2) / U, (sy - H / 2) / U];
+
+function renderBackground(fast = false) {
+  bctx.fillStyle = "#05070d"; bctx.fillRect(0, 0, W, H);
+  // Alan şiddeti haritası (logaritmik parlaklık)
+  if (layers.map && objs.length) {
+    const cell = fast ? 6 : 3;
+    const gw = Math.ceil(W / cell), gh = Math.ceil(H / cell);
+    mapCanvas.width = gw; mapCanvas.height = gh;
+    const img = mctx.createImageData(gw, gh), d = img.data;
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+      const [x, y] = toWorld((i + 0.5) * cell, (j + 0.5) * cell);
+      const [ex, ey] = field(x, y);
+      const a = Math.max(0, Math.min(1, (Math.log10(Math.hypot(ex, ey) + 1e-9) + 1.6) / 2.4));
+      const o = (j * gw + i) * 4;
+      d[o] = 5 + 95 * a * a; d[o + 1] = 7 + 60 * a; d[o + 2] = 13 + 120 * a; d[o + 3] = 255;
+    }
+    mctx.putImageData(img, 0, 0);
+    bctx.imageSmoothingEnabled = true;
+    bctx.drawImage(mapCanvas, 0, 0, gw * cell, gh * cell);
+  }
+  // Ekrana dik alan işaretleri (⊙ dışarı / ⊗ içeri)
+  const B = bz();
+  if (Math.abs(B) > 0.05) {
+    bctx.strokeStyle = bctx.fillStyle = `rgba(160,190,255,${0.12 + 0.08 * Math.min(1, Math.abs(B) / 3)})`;
+    bctx.lineWidth = 1;
+    for (let y = 24; y < H; y += 48) for (let x = 24; x < W; x += 48) {
+      if (B > 0) { bctx.beginPath(); bctx.arc(x, y, 2, 0, 7); bctx.fill(); }
+      else { bctx.beginPath(); bctx.moveTo(x - 3, y - 3); bctx.lineTo(x + 3, y + 3); bctx.moveTo(x + 3, y - 3); bctx.lineTo(x - 3, y + 3); bctx.stroke(); }
+    }
+  }
+  // Alan çizgileri
+  fieldLines = layers.lines ? traceLines(fast) : [];
+  bctx.lineWidth = 1.3;
+  bctx.strokeStyle = "rgba(255,255,255,.55)"; bctx.fillStyle = "rgba(255,255,255,.7)";
+  for (const L of fieldLines) {
+    bctx.beginPath();
+    L.pts.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? bctx.lineTo(sx, sy) : bctx.moveTo(sx, sy); });
+    bctx.stroke();
+    if (L.pts.length > 8) {
+      const m = Math.floor(L.pts.length / 2);
+      const [ax, ay] = toScreen(...L.pts[m - 2]), [b2x, b2y] = toScreen(...L.pts[m + 2]);
+      const ang = Math.atan2(b2y - ay, b2x - ax);
+      const [cx, cy] = toScreen(...L.pts[m]);
+      bctx.beginPath();
+      bctx.moveTo(cx + 6 * Math.cos(ang), cy + 6 * Math.sin(ang));
+      bctx.lineTo(cx + 6 * Math.cos(ang + 2.5), cy + 6 * Math.sin(ang + 2.5));
+      bctx.lineTo(cx + 6 * Math.cos(ang - 2.5), cy + 6 * Math.sin(ang - 2.5));
+      bctx.fill();
+    }
+  }
+  // Pusula ızgarası: her iğne alan yönüne döner (kırmızı uç kuzeyi, yani alanın gösterdiği yönü işaret eder)
+  if (layers.compass && objs.length) {
+    const sp = fast ? 56 : 44, len = 13;
+    for (let sy = sp / 2; sy < H; sy += sp) for (let sx = sp / 2; sx < W; sx += sp) {
+      const [x, y] = toWorld(sx, sy);
+      if (blocked(x, y) || nearestSource(x, y) < 0.18) continue;
+      const [ex, ey] = field(x, y);
+      const m = Math.hypot(ex, ey);
+      if (m < 1e-5) continue;
+      const ux = ex / m, uy = ey / m;
+      const al = Math.max(0.25, Math.min(1, (Math.log10(m) + 1.8) / 1.6));
+      bctx.globalAlpha = al;
+      bctx.lineWidth = 3; bctx.lineCap = "round";
+      bctx.strokeStyle = COL.n;
+      bctx.beginPath(); bctx.moveTo(sx, sy); bctx.lineTo(sx + ux * len / 2, sy + uy * len / 2); bctx.stroke();
+      bctx.strokeStyle = "#e6e9ef";
+      bctx.beginPath(); bctx.moveTo(sx, sy); bctx.lineTo(sx - ux * len / 2, sy - uy * len / 2); bctx.stroke();
+    }
+    bctx.globalAlpha = 1; bctx.lineCap = "butt";
+  }
+  dirty = false;
+}
+
+function drawMagnet(m) {
+  const [sx, sy] = toScreen(m.x, m.y);
+  if (m.earth) {
+    const R = 1.55 * U;
+    const g = ctx.createRadialGradient(sx - R * 0.3, sy - R * 0.3, R * 0.1, sx, sy, R);
+    g.addColorStop(0, "#3d7fd6"); g.addColorStop(0.7, "#1f4f8f"); g.addColorStop(1, "#173a66");
+    ctx.globalAlpha = 0.92; ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = "rgba(120,200,255,.5)"; ctx.lineWidth = 1.5; ctx.stroke();
+    // Kıta lekeleri (sadece süs)
+    ctx.fillStyle = "rgba(90,170,110,.75)";
+    for (const [dx, dy, r] of [[-0.35, -0.5, 0.42], [0.45, -0.1, 0.35], [0.1, 0.55, 0.3], [-0.6, 0.3, 0.22]]) {
+      ctx.beginPath(); ctx.ellipse(sx + dx * R, sy + dy * R, r * R, r * R * 0.7, dx, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "#e6e9ef"; ctx.font = "600 13px system-ui, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("▲ " + t("geo_n"), sx, sy - R - 12);
+    ctx.fillText("▼ " + t("geo_s"), sx, sy + R + 22);
+    ctx.globalAlpha = 0.55;
+  }
+  ctx.save();
+  ctx.translate(sx, sy); ctx.rotate(m.a);
+  const hl = MAG_L / 2 * U, hw = MAG_W / 2 * U;
+  ctx.fillStyle = COL.n; ctx.fillRect(0, -hw, hl, 2 * hw);
+  ctx.fillStyle = COL.s; ctx.fillRect(-hl, -hw, hl, 2 * hw);
+  ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.5; ctx.strokeRect(-hl, -hw, 2 * hl, 2 * hw);
+  ctx.fillStyle = "#fff"; ctx.font = `700 ${Math.round(hw * 1.2)}px system-ui, sans-serif`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  for (const [x, txt] of [[hl * 0.6, "N"], [-hl * 0.6, "S"]]) {
+    ctx.save(); ctx.translate(x, 0); ctx.rotate(-m.a); ctx.fillText(txt, 0, 1); ctx.restore();
+  }
+  ctx.restore();
+  ctx.globalAlpha = 1;
+}
+function drawWire(w) {
+  const [sx, sy] = toScreen(w.x, w.y), r = WIRE_R * U + 2 * Math.abs(w.I);
+  ctx.fillStyle = "#2a1d0c"; ctx.strokeStyle = COL.wire; ctx.lineWidth = 2;
+  ctx.shadowColor = COL.wire; ctx.shadowBlur = 8 + 3 * Math.abs(w.I);
+  ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = ctx.strokeStyle = COL.wire;
+  if (w.I > 0) { ctx.beginPath(); ctx.arc(sx, sy, r * 0.28, 0, Math.PI * 2); ctx.fill(); }
+  else {
+    const k = r * 0.5; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(sx - k, sy - k); ctx.lineTo(sx + k, sy + k); ctx.moveTo(sx + k, sy - k); ctx.lineTo(sx - k, sy + k); ctx.stroke();
+  }
+}
+
+function draw() {
+  if (dirty) renderBackground(!!drag);
+  ctx.clearRect(0, 0, W, H);
+  for (const o of objs) o.type === "mag" ? drawMagnet(o) : drawWire(o);
+  ctx.lineWidth = 1.5;
+  for (const p of parts) {
+    if (p.trail.length < 2) continue;
+    ctx.strokeStyle = p.q > 0 ? COL.pplus : COL.pminus; ctx.globalAlpha = 0.6;
+    ctx.beginPath();
+    p.trail.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  for (const p of parts) {
+    const [sx, sy] = toScreen(p.x, p.y);
+    ctx.fillStyle = p.q > 0 ? COL.pplus : COL.pminus;
+    ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(sx, sy, 4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+  if (throwing) {
+    const col = throwing.q > 0 ? COL.pplus : COL.pminus;
+    if (throwing.path) {
+      ctx.setLineDash([5, 6]); ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.85;
+      ctx.beginPath();
+      throwing.path.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+      ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(throwing.sx, throwing.sy); ctx.lineTo(throwing.cx, throwing.cy); ctx.stroke();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(throwing.sx, throwing.sy, 4, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+// =====================================================================
+// 6) ANA DÖNGÜ
+// =====================================================================
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  if (running && dt > 0) {
+    const total = dt * parseFloat($("#speed").value);
+    for (const p of parts) {
+      advanceParticle(p, total);
+      if (Math.abs(p.x) > W / U * 2 || Math.abs(p.y) > H / U * 2) p.dead = true;
+      p.trail.push([p.x, p.y]); if (p.trail.length > TRAIL_MAX) p.trail.shift();
+    }
+    parts = parts.filter((p) => !p.dead);
+  }
+  if (throwing) throwing.path = predict(throwFromDrag());
+  draw();
+  requestAnimationFrame(frame);
+}
+
+// =====================================================================
+// 7) ETKİLEŞİM
+// =====================================================================
+let drag = null, throwing = null;
+const pt = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function objAt(sx, sy) {
+  const [x, y] = toWorld(sx, sy);
+  for (let i = objs.length - 1; i >= 0; i--) {
+    const o = objs[i];
+    if (o.type === "mag") {
+      const c = Math.cos(o.a), s = Math.sin(o.a), dx = x - o.x, dy = y - o.y;
+      const u = dx * c + dy * s, v = -dx * s + dy * c;
+      if (Math.abs(u) < MAG_L / 2 + 0.08 && Math.abs(v) < MAG_W / 2 + 0.1) return { o, rotate: Math.abs(u) > MAG_L * 0.28 };
+    } else if (Math.hypot(x - o.x, y - o.y) < WIRE_R + 0.15) return { o, rotate: false };
+  }
+  return null;
+}
+function throwFromDrag() {
+  const [x, y] = toWorld(throwing.sx, throwing.sy);
+  const moved = Math.hypot(throwing.cx - throwing.sx, throwing.cy - throwing.sy) > 6;
+  const vx = moved ? ((throwing.cx - throwing.sx) / U) * LAUNCH : 0;
+  const vy = moved ? ((throwing.cy - throwing.sy) / U) * LAUNCH : 0;
+  return makePart(x, y, vx, vy, throwing.q);
+}
+function showProbe(sx, sy) {
+  if (!objs.length) { $("#probe").textContent = ""; return; }
+  const [x, y] = toWorld(sx, sy);
+  const [ex, ey] = field(x, y);
+  const ang = ((Math.atan2(-ey, ex) * 180) / Math.PI + 360) % 360;   // matematiksel açı (yukarı pozitif)
+  $("#probe").textContent = `${t("field")}: ${Math.hypot(ex, ey).toFixed(2)} · ${t("dir")}: ${ang.toFixed(0)}°`;
+}
+function unmarkPreset() { preset = null; document.querySelectorAll("#presets button").forEach((b) => b.classList.remove("on")); }
+
+canvas.addEventListener("pointerdown", (e) => {
+  const [sx, sy] = pt(e);
+  const hit = objAt(sx, sy);
+  canvas.setPointerCapture(e.pointerId);
+  if (tool === "erase") {
+    if (hit) objs = objs.filter((o) => o !== hit.o);
+    parts = parts.filter((p) => { const [px, py] = toScreen(p.x, p.y); return Math.hypot(px - sx, py - sy) > 14; });
+    dirty = true; unmarkPreset(); return;
+  }
+  if (hit && !hit.o.earth) {
+    const [x, y] = toWorld(sx, sy);
+    drag = { o: hit.o, rotate: hit.rotate, ox: x - hit.o.x, oy: y - hit.o.y, a0: hit.o.a, m0: Math.atan2(y - hit.o.y, x - hit.o.x) };
+    canvas.style.cursor = "grabbing"; unmarkPreset(); return;
+  }
+  const s = parseInt($("#str").value, 10);
+  if (tool === "magnet" || tool === "wout" || tool === "win") {
+    if (objs.length >= MAX_OBJ) return;
+    const [x, y] = toWorld(sx, sy);
+    objs = objs.filter((o) => !o.earth);
+    objs.push(tool === "magnet" ? mag(x, y, 0, s) : wire(x, y, tool === "wout" ? s : -s));
+    dirty = true; unmarkPreset();
+  } else {
+    throwing = { sx, sy, cx: sx, cy: sy, q: tool === "pplus" ? 1 : -1, path: null };
+  }
+});
+canvas.addEventListener("pointermove", (e) => {
+  const [sx, sy] = pt(e);
+  showProbe(sx, sy);
+  if (drag) {
+    const [x, y] = toWorld(sx, sy);
+    if (drag.rotate) drag.o.a = drag.a0 + Math.atan2(y - drag.o.y, x - drag.o.x) - drag.m0;
+    else { drag.o.x = x - drag.ox; drag.o.y = y - drag.oy; }
+    dirty = true;
+  } else if (throwing) {
+    throwing.cx = sx; throwing.cy = sy;
+  } else {
+    const h = objAt(sx, sy);
+    canvas.style.cursor = h && tool !== "erase" && !h.o.earth ? (h.rotate ? "alias" : "grab") : "crosshair";
+  }
+});
+canvas.addEventListener("pointerup", () => {
+  if (throwing && parts.length < MAX_PARTS) parts.push(throwFromDrag());
+  if (drag) dirty = true;
+  throwing = null; drag = null; canvas.style.cursor = "crosshair";
+});
+canvas.addEventListener("pointercancel", () => { throwing = null; drag = null; });
+canvas.addEventListener("pointerleave", () => { if (!drag && !throwing) $("#probe").textContent = ""; });
+canvas.addEventListener("wheel", (e) => {
+  const [sx, sy] = pt(e);
+  const h = objAt(sx, sy);
+  if (!h || h.o.type !== "mag" || h.o.earth) return;
+  e.preventDefault();
+  h.o.a += Math.sign(e.deltaY) * Math.PI / 12; dirty = true; unmarkPreset();
+}, { passive: false });
+
+function setTool(tl) {
+  tool = tl;
+  document.querySelectorAll("#tools button").forEach((b) => b.classList.toggle("on", b.dataset.tool === tl));
+  $("#hint").textContent = t("hint_" + tl);
+}
+document.querySelectorAll("#tools button").forEach((b) => (b.onclick = () => setTool(b.dataset.tool)));
+document.querySelectorAll("#layers button").forEach((b) => (b.onclick = () => {
+  layers[b.dataset.layer] = !layers[b.dataset.layer];
+  b.classList.toggle("on", layers[b.dataset.layer]);
+  dirty = true;
+}));
+for (const key of Object.keys(PRESETS)) {
+  const b = document.createElement("button");
+  b.dataset.p = key; b.dataset.i18n = "p_" + key;
+  b.onclick = () => loadPreset(key);
+  $("#presets").appendChild(b);
+}
+const strShow = () => ($("#strOut").textContent = $("#str").value);
+$("#str").addEventListener("input", strShow);
+const bzShow = () => ($("#bzOut").textContent = (+$("#bz").value).toFixed(1) + (+$("#bz").value > 0 ? " ⊙" : +$("#bz").value < 0 ? " ⊗" : ""));
+$("#bz").addEventListener("input", () => { bzShow(); dirty = true; });
+const speedShow = () => ($("#speedOut").textContent = parseFloat($("#speed").value).toFixed(1) + "×");
+$("#speed").addEventListener("input", speedShow);
+$("#play").onclick = () => { running = !running; applyLang(); };
+$("#clearParts").onclick = () => (parts = []);
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); $("#play").click(); }
+});
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  $("#play").textContent = running ? t("pause") : t("play");
+  $("#hint").textContent = t("hint_" + tool);
+  document.title = t("title");
+}
+
+// =====================================================================
+// 8) PAYLAŞIM
+// =====================================================================
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+$("#share").onclick = async () => {
+  const r = (n) => +n.toFixed(2);
+  const q = new URLSearchParams();
+  q.set("o", objs.map((o) => o.type === "mag" ? ["m", r(o.x), r(o.y), r(o.a), o.s, o.earth ? 1 : 0].join(",") : ["w", r(o.x), r(o.y), o.I].join(",")).join(";"));
+  q.set("bz", $("#bz").value);
+  q.set("l", ["lines", "compass", "map"].map((k) => (layers[k] ? 1 : 0)).join(""));
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+function loadFromUrl() {
+  const l = url.get("l");
+  if (l && /^[01]{3}$/.test(l)) ["lines", "compass", "map"].forEach((k, i) => {
+    layers[k] = l[i] === "1";
+    document.querySelector(`[data-layer="${k}"]`).classList.toggle("on", layers[k]);
+  });
+  if (url.has("bz")) { const v = parseFloat(url.get("bz")); if (Number.isFinite(v)) setBz(Math.max(-3, Math.min(3, v))); }
+  if (!url.has("o")) return false;
+  objs = url.get("o").split(";").filter(Boolean).slice(0, MAX_OBJ).map((s) => {
+    const [k, ...n] = s.split(",");
+    const v = n.map(Number);
+    if (!v.every(Number.isFinite)) return null;
+    if (k === "m") return mag(v[0], v[1], v[2], Math.max(1, Math.min(3, Math.round(v[3]))), v[4] ? { earth: true } : {});
+    if (k === "w") return wire(v[0], v[1], Math.max(-3, Math.min(3, Math.round(v[2]))) || 1);
+    return null;
+  }).filter(Boolean);
+  preset = null;
+  return true;
+}
+
+// =====================================================================
+// 9) BAŞLAT
+// =====================================================================
+window.addEventListener("resize", resize);
+resize();
+strShow(); bzShow(); speedShow();
+setTool("magnet");
+if (!loadFromUrl()) loadPreset(PRESETS[url.get("p")] ? url.get("p") : "bar");
+applyLang();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

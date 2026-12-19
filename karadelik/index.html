@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Hole</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #121826;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #6ea8ff;
+    --border: #222b3d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app { display: flex; height: 100vh; }
+  .stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #main { touch-action: none; cursor: grab; }
+  .hud {
+    position: absolute; top: 12px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted); pointer-events: none;
+    text-shadow: 0 1px 3px #000; font-variant-numeric: tabular-nums;
+  }
+  .panel {
+    width: 330px; flex: none; background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 18px 28px; overflow-y: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .buttons, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: #1b2335; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .chips button { padding: 6px 10px; font-size: 13px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: 12px; font-size: 14px; }
+  .row output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .facts { font-size: 13px; line-height: 1.6; background: #0d1320; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+  .facts b { color: var(--accent); font-weight: 600; }
+  .about { font-size: 14px; line-height: 1.5; color: #c3c9d6; }
+  .about p { margin: 0 0 10px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0f17; padding: 10px 16px;
+    border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 800px) {
+    .hud { flex-direction: column; gap: 3px; font-size: 12px; }
+    .hud > :last-child { opacity: .8; }
+    .app { flex-direction: column; height: auto; }
+    .stage { height: 60vh; flex: none; }
+    .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
+  }
+  .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
+  .back:hover { color: var(--accent); }
+</style>
+<meta name="description" content="Black Hole: watch a black hole bend the light of the stars behind it into an Einstein ring, and shoot light rays past it to see which ones escape, orbit or fall in. Real general relativity, free interactive simulation.">
+<meta property="og:description" content="Black Hole: watch a black hole bend the light of the stars behind it into an Einstein ring, and shoot light rays past it to see which ones escape, orbit or fall in. Real general relativity, free interactive simulation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="main"></canvas>
+    <div class="hud">
+      <span id="probe"></span>
+      <span id="hint"></span>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <a class="back" href="../" data-i18n="back" onclick="this.href='../?lang='+document.documentElement.lang"></a>
+    <h1 data-i18n="title"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <div class="buttons">
+      <button id="play" class="primary"></button>
+      <button id="share" data-i18n="share"></button>
+      <button id="lang"></button>
+    </div>
+
+    <div class="section" data-i18n="view"></div>
+    <div class="chips" id="modes">
+      <button data-mode="lens" data-i18n="m_lens"></button>
+      <button data-mode="rays" data-i18n="m_rays"></button>
+    </div>
+
+    <div class="section" data-i18n="experiments"></div>
+    <div class="chips" id="presets"></div>
+
+    <div class="section" data-i18n="settings"></div>
+    <label class="row">
+      <span data-i18n="mass"></span><output id="massOut"></output>
+      <input id="mass" type="range" min="0" max="10" step="0.01" value="6.62">
+    </label>
+    <label class="row" id="sizeRow">
+      <span data-i18n="size"></span><output id="sizeOut"></output>
+      <input id="size" type="range" min="4" max="30" step="0.5" value="14">
+    </label>
+    <div class="facts" id="facts"></div>
+
+    <div class="section" data-i18n="about_h"></div>
+    <div class="about">
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n="about3"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================================
+// 1) METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← All simulations", title: "Black Hole",
+    tagline: "Gravity so strong it bends light, and even traps it.",
+    play: "Play", pause: "Pause", share: "Share", copied: "Link copied!", copy_manual: "Copy this link:",
+    view: "View", m_lens: "Telescope view", m_rays: "Light rays (side view)",
+    experiments: "Experiments", settings: "Settings",
+    p_ring: "Einstein ring", p_drift: "Passing in front of stars", p_rays: "Light ray fan", p_orbit: "Light orbiting the hole",
+    mass: "Mass", size: "How big it looks", sun: "Suns",
+    hint_lens: "Drag: move the black hole in front of the stars",
+    hint_rays: "Tap or drag on the left: shoot a light ray",
+    f_rs: "Event horizon radius", f_ph: "Light can orbit at", f_sh: "Shadow looks", f_like: "Like",
+    like0: "a star that collapsed", like1: "Sagittarius A*, at our galaxy's heart", like2: "M87*, the first black hole ever photographed", like_mid: "a mid-size black hole",
+    times: "× the horizon",
+    escaped: "escaped, bent by", captured: "fell in", b: "Aim (b)",
+    about_h: "What am I looking at?",
+    about1: "A black hole is mass squeezed so tightly that, inside a certain radius (the event horizon), nothing can get out, not even light. That radius depends only on the mass: about 3 km for every Sun's worth. Squeeze the Earth to the size of a peanut and it would become one.",
+    about2: "Gravity bends light. Light that passes close to the hole is bent so much that the stars behind it appear smeared into arcs, and when a star or galaxy sits exactly behind, its light arrives from all sides at once and forms a ring: an Einstein ring. Astronomers see these rings around galaxies and use them as natural telescopes.",
+    about3: "In the side view, rays come in from the left. Far away they barely bend; closer in they bend more; a ray aimed at about 2.6 horizon radii from the centre circles the hole on the 'photon sphere' before it escapes or falls in. Anything aimed closer falls in, which is why the black 'shadow' (as in the famous M87* and Sagittarius A* images) is about 2.6 times larger than the horizon itself. The paths here are computed from Einstein's equations, not drawn by hand."
+  },
+  tr: {
+    back: "← Tüm simülasyonlar", title: "Kara Delik",
+    tagline: "Işığı büken, hatta hapseden bir kütleçekimi.",
+    play: "Oynat", pause: "Duraklat", share: "Paylaş", copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
+    view: "Görünüm", m_lens: "Teleskop görünümü", m_rays: "Işık ışınları (yandan)",
+    experiments: "Deneyler", settings: "Ayarlar",
+    p_ring: "Einstein halkası", p_drift: "Yıldızların önünden geçiş", p_rays: "Işın yelpazesi", p_orbit: "Deliğin etrafında dönen ışık",
+    mass: "Kütle", size: "Ekrandaki büyüklük", sun: "Güneş",
+    hint_lens: "Sürükle: kara deliği yıldızların önünde gezdir",
+    hint_rays: "Solda dokun veya sürükle: ışık ışını gönder",
+    f_rs: "Olay ufku yarıçapı", f_ph: "Işığın dönebildiği yer", f_sh: "Gölgesi görünür", f_like: "Benzeri",
+    like0: "çöken bir yıldız", like1: "Samanyolu'nun merkezindeki Sagittarius A*", like2: "ilk fotoğrafı çekilen kara delik M87*", like_mid: "orta büyüklükte bir kara delik",
+    times: "× ufuk",
+    escaped: "kaçtı, bükülme", captured: "düştü", b: "Nişan (b)",
+    about_h: "Ne görüyorum?",
+    about1: "Kara delik, öyle sıkıştırılmış bir kütledir ki belli bir yarıçapın (olay ufkunun) içinden hiçbir şey, ışık bile dışarı çıkamaz. Bu yarıçap yalnızca kütleye bağlıdır: Güneş kütlesi başına yaklaşık 3 km. Dünya'yı bir fıstık büyüklüğüne sıkıştırsaydık o da kara delik olurdu.",
+    about2: "Kütleçekimi ışığı büker. Deliğin yakınından geçen ışık o kadar çok bükülür ki arkadaki yıldızlar yaylar hâlinde uzamış görünür. Bir yıldız ya da gökada tam arkada durduğunda ışığı her yandan aynı anda gelir ve bir halka oluşturur: Einstein halkası. Gökbilimciler bu halkaları gökadaların etrafında görür ve onları doğal teleskop olarak kullanır.",
+    about3: "Yandan görünümde ışınlar soldan gelir. Uzaktan geçenler zar zor bükülür, yaklaştıkça daha çok bükülür. Merkezden yaklaşık 2,6 ufuk yarıçapı uzağa nişan alan bir ışın, kaçmadan ya da düşmeden önce 'foton küresi' üzerinde deliğin etrafında tur atar. Daha yakına nişan alan her şey düşer. Bu yüzden siyah 'gölge' (ünlü M87* ve Sagittarius A* fotoğraflarındaki gibi), ufkun kendisinden yaklaşık 2,6 kat büyüktür. Buradaki yollar elle çizilmedi, Einstein'ın denklemlerinden hesaplandı."
+  }
+};
+
+// =====================================================================
+// 2) FİZİK: Schwarzschild uzay-zamanında ışık (G = c = 1, birim = M)
+// =====================================================================
+// Işık yolu denklemi: u = 1/r için  d²u/dφ² = 3u² − u.
+// Olay ufku r = 2, foton küresi r = 3, kritik nişan b_c = 3√3 ≈ 5,196.
+const BC = 3 * Math.sqrt(3);
+const RK_H = 0.004;
+function deriv(u, w) { return [w, 3 * u * u - u]; }
+// Uzaktan b nişanıyla gelen ışını izler. Dönüş: {pts:[[x,y]...] (deliğe göre), captured, defl}
+function traceRay(b, wantPts, rStart = 40) {
+  let u = 1 / rStart, phi = Math.asin(Math.min(1, b / rStart));   // başlangıç: deliğe uzaklık rStart
+  let w2 = 1 / (b * b) - u * u * (1 - 2 * u);
+  let w = Math.sqrt(Math.max(0, w2));                               // yaklaşırken u artar
+  const pts = wantPts ? [] : null;
+  const phi0 = phi;
+  let captured = false;
+  for (let n = 0; n < 200000; n++) {
+    if (wantPts && n % 3 === 0) { const r = 1 / u; pts.push([-r * Math.cos(phi), r * Math.sin(phi)]); }
+    // RK4, adım: ufka yakınken küçülür
+    const h = RK_H * (u > 0.25 ? 0.5 : 1) * (u < 0.02 ? 6 : 1);
+    const [a1, b1] = deriv(u, w);
+    const [a2, b2] = deriv(u + a1 * h / 2, w + b1 * h / 2);
+    const [a3, b3] = deriv(u + a2 * h / 2, w + b2 * h / 2);
+    const [a4, b4] = deriv(u + a3 * h, w + b3 * h);
+    u += h * (a1 + 2 * a2 + 2 * a3 + a4) / 6;
+    w += h * (b1 + 2 * b2 + 2 * b3 + b4) / 6;
+    phi += h;
+    if (u >= 0.5) { captured = true; u = 0.5; break; }      // ufka ulaştı
+    if (u <= 1 / rStart && w < 0) { phi += (1 / rStart - u) / w; break; }   // yeniden uzaklaştı (taşan adımı geri al)
+    if (phi - phi0 > 40) { captured = true; break; }
+  }
+  if (wantPts) { const r = 1 / u; pts.push([-r * Math.cos(phi), r * Math.sin(phi)]); }
+  // Toplam bükülme: düz çizgi rStart'tan rStart'a (π − 2φ0) süpürür; fazlası bükülmedir.
+  // rStart'ın dışında kalan zayıf alan kısmı için küçük düzeltme: ≈ 4/rStart
+  return { pts, captured, defl: captured ? NaN : (phi - phi0) - (Math.PI - 2 * phi0) + 4 / rStart };
+}
+// Bükülme tablosu: b ∈ (b_c, 400]; uzak ışınlar için zayıf alan formülüne (4/b) yaklaşır
+const TB = [], TA = [];
+(function buildTable() {
+  for (let i = 0; i <= 600; i++) {
+    const s = i / 600;
+    const b = BC + 1e-4 + (400 - BC) * s ** 3;
+    TB.push(b);
+    TA.push(b > 60 ? 4 / b + 15 * Math.PI / (4 * b * b) : traceRay(b, false, 4000).defl);
+  }
+})();
+function deflection(b) {
+  if (b <= BC) return NaN;
+  if (b >= 400) return 4 / b;
+  let lo = 0, hi = TB.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (TB[m] < b) lo = m; else hi = m; }
+  const f = (b - TB[lo]) / (TB[hi] - TB[lo]);
+  return TA[lo] + f * (TA[hi] - TA[lo]);
+}
+
+// =====================================================================
+// 3) DURUM
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const url = new URLSearchParams(location.search);
+let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+
+let mode = "lens", preset = "ring", running = true;
+let hole = { x: 0, y: 0 };          // kara deliğin yeri (ekran merkezine göre piksel)
+let drift = 0;                      // geçiş deneyinde hız (px/s)
+let rays = [];                      // yandan görünüm ışınları {b, pts, captured, defl, prog}
+let dirty = true;
+
+// =====================================================================
+// 4) GÖKYÜZÜ DOKUSU (arkadaki yıldızlar ve gökadalar)
+// =====================================================================
+const SKY = 1024;
+const skyCanvas = document.createElement("canvas");
+skyCanvas.width = skyCanvas.height = SKY;
+let skyData = null;
+function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function buildSky() {
+  const c = skyCanvas.getContext("2d");
+  c.fillStyle = "#03040a"; c.fillRect(0, 0, SKY, SKY);
+  const r = rng(7);
+  // Hafif bulutsular (dokunun kenarları birleşsin diye 3x3 kopya)
+  for (let i = 0; i < 14; i++) {
+    const x = r() * SKY, y = r() * SKY, rad = 60 + r() * 160;
+    const hue = [210, 260, 320, 190, 30][i % 5];
+    for (const ox of [-SKY, 0, SKY]) for (const oy of [-SKY, 0, SKY]) {
+      const g = c.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad);
+      g.addColorStop(0, `hsla(${hue},70%,45%,0.16)`); g.addColorStop(1, `hsla(${hue},70%,45%,0)`);
+      c.fillStyle = g; c.fillRect(x + ox - rad, y + oy - rad, rad * 2, rad * 2);
+    }
+  }
+  // Yıldızlar
+  for (let i = 0; i < 2600; i++) {
+    const x = r() * SKY, y = r() * SKY, m = r() ** 6;
+    const hue = r() < 0.5 ? 210 + r() * 30 : 30 + r() * 30;
+    c.fillStyle = `hsl(${hue},${40 + 40 * r()}%,${70 + 30 * m}%)`;
+    c.globalAlpha = 0.35 + 0.65 * r();
+    const s = 0.7 + m * 2.6;
+    c.beginPath(); c.arc(x, y, s, 0, Math.PI * 2); c.fill();
+  }
+  c.globalAlpha = 1;
+  // Birkaç parlak gökada (Einstein halkası için tam arkaya bir tane)
+  const galaxy = (x, y, R, ang, hue) => {
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(1, 0.45);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, R);
+    g.addColorStop(0, `hsla(${hue},90%,92%,1)`); g.addColorStop(0.25, `hsla(${hue},80%,70%,0.8)`); g.addColorStop(1, `hsla(${hue},80%,50%,0)`);
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.fill(); c.restore();
+  };
+  galaxy(SKY / 2, SKY / 2, 26, 0.5, 40);
+  galaxy(SKY * 0.18, SKY * 0.3, 34, -0.4, 210);
+  galaxy(SKY * 0.78, SKY * 0.72, 30, 1.1, 280);
+  galaxy(SKY * 0.7, SKY * 0.2, 18, 0.2, 190);
+  skyData = c.getImageData(0, 0, SKY, SKY).data;
+}
+
+// =====================================================================
+// 5) ÇİZİM
+// =====================================================================
+const stage = $("#stage");
+const canvas = $("#main"), ctx = canvas.getContext("2d");
+const off = document.createElement("canvas"), octx = off.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function resize() {
+  DPR = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  dirty = true;
+  if (mode === "rays") rebuildRays();
+}
+const scale = () => parseFloat($("#size").value);   // 1 M kaç piksel (teleskop görünümünde)
+
+// Teleskop görünümü: her piksel için ışının ne kadar büküldüğünü bulup gökyüzünden o noktayı okur.
+// İnce mercek denklemi: β = θ − K·α(b)  (K: kaynağın uzaklığına bağlı katsayı, piksel)
+function renderLens() {
+  const step = W * H > 500000 ? 3 : 2;
+  const gw = Math.ceil(W / step), gh = Math.ceil(H / step);
+  if (off.width !== gw || off.height !== gh) { off.width = gw; off.height = gh; }
+  const img = octx.createImageData(gw, gh), d = img.data;
+  const S = scale(), K = 22 * S;
+  const cx = W / 2 + hole.x, cy = H / 2 + hole.y;
+  for (let j = 0; j < gh; j++) {
+    for (let i = 0; i < gw; i++) {
+      const px = i * step + step / 2, py = j * step + step / 2;
+      const dx = px - cx, dy = py - cy, rho = Math.hypot(dx, dy) || 1e-6;
+      const b = rho / S;
+      const o = (j * gw + i) * 4;
+      if (b <= BC) { d[o] = d[o + 1] = d[o + 2] = 0; d[o + 3] = 255; continue; }
+      const a = deflection(b);
+      const k = 1 - (K * a) / rho;
+      // Kaynak noktası (ekran pikseli) -> gökyüzü dokusu; ekran merkezi dokunun merkezine denk gelir
+      const sx = ((Math.round(cx + dx * k - W / 2 + SKY / 2) % SKY) + SKY) % SKY;
+      const sy = ((Math.round(cy + dy * k - H / 2 + SKY / 2) % SKY) + SKY) % SKY;
+      const q = (sy * SKY + sx) * 4;
+      // Foton halkasına yakın ışınlar: çok tur atar, parlak ince bir halka gibi görünür
+      const glow = Math.max(0, 1 - (b - BC) / 0.35) * 200;
+      d[o] = Math.min(255, skyData[q] + glow); d[o + 1] = Math.min(255, skyData[q + 1] + glow * 0.8); d[o + 2] = Math.min(255, skyData[q + 2] + glow * 0.6); d[o + 3] = 255;
+    }
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(off, 0, 0, gw * step, gh * step);
+}
+
+// Yandan görünüm ölçeği: ekrana ±~24 M sığar
+const RS = () => Math.min(W, H) / 48;
+const toScreenR = (x, y) => [W / 2 + x * RS(), H / 2 - y * RS()];
+function rebuildRays(list) {
+  const bs = list ?? (preset === "orbit" ? [BC + 0.0006, BC + 0.003, BC + 0.02, BC - 0.003] : [-14, -10, -7.5, -6, -5.4, -5, -3, 0, 2.5, 4.8, 5.25, 5.6, 6.5, 8, 11, 15]);
+  rays = bs.map((b) => makeRay(b));
+}
+function makeRay(b) {
+  const ab = Math.max(0.01, Math.abs(b));
+  const r = traceRay(ab, true, 40);
+  const pts = r.pts.map(([x, y]) => [x, b < 0 ? -y : y]);
+  return { b, pts, captured: r.captured, defl: r.defl, prog: 0 };
+}
+function rayColor(ry) {
+  if (ry.captured) return "rgba(255,110,80,";
+  const a = Math.min(1, Math.abs(ry.defl) / Math.PI);
+  return `hsla(${200 - 150 * a},90%,65%,`;   // az bükülen mavi, çok bükülen sarı
+}
+function renderRays(dt) {
+  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
+  const k = RS(), [cx, cy] = toScreenR(0, 0);
+  // ızgara: uzay-zamanın "çukuru" hissi için hafif halkalar
+  ctx.strokeStyle = "rgba(110,168,255,.07)"; ctx.lineWidth = 1;
+  for (let r = 4; r < 40; r += 4) { ctx.beginPath(); ctx.arc(cx, cy, r * k, 0, Math.PI * 2); ctx.stroke(); }
+  // foton küresi ve gölge sınırı
+  ctx.setLineDash([4, 5]);
+  ctx.strokeStyle = "rgba(255,210,120,.6)"; ctx.beginPath(); ctx.arc(cx, cy, 3 * k, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = "rgba(200,200,220,.35)"; ctx.beginPath(); ctx.arc(cx, cy, BC * k, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+  // olay ufku
+  const g = ctx.createRadialGradient(cx, cy, 2 * k * 0.9, cx, cy, 2 * k * 1.6);
+  g.addColorStop(0, "rgba(255,140,60,.35)"); g.addColorStop(1, "rgba(255,140,60,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 2 * k * 1.6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(cx, cy, 2 * k, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.stroke();
+  ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,210,120,.85)";
+  ctx.fillText(lang === "tr" ? "foton küresi" : "photon sphere", cx + 3 * k * 0.72 + 4, cy - 3 * k * 0.72);
+  ctx.fillStyle = "rgba(255,255,255,.6)";
+  ctx.fillText(lang === "tr" ? "olay ufku" : "event horizon", cx + 2 * k * 0.3, cy + 2 * k + 14);
+  // ışınlar: baştan sona doğru akarak çizilir
+  for (const ry of rays) {
+    if (running) ry.prog = Math.min(ry.pts.length, ry.prog + dt * 1100 * parseFloat($("#speedR")?.value || 1));
+    const n = Math.floor(ry.prog);
+    if (n < 2) continue;
+    const col = rayColor(ry);
+    ctx.strokeStyle = col + "0.85)"; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) { const [sx, sy] = toScreenR(...ry.pts[i]); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); }
+    ctx.stroke();
+    if (n < ry.pts.length) {
+      const [sx, sy] = toScreenR(...ry.pts[n - 1]);
+      ctx.fillStyle = col + "1)"; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    }
+  }
+}
+
+function updateFacts() {
+  const m = Math.pow(10, parseFloat($("#mass").value));   // Güneş kütlesi
+  const rs = 2.953 * m;                                     // km
+  const fmt = (km) => km < 1e4 ? km.toLocaleString(lang, { maximumFractionDigits: 1 }) + " km"
+    : km < 1.5e8 ? Math.round(km).toLocaleString(lang) + " km"
+    : (km / 1.496e8).toLocaleString(lang, { maximumFractionDigits: 1 }) + (lang === "tr" ? " AB (Dünya–Güneş uzaklığı)" : " AU (Earth–Sun distances)");
+  const like = m < 100 ? t("like0") : Math.abs(Math.log10(m) - Math.log10(4.3e6)) < 0.5 ? t("like1") : Math.abs(Math.log10(m) - Math.log10(6.5e9)) < 0.5 ? t("like2") : t("like_mid");
+  $("#massOut").textContent = (m < 1e4 ? m.toLocaleString(lang, { maximumFractionDigits: 1 }) : m.toExponential(1).replace("e+", "×10^")) + " " + t("sun");
+  $("#facts").innerHTML =
+    `${t("f_rs")}: <b>${fmt(rs)}</b><br>${t("f_ph")}: <b>${fmt(rs * 1.5)}</b><br>${t("f_sh")}: <b>${fmt(rs * BC / 2)}</b> (≈2,6 ${t("times")})<br>${t("f_like")}: <b>${like}</b>`;
+  $("#sizeOut").textContent = $("#size").value;
+}
+
+// =====================================================================
+// 6) ANA DÖNGÜ
+// =====================================================================
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  if (mode === "lens") {
+    if (running && drift) { hole.x += drift * dt; if (hole.x > W / 2 + 120) hole.x = -W / 2 - 120; dirty = true; }
+    if (dirty) { renderLens(); dirty = false; }
+  } else {
+    renderRays(dt);
+  }
+  requestAnimationFrame(frame);
+}
+
+// =====================================================================
+// 7) ETKİLEŞİM
+// =====================================================================
+let drag = null;
+const pt = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function shootAt(sx, sy) {
+  const k = RS(), b = -(sy - H / 2) / k;
+  const ry = makeRay(b);
+  rays.push(ry); if (rays.length > 40) rays.shift();
+  $("#probe").textContent = `${t("b")}: ${(Math.abs(b) / 2).toFixed(2)} ${t("times")} → ` + (ry.captured ? t("captured") : `${t("escaped")} ${(ry.defl * 180 / Math.PI).toFixed(1)}°`);
+}
+canvas.addEventListener("pointerdown", (e) => {
+  const [sx, sy] = pt(e);
+  canvas.setPointerCapture(e.pointerId);
+  if (mode === "lens") { drag = { sx, sy, hx: hole.x, hy: hole.y }; canvas.style.cursor = "grabbing"; drift = 0; }
+  else { drag = { lastY: sy }; shootAt(sx, sy); }
+});
+canvas.addEventListener("pointermove", (e) => {
+  const [sx, sy] = pt(e);
+  if (mode === "lens") {
+    if (drag) { hole.x = drag.hx + sx - drag.sx; hole.y = drag.hy + sy - drag.sy; dirty = true; }
+    const b = Math.hypot(sx - W / 2 - hole.x, sy - H / 2 - hole.y) / scale();
+    $("#probe").textContent = b <= BC ? t("captured") : `${t("b")}: ${(b / 2).toFixed(1)} ${t("times")} · ${(deflection(b) * 180 / Math.PI).toFixed(1)}°`;
+  } else if (drag && Math.abs(sy - drag.lastY) > 10) { drag.lastY = sy; shootAt(sx, sy); }
+});
+canvas.addEventListener("pointerup", () => { drag = null; canvas.style.cursor = mode === "lens" ? "grab" : "crosshair"; });
+canvas.addEventListener("pointercancel", () => (drag = null));
+
+const PRESETS = {
+  ring: () => { setMode("lens"); hole = { x: 0, y: 0 }; drift = 0; setSize(14); },
+  drift: () => { setMode("lens"); hole = { x: -W / 2 - 60, y: -H * 0.08 }; drift = 45; setSize(10); },
+  rays: () => { setMode("rays"); rebuildRays(); },
+  orbit: () => { setMode("rays"); rebuildRays(); },
+};
+function loadPreset(name) {
+  preset = name;
+  PRESETS[name]();
+  dirty = true;
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
+}
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
+  $("#sizeRow").style.display = m === "lens" ? "" : "none";
+  canvas.style.cursor = m === "lens" ? "grab" : "crosshair";
+  $("#hint").textContent = t("hint_" + m);
+  $("#probe").textContent = "";
+  if (m === "rays" && !rays.length) rebuildRays();
+  dirty = true;
+}
+function setSize(v) { $("#size").value = v; updateFacts(); dirty = true; }
+document.querySelectorAll("#modes button").forEach((b) => (b.onclick = () => {
+  preset = null; document.querySelectorAll("#presets button").forEach((x) => x.classList.remove("on"));
+  if (b.dataset.mode === "rays") { preset = "rays"; rebuildRays(); preset = null; }
+  setMode(b.dataset.mode);
+}));
+for (const key of Object.keys(PRESETS)) {
+  const b = document.createElement("button");
+  b.dataset.p = key; b.dataset.i18n = "p_" + key;
+  b.onclick = () => loadPreset(key);
+  $("#presets").appendChild(b);
+}
+$("#mass").addEventListener("input", updateFacts);
+$("#size").addEventListener("input", () => { updateFacts(); dirty = true; });
+$("#play").onclick = () => { running = !running; applyLang(); };
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); $("#play").click(); }
+});
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  $("#play").textContent = running ? t("pause") : t("play");
+  $("#hint").textContent = t("hint_" + mode);
+  document.title = t("title");
+  updateFacts();
+}
+
+// =====================================================================
+// 8) PAYLAŞIM
+// =====================================================================
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+$("#share").onclick = async () => {
+  const q = new URLSearchParams();
+  if (preset) q.set("p", preset); else q.set("m", mode);
+  q.set("mass", $("#mass").value); q.set("s", $("#size").value);
+  if (mode === "lens") q.set("h", Math.round(hole.x) + "," + Math.round(hole.y));
+  q.set("lang", lang);
+  const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
+  try { await navigator.clipboard.writeText(link); toast(t("copied")); }
+  catch { prompt(t("copy_manual"), link); }
+};
+
+// =====================================================================
+// 9) BAŞLAT
+// =====================================================================
+buildSky();
+window.addEventListener("resize", resize);
+resize();
+const um = parseFloat(url.get("mass")); if (Number.isFinite(um)) $("#mass").value = Math.max(0, Math.min(10, um));
+loadPreset(PRESETS[url.get("p")] ? url.get("p") : "ring");
+if (!url.get("p") && url.get("m") === "rays") setMode("rays");
+const us = parseFloat(url.get("s")); if (Number.isFinite(us)) setSize(Math.max(4, Math.min(30, us)));
+const uh = (url.get("h") || "").split(",").map(Number); if (uh.length === 2 && uh.every(Number.isFinite)) { hole = { x: uh[0], y: uh[1] }; drift = 0; }
+applyLang();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
