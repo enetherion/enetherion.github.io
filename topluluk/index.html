@@ -10,6 +10,7 @@
 <style>
   :root { --bg:#05070d; --panel:#111726; --panel2:#161e30; --text:#e6e9ef; --muted:#8b93a7; --accent:#6ea8ff; --border:#222b3d; --red:#ff6b7a; --green:#5fd39a; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
   a { color: var(--accent); }
   button { font: inherit; background:#1b2335; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:7px 13px; cursor:pointer; }
@@ -301,6 +302,9 @@ function openProfile(edit) {
     const word = lang === "tr" ? "SİL" : "DELETE";
     if ((prompt(t("delete_acc_q")) || "").trim().toLocaleUpperCase(lang) !== word) return;
     del.disabled = true;
+    // Önce görselleri sil (depolama API'si), sonra hesabı
+    const { data: files } = await sb.storage.from("snapshots").list(session.user.id, { limit: 1000 });
+    if (files && files.length) await sb.storage.from("snapshots").remove(files.map((f) => `${session.user.id}/${f.name}`));
     const { error } = await sb.rpc("delete_me");
     del.disabled = false;
     if (error) { $("#pErr").textContent = t("error"); $("#pErr").hidden = false; return; }
@@ -483,7 +487,7 @@ function composer() {
 // =====================================================================
 // AKIŞ
 // =====================================================================
-const SEL = "id,user_id,body,sim,sim_url,image_path,like_count,comment_count,hidden,created_at,profiles(username,display_name,avatar)";
+const SEL = "id,user_id,body,sim,sim_url,image_path,like_count,comment_count,hidden,created_at,profiles!posts_user_id_fkey(username,display_name,avatar)";
 let feedTab = "explore";
 async function renderFeed() {
   const M = $("#main"); M.replaceChildren(composer());
@@ -539,7 +543,7 @@ async function renderPost(id) {
   const list = el("div"); box.append(list);
   async function load() {
     list.replaceChildren();
-    const { data } = await sb.from("comments").select("id,user_id,body,created_at,hidden,profiles(username,display_name,avatar)").eq("post_id", id).order("created_at").limit(200);
+    const { data } = await sb.from("comments").select("id,user_id,body,created_at,hidden,profiles!comments_user_id_fkey(username,display_name,avatar)").eq("post_id", id).order("created_at").limit(200);
     if (!data || !data.length) list.append(el("div", "muted small", t("nothing")));
     for (const c of data || []) {
       const d = el("div", "comment"); const r = el("div", "row");
@@ -646,7 +650,7 @@ renderHeader();
 if (!configured) route();
 else {
   const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-  sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "pkce" } });
+  sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" } });
   const { data } = await sb.auth.getSession();
   session = data.session;
   await loadMe();

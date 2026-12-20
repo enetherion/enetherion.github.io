@@ -251,13 +251,13 @@ create policy snapshots_delete on storage.objects for delete to authenticated
 
 -- ---------------------------------------------------------------------
 -- HESABI SİL: kullanıcı kendi hesabını ve tüm verisini kalıcı olarak siler
--- (profil, gönderi, yorum, beğeni, takip zincirleme silinir; görseller de)
+-- (profil, gönderi, yorum, beğeni, takip zincirleme silinir; görselleri istemci
+--  depolama API'siyle önceden siler, çünkü Supabase depolama tablosundan SQL ile silmeye izin vermez)
 -- ---------------------------------------------------------------------
 create or replace function public.delete_me() returns void
 language plpgsql security definer set search_path = public, auth as $$
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
-  delete from storage.objects where bucket_id = 'snapshots' and (storage.foldername(name))[1] = auth.uid()::text;
   delete from auth.users where id = auth.uid();
 end $$;
 revoke all on function public.delete_me() from public, anon;
