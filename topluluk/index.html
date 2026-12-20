@@ -200,7 +200,7 @@ const I18N = {
     n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
     a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
     a_del_user_q: "Permanently delete @{u}'s account and everything they posted? Type DELETE to confirm.", a_done: "Done.",
-    a_reports: "Reports", a_bans: "Banned users", a_none: "No open reports.", a_dismiss: "Dismiss", a_open: "Open", a_by: "reported by", a_banned: "banned", a_hidden: "hidden", reserved: "This name is reserved.", error: "Something went wrong. Please try again.",
+    a_reports: "Reports", a_bans: "Banned users", a_none: "No open reports.", a_dismiss: "Dismiss", a_open: "Open", a_by: "reported by", a_banned: "banned", a_hidden: "hidden", reserved: "This name is reserved.", religious: "Religious names can't be used as a username or display name.", error: "Something went wrong. Please try again.",
     setup_t: "The community is almost ready", setup_b: "The database connection has not been configured yet.",
     note: "Be kind and curious. Posts are public. Do not share personal information such as your address, school or phone number. Members must be 13 or older.",
     ago_m: "min", ago_h: "h", ago_d: "d", now: "now",
@@ -237,7 +237,7 @@ const I18N = {
     n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
     a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
     a_del_user_q: "@{u} hesabı ve paylaştığı her şey kalıcı olarak silinsin mi? Onaylamak için SİL yaz.", a_done: "Tamam.",
-    a_reports: "Şikâyetler", a_bans: "Engellenen kullanıcılar", a_none: "Açık şikâyet yok.", a_dismiss: "Yoksay", a_open: "Aç", a_by: "şikâyet eden", a_banned: "engelli", a_hidden: "gizli", reserved: "Bu ad ayrılmıştır.", error: "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    a_reports: "Şikâyetler", a_bans: "Engellenen kullanıcılar", a_none: "Açık şikâyet yok.", a_dismiss: "Yoksay", a_open: "Aç", a_by: "şikâyet eden", a_banned: "engelli", a_hidden: "gizli", reserved: "Bu ad ayrılmıştır.", religious: "Dinî adlar kullanıcı adı ya da görünen ad olarak kullanılamaz.", error: "Bir şeyler ters gitti. Lütfen tekrar dene.",
     setup_t: "Topluluk neredeyse hazır", setup_b: "Veritabanı bağlantısı henüz ayarlanmadı.",
     note: "Nazik ve meraklı ol. Gönderiler herkese açıktır. Adres, okul ya da telefon numarası gibi kişisel bilgilerini paylaşma. Üyeler 13 yaşında ya da daha büyük olmalıdır.",
     ago_m: "dk", ago_h: "sa", ago_d: "g", now: "şimdi",
@@ -430,7 +430,7 @@ async function saveProfile(edit) {
     ? await sb.from("profiles").update(row).eq("id", session.user.id)
     : await sb.from("profiles").insert({ ...row, id: session.user.id, username, age_ok: true, terms_ok: true });
   $("#pSave").disabled = false;
-  if (error) return err(error.code === "23505" ? t("e_taken") : error.code === "P0001" ? t("reserved") : t("error"));
+  if (error) return err(error.code === "23505" ? t("e_taken") : error.code === "P0001" ? (/Din|Religious/.test(error.message || "") ? t("religious") : t("reserved")) : t("error"));
   $("#dProfile").close();
   await loadMe(); renderHeader(); route();
 }
