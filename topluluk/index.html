@@ -75,6 +75,9 @@
   .counts { display:flex; gap:16px; margin-top:8px; font-size:14px; }
   .counts b { color: var(--text); }
   .setup { border:1px dashed #3a4a70; }
+  .badge { display:inline-block; margin-left:6px; font-size:11px; font-weight:700; color:#071020; background:linear-gradient(90deg,#ffd36b,#6ea8ff); border-radius:6px; padding:1px 6px; vertical-align:middle; }
+  .pop button.adm { color:#ffd36b; }
+  .rep { border-left:3px solid #ffd36b; }
 </style>
 </head>
 <body>
@@ -163,7 +166,11 @@ const I18N = {
     report_t: "Report", report_send: "Send report", report_note: "Anything we should know? (optional)", reported: "Thanks. We will review it.",
     r_spam: "Spam or advertising", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence or threats", r_misinfo: "Dangerous misinformation", r_child: "A child may be at risk", r_other: "Something else",
     delete_acc: "Delete my account", delete_acc_q: "This permanently deletes your profile, posts, comments and images. Type DELETE to confirm.", deleted: "Your account has been deleted.",
-    hidden: "Hidden after reports", error: "Something went wrong. Please try again.",
+    hidden: "Hidden after reports",
+    founder: "Founder", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
+    a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
+    a_del_user_q: "Permanently delete @{u}'s account and everything they posted? Type DELETE to confirm.", a_done: "Done.",
+    a_reports: "Reports", a_bans: "Banned users", a_none: "No open reports.", a_dismiss: "Dismiss", a_open: "Open", a_by: "reported by", a_banned: "banned", a_hidden: "hidden", reserved: "This name is reserved.", error: "Something went wrong. Please try again.",
     setup_t: "The community is almost ready", setup_b: "The database connection has not been configured yet.",
     note: "Be kind and curious. Posts are public. Do not share personal information such as your address, school or phone number. Members must be 13 or older.",
     ago_m: "min", ago_h: "h", ago_d: "d", now: "now",
@@ -189,7 +196,11 @@ const I18N = {
     report_t: "Şikâyet et", report_send: "Şikâyeti gönder", report_note: "Bilmemiz gereken bir şey var mı? (isteğe bağlı)", reported: "Teşekkürler. İnceleyeceğiz.",
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret söylemi", r_sexual: "Cinsel içerik", r_violence: "Şiddet ya da tehdit", r_misinfo: "Tehlikeli yanlış bilgi", r_child: "Bir çocuk tehlikede olabilir", r_other: "Başka bir şey",
     delete_acc: "Hesabımı sil", delete_acc_q: "Bu işlem profilini, gönderilerini, yorumlarını ve görsellerini kalıcı olarak siler. Onaylamak için SİL yaz.", deleted: "Hesabın silindi.",
-    hidden: "Şikâyetler sonrası gizlendi", error: "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    hidden: "Şikâyetler sonrası gizlendi",
+    founder: "Kurucu", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
+    a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
+    a_del_user_q: "@{u} hesabı ve paylaştığı her şey kalıcı olarak silinsin mi? Onaylamak için SİL yaz.", a_done: "Tamam.",
+    a_reports: "Şikâyetler", a_bans: "Engellenen kullanıcılar", a_none: "Açık şikâyet yok.", a_dismiss: "Yoksay", a_open: "Aç", a_by: "şikâyet eden", a_banned: "engelli", a_hidden: "gizli", reserved: "Bu ad ayrılmıştır.", error: "Bir şeyler ters gitti. Lütfen tekrar dene.",
     setup_t: "Topluluk neredeyse hazır", setup_b: "Veritabanı bağlantısı henüz ayarlanmadı.",
     note: "Nazik ve meraklı ol. Gönderiler herkese açıktır. Adres, okul ya da telefon numarası gibi kişisel bilgilerini paylaşma. Üyeler 13 yaşında ya da daha büyük olmalıdır.",
     ago_m: "dk", ago_h: "sa", ago_d: "g", now: "şimdi",
@@ -223,6 +234,24 @@ const SIMS = Object.keys(I18N.en.sims);
 const safeSimUrl = (u) => (typeof u === "string" && /^\/[a-z-]+\/(\?[^<>"'\s]*)?$/.test(u) && SIMS.includes(u.split("/")[1]) ? ".." + u : null);
 
 let sb = null, session = null, me = null;     // me: kendi profilim
+let admins = new Set();                       // yönetici kullanıcı kimlikleri (rozet için)
+const isAdmin = () => !!(me && admins.has(me.id));
+async function loadAdmins() { const { data } = await sb.from("admins").select("user_id"); admins = new Set((data || []).map((r) => r.user_id)); }
+function badge(uid) { if (!admins.has(uid)) return null; const b = el("span", "badge", "✔ " + t("founder")); return b; }
+// Yönetici eylemleri
+async function adminHide(kind, id, hide) { const { error } = await sb.rpc("admin_set_hidden", { kind, item: id, hide }); toast(error ? t("error") : t("a_done")); return !error; }
+async function adminBan(uid, uname, ban) {
+  let why = "";
+  if (ban) { if (!confirm(t("a_ban_q").replace("{u}", uname))) return false; why = prompt(t("a_ban_why")) || ""; }
+  const { error } = await sb.rpc("admin_ban", { target: uid, ban, why }); toast(error ? t("error") : t("a_done")); return !error;
+}
+async function adminDeleteUser(uid, uname) {
+  const word = lang === "tr" ? "SİL" : "DELETE";
+  if ((prompt(t("a_del_user_q").replace("{u}", uname)) || "").trim().toLocaleUpperCase(lang) !== word) return false;
+  const { data: files } = await sb.storage.from("snapshots").list(uid, { limit: 1000 });
+  if (files && files.length) await sb.storage.from("snapshots").remove(files.map((f) => `${uid}/${f.name}`));
+  const { error } = await sb.rpc("admin_delete_user", { target: uid }); toast(error ? t("error") : t("a_done")); return !error;
+}
 const configured = SUPABASE_URL && SUPABASE_ANON_KEY;
 
 // =====================================================================
@@ -243,6 +272,7 @@ function renderHeader() {
     a.onclick = (e) => { e.preventDefault(); go({ u: me.username }); };
     box.append(a);
   }
+  if (isAdmin()) { const a = el("button", "ghost", t("admin")); a.style.color = "#ffd36b"; a.onclick = () => go({ admin: 1 }); box.append(a); }
   const out = el("button", "ghost", t("logout")); out.onclick = async () => { await sb.auth.signOut(); };
   box.append(out);
 }
@@ -325,7 +355,7 @@ async function saveProfile(edit) {
     ? await sb.from("profiles").update(row).eq("id", session.user.id)
     : await sb.from("profiles").insert({ ...row, id: session.user.id, username, age_ok: true, terms_ok: true });
   $("#pSave").disabled = false;
-  if (error) return err(error.code === "23505" ? t("e_taken") : t("error"));
+  if (error) return err(error.code === "23505" ? t("e_taken") : error.code === "P0001" ? t("reserved") : t("error"));
   $("#dProfile").close();
   await loadMe(); renderHeader(); route();
 }
@@ -353,7 +383,9 @@ function postCard(p, { detail = false } = {}) {
   const av = el("a", "av", prof.avatar || "🔭"); av.href = link({ u: prof.username }); av.onclick = (e) => { e.preventDefault(); go({ u: prof.username }); };
   const who = el("div", "grow");
   const nm = el("a", "name", prof.display_name || "?"); nm.href = av.href; nm.onclick = av.onclick;
-  who.append(nm, el("div", "handle", `@${prof.username} · ${ago(p.created_at)}`));
+  const bd = badge(p.user_id);
+  who.append(nm); if (bd) who.append(bd);
+  who.append(el("div", "handle", `@${prof.username} · ${ago(p.created_at)}`));
   head.append(av, who);
   // menü
   if (session) {
@@ -368,6 +400,12 @@ function postCard(p, { detail = false } = {}) {
         pop.append(d);
       } else {
         const r = el("button", null, t("report")); r.onclick = () => openReport({ post_id: p.id }); pop.append(r);
+      }
+      if (isAdmin() && p.user_id !== session.user.id) {
+        const mk = (txt, fn) => { const b = el("button", "adm", txt); b.onclick = fn; pop.append(b); };
+        mk(p.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide("post", p.id, !p.hidden)) { p.hidden = !p.hidden; c.replaceWith(postCard(p, { detail })); } });
+        mk(t("a_del"), async () => { if (!confirm(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); if (p.image_path) sb.storage.from("snapshots").remove([p.image_path]); detail ? go({}) : c.remove(); });
+        mk(t("a_ban"), async () => { if (await adminBan(p.user_id, prof.username, true)) c.remove(); });
       }
       m.append(pop);
     };
@@ -549,7 +587,9 @@ async function renderPost(id) {
       const d = el("div", "comment"); const r = el("div", "row");
       const av = el("a", "av", c.profiles?.avatar || "🔭"); av.style.cssText = "width:32px;height:32px;font-size:17px"; av.href = link({ u: c.profiles?.username });
       const w = el("div", "grow"); const nm = el("a", "name", c.profiles?.display_name || "?"); nm.href = av.href;
-      w.append(nm, el("span", "handle", `  @${c.profiles?.username} · ${ago(c.created_at)}`));
+      w.append(nm); const cbd = badge(c.user_id); if (cbd) w.append(cbd);
+      w.append(el("span", "handle", `  @${c.profiles?.username} · ${ago(c.created_at)}`));
+      if (c.hidden) w.append(el("span", "err small", "  · " + t("a_hidden")));
       r.append(av, w);
       if (session) {
         const own = c.user_id === session.user.id;
@@ -560,6 +600,15 @@ async function renderPost(id) {
           await sb.from("comments").delete().eq("id", c.id); load();
         };
         r.append(b);
+        if (isAdmin() && !own) {
+          const hb = el("button", "ghost small", c.hidden ? t("a_show") : t("a_hide")); hb.style.color = "#ffd36b";
+          hb.onclick = async () => { if (await adminHide("comment", c.id, !c.hidden)) load(); };
+          const db = el("button", "ghost small", t("a_del")); db.style.color = "#ffd36b";
+          db.onclick = async () => { if (!confirm(t("del_q"))) return; await sb.from("comments").delete().eq("id", c.id); load(); };
+          const bb = el("button", "ghost small", t("a_ban")); bb.style.color = "#ffd36b";
+          bb.onclick = async () => { if (await adminBan(c.user_id, c.profiles?.username, true)) load(); };
+          r.append(hb, db, bb);
+        }
       }
       d.append(r, el("p", "body", c.body)); list.append(d);
     }
@@ -600,7 +649,8 @@ async function renderProfile(username) {
     sb.from("posts").select("*", { count: "exact", head: true }).eq("user_id", pr.id),
   ]);
   const c = el("div", "card"); const r = el("div", "row");
-  const info = el("div", "grow"); info.append(el("div", "name", pr.display_name), el("div", "handle", "@" + pr.username));
+  const info = el("div", "grow"); const pn = el("div", "name", pr.display_name); const pbd = badge(pr.id); if (pbd) pn.append(pbd);
+  info.append(pn, el("div", "handle", "@" + pr.username));
   r.append(el("div", "av big", pr.avatar), info);
   if (session && me && pr.id === me.id) {
     const e = el("button", null, t("edit_profile")); e.onclick = () => openProfile(true); r.append(e);
@@ -621,11 +671,66 @@ async function renderProfile(username) {
   if (pr.bio) c.append(el("p", "body", pr.bio));
   const cn = el("div", "counts muted");
   for (const [n, k] of [[pc.count, "posts"], [fr.count, "followers"], [fg.count, "followings"]]) { const s = el("span"); s.append(el("b", null, String(n ?? 0)), " " + t(k)); cn.append(s); }
-  c.append(cn); M.append(c);
+  c.append(cn);
+  if (isAdmin() && pr.id !== me.id) {
+    const { data: bl } = await sb.rpc("admin_bans");
+    const banned = (bl || []).some((b) => b.user_id === pr.id);
+    const ar = el("div", "acts");
+    const bb = el("button", null, banned ? t("a_unban") : t("a_ban")); bb.style.color = "#ffd36b";
+    bb.onclick = async () => { if (await adminBan(pr.id, pr.username, !banned)) renderProfile(username); };
+    const db = el("button", null, t("a_delete_user")); db.style.color = "var(--red)";
+    db.onclick = async () => { if (await adminDeleteUser(pr.id, pr.username)) go({}); };
+    ar.append(bb, db); if (banned) ar.prepend(el("span", "err small", "⛔ " + t("a_banned") + "  "));
+    c.append(ar);
+  }
+  M.append(c);
   const { data: posts } = await sb.from("posts").select(SEL).eq("user_id", pr.id).order("created_at", { ascending: false }).limit(40);
   await loadLikes(posts || []);
   if (!posts || !posts.length) M.append(el("div", "empty", t("nothing")));
   for (const p of posts || []) M.append(postCard(p));
+}
+
+// =====================================================================
+// YÖNETİM PANELİ (yalnızca yönetici; sunucu da ayrıca kontrol eder)
+// =====================================================================
+async function renderAdmin() {
+  const M = $("#main"); M.replaceChildren();
+  { const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); }; const tb = el("div", "tabs"); tb.append(bk); M.append(tb); }
+  if (!isAdmin()) { M.append(el("div", "empty", t("not_found"))); return; }
+  M.append(el("h2", null, t("a_reports")));
+  const { data: reps, error } = await sb.rpc("admin_reports");
+  if (error) { M.append(el("div", "empty", t("error"))); return; }
+  if (!reps.length) M.append(el("div", "empty", t("a_none")));
+  for (const r of reps) {
+    const c = el("div", "card rep");
+    const top = el("div", "muted small", `${t("r_" + r.reason)} · ${t("a_by")} @${r.reporter} · ${ago(r.created_at)} · ${r.post_id ? "post" : "comment"} · ${r.report_count}×` + (r.hidden ? " · " + t("a_hidden") : "") + (r.author_banned ? " · " + t("a_banned") : ""));
+    c.append(top);
+    if (r.note) c.append(el("p", "muted small", "“" + r.note + "”"));
+    c.append(el("p", "body", (r.author ? "@" + r.author + ": " : "") + (r.body ?? "—")));
+    const acts = el("div", "acts");
+    const btn = (txt, fn, color) => { const b = el("button", null, txt); if (color) b.style.color = color; b.onclick = fn; acts.append(b); };
+    const kind = r.post_id ? "post" : "comment", id = r.post_id || r.comment_id;
+    if (r.post_id) btn(t("a_open"), () => go({ p: r.post_id }));
+    btn(r.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide(kind, id, !r.hidden)) renderAdmin(); }, "#ffd36b");
+    btn(t("a_del"), async () => {
+      if (!confirm(t("del_q"))) return;
+      const { error } = await sb.from(kind === "post" ? "posts" : "comments").delete().eq("id", id);
+      toast(error ? t("error") : t("a_done")); renderAdmin();
+    }, "#ffd36b");
+    if (r.author_id && !r.author_banned) btn(t("a_ban"), async () => { if (await adminBan(r.author_id, r.author, true)) renderAdmin(); }, "var(--red)");
+    btn(t("a_dismiss"), async () => { const { error } = await sb.rpc("admin_dismiss_report", { rid: r.id }); toast(error ? t("error") : t("a_done")); renderAdmin(); });
+    c.append(acts); M.append(c);
+  }
+  M.append(el("h2", null, t("a_bans")));
+  const { data: bans } = await sb.rpc("admin_bans");
+  if (!bans || !bans.length) M.append(el("div", "muted small", "—"));
+  for (const b of bans || []) {
+    const r = el("div", "card row");
+    const a = el("a", "name grow", "@" + b.username); a.href = link({ u: b.username }); a.onclick = (e) => { e.preventDefault(); go({ u: b.username }); };
+    r.append(a, el("span", "muted small", b.reason || ""));
+    const ub = el("button", null, t("a_unban")); ub.onclick = async () => { if (await adminBan(b.user_id, b.username, false)) renderAdmin(); };
+    r.append(ub); M.append(r);
+  }
 }
 
 // =====================================================================
@@ -638,6 +743,7 @@ async function route() {
     const c = el("div", "card setup"); c.append(el("h3", null, t("setup_t")), el("p", "muted", t("setup_b"))); M.append(c);
     return;
   }
+  if (q.get("admin")) return renderAdmin();
   if (q.get("p")) return renderPost(+q.get("p"));
   if (q.get("u")) return renderProfile(q.get("u"));
   return renderFeed();
@@ -651,6 +757,7 @@ if (!configured) route();
 else {
   const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
   sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" } });
+  await loadAdmins();
   const { data } = await sb.auth.getSession();
   session = data.session;
   await loadMe();
