@@ -129,15 +129,15 @@ const I18N = {
     views: "izlenme", like: "👍 Beğen", liked: "👍 Beğendin", share: "🔗 Bağlantı", copied: "Bağlantı kopyalandı", report: "⚑ Şikâyet et", del: "🗑 Sil",
     more: "Devamını göster", less: "Daha az", comments: "Yorum", cph: "Yorum yaz…", send: "Gönder", login_to: "Yorum yapmak ve beğenmek için giriş yap.",
     st_ok: "✔ Bilim onaylı", st_wait: "⏳ Bilim onayı bekliyor", st_no: "Bilim bölümüne alınmadı", up_next: "Sıradaki videolar",
-    u_title: "Video yükle", u_pick: "Video seç ya da buraya sürükle", u_rules: "MP4, WebM ya da MOV · en fazla 10 dakika ve 200 MB · yatay ya da dikey",
+    u_title: "Video yükle", u_pick: "Video seç ya da buraya sürükle", u_rules: "MP4, WebM ya da MOV · en fazla 10 dakika · yatay ya da dikey · büyük videolar yüklemeden önce otomatik sıkıştırılır",
     u_name: "Başlık", u_desc: "Açıklama (kaynaklarını yazmayı unutma)", u_gen: "🎬 Genel", u_gen_d: "Her türlü video. Hemen yayınlanır.",
     u_sci: "🔬 Bilimsel", u_sci_d: "Bilimsel içerik. Önce Genel'de yayınlanır; onaylanınca Bilim bölümüne geçer.",
     u_ok: "Bu videonun hakları bende ya da paylaşma iznim var; çıplaklık, şiddet, nefret ve başkalarının kişisel bilgilerini içermiyor.",
-    u_go: "Yükle", u_up: "Yükleniyor…", u_done: "Video yayınlandı!", u_long: "Video 10 dakikadan uzun.", u_big: "Video 200 MB'tan büyük.",
+    u_go: "Yükle", u_up: "Yükleniyor…", u_done: "Video yayınlandı!", u_long: "Video 10 dakikadan uzun.", u_big: "Video çok büyük (sıkıştırılmış hali 200 MB'ı, dosyanın kendisi 4 GB'ı geçemez).",
     u_type: "Bu dosya türü desteklenmiyor (MP4, WebM ya da MOV).", u_bad: "Video okunamadı. Telefonun HEVC biçimi bazı tarayıcılarda açılmayabilir; MP4 (H.264) dene.",
     u_need: "Başlık yaz ve kutuyu işaretle.", u_daily: "Bugünlük yükleme sınırına (5 video) ulaştın.", u_full: "Video deposu doldu. Yönetici yer açana kadar yükleme yapılamıyor.",
     u_off: "Video yükleme henüz kurulmadı.", u_profile: "Önce Topluluk'ta profilini oluştur.", u_banned: "Hesabın engellendiği için yükleme yapamazsın.",
-    u_hevc: "Not: iPhone videoları (HEVC/MOV) Chrome'da oynatılamayabilir. Mümkünse MP4 olarak dışa aktar.",
+    u_hevc: "Videon en fazla 1080p ve izlemeye uygun boyuta otomatik sıkıştırılır; iPhone (HEVC) videoları da her tarayıcıda açılan MP4'e çevrilir.", u_comp: "Sıkıştırılıyor…", u_will: "Yüklemeden önce sıkıştırılacak: {a} → yaklaşık {b} ({p})", u_asis: "Sıkıştırma gerekmiyor ({a}), olduğu gibi yüklenecek.", u_cfail: "Bu tarayıcı videoyu sıkıştıramadı. Chrome ya da Edge'in güncel sürümünü dene.", u_keep: "Sıkıştırma ve yükleme bitene kadar bu sayfayı kapatma.", u_probe: "Video inceleniyor…",
     del_q: "Bu video kalıcı olarak silinsin mi?", r_title: "Videoyu şikâyet et", r_note: "Ayrıntı (isteğe bağlı)", r_send: "Gönder", cancel: "Vazgeç", ok: "Tamam", reported: "Şikâyetin alındı. Teşekkürler!",
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret", r_sexual: "Cinsel içerik", r_violence: "Şiddet", r_misinfo: "Yanlış bilgi", r_child: "Çocuk istismarı", r_notscience: "Bilimsel değil", r_other: "Diğer",
     admin: "🛡 Video yönetimi", a_pending: "Bilim onayı bekleyenler", a_reports: "Video şikâyetleri", a_ok: "✔ Bilime al", a_no: "✖ Genel'de kalsın",
@@ -152,15 +152,15 @@ const I18N = {
     views: "views", like: "👍 Like", liked: "👍 Liked", share: "🔗 Link", copied: "Link copied", report: "⚑ Report", del: "🗑 Delete",
     more: "Show more", less: "Show less", comments: "Comments", cph: "Add a comment…", send: "Send", login_to: "Sign in to comment and like.",
     st_ok: "✔ Science approved", st_wait: "⏳ Waiting for science review", st_no: "Not added to Science", up_next: "Up next",
-    u_title: "Upload a video", u_pick: "Choose a video or drop it here", u_rules: "MP4, WebM or MOV · up to 10 minutes and 200 MB · horizontal or vertical",
+    u_title: "Upload a video", u_pick: "Choose a video or drop it here", u_rules: "MP4, WebM or MOV · up to 10 minutes · horizontal or vertical · large videos are compressed automatically before upload",
     u_name: "Title", u_desc: "Description (don't forget your sources)", u_gen: "🎬 General", u_gen_d: "Any kind of video. Published right away.",
     u_sci: "🔬 Science", u_sci_d: "Scientific content. Published in General first; moves to Science once approved.",
     u_ok: "I own this video or have permission to share it; it has no nudity, violence, hate or other people's personal information.",
-    u_go: "Upload", u_up: "Uploading…", u_done: "Your video is live!", u_long: "The video is longer than 10 minutes.", u_big: "The video is larger than 200 MB.",
+    u_go: "Upload", u_up: "Uploading…", u_done: "Your video is live!", u_long: "The video is longer than 10 minutes.", u_big: "The video is too large (max 200 MB after compression, 4 GB before).",
     u_type: "Unsupported file type (use MP4, WebM or MOV).", u_bad: "Couldn't read the video. HEVC phone videos may not open in some browsers; try MP4 (H.264).",
     u_need: "Add a title and tick the box.", u_daily: "You reached today's upload limit (5 videos).", u_full: "Video storage is full. Uploads are paused until space is freed.",
     u_off: "Video uploads aren't set up yet.", u_profile: "Create your profile in Community first.", u_banned: "Your account is blocked from uploading.",
-    u_hevc: "Note: iPhone videos (HEVC/MOV) may not play in Chrome. Export as MP4 if you can.",
+    u_hevc: "Your video is compressed to at most 1080p and a streaming-friendly size; iPhone (HEVC) videos are converted to MP4 that plays everywhere.", u_comp: "Compressing…", u_will: "Will be compressed before upload: {a} → about {b} ({p})", u_asis: "No compression needed ({a}); uploading as is.", u_cfail: "This browser couldn't compress the video. Try a recent Chrome or Edge.", u_keep: "Keep this page open until compression and upload finish.", u_probe: "Checking the video…",
     del_q: "Delete this video permanently?", r_title: "Report video", r_note: "Details (optional)", r_send: "Send", cancel: "Cancel", ok: "OK", reported: "Thanks, we got your report.",
     r_spam: "Spam or ads", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence", r_misinfo: "Misinformation", r_child: "Child abuse", r_notscience: "Not scientific", r_other: "Other",
     admin: "🛡 Video moderation", a_pending: "Waiting for science review", a_reports: "Video reports", a_ok: "✔ Add to Science", a_no: "✖ Keep in General",
@@ -419,23 +419,42 @@ function renderUpload() {
   const err = el("p", "err"); err.hidden = true;
   const goB = el("button", "primary", t("u_go")); goB.disabled = true;
   box.append(drop, inp, prev, el("p", "muted small", t("u_hevc")), title, desc, ch, okl, bar, err, goB); M.append(box);
+  const info = el("p", "small"); info.hidden = true; box.insertBefore(info, title);
   let file = null, meta = null;
   const showErr = (k) => { err.textContent = t(k); err.hidden = false; };
   async function pick(f) {
-    err.hidden = true; file = null; meta = null; goB.disabled = true;
-    if (!["video/mp4", "video/webm", "video/quicktime"].includes(f.type)) return showErr("u_type");
-    if (f.size > 200 * 1024 * 1024) return showErr("u_big");
-    const url = URL.createObjectURL(f); const v = el("video"); v.src = url; v.controls = true; v.muted = true; v.playsInline = true; v.preload = "auto";
-    try { await new Promise((ok2, bad) => { v.onloadeddata = ok2; v.onerror = bad; setTimeout(bad, 25000); }); } catch { return showErr("u_bad"); }
-    if (!v.videoWidth || !v.videoHeight) return showErr("u_bad");
-    if (v.duration > 600.5) return showErr("u_long");
-    try { v.currentTime = Math.min(1.5, v.duration / 3); await new Promise((r) => { v.onseeked = r; setTimeout(r, 4000); }); } catch {}
-    const sc = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
-    const cv = document.createElement("canvas"); cv.width = Math.round(v.videoWidth * sc); cv.height = Math.round(v.videoHeight * sc);
-    cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
-    let thumb = await new Promise((r) => cv.toBlob(r, "image/webp", 0.82)); if (!thumb || thumb.type !== "image/webp") thumb = null;
-    file = f; meta = { w: v.videoWidth, h: v.videoHeight, dur: v.duration, thumb };
-    prev.replaceChildren(v); prev.hidden = false; drop.hidden = true; v.currentTime = 0;
+    err.hidden = true; file = null; meta = null; goB.disabled = true; info.hidden = true;
+    const ext = (f.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase();
+    const type = f.type || { mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm" }[ext] || "";
+    if (!["video/mp4", "video/webm", "video/quicktime"].includes(type)) return showErr("u_type");
+    if (f.size > 4 * 1024 ** 3) return showErr("u_big");
+    info.textContent = t("u_probe"); info.hidden = false;
+    // 1) Tarayıcının kendi oynatıcısıyla önizleme (HEVC gibi biçimlerde başarısız olabilir)
+    const v = el("video"); v.src = URL.createObjectURL(f); v.controls = true; v.muted = true; v.playsInline = true; v.preload = "auto";
+    let playable = true;
+    try { await new Promise((ok2, bad) => { v.onloadeddata = ok2; v.onerror = bad; setTimeout(bad, 15000); }); if (!v.videoWidth) throw 0; } catch { playable = false; }
+    let w, h, dur, thumb = null;
+    if (playable) {
+      w = v.videoWidth; h = v.videoHeight; dur = v.duration;
+      try { v.currentTime = Math.min(1.5, dur / 3); await new Promise((r) => { v.onseeked = r; setTimeout(r, 4000); }); } catch {}
+      thumb = await grabThumb(v);
+      prev.replaceChildren(v); prev.hidden = false; v.currentTime = 0;
+    } else {
+      // 2) Oynatılamıyorsa dosyayı kütüphaneyle incele; sıkıştırınca oynatılabilir olacak
+      try { const pr = await probe(f); w = pr.w; h = pr.h; dur = pr.dur; } catch { info.hidden = true; return showErr("u_bad"); }
+      prev.replaceChildren(el("div", "empty", "🎬 " + f.name)); prev.hidden = false;
+    }
+    if (!(dur > 0)) { info.hidden = true; return showErr("u_bad"); }
+    if (dur > 600.5) { info.hidden = true; return showErr("u_long"); }
+    const plan = planFor(w, h);
+    const rate = (f.size * 8) / dur;
+    const need = !playable || type !== "video/mp4" || Math.min(w, h) > 1080 || rate > plan.br * 1.3;
+    const est = Math.round(((plan.br + 128000) * dur) / 8);
+    if (need) info.textContent = t("u_will").replace("{a}", fmtSize(f.size)).replace("{b}", fmtSize(est)).replace("{p}", plan.label);
+    else info.textContent = t("u_asis").replace("{a}", fmtSize(f.size));
+    if (!need && f.size > 200 * 1024 * 1024) { info.hidden = true; return showErr("u_big"); }
+    file = f; meta = { w, h, dur, thumb, type, need, playable, plan };
+    drop.hidden = true;
     if (!title.value) title.value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 120);
     goB.disabled = false;
   }
@@ -443,20 +462,87 @@ function renderUpload() {
   goB.onclick = async () => {
     err.hidden = true;
     if (!file || title.value.trim().length < 2 || !ok.checked) return showErr("u_need");
-    goB.disabled = true; goB.textContent = t("u_up"); bar.hidden = false; fill.style.width = "2%";
+    goB.disabled = true; bar.hidden = false; fill.style.width = "1%";
+    const warn = (e) => { e.preventDefault(); e.returnValue = ""; };
+    addEventListener("beforeunload", warn);
     try {
-      const s = await fn({ a: "sign", size: file.size, type: file.type, thumb: !!meta.thumb });
+      let up = file, type = meta.type, w = meta.w, h = meta.h, thumb = meta.thumb;
+      let base = 0;
+      if (meta.need) {
+        goB.textContent = t("u_comp"); info.textContent = t("u_keep");
+        let out = null;
+        try { out = await compress(file, meta.plan, (p) => { fill.style.width = Math.max(1, Math.round(p * 60)) + "%"; goB.textContent = t("u_comp") + " %" + Math.round(p * 100); }); } catch (e) { console.warn(e); }
+        if (out && (out.blob.size < file.size || !meta.playable || meta.type !== "video/mp4")) { up = out.blob; type = "video/mp4"; w = out.w; h = out.h; }
+        else if (!meta.playable || file.size > 200 * 1024 * 1024) throw new Error("cfail");
+        base = 60;
+      }
+      if (up.size > 200 * 1024 * 1024) throw new Error("size");
+      if (!thumb) { thumb = await thumbFromBlob(up); }
+      goB.textContent = t("u_up");
+      const s = await fn({ a: "sign", size: up.size, type, thumb: !!thumb });
       if (!s.url) throw new Error(s.error || "sign");
-      if (meta.thumb && s.thumbUrl) await putFile(s.thumbUrl, meta.thumb, "image/webp");
-      await putFile(s.url, file, file.type, (p) => { fill.style.width = Math.max(2, Math.round(p * 97)) + "%"; });
-      const fin = await fn({ a: "finish", key: s.key, thumb: meta.thumb && s.thumbUrl ? s.thumb : null, title: title.value.trim(), description: desc.value.trim(),
-        science: box.querySelector("input[name=sec]:checked").value === "bilim", w: meta.w, h: meta.h, dur: meta.dur });
+      if (thumb && s.thumbUrl) await putFile(s.thumbUrl, thumb, "image/webp");
+      await putFile(s.url, up, type, (p) => { fill.style.width = Math.max(base + 1, Math.round(base + p * (97 - base))) + "%"; goB.textContent = t("u_up") + " %" + Math.round(p * 100); });
+      const fin = await fn({ a: "finish", key: s.key, thumb: thumb && s.thumbUrl ? s.thumb : null, title: title.value.trim(), description: desc.value.trim(),
+        science: box.querySelector("input[name=sec]:checked").value === "bilim", w, h, dur: meta.dur });
       if (!fin.id) throw new Error(fin.error || "finish");
+      removeEventListener("beforeunload", warn);
       fill.style.width = "100%"; toast(t("u_done")); go({ v: fin.id });
     } catch (e) {
-      const k = ERRS[e.message]; showErr(k || "error"); goB.disabled = false; goB.textContent = t("u_go");
+      removeEventListener("beforeunload", warn);
+      const k = e.message === "cfail" ? "u_cfail" : ERRS[e.message]; showErr(k || "error"); goB.disabled = false; goB.textContent = t("u_go");
     }
   };
+}
+
+// ---------------------------------------------------------------------
+// SIKIŞTIRMA (tarayıcıda, Mediabunny + WebCodecs). Hedef: en fazla 1080p H.264, ~2,4 bit/piksel/sn
+// ---------------------------------------------------------------------
+let MBP = null;
+const MB = () => (MBP ||= import("https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/+esm"));
+const fmtSize = (b) => (b >= 1024 ** 3 ? (b / 1024 ** 3).toFixed(1) + " GB" : Math.max(1, Math.round(b / 1024 ** 2)) + " MB");
+function planFor(w, h) {
+  const short = Math.min(w, h), sc = short > 1080 ? 1080 / short : 1;
+  const ow = Math.round((w * sc) / 2) * 2, oh = Math.round((h * sc) / 2) * 2;
+  const br = Math.max(700000, Math.min(6000000, Math.round(ow * oh * 2.4)));
+  const ps = Math.min(ow, oh);
+  return { w: ow, h: oh, scaled: sc < 1, br, label: (ps >= 1000 ? "1080p" : ps >= 700 ? "720p" : ps >= 460 ? "480p" : ps + "p") };
+}
+async function probe(f) {
+  const M = await MB();
+  const input = new M.Input({ source: new M.BlobSource(f), formats: M.ALL_FORMATS });
+  const vt = await input.getPrimaryVideoTrack(); if (!vt) throw new Error("novideo");
+  return { w: vt.displayWidth, h: vt.displayHeight, dur: await input.computeDuration() };
+}
+async function compress(f, plan, onProg) {
+  const M = await MB();
+  if (!(await M.canEncodeVideo("avc", { width: plan.w, height: plan.h, bitrate: plan.br }))) throw new Error("noenc");
+  const input = new M.Input({ source: new M.BlobSource(f), formats: M.ALL_FORMATS });
+  const output = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: "in-memory" }), target: new M.BufferTarget() });
+  const vopt = { codec: "avc", bitrate: plan.br, forceTranscode: true, keyFrameInterval: 2 };
+  if (plan.scaled) Object.assign(vopt, plan.w >= plan.h ? { width: plan.w } : { height: plan.h });
+  const conv = await M.Conversion.init({ input, output, tracks: "primary", video: vopt, audio: { codec: "aac" }, showWarnings: false });
+  if (!conv.isValid || !conv.utilizedTracks.some((t) => t.type === "video")) throw new Error("invalid");
+  conv.onProgress = onProg;
+  await conv.execute();
+  const blob = new Blob([output.target.buffer], { type: "video/mp4" });
+  const vt = (await new M.Input({ source: new M.BlobSource(blob), formats: M.ALL_FORMATS }).getPrimaryVideoTrack());
+  return { blob, w: vt ? vt.displayWidth : plan.w, h: vt ? vt.displayHeight : plan.h };
+}
+async function grabThumb(v) {
+  const sc = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+  const cv = document.createElement("canvas"); cv.width = Math.round(v.videoWidth * sc); cv.height = Math.round(v.videoHeight * sc);
+  cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+  const b = await new Promise((r) => cv.toBlob(r, "image/webp", 0.82));
+  return b && b.type === "image/webp" ? b : null;
+}
+async function thumbFromBlob(blob) {
+  const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = URL.createObjectURL(blob);
+  try {
+    await new Promise((ok2, bad) => { v.onloadeddata = ok2; v.onerror = bad; setTimeout(bad, 15000); });
+    v.currentTime = Math.min(1.5, v.duration / 3); await new Promise((r) => { v.onseeked = r; setTimeout(r, 4000); });
+    return await grabThumb(v);
+  } catch { return null; } finally { URL.revokeObjectURL(v.src); }
 }
 
 async function renderAdmin() {
