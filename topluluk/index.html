@@ -75,6 +75,12 @@
   .counts { display:flex; gap:16px; margin-top:8px; font-size:14px; }
   .counts b { color: var(--text); }
   .setup { border:1px dashed #3a4a70; }
+  .bell { position:relative; font-size:18px; padding:6px 10px; }
+  .bell .cnt { position:absolute; top:0; right:0; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:var(--red); color:#fff; font-size:11px; font-weight:700; line-height:17px; text-align:center; }
+  .notif { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+  .notif.unread { border-left:3px solid #6ea8ff; background:#121d33; }
+  .notif .what { line-height:1.4; }
+  .notif .snip { color:var(--muted); font-size:13px; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:60ch; }
   .badge { display:inline-block; margin-left:6px; font-size:11px; font-weight:700; color:#071020; background:linear-gradient(90deg,#ffd36b,#6ea8ff); border-radius:6px; padding:1px 6px; vertical-align:middle; }
   .pop button.adm { color:#ffd36b; }
   .rep { border-left:3px solid #ffd36b; }
@@ -167,7 +173,8 @@ const I18N = {
     r_spam: "Spam or advertising", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence or threats", r_misinfo: "Dangerous misinformation", r_child: "A child may be at risk", r_other: "Something else",
     delete_acc: "Delete my account", delete_acc_q: "This permanently deletes your profile, posts, comments and images. Type DELETE to confirm.", deleted: "Your account has been deleted.",
     hidden: "Hidden after reports",
-    founder: "Founder", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
+    founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
+    n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
     a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
     a_del_user_q: "Permanently delete @{u}'s account and everything they posted? Type DELETE to confirm.", a_done: "Done.",
     a_reports: "Reports", a_bans: "Banned users", a_none: "No open reports.", a_dismiss: "Dismiss", a_open: "Open", a_by: "reported by", a_banned: "banned", a_hidden: "hidden", reserved: "This name is reserved.", error: "Something went wrong. Please try again.",
@@ -197,7 +204,8 @@ const I18N = {
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret söylemi", r_sexual: "Cinsel içerik", r_violence: "Şiddet ya da tehdit", r_misinfo: "Tehlikeli yanlış bilgi", r_child: "Bir çocuk tehlikede olabilir", r_other: "Başka bir şey",
     delete_acc: "Hesabımı sil", delete_acc_q: "Bu işlem profilini, gönderilerini, yorumlarını ve görsellerini kalıcı olarak siler. Onaylamak için SİL yaz.", deleted: "Hesabın silindi.",
     hidden: "Şikâyetler sonrası gizlendi",
-    founder: "Kurucu", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
+    founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
+    n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
     a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
     a_del_user_q: "@{u} hesabı ve paylaştığı her şey kalıcı olarak silinsin mi? Onaylamak için SİL yaz.", a_done: "Tamam.",
     a_reports: "Şikâyetler", a_bans: "Engellenen kullanıcılar", a_none: "Açık şikâyet yok.", a_dismiss: "Yoksay", a_open: "Aç", a_by: "şikâyet eden", a_banned: "engelli", a_hidden: "gizli", reserved: "Bu ad ayrılmıştır.", error: "Bir şeyler ters gitti. Lütfen tekrar dene.",
@@ -254,6 +262,34 @@ async function adminDeleteUser(uid, uname) {
 }
 const configured = SUPABASE_URL && SUPABASE_ANON_KEY;
 
+// ---------------------------------------------------------------------
+// BİLDİRİMLER: zil + okunmamış sayısı, yeni bildirim anında gelir (Realtime),
+// bağlantı koparsa dakikada bir yoklanır.
+// ---------------------------------------------------------------------
+let unread = 0, notifChan = null, notifTimer = null;
+async function refreshUnread() {
+  if (!session) { unread = 0; return paintBell(); }
+  const { count } = await sb.from("notifications").select("id", { count: "exact", head: true }).eq("read", false);
+  unread = count || 0; paintBell();
+}
+function paintBell() {
+  const b = $("#bell"); if (b) { const c = b.querySelector(".cnt"); c.textContent = unread > 99 ? "99+" : unread; c.hidden = !unread; }
+  document.title = (unread ? `(${unread}) ` : "") + t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
+}
+function watchNotifs() {
+  if (notifChan) { sb.removeChannel(notifChan); notifChan = null; }
+  clearInterval(notifTimer);
+  if (!session) return refreshUnread();
+  notifChan = sb.channel("bildirim-" + session.user.id)
+    .on("postgres_changes", { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${session.user.id}` }, (ev) => {
+      refreshUnread();
+      if (ev.eventType === "INSERT" && !new URLSearchParams(location.search).get("bildirim")) toast("🔔 " + t("n_new"));
+    })
+    .subscribe();
+  notifTimer = setInterval(refreshUnread, 60000);
+  refreshUnread();
+}
+
 // =====================================================================
 // BAŞLIK (giriş durumu)
 // =====================================================================
@@ -272,9 +308,15 @@ function renderHeader() {
     a.onclick = (e) => { e.preventDefault(); go({ u: me.username }); };
     box.append(a);
   }
+  if (me) {
+    const bl = el("button", "ghost bell", "🔔"); bl.id = "bell"; bl.title = t("notif"); bl.setAttribute("aria-label", t("notif"));
+    const cnt = el("span", "cnt"); cnt.hidden = true; bl.append(cnt);
+    bl.onclick = () => go({ bildirim: 1 }); box.append(bl);
+  }
   if (isAdmin()) { const a = el("button", "ghost", t("admin")); a.style.color = "#ffd36b"; a.onclick = () => go({ admin: 1 }); box.append(a); }
   const out = el("button", "ghost", t("logout")); out.onclick = async () => { await sb.auth.signOut(); };
   box.append(out);
+  paintBell();
 }
 $("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; localStorage.setItem("lang", lang); const q = new URLSearchParams(location.search); q.set("lang", lang); history.replaceState(null, "", "?" + q); renderHeader(); route(); };
 
@@ -691,6 +733,42 @@ async function renderProfile(username) {
 }
 
 // =====================================================================
+// BİLDİRİMLER SAYFASI
+// =====================================================================
+async function renderNotifs() {
+  const M = $("#main"); M.replaceChildren();
+  const tb = el("div", "tabs");
+  const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); };
+  tb.append(bk); M.append(tb);
+  if (!session) { M.append(el("div", "empty", t("login"))); return; }
+  const head = el("div", "row"); head.append(el("h2", "grow", "🔔 " + t("notif")));
+  const clr = el("button", "ghost small", t("n_clear")); head.append(clr); M.append(head);
+  const { data, error } = await sb.from("notifications")
+    .select("id,kind,post_id,read,created_at,actor:profiles!notifications_actor_id_fkey(username,display_name,avatar),post:posts!notifications_post_id_fkey(body),comment:comments!notifications_comment_id_fkey(body)")
+    .order("created_at", { ascending: false }).limit(100);
+  if (error) { M.append(el("div", "empty", t("error"))); return; }
+  clr.hidden = !data.length;
+  clr.onclick = async () => { if (!confirm(t("n_clear_q"))) return; await sb.from("notifications").delete().eq("user_id", session.user.id); renderNotifs(); refreshUnread(); };
+  if (!data.length) { M.append(el("div", "empty", t("n_none"))); return; }
+  for (const n of data) {
+    const a = n.actor || { username: "?", display_name: "?", avatar: "👤" };
+    const r = el("div", "card notif" + (n.read ? "" : " unread"));
+    r.append(el("div", "av", a.avatar));
+    const w = el("div", "grow"); const what = el("div", "what");
+    const nm = el("b", null, a.display_name); what.append(nm, document.createTextNode(" @" + a.username + " " + t("n_" + n.kind)));
+    w.append(what);
+    const snip = n.kind === "comment" ? n.comment?.body : n.post?.body;
+    if (snip) w.append(el("div", "snip", "“" + snip + "”"));
+    w.append(el("div", "muted small", ago(n.created_at)));
+    r.append(w);
+    r.onclick = () => n.post_id ? go({ p: n.post_id }) : go({ u: a.username });
+    M.append(r);
+  }
+  // Sayfa açılınca hepsi okundu sayılır (vurgu bu ziyarette kalır)
+  if (data.some((n) => !n.read)) { await sb.from("notifications").update({ read: true }).eq("read", false); refreshUnread(); }
+}
+
+// =====================================================================
 // YÖNETİM PANELİ (yalnızca yönetici; sunucu da ayrıca kontrol eder)
 // =====================================================================
 async function renderAdmin() {
@@ -743,6 +821,7 @@ async function route() {
     const c = el("div", "card setup"); c.append(el("h3", null, t("setup_t")), el("p", "muted", t("setup_b"))); M.append(c);
     return;
   }
+  if (q.get("bildirim")) return renderNotifs();
   if (q.get("admin")) return renderAdmin();
   if (q.get("p")) return renderPost(+q.get("p"));
   if (q.get("u")) return renderProfile(q.get("u"));
@@ -764,9 +843,10 @@ else {
   renderHeader();
   if (session && !me) openProfile(false);
   route();
+  watchNotifs();
   sb.auth.onAuthStateChange(async (ev, s) => {
     if (ev === "INITIAL_SESSION" || ev === "TOKEN_REFRESHED") return;
-    session = s; await loadMe(); renderHeader();
+    session = s; await loadMe(); renderHeader(); watchNotifs();
     if (session && !me) openProfile(false);
     if ($("#dLogin").open) $("#dLogin").close();
     route();
