@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community · Physics Playground</title>
+<meta name="description" content="Share the experiments you build in Physics Playground, follow other curious minds and discuss science.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#05070d; --panel:#111726; --panel2:#161e30; --text:#e6e9ef; --muted:#8b93a7; --accent:#6ea8ff; --border:#222b3d; --red:#ff6b7a; --green:#5fd39a; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color: var(--accent); }
+  button { font: inherit; background:#1b2335; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:7px 13px; cursor:pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color:#071020; border-color: var(--accent); font-weight:600; }
+  button.primary:disabled { opacity:.5; cursor:default; }
+  button.ghost { background:none; border:0; padding:4px 6px; color:var(--muted); }
+  button.ghost:hover { color: var(--text); }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  input, textarea, select { font: inherit; color: var(--text); background:#0c1220; border:1px solid #2a3550; border-radius:9px; padding:9px 11px; width:100%; }
+  input:focus, textarea:focus, select:focus { outline:none; border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 84px; }
+  label.chk { display:flex; gap:8px; align-items:flex-start; font-size:13.5px; color:#c7cdda; }
+  label.chk input { width:auto; margin-top:3px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 14px 80px; }
+  header { position: sticky; top:0; z-index:10; background: rgba(5,7,13,.92); backdrop-filter: blur(8px); border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; gap:10px; padding-top:10px; padding-bottom:10px; }
+  header h1 { font-size:19px; margin:0; flex:1; }
+  header .back { color: var(--muted); text-decoration:none; font-size:13px; }
+  .me { display:flex; align-items:center; gap:6px; }
+  .tabs { display:flex; gap:6px; margin:14px 0 10px; flex-wrap:wrap; }
+  .card { background: var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; margin:10px 0; }
+  .composer textarea { background: transparent; border:0; padding:4px 0; min-height:70px; }
+  .row { display:flex; gap:10px; align-items:center; }
+  .grow { flex:1; min-width:0; }
+  .muted { color: var(--muted); font-size:13px; }
+  .small { font-size:12.5px; }
+  .av { width:42px; height:42px; flex:none; border-radius:50%; background:var(--panel2); display:grid; place-items:center; font-size:22px; text-decoration:none; }
+  .av.big { width:78px; height:78px; font-size:40px; }
+  .name { font-weight:650; color:var(--text); text-decoration:none; }
+  .name:hover { text-decoration: underline; }
+  .handle { color: var(--muted); font-size:13px; }
+  .body { white-space: pre-wrap; word-wrap: break-word; line-height:1.5; margin:8px 0 0; font-size:15px; }
+  .sim { display:block; margin-top:10px; border:1px solid var(--border); border-radius:12px; overflow:hidden; text-decoration:none; color:var(--text); background:#0a0f19; }
+  .sim img { display:block; width:100%; max-height:420px; object-fit:cover; background:#000; }
+  .sim .bar { display:flex; justify-content:space-between; gap:8px; padding:9px 12px; font-size:13.5px; }
+  .sim .bar b { color: var(--accent); }
+  .acts { display:flex; gap:4px; margin-top:8px; align-items:center; }
+  .acts button.liked { color: var(--red); }
+  .acts .sp { flex:1; }
+  .comment { padding:10px 0; border-top:1px solid var(--border); }
+  .comment:first-child { border-top:0; }
+  .empty { color: var(--muted); text-align:center; padding:30px 0; }
+  .more { display:block; margin: 14px auto; }
+  .err { color: var(--red); font-size:13.5px; margin:6px 0 0; }
+  .ok { color: var(--green); font-size:13.5px; margin:6px 0 0; }
+  .note { color: var(--muted); font-size:12px; line-height:1.55; margin-top:24px; }
+  dialog { background: var(--panel); color: var(--text); border:1px solid var(--border); border-radius:16px; padding:20px; width:min(420px, 94vw); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog h2 { margin:0 0 12px; font-size:19px; }
+  dialog .f { display:flex; flex-direction:column; gap:10px; }
+  .or { text-align:center; color:var(--muted); font-size:12.5px; margin:6px 0; }
+  .google { display:flex; align-items:center; justify-content:center; gap:10px; background:#fff; color:#1f1f1f; border-color:#fff; font-weight:600; }
+  .emojis { display:flex; flex-wrap:wrap; gap:6px; }
+  .emojis button { font-size:20px; padding:4px 8px; }
+  .menu { position:relative; }
+  .menu .pop { position:absolute; right:0; top:100%; background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:4px; z-index:5; min-width:150px; }
+  .menu .pop button { display:block; width:100%; text-align:left; background:none; border:0; padding:8px 10px; }
+  .menu .pop button:hover { background:#222c44; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1f2a40; border:1px solid var(--border); padding:10px 16px; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50; }
+  .toast.show { opacity:1; }
+  .counts { display:flex; gap:16px; margin-top:8px; font-size:14px; }
+  .counts b { color: var(--text); }
+  .setup { border:1px dashed #3a4a70; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" id="back" href="../" data-i18n="back"></a>
+    <h1 data-i18n="title"></h1>
+    <div class="me" id="me"></div>
+    <button class="ghost" id="lang"></button>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<!-- Giriş -->
+<dialog id="dLogin">
+  <h2 data-i18n="login_t"></h2>
+  <div class="f">
+    <button class="google" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-i18n="google"></span></button>
+    <div class="or" data-i18n="or"></div>
+    <input type="email" id="lEmail" autocomplete="email" data-i18n-ph="email">
+    <button class="primary" id="lSend" data-i18n="send_link"></button>
+    <p class="muted small" data-i18n="link_hint"></p>
+    <p class="err" id="lErr" hidden></p>
+    <p class="ok" id="lOk" hidden></p>
+    <button class="ghost" onclick="this.closest('dialog').close()" data-i18n="cancel"></button>
+  </div>
+</dialog>
+
+<!-- Profil oluştur / düzenle -->
+<dialog id="dProfile">
+  <h2 id="pTitle"></h2>
+  <div class="f">
+    <div class="emojis" id="pEmojis"></div>
+    <input id="pName" maxlength="40" data-i18n-ph="display_name">
+    <input id="pUser" maxlength="20" data-i18n-ph="username" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <textarea id="pBio" maxlength="160" data-i18n-ph="bio" style="min-height:60px"></textarea>
+    <div id="pChecks">
+      <label class="chk"><input type="checkbox" id="pAge"><span data-i18n="age_ok"></span></label>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="pTerms"><span id="pTermsTxt"></span></label>
+    </div>
+    <p class="err" id="pErr" hidden></p>
+    <button class="primary" id="pSave" data-i18n="save"></button>
+    <button class="ghost" id="pCancel" data-i18n="cancel"></button>
+  </div>
+</dialog>
+
+<!-- Şikâyet -->
+<dialog id="dReport">
+  <h2 data-i18n="report_t"></h2>
+  <div class="f">
+    <select id="rReason"></select>
+    <textarea id="rNote" maxlength="300" data-i18n-ph="report_note" style="min-height:60px"></textarea>
+    <p class="err" id="rErr" hidden></p>
+    <button class="primary" id="rSend" data-i18n="report_send"></button>
+    <button class="ghost" onclick="this.closest('dialog').close()" data-i18n="cancel"></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
+
+// =====================================================================
+// METİNLER
+// =====================================================================
+const I18N = {
+  en: {
+    back: "← Simulations", title: "Community", login: "Sign in", logout: "Sign out", my_profile: "My profile",
+    login_t: "Join the community", google: "Continue with Google", or: "or with email", email: "Your email address",
+    send_link: "Email me a sign-in link", link_hint: "We will send you a one-time link. No password needed.",
+    link_sent: "Check your inbox and open the link we sent you.", cancel: "Cancel",
+    create_profile: "Create your profile", edit_profile: "Edit profile", display_name: "Your name", username: "Username (letters, numbers, _)",
+    bio: "A short bio (optional)", age_ok: "I am 13 years old or older.", terms_ok: "I accept the {terms} and the {privacy}.",
+    terms: "Terms of Use", privacy: "Privacy Policy", save: "Save",
+    e_user: "Usernames are 3 to 20 letters, numbers or _.", e_taken: "That username is taken.", e_name: "Please enter your name.", e_checks: "Please confirm both boxes.",
+    t_explore: "🌍 Explore", t_following: "👥 Following", t_top: "🔥 Popular",
+    compose_ph: "What did you discover? Share an experiment, a question or an idea…", post: "Post", attached: "Attached simulation", remove: "Remove",
+    compose_hint: "Tip: open any simulation and press “Share to community” to attach your setup.",
+    open_sim: "Open this setup →", like: "Like", comment: "Comment", share: "Copy link", copied: "Link copied",
+    delete: "Delete", report: "Report", del_q: "Delete this post?", more: "Show more", nothing: "Nothing here yet.",
+    nothing_follow: "Follow people to see their posts here.", login_to: "Sign in to post, like and comment.",
+    comments: "Comments", comment_ph: "Write a comment…", send: "Send", follow: "Follow", following: "Following",
+    followers: "followers", followings: "following", posts: "posts", not_found: "Not found.", back_feed: "← Community",
+    report_t: "Report", report_send: "Send report", report_note: "Anything we should know? (optional)", reported: "Thanks. We will review it.",
+    r_spam: "Spam or advertising", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence or threats", r_misinfo: "Dangerous misinformation", r_child: "A child may be at risk", r_other: "Something else",
+    delete_acc: "Delete my account", delete_acc_q: "This permanently deletes your profile, posts, comments and images. Type DELETE to confirm.", deleted: "Your account has been deleted.",
+    hidden: "Hidden after reports", error: "Something went wrong. Please try again.",
+    setup_t: "The community is almost ready", setup_b: "The database connection has not been configured yet.",
+    note: "Be kind and curious. Posts are public. Do not share personal information such as your address, school or phone number. Members must be 13 or older.",
+    ago_m: "min", ago_h: "h", ago_d: "d", now: "now",
+    sims: { "cift-sarkac": "Double Pendulum", yorunge: "Gravity", dalgalar: "Waves", elektrik: "Electric Field", gaz: "Gas", optik: "Light", kuantum: "Quantum", gorelilik: "Relativity", ruzgar: "Wind Tunnel", devre: "Circuits", manyetizma: "Magnetism", roket: "Rockets", karadelik: "Black Hole", ses: "Sound" },
+  },
+  tr: {
+    back: "← Simülasyonlar", title: "Topluluk", login: "Giriş yap", logout: "Çıkış yap", my_profile: "Profilim",
+    login_t: "Topluluğa katıl", google: "Google ile devam et", or: "ya da e-postayla", email: "E-posta adresin",
+    send_link: "Bana giriş bağlantısı gönder", link_hint: "Tek kullanımlık bir bağlantı göndereceğiz. Şifre gerekmez.",
+    link_sent: "Gelen kutuna bak ve gönderdiğimiz bağlantıyı aç.", cancel: "Vazgeç",
+    create_profile: "Profilini oluştur", edit_profile: "Profili düzenle", display_name: "Adın", username: "Kullanıcı adı (harf, rakam, _)",
+    bio: "Kısa bir tanıtım (isteğe bağlı)", age_ok: "13 yaşında ya da daha büyüğüm.", terms_ok: "{terms} ve {privacy} metnini kabul ediyorum.",
+    terms: "Kullanım Şartları", privacy: "Gizlilik Politikası", save: "Kaydet",
+    e_user: "Kullanıcı adı 3–20 harf, rakam ya da _ olmalı.", e_taken: "Bu kullanıcı adı alınmış.", e_name: "Lütfen adını yaz.", e_checks: "Lütfen iki kutuyu da onayla.",
+    t_explore: "🌍 Keşfet", t_following: "👥 Takip", t_top: "🔥 Popüler",
+    compose_ph: "Ne keşfettin? Bir deney, bir soru ya da bir fikir paylaş…", post: "Paylaş", attached: "Eklenen simülasyon", remove: "Kaldır",
+    compose_hint: "İpucu: Herhangi bir simülasyonu aç ve “Toplulukta paylaş”a bas; kurduğun düzen buraya eklenir.",
+    open_sim: "Bu düzeni aç →", like: "Beğen", comment: "Yorum", share: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı",
+    delete: "Sil", report: "Şikâyet et", del_q: "Bu gönderi silinsin mi?", more: "Daha fazla göster", nothing: "Burada henüz bir şey yok.",
+    nothing_follow: "Gönderilerini burada görmek için insanları takip et.", login_to: "Paylaşmak, beğenmek ve yorum yapmak için giriş yap.",
+    comments: "Yorumlar", comment_ph: "Bir yorum yaz…", send: "Gönder", follow: "Takip et", following: "Takip ediliyor",
+    followers: "takipçi", followings: "takip", posts: "gönderi", not_found: "Bulunamadı.", back_feed: "← Topluluk",
+    report_t: "Şikâyet et", report_send: "Şikâyeti gönder", report_note: "Bilmemiz gereken bir şey var mı? (isteğe bağlı)", reported: "Teşekkürler. İnceleyeceğiz.",
+    r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret söylemi", r_sexual: "Cinsel içerik", r_violence: "Şiddet ya da tehdit", r_misinfo: "Tehlikeli yanlış bilgi", r_child: "Bir çocuk tehlikede olabilir", r_other: "Başka bir şey",
+    delete_acc: "Hesabımı sil", delete_acc_q: "Bu işlem profilini, gönderilerini, yorumlarını ve görsellerini kalıcı olarak siler. Onaylamak için SİL yaz.", deleted: "Hesabın silindi.",
+    hidden: "Şikâyetler sonrası gizlendi", error: "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    setup_t: "Topluluk neredeyse hazır", setup_b: "Veritabanı bağlantısı henüz ayarlanmadı.",
+    note: "Nazik ve meraklı ol. Gönderiler herkese açıktır. Adres, okul ya da telefon numarası gibi kişisel bilgilerini paylaşma. Üyeler 13 yaşında ya da daha büyük olmalıdır.",
+    ago_m: "dk", ago_h: "sa", ago_d: "g", now: "şimdi",
+    sims: { "cift-sarkac": "Çift Sarkaç", yorunge: "Kütleçekim", dalgalar: "Dalgalar", elektrik: "Elektrik Alanı", gaz: "Gaz", optik: "Işık", kuantum: "Kuantum", gorelilik: "Görelilik", ruzgar: "Rüzgâr Tüneli", devre: "Devreler", manyetizma: "Manyetizma", roket: "Roketler", karadelik: "Kara Delik", ses: "Ses" },
+  },
+};
+const EMOJIS = ["🔭","🚀","🪐","⚛️","🌌","🧲","💡","🌊","🔬","☄️","🌍","🧪","🦉","🐱","🐢","🌱","⚡","🎵"];
+
+// =====================================================================
+// DURUM VE YARDIMCILAR
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+let lang = params.get("lang") || localStorage.getItem("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+const t = (k) => I18N[lang][k] ?? k;
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function toast(m) { const e = $("#toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2000); }
+function ago(iso) {
+  const m = (Date.now() - new Date(iso)) / 60000;
+  if (m < 1) return t("now");
+  if (m < 60) return Math.floor(m) + " " + t("ago_m");
+  if (m < 1440) return Math.floor(m / 60) + " " + t("ago_h");
+  if (m < 14 * 1440) return Math.floor(m / 1440) + " " + t("ago_d");
+  return new Date(iso).toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" });
+}
+const link = (q) => "?" + new URLSearchParams({ ...q, lang }).toString();
+function go(q) { history.pushState(null, "", link(q)); route(); }
+window.addEventListener("popstate", () => route());
+// Yalnızca bu sitenin simülasyon yolları kabul edilir
+const SIMS = Object.keys(I18N.en.sims);
+const safeSimUrl = (u) => (typeof u === "string" && /^\/[a-z-]+\/(\?[^<>"'\s]*)?$/.test(u) && SIMS.includes(u.split("/")[1]) ? ".." + u : null);
+
+let sb = null, session = null, me = null;     // me: kendi profilim
+const configured = SUPABASE_URL && SUPABASE_ANON_KEY;
+
+// =====================================================================
+// BAŞLIK (giriş durumu)
+// =====================================================================
+function renderHeader() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = t(e.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-ph]").forEach((e) => (e.placeholder = t(e.dataset.i18nPh)));
+  $("#lang").textContent = lang === "en" ? "TR" : "EN";
+  $("#back").href = "../?lang=" + lang;
+  document.title = t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
+  const box = $("#me"); box.replaceChildren();
+  if (!configured) return;
+  if (!session) { const b = el("button", "primary", t("login")); b.onclick = () => $("#dLogin").showModal(); box.append(b); return; }
+  if (me) {
+    const a = el("a", "av", me.avatar); a.href = link({ u: me.username }); a.title = t("my_profile");
+    a.onclick = (e) => { e.preventDefault(); go({ u: me.username }); };
+    box.append(a);
+  }
+  const out = el("button", "ghost", t("logout")); out.onclick = async () => { await sb.auth.signOut(); };
+  box.append(out);
+}
+$("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; localStorage.setItem("lang", lang); const q = new URLSearchParams(location.search); q.set("lang", lang); history.replaceState(null, "", "?" + q); renderHeader(); route(); };
+
+// =====================================================================
+// GİRİŞ (Google ya da e-posta bağlantısı)
+// =====================================================================
+const redirectTo = () => location.origin + location.pathname + "?lang=" + lang + (sessionStorage.getItem("paylasim") ? "&yeni=1" : "");
+$("#gBtn").onclick = async () => {
+  const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo() } });
+  if (error) { $("#lErr").textContent = error.message; $("#lErr").hidden = false; }
+};
+$("#lSend").onclick = async () => {
+  const email = $("#lEmail").value.trim();
+  $("#lErr").hidden = $("#lOk").hidden = true;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("#lErr").textContent = t("email"); $("#lErr").hidden = false; return; }
+  $("#lSend").disabled = true;
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
+  $("#lSend").disabled = false;
+  if (error) { $("#lErr").textContent = error.message; $("#lErr").hidden = false; }
+  else { $("#lOk").textContent = t("link_sent"); $("#lOk").hidden = false; }
+};
+
+// =====================================================================
+// PROFİL OLUŞTURMA / DÜZENLEME
+// =====================================================================
+let pickedEmoji = "🔭";
+function openProfile(edit) {
+  const d = $("#dProfile");
+  $("#pTitle").textContent = t(edit ? "edit_profile" : "create_profile");
+  pickedEmoji = edit ? me.avatar : "🔭";
+  const box = $("#pEmojis"); box.replaceChildren();
+  for (const e of EMOJIS) {
+    const b = el("button", e === pickedEmoji ? "on" : "", e); b.type = "button";
+    b.onclick = () => { pickedEmoji = e; box.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); };
+    box.append(b);
+  }
+  $("#pName").value = edit ? me.display_name : (session.user.user_metadata?.full_name || "").slice(0, 40);
+  $("#pUser").value = edit ? me.username : "";
+  $("#pUser").disabled = !!edit;
+  $("#pBio").value = edit ? me.bio : "";
+  $("#pChecks").hidden = !!edit;
+  // Şartlar metnindeki bağlantılar
+  const tt = $("#pTermsTxt"); tt.replaceChildren();
+  const parts = t("terms_ok").split(/(\{terms\}|\{privacy\})/);
+  for (const p of parts) {
+    if (p === "{terms}" || p === "{privacy}") { const a = el("a", null, t(p.slice(1, -1))); a.href = `../sosyal/${p === "{terms}" ? "kosullar" : "gizlilik"}.html?lang=${lang}`; a.target = "_blank"; tt.append(a); }
+    else tt.append(p);
+  }
+  $("#pErr").hidden = true;
+  $("#pCancel").hidden = !edit;
+  let del = $("#pDelete");
+  if (!del) { del = el("button", "ghost", ""); del.id = "pDelete"; del.style.color = "var(--red)"; $("#pCancel").after(del); }
+  del.textContent = t("delete_acc"); del.hidden = !edit;
+  del.onclick = async () => {
+    const word = lang === "tr" ? "SİL" : "DELETE";
+    if ((prompt(t("delete_acc_q")) || "").trim().toLocaleUpperCase(lang) !== word) return;
+    del.disabled = true;
+    const { error } = await sb.rpc("delete_me");
+    del.disabled = false;
+    if (error) { $("#pErr").textContent = t("error"); $("#pErr").hidden = false; return; }
+    $("#dProfile").close(); await sb.auth.signOut(); toast(t("deleted")); go({});
+  };
+  $("#pSave").onclick = () => saveProfile(edit);
+  d.showModal();
+}
+async function saveProfile(edit) {
+  const err = (m) => { $("#pErr").textContent = m; $("#pErr").hidden = false; };
+  const display_name = $("#pName").value.trim(), username = $("#pUser").value.trim(), bio = $("#pBio").value.trim();
+  if (!display_name) return err(t("e_name"));
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) return err(t("e_user"));
+  if (!edit && !($("#pAge").checked && $("#pTerms").checked)) return err(t("e_checks"));
+  $("#pSave").disabled = true;
+  const row = { display_name, avatar: pickedEmoji, bio };
+  const { error } = edit
+    ? await sb.from("profiles").update(row).eq("id", session.user.id)
+    : await sb.from("profiles").insert({ ...row, id: session.user.id, username, age_ok: true, terms_ok: true });
+  $("#pSave").disabled = false;
+  if (error) return err(error.code === "23505" ? t("e_taken") : t("error"));
+  $("#dProfile").close();
+  await loadMe(); renderHeader(); route();
+}
+async function loadMe() {
+  me = null;
+  if (!session) return;
+  const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle();
+  me = data;
+}
+
+// =====================================================================
+// GÖNDERİ KARTI
+// =====================================================================
+let likedSet = new Set();
+async function loadLikes(posts) {
+  if (!session || !posts.length) return;
+  const { data } = await sb.from("likes").select("post_id").eq("user_id", session.user.id).in("post_id", posts.map((p) => p.id));
+  for (const r of data || []) likedSet.add(r.post_id);
+}
+const imgUrl = (path) => `${SUPABASE_URL}/storage/v1/object/public/snapshots/${path}`;
+function postCard(p, { detail = false } = {}) {
+  const c = el("article", "card");
+  const prof = p.profiles || {};
+  const head = el("div", "row");
+  const av = el("a", "av", prof.avatar || "🔭"); av.href = link({ u: prof.username }); av.onclick = (e) => { e.preventDefault(); go({ u: prof.username }); };
+  const who = el("div", "grow");
+  const nm = el("a", "name", prof.display_name || "?"); nm.href = av.href; nm.onclick = av.onclick;
+  who.append(nm, el("div", "handle", `@${prof.username} · ${ago(p.created_at)}`));
+  head.append(av, who);
+  // menü
+  if (session) {
+    const m = el("div", "menu"); const mb = el("button", "ghost", "⋯"); m.append(mb);
+    mb.onclick = (e) => {
+      e.stopPropagation();
+      document.querySelectorAll(".pop").forEach((x) => x.remove());
+      const pop = el("div", "pop");
+      if (p.user_id === session.user.id) {
+        const d = el("button", null, t("delete"));
+        d.onclick = async () => { if (!confirm(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); if (p.image_path) sb.storage.from("snapshots").remove([p.image_path]); detail ? go({}) : c.remove(); };
+        pop.append(d);
+      } else {
+        const r = el("button", null, t("report")); r.onclick = () => openReport({ post_id: p.id }); pop.append(r);
+      }
+      m.append(pop);
+    };
+    head.append(m);
+  }
+  c.append(head);
+  if (p.hidden) c.append(el("p", "err", t("hidden")));
+  c.append(el("p", "body", p.body));
+  // simülasyon eki
+  const su = safeSimUrl(p.sim_url);
+  if (su || p.image_path) {
+    const a = el("a", "sim"); if (su) a.href = su + (su.includes("?") ? "&" : "?") + "lang=" + lang;
+    if (p.image_path) { const im = el("img"); im.src = imgUrl(p.image_path); im.alt = I18N[lang].sims[p.sim] || ""; im.loading = "lazy"; a.append(im); }
+    const bar = el("div", "bar"); bar.append(el("span", null, "🧪 " + (I18N[lang].sims[p.sim] || "")), el("b", null, su ? t("open_sim") : ""));
+    a.append(bar); c.append(a);
+  }
+  // eylemler
+  const acts = el("div", "acts");
+  const lb = el("button", "ghost" + (likedSet.has(p.id) ? " liked" : ""), `${likedSet.has(p.id) ? "♥" : "♡"} ${p.like_count || ""}`);
+  lb.title = t("like");
+  lb.onclick = async () => {
+    if (!session || !me) return needLogin();
+    const was = likedSet.has(p.id);
+    const res = was ? await sb.from("likes").delete().eq("user_id", session.user.id).eq("post_id", p.id)
+                    : await sb.from("likes").insert({ user_id: session.user.id, post_id: p.id });
+    if (res.error) return toast(t("error"));
+    was ? likedSet.delete(p.id) : likedSet.add(p.id);
+    p.like_count = Math.max(0, (p.like_count || 0) + (was ? -1 : 1));
+    lb.textContent = `${was ? "♡" : "♥"} ${p.like_count || ""}`; lb.classList.toggle("liked", !was);
+  };
+  const cb = el("button", "ghost", `💬 ${p.comment_count || ""}`); cb.title = t("comment");
+  cb.onclick = () => go({ p: p.id });
+  const sh = el("button", "ghost", "🔗"); sh.title = t("share");
+  sh.onclick = async () => { const u = location.origin + location.pathname + "?p=" + p.id; try { await navigator.clipboard.writeText(u); toast(t("copied")); } catch { prompt("", u); } };
+  acts.append(lb, cb, el("span", "sp"), sh);
+  c.append(acts);
+  return c;
+}
+document.addEventListener("click", () => document.querySelectorAll(".pop").forEach((x) => x.remove()));
+function needLogin() { if (!session) $("#dLogin").showModal(); else if (!me) openProfile(false); }
+
+// =====================================================================
+// ŞİKÂYET
+// =====================================================================
+let reportTarget = null;
+function openReport(target) {
+  reportTarget = target;
+  const s = $("#rReason"); s.replaceChildren();
+  for (const r of ["spam", "abuse", "sexual", "violence", "misinfo", "child", "other"]) { const o = el("option", null, t("r_" + r)); o.value = r; s.append(o); }
+  $("#rNote").value = ""; $("#rErr").hidden = true;
+  $("#dReport").showModal();
+}
+$("#rSend").onclick = async () => {
+  const { error } = await sb.from("reports").insert({ ...reportTarget, reporter: session.user.id, reason: $("#rReason").value, note: $("#rNote").value.trim() });
+  if (error && error.code !== "23505") { $("#rErr").textContent = t("error"); $("#rErr").hidden = false; return; }
+  $("#dReport").close(); toast(t("reported"));
+};
+
+// =====================================================================
+// GÖNDERİ YAZMA (simülasyondan gelen ek ile)
+// =====================================================================
+function composer() {
+  const c = el("div", "card composer");
+  if (!session || !me) {
+    const r = el("div", "row"); r.append(el("div", "grow muted", t("login_to")));
+    const b = el("button", "primary", t("login")); b.onclick = needLogin; r.append(b); c.append(r);
+    return c;
+  }
+  let att = null;
+  try { att = JSON.parse(sessionStorage.getItem("paylasim") || "null"); } catch {}
+  const head = el("div", "row"); head.append(el("div", "av", me.avatar));
+  const ta = el("textarea"); ta.maxLength = 500; ta.placeholder = t("compose_ph"); head.append(ta); ta.style.flex = "1";
+  c.append(head);
+  const attBox = el("div");
+  function showAtt() {
+    attBox.replaceChildren();
+    if (!att) { attBox.append(el("p", "muted small", t("compose_hint"))); return; }
+    const a = el("div", "sim");
+    if (att.img) { const im = el("img"); im.src = att.img; a.append(im); }
+    const bar = el("div", "bar"); bar.append(el("span", null, "🧪 " + t("attached") + ": " + (I18N[lang].sims[att.sim] || att.sim)));
+    const rm = el("button", "ghost", t("remove")); rm.onclick = () => { att = null; sessionStorage.removeItem("paylasim"); showAtt(); };
+    bar.append(rm); a.append(bar); attBox.append(a);
+  }
+  showAtt();
+  c.append(attBox);
+  const foot = el("div", "acts"); const cnt = el("span", "muted small", "0/500"); const sp = el("span", "sp");
+  const pb = el("button", "primary", t("post")); pb.disabled = true;
+  const errp = el("p", "err"); errp.hidden = true;
+  ta.oninput = () => { cnt.textContent = `${ta.value.length}/500`; pb.disabled = !ta.value.trim(); };
+  pb.onclick = async () => {
+    pb.disabled = true; errp.hidden = true;
+    try {
+      let image_path = null;
+      if (att && att.img) {
+        const blob = await (await fetch(att.img)).blob();
+        const ext = blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg";
+        const name = `${session.user.id}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        const up = await sb.storage.from("snapshots").upload(name, blob, { contentType: blob.type, upsert: false });
+        if (up.error) throw up.error;
+        image_path = name;
+      }
+      const row = { user_id: session.user.id, body: ta.value.trim() };
+      if (att && SIMS.includes(att.sim)) { row.sim = att.sim; if (/^\/[a-z-]+\/(\?[^<>"'\s]*)?$/.test(att.url || "")) row.sim_url = att.url; }
+      if (image_path) row.image_path = image_path;
+      const { error } = await sb.from("posts").insert(row);
+      if (error) throw error;
+      sessionStorage.removeItem("paylasim");
+      const q = new URLSearchParams(location.search); q.delete("yeni"); history.replaceState(null, "", "?" + q);
+      route();
+    } catch (e) { errp.textContent = (e && e.message && /sınır|limit/i.test(e.message)) ? e.message : t("error"); errp.hidden = false; pb.disabled = false; }
+  };
+  foot.append(cnt, sp, pb); c.append(foot, errp);
+  if (params.get("yeni")) setTimeout(() => ta.focus(), 50);
+  return c;
+}
+
+// =====================================================================
+// AKIŞ
+// =====================================================================
+const SEL = "id,user_id,body,sim,sim_url,image_path,like_count,comment_count,hidden,created_at,profiles(username,display_name,avatar)";
+let feedTab = "explore";
+async function renderFeed() {
+  const M = $("#main"); M.replaceChildren(composer());
+  const tabs = el("div", "tabs");
+  for (const k of ["explore", "following", "top"]) {
+    const b = el("button", feedTab === k ? "on" : "", t("t_" + k));
+    b.onclick = () => { feedTab = k; renderFeed(); };
+    tabs.append(b);
+  }
+  M.append(tabs);
+  const list = el("div"); M.append(list);
+  const more = el("button", "more", t("more")); more.hidden = true; M.append(more);
+  let cursor = null;
+  let followIds = null;
+  if (feedTab === "following") {
+    if (!session) { list.append(el("div", "empty", t("login_to"))); return; }
+    const { data } = await sb.from("follows").select("followee").eq("follower", session.user.id);
+    followIds = (data || []).map((r) => r.followee);
+    if (!followIds.length) { list.append(el("div", "empty", t("nothing_follow"))); return; }
+  }
+  async function page() {
+    let q = sb.from("posts").select(SEL).limit(20);
+    if (feedTab === "top") q = q.gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString()).order("like_count", { ascending: false }).order("created_at", { ascending: false });
+    else q = q.order("created_at", { ascending: false });
+    if (followIds) q = q.in("user_id", followIds);
+    if (cursor && feedTab !== "top") q = q.lt("created_at", cursor);
+    if (cursor && feedTab === "top") q = q.range(cursor, cursor + 19);
+    const { data, error } = await q;
+    if (error) { list.append(el("div", "empty", t("error"))); return; }
+    await loadLikes(data);
+    if (!data.length && !cursor) list.append(el("div", "empty", t("nothing")));
+    for (const p of data) list.append(postCard(p));
+    more.hidden = data.length < 20;
+    cursor = feedTab === "top" ? (cursor || 0) + data.length : data.length ? data[data.length - 1].created_at : cursor;
+  }
+  more.onclick = page;
+  await page();
+  M.append(el("p", "note", t("note")));
+}
+
+// =====================================================================
+// GÖNDERİ AYRINTISI VE YORUMLAR
+// =====================================================================
+async function renderPost(id) {
+  const M = $("#main"); M.replaceChildren();
+  const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); };
+  { const tb = el("div", "tabs"); tb.append(bk); M.append(tb); }
+  const { data: p } = await sb.from("posts").select(SEL).eq("id", id).maybeSingle();
+  if (!p) { M.append(el("div", "empty", t("not_found"))); return; }
+  await loadLikes([p]);
+  M.append(postCard(p, { detail: true }));
+  const box = el("div", "card"); box.append(el("h3", null, t("comments")));
+  const list = el("div"); box.append(list);
+  async function load() {
+    list.replaceChildren();
+    const { data } = await sb.from("comments").select("id,user_id,body,created_at,hidden,profiles(username,display_name,avatar)").eq("post_id", id).order("created_at").limit(200);
+    if (!data || !data.length) list.append(el("div", "muted small", t("nothing")));
+    for (const c of data || []) {
+      const d = el("div", "comment"); const r = el("div", "row");
+      const av = el("a", "av", c.profiles?.avatar || "🔭"); av.style.cssText = "width:32px;height:32px;font-size:17px"; av.href = link({ u: c.profiles?.username });
+      const w = el("div", "grow"); const nm = el("a", "name", c.profiles?.display_name || "?"); nm.href = av.href;
+      w.append(nm, el("span", "handle", `  @${c.profiles?.username} · ${ago(c.created_at)}`));
+      r.append(av, w);
+      if (session) {
+        const own = c.user_id === session.user.id;
+        const b = el("button", "ghost small", own ? t("delete") : t("report"));
+        b.onclick = async () => {
+          if (!own) return openReport({ comment_id: c.id });
+          if (!confirm(t("del_q"))) return;
+          await sb.from("comments").delete().eq("id", c.id); load();
+        };
+        r.append(b);
+      }
+      d.append(r, el("p", "body", c.body)); list.append(d);
+    }
+  }
+  await load();
+  if (session && me) {
+    const f = el("div", "row"); f.style.marginTop = "10px";
+    const inp = el("input"); inp.maxLength = 300; inp.placeholder = t("comment_ph");
+    const s = el("button", "primary", t("send"));
+    s.onclick = async () => {
+      const body = inp.value.trim(); if (!body) return;
+      s.disabled = true;
+      const { error } = await sb.from("comments").insert({ post_id: id, user_id: session.user.id, body });
+      s.disabled = false;
+      if (error) return toast(/sınır|limit/i.test(error.message) ? error.message : t("error"));
+      inp.value = ""; load();
+    };
+    inp.onkeydown = (e) => { if (e.key === "Enter") s.click(); };
+    f.append(inp, s); box.append(f);
+  } else {
+    const b = el("button", "primary", t("login")); b.style.marginTop = "10px"; b.onclick = needLogin; box.append(b);
+  }
+  M.append(box);
+}
+
+// =====================================================================
+// PROFİL SAYFASI
+// =====================================================================
+async function renderProfile(username) {
+  const M = $("#main"); M.replaceChildren();
+  const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); };
+  { const tb = el("div", "tabs"); tb.append(bk); M.append(tb); }
+  const { data: pr } = await sb.from("profiles").select("id,username,display_name,avatar,bio,created_at").eq("username", username).maybeSingle();
+  if (!pr) { M.append(el("div", "empty", t("not_found"))); return; }
+  const [fr, fg, pc] = await Promise.all([
+    sb.from("follows").select("*", { count: "exact", head: true }).eq("followee", pr.id),
+    sb.from("follows").select("*", { count: "exact", head: true }).eq("follower", pr.id),
+    sb.from("posts").select("*", { count: "exact", head: true }).eq("user_id", pr.id),
+  ]);
+  const c = el("div", "card"); const r = el("div", "row");
+  const info = el("div", "grow"); info.append(el("div", "name", pr.display_name), el("div", "handle", "@" + pr.username));
+  r.append(el("div", "av big", pr.avatar), info);
+  if (session && me && pr.id === me.id) {
+    const e = el("button", null, t("edit_profile")); e.onclick = () => openProfile(true); r.append(e);
+  } else if (session) {
+    const { data: f } = await sb.from("follows").select("follower").eq("follower", session.user.id).eq("followee", pr.id).maybeSingle();
+    let on = !!f;
+    const b = el("button", on ? "on" : "primary", t(on ? "following" : "follow"));
+    b.onclick = async () => {
+      if (!me) return needLogin();
+      const res = on ? await sb.from("follows").delete().eq("follower", session.user.id).eq("followee", pr.id)
+                     : await sb.from("follows").insert({ follower: session.user.id, followee: pr.id });
+      if (res.error) return toast(t("error"));
+      on = !on; b.className = on ? "on" : "primary"; b.textContent = t(on ? "following" : "follow");
+    };
+    r.append(b);
+  }
+  c.append(r);
+  if (pr.bio) c.append(el("p", "body", pr.bio));
+  const cn = el("div", "counts muted");
+  for (const [n, k] of [[pc.count, "posts"], [fr.count, "followers"], [fg.count, "followings"]]) { const s = el("span"); s.append(el("b", null, String(n ?? 0)), " " + t(k)); cn.append(s); }
+  c.append(cn); M.append(c);
+  const { data: posts } = await sb.from("posts").select(SEL).eq("user_id", pr.id).order("created_at", { ascending: false }).limit(40);
+  await loadLikes(posts || []);
+  if (!posts || !posts.length) M.append(el("div", "empty", t("nothing")));
+  for (const p of posts || []) M.append(postCard(p));
+}
+
+// =====================================================================
+// YÖNLENDİRME
+// =====================================================================
+async function route() {
+  const q = new URLSearchParams(location.search);
+  if (!configured) {
+    const M = $("#main"); M.replaceChildren();
+    const c = el("div", "card setup"); c.append(el("h3", null, t("setup_t")), el("p", "muted", t("setup_b"))); M.append(c);
+    return;
+  }
+  if (q.get("p")) return renderPost(+q.get("p"));
+  if (q.get("u")) return renderProfile(q.get("u"));
+  return renderFeed();
+}
+
+// =====================================================================
+// BAŞLAT
+// =====================================================================
+renderHeader();
+if (!configured) route();
+else {
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "pkce" } });
+  const { data } = await sb.auth.getSession();
+  session = data.session;
+  await loadMe();
+  renderHeader();
+  if (session && !me) openProfile(false);
+  route();
+  sb.auth.onAuthStateChange(async (ev, s) => {
+    if (ev === "INITIAL_SESSION" || ev === "TOKEN_REFRESHED") return;
+    session = s; await loadMe(); renderHeader();
+    if (session && !me) openProfile(false);
+    if ($("#dLogin").open) $("#dLogin").close();
+    route();
+  });
+}
+</script>
+</body>
+</html>
