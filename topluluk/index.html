@@ -81,6 +81,45 @@
   .chatbar { display:flex; gap:6px; padding:10px; border-top:1px solid var(--border); }
   .chatbar textarea { flex:1; min-height:42px; max-height:140px; resize:vertical; }
   .daysep { align-self:center; font-size:12px; color:var(--muted); margin:6px 0; }
+  body.chatopen { overflow:hidden; }
+  .chatfull { position:fixed; inset:0; z-index:40; background:var(--bg); display:flex; flex-direction:column; height:100dvh; }
+  .chead { display:flex; align-items:center; gap:10px; padding:8px max(12px, calc((100% - 860px) / 2)); border-bottom:1px solid var(--border); background:var(--panel); }
+  .chead .ghost { font-size:20px; padding:4px 10px; }
+  .chatfull .chat { flex:1; min-height:0; max-height:none; overflow-y:auto; padding:14px max(12px, calc((100% - 860px) / 2)); }
+  .dmsafe { align-self:center; text-align:center; max-width:560px; margin:4px 0 10px; }
+  .chatfull .chatbar { padding:8px max(10px, calc((100% - 860px) / 2)); border-top:1px solid var(--border); background:var(--panel); align-items:flex-end; }
+  .chatfull .chatbar textarea { resize:none; min-height:42px; max-height:168px; overflow-y:hidden; line-height:1.4; overflow-wrap:anywhere; }
+  .plus { font-size:22px; padding:4px 10px; line-height:1; }
+  .plus.on { color:var(--accent); }
+  .dmerr { margin:0; padding:6px max(12px, calc((100% - 860px) / 2)); }
+  .tray { border-top:1px solid var(--border); background:var(--panel); padding:10px max(10px, calc((100% - 860px) / 2)); max-height:42vh; overflow-y:auto; }
+  .amenu { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; }
+  .aopt { display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 4px; font-size:13px; }
+  .aopt .ai { font-size:26px; }
+  .stkgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); gap:6px; }
+  .stkb { display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 4px; }
+  .stkb span { font-size:34px; } .stkb small { font-size:11px; color:var(--muted); text-align:center; }
+  .simgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; }
+  .simb { text-align:left; padding:10px; }
+  .pollform { display:flex; flex-direction:column; gap:8px; }
+  .bub { overflow-wrap:anywhere; }
+  .bub.att { max-width:min(78%, 380px); }
+  .bub .txt.clamp { display:-webkit-box; -webkit-line-clamp:14; -webkit-box-orient:vertical; overflow:hidden; }
+  .bub .more { background:none; border:0; color:var(--accent); padding:2px 0; font-size:13px; cursor:pointer; }
+  .bub.bare { background:none !important; padding:2px; text-align:center; }
+  .stk { font-size:72px; line-height:1.1; }
+  .stkl { font-size:12px; color:var(--muted); }
+  .dm1 img, .dmgif, .dmvid { display:block; width:100%; max-height:420px; object-fit:contain; border-radius:12px; background:#000; cursor:zoom-in; margin-bottom:4px; }
+  .dmgrid { display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-bottom:4px; }
+  .dmgrid img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; cursor:zoom-in; }
+  .simcard { display:flex; align-items:center; gap:10px; padding:10px; border-radius:12px; background:rgba(255,255,255,.07); color:inherit; text-decoration:none; margin-bottom:4px; }
+  .simcard .si { font-size:28px; } .simcard .go { color:var(--accent); font-size:13px; white-space:nowrap; }
+  .poll { display:flex; flex-direction:column; gap:6px; min-width:220px; margin-bottom:4px; }
+  .pq { font-weight:700; }
+  .popt { position:relative; overflow:hidden; display:flex; justify-content:space-between; gap:8px; text-align:left; padding:8px 10px; border-radius:10px; }
+  .popt.on { outline:2px solid var(--accent); }
+  .pfill { position:absolute; inset:0 auto 0 0; background:rgba(110,160,255,.25); transition:width .3s; }
+  .plab, .pn { position:relative; } .pn { font-size:12px; color:var(--muted); white-space:nowrap; }
   .beta { margin-top:12px; background:rgba(255,190,60,.08); border:1px solid rgba(255,190,60,.45); color:#ffd36b; border-radius:12px; padding:10px 14px; font-size:14px; }
   .beta summary { cursor:pointer; line-height:1.45; }
   .beta summary span { color:var(--text); }
@@ -278,6 +317,14 @@ const I18N = {
     beta_3: "Features can break, show errors or behave unexpectedly; there is no guarantee of uptime or data backup.",
     beta_4: "Automatic content screening isn't ready yet; if you see something harmful, use “Report”.",
     beta_5: "By using the community during this phase you accept these risks. Simulations and Discoveries are not affected.",
+    dm_attach: "Attach", dm_a_media: "Photo / video", dm_a_stk: "Sticker", dm_a_sim: "Simulation", dm_a_poll: "Poll",
+    dm_votes: "votes", dm_more: "Show more", dm_sim_open: "Open", dm_sim_sub: "Interactive simulation",
+    dm_poll_q: "Ask a question…", dm_poll_opt: "Option", dm_poll_add: "Option", dm_poll_send: "Send poll", dm_poll_need: "Write a question and at least 2 options.",
+    dm_gif_big: "GIF must be 8 MB or smaller.", dm_bad_file: "This file type can't be sent.",
+    stk_eureka: "Eureka!", stk_roket: "Launch!", stk_atom: "Atomic!", stk_elma: "Gravity!", stk_karadelik: "Swallowed it", stk_saturn: "Ringed hello",
+    stk_dna: "It's in my genes", stk_teleskop: "Observing", stk_mikroskop: "Let's zoom in", stk_miknatis: "Attraction", stk_simsek: "Shocked!",
+    stk_dunya: "Hello World", stk_alkis: "Bravo!", stk_kalp: "With love", stk_dusunce: "Hmm, theory…", stk_kahkaha: "Quantum laugh",
+    stk_vay: "Mind blown", stk_tamam: "Got it", stk_uyku: "Entropy rising", stk_yildiz: "You're a star",
     dm: "Messages", dm_t: "✉️ Messages", dm_none: "No messages yet. Open someone's profile and tap “Message” to start a chat.", dm_btn: "✉️ Message",
     dm_ph: "Write a message…", dm_send: "Send", dm_you: "You: ", dm_cant: "You can't message this person.", dm_new: "New message",
     dm_policy: "Who can send you the first message?", dm_p_everyone: "Everyone", dm_p_following: "Only people I follow (recommended)", dm_p_nobody: "No one",
@@ -337,6 +384,14 @@ const I18N = {
     beta_3: "Özellikler bozulabilir, hata verebilir ya da beklenmedik davranabilir; kesintisiz çalışma ya da veri yedeği garantisi yoktur.",
     beta_4: "Otomatik içerik denetimi henüz hazır değil; zararlı bir şey görürsen “Şikâyet et”i kullan.",
     beta_5: "Bu aşamada topluluğu kullanarak bu riskleri kabul etmiş olursun. Simülasyonlar ve Keşifler bundan etkilenmez.",
+    dm_attach: "Ek", dm_a_media: "Fotoğraf / video", dm_a_stk: "Çıkartma", dm_a_sim: "Simülasyon", dm_a_poll: "Anket",
+    dm_votes: "oy", dm_more: "Devamını göster", dm_sim_open: "Aç", dm_sim_sub: "Etkileşimli simülasyon",
+    dm_poll_q: "Bir soru sor…", dm_poll_opt: "Seçenek", dm_poll_add: "Seçenek", dm_poll_send: "Anketi gönder", dm_poll_need: "Bir soru ve en az 2 seçenek yaz.",
+    dm_gif_big: "GIF en fazla 8 MB olabilir.", dm_bad_file: "Bu dosya türü gönderilemez.",
+    stk_eureka: "Eureka!", stk_roket: "Fırlat!", stk_atom: "Atom gibi!", stk_elma: "Yerçekimi!", stk_karadelik: "Kara delik gibi yuttum", stk_saturn: "Halkalı selam",
+    stk_dna: "Genlerimde var", stk_teleskop: "Gözlemdeyim", stk_mikroskop: "Yakından bakalım", stk_miknatis: "Çekim var", stk_simsek: "Şok!",
+    stk_dunya: "Merhaba Dünya", stk_alkis: "Bravo!", stk_kalp: "Sevgiyle", stk_dusunce: "Hmm, teori…", stk_kahkaha: "Kuantum kahkaha",
+    stk_vay: "Beyin yandı", stk_tamam: "Tamamdır", stk_uyku: "Entropi arttı", stk_yildiz: "Yıldızsın",
     dm: "Mesajlar", dm_t: "✉️ Mesajlar", dm_none: "Henüz mesaj yok. Birinin profilini açıp “Mesaj”a basarak sohbet başlatabilirsin.", dm_btn: "✉️ Mesaj",
     dm_ph: "Bir mesaj yaz…", dm_send: "Gönder", dm_you: "Sen: ", dm_cant: "Bu kişiye mesaj gönderemezsin.", dm_new: "Yeni mesaj",
     dm_policy: "Sana ilk mesajı kimler atabilir?", dm_p_everyone: "Herkes", dm_p_following: "Yalnızca takip ettiklerim (önerilen)", dm_p_nobody: "Hiç kimse",
@@ -451,7 +506,7 @@ const configured = SUPABASE_URL && SUPABASE_ANON_KEY;
 // BİLDİRİMLER: zil + okunmamış sayısı, yeni bildirim anında gelir (Realtime),
 // bağlantı koparsa dakikada bir yoklanır.
 // ---------------------------------------------------------------------
-let unread = 0, dmUnread = 0, notifChan = null, notifTimer = null, chatHook = null;
+let unread = 0, dmUnread = 0, notifChan = null, notifTimer = null, chatHook = null, chatCleanup = null;
 async function refreshUnread() {
   if (!session) { unread = 0; return paintBell(); }
   const [{ count }, dmr] = await Promise.all([
@@ -1356,45 +1411,142 @@ async function renderInbox() {
   }
   M.append(box);
 }
+const STICKERS = { eureka: "💡", roket: "🚀", atom: "⚛️", elma: "🍎", karadelik: "🕳️", saturn: "🪐", dna: "🧬", teleskop: "🔭", mikroskop: "🔬", miknatis: "🧲",
+  simsek: "⚡", dunya: "🌍", alkis: "👏", kalp: "❤️", dusunce: "🤔", kahkaha: "😂", vay: "🤯", tamam: "👍", uyku: "😴", yildiz: "⭐" };
+const dmUrls = new Map();
+function dmUrl(path) {
+  if (!dmUrls.has(path)) dmUrls.set(path, sb.storage.from("dm").createSignedUrl(path, 6 * 3600).then((r) => (r.data ? r.data.signedUrl : "")));
+  return dmUrls.get(path);
+}
+const dmImg = (path, cls) => { const im = el("img", cls); im.alt = ""; im.loading = "lazy"; dmUrl(path).then((u) => { im.src = u; }); im.onclick = () => im.src && openLightbox(im.src); return im; };
+function dmPaths(m) {
+  const d = m.data || {}, out = [];
+  if (m.kind === "image") for (const it of d.items || []) out.push(it.path);
+  if (m.kind === "video") { out.push(d.path); if (d.poster) out.push(d.poster); }
+  if (m.kind === "gif") out.push(d.path);
+  return out.filter((p) => typeof p === "string" && /^[0-9]+\//.test(p));
+}
 async function renderChat(username) {
-  const M = $("#main"); M.replaceChildren(backTo({ mesajlar: 1 }, "← " + t("dm")));
-  if (!session || !me) { M.append(el("div", "empty", t("login_to"))); return; }
+  const M = $("#main"); M.replaceChildren();
+  if (!session || !me) { M.append(backTo({ mesajlar: 1 }, "← " + t("dm")), el("div", "empty", t("login_to"))); return; }
   const { data: o } = await sb.from("profiles").select(PSEL).eq("username", username).maybeSingle();
-  if (!o || o.id === me.id) { M.append(el("div", "empty", t("not_found"))); return; }
-  const card = el("div", "card"); card.style.padding = "0";
-  const head = el("div", "row"); head.style.padding = "10px 12px"; head.style.borderBottom = "1px solid var(--border)";
-  const who = el("a", "grow"); who.href = link({ u: o.username }); who.style.textDecoration = "none"; who.style.color = "inherit";
+  if (!o || o.id === me.id) { M.append(backTo({ mesajlar: 1 }, "← " + t("dm")), el("div", "empty", t("not_found"))); return; }
+  document.body.classList.add("chatopen");
+  const wrap = el("div", "chatfull");
+  // Üst çubuk
+  const head = el("div", "chead");
+  const bk = el("button", "ghost", "←"); bk.title = t("dm"); bk.onclick = () => go({ mesajlar: 1 });
+  const who = el("a", "grow"); who.href = link({ u: o.username }); who.style.cssText = "text-decoration:none;color:inherit;min-width:0";
   who.onclick = (e) => { e.preventDefault(); go({ u: o.username }); };
   const nm = el("div", "name", o.display_name); const bd = badge(o.id); if (bd) nm.append(bd);
   who.append(nm, el("div", "handle", "@" + o.username));
-  head.append(avNode(o), who); card.append(head);
-  card.append(el("p", "muted small", t("dm_safety"))); card.lastChild.style.cssText = "margin:0;padding:8px 12px;border-bottom:1px solid var(--border)";
-  const list = el("div", "chat"); card.append(list);
-  const bar = el("form", "chatbar"); const ta = el("textarea"); ta.maxLength = 1000; ta.placeholder = t("dm_ph"); ta.rows = 1;
-  const send = el("button", "primary", t("dm_send")); send.type = "submit"; bar.append(ta, send);
-  const errp = el("p", "err"); errp.hidden = true; errp.style.padding = "0 12px 10px";
-  card.append(bar, errp); M.append(card);
+  head.append(bk, avNode(o), who); wrap.append(head);
+  const list = el("div", "chat");
+  const safety = el("p", "muted small dmsafe", t("dm_safety")); list.append(safety);
+  wrap.append(list);
+  // Ek seçici alanı + yazma çubuğu
+  const tray = el("div", "tray"); tray.hidden = true;
+  const bar = el("form", "chatbar");
+  const plus = el("button", "ghost plus", "＋"); plus.type = "button"; plus.title = t("dm_attach");
+  const ta = el("textarea"); ta.maxLength = 4000; ta.placeholder = t("dm_ph"); ta.rows = 1;
+  const send = el("button", "primary", t("dm_send")); send.type = "submit";
+  bar.append(plus, ta, send);
+  const errp = el("p", "err dmerr"); errp.hidden = true;
+  const fileIn = el("input"); fileIn.type = "file"; fileIn.hidden = true;
+  wrap.append(tray, errp, bar, fileIn); M.append(wrap);
 
   const lo = me.id < o.id ? me.id : o.id, hi = me.id < o.id ? o.id : me.id;
-  let { data: conv } = await sb.from("conversations").select("id").eq("a", lo).eq("b", hi).maybeSingle();
+  const { data: conv } = await sb.from("conversations").select("id").eq("a", lo).eq("b", hi).maybeSingle();
   let cid = conv ? conv.id : null;
   const { data: allowed } = await sb.rpc("can_message", { target: o.id });
   if (!allowed) { bar.hidden = true; errp.textContent = t("dm_cant"); errp.hidden = false; }
 
+  const votes = new Map(); // message_id -> Map(user_id -> opt)
+  const polls = new Map(); // message_id -> yeniden çizme işlevi
   let lastDay = "";
   const fmtT = (d) => new Date(d).toLocaleTimeString(lang === "tr" ? "tr-TR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
   const fmtD = (d) => new Date(d).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const atBottom = () => list.scrollHeight - list.scrollTop - list.clientHeight < 120;
+  const toBottom = () => { list.scrollTop = list.scrollHeight; };
+
+  function pollBox(m) {
+    const box = el("div", "poll");
+    const draw = () => {
+      box.replaceChildren(el("div", "pq", "📊 " + (m.data.q || "")));
+      const vm = votes.get(m.id) || new Map(); const total = vm.size; const mine = vm.get(me.id);
+      (m.data.opts || []).forEach((op, i) => {
+        const n = [...vm.values()].filter((v) => v === i).length, pct = total ? Math.round((n * 100) / total) : 0;
+        const b = el("button", "popt" + (mine === i ? " on" : "")); b.type = "button";
+        const fill = el("span", "pfill"); fill.style.width = pct + "%";
+        b.append(fill, el("span", "plab", op), el("span", "pn", total ? `${pct}% · ${n}` : ""));
+        b.onclick = async () => {
+          const res = mine === i ? await sb.from("dm_votes").delete().eq("message_id", m.id).eq("user_id", me.id)
+                                 : await sb.from("dm_votes").upsert({ message_id: m.id, user_id: me.id, opt: i });
+          if (res.error) return toast(t("error"));
+          if (mine === i) vm.delete(me.id); else vm.set(me.id, i); votes.set(m.id, vm); draw();
+        };
+        box.append(b);
+      });
+      box.append(el("div", "muted small", total + " " + t("dm_votes")));
+    };
+    polls.set(m.id, draw); draw();
+    return box;
+  }
+  function content(m, mine) {
+    const d = m.data || {}, frag = document.createDocumentFragment();
+    if (m.kind === "image") {
+      const items = (d.items || []).slice(0, 4);
+      const g = el("div", items.length > 1 ? "dmgrid n" + items.length : "dm1");
+      for (const it of items) { const im = dmImg(it.path); if (items.length === 1 && +it.w > 0 && +it.h > 0) im.style.aspectRatio = `${+it.w} / ${+it.h}`; g.append(im); }
+      frag.append(g);
+    } else if (m.kind === "video") {
+      const v = el("video", "dmvid"); v.controls = true; v.playsInline = true; v.preload = "metadata";
+      if (+d.w > 0 && +d.h > 0) v.style.aspectRatio = `${+d.w} / ${+d.h}`;
+      dmUrl(d.path).then((u) => { v.src = u; }); if (d.poster) dmUrl(d.poster).then((u) => { v.poster = u; });
+      frag.append(v);
+    } else if (m.kind === "gif") {
+      frag.append(dmImg(d.path, "dmgif"));
+    } else if (m.kind === "sticker") {
+      frag.append(el("div", "stk", STICKERS[d.id] || "❔"), el("div", "stkl", t("stk_" + d.id)));
+    } else if (m.kind === "sim") {
+      const a = el("a", "simcard"); const url = safeSimUrl(d.url || "/" + d.sim + "/") || "../" + d.sim + "/";
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.append(el("span", "si", "🧪"), el("span", "grow", ""), el("span", "go", t("dm_sim_open") + " →"));
+      a.children[1].append(el("b", null, t("sims")[d.sim] || d.sim), el("div", "muted small", t("dm_sim_sub")));
+      frag.append(a);
+    } else if (m.kind === "poll") {
+      frag.append(pollBox(m));
+    }
+    if (m.body) {
+      const tx = el("div", "txt", m.body); frag.append(tx);
+      if (m.body.length > 700 || m.body.split("\n").length > 14) {
+        tx.classList.add("clamp"); const more = el("button", "more", t("dm_more")); more.type = "button";
+        more.onclick = () => { tx.classList.remove("clamp"); more.remove(); }; frag.append(more);
+      }
+    }
+    return frag;
+  }
   function bubble(m) {
     const day = fmtD(m.created_at); if (day !== lastDay) { list.append(el("div", "daysep", day)); lastDay = day; }
     const mine = m.sender === me.id;
-    const b = el("div", "bub " + (mine ? "me" : "them") + (m.hidden ? " gone" : ""));
-    b.append(document.createTextNode(m.hidden && !mine ? t("dm_reported_note") : m.body), el("span", "tm", fmtT(m.created_at) + (mine && m.read_at ? " ✓✓" : "")));
-    const x = el("button", "mx", "⋯"); x.type = "button"; x.title = mine ? t("dm_delete") : t("dm_report");
-    x.onclick = async () => {
-      if (mine) { if (!await ask(t("dm_delete") + "?")) return; const { error } = await sb.from("messages").delete().eq("id", m.id); if (!error) b.remove(); else toast(t("error")); }
-      else openReport({ message_id: m.id });
-    };
-    if (!m.hidden || mine) b.append(x);
+    const b = el("div", "bub " + (mine ? "me" : "them") + (m.hidden ? " gone" : "") + (m.kind === "sticker" ? " bare" : "") + (m.kind !== "text" ? " att" : ""));
+    b.dataset.id = m.id;
+    if (m.hidden && !mine) b.append(el("div", "txt", t("dm_reported_note")));
+    else b.append(content(m, mine));
+    b.append(el("span", "tm", fmtT(m.created_at) + (mine && m.read_at ? " ✓✓" : "")));
+    if (!m.hidden || mine) {
+      const x = el("button", "mx", "⋯"); x.type = "button"; x.title = mine ? t("dm_delete") : t("dm_report");
+      x.onclick = async () => {
+        if (mine) {
+          if (!await ask(t("dm_delete") + "?")) return;
+          const { error } = await sb.from("messages").delete().eq("id", m.id);
+          if (error) return toast(t("error"));
+          const ps = dmPaths(m); if (ps.length) sb.storage.from("dm").remove(ps);
+          b.remove();
+        } else openReport({ message_id: m.id });
+      };
+      b.append(x);
+    }
     list.append(b);
   }
   async function markRead() {
@@ -1403,29 +1555,144 @@ async function renderChat(username) {
     await sb.from("notifications").update({ read: true }).eq("kind", "message").eq("actor_id", o.id).eq("read", false);
     refreshUnread();
   }
+  const MSEL = "id,sender,body,kind,data,created_at,read_at,hidden";
   if (cid) {
-    const { data: msgs } = await sb.from("messages").select("id,sender,body,created_at,read_at,hidden").eq("conv_id", cid).order("id", { ascending: false }).limit(150);
-    for (const m of (msgs || []).reverse()) bubble(m);
-    list.scrollTop = list.scrollHeight;
+    const { data: msgs } = await sb.from("messages").select(MSEL).eq("conv_id", cid).order("id", { ascending: false }).limit(200);
+    const arr = (msgs || []).reverse();
+    const pids = arr.filter((m) => m.kind === "poll").map((m) => m.id);
+    if (pids.length) {
+      const { data: vs } = await sb.from("dm_votes").select("message_id,user_id,opt").in("message_id", pids);
+      for (const v of vs || []) { if (!votes.has(v.message_id)) votes.set(v.message_id, new Map()); votes.get(v.message_id).set(v.user_id, v.opt); }
+    }
+    for (const m of arr) bubble(m);
+    toBottom(); setTimeout(toBottom, 400);
     markRead();
   }
   chatHook = (m) => {
     if (!cid || m.conv_id !== cid) return false;
-    if (m.sender === me.id && list.querySelector(`[data-id="${m.id}"]`)) return true;
-    if (m.sender !== me.id) { bubble(m); list.scrollTop = list.scrollHeight; markRead(); }
+    if (list.querySelector(`[data-id="${m.id}"]`)) return true;
+    const stick = atBottom(); bubble(m); if (stick || m.sender === me.id) toBottom();
+    if (m.sender !== me.id) markRead();
     return true;
   };
-  ta.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); bar.requestSubmit(); } };
+  const vch = sb.channel("oylar-" + Date.now()).on("postgres_changes", { event: "*", schema: "public", table: "dm_votes" }, (ev) => {
+    const r = ev.new && ev.new.message_id ? ev.new : ev.old; if (!r || !polls.has(r.message_id)) return;
+    const vm = votes.get(r.message_id) || new Map();
+    if (ev.eventType === "DELETE") vm.delete(ev.old.user_id);
+    else vm.set(r.user_id, r.opt);
+    votes.set(r.message_id, vm); polls.get(r.message_id)();
+  }).subscribe();
+  chatCleanup = () => { sb.removeChannel(vch); };
+
+  async function ensureConv() {
+    if (cid) return cid;
+    const { data, error } = await sb.rpc("start_conversation", { target: o.id }); if (error) throw error;
+    cid = data; return cid;
+  }
+  async function sendMsg(kind, data, body) {
+    errp.hidden = true; send.disabled = true;
+    try {
+      await ensureConv();
+      const { data: m, error } = await sb.from("messages").insert({ conv_id: cid, sender: me.id, body: body || "", kind, data: data || null }).select(MSEL).single();
+      if (error) throw error;
+      if (!list.querySelector(`[data-id="${m.id}"]`)) { bubble(m); toBottom(); }
+      return true;
+    } catch (er) { errp.textContent = er && (er.code === "P0001" || er.local) ? er.message : t("error"); errp.hidden = false; return false; }
+    finally { send.disabled = false; }
+  }
+  const up = async (blob, ext, ctype) => {
+    const path = `${cid}/${rid()}.${ext}`;
+    const { error } = await sb.storage.from("dm").upload(path, blob, { contentType: ctype, upsert: false });
+    if (error) throw error; return path;
+  };
+  const busy = (on) => { plus.disabled = on; send.disabled = on; send.textContent = on ? "…" : t("dm_send"); };
+  async function sendFiles(files) {
+    files = [...files]; if (!files.length) return;
+    busy(true); errp.hidden = true;
+    try {
+      await ensureConv();
+      const gif = files.find((f) => f.type === "image/gif"), vid = files.find((f) => f.type.startsWith("video/"));
+      if (gif) {
+        if (gif.size > 8 * 1024 * 1024) throw Object.assign(new Error(t("dm_gif_big")), { local: true });
+        await sendMsg("gif", { path: await up(gif, "gif", "image/gif") });
+      } else if (vid) {
+        const v = await prepVideo(vid);
+        const path = await up(v.blob, v.ext, v.ctype);
+        const poster = v.poster ? await up(v.poster, "webp", "image/webp") : null;
+        await sendMsg("video", { path, poster, w: v.w, h: v.h, dur: v.dur }, ta.value.trim()); ta.value = ""; grow();
+      } else {
+        const imgs = files.filter((f) => f.type.startsWith("image/")).slice(0, 4);
+        if (!imgs.length) throw Object.assign(new Error(t("dm_bad_file")), { local: true });
+        const items = [];
+        for (const f of imgs) { const p = await prepImage(f); const jpg = p.blob.type === "image/jpeg"; items.push({ path: await up(p.blob, jpg ? "jpg" : "webp", p.blob.type), w: p.w, h: p.h }); }
+        await sendMsg("image", { items }, ta.value.trim()); ta.value = ""; grow();
+      }
+      closeTray();
+    } catch (er) { errp.textContent = er && (er.local || er.code === "P0001" || /Video|video|sn|MB/.test(er.message || "")) ? er.message : t("error"); errp.hidden = false; }
+    busy(false);
+  }
+  fileIn.onchange = () => { const f = fileIn.files; sendFiles(f).finally(() => { fileIn.value = ""; }); };
+
+  // Ek menüsü
+  let trayMode = null;
+  function closeTray() { tray.hidden = true; tray.replaceChildren(); trayMode = null; plus.classList.remove("on"); }
+  function openTray(mode) {
+    if (trayMode === mode) return closeTray();
+    trayMode = mode; tray.hidden = false; tray.replaceChildren(); plus.classList.add("on");
+    if (mode === "menu") {
+      const opts = [
+        ["📷", t("dm_a_media"), () => { fileIn.accept = "image/*,video/mp4,video/webm,video/quicktime"; fileIn.multiple = true; fileIn.click(); }],
+        ["🎞️", "GIF", () => { fileIn.accept = "image/gif"; fileIn.multiple = false; fileIn.click(); }],
+        ["😺", t("dm_a_stk"), () => openTray("stk")],
+        ["🧪", t("dm_a_sim"), () => openTray("sim")],
+        ["📊", t("dm_a_poll"), () => openTray("poll")],
+      ];
+      const g = el("div", "amenu");
+      for (const [ic, lb, fn] of opts) { const b = el("button", "aopt"); b.type = "button"; b.append(el("span", "ai", ic), el("span", null, lb)); b.onclick = fn; g.append(b); }
+      tray.append(g);
+    } else if (mode === "stk") {
+      const g = el("div", "stkgrid");
+      for (const [id, em] of Object.entries(STICKERS)) {
+        const b = el("button", "stkb"); b.type = "button"; b.title = t("stk_" + id); b.append(el("span", null, em), el("small", null, t("stk_" + id)));
+        b.onclick = async () => { if (await sendMsg("sticker", { id })) closeTray(); }; g.append(b);
+      }
+      tray.append(g);
+    } else if (mode === "sim") {
+      const g = el("div", "simgrid");
+      for (const s of SIMS) {
+        const b = el("button", "simb"); b.type = "button"; b.textContent = "🧪 " + (t("sims")[s] || s);
+        b.onclick = async () => { if (await sendMsg("sim", { sim: s }, ta.value.trim())) { ta.value = ""; grow(); closeTray(); } }; g.append(b);
+      }
+      tray.append(g);
+    } else if (mode === "poll") {
+      const f = el("div", "pollform");
+      const q = el("input"); q.maxLength = 200; q.placeholder = t("dm_poll_q");
+      const ops = el("div", "f"); ops.style.gap = "6px";
+      const addOpt = () => { if (ops.children.length >= 6) return; const i = el("input"); i.maxLength = 80; i.placeholder = t("dm_poll_opt") + " " + (ops.children.length + 1); ops.append(i); };
+      addOpt(); addOpt();
+      const row = el("div", "row");
+      const add = el("button", "ghost small", "＋ " + t("dm_poll_add")); add.type = "button"; add.onclick = addOpt;
+      const go2 = el("button", "primary small", t("dm_poll_send")); go2.type = "button";
+      go2.onclick = async () => {
+        const opts = [...ops.querySelectorAll("input")].map((i) => i.value.trim()).filter(Boolean);
+        if (!q.value.trim() || opts.length < 2) { errp.textContent = t("dm_poll_need"); errp.hidden = false; return; }
+        if (await sendMsg("poll", { q: q.value.trim(), opts })) closeTray();
+      };
+      row.append(add, el("span", "grow"), go2);
+      f.append(q, ops, row); tray.append(f); q.focus();
+    }
+  }
+  plus.onclick = () => (trayMode ? closeTray() : openTray("menu"));
+
+  // Yazı kutusu: yazdıkça aşağı doğru büyür, belli yükseklikten sonra kendi içinde kayar
+  function grow() { ta.style.height = "auto"; const h = Math.min(ta.scrollHeight, 168); ta.style.height = h + "px"; ta.style.overflowY = ta.scrollHeight > 168 ? "auto" : "hidden"; }
+  ta.addEventListener("input", grow);
+  ta.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); bar.requestSubmit(); } };
+  ta.addEventListener("paste", (e) => { const fs = [...(e.clipboardData?.files || [])]; if (fs.length) { e.preventDefault(); sendFiles(fs); } });
   bar.onsubmit = async (e) => {
     e.preventDefault(); const body = ta.value.trim(); if (!body) return;
-    send.disabled = true; errp.hidden = true;
-    try {
-      if (!cid) { const { data, error } = await sb.rpc("start_conversation", { target: o.id }); if (error) throw error; cid = data; }
-      const { data: m, error } = await sb.from("messages").insert({ conv_id: cid, sender: me.id, body }).select("id,sender,body,created_at,read_at,hidden").single();
-      if (error) throw error;
-      ta.value = ""; bubble(m); list.lastChild.dataset.id = m.id; list.scrollTop = list.scrollHeight;
-    } catch (er) { errp.textContent = er && er.code === "P0001" ? er.message : t("error"); errp.hidden = false; }
-    send.disabled = false; ta.focus();
+    if (await sendMsg("text", null, body)) { ta.value = ""; grow(); }
+    ta.focus();
   };
   if (allowed) ta.focus();
 }
@@ -1491,7 +1758,7 @@ async function route() {
     const c = el("div", "card setup"); c.append(el("h3", null, t("setup_t")), el("p", "muted", t("setup_b"))); M.append(c);
     return;
   }
-  chatHook = null;
+  chatHook = null; if (chatCleanup) { chatCleanup(); chatCleanup = null; } document.body.classList.remove("chatopen");
   if (q.get("bildirim")) return renderNotifs();
   if (q.get("mesajlar")) return renderInbox();
   if (q.get("mesaj")) return renderChat(q.get("mesaj"));
