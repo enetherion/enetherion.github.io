@@ -34,6 +34,11 @@ create table if not exists public.push_config (
 );
 alter table public.push_config enable row level security;
 revoke all on public.push_config from anon, authenticated;
+-- Sunucu fonksiyonu (service_role) bu tabloları kullanır
+grant all on public.push_config, public.push_subscriptions to service_role;
+grant select, update on public.notifications to service_role;
+grant select on public.profiles, public.comments to service_role;
+grant delete on public.push_subscriptions to service_role;
 
 -- Abone ol / abonelikten çık (aynı cihaz başka hesaba geçtiyse eski kayıt silinir)
 create or replace function public.push_subscribe(p_endpoint text, p_p256dh text, p_auth text, p_lang text default 'tr')

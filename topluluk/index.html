@@ -7,6 +7,9 @@
 <meta name="description" content="Share the experiments you build in Physics Playground, follow other curious minds and discuss science.">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   :root { --bg:#05070d; --panel:#111726; --panel2:#161e30; --text:#e6e9ef; --muted:#8b93a7; --accent:#6ea8ff; --border:#222b3d; --red:#ff6b7a; --green:#5fd39a; }
   * { box-sizing: border-box; }
@@ -75,6 +78,20 @@
   .counts { display:flex; gap:16px; margin-top:8px; font-size:14px; }
   .counts b { color: var(--text); }
   .setup { border:1px dashed #3a4a70; }
+  .media1 { margin-top:10px; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--border); }
+  .media1 img, .media1 video { display:block; width:100%; height:auto; max-height:75vh; object-fit:contain; background:#000; }
+  .mgrid { margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:4px; border-radius:12px; overflow:hidden; border:1px solid var(--border); }
+  .mgrid img { display:block; width:100%; aspect-ratio:1; object-fit:cover; cursor:zoom-in; background:#000; }
+  .mgrid.n3 img:first-child { grid-row: span 2; aspect-ratio:auto; height:100%; }
+  .picks { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .pick { position:relative; width:96px; height:96px; border-radius:10px; overflow:hidden; background:#000; border:1px solid var(--border); }
+  .pick img { width:100%; height:100%; object-fit:cover; display:block; }
+  .pick .x { position:absolute; top:3px; right:3px; width:24px; height:24px; padding:0; border-radius:50%; background:rgba(0,0,0,.75); color:#fff; font-size:13px; line-height:22px; }
+  .pick .tag { position:absolute; left:4px; bottom:4px; font-size:11px; background:rgba(0,0,0,.7); color:#fff; padding:1px 5px; border-radius:5px; }
+  dialog.lb { padding:0; background:#000; border:0; max-width:96vw; max-height:94vh; }
+  dialog.lb img { display:block; max-width:96vw; max-height:94vh; object-fit:contain; }
+  dialog.lb::backdrop { background:rgba(0,0,0,.85); }
+  .pushcard b { color: var(--text); }
   .bell { position:relative; font-size:18px; padding:6px 10px; }
   .bell .cnt { position:absolute; top:0; right:0; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:var(--red); color:#fff; font-size:11px; font-weight:700; line-height:17px; text-align:center; }
   .notif { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
@@ -173,6 +190,12 @@ const I18N = {
     r_spam: "Spam or advertising", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence or threats", r_misinfo: "Dangerous misinformation", r_child: "A child may be at risk", r_other: "Something else",
     delete_acc: "Delete my account", delete_acc_q: "This permanently deletes your profile, posts, comments and images. Type DELETE to confirm.", deleted: "Your account has been deleted.",
     hidden: "Hidden after reports",
+    add_media: "📷 Photo / video", m_proc: "Preparing…", m_up: "Uploading…", m_max4: "You can add up to 4 photos.", m_vid1: "A video is shared on its own.",
+    m_vbig: "Video is too large (max 25 MB). Try a shorter clip.", m_vlong: "Video is too long (max 90 seconds).", m_vbad: "This video format can't be played here. Try MP4 (H.264).",
+    m_ibad: "This image couldn't be read. Try JPG or PNG.", m_simone: "Remove the attached simulation to add photos or videos.", m_rule: "Only share photos and videos you took yourself or have the right to share. No nudity, violence or other people's private info.",
+    p_t: "📲 Push notifications", p_off: "Get notified on this device even when the site is closed.", p_on: "✅ Push notifications are on for this device.", p_enable: "Turn on", p_disable: "Turn off",
+    p_denied: "Notifications are blocked for this site in your browser settings. Allow them there, then try again.", p_unsup: "This browser doesn't support push notifications.",
+    p_ios: "On iPhone/iPad: tap Share → “Add to Home Screen”, open the app from your home screen, then turn notifications on here.", p_err: "Couldn't turn on notifications. Please try again.",
     founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
     n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
     a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
@@ -204,6 +227,12 @@ const I18N = {
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret söylemi", r_sexual: "Cinsel içerik", r_violence: "Şiddet ya da tehdit", r_misinfo: "Tehlikeli yanlış bilgi", r_child: "Bir çocuk tehlikede olabilir", r_other: "Başka bir şey",
     delete_acc: "Hesabımı sil", delete_acc_q: "Bu işlem profilini, gönderilerini, yorumlarını ve görsellerini kalıcı olarak siler. Onaylamak için SİL yaz.", deleted: "Hesabın silindi.",
     hidden: "Şikâyetler sonrası gizlendi",
+    add_media: "📷 Fotoğraf / video", m_proc: "Hazırlanıyor…", m_up: "Yükleniyor…", m_max4: "En fazla 4 fotoğraf ekleyebilirsin.", m_vid1: "Video tek başına paylaşılır.",
+    m_vbig: "Video çok büyük (en fazla 25 MB). Daha kısa bir video dene.", m_vlong: "Video çok uzun (en fazla 90 saniye).", m_vbad: "Bu video biçimi burada oynatılamıyor. MP4 (H.264) dene.",
+    m_ibad: "Bu fotoğraf okunamadı. JPG ya da PNG dene.", m_simone: "Fotoğraf ya da video eklemek için önce eklenen simülasyonu kaldır.", m_rule: "Yalnızca kendi çektiğin ya da paylaşma hakkın olan fotoğraf ve videoları paylaş. Çıplaklık, şiddet ve başkalarının kişisel bilgileri yasaktır.",
+    p_t: "📲 Anlık bildirimler", p_off: "Site kapalıyken de bu cihaza bildirim gelsin.", p_on: "✅ Bu cihazda anlık bildirimler açık.", p_enable: "Aç", p_disable: "Kapat",
+    p_denied: "Bu site için bildirimler tarayıcı ayarlarında engellenmiş. Oradan izin verip tekrar dene.", p_unsup: "Bu tarayıcı anlık bildirimleri desteklemiyor.",
+    p_ios: "iPhone/iPad'de: Paylaş → “Ana Ekrana Ekle”ye bas, uygulamayı ana ekrandan aç, sonra bildirimleri buradan aç.", p_err: "Bildirimler açılamadı. Lütfen tekrar dene.",
     founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
     n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
     a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
@@ -256,8 +285,10 @@ async function adminBan(uid, uname, ban) {
 async function adminDeleteUser(uid, uname) {
   const word = lang === "tr" ? "SİL" : "DELETE";
   if ((prompt(t("a_del_user_q").replace("{u}", uname)) || "").trim().toLocaleUpperCase(lang) !== word) return false;
-  const { data: files } = await sb.storage.from("snapshots").list(uid, { limit: 1000 });
-  if (files && files.length) await sb.storage.from("snapshots").remove(files.map((f) => `${uid}/${f.name}`));
+  for (const bk of ["snapshots", "media"]) {
+    const { data: files } = await sb.storage.from(bk).list(uid, { limit: 1000 });
+    if (files && files.length) await sb.storage.from(bk).remove(files.map((f) => `${uid}/${f.name}`));
+  }
   const { error } = await sb.rpc("admin_delete_user", { target: uid }); toast(error ? t("error") : t("a_done")); return !error;
 }
 const configured = SUPABASE_URL && SUPABASE_ANON_KEY;
@@ -314,7 +345,7 @@ function renderHeader() {
     bl.onclick = () => go({ bildirim: 1 }); box.append(bl);
   }
   if (isAdmin()) { const a = el("button", "ghost", t("admin")); a.style.color = "#ffd36b"; a.onclick = () => go({ admin: 1 }); box.append(a); }
-  const out = el("button", "ghost", t("logout")); out.onclick = async () => { await sb.auth.signOut(); };
+  const out = el("button", "ghost", t("logout")); out.onclick = async () => { try { await disablePush(); } catch {} await sb.auth.signOut(); };
   box.append(out);
   paintBell();
 }
@@ -375,8 +406,10 @@ function openProfile(edit) {
     if ((prompt(t("delete_acc_q")) || "").trim().toLocaleUpperCase(lang) !== word) return;
     del.disabled = true;
     // Önce görselleri sil (depolama API'si), sonra hesabı
-    const { data: files } = await sb.storage.from("snapshots").list(session.user.id, { limit: 1000 });
-    if (files && files.length) await sb.storage.from("snapshots").remove(files.map((f) => `${session.user.id}/${f.name}`));
+    for (const bk of ["snapshots", "media"]) {
+      const { data: files } = await sb.storage.from(bk).list(session.user.id, { limit: 1000 });
+      if (files && files.length) await sb.storage.from(bk).remove(files.map((f) => `${session.user.id}/${f.name}`));
+    }
     const { error } = await sb.rpc("delete_me");
     del.disabled = false;
     if (error) { $("#pErr").textContent = t("error"); $("#pErr").hidden = false; return; }
@@ -418,6 +451,39 @@ async function loadLikes(posts) {
   for (const r of data || []) likedSet.add(r.post_id);
 }
 const imgUrl = (path) => `${SUPABASE_URL}/storage/v1/object/public/snapshots/${path}`;
+const mediaUrl = (path) => `${SUPABASE_URL}/storage/v1/object/public/media/${path}`;
+const MPATH = /^[0-9a-f-]{36}\/[0-9a-z_-]{4,40}\.(webp|jpg|png|mp4|webm|mov)$/;
+function mediaPaths(p) { const out = []; for (const m of p.media || []) { if (MPATH.test(m.path || "")) out.push(m.path); if (MPATH.test(m.poster || "")) out.push(m.poster); } return out; }
+async function removePostFiles(p) {
+  if (p.image_path) sb.storage.from("snapshots").remove([p.image_path]);
+  const mp = mediaPaths(p); if (mp.length) sb.storage.from("media").remove(mp);
+}
+function openLightbox(src) {
+  const d = el("dialog", "lb"); const im = el("img"); im.src = src; d.append(im);
+  d.onclick = () => { d.close(); d.remove(); }; document.body.append(d); d.showModal();
+}
+// Gönderideki fotoğraf/video: dikey ve yatay oranı korunur
+function renderMedia(p) {
+  const items = (p.media || []).filter((m) => MPATH.test(m.path || ""));
+  if (!items.length) return null;
+  const ratio = (m) => (+m.w > 0 && +m.h > 0 ? `${+m.w} / ${+m.h}` : null);
+  if (items[0].type === "video") {
+    const m = items[0], box = el("div", "media1"), v = el("video");
+    v.src = mediaUrl(m.path); v.controls = true; v.playsInline = true; v.preload = "metadata";
+    if (MPATH.test(m.poster || "")) v.poster = mediaUrl(m.poster);
+    if (ratio(m)) v.style.aspectRatio = ratio(m);
+    box.append(v); return box;
+  }
+  if (items.length === 1) {
+    const m = items[0], box = el("div", "media1"), im = el("img");
+    im.src = mediaUrl(m.path); im.loading = "lazy"; im.alt = ""; if (ratio(m)) im.style.aspectRatio = ratio(m);
+    im.style.cursor = "zoom-in"; im.onclick = () => openLightbox(im.src);
+    box.append(im); return box;
+  }
+  const g = el("div", "mgrid n" + items.length);
+  for (const m of items) { const im = el("img"); im.src = mediaUrl(m.path); im.loading = "lazy"; im.alt = ""; im.onclick = () => openLightbox(im.src); g.append(im); }
+  return g;
+}
 function postCard(p, { detail = false } = {}) {
   const c = el("article", "card");
   const prof = p.profiles || {};
@@ -438,7 +504,7 @@ function postCard(p, { detail = false } = {}) {
       const pop = el("div", "pop");
       if (p.user_id === session.user.id) {
         const d = el("button", null, t("delete"));
-        d.onclick = async () => { if (!confirm(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); if (p.image_path) sb.storage.from("snapshots").remove([p.image_path]); detail ? go({}) : c.remove(); };
+        d.onclick = async () => { if (!confirm(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); removePostFiles(p); detail ? go({}) : c.remove(); };
         pop.append(d);
       } else {
         const r = el("button", null, t("report")); r.onclick = () => openReport({ post_id: p.id }); pop.append(r);
@@ -446,7 +512,7 @@ function postCard(p, { detail = false } = {}) {
       if (isAdmin() && p.user_id !== session.user.id) {
         const mk = (txt, fn) => { const b = el("button", "adm", txt); b.onclick = fn; pop.append(b); };
         mk(p.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide("post", p.id, !p.hidden)) { p.hidden = !p.hidden; c.replaceWith(postCard(p, { detail })); } });
-        mk(t("a_del"), async () => { if (!confirm(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); if (p.image_path) sb.storage.from("snapshots").remove([p.image_path]); detail ? go({}) : c.remove(); });
+        mk(t("a_del"), async () => { if (!confirm(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); removePostFiles(p); detail ? go({}) : c.remove(); });
         mk(t("a_ban"), async () => { if (await adminBan(p.user_id, prof.username, true)) c.remove(); });
       }
       m.append(pop);
@@ -455,7 +521,8 @@ function postCard(p, { detail = false } = {}) {
   }
   c.append(head);
   if (p.hidden) c.append(el("p", "err", t("hidden")));
-  c.append(el("p", "body", p.body));
+  if (p.body) c.append(el("p", "body", p.body));
+  const md = renderMedia(p); if (md) c.append(md);
   // simülasyon eki
   const su = safeSimUrl(p.sim_url);
   if (su || p.image_path) {
@@ -507,6 +574,38 @@ $("#rSend").onclick = async () => {
 };
 
 // =====================================================================
+// FOTOĞRAF / VİDEO HAZIRLAMA (tarayıcıda; fotoğraf küçültülür, video kontrol edilir)
+// =====================================================================
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const toBlob = (cv, type, q) => new Promise((r) => cv.toBlob(r, type, q));
+async function prepImage(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const w = Math.max(16, Math.round(bmp.width * sc)), h = Math.max(16, Math.round(bmp.height * sc));
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  cv.getContext("2d").drawImage(bmp, 0, 0, w, h); if (bmp.close) bmp.close();
+  let blob = await toBlob(cv, "image/webp", 0.85);
+  if (!blob || blob.type !== "image/webp") blob = await toBlob(cv, "image/jpeg", 0.86);
+  return { type: "image", blob, w, h, preview: URL.createObjectURL(blob) };
+}
+async function prepVideo(file) {
+  if (file.size > 25 * 1024 * 1024) throw new Error(t("m_vbig"));
+  const src = URL.createObjectURL(file);
+  const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = src;
+  await new Promise((ok, bad) => { v.onloadeddata = ok; v.onerror = () => bad(new Error(t("m_vbad"))); setTimeout(() => bad(new Error(t("m_vbad"))), 20000); });
+  if (!v.videoWidth || !v.videoHeight) throw new Error(t("m_vbad"));
+  if (v.duration > 90.5) throw new Error(t("m_vlong"));
+  try { v.currentTime = Math.min(0.5, v.duration / 2); await new Promise((r) => { v.onseeked = r; setTimeout(r, 3000); }); } catch {}
+  const w = v.videoWidth, h = v.videoHeight, sc = Math.min(1, 960 / Math.max(w, h));
+  const cv = document.createElement("canvas"); cv.width = Math.round(w * sc); cv.height = Math.round(h * sc);
+  cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+  let poster = await toBlob(cv, "image/webp", 0.8); if (poster && poster.type !== "image/webp") poster = null;
+  const ext = file.type === "video/webm" ? "webm" : file.type === "video/quicktime" ? "mov" : "mp4";
+  const ctype = ["video/mp4", "video/webm", "video/quicktime"].includes(file.type) ? file.type : "video/mp4";
+  return { type: "video", blob: file, ext, ctype, w, h, dur: Math.round(v.duration), poster, preview: poster ? URL.createObjectURL(poster) : null };
+}
+
+// =====================================================================
 // GÖNDERİ YAZMA (simülasyondan gelen ek ile)
 // =====================================================================
 function composer() {
@@ -536,30 +635,100 @@ function composer() {
   const foot = el("div", "acts"); const cnt = el("span", "muted small", "0/500"); const sp = el("span", "sp");
   const pb = el("button", "primary", t("post")); pb.disabled = true;
   const errp = el("p", "err"); errp.hidden = true;
-  ta.oninput = () => { cnt.textContent = `${ta.value.length}/500`; pb.disabled = !ta.value.trim(); };
+  // --- fotoğraf / video seçimi
+  let picks = [];
+  const picksBox = el("div", "picks");
+  const ruleP = el("p", "muted small", t("m_rule")); ruleP.hidden = true;
+  const fileIn = el("input"); fileIn.type = "file"; fileIn.accept = "image/*,video/*"; fileIn.multiple = true; fileIn.hidden = true;
+  const mb = el("button", "ghost", t("add_media"));
+  const upd = () => { pb.disabled = !(ta.value.trim() || picks.length || att); };
+  function showPicks() {
+    picksBox.replaceChildren();
+    picks.forEach((m, i) => {
+      const d = el("div", "pick");
+      if (m.preview) { const im = el("img"); im.src = m.preview; d.append(im); }
+      if (m.type === "video") d.append(el("span", "tag", "▶ " + m.dur + "s"));
+      const x = el("button", "x", "✕"); x.onclick = () => { picks.splice(i, 1); showPicks(); upd(); };
+      d.append(x); picksBox.append(d);
+    });
+    ruleP.hidden = !picks.length;
+  }
+  mb.onclick = () => { if (att) { errp.textContent = t("m_simone"); errp.hidden = false; return; } fileIn.click(); };
+  fileIn.onchange = async () => {
+    const files = [...fileIn.files]; fileIn.value = ""; errp.hidden = true;
+    for (const f of files) {
+      try {
+        if (f.type.startsWith("video/")) {
+          if (picks.length) throw new Error(t("m_vid1"));
+          mb.disabled = true; mb.textContent = t("m_proc"); picks.push(await prepVideo(f));
+        } else {
+          if (picks.some((x) => x.type === "video")) throw new Error(t("m_vid1"));
+          if (picks.length >= 4) throw new Error(t("m_max4"));
+          mb.disabled = true; mb.textContent = t("m_proc");
+          try { picks.push(await prepImage(f)); } catch { throw new Error(t("m_ibad")); }
+        }
+      } catch (e) { errp.textContent = e.message; errp.hidden = false; }
+    }
+    mb.disabled = false; mb.textContent = t("add_media"); showPicks(); upd();
+  };
+  c.append(picksBox, ruleP, fileIn);
+  ta.oninput = () => { cnt.textContent = `${ta.value.length}/500`; upd(); };
+  upd();
   pb.onclick = async () => {
     pb.disabled = true; errp.hidden = true;
+    const uid = session.user.id, uploaded = [];
     try {
       let image_path = null;
       if (att && att.img) {
         const blob = await (await fetch(att.img)).blob();
         const ext = blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg";
-        const name = `${session.user.id}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        const name = `${uid}/${rid()}.${ext}`;
         const up = await sb.storage.from("snapshots").upload(name, blob, { contentType: blob.type, upsert: false });
         if (up.error) throw up.error;
         image_path = name;
       }
-      const row = { user_id: session.user.id, body: ta.value.trim() };
+      const media = [];
+      if (picks.length) {
+        pb.textContent = t("m_up");
+        for (const m of picks) {
+          const id = rid();
+          if (m.type === "image") {
+            const path = `${uid}/${id}.${m.blob.type === "image/webp" ? "webp" : "jpg"}`;
+            const up = await sb.storage.from("media").upload(path, m.blob, { contentType: m.blob.type, upsert: false });
+            if (up.error) throw up.error;
+            uploaded.push(path); media.push({ type: "image", path, w: m.w, h: m.h });
+          } else {
+            const path = `${uid}/${id}.${m.ext}`;
+            const up = await sb.storage.from("media").upload(path, m.blob, { contentType: m.ctype, upsert: false });
+            if (up.error) throw up.error;
+            uploaded.push(path);
+            const item = { type: "video", path, w: m.w, h: m.h, dur: m.dur };
+            if (m.poster) {
+              const pp = `${uid}/${id}_p.webp`;
+              const u2 = await sb.storage.from("media").upload(pp, m.poster, { contentType: "image/webp", upsert: false });
+              if (!u2.error) { uploaded.push(pp); item.poster = pp; }
+            }
+            media.push(item);
+          }
+        }
+      }
+      const row = { user_id: uid, body: ta.value.trim() };
       if (att && SIMS.includes(att.sim)) { row.sim = att.sim; if (/^\/[a-z-]+\/(\?[^<>"'\s]*)?$/.test(att.url || "")) row.sim_url = att.url; }
       if (image_path) row.image_path = image_path;
+      if (media.length) row.media = media;
       const { error } = await sb.from("posts").insert(row);
       if (error) throw error;
       sessionStorage.removeItem("paylasim");
       const q = new URLSearchParams(location.search); q.delete("yeni"); history.replaceState(null, "", "?" + q);
       route();
-    } catch (e) { errp.textContent = (e && e.message && /sınır|limit/i.test(e.message)) ? e.message : t("error"); errp.hidden = false; pb.disabled = false; }
+    } catch (e) {
+      if (uploaded.length) sb.storage.from("media").remove(uploaded);
+      const msg = (e && e.message) || "";
+      errp.textContent = (e && e.code === "P0001") || /sınır|limit/i.test(msg) ? msg : /size|large|exceed/i.test(msg) ? t("m_vbig") : t("error");
+      errp.hidden = false; pb.disabled = false; pb.textContent = t("post");
+    }
   };
-  foot.append(cnt, sp, pb); c.append(foot, errp);
+  foot.append(mb, cnt, sp, pb); c.append(foot, errp);
   if (params.get("yeni")) setTimeout(() => ta.focus(), 50);
   return c;
 }
@@ -567,7 +736,7 @@ function composer() {
 // =====================================================================
 // AKIŞ
 // =====================================================================
-const SEL = "id,user_id,body,sim,sim_url,image_path,like_count,comment_count,hidden,created_at,profiles!posts_user_id_fkey(username,display_name,avatar)";
+const SEL = "id,user_id,body,sim,sim_url,image_path,media,like_count,comment_count,hidden,created_at,profiles!posts_user_id_fkey(username,display_name,avatar)";
 let feedTab = "explore";
 async function renderFeed() {
   const M = $("#main"); M.replaceChildren(composer());
@@ -733,6 +902,64 @@ async function renderProfile(username) {
 }
 
 // =====================================================================
+// ANLIK (PUSH) BİLDİRİMLER: site kapalıyken de cihaza gelir
+// =====================================================================
+const PUSH_FN = `${SUPABASE_URL}/functions/v1/push`;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+function b64uToU8(x) { x = x.replace(/-/g, "+").replace(/_/g, "/"); x += "=".repeat((4 - (x.length % 4)) % 4); return Uint8Array.from(atob(x), (ch) => ch.charCodeAt(0)); }
+async function currentPushSub() {
+  if (!pushSupported()) return null;
+  const reg = await navigator.serviceWorker.getRegistration("/");
+  return reg ? await reg.pushManager.getSubscription() : null;
+}
+async function enablePush() {
+  if ((await Notification.requestPermission()) !== "granted") throw new Error("denied");
+  const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+  await navigator.serviceWorker.ready;
+  const r = await fetch(PUSH_FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: 1 }) });
+  const { key } = await r.json();
+  if (!key) throw new Error("no key");
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToU8(key) });
+  const j = sub.toJSON();
+  const { error } = await sb.rpc("push_subscribe", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_lang: lang });
+  if (error) throw error;
+}
+async function disablePush() {
+  const sub = await currentPushSub();
+  if (sub) { try { await sb.rpc("push_unsubscribe", { p_endpoint: sub.endpoint }); } catch {} await sub.unsubscribe(); }
+}
+async function pushCard() {
+  const c = el("div", "card pushcard");
+  c.append(el("b", null, t("p_t")));
+  const msg = el("p", "muted small"); const btns = el("div", "acts"); c.append(msg, btns);
+  const paint = async () => {
+    btns.replaceChildren();
+    if (!pushSupported()) { msg.textContent = isIOS && !standalone ? t("p_ios") : t("p_unsup"); return; }
+    if (Notification.permission === "denied") { msg.textContent = t("p_denied"); return; }
+    const sub = await currentPushSub();
+    if (sub && Notification.permission === "granted") {
+      msg.textContent = t("p_on");
+      const off = el("button", "ghost", t("p_disable")); off.onclick = async () => { off.disabled = true; await disablePush(); paint(); };
+      btns.append(off);
+    } else {
+      msg.textContent = t("p_off");
+      const on = el("button", "primary", t("p_enable"));
+      on.onclick = async () => {
+        on.disabled = true;
+        try { await enablePush(); } catch (e) { if (Notification.permission !== "denied") toast(t("p_err")); console.warn(e); }
+        paint();
+      };
+      btns.append(on);
+    }
+  };
+  await paint();
+  return c;
+}
+
+// =====================================================================
 // BİLDİRİMLER SAYFASI
 // =====================================================================
 async function renderNotifs() {
@@ -743,6 +970,7 @@ async function renderNotifs() {
   if (!session) { M.append(el("div", "empty", t("login"))); return; }
   const head = el("div", "row"); head.append(el("h2", "grow", "🔔 " + t("notif")));
   const clr = el("button", "ghost small", t("n_clear")); head.append(clr); M.append(head);
+  M.append(await pushCard());
   const { data, error } = await sb.from("notifications")
     .select("id,kind,post_id,read,created_at,actor:profiles!notifications_actor_id_fkey(username,display_name,avatar),post:posts!notifications_post_id_fkey(body),comment:comments!notifications_comment_id_fkey(body)")
     .order("created_at", { ascending: false }).limit(100);
