@@ -20,8 +20,8 @@ const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 const TEXT: Record<string, Record<string, string>> = {
-  tr: { title: "Fizik Oyun Alanı", like: "gönderini beğendi", comment: "gönderine yorum yaptı", follow: "seni takip etmeye başladı" },
-  en: { title: "Physics Playground", like: "liked your post", comment: "commented on your post", follow: "started following you" },
+  tr: { title: "Fizik Oyun Alanı", like: "gönderini beğendi", comment: "gönderine yorum yaptı", follow: "seni takip etmeye başladı", message: "sana mesaj gönderdi" },
+  en: { title: "Physics Playground", like: "liked your post", comment: "commented on your post", follow: "started following you", message: "sent you a message" },
 };
 
 let appServer: webpush.ApplicationServer | null = null;
@@ -76,8 +76,10 @@ Deno.serve(async (req) => {
       const lang = s.lang === "en" ? "en" : "tr";
       const L = TEXT[lang];
       const who = actor ? `${actor.display_name} (@${actor.username})` : "?";
-      const url = `${SITE}/topluluk/?${n.post_id ? "p=" + n.post_id : "u=" + encodeURIComponent(actor?.username || "")}&lang=${lang}`;
-      const payload = JSON.stringify({ title: L.title, body: `${who} ${L[n.kind]}${snippet ? ": “" + snippet + "”" : ""}`, url, tag: "n" + n.id });
+      const u = encodeURIComponent(actor?.username || "");
+      // Mesaj içeriği kilit ekranında gösterilmez; yalnızca kimden geldiği yazar
+      const url = `${SITE}/topluluk/?${n.kind === "message" ? "mesaj=" + u : n.post_id ? "p=" + n.post_id : "u=" + u}&lang=${lang}`;
+      const payload = JSON.stringify({ title: L.title, body: `${who} ${L[n.kind]}${snippet ? ": “" + snippet + "”" : ""}`, url, tag: n.kind === "message" ? "m" + n.actor_id : "n" + n.id });
       try {
         const sub = srv.subscribe({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } });
         // deno-lint-ignore no-explicit-any
