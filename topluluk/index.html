@@ -34,6 +34,13 @@
   header h1 { font-size:19px; margin:0; flex:1; }
   header .back { color: var(--muted); text-decoration:none; font-size:13px; }
   .me { display:flex; align-items:center; gap:6px; }
+  .search { display:flex; gap:6px; margin:12px 0 0; }
+  .search input { flex:1; background:var(--panel); border:1px solid var(--border); color:var(--text); border-radius:10px; padding:10px 12px; font:inherit; }
+  .search input:focus { outline:none; border-color:var(--accent); }
+  .urow { display:flex; gap:10px; align-items:center; padding:10px 12px; text-decoration:none; color:inherit; border-bottom:1px solid var(--border); }
+  .urow:hover { background:var(--panel2); }
+  .urow:last-child { border-bottom:0; }
+  .urow .bio { font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tabs { display:flex; gap:6px; margin:14px 0 10px; flex-wrap:wrap; }
   .card { background: var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; margin:10px 0; }
   .composer textarea { background: transparent; border:0; padding:4px 0; min-height:70px; }
@@ -196,6 +203,7 @@ const I18N = {
     p_t: "📲 Push notifications", p_off: "Get notified on this device even when the site is closed.", p_on: "✅ Push notifications are on for this device.", p_enable: "Turn on", p_disable: "Turn off",
     p_denied: "Notifications are blocked for this site in your browser settings. Allow them there, then try again.", p_unsup: "This browser doesn't support push notifications.",
     p_ios: "On iPhone/iPad: tap Share → “Add to Home Screen”, open the app from your home screen, then turn notifications on here.", p_err: "Couldn't turn on notifications. Please try again.",
+    s_ph: "Search people by name or @username…", s_t: "Search people", s_none: "No one found with that name.", s_hint: "Type at least 2 characters.",
     founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
     n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
     a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
@@ -233,6 +241,7 @@ const I18N = {
     p_t: "📲 Anlık bildirimler", p_off: "Site kapalıyken de bu cihaza bildirim gelsin.", p_on: "✅ Bu cihazda anlık bildirimler açık.", p_enable: "Aç", p_disable: "Kapat",
     p_denied: "Bu site için bildirimler tarayıcı ayarlarında engellenmiş. Oradan izin verip tekrar dene.", p_unsup: "Bu tarayıcı anlık bildirimleri desteklemiyor.",
     p_ios: "iPhone/iPad'de: Paylaş → “Ana Ekrana Ekle”ye bas, uygulamayı ana ekrandan aç, sonra bildirimleri buradan aç.", p_err: "Bildirimler açılamadı. Lütfen tekrar dene.",
+    s_ph: "Kişi ara: ad ya da @kullanıcıadı…", s_t: "Kişi ara", s_none: "Bu adla kimse bulunamadı.", s_hint: "En az 2 harf yaz.",
     founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
     n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
     a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
@@ -746,7 +755,7 @@ async function renderFeed() {
     b.onclick = () => { feedTab = k; renderFeed(); };
     tabs.append(b);
   }
-  M.append(tabs);
+  M.append(searchBox(""), tabs);
   const list = el("div"); M.append(list);
   const more = el("button", "more", t("more")); more.hidden = true; M.append(more);
   let cursor = null;
@@ -1042,6 +1051,60 @@ async function renderAdmin() {
 // =====================================================================
 // YÖNLENDİRME
 // =====================================================================
+// =====================================================================
+// KİŞİ ARAMA
+// =====================================================================
+function searchBox(val) {
+  const f = el("form", "search"); const inp = el("input"); inp.type = "search"; inp.placeholder = t("s_ph"); inp.value = val;
+  inp.maxLength = 40; inp.setAttribute("aria-label", t("s_t")); inp.autocomplete = "off";
+  const b = el("button", null, "🔍"); b.type = "submit"; b.setAttribute("aria-label", t("s_t"));
+  f.append(inp, b);
+  f.onsubmit = (e) => { e.preventDefault(); go({ ara: inp.value.trim() || " " }); };
+  return f;
+}
+async function renderSearch(raw) {
+  const M = $("#main"); M.replaceChildren();
+  const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); };
+  { const tb = el("div", "tabs"); tb.append(bk); M.append(tb); }
+  M.append(el("h2", null, "🔍 " + t("s_t")));
+  const box = searchBox(raw.trim()); M.append(box);
+  const inp = box.querySelector("input"); inp.focus();
+  const list = el("div", "card"); list.style.padding = "0"; list.style.marginTop = "12px"; M.append(list);
+  let timer = null, seq = 0;
+  async function run() {
+    const term = inp.value.trim().replace(/^@/, "").replace(/[^\p{L}\p{N}_ .-]/gu, "").slice(0, 40);
+    const my = ++seq;
+    history.replaceState(null, "", link({ ara: inp.value.trim() || " " }));
+    list.replaceChildren();
+    if (term.length < 2) { list.append(el("div", "empty", t("s_hint"))); return; }
+    const pat = `%${term.replace(/[%_]/g, (c) => "\\" + c)}%`;
+    const [a, b] = await Promise.all([
+      sb.from("profiles").select("id,username,display_name,avatar,bio").ilike("username", pat).limit(30),
+      sb.from("profiles").select("id,username,display_name,avatar,bio").ilike("display_name", pat).limit(30),
+    ]);
+    if (my !== seq) return;
+    const seen = new Map();
+    for (const r of [...(a.data || []), ...(b.data || [])]) seen.set(r.id, r);
+    const low = term.toLowerCase();
+    const score = (r) => { const u = r.username.toLowerCase(), d = r.display_name.toLowerCase();
+      return u === low ? 0 : u.startsWith(low) ? 1 : d.startsWith(low) ? 2 : 3; };
+    const rows = [...seen.values()].sort((x, y) => score(x) - score(y) || x.username.localeCompare(y.username)).slice(0, 30);
+    if (a.error && b.error) { list.append(el("div", "empty", t("error"))); return; }
+    if (!rows.length) { list.append(el("div", "empty", t("s_none"))); return; }
+    for (const r of rows) {
+      const row = el("a", "urow"); row.href = link({ u: r.username });
+      row.onclick = (e) => { e.preventDefault(); go({ u: r.username }); };
+      const info = el("div", "grow"); info.style.minWidth = "0";
+      const nm = el("div", "name", r.display_name); const bd = badge(r.id); if (bd) nm.append(bd);
+      info.append(nm, el("div", "handle", "@" + r.username));
+      if (r.bio) info.append(el("div", "bio", r.bio));
+      row.append(el("div", "av", r.avatar), info); list.append(row);
+    }
+  }
+  inp.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 250); };
+  run();
+}
+
 async function route() {
   const q = new URLSearchParams(location.search);
   if (!configured) {
@@ -1053,6 +1116,7 @@ async function route() {
   if (q.get("admin")) return renderAdmin();
   if (q.get("p")) return renderPost(+q.get("p"));
   if (q.get("u")) return renderProfile(q.get("u"));
+  if (q.has("ara")) return renderSearch(q.get("ara") || "");
   return renderFeed();
 }
 
