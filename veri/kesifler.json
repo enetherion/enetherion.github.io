@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-20T07:16:40Z",
+"guncellendi": "2026-12-20T09:03:04Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -12,12 +12,25 @@
 "fnal": 7,
 "nist": 11,
 "nsf": 6,
+"kek": 0,
+"icrar": 5,
+"alma": 7,
+"saao": 8,
+"ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
 "arxiv-gr": 15,
 "arxiv-matter": 15,
 "arxiv-particle": 15,
-"arxiv-phys": 15
+"arxiv-phys": 15,
+"oa-tr": 6,
+"oa-asia": 6,
+"oa-mideast": 6,
+"oa-africa": 5,
+"oa-latam": 6,
+"oa-oceania": 5,
+"oa-europe": 5,
+"oa-namerica": 5
 },
 "ogeler": [
 {
@@ -32,6 +45,94 @@
 "sim": null
 },
 {
+"id": "openalex:W7166506371",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "MSA-3D: Rotation curves and dark matter fractions at z~0.5-1.7 with JWST/NIRSpec",
+"link": "https://doi.org/10.1051/0004-6361/202661672",
+"yazar": "Juan M. Espejo Salcedo, Danail Obreschkow, Karl Glazebrook +17",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "We present rotation curves and inner mass distributions for 30 star-forming galaxies at 0.5<z<1.7 down to stellar masses of sim10^9,M_⊙ observed with JWST /NIRSpec in the MSA-3D Cycle 1 survey. We combined spatially resolved ionised-gas kinematics and /NIRCam imaging in forward dynamical models to constrain baryonic…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU",
+"CN",
+"DE"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": "gaz"
+},
+{
+"id": "openalex:W7252977183",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Gravitational Freezing and Reconnection in Vacuum Spacetimes with Killing Symmetry",
+"link": "https://doi.org/10.5281/zenodo.25426448",
+"yazar": "Xuwei Zhang, Muhammad Ahmad, Xiaofeng Yang",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "Recent studies have established the conditions for gravitational freezing and proposed a mechanism for gravitational reconnection. Motivated by these studies, we construct a vacuum model of gravitational reconnection with translational Killing symmetry in general relativity, to avoid the ambiguity in choosing a…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "gorelilik"
+},
+{
+"id": "openalex:W7253024631",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Dual Nature of the Electrostatic Force: Mass-Dependent Formulation, Experimental Constraints, and Structural Resolution",
+"link": "https://doi.org/10.5281/zenodo.25430383",
+"yazar": "Abhyuday Vikram Singh",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "Classical electrodynamics leaves two basic problems of atomic matter unresolved: theradiative collapse of accelerating electrons and the mutual repulsion of positively chargedprotons confined inside a nucleus. This paper develops a mathematical formulation, anempirical test, and a structural resolution of the dual…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IN"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "yorunge"
+},
+{
+"id": "openalex:W7242543157",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "The evolution of magnetic fields in low-mass young stars: From < 1 Myr to ~130 Myr",
+"link": "https://doi.org/10.1051/0004-6361/202662337",
+"yazar": "Christian Flores, Michael S. Connelley, Bo Reipurth +2",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "Low-mass young stars host strong kilogauss-level magnetic fields through much of their pre-main-sequence evolution, but how these fields evolve as stellar internal structures change remains unclear. We present high-resolution K-band iSHELL observations of 37 young stars, primarily members of the TW Hydrae association…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CL",
+"US"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": "manyetizma"
+},
+{
+"id": "openalex:W7252984428",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "Vortex entry and rectification in a two-band superconducting box: screening, geometry and field",
+"link": "https://doi.org/10.5281/zenodo.25433000",
+"yazar": "Jorge Alfredo Robles Calderón",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "Vortex entry sets both the onset of dissipation and the voltage asymmetry of a notched two-band superconducting box, but these two measures of rectification need not follow each other. Standard two-band time-dependent Ginzburg–Landau simulations resolve the crossings in two screening regimes, κ = 2 and 25, and then…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CO"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "ruzgar"
+},
+{
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -41,6 +142,401 @@
 "tarih": "2026-12-19T05:05:00Z",
 "kredi": "NASA",
 "sim": null
+},
+{
+"id": "openalex:W7252979091",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Dynamical analysis of data-driven exact soliton solutions for TWPA-SNAIL transmission line circuit equation using the machine learning technique",
+"link": "https://doi.org/10.1177/14613484261518347",
+"yazar": "Muhammad Qasim, Fengping Yao, Muhammad Zafarullah Baber +2",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "In SNAIL-based TWPA transmission lines, a balance between circuit dispersion and SNAIL nonlinearity sustains solitons whose leading and trailing edges mimic white-hole and black-hole horizons. We study the circuit equation governing the TWPA-SNAIL transmission line that characterize transmission line circuits for…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AZ",
+"CN",
+"CY",
+"GM",
+"PK",
+"TR"
+],
+"yer": "Journal of low frequency noise, vibration and active control",
+"sim": "dalgalar"
+},
+{
+"id": "openalex:W4416549797",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Dynamical Synthesis of Structured Light via Brillouin Nonlinear Optical Radiation",
+"link": "https://doi.org/10.1002/lpor.72334",
+"yazar": "Ming Li, Xiang 'Anthony' Chen, Wen-Qi Duan +8",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "The coherent synthesis of radiation fields with non‐trivial topological charges is typically constrained by the geometric symmetries of the emitter. Here, we demonstrate a mechanism to dynamically manipulate the topology of radiation through acoustically induced symmetry breaking. By harnessing the Brillouin…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Laser & Photonics Review",
+"sim": "yorunge",
+"oa": "https://arxiv.org/pdf/2510.14618"
+},
+{
+"id": "openalex:W7163067690",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Dirac-field black hole entropy in f(Q) gravity from the RVB residue method",
+"link": "https://doi.org/10.1142/s0217751x27500084",
+"yazar": "Wen-Xiang Chen",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "We calculate the leading brick-wall entropy of a minimally coupled Dirac test field near a static, spherically symmetric, nonextremal black hole horizon in gravity theories whose Lagrangian is a function of the nonmetricity scalar. We combine a local residue representation of the Hawking temperature, consistent with…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "International Journal of Modern Physics A",
+"sim": "karadelik",
+"oa": "https://arxiv.org/pdf/2605.31012"
+},
+{
+"id": "openalex:W7252836909",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Optimal Memory Bounds for Heralded Quantum Gate Programming",
+"link": "https://doi.org/10.5281/zenodo.25401861",
+"yazar": "Yangcheng Li",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "For universal programming of $d$-level gates at fixed $d$, the minimum program dimension scales as $(\\eps+\\sqrt{\\delta})^{-(d^2-1)}$. Here $\\eps$ bounds failure on the maximally mixed input and $\\delta$ bounds conditional Choi infidelity. At zero infidelity we prove the scaling conjectured by Sedl\\'ak, Bisio, and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "kuantum",
+"oa": "https://zenodo.org/records/25401862/files/QR07_Optimal_Program_Dimension_v15.pdf"
+},
+{
+"id": "openalex:W7253025945",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "On 1+3 covariant perturbation and matter power spectrum in f(Q, C) gravity",
+"link": "https://doi.org/10.1038/s41598-026-84466-3",
+"yazar": "Safiqul Islam, Albert Munyeshyaka, Mayur Mune +2",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "We investigate linear cosmological perturbations and the matter power spectrum in the power-law model \\(f(Q,C)=Q+\\alpha C^n\\) within the \\(1+3\\) covariant framework. The perturbation formulation retains the independent affine-connection perturbations and the explicit Fourier-scale dependence, while the matter spectrum…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN",
+"IN",
+"IR",
+"KE",
+"MY",
+"SA"
+],
+"yer": "Scientific Reports",
+"sim": "gorelilik",
+"oa": "https://www.nature.com/articles/s41598-026-84466-3_reference.pdf"
+},
+{
+"id": "openalex:W7253038710",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "OCCUPATIONAL AND COMMUNITY NOISE EXPOSURE AROUND RICE MILLS IN WAMAKKO, SOKOTO STATE, NIGERIA: SOUND-LEVELS AND SELF-REPORTED HEALTH EXPERIENCES",
+"link": "https://doi.org/10.65760/sjgs.v4.i3.3",
+"yazar": "Aliyu Kabiru, Y. F. Musa, Junaidu Aliyu +1",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Noise from small-scale agro-processing facilities can become a persistent occupational and community exposure where mills operate close to homes and commercial activities. This study assessed sound levels generated during rice milling and examined self-reported noise-related health experiences and workplace protection…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NG"
+],
+"yer": "Sokoto Journal of Geographical Studies",
+"sim": "ses"
+},
+{
+"id": "openalex:W7253011137",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "Análise Comparativa das Estruturas do Espaço-Tempo em Buracos Negros de Schwarzschild e Kerr",
+"link": "https://doi.org/10.66234/egp4a929",
+"yazar": "Raylla Vardiero Martins Vardiero Martins",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "This work presents a comparative analysis of the Schwarzschild and Kerr solutions—two of the primary exact solutions to Einstein’s field equations used to describe black holes. While the Schwarzschild solution describes a static, non-rotating black hole with spherical symmetry, the Kerr solution incorporates the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Journal of Biomedical & Space Sciences (JBSS)",
+"sim": "karadelik"
+},
+{
+"id": "openalex:W7253017126",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "Can one geometric structure connect electromagnetism, mass and gravity?",
+"link": "https://doi.org/10.5281/zenodo.25427264",
+"yazar": "Walter Henrique Alves da Silva",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "The fine-structure constant, the proton-to-electron mass ratio and the Planck-to-electron mass ratio all follow from one geometric structure: the Hopf tower built from the complex numbers, quaternions and octonions. Euler's identity e^{iπ} = −1 is its first floor; the other floors supply ζ(5) and the charges. No…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "gorelilik"
+},
+{
+"id": "openalex:W7253025670",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "On Matrices With Bidimensional Leonardo Numbers",
+"link": "https://doi.org/10.47443/ejm.2026.060",
+"yazar": "Eudes Antônio Costa, Paula Maria Machado Cruz Catarino, Elen Viviani Pereira Spreafico",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "This article introduces the family of bidimensional Leonardo matrices. We establish recurrence relations and some properties of these matrices. Moreover, we give the determinant of any bidimensional Leonardo matrix in terms of bidimensional Leonardo numbers and prove the nonsingularity of these matrices.",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR",
+"PT"
+],
+"yer": "Electronic Journal of Mathematics",
+"sim": null
+},
+{
+"id": "openalex:W7253027162",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "Effect of 3D surface roughness and measurement scale on cementitious adhesion to ceramic substrates",
+"link": "https://doi.org/10.1016/j.ijadhadh.2026.104566",
+"yazar": "Valéria Costa de Oliveira, Leandro Tonietto, Francisco Roger Carneiro Ribeiro +4",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "The surface roughness of sintered clay block substrates plays an important role in the bond behavior of cementitious coatings due to the high variability and multiple factors influencing adhesion mechanisms. However, significant gaps remain regarding the standardization of three-dimensional roughness measurements, the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "International Journal of Adhesion and Adhesives",
+"sim": "optik"
+},
+{
+"id": "openalex:W7253039262",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "The NCONF862 Database of CCSD (T)/ CBS Conformational Energies of Saturated N 4 H 6 – N 7 H 9 Azanes",
+"link": "https://doi.org/10.1002/jcc.70605",
+"yazar": "Emmanouil C. Semidalas, Amir Karton",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "We present the NCONF862 database, a large‐scale benchmark set of 862 CCSD(T)/CBS conformational energies calculated at the W1‐F12 level for saturated nitrogen hydrides (N 4 H 6, N 5 H 7, N 6 H 8, and N 7 H 9). The relative energies in NCONF862 range from 0.26 to 18.60 kcal/mol. Benchmarking against this reference data…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU",
+"GR"
+],
+"yer": "Journal of Computational Chemistry",
+"sim": "gorelilik"
+},
+{
+"id": "openalex:W7253050505",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Can Quantum Optimisation Be Used to Mitigate the Duck Curve?",
+"link": "https://doi.org/10.1145/3875578",
+"yazar": "Charith Jayasekara, Muhammad Aamir Cheema",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Solar-driven duck curves motivate scheduling electric vehicles and battery storage under time-coupled energy constraints. We introduce the Duck-Curve Quantum Scheduling Benchmark (DuckQ-Bench), an exhaustively verifiable benchmark built on an AEMO-aligned Victorian 24-hour profile. Direct binary, exact logarithmic…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU"
+],
+"yer": "ACM Transactions on Quantum Computing",
+"sim": "kuantum"
+},
+{
+"id": "openalex:W7110484833",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "Black holes are about quantum information",
+"link": "https://doi.org/10.1016/j.shpsa.2026.102278",
+"yazar": "Aude Corbeel, Sebastian De Haro",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "We review and analyse quantum information-theoretic approaches to black hole evaporation that purport to bring us closer to a resolution of the black hole information paradox. Our focus is on the Page-time paradox and on the contribution of the Hayden–Preskill model to understanding information release under the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NL"
+],
+"yer": "Studies in History and Philosophy of Science Part A",
+"sim": "karadelik",
+"oa": "https://www.sciencedirect.com/science/article/pii/S0039368126001640/pdf"
+},
+{
+"id": "openalex:W7154986026",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "Neuro-symbolic ODE discovery with Latent Grammar Flow",
+"link": "https://doi.org/10.1016/j.ymssp.2026.115370",
+"yazar": "Karin L. Yu, Eleni N. Chatzi, Georgios Kissas",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Understanding natural and engineered systems often relies on symbolic formulations, such as ordinary differential equations (ODEs), which provide interpretability, transferability and a theoretical basis for simulation, prediction and control of dynamical systems beyond black-box models. Symbolic regression methods…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CH"
+],
+"yer": "Mechanical Systems and Signal Processing",
+"sim": null,
+"oa": "https://www.sciencedirect.com/science/article/pii/S088832702601527X/pdf"
+},
+{
+"id": "openalex:W7160387939",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "Sparkling bubbles in chiral active fluids",
+"link": "https://doi.org/10.1038/s42005-026-02980-2",
+"yazar": "Alessandro Petrini, Raphaël Maire, Umberto Marini Bettolo Marconi +1",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Chiral active fluids made of spinning objects, such as rotating colloids or vibrating granular grains, are central to understanding how living and engineered active matter organizes itself. These chiral objects transfer angular momentum through transverse forces, often termed odd interactions, but how such forces…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IT"
+],
+"yer": "Communications Physics",
+"sim": "gaz",
+"oa": "https://www.nature.com/articles/s42005-026-02980-2_reference.pdf"
+},
+{
+"id": "openalex:W7213430591",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "Carrollian conformal dynamics and flat-space holography",
+"link": "https://doi.org/10.1142/s0218271826420071",
+"yazar": "Simon Pekar",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "The conformal boundary of asymptotically flat spacetime is null and therefore carries a Carrollian rather than Lorentzian geometry. This changes the relation between symmetry, variational principles and evolution equations in an essential way: unlike a Lorentzian Levi-Civita connection, a torsion-free Carrollian…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IT"
+],
+"yer": "International Journal of Modern Physics D",
+"sim": "gorelilik",
+"oa": "https://arxiv.org/pdf/2609.17086"
+},
+{
+"id": "openalex:W7240225748",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "Smooth conformal boundaries in future asymptotically de Sitter spacetimes",
+"link": "https://doi.org/10.1142/s0218271826500781",
+"yazar": "Krzysztof Klejna",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "I study a set of conformal Einstein field equation (CEFE)-motivated geometric regularity requirements relevant to the analysis of smooth future conformal boundaries in four-dimensional spacetimes with positive cosmological constant. Working in a future asymptotically de Sitter setting, I formulate explicit conditions…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"PL"
+],
+"yer": "International Journal of Modern Physics D",
+"sim": "gorelilik"
+},
+{
+"id": "openalex:W7221767470",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Non-intrusive balancing for data-driven model reduction with oblique projections",
+"link": "https://doi.org/10.1016/j.cma.2026.119712",
+"yazar": "Alberto Padovan",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Non-intrusive reduced-order modeling is essential to reduce the complexity of systems simulated with black- or gray-box solvers. However, computing accurate data-driven models remains challenging when the dynamics exhibit large-amplitude transient energy growth. This is because state-of-the-art non-intrusive methods…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Computer Methods in Applied Mechanics and Engineering",
+"sim": "cift-sarkac"
+},
+{
+"id": "openalex:W7252964353",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Non-Linear Chaotic Parameter Driven Wave Propagation via Discontinuous Galerkin Schemes, Reduced Order Models and Low Rank Solvers",
+"link": "https://openalex.org/W7252964353",
+"yazar": "Mark Jonathan de Vernon",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Non-linear wave propagation with coherent structures and shocks driven by phenomena such as combustion, detonation and turbulence is computationally intractable when physical parameters are allowed to vary. The rotating detonation engine, which exhibits these effects, requires about a million core hours to simulate…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "SMU Scholar (Southern Methodist University)",
+"sim": "ruzgar",
+"oa": "https://scholar.smu.edu/context/hum_sci_mathematics_etds/article/1034/viewcontent/Mark_de_Vernon_Thesis.pdf"
+},
+{
+"id": "openalex:W7252977202",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Same spectrum, different outcomes: Pulse order, work and selectivity in nonlinear receivers",
+"link": "https://doi.org/10.5281/zenodo.25423199",
+"yazar": "Malin Hess",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Can the resting position of a nonlinear system identify a finite force pulse? This computational study compares time-reversed forces in dimensionless models, separating input spectral magnitude, mechanical work, barrier crossing and final position. Of 815 resolved deterministic double-well pairs, 361 finished in…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "optik"
+},
+{
+"id": "openalex:W7252978905",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Causal Chain Physics XIV: Dense Baryonic Matter, Causal Completion, and the Limiting Mass",
+"link": "https://doi.org/10.5281/zenodo.25417845",
+"yazar": "Alessandro Massarotti",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Causal Chain Physics XIV: Dense Baryonic Matter, Causal Completion, and the Limiting Mass Can a completed Paper XIII baryonic block generate a cold, self-gravitating branch without fitting neutron-star data? Paper XIV fixes the dense-support coefficients from finite completion ranks, link counts, and normalized cover…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "ruzgar"
+},
+{
+"id": "openalex:W7252983625",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Vortex Mass, Chiral Stability, and Magnetic-Field Gaps in the Kitaev Honeycomb Model",
+"link": "https://doi.org/10.5281/zenodo.25420565",
+"yazar": "Yuanda Xu",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "In Kitaev's honeycomb model, one spin flip creates an adjacent vortex pair or hops a vortex across a bond, so the shortest time-reversal-odd return to zero flux takes three flips around a triangle. We prove this sets the gap of the full isotropic spin-1/2 model (exchange J, no plaquette penalty): taking L → ∞ first on…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "manyetizma"
 },
 {
 "id": "nasa:https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
@@ -198,6 +694,333 @@
 "kredi": "APS Physics",
 "ozet": "A pressurized hydrogen-rich material exhibits a record-high superconducting transition at water-freezing temperatures, as measured by three independent teams. [Physics 19, 182] Published Fri Dec 18, 2026",
 "sim": "devre"
+},
+{
+"id": "openalex:W7213259727",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Search for charmoniumlike states X in e + e − → γ X → D * 0 D ¯ * 0 at BESIII",
+"link": "https://doi.org/10.1103/r1h3-jrtt",
+"yazar": "M. Ablikim, M. N. Achasov, P. Adlarson +97",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "A search is performed for a state X decaying into D * 0 D ¯ * 0 produced in the process e + e − → γ X using a data sample corresponding to an integrated luminosity of 1667.4 pb − 1 collected at s = 4.682 GeV with the BESIII detector at the BEPCII. The state X could be one of the C -even states X (4013), η c (3 S), χ c…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN",
+"DE",
+"GB",
+"IT",
+"KR",
+"MN",
+"PL",
+"RU",
+"SE",
+"TR",
+"US"
+],
+"yer": "Physical Review D",
+"sim": null
+},
+{
+"id": "openalex:W7220912759",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Bogoliubov–de Gennes spectrum, steady Cherenkov emission and recoil of solitons with third-order dispersion",
+"link": "https://doi.org/10.1088/1402-4896/aed0ea",
+"yazar": "Hasan N. Oğuz",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "Third-order dispersion turns the fundamental soliton of the nonlinear Schrödinger equation, which underlies optical analogues of event horizons in fibers, into a weakly radiating solitary wave. We study its linearization, its radiation and its recoil. The Bogoliubov–de Gennes problem must be posed about the stationary…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR"
+],
+"yer": "Physica Scripta",
+"sim": "roket",
+"oa": "https://iopscience.iop.org/article/10.1088/1402-4896/aed0ea/pdf"
+},
+{
+"id": "openalex:W7252828953",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Systematic investigation of the pygmy and giant dipole resonances in odd-mass 157- 171 Er isotopes within TGI-QPNM",
+"link": "https://doi.org/10.1088/1361-6471/aed0cf",
+"yazar": "E. Tabar, Gamze Hoşgör",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "The pygmy dipole resonance (PDR) and giant dipole resonance (GDR) in the well-deformed odd-mass 157-171 Er isotopes are investigated within the framework of the Translational and Galilean Invariant Quasiparticle-Phonon Nuclear Model (TGI-QPNM). The model has a separable formalism, in which Pyatov's…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR"
+],
+"yer": "Journal of Physics G Nuclear and Particle Physics",
+"sim": "elektrik",
+"oa": "https://iopscience.iop.org/article/10.1088/1361-6471/aed0cf/pdf"
+},
+{
+"id": "openalex:W7252841997",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Reflection-deformed intersubband response in finite GaAs/AlGaAs quantum-well models: spectral-weight bounds and iso-resonant coupling",
+"link": "https://doi.org/10.1088/1361-6463/aed0c7",
+"yazar": "Ahmet Taş",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "Intersubband resonance energies alone do not determine optical coupling. We examine this distinction in a finite GaAs/AlGaAs quantum-well effective model with reflection-deformed Wigner–Dunkl kinematics. Parity-resolved states, weighted dipoles and a reflection-dependent oscillator-strength sum rule are calculated…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR"
+],
+"yer": "Journal of Physics D Applied Physics",
+"sim": "kuantum",
+"oa": "https://iopscience.iop.org/article/10.1088/1361-6463/aed0c7/pdf"
+},
+{
+"id": "openalex:W7252848116",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "SARI Part IV: Corrections to Parts I–III, a Numerical Study of Positive-Energy Warp Shells, and a Falsifiable Experimental Roadmap",
+"link": "https://doi.org/10.5281/zenodo.25378471",
+"yazar": "Mehmet Sari",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "This fourth report in the SARI series does four things. (i) It openly corrects Parts I–III: the stated thrusts of the SARI Casimir/dynamical-Casimir array exceed the photon-pressure bound F ≤ P/c by factors of 3×10^1 to 7×10^5; several efficiency constants were hand-calibrated; the FDTD model contained no moving…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "gorelilik",
+"oa": "https://zenodo.org/records/25378472/files/SARI_Part_IV_v2.pdf"
+},
+{
+"id": "openalex:W2619150075",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Radioactive contamination of the soil of springs and wells of the Najaf Sea Depression",
+"link": "https://doi.org/10.36322/jksc.v1i3.4641",
+"yazar": "محمود عبدالحسن جويهل, عايد جاسم حسين",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "In it, the researcher determined the location of the study area and its climatic characteristics .",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IQ"
+],
+"yer": "Journal of Kufa Studies Center",
+"sim": null
+},
+{
+"id": "openalex:W7124692122",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Hysteresis in the complex nonlinear refractive index of a homogeneous and isotropic medium",
+"link": "https://doi.org/10.1103/wxrs-tdf4",
+"yazar": "Igor Kuzmenko, Y. B. Band, Yshai Avishai +1",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "We determine the permittivity, ϵ ( ω ) , for a medium with a cubic (Kerr) nonlinearity, modeling it as a Duffing oscillator driven at frequency ω , and show that the nonlinear refractive index n ( ω , E ( ω ) ) and the nonlinear absorption coefficient α ( ω , E ( ω ) ) exhibit hysteresis when the light intensity is…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IL"
+],
+"yer": "Physical Review A",
+"sim": "dalgalar",
+"oa": "https://arxiv.org/pdf/2601.11411"
+},
+{
+"id": "openalex:W7128807490",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Reionization bubbles from real-space cross-correlations of line-intensity maps",
+"link": "https://doi.org/10.1103/93wr-n2fd",
+"yazar": "Émilie Thélie, Sarah Libanore, Yonatan Sklansky +2",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "We propose a new way to reconstruct the ionized-bubble size distribution during the Epoch of Reionization (EoR) through the real-space cross-correlation of 21-cm and star-forming line-intensity maps. Understanding the evolution and timing of the EoR is crucial for both astrophysics and cosmology, and a wealth of…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IL",
+"US"
+],
+"yer": "Physical Review D",
+"sim": null,
+"oa": "https://arxiv.org/pdf/2602.12277"
+},
+{
+"id": "openalex:W7130696701",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Probing ultralight dark matter at the mega-planck scale with the thorium nuclear clock",
+"link": "https://doi.org/10.1038/s41467-026-79638-8",
+"yazar": "Jason Arakawa, Jack F. Doyle, Elina Fuchs +10",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "Ultralight dark matter is expected to induce oscillations of nuclear parameters. These oscillations are characterized by extremely weak couplings or high suppression scales, with the Planck scale – the characteristic scale of quantum gravity – serving as a natural benchmark. Probing this phenomenon requires systems…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AT",
+"DE",
+"IL",
+"JP",
+"US"
+],
+"yer": "Nature Communications",
+"sim": "kuantum",
+"oa": "https://www.nature.com/articles/s41467-026-79638-8_reference.pdf"
+},
+{
+"id": "openalex:W7154980088",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Simultaneous PW-scale laser driven MeV x-ray and neutron beam characterization for dual probing capability",
+"link": "https://doi.org/10.1103/dkkp-rdhv",
+"yazar": "Itamar Cohen, Weipeng Yao, N. Mirkovic +28",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "Laser-driven, high-brilliance secondary sources (electrons, ions, neutrons, X-rays) open new perspectives for compact material probing and imaging of high-speed events. A key advantage is their ability to perform multiplexed probing, as these sources are generated simultaneously in a single shot using a single laser…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CA",
+"CZ",
+"FR",
+"IL",
+"RO",
+"US"
+],
+"yer": "Physical Review Accelerators and Beams",
+"sim": "optik"
+},
+{
+"id": "openalex:W7155177445",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Propagation-based classification of linear magnetoelectric response in dielectrics",
+"link": "https://doi.org/10.1088/1402-4896/aec905",
+"yazar": "Eduardo Bittencourt, Elliton O. S. Brandão, Érico Goulart +1",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "We study electromagnetic wave propagation in homogeneous dielectrics endowed with a linear magnetoelectric (ME) response in the geometric-optics regime. Assuming isotropic permittivity and permeability while keeping a generic 3 × 3 ME matrix α i j, we derive the eikonal (Fresnel) eigenvalue problem for the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR",
+"ZA"
+],
+"yer": "Physica Scripta",
+"sim": "manyetizma",
+"oa": "https://arxiv.org/pdf/2604.19235"
+},
+{
+"id": "openalex:W7204010728",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Squeezed-Thermal Optomechanics: Tunable Quantum Correlations",
+"link": "https://doi.org/10.3390/photonics13121206",
+"yazar": "Tarekegn O, Misrak Getahun",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "We theoretically investigate quantum correlations in a driven optomechanical system comprising a degenerate parametric oscillator (DPO) cavity coupled to a squeezed vacuum reservoir and a mechanical mode coupled to a thermal bath. Employing the master equation formalism and mean-field decomposition, we derive exact…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ET"
+],
+"yer": "Photonics",
+"sim": "kuantum",
+"oa": "https://www.mdpi.com/2304-6732/13/12/1206/pdf"
+},
+{
+"id": "openalex:W7249786262",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "CM Microscopii: an ER UMa-type dwarf nova with a permanent-superhumper standstill",
+"link": "https://doi.org/10.1093/mnras/stag2444",
+"yazar": "Yusuke Tampo, David A. H. Buckley, Nikita Rawat +4",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "We report new optical studies of the cataclysmic variable, CM Mic, aiming to understand its hybrid light-curve properties of multiple dwarf-nova subtypes. The optical photometric observations covering superoutbursts and standstills that we study have been obtained from the Transiting Exoplanet Survey Satellite (TESS)…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NL",
+"ZA"
+],
+"yer": "Monthly Notices of the Royal Astronomical Society",
+"sim": "yorunge",
+"oa": "https://academic.oup.com/mnras/advance-article-pdf/doi/10.1093/mnras/stag2444/75148147/stag2444.pdf"
+},
+{
+"id": "openalex:W7252851289",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Forecast Horizon and Model Performance in Ambient Gamma Radiation Monitoring: Evidence from Five United States RadNet Stations",
+"link": "https://doi.org/10.3390/radiation6040052",
+"yazar": "Phoka Caiphus Rathebe, Thokozani Patrick Mbonane",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "We compared ordinary persistence, daily seasonal persistence, autoregressive ridge regression and histogram gradient boosting using hourly dose-equivalent-rate records from five US Environmental Protection Agency RadNet stations during 2022–2024. The primary models used radiation history and calendar terms, with…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ZA"
+],
+"yer": "Radiation",
+"sim": "gorelilik",
+"oa": "https://www.mdpi.com/2673-592X/6/4/52/pdf"
+},
+{
+"id": "openalex:W4404306861",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Enumeration of all superconducting circuits up to five nodes",
+"link": "https://doi.org/10.1103/658l-x6gx",
+"yazar": "Eli J. Weissler, Mohit Bhat, Zhenxing Liu +1",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "Nonlinear superconducting circuits can be used as amplifiers, transducers, and qubits. Only a handful have been analyzed or built, so useful configurations likely remain undiscovered. In this paper, we enumerate all unique nonlinear superconducting circuits—up to five nodes in size—built of capacitors, inductors, and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU",
+"CN",
+"US"
+],
+"yer": "Physical Review Research",
+"sim": "kuantum"
+},
+{
+"id": "openalex:W7203872572",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Bayesian penalized-spline recovery of stochastic gravitational-wave backgrounds in LISA",
+"link": "https://doi.org/10.1103/19lc-bmw2",
+"yazar": "Nazeela Aimen, Patricio Maturana‐Russel, Avi Vajpeyi +2",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "The detection of a stochastic gravitational-wave background (SGWB) is a primary science objective for the Laser Interferometer Space Antenna (LISA). However, extracting these signals is difficult because both the signal and the instrumental noise are stochastic and overlapping in the millihertz band. In this work, we…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"FR",
+"NZ"
+],
+"yer": "Physical Review D",
+"sim": "optik",
+"oa": "https://arxiv.org/pdf/2608.20629"
+},
+{
+"id": "openalex:W7203920592",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "The Kick Velocities of Neutron Stars in Binary Systems",
+"link": "https://doi.org/10.3847/1538-4357/aeb549",
+"yazar": "Paul H. W. Disberg, Ilya Mandel, Ryosuke Hirai",
+"tarih": "2026-12-18T00:00:00Z",
+"ozet": "Neutron stars (NSs) receive natal kicks on their formation in supernovae (SNe). We consider constraints placed on the natal kick magnitudes by NSs in different classes of binary systems. We compare observed systems to predictions from the COMPAS rapid population synthesis code, where we apply kick models with varied…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU"
+],
+"yer": "The Astrophysical Journal",
+"sim": "gorelilik",
+"oa": "https://iopscience.iop.org/article/10.3847/1538-4357/aeb549/pdf"
 },
 {
 "id": "arxiv:2612.29440",
@@ -1365,6 +2188,18 @@
 "sim": null
 },
 {
+"id": "alma:https://www.almaobservatory.org/en/press-releases/alma-detects-a-molecule-linked-to-prebiotic-chemistry-in-titans-atmosphere/",
+"kaynak": "alma",
+"kaynak_ad": "ALMA (Chile)",
+"tur": "haber",
+"baslik": "ALMA detects a molecule linked to prebiotic chemistry in Titan’s atmosphere",
+"link": "https://www.almaobservatory.org/en/press-releases/alma-detects-a-molecule-linked-to-prebiotic-chemistry-in-titans-atmosphere/",
+"tarih": "2026-12-15T16:05:49Z",
+"kredi": "ALMA (ESO/NAOJ/NRAO)",
+"ozet": "The first confirmed detection of methanimine on Saturn’s largest moon gives scientists a new way to test how complex organic molecules might form there Highlights ALMA identified methanimine (CH₂NH) for the first time in Titan’s atmosphere. The team detected three spectral lines characteristic of the molecule…",
+"sim": "roket"
+},
+{
 "id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s152",
 "kaynak": "aps",
 "kaynak_ad": "APS Physics",
@@ -1412,6 +2247,18 @@
 "sim": null
 },
 {
+"id": "icrar:https://www.icrar.org/sydney-nye/",
+"kaynak": "icrar",
+"kaynak_ad": "ICRAR (Australia)",
+"tur": "haber",
+"baslik": "WA astronomy research to shine in Sydney’s New Year’s Eve celebrations",
+"link": "https://www.icrar.org/sydney-nye/",
+"tarih": "2026-12-14T06:32:34Z",
+"kredi": "ICRAR",
+"ozet": "The wonders of the Universe will take centre stage on the Sydney Harbour Bridge this New Year’s Eve, with spectacular astronomical images created by ICRAR researchers featuring in the city’s celebrations. Captured using radio and optical telescopes in Australia and Chile, the images will be projected onto and around…",
+"sim": "optik"
+},
+{
 "id": "fnal:https://news.fnal.gov/2026/12/fermilabs-2026-building-toward-big-discoveries-and-leading-innovation/",
 "kaynak": "fnal",
 "kaynak_ad": "Fermilab",
@@ -1447,6 +2294,18 @@
 "kredi": "Fermilab",
 "ozet": "During the Chicago Quantum Summit, Google announced a $3 million investment over two years that’ll expand access to high-paying quantum and other advanced technology careers. Fermilab is part of the award that will help expand the Saturday Morning Quantum* program statewide.",
 "sim": "kuantum"
+},
+{
+"id": "alma:https://www.almaobservatory.org/en/audiences/alma-finds-gas-around-the-youngest-known-dead-galaxy/",
+"kaynak": "alma",
+"kaynak_ad": "ALMA (Chile)",
+"tur": "haber",
+"baslik": "ALMA finds gas around the youngest known “dead” galaxy",
+"link": "https://www.almaobservatory.org/en/audiences/alma-finds-gas-around-the-youngest-known-dead-galaxy/",
+"tarih": "2026-12-11T12:52:03Z",
+"kredi": "ALMA (ESO/NAOJ/NRAO)",
+"ozet": "The discovery raises questions about how galaxies can stop forming stars while cold gas remains around them Highlights ALMA detected gas around RUBIES-UDS-QG-z7, the most distant known massive quiescent galaxy. The galaxy is seen as it was about 700 million years after the Big Bang. The gas extends to about 28,000…",
+"sim": "gaz"
 },
 {
 "id": "aps:http://link.aps.org/doi/10.1103/Physics.19.173",
@@ -1529,6 +2388,18 @@
 "kredi": "ESO (CC BY 4.0)",
 "ozet": "Astronomers have discovered that a galaxy that shut down when the Universe was still young had plenty to keep it going. Using the Atacama Large Millimeter/submillimeter Array (ALMA), the team found a large reservoir of gas in this galaxy. The gas provides the raw material needed to form new stars, yet this galaxy is…",
 "gorsel": "https://cdn.eso.org/images/screen/eso2615a.jpg",
+"sim": "gaz"
+},
+{
+"id": "alma:https://www.almaobservatory.org/en/press-releases/alma-captures-a-star-in-the-final-stages-of-its-life/",
+"kaynak": "alma",
+"kaynak_ad": "ALMA (Chile)",
+"tur": "haber",
+"baslik": "ALMA captures a star in the final stages of its life",
+"link": "https://www.almaobservatory.org/en/press-releases/alma-captures-a-star-in-the-final-stages-of-its-life/",
+"tarih": "2026-12-09T18:32:30Z",
+"kredi": "ALMA (ESO/NAOJ/NRAO)",
+"ozet": "A giant gas ring and a newly forming hourglass-shaped nebula offer a rare look at a star’s transition toward its final phase Highlights ALMA has detected a thin, spherical shell of gas around IRAS 06530-0213. The shell appears to be a remnant of a thermal pulse about 6,500 years ago. The observations reveal younger…",
 "sim": "gaz"
 },
 {
@@ -1637,6 +2508,18 @@
 "kredi": "APS Physics",
 "ozet": "Jorge Cham, creator of PHD Comics, illustrates how the quantum weirdness of the microscopic world can sneak into a circuit you can hold in your hand. [Physics 19, 169] Published Mon Dec 07, 2026",
 "sim": "kuantum"
+},
+{
+"id": "alma:https://www.almaobservatory.org/en/press-releases/alma-archive-finds-no-widespread-shortage-of-cold-gas-near-active-black-holes/",
+"kaynak": "alma",
+"kaynak_ad": "ALMA (Chile)",
+"tur": "haber",
+"baslik": "ALMA archive finds no widespread shortage of cold gas near active black holes",
+"link": "https://www.almaobservatory.org/en/press-releases/alma-archive-finds-no-widespread-shortage-of-cold-gas-near-active-black-holes/",
+"tarih": "2026-12-04T15:00:00Z",
+"kredi": "ALMA (ESO/NAOJ/NRAO)",
+"ozet": "A comparison of nearby galaxies finds similar central gas fractions in systems with and without an active nucleus Highlights The team combined more than 13 years of ALMA archive data with observations from the Sloan Digital Sky Survey. Across 70 active galaxies, central molecular gas fractions were similar to those of…",
+"sim": "karadelik"
 },
 {
 "id": "aps:http://link.aps.org/doi/10.1103/Physics.19.168",
@@ -1758,6 +2641,18 @@
 "sim": null
 },
 {
+"id": "saao:https://www.saao.ac.za/2026/12/01/whats-up-december-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-december-2026",
+"kaynak": "saao",
+"kaynak_ad": "SAAO (South Africa)",
+"tur": "haber",
+"baslik": "Whats Up – December 2026",
+"link": "https://www.saao.ac.za/2026/12/01/whats-up-december-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-december-2026",
+"tarih": "2026-12-01T14:09:14Z",
+"kredi": "SAAO",
+"ozet": "The Whats Up contains information about the Moon, the planets, stars in the evening sky and meteor showers for the month, as well as some fun facts.",
+"sim": "roket"
+},
+{
 "id": "aps:http://link.aps.org/doi/10.1103/Physics.19.165",
 "kaynak": "aps",
 "kaynak_ad": "APS Physics",
@@ -1818,6 +2713,18 @@
 "sim": "elektrik"
 },
 {
+"id": "alma:https://www.almaobservatory.org/en/audiences/alma-traces-vaporized-minerals-around-a-young-massive-star/",
+"kaynak": "alma",
+"kaynak_ad": "ALMA (Chile)",
+"tur": "haber",
+"baslik": "ALMA traces vaporized minerals around a young massive star",
+"link": "https://www.almaobservatory.org/en/audiences/alma-traces-vaporized-minerals-around-a-young-massive-star/",
+"tarih": "2026-11-26T19:22:34Z",
+"kredi": "ALMA (ESO/NAOJ/NRAO)",
+"ozet": "Titanium monoxide gas points to high-temperature processing near the base of a disk wind in Orion Source I An international research team has detected titanium monoxide (TiO) around Orion Source I, a young massive protostar about 1,350 light-years from Earth. The observations, made with the Atacama Large…",
+"sim": "gaz"
+},
+{
 "id": "eso:https://www.eso.org/public/news/eso2614/",
 "kaynak": "eso",
 "kaynak_ad": "ESO",
@@ -1831,6 +2738,18 @@
 "sim": "roket"
 },
 {
+"id": "alma:https://www.almaobservatory.org/en/press-releases/alma-finds-possible-traces-of-microquasar-jets-in-a-molecular-cloud/",
+"kaynak": "alma",
+"kaynak_ad": "ALMA (Chile)",
+"tur": "haber",
+"baslik": "ALMA finds possible traces of microquasar jets in a molecular cloud",
+"link": "https://www.almaobservatory.org/en/press-releases/alma-finds-possible-traces-of-microquasar-jets-in-a-molecular-cloud/",
+"tarih": "2026-11-26T15:00:00Z",
+"kredi": "ALMA (ESO/NAOJ/NRAO)",
+"ozet": "Thin filaments near a gamma-ray source offer clues to how some cosmic rays may gain their energy Highlights ALMA resolved narrow filaments in molecular gas near HESS J1023−575. Their shapes and spacing are consistent with simulations of jets compressing surrounding gas. The result points to a possible microquasar and…",
+"sim": "gaz"
+},
+{
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -1840,6 +2759,30 @@
 "tarih": "2026-11-26T12:39:02Z",
 "kredi": "ESA",
 "sim": null
+},
+{
+"id": "alma:https://www.almaobservatory.org/en/announcements/priism-brings-fine-details-in-alma-data-into-sharper-view/",
+"kaynak": "alma",
+"kaynak_ad": "ALMA (Chile)",
+"tur": "haber",
+"baslik": "PRIISM brings fine details in ALMA data into sharper view",
+"link": "https://www.almaobservatory.org/en/announcements/priism-brings-fine-details-in-alma-data-into-sharper-view/",
+"tarih": "2026-11-25T16:25:41Z",
+"kredi": "ALMA (ESO/NAOJ/NRAO)",
+"ozet": "An imaging tool developed in Japan is revealing rings and gaps in planet-forming disks by recovering structure that conventional methods can blur ALMA observations contain fine details that conventional imaging can blur. PRIISM, an open-source imaging tool developed by researchers in Japan, can recover some of that…",
+"sim": "yorunge"
+},
+{
+"id": "icrar:https://www.icrar.org/4most-begins/",
+"kaynak": "icrar",
+"kaynak_ad": "ICRAR (Australia)",
+"tur": "haber",
+"baslik": "WA astronomers lead galaxy survey to reveal how Universe evolved",
+"link": "https://www.icrar.org/4most-begins/",
+"tarih": "2026-11-25T16:01:10Z",
+"kredi": "ICRAR",
+"ozet": "After 15 years of preparation and collaboration the start of 4MOST operations marks the beginning of five years of observations for WAVES. The survey will gather measurements for millions of galaxies, providing researchers with new evidence to investigate the evolution of the Universe.",
+"sim": "dalgalar"
 },
 {
 "id": "fnal:https://news.fnal.gov/2026/11/energy-genesis-assembles-avengers-to-accelerate-american-science/",
@@ -1935,6 +2878,18 @@
 "kredi": "APS Physics",
 "ozet": "One promising test fails to distinguish between signals from supermassive black holes and those from primordial gravitational fluctuations. [Physics 19, s143] Published Tue Nov 24, 2026",
 "sim": "karadelik"
+},
+{
+"id": "saao:https://www.saao.ac.za/2026/11/24/whats-up-november-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-november-2026",
+"kaynak": "saao",
+"kaynak_ad": "SAAO (South Africa)",
+"tur": "haber",
+"baslik": "Whats Up – November 2026",
+"link": "https://www.saao.ac.za/2026/11/24/whats-up-november-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-november-2026",
+"tarih": "2026-11-24T09:25:54Z",
+"kredi": "SAAO",
+"ozet": "The Whats Up contains information about the Moon, the planets, stars in the evening sky and meteor showers for the month, as well as some fun facts.",
+"sim": "roket"
 },
 {
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
@@ -2413,6 +3368,18 @@
 "sim": "yorunge"
 },
 {
+"id": "saao:https://www.saao.ac.za/2026/10/01/whats-up-october-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-october-2026",
+"kaynak": "saao",
+"kaynak_ad": "SAAO (South Africa)",
+"tur": "haber",
+"baslik": "Whats Up – October 2026",
+"link": "https://www.saao.ac.za/2026/10/01/whats-up-october-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-october-2026",
+"tarih": "2026-10-01T21:35:39Z",
+"kredi": "SAAO",
+"ozet": "The Whats Up contains information about the Moon, the planets, stars in the evening sky and meteor showers for the month, as well as some fun facts.",
+"sim": "roket"
+},
+{
 "id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-131.html",
 "kaynak": "stsci",
 "kaynak_ad": "STScI (Hubble/Webb)",
@@ -2436,6 +3403,18 @@
 "ozet": "In the early history of our Solar System, a Mars-sized object called Theia smashed into the infant Earth, vapourising massive amounts of rock and blasting it into space. Some of that material coalesced into the Moon. Astronomers have now used the NASA/ESA/CSA James Webb Space Telescope to examine a class of young…",
 "gorsel": "https://cdn.esawebb.org/archives/images/screen/weic2618a.jpg",
 "sim": "roket"
+},
+{
+"id": "icrar:https://www.icrar.org/blackholeburps/",
+"kaynak": "icrar",
+"kaynak_ad": "ICRAR (Australia)",
+"tur": "haber",
+"baslik": "WA Scientist Helps Crack Black Hole ‘Burp’ Mystery",
+"link": "https://www.icrar.org/blackholeburps/",
+"tarih": "2026-09-18T02:59:15Z",
+"kredi": "ICRAR",
+"ozet": "An early career Western Australian astrophysicist has helped uncover a universal rule behind one of the most powerful behaviours in the Universe: when black holes launch jets.",
+"sim": "karadelik"
 },
 {
 "id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-407.html",
@@ -2499,6 +3478,18 @@
 "sim": "yorunge"
 },
 {
+"id": "icrar:https://www.icrar.org/icrar-ng-tn2/",
+"kaynak": "icrar",
+"kaynak_ad": "ICRAR (Australia)",
+"tur": "haber",
+"baslik": "ICRAR and Northrop Grumman deliver a first in High-Speed Optical Communications in Western Australia",
+"link": "https://www.icrar.org/icrar-ng-tn2/",
+"tarih": "2026-09-08T06:41:33Z",
+"kredi": "ICRAR",
+"ozet": "The International Centre for Radio Astronomy Research (ICRAR) at the University of Western Australia, in partnership with Northrop Grumman Corporation, has conducted a successful demonstration of a bi-directional space‑to‑ground laser communication (lasercom) link in Western Australia, marking a significant milestone…",
+"sim": "optik"
+},
+{
 "id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-022.html",
 "kaynak": "stsci",
 "kaynak_ad": "STScI (Hubble/Webb)",
@@ -2522,6 +3513,30 @@
 "ozet": "Recent observations with the NASA/ESA Hubble Space Telescope have revealed a giant, evolving 10-sided atmospheric wave encircling Saturn’s south pole. This discovery marks the first time a large regular-sided jet pattern has been observed in the planet’s southern hemisphere. The feature appears remarkably similar to…",
 "gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2612a.jpg",
 "sim": "yorunge"
+},
+{
+"id": "ras:https://www.ras.ac.uk/events-and-meetings/ras-public-lectures-and-events/book-showcase-exploring-future-northern-lights",
+"kaynak": "ras",
+"kaynak_ad": "Royal Astronomical Society (UK)",
+"tur": "haber",
+"baslik": "Book Showcase: Exploring the Future of the Northern Lights",
+"link": "https://www.ras.ac.uk/events-and-meetings/ras-public-lectures-and-events/book-showcase-exploring-future-northern-lights",
+"tarih": "2026-09-01T11:05:41Z",
+"kredi": "RAS",
+"ozet": "Book Showcase: Exploring the Future of the Northern Lights JShaper Tue, 01/09/2026 - 12:05 Join aurora chaser Tom Kerss FRAS at the Royal Astronomical Society for an evening exploring nature's greatest light show, the Aurora Borealis. The event will see Kerss showcase the updated and expanded edition of his book…",
+"sim": "manyetizma"
+},
+{
+"id": "saao:https://www.saao.ac.za/2026/08/31/whats-up-september-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-september-2026",
+"kaynak": "saao",
+"kaynak_ad": "SAAO (South Africa)",
+"tur": "haber",
+"baslik": "Whats Up – September 2026",
+"link": "https://www.saao.ac.za/2026/08/31/whats-up-september-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-september-2026",
+"tarih": "2026-08-31T18:44:34Z",
+"kredi": "SAAO",
+"ozet": "The Whats Up contains information about the Moon, the planets, stars in the evening sky and meteor showers for the month, as well as some fun facts.",
+"sim": "roket"
 },
 {
 "id": "nist:https://www.nist.gov/news-events/news/2026/08/nist-researchers-supersize-quantum-technology-help-detect-faint-photons",
@@ -2610,6 +3625,30 @@
 "ozet": "Observing across the starry “plains” of space, the NASA/ESA/CSA James Webb Space Telescope has taken images of NGC 2392, nicknamed the Lion Nebula.",
 "gorsel": "https://cdn.esawebb.org/archives/images/screen/weic2616a.jpg",
 "sim": "gaz"
+},
+{
+"id": "saao:https://www.saao.ac.za/2026/08/05/whats-up-august-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-august-2026",
+"kaynak": "saao",
+"kaynak_ad": "SAAO (South Africa)",
+"tur": "haber",
+"baslik": "Whats Up – August 2026",
+"link": "https://www.saao.ac.za/2026/08/05/whats-up-august-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-august-2026",
+"tarih": "2026-08-05T18:15:34Z",
+"kredi": "SAAO",
+"ozet": "The Whats Up contains information about the Moon, the planets, stars in the evening sky and meteor showers for the month, as well as some fun facts.",
+"sim": "roket"
+},
+{
+"id": "saao:https://www.saao.ac.za/2026/08/05/salt-helps-trace-a-massive-stars-death-from-its-first-explosive-moment/?utm_source=rss&utm_medium=rss&utm_campaign=salt-helps-trace-a-massive-stars-death-from-its-first-explosive-moment",
+"kaynak": "saao",
+"kaynak_ad": "SAAO (South Africa)",
+"tur": "haber",
+"baslik": "SALT Helps Trace a Massive Star’s Death from Its First Explosive Moment",
+"link": "https://www.saao.ac.za/2026/08/05/salt-helps-trace-a-massive-stars-death-from-its-first-explosive-moment/?utm_source=rss&utm_medium=rss&utm_campaign=salt-helps-trace-a-massive-stars-death-from-its-first-explosive-moment",
+"tarih": "2026-08-05T15:09:07Z",
+"kredi": "SAAO",
+"ozet": "SALT Helps Trace a Massive Star’s Death from Its First Explosive Moment Observations with the Southern African Large Telescope (SALT) have helped astronomers unravel a rare cosmic explosion that offers an unprecedented view of the final stages of a massive star. SALT obtained eight spectra...",
+"sim": "optik"
 },
 {
 "id": "nist:https://www.nist.gov/news-events/news/2026/08/spooky-particles-transit-dc-suburbs-step-toward-quantum-network",
@@ -2798,6 +3837,18 @@
 "sim": null
 },
 {
+"id": "saao:https://www.saao.ac.za/2026/07/02/whats-up-july-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-july-2026",
+"kaynak": "saao",
+"kaynak_ad": "SAAO (South Africa)",
+"tur": "haber",
+"baslik": "Whats Up – July 2026",
+"link": "https://www.saao.ac.za/2026/07/02/whats-up-july-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-july-2026",
+"tarih": "2026-07-02T12:58:01Z",
+"kredi": "SAAO",
+"ozet": "The Whats Up contains information about the Moon, the planets, stars in the evening sky and meteor showers for the month, as well as some fun facts.",
+"sim": "roket"
+},
+{
 "id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-121.html",
 "kaynak": "stsci",
 "kaynak_ad": "STScI (Hubble/Webb)",
@@ -2872,6 +3923,18 @@
 "sim": "optik"
 },
 {
+"id": "saao:https://www.saao.ac.za/2026/06/02/whats-up-june-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-june-2026",
+"kaynak": "saao",
+"kaynak_ad": "SAAO (South Africa)",
+"tur": "haber",
+"baslik": "Whats Up – June 2026",
+"link": "https://www.saao.ac.za/2026/06/02/whats-up-june-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-june-2026",
+"tarih": "2026-06-02T19:05:43Z",
+"kredi": "SAAO",
+"ozet": "The Whats Up contains information about the Moon, the planets, stars in the evening sky and meteor showers for the month, as well as some fun facts.",
+"sim": "roket"
+},
+{
 "id": "nist:https://www.nist.gov/news-events/news/2026/05/shooting-moon-ultrastable-lasers-dark-craters-could-enable-lunar-navigation",
 "kaynak": "nist",
 "kaynak_ad": "NIST",
@@ -2895,6 +3958,18 @@
 "ozet": "The NASA/ESA Hubble Space Telescope looked at a scene it first captured in 1997 in honour of its 36th anniversary: a small portion of a star-forming region about 5000 light-years away in the constellation Sagittarius, known as the Trifid Nebula. The image shows changes over incredibly short timescales and instills a…",
 "gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2608a.jpg",
 "sim": "gaz"
+},
+{
+"id": "icrar:https://www.icrar.org/dancing-jets/",
+"kaynak": "icrar",
+"kaynak_ad": "ICRAR (Australia)",
+"tur": "haber",
+"baslik": "‘Dancing jets’ from black hole reveal their immense power",
+"link": "https://www.icrar.org/dancing-jets/",
+"tarih": "2026-04-16T09:01:52Z",
+"kredi": "ICRAR",
+"ozet": "New Curtin University-led research has used a radio telescope that spans the Earth to snap images that measure the immense power of jets from black holes, confirming scientists’ theories of how black holes help shape the structure of the Universe. In a paper published in Nature Astronomy, researchers found the power…",
+"sim": "karadelik"
 },
 {
 "id": "nist:https://www.nist.gov/news-events/news/2026/04/any-color-you-nist-scientists-create-any-wavelength-lasers-tiny-circuits",
@@ -2946,6 +4021,42 @@
 "ozet": "Most galaxies in the nearby Universe are quite luminous, but some are so faint they’re nearly invisible. Astronomers, using the NASA/ESA Hubble Space Telescope in combination with other observatories, identified a galaxy that appears to be almost entirely dominated by dark matter with only a smattering of stars. The…",
 "gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2605a.jpg",
 "sim": null
+},
+{
+"id": "ras:https://www.ras.ac.uk/news-and-press/research-highlights/astronomers-carry-out-largest-ever-cosmological-computer",
+"kaynak": "ras",
+"kaynak_ad": "Royal Astronomical Society (UK)",
+"tur": "haber",
+"baslik": "Astronomers carry out largest ever cosmological computer simulation",
+"link": "https://www.ras.ac.uk/news-and-press/research-highlights/astronomers-carry-out-largest-ever-cosmological-computer",
+"tarih": "2023-10-23T10:35:23Z",
+"kredi": "RAS",
+"ozet": "Astronomers carry out largest ever cosmological computer simulation rmassey Mon, 23/10/2023 - 11:35 An international team of astronomers has carried out what is believed to be the largest ever cosmological computer simulation, tracking not only dark but also ordinary matter (such as planets, stars and galaxies)…",
+"sim": "yorunge"
+},
+{
+"id": "ras:https://www.ras.ac.uk/library/treasures-ras/selenographia-moon-globes",
+"kaynak": "ras",
+"kaynak_ad": "Royal Astronomical Society (UK)",
+"tur": "haber",
+"baslik": "The Selenographia Moon Globes",
+"link": "https://www.ras.ac.uk/library/treasures-ras/selenographia-moon-globes",
+"tarih": "2023-07-28T09:44:05Z",
+"kredi": "RAS",
+"ozet": "The Selenographia Moon Globes sprosser Fri, 28/07/2023 - 10:44 Video The Objectivity team return to the RAS Library and Archives and look at lunar globes created by John Russell, an artist and selenographer who borrowed his telescope from a very famous astronomer... For the full series of videos on the Objectivity…",
+"sim": "roket"
+},
+{
+"id": "ras:https://www.ras.ac.uk/news-and-press/news/can-you-help-us-find-moon-trees",
+"kaynak": "ras",
+"kaynak_ad": "Royal Astronomical Society (UK)",
+"tur": "haber",
+"baslik": "Can you help us find the Moon Trees?",
+"link": "https://www.ras.ac.uk/news-and-press/news/can-you-help-us-find-moon-trees",
+"tarih": "2021-03-30T10:18:25Z",
+"kredi": "RAS",
+"ozet": "Can you help us find the Moon Trees? rmassey Tue, 30/03/2021 - 11:18 There could be as many as 15 Moon Trees in the UK – trees grown from seeds flown around the Moon by NASA astronaut Stuart Roosa on the Apollo 14 mission in 1971. But where are they now? The Royal Astronomical Society and the UK Space Agency would…",
+"sim": "roket"
 }
 ]
 }
