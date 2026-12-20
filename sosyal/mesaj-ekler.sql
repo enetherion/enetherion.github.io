@@ -47,6 +47,12 @@ begin
        and (d->>'poster' is null or (dm_path_ok(d->>'poster', conv) and (d->>'poster') ~ '\.webp$'))
        and coalesce((d->>'dur')::numeric, 0) <= 91;
   elsif k = 'gif' then
+    -- Ya cihazdan yüklenen GIF (gizli depoda) ya da KLIPY aramasından gelen GIF bağlantısı
+    if d ? 'url' then
+      return char_length(d->>'url') <= 400
+         and (d->>'url') ~ '^https://static[0-9]?\.klipy\.com/[^[:space:]"''<>]+$'
+         and (select count(*) from jsonb_object_keys(d) k2 where k2 not in ('url','w','h')) = 0;
+    end if;
     return dm_path_ok(d->>'path', conv) and (d->>'path') ~ '\.gif$';
   elsif k = 'sticker' then
     return (d->>'id') in ('eureka','roket','atom','elma','karadelik','saturn','dna','teleskop','mikroskop','miknatis',

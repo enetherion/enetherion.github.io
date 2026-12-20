@@ -101,6 +101,10 @@
   .stkb span { font-size:34px; } .stkb small { font-size:11px; color:var(--muted); text-align:center; }
   .simgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; }
   .simb { text-align:left; padding:10px; }
+  .gifgrid { columns:3 120px; column-gap:6px; margin-top:8px; }
+  .gifb { display:block; width:100%; padding:0; margin:0 0 6px; border:0; background:#000; border-radius:8px; overflow:hidden; break-inside:avoid; }
+  .gifb img { display:block; width:100%; height:auto; }
+  .gifnote { text-align:right; margin-top:4px; }
   .pollform { display:flex; flex-direction:column; gap:8px; }
   .bub { overflow-wrap:anywhere; display:block; }
   .bub.me .mx { right:auto; left:-26px; }
@@ -319,6 +323,7 @@ const I18N = {
     beta_3: "Features can break, show errors or behave unexpectedly; there is no guarantee of uptime or data backup.",
     beta_4: "Automatic content screening isn't ready yet; if you see something harmful, use “Report”.",
     beta_5: "By using the community during this phase you accept these risks. Simulations and Discoveries are not affected.",
+    gif_ph: "Search KLIPY", gif_device: "From device", gif_none: "No GIFs found.", gif_off: "GIF search isn't set up yet.",
     dm_attach: "Attach", dm_a_media: "Photo / video", dm_a_stk: "Sticker", dm_a_sim: "Simulation", dm_a_poll: "Poll",
     dm_votes: "votes", dm_more: "Show more", dm_sim_open: "Open", dm_sim_sub: "Interactive simulation",
     dm_poll_q: "Ask a question…", dm_poll_opt: "Option", dm_poll_add: "Option", dm_poll_send: "Send poll", dm_poll_need: "Write a question and at least 2 options.",
@@ -386,6 +391,7 @@ const I18N = {
     beta_3: "Özellikler bozulabilir, hata verebilir ya da beklenmedik davranabilir; kesintisiz çalışma ya da veri yedeği garantisi yoktur.",
     beta_4: "Otomatik içerik denetimi henüz hazır değil; zararlı bir şey görürsen “Şikâyet et”i kullan.",
     beta_5: "Bu aşamada topluluğu kullanarak bu riskleri kabul etmiş olursun. Simülasyonlar ve Keşifler bundan etkilenmez.",
+    gif_ph: "KLIPY'de ara", gif_device: "Cihazdan", gif_none: "GIF bulunamadı.", gif_off: "GIF araması henüz kurulmadı.",
     dm_attach: "Ek", dm_a_media: "Fotoğraf / video", dm_a_stk: "Çıkartma", dm_a_sim: "Simülasyon", dm_a_poll: "Anket",
     dm_votes: "oy", dm_more: "Devamını göster", dm_sim_open: "Aç", dm_sim_sub: "Etkileşimli simülasyon",
     dm_poll_q: "Bir soru sor…", dm_poll_opt: "Seçenek", dm_poll_add: "Seçenek", dm_poll_send: "Anketi gönder", dm_poll_need: "Bir soru ve en az 2 seçenek yaz.",
@@ -1416,6 +1422,7 @@ async function renderInbox() {
 const STICKERS = { eureka: "💡", roket: "🚀", atom: "⚛️", elma: "🍎", karadelik: "🕳️", saturn: "🪐", dna: "🧬", teleskop: "🔭", mikroskop: "🔬", miknatis: "🧲",
   simsek: "⚡", dunya: "🌍", alkis: "👏", kalp: "❤️", dusunce: "🤔", kahkaha: "😂", vay: "🤯", tamam: "👍", uyku: "😴", yildiz: "⭐" };
 const dmUrls = new Map();
+const KLIPY_URL = /^https:\/\/static[0-9]?\.klipy\.com\/[^\s"'<>]+$/;
 function dmUrl(path) {
   if (!dmUrls.has(path)) dmUrls.set(path, sb.storage.from("dm").createSignedUrl(path, 6 * 3600).then((r) => (r.data ? r.data.signedUrl : "")));
   return dmUrls.get(path);
@@ -1507,7 +1514,11 @@ async function renderChat(username) {
       dmUrl(d.path).then((u) => { v.src = u; }); if (d.poster) dmUrl(d.poster).then((u) => { v.poster = u; });
       frag.append(v);
     } else if (m.kind === "gif") {
-      frag.append(dmImg(d.path, "dmgif"));
+      if (d.url && KLIPY_URL.test(d.url)) {
+        const im = el("img", "dmgif"); im.alt = "GIF"; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; im.src = d.url;
+        if (+d.w > 0 && +d.h > 0) im.style.aspectRatio = `${+d.w} / ${+d.h}`;
+        im.onclick = () => openLightbox(im.src); frag.append(im);
+      } else if (d.path) frag.append(dmImg(d.path, "dmgif"));
     } else if (m.kind === "sticker") {
       frag.append(el("div", "stk", STICKERS[d.id] || "❔"), el("div", "stkl", t("stk_" + d.id)));
     } else if (m.kind === "sim") {
@@ -1637,14 +1648,14 @@ async function renderChat(username) {
 
   // Ek menüsü
   let trayMode = null;
-  function closeTray() { tray.hidden = true; tray.replaceChildren(); trayMode = null; plus.classList.remove("on"); }
+  function closeTray() { tray.hidden = true; tray.replaceChildren(); tray.onscroll = null; trayMode = null; plus.classList.remove("on"); }
   function openTray(mode) {
     if (trayMode === mode) return closeTray();
     trayMode = mode; tray.hidden = false; tray.replaceChildren(); plus.classList.add("on");
     if (mode === "menu") {
       const opts = [
         ["📷", t("dm_a_media"), () => { fileIn.accept = "image/*,video/mp4,video/webm,video/quicktime"; fileIn.multiple = true; fileIn.click(); }],
-        ["🎞️", "GIF", () => { fileIn.accept = "image/gif"; fileIn.multiple = false; fileIn.click(); }],
+        ["🎞️", "GIF", () => openTray("gif")],
         ["😺", t("dm_a_stk"), () => openTray("stk")],
         ["🧪", t("dm_a_sim"), () => openTray("sim")],
         ["📊", t("dm_a_poll"), () => openTray("poll")],
@@ -1666,6 +1677,43 @@ async function renderChat(username) {
         b.onclick = async () => { if (await sendMsg("sim", { sim: s }, ta.value.trim())) { ta.value = ""; grow(); closeTray(); } }; g.append(b);
       }
       tray.append(g);
+    } else if (mode === "gif") {
+      const top = el("div", "row"); top.style.gap = "6px";
+      const q = el("input", "grow"); q.type = "search"; q.placeholder = t("gif_ph"); q.maxLength = 60;
+      const dev = el("button", "ghost small", "📁 " + t("gif_device")); dev.type = "button";
+      dev.onclick = () => { fileIn.accept = "image/gif"; fileIn.multiple = false; fileIn.click(); };
+      top.append(q, dev);
+      const grid = el("div", "gifgrid"); const note = el("div", "muted small gifnote", "Powered by KLIPY");
+      tray.append(top, grid, note);
+      let seq = 0, page = 1, cur = "", more = false, loading = false;
+      async function load(reset) {
+        if (loading && !reset) return;
+        const my = ++seq; loading = true;
+        if (reset) { page = 1; grid.replaceChildren(el("div", "muted small", "…")); }
+        try {
+          const { data: { session: s2 } } = await sb.auth.getSession();
+          const r = await fetch(`${SUPABASE_URL}/functions/v1/gif`, { method: "POST",
+            headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + (s2 ? s2.access_token : SUPABASE_ANON_KEY) },
+            body: JSON.stringify({ q: cur, page, lang }) });
+          const j = await r.json().catch(() => ({}));
+          if (my !== seq) return;
+          if (reset) grid.replaceChildren();
+          if (!r.ok) { grid.replaceChildren(el("div", "muted small", j.error === "nokey" ? t("gif_off") : t("error"))); return; }
+          for (const g of j.items || []) {
+            if (!KLIPY_URL.test(g.url) || !KLIPY_URL.test(g.prev)) continue;
+            const b = el("button", "gifb"); b.type = "button"; b.title = g.title || "GIF";
+            const im = el("img"); im.loading = "lazy"; im.alt = g.title || "GIF"; im.referrerPolicy = "no-referrer"; im.src = g.prev; b.append(im);
+            b.onclick = async () => { if (await sendMsg("gif", { url: g.url, w: g.w, h: g.h })) closeTray(); };
+            grid.append(b);
+          }
+          if (!grid.children.length) grid.append(el("div", "muted small", t("gif_none")));
+          more = !!j.next; page++;
+        } catch { if (my === seq) grid.replaceChildren(el("div", "muted small", t("error"))); }
+        finally { if (my === seq) loading = false; }
+      }
+      let tm; q.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { cur = q.value.trim(); load(true); }, 450); };
+      tray.onscroll = () => { if (trayMode === "gif" && more && !loading && tray.scrollTop + tray.clientHeight > tray.scrollHeight - 120) load(false); };
+      load(true); q.focus();
     } else if (mode === "poll") {
       const f = el("div", "pollform");
       const q = el("input"); q.maxLength = 200; q.placeholder = t("dm_poll_q");
