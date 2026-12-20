@@ -102,7 +102,9 @@
   .simgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; }
   .simb { text-align:left; padding:10px; }
   .pollform { display:flex; flex-direction:column; gap:8px; }
-  .bub { overflow-wrap:anywhere; }
+  .bub { overflow-wrap:anywhere; display:block; }
+  .bub.me .mx { right:auto; left:-26px; }
+  .bub .txt { white-space:pre-wrap; }
   .bub.att { max-width:min(78%, 380px); }
   .bub .txt.clamp { display:-webkit-box; -webkit-line-clamp:14; -webkit-box-orient:vertical; overflow:hidden; }
   .bub .more { background:none; border:0; color:var(--accent); padding:2px 0; font-size:13px; cursor:pointer; }
