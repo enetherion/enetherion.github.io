@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-19T15:23:49Z",
+"guncellendi": "2026-12-20T07:16:40Z",
 "kaynak_durumu": {
-"nasa": 0,
+"nasa": 7,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -20,6 +20,17 @@
 "arxiv-phys": 15
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+"link": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+"tarih": "2026-12-20T05:05:00Z",
+"kredi": "NASA",
+"sim": null
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
 "kaynak": "nasa",
