@@ -204,6 +204,8 @@ const I18N = {
     p_denied: "Notifications are blocked for this site in your browser settings. Allow them there, then try again.", p_unsup: "This browser doesn't support push notifications.",
     p_ios: "On iPhone/iPad: tap Share → “Add to Home Screen”, open the app from your home screen, then turn notifications on here.", p_err: "Couldn't turn on notifications. Please try again.",
     s_ph: "Search people by name or @username…", s_t: "Search people", s_none: "No one found with that name.", s_hint: "Type at least 2 characters.",
+    ok: "OK",
+    copy_manual: "Copy the link:",
     founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
     n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
     a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
@@ -242,6 +244,8 @@ const I18N = {
     p_denied: "Bu site için bildirimler tarayıcı ayarlarında engellenmiş. Oradan izin verip tekrar dene.", p_unsup: "Bu tarayıcı anlık bildirimleri desteklemiyor.",
     p_ios: "iPhone/iPad'de: Paylaş → “Ana Ekrana Ekle”ye bas, uygulamayı ana ekrandan aç, sonra bildirimleri buradan aç.", p_err: "Bildirimler açılamadı. Lütfen tekrar dene.",
     s_ph: "Kişi ara: ad ya da @kullanıcıadı…", s_t: "Kişi ara", s_none: "Bu adla kimse bulunamadı.", s_hint: "En az 2 harf yaz.",
+    ok: "Tamam",
+    copy_manual: "Bağlantıyı kopyala:",
     founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
     n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
     a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
@@ -286,14 +290,34 @@ async function loadAdmins() { const { data } = await sb.from("admins").select("u
 function badge(uid) { if (!admins.has(uid)) return null; const b = el("span", "badge", "✔ " + t("founder")); return b; }
 // Yönetici eylemleri
 async function adminHide(kind, id, hide) { const { error } = await sb.rpc("admin_set_hidden", { kind, item: id, hide }); toast(error ? t("error") : t("a_done")); return !error; }
+// Site içi onay / yazı pencereleri (tarayıcının kendi pencereleri bazı yerlerde engellenebiliyor)
+function ask(msg) { return dlgAsk(msg, null); }
+function askText(msg, val = "") { return dlgAsk(msg, val); }
+function dlgAsk(msg, val) {
+  return new Promise((done) => {
+    const d = el("dialog"); const f = el("form"); f.method = "dialog";
+    f.append(el("p", null, msg));
+    let inp = null;
+    if (val !== null) { inp = el("input"); inp.value = val; inp.style.cssText = "width:100%;margin:6px 0 4px;padding:9px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit"; f.append(inp); }
+    const row = el("div", "acts"); row.style.justifyContent = "flex-end";
+    const no = el("button", null, t("cancel")); no.type = "button";
+    const yes = el("button", "primary", t("ok")); yes.type = "submit";
+    row.append(no, yes); f.append(row); d.append(f); document.body.append(d);
+    let result = val === null ? false : null;
+    no.onclick = () => d.close();
+    f.onsubmit = (e) => { e.preventDefault(); result = val === null ? true : inp.value; d.close(); };
+    d.onclose = () => { d.remove(); done(result); };
+    d.showModal(); (inp || yes).focus(); if (inp) inp.select();
+  });
+}
 async function adminBan(uid, uname, ban) {
   let why = "";
-  if (ban) { if (!confirm(t("a_ban_q").replace("{u}", uname))) return false; why = prompt(t("a_ban_why")) || ""; }
+  if (ban) { if (!await ask(t("a_ban_q").replace("{u}", uname))) return false; why = await askText(t("a_ban_why")) || ""; }
   const { error } = await sb.rpc("admin_ban", { target: uid, ban, why }); toast(error ? t("error") : t("a_done")); return !error;
 }
 async function adminDeleteUser(uid, uname) {
   const word = lang === "tr" ? "SİL" : "DELETE";
-  if ((prompt(t("a_del_user_q").replace("{u}", uname)) || "").trim().toLocaleUpperCase(lang) !== word) return false;
+  if ((await askText(t("a_del_user_q").replace("{u}", uname)) || "").trim().toLocaleUpperCase(lang) !== word) return false;
   for (const bk of ["snapshots", "media"]) {
     const { data: files } = await sb.storage.from(bk).list(uid, { limit: 1000 });
     if (files && files.length) await sb.storage.from(bk).remove(files.map((f) => `${uid}/${f.name}`));
@@ -412,7 +436,7 @@ function openProfile(edit) {
   del.textContent = t("delete_acc"); del.hidden = !edit;
   del.onclick = async () => {
     const word = lang === "tr" ? "SİL" : "DELETE";
-    if ((prompt(t("delete_acc_q")) || "").trim().toLocaleUpperCase(lang) !== word) return;
+    if ((await askText(t("delete_acc_q")) || "").trim().toLocaleUpperCase(lang) !== word) return;
     del.disabled = true;
     // Önce görselleri sil (depolama API'si), sonra hesabı
     for (const bk of ["snapshots", "media"]) {
@@ -513,7 +537,7 @@ function postCard(p, { detail = false } = {}) {
       const pop = el("div", "pop");
       if (p.user_id === session.user.id) {
         const d = el("button", null, t("delete"));
-        d.onclick = async () => { if (!confirm(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); removePostFiles(p); detail ? go({}) : c.remove(); };
+        d.onclick = async () => { if (!await ask(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); removePostFiles(p); detail ? go({}) : c.remove(); };
         pop.append(d);
       } else {
         const r = el("button", null, t("report")); r.onclick = () => openReport({ post_id: p.id }); pop.append(r);
@@ -521,7 +545,7 @@ function postCard(p, { detail = false } = {}) {
       if (isAdmin() && p.user_id !== session.user.id) {
         const mk = (txt, fn) => { const b = el("button", "adm", txt); b.onclick = fn; pop.append(b); };
         mk(p.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide("post", p.id, !p.hidden)) { p.hidden = !p.hidden; c.replaceWith(postCard(p, { detail })); } });
-        mk(t("a_del"), async () => { if (!confirm(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); removePostFiles(p); detail ? go({}) : c.remove(); });
+        mk(t("a_del"), async () => { if (!await ask(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); removePostFiles(p); detail ? go({}) : c.remove(); });
         mk(t("a_ban"), async () => { if (await adminBan(p.user_id, prof.username, true)) c.remove(); });
       }
       m.append(pop);
@@ -557,7 +581,7 @@ function postCard(p, { detail = false } = {}) {
   const cb = el("button", "ghost", `💬 ${p.comment_count || ""}`); cb.title = t("comment");
   cb.onclick = () => go({ p: p.id });
   const sh = el("button", "ghost", "🔗"); sh.title = t("share");
-  sh.onclick = async () => { const u = location.origin + location.pathname + "?p=" + p.id; try { await navigator.clipboard.writeText(u); toast(t("copied")); } catch { prompt("", u); } };
+  sh.onclick = async () => { const u = location.origin + location.pathname + "?p=" + p.id; try { await navigator.clipboard.writeText(u); toast(t("copied")); } catch { await askText(t("copy_manual"), u); } };
   acts.append(lb, cb, el("span", "sp"), sh);
   c.append(acts);
   return c;
@@ -816,7 +840,7 @@ async function renderPost(id) {
         const b = el("button", "ghost small", own ? t("delete") : t("report"));
         b.onclick = async () => {
           if (!own) return openReport({ comment_id: c.id });
-          if (!confirm(t("del_q"))) return;
+          if (!await ask(t("del_q"))) return;
           await sb.from("comments").delete().eq("id", c.id); load();
         };
         r.append(b);
@@ -824,7 +848,7 @@ async function renderPost(id) {
           const hb = el("button", "ghost small", c.hidden ? t("a_show") : t("a_hide")); hb.style.color = "#ffd36b";
           hb.onclick = async () => { if (await adminHide("comment", c.id, !c.hidden)) load(); };
           const db = el("button", "ghost small", t("a_del")); db.style.color = "#ffd36b";
-          db.onclick = async () => { if (!confirm(t("del_q"))) return; await sb.from("comments").delete().eq("id", c.id); load(); };
+          db.onclick = async () => { if (!await ask(t("del_q"))) return; await sb.from("comments").delete().eq("id", c.id); load(); };
           const bb = el("button", "ghost small", t("a_ban")); bb.style.color = "#ffd36b";
           bb.onclick = async () => { if (await adminBan(c.user_id, c.profiles?.username, true)) load(); };
           r.append(hb, db, bb);
@@ -985,7 +1009,7 @@ async function renderNotifs() {
     .order("created_at", { ascending: false }).limit(100);
   if (error) { M.append(el("div", "empty", t("error"))); return; }
   clr.hidden = !data.length;
-  clr.onclick = async () => { if (!confirm(t("n_clear_q"))) return; await sb.from("notifications").delete().eq("user_id", session.user.id); renderNotifs(); refreshUnread(); };
+  clr.onclick = async () => { if (!await ask(t("n_clear_q"))) return; await sb.from("notifications").delete().eq("user_id", session.user.id); renderNotifs(); refreshUnread(); };
   if (!data.length) { M.append(el("div", "empty", t("n_none"))); return; }
   for (const n of data) {
     const a = n.actor || { username: "?", display_name: "?", avatar: "👤" };
@@ -1028,7 +1052,7 @@ async function renderAdmin() {
     if (r.post_id) btn(t("a_open"), () => go({ p: r.post_id }));
     btn(r.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide(kind, id, !r.hidden)) renderAdmin(); }, "#ffd36b");
     btn(t("a_del"), async () => {
-      if (!confirm(t("del_q"))) return;
+      if (!await ask(t("del_q"))) return;
       const { error } = await sb.from(kind === "post" ? "posts" : "comments").delete().eq("id", id);
       toast(error ? t("error") : t("a_done")); renderAdmin();
     }, "#ffd36b");
