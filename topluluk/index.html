@@ -50,6 +50,29 @@
   .small { font-size:12.5px; }
   .av { width:42px; height:42px; flex:none; border-radius:50%; background:var(--panel2); display:grid; place-items:center; font-size:22px; text-decoration:none; }
   .av.big { width:78px; height:78px; font-size:40px; }
+  .av img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
+  .av.sm { width:32px; height:32px; font-size:17px; }
+  .pcard { padding:0; overflow:hidden; }
+  .pcard .cover { height:150px; background:linear-gradient(135deg,#16213a,#0b1020 60%,#1d1430); background-size:cover; background-position:center; }
+  .pcard .inner { padding:0 16px 16px; }
+  .pcard .av.big { width:96px; height:96px; font-size:48px; margin-top:-48px; border:4px solid var(--panel); }
+  .pmeta { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; font-size:14px; color:var(--muted); }
+  .pmeta a { color:var(--accent); text-decoration:none; word-break:break-all; }
+  .pmeta a:hover { text-decoration:underline; }
+  .picrow { display:flex; align-items:center; gap:12px; }
+  .coverprev { height:84px; border-radius:10px; border:1px solid var(--border); background:#0b1020 center/cover; display:grid; place-items:center; color:var(--muted); font-size:13px; }
+  .smallbtns { display:flex; gap:6px; flex-wrap:wrap; }
+  .smallbtns button { font-size:13px; padding:6px 10px; }
+  .beta { margin-top:12px; background:rgba(255,190,60,.08); border:1px solid rgba(255,190,60,.45); color:#ffd36b; border-radius:12px; padding:10px 14px; font-size:14px; }
+  .beta summary { cursor:pointer; line-height:1.45; }
+  .beta summary span { color:var(--text); }
+  .beta ul { margin:8px 0 2px 18px; padding:0; color:var(--text); line-height:1.5; }
+  .beta li { margin:3px 0; }
+  #dProfile { max-height:92vh; overflow-y:auto; }
+  #dProfile .picrow .av.big { margin:0; }
+  .flabel { font-size:13px; color:var(--muted); margin:8px 0 -2px; }
+  .hist { font-size:14px; }
+  .hist b { color:var(--text); }
   .name { font-weight:650; color:var(--text); text-decoration:none; }
   .name:hover { text-decoration: underline; }
   .handle { color: var(--muted); font-size:13px; }
@@ -120,6 +143,10 @@
   </div>
 </header>
 
+<div class="wrap"><details class="beta" id="beta">
+  <summary><b data-i18n="beta_t"></b> <span data-i18n="beta_s"></span></summary>
+  <ul><li data-i18n="beta_1"></li><li data-i18n="beta_2"></li><li data-i18n="beta_3"></li><li data-i18n="beta_4"></li><li data-i18n="beta_5"></li></ul>
+</details></div>
 <main class="wrap" id="main"></main>
 
 <!-- Giriş -->
@@ -141,10 +168,23 @@
 <dialog id="dProfile">
   <h2 id="pTitle"></h2>
   <div class="f">
+    <div class="flabel" data-i18n="pf_photo"></div>
+    <div class="picrow"><div class="av big" id="pPrev"></div>
+      <div class="smallbtns"><button type="button" id="pPhotoBtn" data-i18n="pf_upload"></button><button type="button" class="ghost" id="pPhotoDel" data-i18n="pf_remove"></button></div>
+      <input type="file" id="pPhotoIn" accept="image/*" hidden></div>
+    <div class="flabel" data-i18n="pf_or_emoji"></div>
     <div class="emojis" id="pEmojis"></div>
+    <div class="flabel" data-i18n="pf_cover"></div>
+    <div class="coverprev" id="pCoverPrev"></div>
+    <div class="smallbtns"><button type="button" id="pCoverBtn" data-i18n="pf_upload"></button><button type="button" class="ghost" id="pCoverDel" data-i18n="pf_remove"></button></div>
+    <input type="file" id="pCoverIn" accept="image/*" hidden>
+    <div class="flabel" data-i18n="pf_about"></div>
     <input id="pName" maxlength="40" data-i18n-ph="display_name">
     <input id="pUser" maxlength="20" data-i18n-ph="username" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <textarea id="pBio" maxlength="160" data-i18n-ph="bio" style="min-height:60px"></textarea>
+    <textarea id="pBio" maxlength="300" data-i18n-ph="bio" style="min-height:70px"></textarea>
+    <input id="pLoc" maxlength="40" data-i18n-ph="pf_loc">
+    <div class="flabel" data-i18n="pf_links"></div>
+    <div id="pLinks" class="f" style="gap:6px"></div>
     <div id="pChecks">
       <label class="chk"><input type="checkbox" id="pAge"><span data-i18n="age_ok"></span></label>
       <label class="chk" style="margin-top:8px"><input type="checkbox" id="pTerms"><span id="pTermsTxt"></span></label>
@@ -206,6 +246,18 @@ const I18N = {
     s_ph: "Search people by name or @username…", s_t: "Search people", s_none: "No one found with that name.", s_hint: "Type at least 2 characters.",
     ok: "OK",
     copy_manual: "Copy the link:",
+    pf_photo: "Profile photo", pf_upload: "📷 Upload", pf_remove: "Remove", pf_or_emoji: "…or pick an icon", pf_cover: "Cover image", pf_about: "About you",
+    pf_loc: "Location (optional, e.g. Istanbul)", pf_links: "Links (website, YouTube, Instagram, X, GitHub…)", pf_link_ph: "https://…",
+    pf_badlink: "Links must be full web addresses starting with https://", pf_noimg: "This image couldn't be read. Try JPG or PNG.", pf_saving: "Saving…",
+    del_reason: "Reason for deleting", del_note: "Details (optional)", del_type: "Type {w} to confirm",
+    dr_spam: "Spam or advertising", dr_abuse: "Harassment or hate", dr_nsfw: "Inappropriate content", dr_fake: "Fake account / impersonation", dr_child: "Under 13", dr_test: "Test account", dr_other: "Other",
+    a_history: "Moderation log", h_delete: "deleted", h_ban: "banned", h_unban: "unbanned", joined: "Joined",
+    beta_t: "⚠️ Under development — please don't share personal data yet!", beta_s: "The community is in testing. Use it at your own risk; we are not responsible for any loss or harm. (tap for details)",
+    beta_1: "Don't post your real address, phone number, school, ID, passwords or photos that reveal personal details.",
+    beta_2: "Posts, photos, videos and accounts may be reset, changed or deleted without notice while we test.",
+    beta_3: "Features can break, show errors or behave unexpectedly; there is no guarantee of uptime or data backup.",
+    beta_4: "Automatic content screening isn't ready yet; if you see something harmful, use “Report”.",
+    beta_5: "By using the community during this phase you accept these risks. Simulations and Discoveries are not affected.",
     founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
     n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
     a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
@@ -246,6 +298,18 @@ const I18N = {
     s_ph: "Kişi ara: ad ya da @kullanıcıadı…", s_t: "Kişi ara", s_none: "Bu adla kimse bulunamadı.", s_hint: "En az 2 harf yaz.",
     ok: "Tamam",
     copy_manual: "Bağlantıyı kopyala:",
+    pf_photo: "Profil fotoğrafı", pf_upload: "📷 Yükle", pf_remove: "Kaldır", pf_or_emoji: "…ya da bir simge seç", pf_cover: "Kapak görseli", pf_about: "Hakkında",
+    pf_loc: "Konum (isteğe bağlı, ör. İstanbul)", pf_links: "Bağlantılar (web sitesi, YouTube, Instagram, X, GitHub…)", pf_link_ph: "https://…",
+    pf_badlink: "Bağlantılar https:// ile başlayan tam web adresleri olmalı.", pf_noimg: "Bu görsel okunamadı. JPG ya da PNG dene.", pf_saving: "Kaydediliyor…",
+    del_reason: "Silme sebebi", del_note: "Ayrıntı (isteğe bağlı)", del_type: "Onaylamak için {w} yaz",
+    dr_spam: "Spam veya reklam", dr_abuse: "Taciz veya nefret söylemi", dr_nsfw: "Uygunsuz içerik", dr_fake: "Sahte hesap / taklit", dr_child: "13 yaşından küçük", dr_test: "Test hesabı", dr_other: "Diğer",
+    a_history: "Yönetim kaydı", h_delete: "sildi", h_ban: "engelledi", h_unban: "engeli kaldırdı", joined: "Katılım",
+    beta_t: "⚠️ Geliştirme aşamasında — şimdilik kişisel verilerini paylaşma!", beta_s: "Topluluk test aşamasında. Kullanım riski sana aittir; oluşabilecek kayıp ya da zararlardan sorumlu değiliz. (ayrıntılar için dokun)",
+    beta_1: "Gerçek adresini, telefon numaranı, okulunu, kimlik bilgilerini, şifrelerini ya da kişisel bilgi içeren fotoğrafları paylaşma.",
+    beta_2: "Test süresince gönderiler, fotoğraflar, videolar ve hesaplar haber verilmeden sıfırlanabilir, değiştirilebilir ya da silinebilir.",
+    beta_3: "Özellikler bozulabilir, hata verebilir ya da beklenmedik davranabilir; kesintisiz çalışma ya da veri yedeği garantisi yoktur.",
+    beta_4: "Otomatik içerik denetimi henüz hazır değil; zararlı bir şey görürsen “Şikâyet et”i kullan.",
+    beta_5: "Bu aşamada topluluğu kullanarak bu riskleri kabul etmiş olursun. Simülasyonlar ve Keşifler bundan etkilenmez.",
     founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
     n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
     a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
@@ -315,14 +379,37 @@ async function adminBan(uid, uname, ban) {
   if (ban) { if (!await ask(t("a_ban_q").replace("{u}", uname))) return false; why = await askText(t("a_ban_why")) || ""; }
   const { error } = await sb.rpc("admin_ban", { target: uid, ban, why }); toast(error ? t("error") : t("a_done")); return !error;
 }
-async function adminDeleteUser(uid, uname) {
+function askDelete(uname) {
   const word = lang === "tr" ? "SİL" : "DELETE";
-  if ((await askText(t("a_del_user_q").replace("{u}", uname)) || "").trim().toLocaleUpperCase(lang) !== word) return false;
-  for (const bk of ["snapshots", "media"]) {
+  return new Promise((done) => {
+    const d = el("dialog"); const f = el("form"); f.className = "f";
+    f.append(el("h2", null, "🛡 " + t("a_delete_user").replace("🛡 ", "")), el("p", "muted small", t("a_del_user_q").replace("{u}", uname).replace(/ (Onaylamak|Type).*$/, "")));
+    f.append(el("div", "flabel", t("del_reason")));
+    const sel = el("select"); for (const k of ["spam","abuse","nsfw","fake","child","test","other"]) { const o = el("option", null, t("dr_" + k)); o.value = t("dr_" + k); sel.append(o); }
+    const note = el("textarea"); note.maxLength = 250; note.placeholder = t("del_note"); note.style.minHeight = "56px";
+    const conf = el("input"); conf.placeholder = t("del_type").replace("{w}", word); conf.autocomplete = "off";
+    const er = el("p", "err"); er.hidden = true;
+    const row = el("div", "acts"); row.style.justifyContent = "flex-end";
+    const no = el("button", null, t("cancel")); no.type = "button";
+    const yes = el("button", "primary", t("a_delete_user").replace("🛡 ", "")); yes.type = "submit"; yes.style.background = "var(--red)";
+    row.append(no, yes); f.append(sel, note, conf, er, row); d.append(f); document.body.append(d);
+    let result = null;
+    no.onclick = () => d.close();
+    f.onsubmit = (e) => { e.preventDefault();
+      if (conf.value.trim().toLocaleUpperCase(lang) !== word) { er.textContent = t("del_type").replace("{w}", word); er.hidden = false; return; }
+      result = sel.value + (note.value.trim() ? " — " + note.value.trim() : ""); d.close(); };
+    d.onclose = () => { d.remove(); done(result); };
+    d.showModal(); sel.focus();
+  });
+}
+async function adminDeleteUser(uid, uname) {
+  const why = await askDelete(uname);
+  if (!why) return false;
+  for (const bk of ["snapshots", "media", "avatars"]) {
     const { data: files } = await sb.storage.from(bk).list(uid, { limit: 1000 });
     if (files && files.length) await sb.storage.from(bk).remove(files.map((f) => `${uid}/${f.name}`));
   }
-  const { error } = await sb.rpc("admin_delete_user", { target: uid }); toast(error ? t("error") : t("a_done")); return !error;
+  const { error } = await sb.rpc("admin_delete_user", { target: uid, why }); toast(error ? t("error") : t("a_done")); return !error;
 }
 const configured = SUPABASE_URL && SUPABASE_ANON_KEY;
 
@@ -368,7 +455,7 @@ function renderHeader() {
   if (!configured) return;
   if (!session) { const b = el("button", "primary", t("login")); b.onclick = () => $("#dLogin").showModal(); box.append(b); return; }
   if (me) {
-    const a = el("a", "av", me.avatar); a.href = link({ u: me.username }); a.title = t("my_profile");
+    const a = avNode(me, "av", "a"); a.href = link({ u: me.username }); a.title = t("my_profile");
     a.onclick = (e) => { e.preventDefault(); go({ u: me.username }); };
     box.append(a);
   }
@@ -407,16 +494,58 @@ $("#lSend").onclick = async () => {
 // PROFİL OLUŞTURMA / DÜZENLEME
 // =====================================================================
 let pickedEmoji = "🔭";
+// Profil düzenleme durumu: mevcut yol, yeni seçilen görsel, kaldırma isteği
+const pf = { photo: null, photoBlob: null, cover: null, coverBlob: null };
+// Görseli ortadan kırpıp istenen boyuta küçültür (webp)
+async function cropTo(file, W, H) {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const want = W / H, have = bmp.width / bmp.height;
+  let sw = bmp.width, sh = bmp.height, sx = 0, sy = 0;
+  if (have > want) { sw = Math.round(bmp.height * want); sx = Math.round((bmp.width - sw) / 2); }
+  else { sh = Math.round(bmp.width / want); sy = Math.round((bmp.height - sh) / 2); }
+  const sc = Math.min(1, W / sw); const cw = Math.max(16, Math.round(sw * sc)), ch = Math.max(16, Math.round(sh * sc));
+  const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
+  cv.getContext("2d").drawImage(bmp, sx, sy, sw, sh, 0, 0, cw, ch); if (bmp.close) bmp.close();
+  const blob = await new Promise((r) => cv.toBlob(r, "image/webp", 0.86));
+  if (!blob || blob.type !== "image/webp") throw new Error("webp");
+  return blob;
+}
+function paintPf() {
+  const pv = $("#pPrev"); pv.replaceChildren();
+  const src = pf.photoBlob ? URL.createObjectURL(pf.photoBlob) : pf.photo ? avatarUrl(pf.photo) : null;
+  if (src) { const im = el("img"); im.src = src; pv.append(im); } else pv.textContent = pickedEmoji;
+  $("#pPhotoDel").hidden = !src;
+  const cp = $("#pCoverPrev"); const csrc = pf.coverBlob ? URL.createObjectURL(pf.coverBlob) : pf.cover ? avatarUrl(pf.cover) : null;
+  cp.style.backgroundImage = csrc ? `url("${csrc}")` : ""; cp.textContent = csrc ? "" : "1500 × 500";
+  $("#pCoverDel").hidden = !csrc;
+}
 function openProfile(edit) {
   const d = $("#dProfile");
   $("#pTitle").textContent = t(edit ? "edit_profile" : "create_profile");
   pickedEmoji = edit ? me.avatar : "🔭";
+  pf.photo = edit && me.photo ? me.photo : null; pf.cover = edit && me.banner ? me.banner : null; pf.photoBlob = pf.coverBlob = null;
   const box = $("#pEmojis"); box.replaceChildren();
   for (const e of EMOJIS) {
     const b = el("button", e === pickedEmoji ? "on" : "", e); b.type = "button";
-    b.onclick = () => { pickedEmoji = e; box.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); };
+    b.onclick = () => { pickedEmoji = e; pf.photo = null; pf.photoBlob = null; box.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); paintPf(); };
     box.append(b);
   }
+  const pickImg = (input, W, H, key) => async () => {
+    const f = input.files[0]; input.value = ""; if (!f) return;
+    try { pf[key] = await cropTo(f, W, H); $("#pErr").hidden = true; } catch { $("#pErr").textContent = t("pf_noimg"); $("#pErr").hidden = false; }
+    paintPf();
+  };
+  $("#pPhotoBtn").onclick = () => $("#pPhotoIn").click();
+  $("#pPhotoIn").onchange = pickImg($("#pPhotoIn"), 400, 400, "photoBlob");
+  $("#pPhotoDel").onclick = () => { pf.photo = null; pf.photoBlob = null; paintPf(); };
+  $("#pCoverBtn").onclick = () => $("#pCoverIn").click();
+  $("#pCoverIn").onchange = pickImg($("#pCoverIn"), 1500, 500, "coverBlob");
+  $("#pCoverDel").onclick = () => { pf.cover = null; pf.coverBlob = null; paintPf(); };
+  $("#pLoc").value = edit ? (me.location || "") : "";
+  const lk = $("#pLinks"); lk.replaceChildren();
+  const cur = edit && Array.isArray(me.links) ? me.links : [];
+  for (let i = 0; i < 5; i++) { const inp = el("input"); inp.type = "url"; inp.maxLength = 200; inp.placeholder = t("pf_link_ph"); inp.value = cur[i] || ""; inp.className = "plink"; lk.append(inp); }
+  paintPf();
   $("#pName").value = edit ? me.display_name : (session.user.user_metadata?.full_name || "").slice(0, 40);
   $("#pUser").value = edit ? me.username : "";
   $("#pUser").disabled = !!edit;
@@ -439,7 +568,7 @@ function openProfile(edit) {
     if ((await askText(t("delete_acc_q")) || "").trim().toLocaleUpperCase(lang) !== word) return;
     del.disabled = true;
     // Önce görselleri sil (depolama API'si), sonra hesabı
-    for (const bk of ["snapshots", "media"]) {
+    for (const bk of ["snapshots", "media", "avatars"]) {
       const { data: files } = await sb.storage.from(bk).list(session.user.id, { limit: 1000 });
       if (files && files.length) await sb.storage.from(bk).remove(files.map((f) => `${session.user.id}/${f.name}`));
     }
@@ -454,15 +583,33 @@ function openProfile(edit) {
 async function saveProfile(edit) {
   const err = (m) => { $("#pErr").textContent = m; $("#pErr").hidden = false; };
   const display_name = $("#pName").value.trim(), username = $("#pUser").value.trim(), bio = $("#pBio").value.trim();
+  const location = $("#pLoc").value.trim();
   if (!display_name) return err(t("e_name"));
   if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) return err(t("e_user"));
   if (!edit && !($("#pAge").checked && $("#pTerms").checked)) return err(t("e_checks"));
-  $("#pSave").disabled = true;
-  const row = { display_name, avatar: pickedEmoji, bio };
+  const links = [];
+  for (const inp of document.querySelectorAll("#pLinks .plink")) {
+    let v = inp.value.trim(); if (!v) continue;
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    v = v.replace(/^http:\/\//i, "https://");
+    const ok = safeUrl(v);
+    if (!ok || !/^https:\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]{2,5})?(\/[^\s<>"'`]*)?$/.test(ok) || ok.length > 200) return err(t("pf_badlink"));
+    links.push(ok);
+  }
+  $("#pSave").disabled = true; $("#pSave").textContent = t("pf_saving");
+  const uid = session.user.id, oldPhoto = edit ? me.photo : null, oldCover = edit ? me.banner : null, fresh = [];
+  try {
+    if (pf.photoBlob) { const path = `${uid}/p_${rid()}.webp`; const up = await sb.storage.from("avatars").upload(path, pf.photoBlob, { contentType: "image/webp" }); if (up.error) throw up.error; pf.photo = path; fresh.push(path); pf.photoBlob = null; }
+    if (pf.coverBlob) { const path = `${uid}/b_${rid()}.webp`; const up = await sb.storage.from("avatars").upload(path, pf.coverBlob, { contentType: "image/webp" }); if (up.error) throw up.error; pf.cover = path; fresh.push(path); pf.coverBlob = null; }
+  } catch { $("#pSave").disabled = false; $("#pSave").textContent = t("save"); if (fresh.length) sb.storage.from("avatars").remove(fresh); return err(t("error")); }
+  $("#pSave").textContent = t("save");
+  const row = { display_name, avatar: pickedEmoji, bio, location, links, photo: pf.photo, banner: pf.cover };
   const { error } = edit
     ? await sb.from("profiles").update(row).eq("id", session.user.id)
     : await sb.from("profiles").insert({ ...row, id: session.user.id, username, age_ok: true, terms_ok: true });
   $("#pSave").disabled = false;
+  if (error) { if (fresh.length) sb.storage.from("avatars").remove(fresh); }
+  else { const gone = [oldPhoto, oldCover].filter((x) => x && x !== pf.photo && x !== pf.cover); if (gone.length) sb.storage.from("avatars").remove(gone); }
   if (error) return err(error.code === "23505" ? t("e_taken") : error.code === "P0001" ? (/Din|Religious/.test(error.message || "") ? t("religious") : t("reserved")) : t("error"));
   $("#dProfile").close();
   await loadMe(); renderHeader(); route();
@@ -484,6 +631,22 @@ async function loadLikes(posts) {
   for (const r of data || []) likedSet.add(r.post_id);
 }
 const imgUrl = (path) => `${SUPABASE_URL}/storage/v1/object/public/snapshots/${path}`;
+const avatarUrl = (path) => `${SUPABASE_URL}/storage/v1/object/public/avatars/${path}`;
+const APATH = /^[0-9a-f-]{36}\/[pb]_[a-z0-9]{6,24}\.webp$/;
+// Profil simgesi: fotoğraf varsa fotoğraf, yoksa emoji
+function avNode(pr, cls = "av", tag = "div") {
+  const n = el(tag, cls);
+  if (pr && pr.photo && APATH.test(pr.photo)) { const im = el("img"); im.src = avatarUrl(pr.photo); im.alt = ""; im.loading = "lazy"; n.append(im); }
+  else n.textContent = (pr && pr.avatar) || "🔭";
+  return n;
+}
+function safeUrl(u) { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch { return null; } }
+function linkIcon(u) {
+  const h = (() => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } })();
+  const m = [["youtube.com","▶️"],["youtu.be","▶️"],["instagram.com","📸"],["x.com","𝕏"],["twitter.com","𝕏"],["github.com","💻"],["tiktok.com","🎵"],["linkedin.com","💼"],["twitch.tv","🎮"],["facebook.com","📘"],["orcid.org","🎓"],["scholar.google","🎓"],["arxiv.org","📄"]];
+  for (const [d, i] of m) if (h === d || h.endsWith("." + d) || h.startsWith(d)) return i;
+  return "🔗";
+}
 const mediaUrl = (path) => `${SUPABASE_URL}/storage/v1/object/public/media/${path}`;
 const MPATH = /^[0-9a-f-]{36}\/[0-9a-z_-]{4,40}\.(webp|jpg|png|mp4|webm|mov)$/;
 function mediaPaths(p) { const out = []; for (const m of p.media || []) { if (MPATH.test(m.path || "")) out.push(m.path); if (MPATH.test(m.poster || "")) out.push(m.poster); } return out; }
@@ -521,7 +684,7 @@ function postCard(p, { detail = false } = {}) {
   const c = el("article", "card");
   const prof = p.profiles || {};
   const head = el("div", "row");
-  const av = el("a", "av", prof.avatar || "🔭"); av.href = link({ u: prof.username }); av.onclick = (e) => { e.preventDefault(); go({ u: prof.username }); };
+  const av = avNode(prof, "av", "a"); av.href = link({ u: prof.username }); av.onclick = (e) => { e.preventDefault(); go({ u: prof.username }); };
   const who = el("div", "grow");
   const nm = el("a", "name", prof.display_name || "?"); nm.href = av.href; nm.onclick = av.onclick;
   const bd = badge(p.user_id);
@@ -650,7 +813,7 @@ function composer() {
   }
   let att = null;
   try { att = JSON.parse(sessionStorage.getItem("paylasim") || "null"); } catch {}
-  const head = el("div", "row"); head.append(el("div", "av", me.avatar));
+  const head = el("div", "row"); head.append(avNode(me));
   const ta = el("textarea"); ta.maxLength = 500; ta.placeholder = t("compose_ph"); head.append(ta); ta.style.flex = "1";
   c.append(head);
   const attBox = el("div");
@@ -769,7 +932,7 @@ function composer() {
 // =====================================================================
 // AKIŞ
 // =====================================================================
-const SEL = "id,user_id,body,sim,sim_url,image_path,media,like_count,comment_count,hidden,created_at,profiles!posts_user_id_fkey(username,display_name,avatar)";
+const SEL = "id,user_id,body,sim,sim_url,image_path,media,like_count,comment_count,hidden,created_at,profiles!posts_user_id_fkey(username,display_name,avatar,photo)";
 let feedTab = "explore";
 async function renderFeed() {
   const M = $("#main"); M.replaceChildren(composer());
@@ -825,11 +988,11 @@ async function renderPost(id) {
   const list = el("div"); box.append(list);
   async function load() {
     list.replaceChildren();
-    const { data } = await sb.from("comments").select("id,user_id,body,created_at,hidden,profiles!comments_user_id_fkey(username,display_name,avatar)").eq("post_id", id).order("created_at").limit(200);
+    const { data } = await sb.from("comments").select("id,user_id,body,created_at,hidden,profiles!comments_user_id_fkey(username,display_name,avatar,photo)").eq("post_id", id).order("created_at").limit(200);
     if (!data || !data.length) list.append(el("div", "muted small", t("nothing")));
     for (const c of data || []) {
       const d = el("div", "comment"); const r = el("div", "row");
-      const av = el("a", "av", c.profiles?.avatar || "🔭"); av.style.cssText = "width:32px;height:32px;font-size:17px"; av.href = link({ u: c.profiles?.username });
+      const av = avNode(c.profiles, "av sm", "a"); av.href = link({ u: c.profiles?.username });
       const w = el("div", "grow"); const nm = el("a", "name", c.profiles?.display_name || "?"); nm.href = av.href;
       w.append(nm); const cbd = badge(c.user_id); if (cbd) w.append(cbd);
       w.append(el("span", "handle", `  @${c.profiles?.username} · ${ago(c.created_at)}`));
@@ -885,17 +1048,20 @@ async function renderProfile(username) {
   const M = $("#main"); M.replaceChildren();
   const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); };
   { const tb = el("div", "tabs"); tb.append(bk); M.append(tb); }
-  const { data: pr } = await sb.from("profiles").select("id,username,display_name,avatar,bio,created_at").eq("username", username).maybeSingle();
+  const { data: pr } = await sb.from("profiles").select("id,username,display_name,avatar,photo,banner,bio,location,links,created_at").eq("username", username).maybeSingle();
   if (!pr) { M.append(el("div", "empty", t("not_found"))); return; }
   const [fr, fg, pc] = await Promise.all([
     sb.from("follows").select("*", { count: "exact", head: true }).eq("followee", pr.id),
     sb.from("follows").select("*", { count: "exact", head: true }).eq("follower", pr.id),
     sb.from("posts").select("*", { count: "exact", head: true }).eq("user_id", pr.id),
   ]);
-  const c = el("div", "card"); const r = el("div", "row");
+  const card = el("div", "card pcard"); const cover = el("div", "cover");
+  if (pr.banner && APATH.test(pr.banner)) cover.style.backgroundImage = `url("${avatarUrl(pr.banner)}")`;
+  const c = el("div", "inner"); card.append(cover, c);
+  const r = el("div", "row"); r.style.alignItems = "flex-end";
   const info = el("div", "grow"); const pn = el("div", "name", pr.display_name); const pbd = badge(pr.id); if (pbd) pn.append(pbd);
   info.append(pn, el("div", "handle", "@" + pr.username));
-  r.append(el("div", "av big", pr.avatar), info);
+  r.append(avNode(pr, "av big"), info);
   if (session && me && pr.id === me.id) {
     const e = el("button", null, t("edit_profile")); e.onclick = () => openProfile(true); r.append(e);
   } else if (session) {
@@ -913,6 +1079,15 @@ async function renderProfile(username) {
   }
   c.append(r);
   if (pr.bio) c.append(el("p", "body", pr.bio));
+  const meta = el("div", "pmeta");
+  if (pr.location) meta.append(el("span", null, "📍 " + pr.location));
+  for (const u of Array.isArray(pr.links) ? pr.links : []) {
+    const href = safeUrl(u); if (!href) continue;
+    const a = el("a", null, linkIcon(href) + " " + href.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""));
+    a.href = href; a.target = "_blank"; a.rel = "noopener nofollow ugc"; meta.append(a);
+  }
+  meta.append(el("span", null, "🗓 " + t("joined") + " " + new Date(pr.created_at).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { month: "long", year: "numeric" })));
+  c.append(meta);
   const cn = el("div", "counts muted");
   for (const [n, k] of [[pc.count, "posts"], [fr.count, "followers"], [fg.count, "followings"]]) { const s = el("span"); s.append(el("b", null, String(n ?? 0)), " " + t(k)); cn.append(s); }
   c.append(cn);
@@ -927,7 +1102,7 @@ async function renderProfile(username) {
     ar.append(bb, db); if (banned) ar.prepend(el("span", "err small", "⛔ " + t("a_banned") + "  "));
     c.append(ar);
   }
-  M.append(c);
+  M.append(card);
   const { data: posts } = await sb.from("posts").select(SEL).eq("user_id", pr.id).order("created_at", { ascending: false }).limit(40);
   await loadLikes(posts || []);
   if (!posts || !posts.length) M.append(el("div", "empty", t("nothing")));
@@ -1005,7 +1180,7 @@ async function renderNotifs() {
   const clr = el("button", "ghost small", t("n_clear")); head.append(clr); M.append(head);
   M.append(await pushCard());
   const { data, error } = await sb.from("notifications")
-    .select("id,kind,post_id,read,created_at,actor:profiles!notifications_actor_id_fkey(username,display_name,avatar),post:posts!notifications_post_id_fkey(body),comment:comments!notifications_comment_id_fkey(body)")
+    .select("id,kind,post_id,read,created_at,actor:profiles!notifications_actor_id_fkey(username,display_name,avatar,photo),post:posts!notifications_post_id_fkey(body),comment:comments!notifications_comment_id_fkey(body)")
     .order("created_at", { ascending: false }).limit(100);
   if (error) { M.append(el("div", "empty", t("error"))); return; }
   clr.hidden = !data.length;
@@ -1014,7 +1189,7 @@ async function renderNotifs() {
   for (const n of data) {
     const a = n.actor || { username: "?", display_name: "?", avatar: "👤" };
     const r = el("div", "card notif" + (n.read ? "" : " unread"));
-    r.append(el("div", "av", a.avatar));
+    r.append(avNode(a));
     const w = el("div", "grow"); const what = el("div", "what");
     const nm = el("b", null, a.display_name); what.append(nm, document.createTextNode(" @" + a.username + " " + t("n_" + n.kind)));
     w.append(what);
@@ -1070,6 +1245,15 @@ async function renderAdmin() {
     const ub = el("button", null, t("a_unban")); ub.onclick = async () => { if (await adminBan(b.user_id, b.username, false)) renderAdmin(); };
     r.append(ub); M.append(r);
   }
+  M.append(el("h2", null, "📜 " + t("a_history")));
+  const { data: hist } = await sb.rpc("admin_history");
+  if (!hist || !hist.length) M.append(el("div", "muted small", "—"));
+  for (const h of hist || []) {
+    const r = el("div", "card hist");
+    const top = el("div"); top.append(el("b", null, "@" + (h.by || "?")), " " + t("h_" + h.action) + " ", el("b", null, h.target));
+    r.append(top, el("div", "muted small", ago(h.created_at) + (h.reason ? " · " + h.reason : "")));
+    M.append(r);
+  }
 }
 
 // =====================================================================
@@ -1103,8 +1287,8 @@ async function renderSearch(raw) {
     if (term.length < 2) { list.append(el("div", "empty", t("s_hint"))); return; }
     const pat = `%${term.replace(/[%_]/g, (c) => "\\" + c)}%`;
     const [a, b] = await Promise.all([
-      sb.from("profiles").select("id,username,display_name,avatar,bio").ilike("username", pat).limit(30),
-      sb.from("profiles").select("id,username,display_name,avatar,bio").ilike("display_name", pat).limit(30),
+      sb.from("profiles").select("id,username,display_name,avatar,photo,bio").ilike("username", pat).limit(30),
+      sb.from("profiles").select("id,username,display_name,avatar,photo,bio").ilike("display_name", pat).limit(30),
     ]);
     if (my !== seq) return;
     const seen = new Map();
@@ -1122,7 +1306,7 @@ async function renderSearch(raw) {
       const nm = el("div", "name", r.display_name); const bd = badge(r.id); if (bd) nm.append(bd);
       info.append(nm, el("div", "handle", "@" + r.username));
       if (r.bio) info.append(el("div", "bio", r.bio));
-      row.append(el("div", "av", r.avatar), info); list.append(row);
+      row.append(avNode(r), info); list.append(row);
     }
   }
   inp.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 250); };
