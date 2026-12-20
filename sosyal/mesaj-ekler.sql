@@ -55,7 +55,8 @@ begin
   elsif k = 'sim' then
     return (d->>'sim') in ('cift-sarkac','yorunge','dalgalar','elektrik','gaz','optik','kuantum','gorelilik','ruzgar',
                            'devre','manyetizma','roket','karadelik','ses')
-       and (d->>'url' is null or (d->>'url') ~ ('^/' || (d->>'sim') || '/(\?[^<>"''\s]{0,1500})?$'));
+       and (d->>'url' is null or (char_length(d->>'url') <= 1500
+            and (d->>'url') ~ ('^/' || (d->>'sim') || '/(\?[^<>"''\s]*)?$')));
   elsif k = 'poll' then
     if jsonb_typeof(d->'opts') <> 'array' then return false; end if;
     n := jsonb_array_length(d->'opts'); if n < 2 or n > 6 then return false; end if;
