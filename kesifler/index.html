@@ -55,6 +55,7 @@
   .badge.makale { color: #c9a6ff; }
   .badge.klasik { color: #ffcf7a; }
   .badge.dunya { color: #8ef0b0; }
+  .flags { font-size: 12px; color: #cfd6e4; }
   .row h2 { font-size: 16px; line-height: 1.35; margin: 0; }
   .row h2 a { color: var(--text); text-decoration: none; }
   .row h2 a:hover { color: var(--accent); }
@@ -136,7 +137,7 @@
 const I18N = {
   en: {
     back: "← All simulations", title: "Discoveries",
-    sub: "News from space agencies, observatories and physics labs, brand-new research papers, the classics that changed physics, and a search across 250 million research works. All in one place.",
+    sub: "News from space agencies, observatories and physics labs on five continents, brand-new research papers from every region, the classics that changed physics, and a search across 250 million research works. All in one place.",
     search: "Search news, papers and classics… (e.g. black hole, Mars, superconductor)",
     t_all: "All", t_news: "🔭 News", t_papers: "📄 New papers", t_classic: "📜 Classics",
     more: "Show more", all: "All sources", allTopics: "All topics", updated: "Updated", items: "results", none: "Nothing found here.",
@@ -147,12 +148,12 @@ const I18N = {
     world_h: "🌍 Research papers worldwide", world_hint: "From OpenAlex, an open catalogue of over 250 million scholarly works. Results are in their original language.",
     w_rel: "Most relevant", w_cited: "Most cited", w_new: "Newest", w_err: "The worldwide search is not available right now.", w_wait: "Searching…",
     ago_m: "min ago", ago_h: "h ago", ago_d: "d ago", just: "just now",
-    note: "News and papers are collected automatically every hour and shown in their original language. Headlines link to the original source, where the full story lives. Images are shown only from sources that publish them under an open licence (ESO, ESA/Webb, ESA/Hubble, NOIRLab: CC BY 4.0), with their credit. New paper details come from arXiv (metadata CC0); arXiv papers are preprints and may not yet be peer-reviewed. The worldwide search uses OpenAlex (CC0). This site is not affiliated with or endorsed by any of these organisations.",
+    note: "News and papers are collected automatically every hour and shown in their original language. Headlines link to the original source, where the full story lives. Images are shown only from sources that publish them under an open licence (ESO, ESA/Webb, ESA/Hubble, NOIRLab: CC BY 4.0), with their credit. New paper details come from arXiv and, region by region, from OpenAlex (metadata CC0), so work from Türkiye, Asia, Africa, Latin America and elsewhere appears alongside US and European research; arXiv papers are preprints and may not yet be peer-reviewed. The worldwide search uses OpenAlex (CC0). This site is not affiliated with or endorsed by any of these organisations.",
     sims: { "cift-sarkac": "Double Pendulum", yorunge: "Gravity", dalgalar: "Waves", elektrik: "Electric field", gaz: "Gas", optik: "Light", kuantum: "Quantum", gorelilik: "Relativity", ruzgar: "Wind tunnel", devre: "Circuits", manyetizma: "Magnetism", roket: "Rockets", karadelik: "Black hole", ses: "Sound" },
   },
   tr: {
     back: "← Tüm simülasyonlar", title: "Keşifler",
-    sub: "Uzay ajanslarından, gözlemevlerinden ve fizik laboratuvarlarından haberler, yeni çıkan makaleler, fiziği değiştiren klasikler ve 250 milyon bilimsel çalışmada arama. Hepsi tek yerde.",
+    sub: "Beş kıtadaki uzay ajanslarından, gözlemevlerinden ve fizik laboratuvarlarından haberler, dünyanın her bölgesinden yeni makaleler, fiziği değiştiren klasikler ve 250 milyon bilimsel çalışmada arama. Hepsi tek yerde.",
     search: "Haber, makale ve klasiklerde ara… (ör. black hole, Mars, superconductor)",
     t_all: "Tümü", t_news: "🔭 Haberler", t_papers: "📄 Yeni makaleler", t_classic: "📜 Klasikler",
     more: "Daha fazla göster", all: "Tüm kaynaklar", allTopics: "Tüm konular", updated: "Güncellendi", items: "sonuç", none: "Burada bir şey bulunamadı.",
@@ -163,7 +164,7 @@ const I18N = {
     world_h: "🌍 Dünyadaki bilimsel makaleler", world_hint: "250 milyondan fazla bilimsel çalışmayı içeren açık katalog OpenAlex'ten. Sonuçlar orijinal dillerindedir.",
     w_rel: "En ilgili", w_cited: "En çok atıf alan", w_new: "En yeni", w_err: "Dünya çapındaki arama şu an kullanılamıyor.", w_wait: "Aranıyor…",
     ago_m: "dk önce", ago_h: "sa önce", ago_d: "gün önce", just: "az önce",
-    note: "Haberler ve makaleler her saat otomatik toplanır ve orijinal dillerinde (çoğunlukla İngilizce) gösterilir. Başlıklar, haberin tamamının bulunduğu asıl kaynağa gider. Görseller yalnızca açık lisansla yayınlayan kaynaklardan (ESO, ESA/Webb, ESA/Hubble, NOIRLab: CC BY 4.0), kredileriyle gösterilir. Yeni makale bilgileri arXiv'den gelir (künye bilgileri CC0); arXiv makaleleri ön baskıdır ve henüz hakem değerlendirmesinden geçmemiş olabilir. Dünya çapındaki arama OpenAlex (CC0) kullanır. Bu site bu kuruluşların hiçbiriyle bağlantılı değildir ve onlar tarafından onaylanmamıştır.",
+    note: "Haberler ve makaleler her saat otomatik toplanır ve orijinal dillerinde (çoğunlukla İngilizce) gösterilir. Başlıklar, haberin tamamının bulunduğu asıl kaynağa gider. Görseller yalnızca açık lisansla yayınlayan kaynaklardan (ESO, ESA/Webb, ESA/Hubble, NOIRLab: CC BY 4.0), kredileriyle gösterilir. Yeni makale bilgileri arXiv'den ve bölge bölge OpenAlex'ten gelir (künye bilgileri CC0); böylece Türkiye, Asya, Afrika, Latin Amerika ve diğer bölgelerden çalışmalar da ABD ve Avrupa araştırmalarının yanında görünür. arXiv makaleleri ön baskıdır ve henüz hakem değerlendirmesinden geçmemiş olabilir. Dünya çapındaki arama OpenAlex (CC0) kullanır. Bu site bu kuruluşların hiçbiriyle bağlantılı değildir ve onlar tarafından onaylanmamıştır.",
     sims: { "cift-sarkac": "Çift sarkaç", yorunge: "Kütleçekim", dalgalar: "Dalgalar", elektrik: "Elektrik alanı", gaz: "Gaz", optik: "Işık", kuantum: "Kuantum", gorelilik: "Görelilik", ruzgar: "Rüzgâr tüneli", devre: "Devreler", manyetizma: "Manyetizma", roket: "Roketler", karadelik: "Kara delik", ses: "Ses" },
   },
 };
@@ -239,6 +240,19 @@ function ago(iso) {
   if (m < 48 * 60) return Math.round(m / 60) + " " + t("ago_h");
   if (m < 14 * 1440) return Math.round(m / 1440) + " " + t("ago_d");
   return d.toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" });
+}
+// Ülke kodu → bayrak emojisi ve yerel ad
+const flag = (cc) => cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "";
+let regionNames = null;
+const enNames = new Intl.DisplayNames(["en"], { type: "region" });
+function countryName(cc) {
+  try { if (!regionNames || regionNames.lang !== lang) { regionNames = new Intl.DisplayNames([lang], { type: "region" }); regionNames.lang = lang; } return regionNames.of(cc); }
+  catch { return cc; }
+}
+function flagsText(list) {
+  if (!list || !list.length) return "";
+  const shown = list.slice(0, 5).map((c) => `${flag(c)} ${countryName(c)}`).join(" · ");
+  return list.length > 5 ? `${shown} +${list.length - 5}` : shown;
 }
 const simLink = (sim) => `../${sim}/?lang=${lang}`;
 // Küçük harfe çevir, aksanları kaldır (uzunluk korunur: vurgulama konumları metinle örtüşür)
@@ -330,7 +344,8 @@ function matches(o) {
   const extra = o.tur === "klasik" ? CLASSICS.find((c) => c.y === o.yil) : null;
   const hay = norm(o.baslik + " " + (o.ozet || "") + " " + (o.yazar || "") + " " + (o.kaynak_ad || "") + " " +
     (I18N.en.sims[o.sim] || "") + " " + (I18N.tr.sims[o.sim] || "") + " " + (o.yil || "") +
-    (extra ? " " + extra.en.join(" ") + " " + extra.tr.join(" ") : ""));
+    (extra ? " " + extra.en.join(" ") + " " + extra.tr.join(" ") : "") +
+    (o.ulkeler ? " " + o.ulkeler.map((c) => countryName(c) + " " + (enNames.of(c) || "")).join(" ") + (o.ulkeler.includes("TR") ? " turkey turkiye" : "") : ""));
   return groups.every((g) => g.some((w) => hay.includes(w)));
 }
 function inTab(o) { return tab === "all" || o.tur === tab; }
@@ -366,6 +381,8 @@ function row(o) {
   if (o.tur === "klasik") src.append(el("span", null, o.kaynak_ad));
   else if (o.tur === "dunya") { if (o.yer) src.append(el("span", null, o.yer)); if (o.yil) src.append(el("span", null, String(o.yil))); if (o.atif != null) src.append(el("span", null, `${o.atif.toLocaleString(lang)} ${t("cites")}`)); }
   else src.append(el("span", null, ago(o.tarih)));
+  if (o.ulkeler && o.ulkeler.length) { const f = el("div", "flags", "🌍 " + flagsText(o.ulkeler)); f.title = o.ulkeler.map(countryName).join(", "); info.appendChild(f); }
+  if (o.yer && o.tur === "makale") src.append(el("span", null, o.yer));
   info.appendChild(src);
   const h = el("h2");
   if (link) { const a = el("a"); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer"; hl(a, o.baslik); h.appendChild(a); }
@@ -486,6 +503,7 @@ function oaItem(w) {
     yer: loc.source && loc.source.display_name ? loc.source.display_name : "",
     link: w.doi ? w.doi.replace(/^http:/, "https:") : (safeUrl(loc.landing_page_url) || w.id),
     oa: w.open_access && w.open_access.oa_url, sim: simFor(title + " " + ozet),
+    ulkeler: [...new Set((w.authorships || []).flatMap((a) => (a.institutions || []).map((i) => i.country_code)).filter(Boolean))].sort(),
   };
 }
 

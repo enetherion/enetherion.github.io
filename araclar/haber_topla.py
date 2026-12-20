@@ -22,7 +22,7 @@ from email.utils import parsedate_to_datetime
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, "veri", "kesifler.json")
 UA = "PhysicsPlaygroundFeed/1.0 (+https://enetherion.github.io)"
-TUT = 400          # dosyada tutulacak en fazla kayıt
+TUT = 500          # dosyada tutulacak en fazla kayıt
 OZET_UZUNLUK = 320
 KAYNAK_BASI = 20   # bir haber kaynağından en fazla kayıt
 
@@ -42,6 +42,11 @@ KAYNAKLAR = [
     ("fnal", "Fermilab", "haber", "https://news.fnal.gov/feed/", "ozet", "Fermilab", True),
     ("nist", "NIST", "haber", "https://www.nist.gov/news-events/news/rss.xml", "ozet", "NIST", True),
     ("nsf", "NSF", "haber", "https://www.nsf.gov/rss/rss_www_news.xml", "ozet", "NSF", True),
+    ("kek", "KEK (Japan)", "haber", "https://www.kek.jp/en/feed/", "ozet", "KEK", True),
+    ("icrar", "ICRAR (Australia)", "haber", "https://www.icrar.org/feed/", "ozet", "ICRAR", True),
+    ("alma", "ALMA (Chile)", "haber", "https://www.almaobservatory.org/en/feed/", "ozet", "ALMA (ESO/NAOJ/NRAO)", True),
+    ("saao", "SAAO (South Africa)", "haber", "https://www.saao.ac.za/feed/", "ozet", "SAAO", True),
+    ("ras", "Royal Astronomical Society (UK)", "haber", "https://www.ras.ac.uk/rss.xml", "ozet", "RAS", True),
     ("arxiv-astro", "arXiv · Astrophysics", "makale", ARXIV.format(q="cat:astro-ph.*", n=25), "ozet", "arXiv (CC0 metadata)", False),
     ("arxiv-quant", "arXiv · Quantum", "makale", ARXIV.format(q="cat:quant-ph", n=15), "ozet", "arXiv (CC0 metadata)", False),
     ("arxiv-gr", "arXiv · Gravity & Cosmology", "makale", ARXIV.format(q="cat:gr-qc", n=15), "ozet", "arXiv (CC0 metadata)", False),
@@ -49,6 +54,21 @@ KAYNAKLAR = [
     ("arxiv-particle", "arXiv · Particles & Nuclei", "makale", ARXIV.format(q="cat:hep-ex+OR+cat:hep-ph+OR+cat:nucl-ex", n=15), "ozet", "arXiv (CC0 metadata)", False),
     ("arxiv-phys", "arXiv · Physics", "makale", ARXIV.format(q="cat:physics.pop-ph+OR+cat:physics.flu-dyn+OR+cat:physics.optics", n=15), "ozet", "arXiv (CC0 metadata)", False),
 ]
+
+# OpenAlex: arXiv'e yüklenmeyen, dünyanın her yerindeki dergilerden yeni fizik/astronomi makaleleri.
+# Bölge başına ayrı sorgu: böylece ABD/Avrupa dışındaki çalışmalar da sitenin önüne düşer.
+OPENALEX_BOLGELER = [
+    # kimlik, ad, ülke kodları (ISO-3166)
+    ("oa-tr", "Research · Türkiye", "TR"),
+    ("oa-asia", "Research · Asia", "CN|JP|IN|KR|TW|SG|IR|PK|BD|VN|TH|MY|ID|PH|KZ|UZ|AZ"),
+    ("oa-mideast", "Research · Middle East", "SA|AE|IL|QA|JO|EG|IQ|LB|OM|KW"),
+    ("oa-africa", "Research · Africa", "ZA|NG|KE|MA|DZ|TN|ET|GH|TD|SN|CM|UG|TZ|SD|RW|BW|ZW|ZM|MZ|CI|NE|ML|BF"),
+    ("oa-latam", "Research · Latin America", "BR|MX|AR|CL|CO|PE|UY|VE|EC|CR|CU|BO|PY"),
+    ("oa-oceania", "Research · Oceania", "AU|NZ"),
+    ("oa-europe", "Research · Europe", "DE|FR|GB|IT|ES|NL|PL|SE|CH|BE|AT|DK|FI|NO|PT|CZ|GR|HU|RO|UA|IE|RU"),
+    ("oa-namerica", "Research · North America", "US|CA"),
+]
+OPENALEX_ADET = 6
 
 # Habere en uygun simülasyon (ilk eşleşen kazanır)
 SIM_ESLES = [
@@ -226,6 +246,63 @@ def arxiv_oku(kimlik, ad, tur, url, izin, kredi, filtre=False):
     return out
 
 
+def openalex_oku(kimlik, ad, ulkeler):
+    from datetime import timedelta
+    bugun = datetime.now(timezone.utc).date()
+    filtre = ",".join([
+        "authorships.institutions.country_code:" + ulkeler,
+        "primary_topic.field.id:31",                       # Fizik ve Astronomi
+        f"from_publication_date:{bugun - timedelta(days=14)}",
+        f"to_publication_date:{bugun}",                    # ileri tarihli kayıtları dışarıda bırak
+        "has_abstract:true", "type:article|preprint",
+    ])
+    url = ("https://api.openalex.org/works?filter=" + filtre +
+           f"&sort=publication_date:desc&per-page={OPENALEX_ADET * 3}" +
+           "&select=id,doi,display_name,publication_date,authorships,primary_location,open_access,abstract_inverted_index")
+    metin = indir(url)
+    if not metin:
+        return []
+    try:
+        veri = json.loads(metin)
+    except ValueError:
+        return []
+    out, goruldu = [], set()
+    for w in veri.get("results", []):
+        baslik = temiz_metin(w.get("display_name")).replace("$$", "").replace("$", "")
+        if not baslik or baslik.lower() in goruldu or len(baslik) < 15:
+            continue
+        goruldu.add(baslik.lower())
+        # Özeti "ters dizin"den geri kur
+        kelimeler = {}
+        for k, yerler in (w.get("abstract_inverted_index") or {}).items():
+            for y in yerler:
+                kelimeler[y] = k
+        ozet = temiz_metin(" ".join(kelimeler[i] for i in sorted(kelimeler)))
+        if len(ozet) < 80:
+            continue
+        isimler = [a["author"]["display_name"] for a in w.get("authorships", []) if a.get("author")]
+        yazar = ", ".join(isimler[:3]) + (f" +{len(isimler) - 3}" if len(isimler) > 3 else "")
+        ulke = sorted({i.get("country_code") for a in w.get("authorships", []) for i in a.get("institutions", [])} - {None})
+        yer = ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or ""
+        link = (w.get("doi") or "").replace("http://", "https://") or w.get("id", "")
+        oa = (w.get("open_access") or {}).get("oa_url") or ""
+        kayit = {
+            "id": "openalex:" + w.get("id", "").rsplit("/", 1)[-1],
+            "kaynak": kimlik, "kaynak_ad": ad, "tur": "makale",
+            "baslik": baslik, "link": link, "yazar": yazar,
+            "tarih": tarih(w.get("publication_date")),
+            "ozet": kisalt(ozet), "kredi": "OpenAlex (CC0 metadata)",
+            "ulkeler": ulke, "yer": yer,
+            "sim": sim_bul(baslik + " " + ozet),
+        }
+        if oa.startswith("https://") and oa != link:
+            kayit["oa"] = oa
+        out.append(kayit)
+        if len(out) >= OPENALEX_ADET:
+            break
+    return out
+
+
 def main():
     eski = []
     if os.path.exists(CIKTI):
@@ -239,6 +316,13 @@ def main():
         print(f"{k[1]:32s} {len(ogeler):3d}")
         yeni.extend(ogeler)
         time.sleep(3 if "arxiv.org" in k[3] else 0.5)   # arXiv: istekler arası en az 3 sn
+    for kimlik, ad, ulkeler in OPENALEX_BOLGELER:
+        alinan = {o["id"] for o in yeni}
+        ogeler = [o for o in openalex_oku(kimlik, ad, ulkeler) if o["id"] not in alinan]   # ilk bölge kalsın
+        durum[kimlik] = len(ogeler)
+        print(f"{ad:32s} {len(ogeler):3d}")
+        yeni.extend(ogeler)
+        time.sleep(1)
     # Yeni gelenler eskileri günceller; eskiler, beslemeden düşse de saklanır
     birlesik = {o["id"]: o for o in eski}
     for o in yeni:
