@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videolar · Fizik Oyun Alanı</title>
+<meta name="description" content="Bilim videoları ve topluluk videoları: deneyler, belgeseller, anlatımlar. Yatay ve dikey videolar.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+  :root { --bg:#05070d; --panel:#111726; --panel2:#161e30; --text:#e6e9ef; --muted:#8b93a7; --accent:#6ea8ff; --border:#222b3d; --red:#ff6b7a; --green:#5fd39a; --gold:#ffd36b; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html, body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); }
+  button { font:inherit; background:#1b2335; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:7px 13px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#071020; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  button.ghost { background:none; border:0; color:var(--muted); padding:4px 8px; }
+  button.ghost:hover { color:var(--text); }
+  button.on { border-color:var(--accent); color:var(--accent); }
+  input, textarea, select { font:inherit; color:var(--text); background:#0c1220; border:1px solid #2a3550; border-radius:9px; padding:9px 11px; width:100%; }
+  input:focus, textarea:focus, select:focus { outline:none; border-color:var(--accent); }
+  textarea { resize:vertical; min-height:90px; }
+  header { position:sticky; top:0; z-index:10; background:rgba(5,7,13,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+  .hbar { max-width:1280px; margin:0 auto; display:flex; align-items:center; gap:10px; padding:10px 14px; }
+  .hbar h1 { font-size:19px; margin:0; white-space:nowrap; }
+  .hbar h1 a { color:inherit; text-decoration:none; }
+  .back { color:var(--muted); text-decoration:none; font-size:13px; white-space:nowrap; }
+  .search { flex:1; max-width:460px; margin:0 auto; }
+  .grow { flex:1; min-width:0; }
+  .row { display:flex; align-items:center; gap:8px; }
+  .muted { color:var(--muted); } .small { font-size:13px; }
+  main { max-width:1280px; margin:0 auto; padding:14px; }
+  .tabs { display:flex; gap:8px; margin:4px 0 16px; flex-wrap:wrap; }
+  .tab { padding:9px 16px; border-radius:999px; font-weight:600; }
+  .tab.on { background:var(--accent); color:#071020; border-color:var(--accent); }
+  .secinfo { margin:-6px 0 14px; }
+  h2 { font-size:18px; margin:18px 0 10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:18px 14px; }
+  .card { text-decoration:none; color:inherit; display:block; }
+  .thumb { position:relative; aspect-ratio:16/9; background:#0b1020; border-radius:12px; overflow:hidden; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb .dur { position:absolute; right:6px; bottom:6px; background:rgba(0,0,0,.8); font-size:12px; padding:1px 6px; border-radius:5px; font-weight:600; }
+  .thumb .sci { position:absolute; left:6px; top:6px; background:rgba(95,211,154,.92); color:#04140b; font-size:11px; padding:1px 7px; border-radius:5px; font-weight:700; }
+  .thumb .ph { position:absolute; inset:0; display:grid; place-items:center; font-size:40px; }
+  .meta { display:flex; gap:10px; margin-top:9px; }
+  .meta .t { font-weight:600; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .av { width:36px; height:36px; flex:none; border-radius:50%; background:var(--panel2); display:grid; place-items:center; font-size:19px; overflow:hidden; text-decoration:none; }
+  .av img { width:100%; height:100%; object-fit:cover; }
+  .shelf { display:grid; grid-auto-flow:column; grid-auto-columns:170px; gap:12px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; }
+  .shelf .card { scroll-snap-align:start; }
+  .shelf .thumb { aspect-ratio:9/16; }
+  .shelf .t { font-size:14px; }
+  .empty { padding:40px 10px; text-align:center; color:var(--muted); }
+  /* İzleme sayfası */
+  .watch { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:22px; }
+  @media (max-width:980px) { .watch { grid-template-columns:1fr; } }
+  .player { background:#000; border-radius:14px; overflow:hidden; display:flex; justify-content:center; }
+  .player video { display:block; width:100%; max-height:78vh; background:#000; }
+  .player.tall video { width:auto; max-width:100%; height:78vh; }
+  .vt { font-size:20px; margin:12px 0 8px; line-height:1.3; overflow-wrap:anywhere; }
+  .acts { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .pill { border-radius:999px; }
+  .desc { background:var(--panel); border-radius:12px; padding:12px; margin-top:12px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:14.5px; line-height:1.5; }
+  .desc.clamp { max-height:7.5em; overflow:hidden; }
+  .status { display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; }
+  .status.ok { background:rgba(95,211,154,.18); color:var(--green); }
+  .status.wait { background:rgba(255,211,107,.15); color:var(--gold); }
+  .status.no { background:rgba(255,107,122,.15); color:var(--red); }
+  .side .card { display:flex; gap:8px; margin-bottom:12px; }
+  .side .thumb { width:168px; flex:none; }
+  .side .meta { margin:0; } .side .t { font-size:14px; }
+  .cmt { display:flex; gap:10px; margin:14px 0; }
+  .cmt .b { white-space:pre-wrap; overflow-wrap:anywhere; font-size:14.5px; }
+  .badge { display:inline-block; margin-left:6px; font-size:10.5px; font-weight:700; color:#071020; background:linear-gradient(90deg,#ffd36b,#6ea8ff); border-radius:6px; padding:1px 6px; vertical-align:middle; }
+  /* Yükleme */
+  .up { max-width:760px; margin:0 auto; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+  .drop { border:2px dashed #2f3b57; border-radius:14px; padding:34px 12px; text-align:center; cursor:pointer; }
+  .drop:hover { border-color:var(--accent); }
+  .prev { display:flex; justify-content:center; background:#000; border-radius:12px; overflow:hidden; }
+  .prev video { max-width:100%; max-height:52vh; }
+  .choice { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .choice label { border:1px solid var(--border); border-radius:12px; padding:12px; cursor:pointer; display:flex; gap:10px; align-items:flex-start; }
+  .choice input { width:auto; margin-top:4px; }
+  .choice label:has(input:checked) { border-color:var(--accent); background:rgba(110,168,255,.08); }
+  .bar { height:10px; background:#0c1220; border-radius:6px; overflow:hidden; }
+  .bar span { display:block; height:100%; width:0; background:var(--accent); transition:width .2s; }
+  .err { color:var(--red); font-size:14px; margin:0; }
+  .chk { display:flex; gap:8px; align-items:flex-start; font-size:13.5px; color:#c7cdda; } .chk input { width:auto; margin-top:3px; }
+  .acard { display:flex; gap:12px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:10px; align-items:center; flex-wrap:wrap; }
+  .acard .thumb { width:150px; flex:none; }
+  dialog { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:14px; padding:18px; max-width:420px; width:92vw; }
+  dialog::backdrop { background:rgba(0,0,0,.6); }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1f2a40; border:1px solid var(--border); padding:10px 16px; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50; }
+  .toast.show { opacity:1; }
+  @media (max-width:640px) { .hbar h1 span { display:none; } .back { display:none; } .choice { grid-template-columns:1fr; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <a class="back" href="../" id="lBack"></a>
+  <h1><a href="./">🎬 <span id="lTitle"></span></a></h1>
+  <input class="search" id="q" type="search">
+  <div class="row" id="me"></div>
+</div></header>
+<main id="main"></main>
+
+<dialog id="dRep">
+  <h3 id="rTitle" style="margin-top:0"></h3>
+  <select id="rReason"></select>
+  <textarea id="rNote" maxlength="300" style="margin-top:8px;min-height:60px"></textarea>
+  <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="ghost" id="rCancel"></button><button class="primary" id="rSend"></button></div>
+</dialog>
+<dialog id="dAsk"><p id="askT" style="margin-top:0;white-space:pre-wrap"></p><input id="askI" hidden>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="ghost" id="askNo"></button><button class="primary" id="askYes"></button></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
+
+const I18N = {
+  tr: {
+    back: "← Simülasyonlar", title: "Videolar", search: "Videolarda ara…", upload: "＋ Video yükle", login: "Giriş yap", community: "Topluluk",
+    sci: "🔬 Bilim", gen: "🎬 Genel", sci_info: "Yalnızca onaylı bilim videoları: deneyler, belgeseller, anlatımlar.", gen_info: "Topluluğun tüm diğer videoları.",
+    vertical: "📱 Dikey videolar", horizontal: "Videolar", none: "Henüz video yok. İlk videoyu sen yükle!", nores: "Sonuç bulunamadı.",
+    views: "izlenme", like: "👍 Beğen", liked: "👍 Beğendin", share: "🔗 Bağlantı", copied: "Bağlantı kopyalandı", report: "⚑ Şikâyet et", del: "🗑 Sil",
+    more: "Devamını göster", less: "Daha az", comments: "Yorum", cph: "Yorum yaz…", send: "Gönder", login_to: "Yorum yapmak ve beğenmek için giriş yap.",
+    st_ok: "✔ Bilim onaylı", st_wait: "⏳ Bilim onayı bekliyor", st_no: "Bilim bölümüne alınmadı", up_next: "Sıradaki videolar",
+    u_title: "Video yükle", u_pick: "Video seç ya da buraya sürükle", u_rules: "MP4, WebM ya da MOV · en fazla 10 dakika ve 200 MB · yatay ya da dikey",
+    u_name: "Başlık", u_desc: "Açıklama (kaynaklarını yazmayı unutma)", u_gen: "🎬 Genel", u_gen_d: "Her türlü video. Hemen yayınlanır.",
+    u_sci: "🔬 Bilimsel", u_sci_d: "Bilimsel içerik. Önce Genel'de yayınlanır; onaylanınca Bilim bölümüne geçer.",
+    u_ok: "Bu videonun hakları bende ya da paylaşma iznim var; çıplaklık, şiddet, nefret ve başkalarının kişisel bilgilerini içermiyor.",
+    u_go: "Yükle", u_up: "Yükleniyor…", u_done: "Video yayınlandı!", u_long: "Video 10 dakikadan uzun.", u_big: "Video 200 MB'tan büyük.",
+    u_type: "Bu dosya türü desteklenmiyor (MP4, WebM ya da MOV).", u_bad: "Video okunamadı. Telefonun HEVC biçimi bazı tarayıcılarda açılmayabilir; MP4 (H.264) dene.",
+    u_need: "Başlık yaz ve kutuyu işaretle.", u_daily: "Bugünlük yükleme sınırına (5 video) ulaştın.", u_full: "Video deposu doldu. Yönetici yer açana kadar yükleme yapılamıyor.",
+    u_off: "Video yükleme henüz kurulmadı.", u_profile: "Önce Topluluk'ta profilini oluştur.", u_banned: "Hesabın engellendiği için yükleme yapamazsın.",
+    u_hevc: "Not: iPhone videoları (HEVC/MOV) Chrome'da oynatılamayabilir. Mümkünse MP4 olarak dışa aktar.",
+    del_q: "Bu video kalıcı olarak silinsin mi?", r_title: "Videoyu şikâyet et", r_note: "Ayrıntı (isteğe bağlı)", r_send: "Gönder", cancel: "Vazgeç", ok: "Tamam", reported: "Şikâyetin alındı. Teşekkürler!",
+    r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret", r_sexual: "Cinsel içerik", r_violence: "Şiddet", r_misinfo: "Yanlış bilgi", r_child: "Çocuk istismarı", r_notscience: "Bilimsel değil", r_other: "Diğer",
+    admin: "🛡 Video yönetimi", a_pending: "Bilim onayı bekleyenler", a_reports: "Video şikâyetleri", a_ok: "✔ Bilime al", a_no: "✖ Genel'de kalsın",
+    a_hide: "Gizle", a_show: "Göster", a_dismiss: "Şikâyeti kapat", a_none: "Bekleyen yok.", a_done: "Yapıldı", error: "Bir şeyler ters gitti. Tekrar dene.",
+    channel: "Kanal", mine: "Videolarım", notfound: "Video bulunamadı.", hidden: "Bu video gizlendi.",
+    ago_now: "az önce", ago_m: "dk önce", ago_h: "sa önce", ago_d: "gün önce", ago_mo: "ay önce", ago_y: "yıl önce",
+  },
+  en: {
+    back: "← Simulations", title: "Videos", search: "Search videos…", upload: "＋ Upload video", login: "Sign in", community: "Community",
+    sci: "🔬 Science", gen: "🎬 General", sci_info: "Approved science videos only: experiments, documentaries, explainers.", gen_info: "Everything else from the community.",
+    vertical: "📱 Vertical videos", horizontal: "Videos", none: "No videos yet. Be the first to upload!", nores: "No results.",
+    views: "views", like: "👍 Like", liked: "👍 Liked", share: "🔗 Link", copied: "Link copied", report: "⚑ Report", del: "🗑 Delete",
+    more: "Show more", less: "Show less", comments: "Comments", cph: "Add a comment…", send: "Send", login_to: "Sign in to comment and like.",
+    st_ok: "✔ Science approved", st_wait: "⏳ Waiting for science review", st_no: "Not added to Science", up_next: "Up next",
+    u_title: "Upload a video", u_pick: "Choose a video or drop it here", u_rules: "MP4, WebM or MOV · up to 10 minutes and 200 MB · horizontal or vertical",
+    u_name: "Title", u_desc: "Description (don't forget your sources)", u_gen: "🎬 General", u_gen_d: "Any kind of video. Published right away.",
+    u_sci: "🔬 Science", u_sci_d: "Scientific content. Published in General first; moves to Science once approved.",
+    u_ok: "I own this video or have permission to share it; it has no nudity, violence, hate or other people's personal information.",
+    u_go: "Upload", u_up: "Uploading…", u_done: "Your video is live!", u_long: "The video is longer than 10 minutes.", u_big: "The video is larger than 200 MB.",
+    u_type: "Unsupported file type (use MP4, WebM or MOV).", u_bad: "Couldn't read the video. HEVC phone videos may not open in some browsers; try MP4 (H.264).",
+    u_need: "Add a title and tick the box.", u_daily: "You reached today's upload limit (5 videos).", u_full: "Video storage is full. Uploads are paused until space is freed.",
+    u_off: "Video uploads aren't set up yet.", u_profile: "Create your profile in Community first.", u_banned: "Your account is blocked from uploading.",
+    u_hevc: "Note: iPhone videos (HEVC/MOV) may not play in Chrome. Export as MP4 if you can.",
+    del_q: "Delete this video permanently?", r_title: "Report video", r_note: "Details (optional)", r_send: "Send", cancel: "Cancel", ok: "OK", reported: "Thanks, we got your report.",
+    r_spam: "Spam or ads", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence", r_misinfo: "Misinformation", r_child: "Child abuse", r_notscience: "Not scientific", r_other: "Other",
+    admin: "🛡 Video moderation", a_pending: "Waiting for science review", a_reports: "Video reports", a_ok: "✔ Add to Science", a_no: "✖ Keep in General",
+    a_hide: "Hide", a_show: "Unhide", a_dismiss: "Dismiss", a_none: "Nothing waiting.", a_done: "Done", error: "Something went wrong. Try again.",
+    channel: "Channel", mine: "My videos", notfound: "Video not found.", hidden: "This video was hidden.",
+    ago_now: "just now", ago_m: "min ago", ago_h: "h ago", ago_d: "d ago", ago_mo: "mo ago", ago_y: "y ago",
+  },
+};
+const params = new URLSearchParams(location.search);
+let lang = params.get("lang") || localStorage.getItem("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+if (!I18N[lang]) lang = "en";
+const t = (k) => I18N[lang][k] ?? k;
+const $ = (s) => document.querySelector(s);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function toast(m) { const e = $("#toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2200); }
+const fmtDur = (s) => { s = Math.round(s); const m = Math.floor(s / 60), r = s % 60; return m + ":" + String(r).padStart(2, "0"); };
+const fmtNum = (n) => new Intl.NumberFormat(lang === "tr" ? "tr-TR" : "en", { notation: "compact" }).format(n || 0);
+function ago(d) {
+  const s = (Date.now() - new Date(d)) / 1000;
+  if (s < 60) return t("ago_now"); if (s < 3600) return Math.floor(s / 60) + " " + t("ago_m");
+  if (s < 86400) return Math.floor(s / 3600) + " " + t("ago_h"); if (s < 2592000) return Math.floor(s / 86400) + " " + t("ago_d");
+  if (s < 31536000) return Math.floor(s / 2592000) + " " + t("ago_mo"); return Math.floor(s / 31536000) + " " + t("ago_y");
+}
+const B2URL = /^https:\/\/[a-z0-9.-]+\.backblazeb2\.com\/[A-Za-z0-9\/_.%-]+$/;
+const APATH = /^[0-9a-f-]{36}\/[pb]_[a-z0-9]{6,24}\.webp$/;
+function avNode(pr, tag = "div") {
+  const n = el(tag, "av");
+  if (pr && pr.photo && APATH.test(pr.photo)) { const im = el("img"); im.src = `${SUPABASE_URL}/storage/v1/object/public/avatars/${pr.photo}`; im.alt = ""; im.loading = "lazy"; n.append(im); }
+  else n.textContent = (pr && pr.avatar) || "🔭";
+  return n;
+}
+const link = (q) => "?" + new URLSearchParams({ ...q, lang }).toString();
+function go(q) { history.pushState(null, "", link(q)); route(); scrollTo(0, 0); }
+window.addEventListener("popstate", route);
+function dlg(msg, input) {
+  return new Promise((res) => {
+    const d = $("#dAsk"); $("#askT").textContent = msg; const i = $("#askI"); i.hidden = !input; i.value = "";
+    $("#askYes").textContent = t("ok"); $("#askNo").textContent = t("cancel");
+    const done = (v) => { d.close(); res(v); };
+    $("#askYes").onclick = () => done(input ? i.value : true); $("#askNo").onclick = () => done(input ? null : false);
+    d.oncancel = () => res(input ? null : false); d.showModal(); if (input) i.focus();
+  });
+}
+
+let sb, session = null, me = null, isAdmin = false, admins = new Set();
+const VSEL = "id,user_id,title,description,sci_status,video_url,thumb_url,w,h,duration,views,like_count,comment_count,hidden,created_at,profiles!videos_user_id_fkey(username,display_name,avatar,photo)";
+
+function header() {
+  document.documentElement.lang = lang;
+  $("#lBack").textContent = t("back"); $("#lTitle").textContent = t("title"); $("#q").placeholder = t("search");
+  const box = $("#me"); box.replaceChildren();
+  const c = el("a", "back", t("community")); c.href = "../topluluk/?lang=" + lang; c.style.display = "inline"; box.append(c);
+  if (me) {
+    const u = el("button", "primary", t("upload")); u.onclick = () => go({ yukle: 1 }); box.append(u);
+    if (isAdmin) { const a = el("button", "ghost", "🛡"); a.title = t("admin"); a.style.color = "var(--gold)"; a.onclick = () => go({ yonet: 1 }); box.append(a); }
+    const a = avNode(me, "a"); a.href = link({ kanal: me.username }); a.onclick = (e) => { e.preventDefault(); go({ kanal: me.username }); }; box.append(a);
+  } else {
+    const l = el("a", null, t("login")); l.href = "../topluluk/?lang=" + lang; l.className = "back"; l.style.display = "inline"; box.append(l);
+  }
+  const lb = el("button", "ghost", lang === "tr" ? "EN" : "TR");
+  lb.onclick = () => { lang = lang === "tr" ? "en" : "tr"; localStorage.setItem("lang", lang); const q = new URLSearchParams(location.search); q.set("lang", lang); history.replaceState(null, "", "?" + q); header(); route(); };
+  box.append(lb);
+}
+
+function card(v, opts = {}) {
+  const a = el("a", "card"); a.href = link({ v: v.id }); a.onclick = (e) => { e.preventDefault(); go({ v: v.id }); };
+  const th = el("div", "thumb");
+  if (v.thumb_url && B2URL.test(v.thumb_url)) { const im = el("img"); im.loading = "lazy"; im.alt = ""; im.src = v.thumb_url; th.append(im); }
+  else th.append(el("div", "ph", "🎬"));
+  th.append(el("span", "dur", fmtDur(v.duration)));
+  if (v.sci_status === "approved" && opts.badge) th.append(el("span", "sci", "🔬"));
+  const m = el("div", "meta"); const w = el("div", "grow");
+  w.append(el("div", "t", v.title));
+  const pr = v.profiles || {};
+  const by = el("div", "muted small", pr.display_name || "?"); if (admins.has(v.user_id)) by.append(el("span", "badge", "✔"));
+  w.append(by, el("div", "muted small", `${fmtNum(v.views)} ${t("views")} · ${ago(v.created_at)}`));
+  if (!opts.noAv) m.append(avNode(pr)); m.append(w);
+  a.append(th, m); return a;
+}
+function listInto(M, vids, emptyText) {
+  const vert = vids.filter((v) => v.h > v.w), horiz = vids.filter((v) => v.h <= v.w);
+  if (!vids.length) { M.append(el("div", "empty", emptyText)); return; }
+  if (vert.length) { M.append(el("h2", null, t("vertical"))); const s = el("div", "shelf"); for (const v of vert) s.append(card(v, { noAv: true })); M.append(s); }
+  if (horiz.length) { if (vert.length) M.append(el("h2", null, t("horizontal"))); const g = el("div", "grid"); for (const v of horiz) g.append(card(v)); M.append(g); }
+}
+
+async function renderHome(sec, q) {
+  const M = $("#main"); M.replaceChildren();
+  const tabs = el("div", "tabs");
+  for (const [k, lb] of [["bilim", t("sci")], ["genel", t("gen")]]) {
+    const b = el("button", "tab" + (sec === k ? " on" : ""), lb); b.onclick = () => go({ b: k }); tabs.append(b);
+  }
+  M.append(tabs, el("p", "muted small secinfo", sec === "bilim" ? t("sci_info") : t("gen_info")));
+  let qq = sb.from("videos").select(VSEL).eq("hidden", false).order("created_at", { ascending: false }).limit(60);
+  qq = sec === "bilim" ? qq.eq("sci_status", "approved") : qq.neq("sci_status", "approved");
+  if (q) qq = qq.ilike("title", "%" + q.replace(/[%_\\]/g, (c) => "\\" + c) + "%");
+  const { data, error } = await qq;
+  if (error) { M.append(el("div", "empty", t("error"))); return; }
+  listInto(M, data, q ? t("nores") : t("none"));
+}
+
+async function renderChannel(username) {
+  const M = $("#main"); M.replaceChildren();
+  const { data: pr } = await sb.from("profiles").select("id,username,display_name,avatar,photo,bio").eq("username", username).maybeSingle();
+  if (!pr) { M.append(el("div", "empty", t("notfound"))); return; }
+  const h = el("div", "row"); h.style.margin = "6px 0 16px"; const a = avNode(pr); a.style.cssText = "width:64px;height:64px;font-size:32px";
+  const w = el("div"); const nm = el("h2", null, pr.display_name); nm.style.margin = "0"; if (admins.has(pr.id)) nm.append(el("span", "badge", "✔"));
+  const pl = el("a", "muted small", "@" + pr.username + " · " + t("community") + " →"); pl.href = "../topluluk/?u=" + encodeURIComponent(pr.username) + "&lang=" + lang;
+  w.append(nm, pl); h.append(a, w); M.append(h);
+  const { data } = await sb.from("videos").select(VSEL).eq("user_id", pr.id).order("created_at", { ascending: false }).limit(100);
+  listInto(M, (data || []).filter((v) => !v.hidden || v.user_id === me?.id), t("none"));
+}
+
+async function renderWatch(id) {
+  const M = $("#main"); M.replaceChildren();
+  const { data: v } = await sb.from("videos").select(VSEL).eq("id", id).maybeSingle();
+  if (!v || !B2URL.test(v.video_url)) { M.append(el("div", "empty", t("notfound"))); return; }
+  document.title = v.title + " · " + t("title");
+  const wrap = el("div", "watch"), left = el("div"), side = el("div", "side");
+  const pl = el("div", "player" + (v.h > v.w ? " tall" : "")); const vid = el("video");
+  vid.controls = true; vid.playsInline = true; vid.preload = "metadata"; vid.src = v.video_url; if (v.thumb_url && B2URL.test(v.thumb_url)) vid.poster = v.thumb_url;
+  vid.style.aspectRatio = `${v.w} / ${v.h}`; pl.append(vid); left.append(pl);
+  if (v.hidden) left.append(el("p", "err", t("hidden")));
+  left.append(el("h1", "vt", v.title));
+  const pr = v.profiles || {};
+  const row = el("div", "acts");
+  const ch = el("a", "row"); ch.href = link({ kanal: pr.username }); ch.style.cssText = "text-decoration:none;color:inherit;margin-right:auto";
+  ch.onclick = (e) => { e.preventDefault(); go({ kanal: pr.username }); };
+  const cw = el("div"); const cn = el("b", null, pr.display_name || "?"); if (admins.has(v.user_id)) cn.append(el("span", "badge", "✔"));
+  cw.append(cn, el("div", "muted small", `${fmtNum(v.views)} ${t("views")} · ${ago(v.created_at)}`)); ch.append(avNode(pr), cw); row.append(ch);
+  // Beğeni
+  let liked = false;
+  if (me) { const { data: l } = await sb.from("video_likes").select("video_id").eq("video_id", v.id).eq("user_id", me.id).maybeSingle(); liked = !!l; }
+  const lb = el("button", "pill" + (liked ? " on" : ""), (liked ? t("liked") : t("like")) + " " + fmtNum(v.like_count));
+  lb.onclick = async () => {
+    if (!me) return toast(t("login_to"));
+    const r = liked ? await sb.from("video_likes").delete().eq("video_id", v.id).eq("user_id", me.id) : await sb.from("video_likes").insert({ video_id: v.id, user_id: me.id });
+    if (r.error) return toast(t("error"));
+    liked = !liked; v.like_count += liked ? 1 : -1; lb.className = "pill" + (liked ? " on" : ""); lb.textContent = (liked ? t("liked") : t("like")) + " " + fmtNum(v.like_count);
+  };
+  const sh = el("button", "pill", t("share"));
+  sh.onclick = async () => { const u = location.origin + location.pathname + "?v=" + v.id; try { await navigator.clipboard.writeText(u); toast(t("copied")); } catch { dlg(u); } };
+  row.append(lb, sh);
+  if (me && me.id !== v.user_id) { const rp = el("button", "pill ghost", t("report")); rp.onclick = () => openReport(v.id); row.append(rp); }
+  if (me && (me.id === v.user_id || isAdmin)) {
+    const d = el("button", "pill ghost", t("del")); d.style.color = "var(--red)";
+    d.onclick = async () => { if (!await dlg(t("del_q"))) return; const r = await fn({ a: "delete", id: v.id }); if (r.ok) { toast(t("a_done")); go({}); } else toast(t("error")); };
+    row.append(d);
+  }
+  left.append(row);
+  if (v.sci_status !== "none") {
+    const s = el("span", "status " + (v.sci_status === "approved" ? "ok" : v.sci_status === "pending" ? "wait" : "no"),
+      v.sci_status === "approved" ? t("st_ok") : v.sci_status === "pending" ? t("st_wait") : t("st_no"));
+    s.style.marginTop = "10px"; left.append(s);
+  }
+  if (v.description) {
+    const d = el("div", "desc", v.description); left.append(d);
+    if (v.description.length > 300 || v.description.split("\n").length > 5) {
+      d.classList.add("clamp"); const mb = el("button", "ghost", t("more"));
+      mb.onclick = () => { const c = d.classList.toggle("clamp"); mb.textContent = c ? t("more") : t("less"); }; left.append(mb);
+    }
+  }
+  // Yorumlar
+  const ch2 = el("h2", null, `${v.comment_count} ${t("comments")}`); left.append(ch2);
+  if (me) {
+    const f = el("form", "row"); const ta = el("textarea"); ta.placeholder = t("cph"); ta.maxLength = 1000; ta.style.minHeight = "44px"; ta.rows = 1;
+    const sb2 = el("button", "primary", t("send")); f.append(ta, sb2); left.append(f);
+    f.onsubmit = async (e) => {
+      e.preventDefault(); const body = ta.value.trim(); if (!body) return; sb2.disabled = true;
+      const { error } = await sb.from("video_comments").insert({ video_id: v.id, user_id: me.id, body }); sb2.disabled = false;
+      if (error) return toast(error.code === "P0001" ? error.message : t("error"));
+      ta.value = ""; loadComments();
+    };
+  } else left.append(el("p", "muted small", t("login_to")));
+  const cl = el("div"); left.append(cl);
+  async function loadComments() {
+    const { data } = await sb.from("video_comments").select("id,user_id,body,created_at,profiles!video_comments_user_id_fkey(username,display_name,avatar,photo)")
+      .eq("video_id", v.id).order("created_at", { ascending: false }).limit(200);
+    cl.replaceChildren(); ch2.textContent = `${(data || []).length} ${t("comments")}`;
+    for (const c of data || []) {
+      const r = el("div", "cmt"); const p = c.profiles || {}; r.append(avNode(p));
+      const w = el("div", "grow"); const top = el("div", "small"); const nm = el("b", null, p.display_name || "?"); if (admins.has(c.user_id)) nm.append(el("span", "badge", "✔"));
+      top.append(nm, el("span", "muted", " · " + ago(c.created_at)));
+      w.append(top, el("div", "b", c.body));
+      if (me && (me.id === c.user_id || me.id === v.user_id || isAdmin)) {
+        const x = el("button", "ghost small", "🗑"); x.onclick = async () => { if (!await dlg(t("del_q").replace(/video/i, "yorum"))) return; await sb.from("video_comments").delete().eq("id", c.id); loadComments(); };
+        w.append(x);
+      }
+      r.append(w); cl.append(r);
+    }
+  }
+  loadComments();
+  wrap.append(left, side); M.append(wrap);
+  // Sıradakiler: aynı bölümden
+  side.append(el("h2", null, t("up_next")));
+  let nq = sb.from("videos").select(VSEL).eq("hidden", false).neq("id", v.id).order("created_at", { ascending: false }).limit(15);
+  nq = v.sci_status === "approved" ? nq.eq("sci_status", "approved") : nq.neq("sci_status", "approved");
+  const { data: nx } = await nq; for (const n of nx || []) side.append(card(n, { noAv: true }));
+  // İzlenme: aynı tarayıcıdan 6 saatte bir sayılır
+  const seen = JSON.parse(localStorage.getItem("vseen") || "{}"); const now = Date.now();
+  if (!seen[v.id] || now - seen[v.id] > 6 * 3600e3) {
+    vid.addEventListener("playing", () => { if (seen[v.id] && now - seen[v.id] < 6 * 3600e3) return; seen[v.id] = now; for (const k in seen) if (now - seen[k] > 864e5) delete seen[k]; localStorage.setItem("vseen", JSON.stringify(seen)); sb.rpc("video_view", { vid: v.id }); }, { once: true });
+  }
+}
+
+async function fn(body) {
+  const { data: { session: s } } = await sb.auth.getSession();
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/video`, { method: "POST",
+    headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + (s ? s.access_token : SUPABASE_ANON_KEY) }, body: JSON.stringify(body) });
+  return r.json().catch(() => ({ error: "net" }));
+}
+function putFile(url, blob, type, onProg) {
+  return new Promise((ok, bad) => {
+    const x = new XMLHttpRequest(); x.open("PUT", url); x.setRequestHeader("Content-Type", type);
+    x.upload.onprogress = (e) => e.lengthComputable && onProg && onProg(e.loaded / e.total);
+    x.onload = () => (x.status >= 200 && x.status < 300 ? ok() : bad(new Error("put " + x.status)));
+    x.onerror = () => bad(new Error("net")); x.send(blob);
+  });
+}
+const ERRS = { daily: "u_daily", full: "u_full", nokey: "u_off", profile: "u_profile", banned: "u_banned", size: "u_big", type: "u_type", meta: "u_bad", title: "u_need" };
+
+function renderUpload() {
+  const M = $("#main"); M.replaceChildren();
+  if (!me) { M.append(el("div", "empty", t("u_profile"))); return; }
+  const box = el("div", "up"); box.append(el("h2", null, t("u_title")));
+  const inp = el("input"); inp.type = "file"; inp.accept = "video/mp4,video/webm,video/quicktime"; inp.hidden = true;
+  const drop = el("div", "drop"); drop.append(el("div", null, "🎬"), el("b", null, t("u_pick")), el("div", "muted small", t("u_rules")));
+  drop.firstChild.style.fontSize = "42px"; drop.onclick = () => inp.click();
+  drop.ondragover = (e) => { e.preventDefault(); drop.style.borderColor = "var(--accent)"; };
+  drop.ondrop = (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); };
+  const prev = el("div", "prev"); prev.hidden = true;
+  const title = el("input"); title.maxLength = 120; title.placeholder = t("u_name");
+  const desc = el("textarea"); desc.maxLength = 3000; desc.placeholder = t("u_desc");
+  const ch = el("div", "choice");
+  const opt = (val, h, d, checked) => { const l = el("label"); const r = el("input"); r.type = "radio"; r.name = "sec"; r.value = val; r.checked = checked; const w = el("div"); w.append(el("b", null, h), el("div", "muted small", d)); l.append(r, w); return l; };
+  ch.append(opt("genel", t("u_gen"), t("u_gen_d"), true), opt("bilim", t("u_sci"), t("u_sci_d"), false));
+  const okl = el("label", "chk"); const ok = el("input"); ok.type = "checkbox"; okl.append(ok, el("span", null, t("u_ok")));
+  const bar = el("div", "bar"); const fill = el("span"); bar.append(fill); bar.hidden = true;
+  const err = el("p", "err"); err.hidden = true;
+  const goB = el("button", "primary", t("u_go")); goB.disabled = true;
+  box.append(drop, inp, prev, el("p", "muted small", t("u_hevc")), title, desc, ch, okl, bar, err, goB); M.append(box);
+  let file = null, meta = null;
+  const showErr = (k) => { err.textContent = t(k); err.hidden = false; };
+  async function pick(f) {
+    err.hidden = true; file = null; meta = null; goB.disabled = true;
+    if (!["video/mp4", "video/webm", "video/quicktime"].includes(f.type)) return showErr("u_type");
+    if (f.size > 200 * 1024 * 1024) return showErr("u_big");
+    const url = URL.createObjectURL(f); const v = el("video"); v.src = url; v.controls = true; v.muted = true; v.playsInline = true; v.preload = "auto";
+    try { await new Promise((ok2, bad) => { v.onloadeddata = ok2; v.onerror = bad; setTimeout(bad, 25000); }); } catch { return showErr("u_bad"); }
+    if (!v.videoWidth || !v.videoHeight) return showErr("u_bad");
+    if (v.duration > 600.5) return showErr("u_long");
+    try { v.currentTime = Math.min(1.5, v.duration / 3); await new Promise((r) => { v.onseeked = r; setTimeout(r, 4000); }); } catch {}
+    const sc = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+    const cv = document.createElement("canvas"); cv.width = Math.round(v.videoWidth * sc); cv.height = Math.round(v.videoHeight * sc);
+    cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+    let thumb = await new Promise((r) => cv.toBlob(r, "image/webp", 0.82)); if (!thumb || thumb.type !== "image/webp") thumb = null;
+    file = f; meta = { w: v.videoWidth, h: v.videoHeight, dur: v.duration, thumb };
+    prev.replaceChildren(v); prev.hidden = false; drop.hidden = true; v.currentTime = 0;
+    if (!title.value) title.value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 120);
+    goB.disabled = false;
+  }
+  inp.onchange = () => inp.files[0] && pick(inp.files[0]);
+  goB.onclick = async () => {
+    err.hidden = true;
+    if (!file || title.value.trim().length < 2 || !ok.checked) return showErr("u_need");
+    goB.disabled = true; goB.textContent = t("u_up"); bar.hidden = false; fill.style.width = "2%";
+    try {
+      const s = await fn({ a: "sign", size: file.size, type: file.type, thumb: !!meta.thumb });
+      if (!s.url) throw new Error(s.error || "sign");
+      if (meta.thumb && s.thumbUrl) await putFile(s.thumbUrl, meta.thumb, "image/webp");
+      await putFile(s.url, file, file.type, (p) => { fill.style.width = Math.max(2, Math.round(p * 97)) + "%"; });
+      const fin = await fn({ a: "finish", key: s.key, thumb: meta.thumb && s.thumbUrl ? s.thumb : null, title: title.value.trim(), description: desc.value.trim(),
+        science: box.querySelector("input[name=sec]:checked").value === "bilim", w: meta.w, h: meta.h, dur: meta.dur });
+      if (!fin.id) throw new Error(fin.error || "finish");
+      fill.style.width = "100%"; toast(t("u_done")); go({ v: fin.id });
+    } catch (e) {
+      const k = ERRS[e.message]; showErr(k || "error"); goB.disabled = false; goB.textContent = t("u_go");
+    }
+  };
+}
+
+async function renderAdmin() {
+  const M = $("#main"); M.replaceChildren();
+  if (!isAdmin) { M.append(el("div", "empty", t("notfound"))); return; }
+  M.append(el("h1", null, t("admin")));
+  const { data, error } = await sb.rpc("admin_video_queue");
+  if (error) { M.append(el("div", "empty", t("error"))); return; }
+  const mini = (vid, title, thumb) => { const a = el("a", "thumb"); a.href = link({ v: vid }); if (thumb && B2URL.test(thumb)) { const im = el("img"); im.src = thumb; a.append(im); } else a.append(el("div", "ph", "🎬")); const w = el("div", "grow"); const tl = el("a", null, title); tl.href = link({ v: vid }); w.append(tl); return [a, w]; };
+  const act = async (p) => { const { error: e } = await p; toast(e ? t("error") : t("a_done")); renderAdmin(); };
+  M.append(el("h2", null, t("a_pending")));
+  if (!data.pending.length) M.append(el("p", "muted", t("a_none")));
+  for (const p of data.pending) {
+    const c = el("div", "acard"); const [a, w] = mini(p.id, p.title, p.thumb_url); w.append(el("div", "muted small", `@${p.username} · ${fmtDur(p.duration)} · ${ago(p.created_at)}`));
+    const y = el("button", "primary", t("a_ok")); y.onclick = () => act(sb.rpc("admin_video_science", { vid: p.id, approve: true }));
+    const n = el("button", null, t("a_no")); n.onclick = () => act(sb.rpc("admin_video_science", { vid: p.id, approve: false }));
+    c.append(a, w, y, n); M.append(c);
+  }
+  M.append(el("h2", null, t("a_reports")));
+  if (!data.reports.length) M.append(el("p", "muted", t("a_none")));
+  for (const r of data.reports) {
+    const c = el("div", "acard"); const [a, w] = mini(r.video_id, r.title, r.thumb_url);
+    w.append(el("div", "muted small", `${t("r_" + r.reason)} · @${r.reporter} → @${r.author} · ${r.report_count}× · ${ago(r.created_at)}${r.hidden ? " · 🙈" : ""}`));
+    if (r.note) w.append(el("div", "small", "“" + r.note + "”"));
+    const h = el("button", null, r.hidden ? t("a_show") : t("a_hide")); h.onclick = () => act(sb.rpc("admin_video_hide", { vid: r.video_id, hide: !r.hidden }));
+    const out = el("button", null, t("a_no")); out.title = "Bilim bölümünden çıkar"; out.hidden = r.sci_status !== "approved";
+    out.onclick = () => act(sb.rpc("admin_video_science", { vid: r.video_id, approve: false }));
+    const d = el("button", null, t("del")); d.style.color = "var(--red)";
+    d.onclick = async () => { if (!await dlg(t("del_q"))) return; const x = await fn({ a: "delete", id: r.video_id, why: t("r_" + r.reason) }); toast(x.ok ? t("a_done") : t("error")); renderAdmin(); };
+    const ds = el("button", "ghost", t("a_dismiss")); ds.onclick = () => act(sb.rpc("admin_video_dismiss", { rid: r.id }));
+    c.append(a, w, h, out, d, ds); M.append(c);
+  }
+}
+
+let repVid = null;
+function openReport(vid) {
+  repVid = vid; const s = $("#rReason"); s.replaceChildren();
+  for (const r of ["notscience", "spam", "abuse", "sexual", "violence", "misinfo", "child", "other"]) { const o = el("option", null, t("r_" + r)); o.value = r; s.append(o); }
+  $("#rTitle").textContent = t("r_title"); $("#rNote").placeholder = t("r_note"); $("#rNote").value = "";
+  $("#rSend").textContent = t("r_send"); $("#rCancel").textContent = t("cancel"); $("#dRep").showModal();
+}
+$("#rCancel").onclick = () => $("#dRep").close();
+$("#rSend").onclick = async () => {
+  const { error } = await sb.from("video_reports").insert({ reporter: me.id, video_id: repVid, reason: $("#rReason").value, note: $("#rNote").value.trim() });
+  $("#dRep").close(); toast(error && error.code !== "23505" ? t("error") : t("reported"));
+};
+
+let qT; $("#q").oninput = () => { clearTimeout(qT); qT = setTimeout(() => { const q = $("#q").value.trim(); const cur = new URLSearchParams(location.search); history.replaceState(null, "", link(q ? { b: cur.get("b") || "bilim", ara: q } : { b: cur.get("b") || "bilim" })); route(); }, 400); };
+
+function route() {
+  const q = new URLSearchParams(location.search);
+  document.title = t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
+  if (q.get("v")) return renderWatch(+q.get("v"));
+  if (q.get("yukle")) return renderUpload();
+  if (q.get("yonet")) return renderAdmin();
+  if (q.get("kanal")) return renderChannel(q.get("kanal"));
+  $("#q").value = q.get("ara") || "";
+  return renderHome(q.get("b") === "genel" ? "genel" : "bilim", q.get("ara") || "");
+}
+
+(async () => {
+  header();
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: false } });
+  const [{ data: s }, { data: ad }] = await Promise.all([sb.auth.getSession(), sb.from("admins").select("user_id")]);
+  for (const a of ad || []) admins.add(a.user_id);
+  session = s.session;
+  if (session) {
+    const { data: p } = await sb.from("profiles").select("id,username,display_name,avatar,photo").eq("id", session.user.id).maybeSingle();
+    me = p || null;
+    if (me) { const { data: ia } = await sb.rpc("is_admin"); isAdmin = !!ia; }
+  }
+  header(); route();
+})();
+</script>
+</body>
+</html>

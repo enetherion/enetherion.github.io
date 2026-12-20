@@ -1,0 +1,150 @@
+// Fizik Oyun Alanı · "video" sunucu fonksiyonu (Supabase Edge Function)
+// Videolar Backblaze B2'ye tarayıcıdan DOĞRUDAN yüklenir; bu fonksiyon yalnızca kısa ömürlü,
+// imzalı yükleme bağlantısı verir ve yükleme bitince denetleyip veritabanına kaydeder.
+// B2 anahtarı tarayıcıya hiç gitmez. Gerekli gizli değerler (Edge Functions > Secrets):
+//   B2_KEY_ID, B2_APP_KEY, B2_BUCKET (ör. fizik-videolar), B2_ENDPOINT (ör. s3.eu-central-003.backblazeb2.com)
+// İşlemler (POST, giriş gerekir):
+//   {"a":"sign","size":N,"type":"video/mp4","thumb":true}  -> imzalı yükleme bağlantıları
+//   {"a":"finish","key":..,"thumb":..,"title":..,"description":..,"science":bool,"w":..,"h":..,"dur":..}
+//   {"a":"delete","id":N}            -> sahibi ya da yönetici siler (dosyalar dahil)
+//   {"a":"setup"}                    -> yalnızca yönetici: depoya tarayıcıdan yükleme izni (CORS) verir
+import { createClient } from "jsr:@supabase/supabase-js@2";
+import { AwsClient } from "npm:aws4fetch@1.0.20";
+
+const SITE = "https://enetherion.github.io";
+const MAX = 200 * 1024 * 1024;           // video başına 200 MB
+const MAX_DUR = 600.5;                    // 10 dakika
+const PER_DAY = 5;                        // kişi başı günlük yükleme
+const TOTAL_CAP = 9.5 * 1024 ** 3;        // ücretsiz 10 GB'ı aşmamak için toplam sınır
+const TYPES: Record<string, string> = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
+
+const env = (k: string) => Deno.env.get(k) || "";
+const BUCKET = env("B2_BUCKET"), ENDPOINT = env("B2_ENDPOINT").replace(/^https?:\/\//, "").replace(/\/$/, "");
+const REGION = (ENDPOINT.match(/^s3\.([a-z0-9-]+)\.backblazeb2\.com$/) || [])[1] || "";
+const BASE = `https://${BUCKET}.${ENDPOINT}`;
+const aws = new AwsClient({ accessKeyId: env("B2_KEY_ID"), secretAccessKey: env("B2_APP_KEY"), service: "s3", region: REGION });
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
+const fail = (m: string, s = 400) => json({ error: m }, s);
+const rid = () => Date.now().toString(36) + crypto.getRandomValues(new Uint32Array(2)).reduce((a, n) => a + n.toString(36), "");
+const objUrl = (key: string) => `${BASE}/${key.split("/").map(encodeURIComponent).join("/")}`;
+
+async function presign(key: string, type: string) {
+  const u = new URL(objUrl(key)); u.searchParams.set("X-Amz-Expires", "3600");
+  const r = await aws.sign(new Request(u, { method: "PUT", headers: { "Content-Type": type } }), { aws: { signQuery: true } });
+  return r.url;
+}
+async function head(key: string) {
+  const r = await aws.fetch(objUrl(key), { method: "HEAD" });
+  return r.ok ? Number(r.headers.get("content-length") || 0) : -1;
+}
+async function del(key: string) { try { await aws.fetch(objUrl(key), { method: "DELETE" }); } catch { /* yok say */ } }
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "POST") return fail("method", 405);
+  if (!BUCKET || !REGION || !env("B2_KEY_ID") || !env("B2_APP_KEY")) return fail("nokey", 503);
+
+  const userDb = createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), { global: { headers: { Authorization: req.headers.get("Authorization") || "" } } });
+  const { data: u } = await userDb.auth.getUser();
+  if (!u?.user) return fail("login", 401);
+  const uid = u.user.id;
+  const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
+  let b: Record<string, unknown> = {};
+  try { b = await req.json(); } catch { /* boş */ }
+
+  const [{ data: prof }, { data: ban }, { data: adm }] = await Promise.all([
+    db.from("profiles").select("id").eq("id", uid).maybeSingle(),
+    db.from("bans").select("user_id").eq("user_id", uid).maybeSingle(),
+    db.from("admins").select("user_id").eq("user_id", uid).maybeSingle(),
+  ]);
+  if (!prof) return fail("profile", 403);
+  const isAdmin = !!adm;
+
+  if (b.a === "setup") {
+    if (!isAdmin) return fail("forbidden", 403);
+    // B2 yerel API ile depoya CORS kuralı: yalnızca bu siteden yükleme ve okuma
+    const auth = await fetch("https://api.backblazeb2.com/b2api/v3/b2_authorize_account", {
+      headers: { Authorization: "Basic " + btoa(env("B2_KEY_ID") + ":" + env("B2_APP_KEY")) } });
+    const a = await auth.json();
+    if (!auth.ok) return fail("b2auth: " + (a.message || auth.status), 502);
+    const api = a.apiInfo?.storageApi; const accountId = a.accountId;
+    const lb = await fetch(`${api.apiUrl}/b2api/v3/b2_list_buckets`, { method: "POST", headers: { Authorization: a.authorizationToken },
+      body: JSON.stringify({ accountId, bucketName: BUCKET }) });
+    const lj = await lb.json(); const bucket = lj.buckets?.[0];
+    if (!bucket) return fail("bucket: " + (lj.message || "bulunamadı"), 502);
+    const ub = await fetch(`${api.apiUrl}/b2api/v3/b2_update_bucket`, { method: "POST", headers: { Authorization: a.authorizationToken },
+      body: JSON.stringify({ accountId, bucketId: bucket.bucketId, corsRules: [{
+        corsRuleName: "siteYukleme", allowedOrigins: [SITE, "http://localhost:8080"],
+        allowedOperations: ["s3_put", "s3_get", "s3_head"], allowedHeaders: ["*"], exposeHeaders: ["ETag"], maxAgeSeconds: 3600 }] }) });
+    const uj = await ub.json();
+    if (!ub.ok) return fail("cors: " + (uj.message || ub.status), 502);
+    return json({ ok: true, bucketType: bucket.bucketType });
+  }
+
+  if (b.a === "sign") {
+    if (ban) return fail("banned", 403);
+    const size = Number(b.size), type = String(b.type || "");
+    if (!TYPES[type]) return fail("type");
+    if (!(size > 0 && size <= MAX)) return fail("size");
+    const since = new Date(Date.now() - 864e5).toISOString();
+    const [{ count: today }, { data: sum }, { data: stale }] = await Promise.all([
+      db.from("videos").select("id", { count: "exact", head: true }).eq("user_id", uid).gte("created_at", since),
+      db.from("videos").select("size_bytes"),
+      db.from("video_uploads").select("key").eq("user_id", uid).lt("created_at", new Date(Date.now() - 2 * 3600e3).toISOString()),
+    ]);
+    if (!isAdmin && (today || 0) >= PER_DAY) return fail("daily");
+    const total = (sum || []).reduce((s, r: { size_bytes: number }) => s + Number(r.size_bytes), 0);
+    if (total + size > TOTAL_CAP) return fail("full");
+    for (const s of stale || []) { await del(s.key); await db.from("video_uploads").delete().eq("key", s.key); }
+    const id = rid(), key = `v/${uid}/${id}.${TYPES[type]}`, tkey = `v/${uid}/${id}.webp`;
+    await db.from("video_uploads").insert([{ key, user_id: uid }, { key: tkey, user_id: uid }]);
+    return json({ key, url: await presign(key, type), thumb: tkey, thumbUrl: b.thumb ? await presign(tkey, "image/webp") : null });
+  }
+
+  if (b.a === "finish") {
+    if (ban) return fail("banned", 403);
+    const key = String(b.key || ""), tkey = b.thumb ? String(b.thumb) : null;
+    const pre = `v/${uid}/`;
+    if (!key.startsWith(pre) || !/^v\/[0-9a-f-]{36}\/[0-9a-z]+\.(mp4|webm|mov)$/.test(key)) return fail("key");
+    if (tkey && (!tkey.startsWith(pre) || !/^v\/[0-9a-f-]{36}\/[0-9a-z]+\.webp$/.test(tkey))) return fail("key");
+    const { data: up } = await db.from("video_uploads").select("key").eq("key", key).eq("user_id", uid).maybeSingle();
+    if (!up) return fail("key");
+    const size = await head(key);
+    if (size <= 0) return fail("missing");
+    if (size > MAX) { await del(key); if (tkey) await del(tkey); await db.from("video_uploads").delete().in("key", [key, tkey || key]); return fail("size"); }
+    const tsize = tkey ? await head(tkey) : -1;
+    if (tkey && tsize > 2 * 1024 * 1024) { await del(tkey); }
+    const dur = Number(b.dur), w = Math.round(Number(b.w)), h = Math.round(Number(b.h));
+    if (!(dur > 0 && dur <= MAX_DUR) || !(w >= 16 && h >= 16)) { await del(key); if (tkey) await del(tkey); return fail("meta"); }
+    const row = {
+      user_id: uid, title: String(b.title || "").trim().slice(0, 120), description: String(b.description || "").trim().slice(0, 3000),
+      sci_status: b.science ? "pending" : "none", video_url: objUrl(key), video_key: key,
+      thumb_url: tkey && tsize > 0 && tsize <= 2 * 1024 * 1024 ? objUrl(tkey) : null, thumb_key: tkey && tsize > 0 ? tkey : null,
+      w: Math.min(w, 8192), h: Math.min(h, 8192), duration: Math.max(1, Math.round(dur)), size_bytes: size,
+    };
+    const { data: v, error } = await db.from("videos").insert(row).select("id").single();
+    if (error) return fail(error.message.includes("title") ? "title" : "db");
+    await db.from("video_uploads").delete().in("key", [key, tkey || key]);
+    return json({ id: v.id });
+  }
+
+  if (b.a === "delete") {
+    const id = Number(b.id);
+    const { data: v } = await db.from("videos").select("id,user_id,title,video_key,thumb_key").eq("id", id).maybeSingle();
+    if (!v) return fail("notfound", 404);
+    if (v.user_id !== uid && !isAdmin) return fail("forbidden", 403);
+    await del(v.video_key); if (v.thumb_key) await del(v.thumb_key);
+    await db.from("videos").delete().eq("id", id);
+    if (isAdmin && v.user_id !== uid) {
+      await db.from("admin_log").insert({ admin_id: uid, action: "video_delete", target: `video #${id} ${String(v.title).slice(0, 60)}`, reason: String(b.why || "").slice(0, 200) });
+    }
+    return json({ ok: true });
+  }
+  return fail("action");
+});

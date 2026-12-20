@@ -56,6 +56,11 @@
     <p class="sub" style="margin:6px 0 0" data-i18n="comm_s"></p>
   </a>
 
+  <a class="disc" id="vids" href="videolar/">
+    <div class="top"><b data-i18n="vid_t"></b><span class="go" data-i18n="vid_go"></span></div>
+    <p class="sub" style="margin:6px 0 0" data-i18n="vid_s"></p>
+  </a>
+
   <div class="grid">
     <a class="card" href="cift-sarkac/">
       <div class="thumb">
@@ -266,7 +271,7 @@ const I18N = {
         rz_t: "Wind Tunnel", rz_d: "Real fluid dynamics: whirlpool streets behind cylinders, lift on wings, and any obstacle you draw.", rz_tag: "Fluids · Flight",
         dv_t: "Circuit Workshop", dv_d: "Wire batteries, bulbs, switches and capacitors. Watch the current flow — and blow a bulb or two.", dv_tag: "Electricity · Circuits",
         disc_t: "🔭 Discoveries: news and new papers", disc_go: "See all →",
-        comm_t: "👥 Community", comm_go: "Join →", comm_s: "Share the experiments you build, follow other curious minds and talk science.",
+        vid_t: "🎬 Videos", vid_go: "Watch →", vid_s: "Science videos and community videos, horizontal and vertical.", comm_t: "👥 Community", comm_go: "Join →", comm_s: "Share the experiments you build, follow other curious minds and talk science.",
         mg_t: "Magnetism Lab", mg_d: "Magnets, compasses and current-carrying wires: see the invisible field and send charged particles spiralling.", mg_tag: "Magnetism · Electricity",
         rk_t: "Rockets & Orbits", rk_d: "Fire Newton's cannon, fly the ISS orbit and head for the Moon, with real Earth and Moon numbers.", rk_tag: "Space · Gravity",
         bh_t: "Black Hole", bh_d: "Watch a black hole bend starlight into an Einstein ring, and see which light rays escape or fall in.", bh_tag: "Einstein · Astronomy",
@@ -283,7 +288,7 @@ const I18N = {
         rz_t: "Rüzgâr Tüneli", rz_d: "Gerçek akışkanlar dinamiği: silindir ardında girdap yolu, kanatta kaldırma kuvveti ve kendi çizdiğin engeller.", rz_tag: "Akışkanlar · Uçuş",
         dv_t: "Devre Atölyesi", dv_d: "Pil, ampul, anahtar ve kondansatör bağla. Akımın akışını izle; bir iki ampul patlatmak serbest.", dv_tag: "Elektrik · Devreler",
         disc_t: "🔭 Keşifler: haberler ve yeni makaleler", disc_go: "Tümünü gör →",
-        comm_t: "👥 Topluluk", comm_go: "Katıl →", comm_s: "Kurduğun deneyleri paylaş, meraklı insanları takip et, bilim konuş.",
+        vid_t: "🎬 Videolar", vid_go: "İzle →", vid_s: "Bilim videoları ve topluluk videoları; yatay ve dikey.", comm_t: "👥 Topluluk", comm_go: "Katıl →", comm_s: "Kurduğun deneyleri paylaş, meraklı insanları takip et, bilim konuş.",
         mg_t: "Manyetizma Laboratuvarı", mg_d: "Mıknatıs, pusula ve akım taşıyan teller: görünmez alanı gör, yüklü parçacıkları sarmal çizdir.", mg_tag: "Manyetizma · Elektrik",
         rk_t: "Roket ve Yörünge", rk_d: "Newton'un topunu ateşle, ISS yörüngesinde uç ve Ay'a git. Dünya'nın ve Ay'ın gerçek sayılarıyla.", rk_tag: "Uzay · Kütleçekim",
         bh_t: "Kara Delik", bh_d: "Kara deliğin yıldız ışığını Einstein halkasına büküşünü izle; hangi ışınların kaçıp hangilerinin düştüğünü gör.", bh_tag: "Einstein · Astronomi",
@@ -298,6 +303,7 @@ function apply() {
   document.title = I18N[lang].title;
   document.querySelector("#disc").href = "kesifler/?lang=" + lang;
   document.querySelector("#comm").href = "topluluk/?lang=" + lang;
+  document.querySelector("#vids").href = "videolar/?lang=" + lang;
 }
 // Keşifler şeridi: en yeni 3 haber başlığı (metin her zaman textContent ile)
 fetch("veri/kesifler.json?v=" + Math.floor(Date.now() / 600000)).then((r) => r.json()).then((d) => {
