@@ -39,6 +39,12 @@ async function presign(key: string, type: string) {
   const r = await aws.sign(new Request(u, { method: "PUT", headers: { "Content-Type": type } }), { aws: { signQuery: true } });
   return r.url;
 }
+// Gizli depo: izleme için kısa ömürlü imzalı okuma bağlantısı
+async function presignGet(key: string, secs = 86400) {
+  const u = new URL(objUrl(key)); u.searchParams.set("X-Amz-Expires", String(secs));
+  const r = await aws.sign(new Request(u, { method: "GET" }), { aws: { signQuery: true } });
+  return r.url;
+}
 async function head(key: string) {
   const r = await aws.fetch(objUrl(key), { method: "HEAD" });
   return r.ok ? Number(r.headers.get("content-length") || 0) : -1;
@@ -50,14 +56,38 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return fail("method", 405);
   if (!BUCKET || !REGION || !env("B2_KEY_ID") || !env("B2_APP_KEY")) return fail("nokey", 503);
 
+  let b: Record<string, unknown> = {};
+  try { b = await req.json(); } catch { /* boş */ }
+  const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
+
+  // İzleme bağlantıları: giriş gerekmez; gizlenmiş videolar yalnızca sahibine ve yöneticiye
+  if (b.a === "urls") {
+    const ids = (Array.isArray(b.ids) ? b.ids : []).map(Number).filter((n) => Number.isInteger(n) && n > 0).slice(0, 100);
+    if (!ids.length) return json({ urls: {} });
+    let viewer = "", admin = false;
+    const authz = req.headers.get("Authorization") || "";
+    if (authz.split(".").length === 3) {
+      const ud = createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), { global: { headers: { Authorization: authz } } });
+      const { data: uu } = await ud.auth.getUser();
+      if (uu?.user) { viewer = uu.user.id; const { data: ad } = await db.from("admins").select("user_id").eq("user_id", viewer).maybeSingle(); admin = !!ad; }
+    }
+    const { data: rows } = await db.from("videos").select("id,user_id,hidden,video_key,thumb_key").in("id", ids);
+    const full = new Set((Array.isArray(b.full) ? b.full : []).map(Number));
+    const out: Record<string, { v?: string; t?: string }> = {};
+    for (const r of rows || []) {
+      if (r.hidden && r.user_id !== viewer && !admin) continue;
+      const o: { v?: string; t?: string } = {};
+      if (r.thumb_key) o.t = await presignGet(r.thumb_key);
+      if (full.has(r.id)) o.v = await presignGet(r.video_key);
+      out[r.id] = o;
+    }
+    return json({ urls: out }, 200);
+  }
+
   const userDb = createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), { global: { headers: { Authorization: req.headers.get("Authorization") || "" } } });
   const { data: u } = await userDb.auth.getUser();
   if (!u?.user) return fail("login", 401);
   const uid = u.user.id;
-  const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
-  let b: Record<string, unknown> = {};
-  try { b = await req.json(); } catch { /* boş */ }
-
   const [{ data: prof }, { data: ban }, { data: adm }] = await Promise.all([
     db.from("profiles").select("id").eq("id", uid).maybeSingle(),
     db.from("bans").select("user_id").eq("user_id", uid).maybeSingle(),
@@ -81,7 +111,9 @@ Deno.serve(async (req) => {
     const ub = await fetch(`${api.apiUrl}/b2api/v3/b2_update_bucket`, { method: "POST", headers: { Authorization: a.authorizationToken },
       body: JSON.stringify({ accountId, bucketId: bucket.bucketId, corsRules: [{
         corsRuleName: "siteYukleme", allowedOrigins: [SITE, "http://localhost:8080"],
-        allowedOperations: ["s3_put", "s3_get", "s3_head"], allowedHeaders: ["*"], exposeHeaders: ["ETag"], maxAgeSeconds: 3600 }] }) });
+        allowedOperations: ["s3_put", "s3_get", "s3_head"], allowedHeaders: ["*"], exposeHeaders: ["ETag"], maxAgeSeconds: 3600 }],
+      // Silinen dosyaların eski sürümleri 1 gün sonra gerçekten silinsin (yer kaplamasın)
+      lifecycleRules: [{ fileNamePrefix: "", daysFromHidingToDeleting: 1, daysFromUploadingToHiding: null }] }) });
     const uj = await ub.json();
     if (!ub.ok) return fail("cors: " + (uj.message || ub.status), 502);
     return json({ ok: true, bucketType: bucket.bucketType });

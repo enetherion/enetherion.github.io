@@ -192,6 +192,18 @@ function avNode(pr, tag = "div") {
   else n.textContent = (pr && pr.avatar) || "🔭";
   return n;
 }
+// Gizli depo: kapak ve video bağlantıları sunucuda imzalanır (1 gün geçerli)
+const SIGNED = {};
+async function signUrls(ids, full = []) {
+  const need = ids.filter((id) => !(id in SIGNED) || full.some((f) => f === id && !SIGNED[id].v));
+  if (need.length) {
+    const r = await fn({ a: "urls", ids: need, full });
+    for (const [k, v] of Object.entries(r.urls || {})) SIGNED[k] = { ...(SIGNED[k] || {}), ...v };
+    for (const id of need) if (!SIGNED[id]) SIGNED[id] = {};
+  }
+}
+const thumbOf = (v) => (SIGNED[v.id] || {}).t || null;
+const SIGN_RE = /^https:\/\/[a-z0-9.-]+\.backblazeb2\.com\/[^\s"'<>]+$/;
 const link = (q) => "?" + new URLSearchParams({ ...q, lang }).toString();
 function go(q) { history.pushState(null, "", link(q)); route(); scrollTo(0, 0); }
 window.addEventListener("popstate", route);
@@ -228,7 +240,8 @@ function header() {
 function card(v, opts = {}) {
   const a = el("a", "card"); a.href = link({ v: v.id }); a.onclick = (e) => { e.preventDefault(); go({ v: v.id }); };
   const th = el("div", "thumb");
-  if (v.thumb_url && B2URL.test(v.thumb_url)) { const im = el("img"); im.loading = "lazy"; im.alt = ""; im.src = v.thumb_url; th.append(im); }
+  const tu = thumbOf(v);
+  if (tu && SIGN_RE.test(tu)) { const im = el("img"); im.loading = "lazy"; im.alt = ""; im.src = tu; th.append(im); }
   else th.append(el("div", "ph", "🎬"));
   th.append(el("span", "dur", fmtDur(v.duration)));
   if (v.sci_status === "approved" && opts.badge) th.append(el("span", "sci", "🔬"));
@@ -240,7 +253,8 @@ function card(v, opts = {}) {
   if (!opts.noAv) m.append(avNode(pr)); m.append(w);
   a.append(th, m); return a;
 }
-function listInto(M, vids, emptyText) {
+async function listInto(M, vids, emptyText) {
+  await signUrls(vids.map((v) => v.id));
   const vert = vids.filter((v) => v.h > v.w), horiz = vids.filter((v) => v.h <= v.w);
   if (!vids.length) { M.append(el("div", "empty", emptyText)); return; }
   if (vert.length) { M.append(el("h2", null, t("vertical"))); const s = el("div", "shelf"); for (const v of vert) s.append(card(v, { noAv: true })); M.append(s); }
@@ -259,7 +273,7 @@ async function renderHome(sec, q) {
   if (q) qq = qq.ilike("title", "%" + q.replace(/[%_\\]/g, (c) => "\\" + c) + "%");
   const { data, error } = await qq;
   if (error) { M.append(el("div", "empty", t("error"))); return; }
-  listInto(M, data, q ? t("nores") : t("none"));
+  await listInto(M, data, q ? t("nores") : t("none"));
 }
 
 async function renderChannel(username) {
@@ -271,17 +285,20 @@ async function renderChannel(username) {
   const pl = el("a", "muted small", "@" + pr.username + " · " + t("community") + " →"); pl.href = "../topluluk/?u=" + encodeURIComponent(pr.username) + "&lang=" + lang;
   w.append(nm, pl); h.append(a, w); M.append(h);
   const { data } = await sb.from("videos").select(VSEL).eq("user_id", pr.id).order("created_at", { ascending: false }).limit(100);
-  listInto(M, (data || []).filter((v) => !v.hidden || v.user_id === me?.id), t("none"));
+  await listInto(M, (data || []).filter((v) => !v.hidden || v.user_id === me?.id), t("none"));
 }
 
 async function renderWatch(id) {
   const M = $("#main"); M.replaceChildren();
   const { data: v } = await sb.from("videos").select(VSEL).eq("id", id).maybeSingle();
-  if (!v || !B2URL.test(v.video_url)) { M.append(el("div", "empty", t("notfound"))); return; }
+  if (!v) { M.append(el("div", "empty", t("notfound"))); return; }
+  await signUrls([v.id], [v.id]);
+  const sv = SIGNED[v.id] || {};
+  if (!sv.v || !SIGN_RE.test(sv.v)) { M.append(el("div", "empty", t("notfound"))); return; }
   document.title = v.title + " · " + t("title");
   const wrap = el("div", "watch"), left = el("div"), side = el("div", "side");
   const pl = el("div", "player" + (v.h > v.w ? " tall" : "")); const vid = el("video");
-  vid.controls = true; vid.playsInline = true; vid.preload = "metadata"; vid.src = v.video_url; if (v.thumb_url && B2URL.test(v.thumb_url)) vid.poster = v.thumb_url;
+  vid.controls = true; vid.playsInline = true; vid.preload = "metadata"; vid.src = sv.v; if (sv.t && SIGN_RE.test(sv.t)) vid.poster = sv.t;
   vid.style.aspectRatio = `${v.w} / ${v.h}`; pl.append(vid); left.append(pl);
   if (v.hidden) left.append(el("p", "err", t("hidden")));
   left.append(el("h1", "vt", v.title));
@@ -358,7 +375,7 @@ async function renderWatch(id) {
   side.append(el("h2", null, t("up_next")));
   let nq = sb.from("videos").select(VSEL).eq("hidden", false).neq("id", v.id).order("created_at", { ascending: false }).limit(15);
   nq = v.sci_status === "approved" ? nq.eq("sci_status", "approved") : nq.neq("sci_status", "approved");
-  const { data: nx } = await nq; for (const n of nx || []) side.append(card(n, { noAv: true }));
+  const { data: nx } = await nq; await signUrls((nx || []).map((n) => n.id)); for (const n of nx || []) side.append(card(n, { noAv: true }));
   // İzlenme: aynı tarayıcıdan 6 saatte bir sayılır
   const seen = JSON.parse(localStorage.getItem("vseen") || "{}"); const now = Date.now();
   if (!seen[v.id] || now - seen[v.id] > 6 * 3600e3) {
@@ -448,7 +465,8 @@ async function renderAdmin() {
   M.append(el("h1", null, t("admin")));
   const { data, error } = await sb.rpc("admin_video_queue");
   if (error) { M.append(el("div", "empty", t("error"))); return; }
-  const mini = (vid, title, thumb) => { const a = el("a", "thumb"); a.href = link({ v: vid }); if (thumb && B2URL.test(thumb)) { const im = el("img"); im.src = thumb; a.append(im); } else a.append(el("div", "ph", "🎬")); const w = el("div", "grow"); const tl = el("a", null, title); tl.href = link({ v: vid }); w.append(tl); return [a, w]; };
+  await signUrls([...data.pending.map((p) => p.id), ...data.reports.map((r) => r.video_id)]);
+  const mini = (vid, title) => { const thumb = (SIGNED[vid] || {}).t; const a = el("a", "thumb"); a.href = link({ v: vid }); if (thumb && SIGN_RE.test(thumb)) { const im = el("img"); im.src = thumb; a.append(im); } else a.append(el("div", "ph", "🎬")); const w = el("div", "grow"); const tl = el("a", null, title); tl.href = link({ v: vid }); w.append(tl); return [a, w]; };
   const act = async (p) => { const { error: e } = await p; toast(e ? t("error") : t("a_done")); renderAdmin(); };
   M.append(el("h2", null, t("a_pending")));
   if (!data.pending.length) M.append(el("p", "muted", t("a_none")));
