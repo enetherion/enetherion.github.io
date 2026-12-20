@@ -305,8 +305,11 @@ function allItems() { return [...deduped(), ...classicItems()]; }
 function diversify(items) {
   const rest = [...items], out = [];
   while (rest.length) {
-    const recent = out.slice(-3).map((o) => o.kaynak);
-    let k = rest.findIndex((o, i) => i < 10 && !recent.includes(o.kaynak));
+    // kaynak "ailesi": bütün OpenAlex bölgeleri bir aile, bütün arXiv kategorileri bir aile
+    const fam = (o) => (o.kaynak.startsWith("oa-") ? "oa" : o.kaynak.startsWith("arxiv") ? "arxiv" : o.kaynak);
+    const recent = out.slice(-3).map((o) => o.kaynak), lastFam = out.length ? fam(out[out.length - 1]) : null;
+    let k = rest.findIndex((o, i) => i < 12 && !recent.includes(o.kaynak) && fam(o) !== lastFam);
+    if (k < 0) k = rest.findIndex((o, i) => i < 12 && !recent.includes(o.kaynak));
     if (k < 0) k = 0;
     out.push(rest.splice(k, 1)[0]);
   }
