@@ -137,7 +137,7 @@ const I18N = {
     u_type: "Bu dosya türü desteklenmiyor (MP4, WebM ya da MOV).", u_bad: "Video okunamadı. Telefonun HEVC biçimi bazı tarayıcılarda açılmayabilir; MP4 (H.264) dene.",
     u_need: "Başlık yaz ve kutuyu işaretle.", u_daily: "Bugünlük yükleme sınırına (5 video) ulaştın.", u_full: "Video deposu doldu. Yönetici yer açana kadar yükleme yapılamıyor.",
     u_off: "Video yükleme henüz kurulmadı.", u_profile: "Önce Topluluk'ta profilini oluştur.", u_banned: "Hesabın engellendiği için yükleme yapamazsın.",
-    u_hevc: "Videon en fazla 1080p ve izlemeye uygun boyuta otomatik sıkıştırılır; iPhone (HEVC) videoları da her tarayıcıda açılan MP4'e çevrilir.", u_comp: "Sıkıştırılıyor…", u_will: "Yüklemeden önce sıkıştırılacak: {a} → yaklaşık {b} ({p})", u_asis: "Sıkıştırma gerekmiyor ({a}), olduğu gibi yüklenecek.", u_cfail: "Bu tarayıcı videoyu sıkıştıramadı. Chrome ya da Edge'in güncel sürümünü dene.", u_keep: "Sıkıştırma ve yükleme bitene kadar bu sayfayı kapatma.", u_probe: "Video inceleniyor…",
+    u_hevc: "Videon en fazla 1080p ve izlemeye uygun boyuta otomatik sıkıştırılır; iPhone (HEVC) videoları da her tarayıcıda açılan MP4'e çevrilir.", u_comp: "Sıkıştırılıyor…", u_will: "Yüklemeden önce sıkıştırılacak: {a} → yaklaşık {b} ({p})", u_asis: "Sıkıştırma gerekmiyor ({a}), olduğu gibi yüklenecek.", u_cfail: "Bu tarayıcı videoyu sıkıştıramadı. Chrome ya da Edge'in güncel sürümünü dene.", u_keep: "Sıkıştırma ve yükleme bitene kadar bu sayfayı kapatma.", u_probe: "Video inceleniyor…", u_net: "Yükleme sırasında bağlantı koptu. İnternetini kontrol edip tekrar dene.",
     del_q: "Bu video kalıcı olarak silinsin mi?", r_title: "Videoyu şikâyet et", r_note: "Ayrıntı (isteğe bağlı)", r_send: "Gönder", cancel: "Vazgeç", ok: "Tamam", reported: "Şikâyetin alındı. Teşekkürler!",
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret", r_sexual: "Cinsel içerik", r_violence: "Şiddet", r_misinfo: "Yanlış bilgi", r_child: "Çocuk istismarı", r_notscience: "Bilimsel değil", r_other: "Diğer",
     admin: "🛡 Video yönetimi", a_pending: "Bilim onayı bekleyenler", a_reports: "Video şikâyetleri", a_ok: "✔ Bilime al", a_no: "✖ Genel'de kalsın",
@@ -160,7 +160,7 @@ const I18N = {
     u_type: "Unsupported file type (use MP4, WebM or MOV).", u_bad: "Couldn't read the video. HEVC phone videos may not open in some browsers; try MP4 (H.264).",
     u_need: "Add a title and tick the box.", u_daily: "You reached today's upload limit (5 videos).", u_full: "Video storage is full. Uploads are paused until space is freed.",
     u_off: "Video uploads aren't set up yet.", u_profile: "Create your profile in Community first.", u_banned: "Your account is blocked from uploading.",
-    u_hevc: "Your video is compressed to at most 1080p and a streaming-friendly size; iPhone (HEVC) videos are converted to MP4 that plays everywhere.", u_comp: "Compressing…", u_will: "Will be compressed before upload: {a} → about {b} ({p})", u_asis: "No compression needed ({a}); uploading as is.", u_cfail: "This browser couldn't compress the video. Try a recent Chrome or Edge.", u_keep: "Keep this page open until compression and upload finish.", u_probe: "Checking the video…",
+    u_hevc: "Your video is compressed to at most 1080p and a streaming-friendly size; iPhone (HEVC) videos are converted to MP4 that plays everywhere.", u_comp: "Compressing…", u_will: "Will be compressed before upload: {a} → about {b} ({p})", u_asis: "No compression needed ({a}); uploading as is.", u_cfail: "This browser couldn't compress the video. Try a recent Chrome or Edge.", u_keep: "Keep this page open until compression and upload finish.", u_probe: "Checking the video…", u_net: "The connection dropped during upload. Check your internet and try again.",
     del_q: "Delete this video permanently?", r_title: "Report video", r_note: "Details (optional)", r_send: "Send", cancel: "Cancel", ok: "OK", reported: "Thanks, we got your report.",
     r_spam: "Spam or ads", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence", r_misinfo: "Misinformation", r_child: "Child abuse", r_notscience: "Not scientific", r_other: "Other",
     admin: "🛡 Video moderation", a_pending: "Waiting for science review", a_reports: "Video reports", a_ok: "✔ Add to Science", a_no: "✖ Keep in General",
@@ -389,15 +389,22 @@ async function fn(body) {
     headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + (s ? s.access_token : SUPABASE_ANON_KEY) }, body: JSON.stringify(body) });
   return r.json().catch(() => ({ error: "net" }));
 }
-function putFile(url, blob, type, onProg) {
+// Bağlantı koparsa 3 kez yeniden dener
+async function putFile(url, blob, type, onProg) {
+  for (let i = 0; ; i++) {
+    try { return await putOnce(url, blob, type, onProg); }
+    catch (e) { if (i >= 2 || /^put 4/.test(e.message)) throw e; await new Promise((r) => setTimeout(r, 2000 * (i + 1))); }
+  }
+}
+function putOnce(url, blob, type, onProg) {
   return new Promise((ok, bad) => {
     const x = new XMLHttpRequest(); x.open("PUT", url); x.setRequestHeader("Content-Type", type);
     x.upload.onprogress = (e) => e.lengthComputable && onProg && onProg(e.loaded / e.total);
     x.onload = () => (x.status >= 200 && x.status < 300 ? ok() : bad(new Error("put " + x.status)));
-    x.onerror = () => bad(new Error("net")); x.send(blob);
+    x.onerror = () => bad(new Error("net")); x.ontimeout = () => bad(new Error("net")); x.send(blob);
   });
 }
-const ERRS = { daily: "u_daily", full: "u_full", nokey: "u_off", profile: "u_profile", banned: "u_banned", size: "u_big", type: "u_type", meta: "u_bad", title: "u_need" };
+const ERRS = { net: "u_net", daily: "u_daily", full: "u_full", nokey: "u_off", profile: "u_profile", banned: "u_banned", size: "u_big", type: "u_type", meta: "u_bad", title: "u_need" };
 
 function renderUpload() {
   const M = $("#main"); M.replaceChildren();
