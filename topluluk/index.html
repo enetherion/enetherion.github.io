@@ -42,6 +42,11 @@
   .urow:last-child { border-bottom:0; }
   .urow .bio { font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tabs { display:flex; gap:6px; margin:14px 0 10px; flex-wrap:wrap; }
+  .startc:empty { display:none; }
+  .stbar { height:6px; background:var(--panel2); border-radius:4px; overflow:hidden; margin:10px 0; } .stbar span { display:block; height:100%; background:var(--accent); }
+  .stlist { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px; }
+  .stitem { display:flex; gap:8px; align-items:center; text-align:left; padding:8px 10px; border-radius:9px; }
+  .stitem.ok { opacity:.55; text-decoration:line-through; } .stitem.ok:disabled { cursor:default; }
   .gcard { display:flex; gap:12px; align-items:center; padding:12px; text-decoration:none; color:inherit; border-bottom:1px solid var(--border); }
   .gcard:last-child { border-bottom:0; } .gcard:hover { background:var(--panel2); }
   .gem { width:46px; height:46px; flex:none; border-radius:12px; background:var(--panel2); display:grid; place-items:center; font-size:26px; }
@@ -342,6 +347,9 @@ const I18N = {
     rq_access: "Access: what data do you hold about me?", rq_correct: "Correction", rq_delete: "Deletion", rq_object: "Objection to processing", rq_other: "Other / contact",
     rq_ph: "Write your request…", rq_note: "Don't include passwords or sensitive information. Your reply will appear on this page.", rq_send: "Send", rq_short2: "Please write a bit more.",
     rq_sent: "Request sent.", rq_mine: "My requests", rq_done: "answered", rq_open_s: "waiting", rq_admin: "Data requests", rq_answer: "Answer", rq_reanswer: "Edit answer",
+    st_t: "🚀 Getting started", st_hide: "Hide", st_done_all: "All done — welcome to the community! 🎉",
+    st_photo: "Add a profile photo", st_post: "Share your first post", st_follow: "Follow someone", st_group: "Join or start a group",
+    st_push: "Turn on notifications", st_sim: "Try a simulation and share it", st_tour: "❓ Site tour",
     t_explore: "🌍 Explore", t_following: "👥 Following", t_top: "🔥 Popular",
     compose_ph: "What did you discover? Share an experiment, a question or an idea…", post: "Post", attached: "Attached simulation", remove: "Remove",
     compose_hint: "Tip: open any simulation and press “Share to community” to attach your setup.",
@@ -444,6 +452,9 @@ const I18N = {
     rq_access: "Bilgi: hakkımda hangi veriler var?", rq_correct: "Düzeltme", rq_delete: "Silme", rq_object: "İşlemeye itiraz", rq_other: "Diğer / iletişim",
     rq_ph: "Talebini yaz…", rq_note: "Şifre ya da hassas bilgi yazma. Yanıtımız bu sayfada görünecek.", rq_send: "Gönder", rq_short2: "Biraz daha ayrıntı yaz.",
     rq_sent: "Talep gönderildi.", rq_mine: "Taleplerim", rq_done: "yanıtlandı", rq_open_s: "bekliyor", rq_admin: "Veri talepleri", rq_answer: "Yanıtla", rq_reanswer: "Yanıtı düzenle",
+    st_t: "🚀 Başlangıç", st_hide: "Gizle", st_done_all: "Hepsi tamam — topluluğa hoş geldin! 🎉",
+    st_photo: "Profil fotoğrafı ekle", st_post: "İlk gönderini paylaş", st_follow: "Birini takip et", st_group: "Bir gruba katıl ya da grup kur",
+    st_push: "Bildirimleri aç", st_sim: "Bir simülasyon dene ve paylaş", st_tour: "❓ Site tanıtımı",
     t_explore: "🌍 Keşfet", t_following: "👥 Takip", t_top: "🔥 Popüler",
     compose_ph: "Ne keşfettin? Bir deney, bir soru ya da bir fikir paylaş…", post: "Paylaş", attached: "Eklenen simülasyon", remove: "Kaldır",
     compose_hint: "İpucu: Herhangi bir simülasyonu aç ve “Toplulukta paylaş”a bas; kurduğun düzen buraya eklenir.",
@@ -1142,8 +1153,48 @@ function composer(groupId = null) {
 // =====================================================================
 const SEL = "id,user_id,body,sim,sim_url,image_path,media,like_count,comment_count,hidden,created_at,profiles!posts_user_id_fkey(username,display_name,avatar,photo)";
 let feedTab = "explore";
+// Yeni kullanıcı için başlangıç rehberi (tamamlananlar işaretlenir, gizlenebilir)
+function startCard() {
+  const c = el("div", "card startc");
+  if (!session || !me || localStorage.getItem("baslangic_gizle_" + me.id) === "1") return c;
+  (async () => {
+    const uid = me.id;
+    const [p, f, g, sp, sub] = await Promise.all([
+      sb.from("posts").select("id", { count: "exact", head: true }).eq("user_id", uid),
+      sb.from("follows").select("followee", { count: "exact", head: true }).eq("follower", uid),
+      sb.from("group_members").select("group_id", { count: "exact", head: true }).eq("user_id", uid),
+      sb.from("posts").select("id", { count: "exact", head: true }).eq("user_id", uid).not("sim", "is", null),
+      currentPushSub().catch(() => null),
+    ]);
+    const steps = [
+      ["📷", t("st_photo"), !!me.photo, () => openProfile(true)],
+      ["✍️", t("st_post"), (p.count || 0) > 0, () => { const ta = document.querySelector(".composer textarea"); if (ta) { ta.scrollIntoView({ block: "center" }); ta.focus(); } }],
+      ["➕", t("st_follow"), (f.count || 0) > 0, () => go({ ara: " " })],
+      ["👥", t("st_group"), (g.count || 0) > 0, () => go({ gruplar: 1 })],
+      ["🔔", t("st_push"), !!sub, () => go({ bildirim: 1 })],
+      ["🧪", t("st_sim"), (sp.count || 0) > 0, () => { location.href = "../?lang=" + lang; }],
+    ];
+    const done = steps.filter((x) => x[2]).length;
+    const top = el("div", "row"); top.style.justifyContent = "space-between";
+    top.append(el("b", null, `${t("st_t")} · ${done}/${steps.length}`));
+    const hide = el("button", "ghost small", t("st_hide")); hide.onclick = () => { localStorage.setItem("baslangic_gizle_" + uid, "1"); c.remove(); };
+    top.append(hide); c.append(top);
+    const bar = el("div", "stbar"); const fill = el("span"); fill.style.width = Math.round((done * 100) / steps.length) + "%"; bar.append(fill); c.append(bar);
+    if (done === steps.length) { c.append(el("p", "muted small", t("st_done_all"))); return; }
+    const list = el("div", "stlist");
+    for (const [ic, txt, ok, fn] of steps) {
+      const b = el("button", "stitem" + (ok ? " ok" : "")); b.type = "button";
+      b.append(el("span", null, ok ? "✅" : ic), el("span", null, txt)); if (!ok) b.onclick = fn; else b.disabled = true;
+      list.append(b);
+    }
+    const tour = el("button", "stitem"); tour.type = "button"; tour.append(el("span", null, ""), el("span", null, t("st_tour")));
+    tour.onclick = () => window.openTour && window.openTour();
+    list.append(tour); c.append(list);
+  })();
+  return c;
+}
 async function renderFeed() {
-  const M = $("#main"); M.replaceChildren(composer());
+  const M = $("#main"); M.replaceChildren(startCard(), composer());
   const tabs = el("div", "tabs");
   for (const k of ["explore", "following", "top"]) {
     const b = el("button", feedTab === k ? "on" : "", t("t_" + k));
@@ -2413,6 +2464,7 @@ else {
   });
 }
 </script>
+<script src="../sosyal/tanitim.js" data-auto="0"></script>
 <script src="../sosyal/cerez.js"></script>
 </body>
 </html>

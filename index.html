@@ -44,7 +44,7 @@
       <h1 data-i18n="title"></h1>
       <p class="sub" data-i18n="sub"></p>
     </div>
-    <button id="lang"></button>
+    <div style="display:flex;gap:8px"><button id="help" title="?">❓</button><button id="lang"></button></div>
   </header>
 
   <a class="disc" id="disc" href="kesifler/">
@@ -315,10 +315,12 @@ fetch("veri/kesifler.json?v=" + Math.floor(Date.now() / 600000)).then((r) => r.j
     sp.textContent = o.kaynak_ad; li.append(sp, document.createTextNode(o.baslik)); ul.appendChild(li);
   }
 }).catch(() => {});
+document.querySelector("#help").onclick = () => window.openTour && window.openTour();
 document.querySelector("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; apply(); };
 apply();
 </script>
 <div data-legal></div>
+<script src="sosyal/tanitim.js"></script>
 <script src="sosyal/cerez.js"></script>
 </body>
 </html>
