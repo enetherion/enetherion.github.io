@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-21T17:57:43Z",
+"guncellendi": "2026-12-21T20:58:47Z",
 "kaynak_durumu": {
-"nasa": 8,
+"nasa": 7,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -33,6 +33,30 @@
 "oa-namerica": 4
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel",
+"link": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+"tarih": "2026-12-21T20:28:21Z",
+"kredi": "NASA",
+"ozet": "LRO has virtually eliminated the need to fire its thrusters to perform a critical maneuver that previously accounted for most of the spacecraft’s fuel use.",
+"sim": "roket"
+},
+{
+"id": "nasa:https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "SpaceX Super Heavy Booster Heads to Launch Pad",
+"link": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+"tarih": "2026-12-21T19:56:24Z",
+"kredi": "NASA",
+"ozet": "SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The first Super Heavy booster to arrive in Florida is being moved to the pad for prelaunch testing ahead of the first Starship launch from Kennedy. SpaceX’s Starship will…",
+"sim": "roket"
+},
 {
 "id": "nasa:https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
 "kaynak": "nasa",
