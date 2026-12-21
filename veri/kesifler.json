@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-21T16:04:01Z",
+"guncellendi": "2026-12-21T17:57:43Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -33,6 +33,18 @@
 "oa-namerica": 4
 },
 "ogeler": [
+{
+"id": "nasa:https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+"link": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+"tarih": "2026-12-21T16:36:57Z",
+"kredi": "NASA",
+"ozet": "For 25 years, NASA’s 2001 Mars Odyssey orbiter mapped the ice, chemical makeup, and elements of the Red Planet’s surface, providing data that scientists still use today when looking for potential landing sites. Odyssey’s mission at Mars came to an end on Dec. 7, when the spacecraft’s propellant tanks indicated it was…",
+"sim": "roket"
+},
 {
 "id": "nasa:https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
 "kaynak": "nasa",
