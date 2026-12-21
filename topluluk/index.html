@@ -42,6 +42,23 @@
   .urow:last-child { border-bottom:0; }
   .urow .bio { font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tabs { display:flex; gap:6px; margin:14px 0 10px; flex-wrap:wrap; }
+  .gcard { display:flex; gap:12px; align-items:center; padding:12px; text-decoration:none; color:inherit; border-bottom:1px solid var(--border); }
+  .gcard:last-child { border-bottom:0; } .gcard:hover { background:var(--panel2); }
+  .gem { width:46px; height:46px; flex:none; border-radius:12px; background:var(--panel2); display:grid; place-items:center; font-size:26px; }
+  .gem.big { width:72px; height:72px; font-size:42px; border-radius:18px; }
+  .ghead { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .ghead h2 { margin:0; overflow-wrap:anywhere; }
+  .gdesc { white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0 0; color:#c7cdda; }
+  .lock { font-size:12px; font-weight:700; padding:1px 7px; border-radius:6px; background:rgba(255,211,107,.15); color:#ffd36b; }
+  .open { font-size:12px; font-weight:700; padding:1px 7px; border-radius:6px; background:rgba(95,211,154,.15); color:#5fd39a; }
+  .gform { display:flex; flex-direction:column; gap:10px; }
+  .gform .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .gform label.r { display:flex; gap:8px; align-items:flex-start; border:1px solid var(--border); border-radius:10px; padding:10px; cursor:pointer; }
+  .gform label.r input { width:auto; margin-top:3px; }
+  .gform label.r:has(input:checked) { border-color:var(--accent); }
+  .sname { font-size:12px; font-weight:700; color:var(--accent); margin-bottom:2px; }
+  .mrole { font-size:11px; font-weight:700; color:#ffd36b; margin-left:6px; }
+  @media (max-width:640px) { .gform .two { grid-template-columns:1fr; } }
   .card { background: var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; margin:10px 0; }
   .composer textarea { background: transparent; border:0; padding:4px 0; min-height:70px; }
   .row { display:flex; gap:10px; align-items:center; }
@@ -290,6 +307,21 @@ const I18N = {
     bio: "A short bio (optional)", age_ok: "I am 13 years old or older.", terms_ok: "I accept the {terms} and the {privacy}.",
     terms: "Terms of Use", privacy: "Privacy Policy", save: "Save",
     e_user: "Usernames are 3 to 20 letters, numbers or _.", e_taken: "That username is taken.", e_name: "Please enter your name.", e_checks: "Please confirm both boxes.",
+    g_tab: "👥 Groups", g_t: "Groups", g_mine: "My groups", g_discover: "Discover groups", g_create: "＋ Create a group", g_search: "Search groups…",
+    g_none: "No groups yet. Create the first one!", g_members: "members", g_open: "Open", g_private: "🔒 Private",
+    g_join: "Join", g_request: "Request to join", g_requested: "Request sent ✓", g_leave: "Leave group", g_leave_q: "Leave this group?",
+    g_feed: "📰 Feed", g_chat: "💬 Chat", g_videos: "🎬 Videos", g_people: "👥 Members", g_reqs: "📥 Requests", g_settings: "⚙️ Settings",
+    g_private_note: "This is a private group. Only members can see its posts, chat and videos.", g_join_first: "Join the group to post and chat.",
+    g_name: "Group name", g_slug: "Address (letters, numbers, -)", g_desc: "What is this group about? (optional)", g_emoji: "Icon (one emoji)",
+    g_open_d: "Anyone can see the content and join.", g_private_d: "Only members see the content. People join by request or invite link.",
+    g_rules: "Rules: be kind, keep it scientific, no personal information. You can create up to 5 groups (2 per day).",
+    g_make: "Create group", g_save: "Save changes", g_delete: "Delete group", g_delete_q: "Delete this group permanently? Posts and chat will be deleted too.",
+    g_invite: "🔗 Invite link", g_invite_renew: "Create new link (old one stops working)", g_invite_copied: "Invite link copied",
+    g_invite_t: "You've been invited to this group", g_invite_join: "Join with invite", g_mod: "Moderator", g_owner: "Founder",
+    g_make_mod: "Make moderator", g_unmake_mod: "Remove moderator", g_kick: "Remove", g_ban: "Remove and block", g_kick_q: "Remove this member?",
+    g_approve: "Approve", g_reject: "Reject", g_noreqs: "No pending requests.", g_back: "← Groups", g_open_videos: "Open group videos →",
+    g_videos_d: "Videos shared only in this group.", g_hide: "Hide group (admin)", g_show: "Unhide group (admin)", g_hidden: "This group is hidden by the moderators.",
+    g_chat_join: "Only members can read and write in the group chat.",
     t_explore: "🌍 Explore", t_following: "👥 Following", t_top: "🔥 Popular",
     compose_ph: "What did you discover? Share an experiment, a question or an idea…", post: "Post", attached: "Attached simulation", remove: "Remove",
     compose_hint: "Tip: open any simulation and press “Share to community” to attach your setup.",
@@ -358,6 +390,21 @@ const I18N = {
     bio: "Kısa bir tanıtım (isteğe bağlı)", age_ok: "13 yaşında ya da daha büyüğüm.", terms_ok: "{terms} ve {privacy} metnini kabul ediyorum.",
     terms: "Kullanım Şartları", privacy: "Gizlilik Politikası", save: "Kaydet",
     e_user: "Kullanıcı adı 3–20 harf, rakam ya da _ olmalı.", e_taken: "Bu kullanıcı adı alınmış.", e_name: "Lütfen adını yaz.", e_checks: "Lütfen iki kutuyu da onayla.",
+    g_tab: "👥 Gruplar", g_t: "Gruplar", g_mine: "Gruplarım", g_discover: "Grupları keşfet", g_create: "＋ Grup kur", g_search: "Gruplarda ara…",
+    g_none: "Henüz grup yok. İlkini sen kur!", g_members: "üye", g_open: "Açık", g_private: "🔒 Gizli",
+    g_join: "Katıl", g_request: "Katılma isteği gönder", g_requested: "İstek gönderildi ✓", g_leave: "Gruptan ayrıl", g_leave_q: "Bu gruptan ayrılmak istiyor musun?",
+    g_feed: "📰 Akış", g_chat: "💬 Sohbet", g_videos: "🎬 Videolar", g_people: "👥 Üyeler", g_reqs: "📥 İstekler", g_settings: "⚙️ Ayarlar",
+    g_private_note: "Bu gizli bir grup. Gönderilerini, sohbetini ve videolarını yalnızca üyeler görür.", g_join_first: "Paylaşmak ve sohbet etmek için gruba katıl.",
+    g_name: "Grup adı", g_slug: "Adres (harf, rakam, -)", g_desc: "Bu grup ne hakkında? (isteğe bağlı)", g_emoji: "Simge (bir emoji)",
+    g_open_d: "Herkes içeriği görür ve katılabilir.", g_private_d: "İçeriği yalnızca üyeler görür. İstekle ya da davet bağlantısıyla katılınır.",
+    g_rules: "Kurallar: nazik ol, bilimsel kal, kişisel bilgi paylaşma. En fazla 5 grup kurabilirsin (günde 2).",
+    g_make: "Grubu kur", g_save: "Değişiklikleri kaydet", g_delete: "Grubu sil", g_delete_q: "Bu grup kalıcı olarak silinsin mi? Gönderileri ve sohbeti de silinir.",
+    g_invite: "🔗 Davet bağlantısı", g_invite_renew: "Yeni bağlantı oluştur (eskisi çalışmaz)", g_invite_copied: "Davet bağlantısı kopyalandı",
+    g_invite_t: "Bu gruba davet edildin", g_invite_join: "Davetle katıl", g_mod: "Yardımcı yönetici", g_owner: "Kurucu",
+    g_make_mod: "Yardımcı yönetici yap", g_unmake_mod: "Yöneticilikten al", g_kick: "Çıkar", g_ban: "Çıkar ve engelle", g_kick_q: "Bu üye çıkarılsın mı?",
+    g_approve: "Onayla", g_reject: "Reddet", g_noreqs: "Bekleyen istek yok.", g_back: "← Gruplar", g_open_videos: "Grup videolarını aç →",
+    g_videos_d: "Yalnızca bu grupta paylaşılan videolar.", g_hide: "Grubu gizle (yönetici)", g_show: "Grubu göster (yönetici)", g_hidden: "Bu grup yönetim tarafından gizlendi.",
+    g_chat_join: "Grup sohbetini yalnızca üyeler okuyup yazabilir.",
     t_explore: "🌍 Keşfet", t_following: "👥 Takip", t_top: "🔥 Popüler",
     compose_ph: "Ne keşfettin? Bir deney, bir soru ya da bir fikir paylaş…", post: "Paylaş", attached: "Eklenen simülasyon", remove: "Kaldır",
     compose_hint: "İpucu: Herhangi bir simülasyonu aç ve “Toplulukta paylaş”a bas; kurduğun düzen buraya eklenir.",
@@ -519,7 +566,7 @@ async function refreshUnread() {
   if (!session) { unread = 0; return paintBell(); }
   const [{ count }, dmr] = await Promise.all([
     sb.from("notifications").select("id", { count: "exact", head: true }).eq("read", false).neq("kind", "message"),
-    sb.from("messages").select("id", { count: "exact", head: true }).is("read_at", null).neq("sender", session.user.id),
+    sb.from("messages").select("id,conversations!inner(group_id)", { count: "exact", head: true }).is("read_at", null).neq("sender", session.user.id).is("conversations.group_id", null),
   ]);
   unread = count || 0; dmUnread = dmr.count || 0; paintBell();
 }
@@ -540,6 +587,7 @@ function watchNotifs() {
     })
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, (ev) => {
       if (chatHook && chatHook(ev.new)) return refreshUnread();
+      if (groupConvs.has(ev.new.conv_id)) return;
       refreshUnread();
       if (ev.new.sender !== session.user.id) { const q = new URLSearchParams(location.search); if (!q.get("mesajlar")) toast("✉️ " + t("dm_new")); else route(); }
     })
@@ -793,7 +841,7 @@ function renderMedia(p) {
   for (const m of items) { const im = el("img"); im.src = mediaUrl(m.path); im.loading = "lazy"; im.alt = ""; im.onclick = () => openLightbox(im.src); g.append(im); }
   return g;
 }
-function postCard(p, { detail = false } = {}) {
+function postCard(p, { detail = false, gmod = false } = {}) {
   const c = el("article", "card");
   const prof = p.profiles || {};
   const head = el("div", "row");
@@ -817,6 +865,11 @@ function postCard(p, { detail = false } = {}) {
         pop.append(d);
       } else {
         const r = el("button", null, t("report")); r.onclick = () => openReport({ post_id: p.id }); pop.append(r);
+        if (gmod && !isAdmin()) {
+          const d = el("button", "adm", t("delete"));
+          d.onclick = async () => { if (!await ask(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); c.remove(); };
+          pop.append(d);
+        }
       }
       if (isAdmin() && p.user_id !== session.user.id) {
         const mk = (txt, fn) => { const b = el("button", "adm", txt); b.onclick = fn; pop.append(b); };
@@ -917,7 +970,7 @@ async function prepVideo(file) {
 // =====================================================================
 // GÖNDERİ YAZMA (simülasyondan gelen ek ile)
 // =====================================================================
-function composer() {
+function composer(groupId = null) {
   const c = el("div", "card composer");
   if (!session || !me) {
     const r = el("div", "row"); r.append(el("div", "grow muted", t("login_to")));
@@ -1022,6 +1075,7 @@ function composer() {
         }
       }
       const row = { user_id: uid, body: ta.value.trim() };
+      if (groupId) row.group_id = groupId;
       if (att && SIMS.includes(att.sim)) { row.sim = att.sim; if (/^\/[a-z-]+\/(\?[^<>"'\s]*)?$/.test(att.url || "")) row.sim_url = att.url; }
       if (image_path) row.image_path = image_path;
       if (media.length) row.media = media;
@@ -1055,6 +1109,7 @@ async function renderFeed() {
     b.onclick = () => { feedTab = k; renderFeed(); };
     tabs.append(b);
   }
+  { const gb = el("button", null, t("g_tab")); gb.onclick = () => go({ gruplar: 1 }); tabs.append(gb); }
   M.append(searchBox(""), tabs);
   const list = el("div"); M.append(list);
   const more = el("button", "more", t("more")); more.hidden = true; M.append(more);
@@ -1067,7 +1122,7 @@ async function renderFeed() {
     if (!followIds.length) { list.append(el("div", "empty", t("nothing_follow"))); return; }
   }
   async function page() {
-    let q = sb.from("posts").select(SEL).limit(20);
+    let q = sb.from("posts").select(SEL).is("group_id", null).limit(20);
     if (feedTab === "top") q = q.gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString()).order("like_count", { ascending: false }).order("created_at", { ascending: false });
     else q = q.order("created_at", { ascending: false });
     if (followIds) q = q.in("user_id", followIds);
@@ -1166,7 +1221,7 @@ async function renderProfile(username) {
   const [fr, fg, pc] = await Promise.all([
     sb.from("follows").select("*", { count: "exact", head: true }).eq("followee", pr.id),
     sb.from("follows").select("*", { count: "exact", head: true }).eq("follower", pr.id),
-    sb.from("posts").select("*", { count: "exact", head: true }).eq("user_id", pr.id),
+    sb.from("posts").select("*", { count: "exact", head: true }).eq("user_id", pr.id).is("group_id", null),
   ]);
   const card = el("div", "card pcard"); const cover = el("div", "cover");
   if (pr.banner && APATH.test(pr.banner)) cover.style.backgroundImage = `url("${avatarUrl(pr.banner)}")`;
@@ -1232,7 +1287,7 @@ async function renderProfile(username) {
     c.append(ar);
   }
   M.append(card);
-  const { data: posts } = await sb.from("posts").select(SEL).eq("user_id", pr.id).order("created_at", { ascending: false }).limit(40);
+  const { data: posts } = await sb.from("posts").select(SEL).eq("user_id", pr.id).is("group_id", null).order("created_at", { ascending: false }).limit(40);
   await loadLikes(posts || []);
   if (!posts || !posts.length) M.append(el("div", "empty", t("nothing")));
   for (const p of posts || []) M.append(postCard(p));
@@ -1399,7 +1454,7 @@ async function renderInbox() {
   if (!session || !me) { M.append(el("div", "empty", t("login_to"))); return; }
   const [{ data: convs, error }, { data: unr }] = await Promise.all([
     sb.from("conversations").select(`id,a,b,last_at,last_body,last_sender,pa:profiles!conversations_a_fkey(${PSEL}),pb:profiles!conversations_b_fkey(${PSEL})`)
-      .neq("last_body", "").order("last_at", { ascending: false }).limit(60),
+      .is("group_id", null).neq("last_body", "").order("last_at", { ascending: false }).limit(60),
     sb.from("messages").select("conv_id").is("read_at", null).neq("sender", me.id).limit(1000),
   ]);
   if (error) { M.append(el("div", "empty", t("error"))); return; }
@@ -1435,21 +1490,32 @@ function dmPaths(m) {
   if (m.kind === "gif") out.push(d.path);
   return out.filter((p) => typeof p === "string" && /^[0-9]+\//.test(p));
 }
-async function renderChat(username) {
+async function renderChat(username, grp = null) {
   const M = $("#main"); M.replaceChildren();
-  if (!session || !me) { M.append(backTo({ mesajlar: 1 }, "← " + t("dm")), el("div", "empty", t("login_to"))); return; }
-  const { data: o } = await sb.from("profiles").select(PSEL).eq("username", username).maybeSingle();
-  if (!o || o.id === me.id) { M.append(backTo({ mesajlar: 1 }, "← " + t("dm")), el("div", "empty", t("not_found"))); return; }
+  const backQ = grp ? { g: grp.slug } : { mesajlar: 1 };
+  if (!session || !me) { M.append(backTo(backQ, "← " + (grp ? grp.name : t("dm"))), el("div", "empty", t("login_to"))); return; }
+  let o = null;
+  if (!grp) {
+    ({ data: o } = await sb.from("profiles").select(PSEL).eq("username", username).maybeSingle());
+    if (!o || o.id === me.id) { M.append(backTo({ mesajlar: 1 }, "← " + t("dm")), el("div", "empty", t("not_found"))); return; }
+  }
   document.body.classList.add("chatopen");
   const wrap = el("div", "chatfull");
   // Üst çubuk
   const head = el("div", "chead");
-  const bk = el("button", "ghost", "←"); bk.title = t("dm"); bk.onclick = () => go({ mesajlar: 1 });
-  const who = el("a", "grow"); who.href = link({ u: o.username }); who.style.cssText = "text-decoration:none;color:inherit;min-width:0";
-  who.onclick = (e) => { e.preventDefault(); go({ u: o.username }); };
-  const nm = el("div", "name", o.display_name); const bd = badge(o.id); if (bd) nm.append(bd);
-  who.append(nm, el("div", "handle", "@" + o.username));
-  head.append(bk, avNode(o), who); wrap.append(head);
+  const bk = el("button", "ghost", "←"); bk.title = grp ? grp.name : t("dm"); bk.onclick = () => go(backQ);
+  const who = el("a", "grow"); who.style.cssText = "text-decoration:none;color:inherit;min-width:0";
+  if (grp) {
+    who.href = link({ g: grp.slug }); who.onclick = (e) => { e.preventDefault(); go({ g: grp.slug }); };
+    who.append(el("div", "name", grp.name), el("div", "handle", `${grp.member_count} ${t("g_members")}`));
+    head.append(bk, el("div", "gem", grp.emoji), who);
+  } else {
+    who.href = link({ u: o.username }); who.onclick = (e) => { e.preventDefault(); go({ u: o.username }); };
+    const nm = el("div", "name", o.display_name); const bd = badge(o.id); if (bd) nm.append(bd);
+    who.append(nm, el("div", "handle", "@" + o.username));
+    head.append(bk, avNode(o), who);
+  }
+  wrap.append(head);
   const list = el("div", "chat");
   const safety = el("p", "muted small dmsafe", t("dm_safety")); list.append(safety);
   wrap.append(list);
@@ -1464,11 +1530,24 @@ async function renderChat(username) {
   const fileIn = el("input"); fileIn.type = "file"; fileIn.hidden = true;
   wrap.append(tray, errp, bar, fileIn); M.append(wrap);
 
-  const lo = me.id < o.id ? me.id : o.id, hi = me.id < o.id ? o.id : me.id;
-  const { data: conv } = await sb.from("conversations").select("id").eq("a", lo).eq("b", hi).maybeSingle();
-  let cid = conv ? conv.id : null;
-  const { data: allowed } = await sb.rpc("can_message", { target: o.id });
-  if (!allowed) { bar.hidden = true; errp.textContent = t("dm_cant"); errp.hidden = false; }
+  let cid = null, allowed = false;
+  const gmod = grp ? ["owner", "mod"].includes(grp.role) || isAdmin() : false;
+  const people = new Map(); // grup: gönderen profilleri
+  if (grp) {
+    const { data: gc } = await sb.rpc("group_conv", { gid: grp.id });
+    cid = gc || null; allowed = !!grp.role && !!cid;
+    if (!allowed) { bar.hidden = true; errp.textContent = t("g_chat_join"); errp.hidden = false; }
+  } else {
+    const lo = me.id < o.id ? me.id : o.id, hi = me.id < o.id ? o.id : me.id;
+    const { data: conv } = await sb.from("conversations").select("id").eq("a", lo).eq("b", hi).maybeSingle();
+    cid = conv ? conv.id : null;
+    ({ data: allowed } = await sb.rpc("can_message", { target: o.id }));
+    if (!allowed) { bar.hidden = true; errp.textContent = t("dm_cant"); errp.hidden = false; }
+  }
+  async function person(uid) {
+    if (!people.has(uid)) people.set(uid, sb.from("profiles").select(PSEL).eq("id", uid).maybeSingle().then((r) => r.data));
+    return people.get(uid);
+  }
 
   const votes = new Map(); // message_id -> Map(user_id -> opt)
   const polls = new Map(); // message_id -> yeniden çizme işlevi
@@ -1544,13 +1623,18 @@ async function renderChat(username) {
     const mine = m.sender === me.id;
     const b = el("div", "bub " + (mine ? "me" : "them") + (m.hidden ? " gone" : "") + (m.kind === "sticker" ? " bare" : "") + (m.kind !== "text" ? " att" : ""));
     b.dataset.id = m.id;
+    if (grp && !mine) {
+      const sn = el("a", "sname", "…"); b.append(sn);
+      person(m.sender).then((pr) => { if (!pr) return; sn.textContent = pr.display_name; sn.href = link({ u: pr.username });
+        sn.onclick = (e) => { e.preventDefault(); go({ u: pr.username }); }; const bd = badge(pr.id); if (bd) sn.append(bd); });
+    }
     if (m.hidden && !mine) b.append(el("div", "txt", t("dm_reported_note")));
     else b.append(content(m, mine));
-    b.append(el("span", "tm", fmtT(m.created_at) + (mine && m.read_at ? " ✓✓" : "")));
-    if (!m.hidden || mine) {
-      const x = el("button", "mx", "⋯"); x.type = "button"; x.title = mine ? t("dm_delete") : t("dm_report");
+    b.append(el("span", "tm", fmtT(m.created_at) + (!grp && mine && m.read_at ? " ✓✓" : "")));
+    if (!m.hidden || mine || gmod) {
+      const x = el("button", "mx", "⋯"); x.type = "button"; x.title = mine || gmod ? t("dm_delete") : t("dm_report");
       x.onclick = async () => {
-        if (mine) {
+        if (mine || gmod) {
           if (!await ask(t("dm_delete") + "?")) return;
           const { error } = await sb.from("messages").delete().eq("id", m.id);
           if (error) return toast(t("error"));
@@ -1563,7 +1647,7 @@ async function renderChat(username) {
     list.append(b);
   }
   async function markRead() {
-    if (!cid) return;
+    if (!cid || grp) return;
     await sb.from("messages").update({ read_at: new Date().toISOString() }).eq("conv_id", cid).eq("sender", o.id).is("read_at", null);
     await sb.from("notifications").update({ read: true }).eq("kind", "message").eq("actor_id", o.id).eq("read", false);
     refreshUnread();
@@ -1599,6 +1683,7 @@ async function renderChat(username) {
 
   async function ensureConv() {
     if (cid) return cid;
+    if (grp) throw Object.assign(new Error(t("g_chat_join")), { local: true });
     const { data, error } = await sb.rpc("start_conversation", { target: o.id }); if (error) throw error;
     cid = data; return cid;
   }
@@ -1801,6 +1886,273 @@ async function renderSearch(raw) {
   run();
 }
 
+// =====================================================================
+// GRUPLAR
+// =====================================================================
+let groupConvs = new Set();
+async function loadGroupConvs() {
+  groupConvs = new Set();
+  if (!session) return;
+  const { data } = await sb.from("conversations").select("id").not("group_id", "is", null).limit(1000);
+  for (const r of data || []) groupConvs.add(r.id);
+}
+const GSEL = "id,slug,name,description,emoji,privacy,owner,member_count,hidden,created_at";
+async function loadGroup(slug) {
+  const { data: g } = await sb.from("groups").select(GSEL).eq("slug", String(slug).toLowerCase()).maybeSingle();
+  if (!g) return null;
+  g.role = null; g.requested = false;
+  if (session) {
+    const [{ data: m }, { data: r }] = await Promise.all([
+      sb.from("group_members").select("role").eq("group_id", g.id).eq("user_id", session.user.id).maybeSingle(),
+      sb.from("group_requests").select("user_id").eq("group_id", g.id).eq("user_id", session.user.id).maybeSingle(),
+    ]);
+    g.role = m ? m.role : null; g.requested = !!r;
+  }
+  return g;
+}
+function slugify(s) {
+  const map = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" };
+  return s.toLowerCase().replace(/[çğıöşüâîû]/g, (c) => map[c]).normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+}
+function groupRow(g, extra) {
+  const a = el("a", "gcard"); a.href = link({ g: g.slug }); a.onclick = (e) => { e.preventDefault(); go({ g: g.slug }); };
+  const w = el("div", "grow"); w.style.minWidth = "0";
+  const top = el("div", "row"); top.append(el("b", null, g.name), el("span", g.privacy === "private" ? "lock" : "open", g.privacy === "private" ? t("g_private") : t("g_open")));
+  if (extra) top.append(el("span", "mrole", extra));
+  w.append(top, el("div", "muted small", `${g.member_count} ${t("g_members")}` + (g.description ? " · " + g.description.slice(0, 90) : "")));
+  a.append(el("div", "gem", g.emoji), w); return a;
+}
+function groupForm(g, onDone) {
+  const f = el("div", "card gform");
+  f.append(el("h3", null, g ? t("g_settings") : t("g_create").replace("＋ ", "")));
+  const two = el("div", "two");
+  const name = el("input"); name.maxLength = 60; name.placeholder = t("g_name"); name.value = g ? g.name : "";
+  const emoji = el("input"); emoji.maxLength = 8; emoji.placeholder = t("g_emoji"); emoji.value = g ? g.emoji : "🔭";
+  two.append(name, emoji); f.append(two);
+  let slug = null;
+  if (!g) {
+    slug = el("input"); slug.maxLength = 30; slug.placeholder = t("g_slug");
+    let touched = false; slug.oninput = () => { touched = true; slug.value = slug.value.toLowerCase().replace(/[^a-z0-9-]/g, ""); };
+    name.addEventListener("input", () => { if (!touched) slug.value = slugify(name.value); });
+    f.append(slug);
+  }
+  const desc = el("textarea"); desc.maxLength = 500; desc.placeholder = t("g_desc"); desc.value = g ? g.description : ""; f.append(desc);
+  const rad = (val, h, d) => { const l = el("label", "r"); const r = el("input"); r.type = "radio"; r.name = "gpriv"; r.value = val; r.checked = (g ? g.privacy : "open") === val;
+    const w = el("div"); w.append(el("b", null, h), el("div", "muted small", d)); l.append(r, w); return l; };
+  const pr = el("div", "two"); pr.append(rad("open", t("g_open"), t("g_open_d")), rad("private", t("g_private"), t("g_private_d"))); f.append(pr);
+  if (!g) f.append(el("p", "muted small", t("g_rules")));
+  const err = el("p", "err"); err.hidden = true;
+  const b = el("button", "primary", g ? t("g_save") : t("g_make"));
+  b.onclick = async () => {
+    err.hidden = true; b.disabled = true;
+    const privacy = f.querySelector("input[name=gpriv]:checked").value;
+    const res = g ? await sb.rpc("group_update", { gid: g.id, p_name: name.value.trim(), p_desc: desc.value.trim(), p_emoji: emoji.value.trim(), p_privacy: privacy })
+                  : await sb.rpc("group_create", { p_name: name.value.trim(), p_slug: slug.value.trim(), p_desc: desc.value.trim(), p_emoji: emoji.value.trim(), p_privacy: privacy });
+    b.disabled = false;
+    if (res.error) {
+      const m = res.error.message || "";
+      err.textContent = res.error.code === "P0001" ? m : /slug|groups_slug/.test(m) ? t("g_slug") : /name/.test(m) ? t("g_name") : t("error");
+      err.hidden = false; return;
+    }
+    await loadGroupConvs();
+    onDone(g ? g.slug : slug.value.trim());
+  };
+  f.append(err, b); return f;
+}
+async function renderGroups() {
+  const M = $("#main"); M.replaceChildren(backTo({}, t("back_feed")));
+  const top = el("div", "row"); top.style.justifyContent = "space-between";
+  top.append(el("h2", null, "👥 " + t("g_t")));
+  const cb = el("button", "primary", t("g_create")); top.append(cb); M.append(top);
+  const formBox = el("div"); M.append(formBox);
+  cb.onclick = () => { if (!session || !me) return needLogin(); formBox.replaceChildren(groupForm(null, (slug) => go({ g: slug }))); };
+  if (session && me) {
+    const { data: mine } = await sb.from("group_members").select(`role,groups!inner(${GSEL})`).eq("user_id", me.id).limit(100);
+    if (mine && mine.length) {
+      M.append(el("h3", null, t("g_mine")));
+      const box = el("div", "card"); box.style.padding = "0";
+      for (const r of mine) box.append(groupRow(r.groups, r.role === "owner" ? t("g_owner") : r.role === "mod" ? t("g_mod") : ""));
+      M.append(box);
+    }
+  }
+  M.append(el("h3", null, t("g_discover")));
+  const s = el("input"); s.type = "search"; s.placeholder = t("g_search"); s.maxLength = 40; M.append(s);
+  const list = el("div", "card"); list.style.cssText = "padding:0;margin-top:10px"; M.append(list);
+  let seq = 0;
+  async function load() {
+    const my = ++seq; const term = s.value.trim().replace(/[%_\\]/g, "").slice(0, 40);
+    let q = sb.from("groups").select(GSEL).eq("hidden", false).order("member_count", { ascending: false }).order("created_at", { ascending: false }).limit(50);
+    if (term.length >= 2) q = q.ilike("name", `%${term}%`);
+    const { data, error } = await q; if (my !== seq) return;
+    list.replaceChildren();
+    if (error) { list.append(el("div", "empty", t("error"))); return; }
+    if (!data.length) { list.append(el("div", "empty", term ? t("s_none") : t("g_none"))); return; }
+    for (const g of data) list.append(groupRow(g));
+  }
+  let tm; s.oninput = () => { clearTimeout(tm); tm = setTimeout(load, 300); };
+  load();
+}
+async function renderGroup(slug, tab, invite) {
+  const M = $("#main"); M.replaceChildren(backTo({ gruplar: 1 }, t("g_back")));
+  const g = await loadGroup(slug);
+  if (!g) { M.append(el("div", "empty", t("not_found"))); return; }
+  document.title = g.name + " · " + t("g_t");
+  const mod = ["owner", "mod"].includes(g.role) || isAdmin();
+  const canSee = g.privacy === "open" || !!g.role || isAdmin();
+  // Başlık kartı
+  const hc = el("div", "card");
+  const hd = el("div", "ghead"); const hw = el("div", "grow"); hw.style.minWidth = "0";
+  const ttl = el("div", "row"); ttl.append(el("h2", null, g.name), el("span", g.privacy === "private" ? "lock" : "open", g.privacy === "private" ? t("g_private") : t("g_open")));
+  hw.append(ttl, el("div", "muted small", `${g.member_count} ${t("g_members")}` + (g.role ? " · " + (g.role === "owner" ? t("g_owner") : g.role === "mod" ? t("g_mod") : "✓") : "")));
+  hd.append(el("div", "gem big", g.emoji), hw);
+  const acts = el("div", "row"); acts.style.cssText = "flex-wrap:wrap;gap:6px";
+  if (!g.role && !invite) {
+    const jb = el("button", "primary", g.requested ? t("g_requested") : g.privacy === "private" ? t("g_request") : t("g_join"));
+    jb.disabled = g.requested;
+    jb.onclick = async () => {
+      if (!session || !me) return needLogin();
+      const { data, error } = await sb.rpc("group_join", { gid: g.id });
+      if (error) return toast(error.code === "P0001" ? error.message : t("error"));
+      if (data === "member") { await loadGroupConvs(); route(); } else { jb.textContent = t("g_requested"); jb.disabled = true; }
+    };
+    acts.append(jb);
+  }
+  if (mod) {
+    const ib = el("button", null, t("g_invite"));
+    ib.onclick = async () => {
+      const { data, error } = await sb.rpc("group_invite", { gid: g.id, renew: false }); if (error) return toast(t("error"));
+      const u = `${location.origin}${location.pathname}?g=${g.slug}&davet=${data}&lang=${lang}`;
+      try { await navigator.clipboard.writeText(u); toast(t("g_invite_copied")); } catch { await askText(t("copy_manual"), u); }
+    };
+    acts.append(ib);
+  }
+  if (g.role && g.role !== "owner") {
+    const lb = el("button", "ghost", t("g_leave"));
+    lb.onclick = async () => { if (!await ask(t("g_leave_q"))) return; const { error } = await sb.rpc("group_leave", { gid: g.id }); if (error) return toast(t("error")); await loadGroupConvs(); route(); };
+    acts.append(lb);
+  }
+  hd.append(acts); hc.append(hd);
+  if (g.description) hc.append(el("p", "gdesc", g.description));
+  if (g.hidden) hc.append(el("p", "err", t("g_hidden")));
+  M.append(hc);
+  // Davet bağlantısıyla gelen
+  if (invite && !g.role) {
+    const ic = el("div", "card"); ic.append(el("b", null, "✉️ " + t("g_invite_t")));
+    const jb = el("button", "primary", t("g_invite_join")); jb.style.marginLeft = "10px";
+    jb.onclick = async () => {
+      if (!session || !me) return needLogin();
+      const { error } = await sb.rpc("group_join_invite", { p_slug: g.slug, p_code: invite });
+      if (error) return toast(error.code === "P0001" ? error.message : t("error"));
+      await loadGroupConvs(); go({ g: g.slug });
+    };
+    ic.append(jb); M.append(ic);
+  }
+  if (!canSee) { M.append(el("div", "empty", "🔒 " + t("g_private_note"))); return; }
+  // Sekmeler
+  const tabs = el("div", "tabs");
+  const tabList = [["akis", t("g_feed")], ["sohbet", t("g_chat")], ["videolar", t("g_videos")], ["uyeler", t("g_people")]];
+  if (mod && g.privacy === "private") tabList.push(["istekler", t("g_reqs")]);
+  if (g.role === "owner" || isAdmin()) tabList.push(["ayarlar", t("g_settings")]);
+  for (const [k, lb] of tabList) {
+    const b = el("button", tab === k ? "on" : "", lb);
+    b.onclick = () => (k === "sohbet" ? go({ gsohbet: g.slug }) : go({ g: g.slug, sekme: k }));
+    tabs.append(b);
+  }
+  M.append(tabs);
+  const body = el("div"); M.append(body);
+
+  if (tab === "videolar") {
+    const c = el("div", "card"); c.append(el("p", "muted", t("g_videos_d")));
+    const a = el("a", "primary", t("g_open_videos")); a.href = `../videolar/?grup=${encodeURIComponent(g.slug)}&lang=${lang}`;
+    a.style.cssText = "display:inline-block;padding:8px 14px;border-radius:9px;background:var(--accent);color:#071020;font-weight:600;text-decoration:none";
+    c.append(a); body.append(c); return;
+  }
+  if (tab === "uyeler") {
+    const { data: ms } = await sb.from("group_members").select(`user_id,role,created_at,profiles!group_members_user_id_fkey(${PSEL})`).eq("group_id", g.id).limit(500);
+    const order = { owner: 0, mod: 1, member: 2 };
+    const box = el("div", "card"); box.style.padding = "0";
+    for (const m of (ms || []).sort((a, b) => order[a.role] - order[b.role])) {
+      const pr = m.profiles || {}; const row = el("div", "urow");
+      const a = el("a", "grow"); a.href = link({ u: pr.username }); a.style.cssText = "text-decoration:none;color:inherit;min-width:0";
+      a.onclick = (e) => { e.preventDefault(); go({ u: pr.username }); };
+      const nm = el("div", "name", pr.display_name || "?"); const bd = badge(m.user_id); if (bd) nm.append(bd);
+      if (m.role !== "member") nm.append(el("span", "mrole", m.role === "owner" ? t("g_owner") : t("g_mod")));
+      a.append(nm, el("div", "handle", "@" + (pr.username || "")));
+      row.append(avNode(pr), a);
+      const mine = session && m.user_id === session.user.id;
+      if (!mine && m.role !== "owner" && mod && (m.role === "member" || g.role === "owner" || isAdmin())) {
+        if (g.role === "owner" || isAdmin()) {
+          const rb = el("button", "ghost small", m.role === "mod" ? t("g_unmake_mod") : t("g_make_mod"));
+          rb.onclick = async () => { const { error } = await sb.rpc("group_set_role", { gid: g.id, target: m.user_id, p_role: m.role === "mod" ? "member" : "mod" }); if (error) return toast(t("error")); route(); };
+          row.append(rb);
+        }
+        const kb = el("button", "ghost small", t("g_kick"));
+        kb.onclick = async () => { if (!await ask(t("g_kick_q"))) return; const { error } = await sb.rpc("group_kick", { gid: g.id, target: m.user_id, ban: false }); if (error) return toast(error.message || t("error")); route(); };
+        const xb = el("button", "ghost small", t("g_ban")); xb.style.color = "var(--red)";
+        xb.onclick = async () => { if (!await ask(t("g_kick_q"))) return; const { error } = await sb.rpc("group_kick", { gid: g.id, target: m.user_id, ban: true }); if (error) return toast(error.message || t("error")); route(); };
+        row.append(kb, xb);
+      }
+      box.append(row);
+    }
+    body.append(box); return;
+  }
+  if (tab === "istekler" && mod) {
+    const { data: rs } = await sb.from("group_requests").select(`user_id,created_at,profiles!group_requests_user_id_fkey(${PSEL})`).eq("group_id", g.id).order("created_at").limit(200);
+    const box = el("div", "card"); box.style.padding = "0";
+    if (!rs || !rs.length) box.append(el("div", "empty", t("g_noreqs")));
+    for (const r of rs || []) {
+      const pr = r.profiles || {}; const row = el("div", "urow");
+      const a = el("a", "grow"); a.href = link({ u: pr.username }); a.style.cssText = "text-decoration:none;color:inherit;min-width:0";
+      a.append(el("div", "name", pr.display_name || "?"), el("div", "handle", "@" + (pr.username || "") + " · " + ago(r.created_at)));
+      const ok = el("button", "primary small", t("g_approve")), no = el("button", "ghost small", t("g_reject"));
+      const ans = async (yes) => { const { error } = await sb.rpc("group_answer", { gid: g.id, target: r.user_id, approve: yes }); if (error) return toast(t("error")); row.remove(); };
+      ok.onclick = () => ans(true); no.onclick = () => ans(false);
+      row.append(avNode(pr), a, ok, no); box.append(row);
+    }
+    body.append(box); return;
+  }
+  if (tab === "ayarlar" && (g.role === "owner" || isAdmin())) {
+    body.append(groupForm(g, () => route()));
+    const c = el("div", "card"); c.style.cssText = "display:flex;flex-direction:column;gap:8px;align-items:flex-start";
+    const rn = el("button", null, t("g_invite_renew"));
+    rn.onclick = async () => { const { data, error } = await sb.rpc("group_invite", { gid: g.id, renew: true }); if (error) return toast(t("error"));
+      const u = `${location.origin}${location.pathname}?g=${g.slug}&davet=${data}&lang=${lang}`; try { await navigator.clipboard.writeText(u); toast(t("g_invite_copied")); } catch { await askText(t("copy_manual"), u); } };
+    c.append(rn);
+    if (isAdmin()) {
+      const hb = el("button", null, g.hidden ? t("g_show") : t("g_hide")); hb.style.color = "#ffd36b";
+      hb.onclick = async () => { const { error } = await sb.rpc("admin_group_hide", { gid: g.id, hide: !g.hidden }); toast(error ? t("error") : t("a_done")); route(); };
+      c.append(hb);
+    }
+    const db = el("button", null, t("g_delete")); db.style.color = "var(--red)";
+    db.onclick = async () => {
+      if (!await ask(t("g_delete_q"))) return;
+      const why = isAdmin() && g.owner !== session.user.id ? (await askText(t("a_why") || "?", "")) || "" : "";
+      const { error } = await sb.rpc("group_delete", { gid: g.id, why });
+      if (error) return toast(error.code === "P0001" ? error.message : t("error"));
+      await loadGroupConvs(); go({ gruplar: 1 });
+    };
+    c.append(db); body.append(c); return;
+  }
+  // Akış
+  if (g.role) body.append(composer(g.id));
+  else body.append(el("p", "muted small", t("g_join_first")));
+  const list = el("div"); body.append(list);
+  const more = el("button", "more", t("more")); more.hidden = true; body.append(more);
+  let cursor = null;
+  async function page() {
+    let q = sb.from("posts").select(SEL).eq("group_id", g.id).order("created_at", { ascending: false }).limit(20);
+    if (cursor) q = q.lt("created_at", cursor);
+    const { data, error } = await q;
+    if (error) { list.append(el("div", "empty", t("error"))); return; }
+    await loadLikes(data);
+    if (!data.length && !cursor) list.append(el("div", "empty", t("nothing")));
+    for (const p of data) list.append(postCard(p, { gmod: mod }));
+    more.hidden = data.length < 20; if (data.length) cursor = data[data.length - 1].created_at;
+  }
+  more.onclick = page; await page();
+}
+
 async function route() {
   const q = new URLSearchParams(location.search);
   if (!configured) {
@@ -1812,6 +2164,9 @@ async function route() {
   if (q.get("bildirim")) return renderNotifs();
   if (q.get("mesajlar")) return renderInbox();
   if (q.get("mesaj")) return renderChat(q.get("mesaj"));
+  if (q.get("gruplar")) return renderGroups();
+  if (q.get("gsohbet")) { const g = await loadGroup(q.get("gsohbet")); if (g) return renderChat(null, g); }
+  if (q.get("g")) return renderGroup(q.get("g"), q.get("sekme") || "akis", q.get("davet"));
   if (q.get("admin")) return renderAdmin();
   if (q.get("p")) return renderPost(+q.get("p"));
   if (q.get("u")) return renderProfile(q.get("u"));
@@ -1833,11 +2188,12 @@ else {
   await loadMe();
   renderHeader();
   if (session && !me) openProfile(false);
+  await loadGroupConvs();
   route();
   watchNotifs();
   sb.auth.onAuthStateChange(async (ev, s) => {
     if (ev === "INITIAL_SESSION" || ev === "TOKEN_REFRESHED") return;
-    session = s; await loadMe(); renderHeader(); watchNotifs();
+    session = s; await loadMe(); await loadGroupConvs(); renderHeader(); watchNotifs();
     if (session && !me) openProfile(false);
     if ($("#dLogin").open) $("#dLogin").close();
     route();
