@@ -1,7 +1,59 @@
-// Fizik Oyun Alanı · anlık bildirim service worker'ı
-// Yalnızca bildirim gösterir; sayfaları önbelleğe almaz.
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+// Fizik Oyun Alanı / Enetherion · service worker
+// 1) Uygulama olarak yüklenebilirlik ve çevrimdışı çalışma: simülasyonlar internetsiz de açılır.
+// 2) Anlık bildirimler.
+// Hesap, mesaj ve video verileri (Supabase, Backblaze) ASLA önbelleğe alınmaz.
+const SURUM = "v1-2026-12-21";
+const ONBELLEK = "enetherion-" + SURUM;
+const SIMS = ["cift-sarkac", "yorunge", "dalgalar", "elektrik", "gaz", "optik", "kuantum", "gorelilik", "ruzgar", "devre", "manyetizma", "roket", "karadelik", "ses"];
+const ONCEDEN = ["/", "/cevrimdisi.html", "/manifest.webmanifest", "/favicon.svg", "/ikon-192.png", "/ikon-512.png",
+  "/sosyal/paylas.js", "/sosyal/cerez.js", "/sosyal/tanitim.js", "/sosyal/uygulama.js", ...SIMS.map((s) => `/${s}/`)];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil((async () => {
+    const c = await caches.open(ONBELLEK);
+    // Biri başarısız olsa da diğerleri kaydedilsin
+    await Promise.all(ONCEDEN.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {})));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith("enetherion-") && k !== ONBELLEK) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+// Yalnızca kendi sitemiz ve jsDelivr kütüphaneleri önbelleğe alınır
+const KENDI = (u) => u.origin === self.location.origin;
+const CDN = (u) => u.hostname === "cdn.jsdelivr.net";
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const u = new URL(req.url);
+  if (!KENDI(u) && !CDN(u)) return; // Supabase, Backblaze, KLIPY vb.: doğrudan ağ
+  if (KENDI(u) && u.pathname.startsWith("/veri/")) return; // haber verisi hep taze (sayfa kendisi yönetir)
+  if (req.mode === "navigate") {
+    // Sayfalar: önce ağ (her zaman güncel), ağ yoksa önbellek, o da yoksa çevrimdışı sayfası
+    e.respondWith((async () => {
+      try {
+        const r = await fetch(req);
+        if (r.ok) { const c = await caches.open(ONBELLEK); c.put(u.origin + u.pathname, r.clone()); }
+        return r;
+      } catch {
+        const c = await caches.open(ONBELLEK);
+        return (await c.match(u.origin + u.pathname)) || (await c.match("/cevrimdisi.html")) || Response.error();
+      }
+    })());
+    return;
+  }
+  // Diğer dosyalar: önbellekten hızlı ver, arkada güncelle
+  e.respondWith((async () => {
+    const c = await caches.open(ONBELLEK);
+    const hit = await c.match(req);
+    const net = fetch(req).then((r) => { if (r.ok && (r.type === "basic" || r.type === "cors")) c.put(req, r.clone()); return r; }).catch(() => null);
+    return hit || (await net) || Response.error();
+  })());
+});
 
 self.addEventListener("push", (e) => {
   let d = {};

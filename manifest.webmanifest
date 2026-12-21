@@ -1,15 +1,28 @@
 {
-  "name": "Fizik Oyun Alanı",
-  "short_name": "Fizik",
-  "description": "Etkileşimli fizik simülasyonları, bilim haberleri ve topluluk.",
-  "start_url": "/topluluk/",
+  "id": "/",
+  "name": "Enetherion · Fizik Oyun Alanı",
+  "short_name": "Enetherion",
+  "description": "Etkileşimli fizik simülasyonları, bilim haberleri, videolar ve bilim topluluğu.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "/?kaynak=uygulama",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#05070d",
   "theme_color": "#05070d",
+  "categories": ["education", "science", "social"],
   "icons": [
-    { "src": "/ikon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/ikon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/ikon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Topluluk", "short_name": "Topluluk", "url": "/topluluk/?kaynak=kisayol", "icons": [{ "src": "/ikon-192.png", "sizes": "192x192" }] },
+    { "name": "Mesajlar", "short_name": "Mesajlar", "url": "/topluluk/?mesajlar=1&kaynak=kisayol", "icons": [{ "src": "/ikon-192.png", "sizes": "192x192" }] },
+    { "name": "Keşifler", "short_name": "Keşifler", "url": "/kesifler/?kaynak=kisayol", "icons": [{ "src": "/ikon-192.png", "sizes": "192x192" }] },
+    { "name": "Videolar", "short_name": "Videolar", "url": "/videolar/?kaynak=kisayol", "icons": [{ "src": "/ikon-192.png", "sizes": "192x192" }] }
   ]
 }

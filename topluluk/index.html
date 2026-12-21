@@ -347,6 +347,7 @@ const I18N = {
     rq_access: "Access: what data do you hold about me?", rq_correct: "Correction", rq_delete: "Deletion", rq_object: "Objection to processing", rq_other: "Other / contact",
     rq_ph: "Write your request…", rq_note: "Don't include passwords or sensitive information. Your reply will appear on this page.", rq_send: "Send", rq_short2: "Please write a bit more.",
     rq_sent: "Request sent.", rq_mine: "My requests", rq_done: "answered", rq_open_s: "waiting", rq_admin: "Data requests", rq_answer: "Answer", rq_reanswer: "Edit answer",
+    p_install: "How to add it to the Home Screen",
     st_t: "🚀 Getting started", st_hide: "Hide", st_done_all: "All done — welcome to the community! 🎉",
     st_photo: "Add a profile photo", st_post: "Share your first post", st_follow: "Follow someone", st_group: "Join or start a group",
     st_push: "Turn on notifications", st_sim: "Try a simulation and share it", st_tour: "❓ Site tour",
@@ -452,6 +453,7 @@ const I18N = {
     rq_access: "Bilgi: hakkımda hangi veriler var?", rq_correct: "Düzeltme", rq_delete: "Silme", rq_object: "İşlemeye itiraz", rq_other: "Diğer / iletişim",
     rq_ph: "Talebini yaz…", rq_note: "Şifre ya da hassas bilgi yazma. Yanıtımız bu sayfada görünecek.", rq_send: "Gönder", rq_short2: "Biraz daha ayrıntı yaz.",
     rq_sent: "Talep gönderildi.", rq_mine: "Taleplerim", rq_done: "yanıtlandı", rq_open_s: "bekliyor", rq_admin: "Veri talepleri", rq_answer: "Yanıtla", rq_reanswer: "Yanıtı düzenle",
+    p_install: "Ana ekrana nasıl eklenir?",
     st_t: "🚀 Başlangıç", st_hide: "Gizle", st_done_all: "Hepsi tamam — topluluğa hoş geldin! 🎉",
     st_photo: "Profil fotoğrafı ekle", st_post: "İlk gönderini paylaş", st_follow: "Birini takip et", st_group: "Bir gruba katıl ya da grup kur",
     st_push: "Bildirimleri aç", st_sim: "Bir simülasyon dene ve paylaş", st_tour: "❓ Site tanıtımı",
@@ -1422,7 +1424,11 @@ async function pushCard() {
   const msg = el("p", "muted small"); const btns = el("div", "acts"); c.append(msg, btns);
   const paint = async () => {
     btns.replaceChildren();
-    if (!pushSupported()) { msg.textContent = isIOS && !standalone ? t("p_ios") : t("p_unsup"); return; }
+    if (!pushSupported()) {
+      msg.textContent = isIOS && !standalone ? t("p_ios") : t("p_unsup");
+      if (isIOS && !standalone && window.installApp) { const ib = el("button", "primary", "📲 " + t("p_install")); ib.onclick = () => window.installApp(); btns.append(ib); }
+      return;
+    }
     if (Notification.permission === "denied") { msg.textContent = t("p_denied"); return; }
     const sub = await currentPushSub();
     if (sub && Notification.permission === "granted") {
@@ -2466,5 +2472,6 @@ else {
 </script>
 <script src="../sosyal/tanitim.js" data-auto="0"></script>
 <script src="../sosyal/cerez.js"></script>
+<script src="/sosyal/uygulama.js"></script>
 </body>
 </html>
