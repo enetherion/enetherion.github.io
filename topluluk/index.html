@@ -270,6 +270,7 @@
     <div id="pChecks">
       <label class="chk"><input type="checkbox" id="pAge"><span data-i18n="age_ok"></span></label>
       <label class="chk" style="margin-top:8px"><input type="checkbox" id="pTerms"><span id="pTermsTxt"></span></label>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="pTransfer"><span data-i18n="transfer_ok"></span></label>
     </div>
     <p class="err" id="pErr" hidden></p>
     <button class="primary" id="pSave" data-i18n="save"></button>
@@ -323,6 +324,24 @@ const I18N = {
     g_videos_d: "Videos shared only in this group.", g_hide: "Hide group (admin)", g_show: "Unhide group (admin)", g_hidden: "This group is hidden by the moderators.",
     g_safety: "🔒 Only group members can read this chat. Never share passwords, addresses or phone numbers. Report anything that goes wrong.",
     g_chat_join: "Only members can read and write in the group chat.",
+    transfer_ok: "I explicitly consent to my data being stored with service providers abroad (EU and USA) as described in the Privacy Policy.",
+    c_title: "Terms and privacy", c_first: "Before you continue, please confirm the following. You can read the full texts through the links.",
+    c_changed: "Our Terms of Use and Privacy Policy have been updated (messages, groups, videos, data download and account deletion). Please read and confirm them to continue.",
+    c_accept: "I agree, continue", c_delete: "I don't agree: download my data or delete my account", c_thanks: "Thanks, saved.",
+    my_t: "My data", my_data_b: "🔐 My data", my_intro: "Your rights under GDPR and KVKK: download your data, see your consents, send a request or delete your account.",
+    my_dl: "Download my data", my_dl_d: "One JSON file with your profile, posts, comments, likes, follows, sent messages, groups, videos and consents.", my_dl_b: "Download (.json)",
+    my_consents: "My consents", my_noconsent: "No consent recorded yet.", my_read: "Read the {terms} and the {privacy}.",
+    ck_terms: "Terms of Use", ck_privacy: "Privacy Policy", ck_transfer: "Transfer abroad (explicit consent)", ck_age13: "13+ statement", ck_account_deleted: "Account deleted",
+    my_del_d: "Permanently deletes your account, profile, posts, comments, likes, messages and their attachments, group memberships, the groups you founded, your videos and uploaded files. This cannot be undone. Download your data first if you want a copy.",
+    my_del_admin: "The administrator account can't be deleted from here.", my_del_type: "To confirm, type your username:", my_del_b: "Delete my account permanently",
+    my_del_q: "Last check: your account and everything you shared will be deleted permanently. Continue?",
+    my_del_vid: "Deleting your videos…", my_del_files: "Deleting your files…", my_del_acc: "Deleting your account…", my_del_vfail: "A video couldn't be deleted. Please try again.",
+    rq_t: "Data request & contact", rq_short: "Questions, corrections, objections or any other request about your data. Only the site administrator can read it.", rq_open: "Open the form",
+    rq_intro: "Use this form for requests under KVKK Article 11 / GDPR (access, correction, deletion, objection) or anything else. It is not public; only the site administrator sees it. We reply within 30 days, free of charge.",
+    rq_login: "Sign in to send a request, so we can reply to you safely. If you can't sign in, open an issue on our GitHub page mentioning only your username (no personal details).",
+    rq_access: "Access: what data do you hold about me?", rq_correct: "Correction", rq_delete: "Deletion", rq_object: "Objection to processing", rq_other: "Other / contact",
+    rq_ph: "Write your request…", rq_note: "Don't include passwords or sensitive information. Your reply will appear on this page.", rq_send: "Send", rq_short2: "Please write a bit more.",
+    rq_sent: "Request sent.", rq_mine: "My requests", rq_done: "answered", rq_open_s: "waiting", rq_admin: "Data requests", rq_answer: "Answer", rq_reanswer: "Edit answer",
     t_explore: "🌍 Explore", t_following: "👥 Following", t_top: "🔥 Popular",
     compose_ph: "What did you discover? Share an experiment, a question or an idea…", post: "Post", attached: "Attached simulation", remove: "Remove",
     compose_hint: "Tip: open any simulation and press “Share to community” to attach your setup.",
@@ -407,6 +426,24 @@ const I18N = {
     g_videos_d: "Yalnızca bu grupta paylaşılan videolar.", g_hide: "Grubu gizle (yönetici)", g_show: "Grubu göster (yönetici)", g_hidden: "Bu grup yönetim tarafından gizlendi.",
     g_safety: "🔒 Bu sohbeti yalnızca grup üyeleri okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters giderse şikâyet et.",
     g_chat_join: "Grup sohbetini yalnızca üyeler okuyup yazabilir.",
+    transfer_ok: "Verilerimin, Gizlilik Politikası'nda açıklandığı şekilde yurt dışındaki (AB ve ABD) hizmet sağlayıcılarda saklanmasına açık rıza veriyorum.",
+    c_title: "Şartlar ve gizlilik", c_first: "Devam etmeden önce lütfen aşağıdakileri onayla. Metinlerin tamamını bağlantılardan okuyabilirsin.",
+    c_changed: "Kullanım Şartları ve Gizlilik Politikası güncellendi (mesajlar, gruplar, videolar, veri indirme ve hesap silme). Devam etmek için okuyup onaylaman gerekiyor.",
+    c_accept: "Onaylıyorum, devam et", c_delete: "Onaylamıyorum: verilerimi indir ya da hesabımı sil", c_thanks: "Teşekkürler, kaydedildi.",
+    my_t: "Verilerim", my_data_b: "🔐 Verilerim", my_intro: "KVKK ve GDPR kapsamındaki hakların: verilerini indir, onaylarını gör, talep gönder ya da hesabını sil.",
+    my_dl: "Verilerimi indir", my_dl_d: "Profilin, gönderilerin, yorumların, beğenilerin, takiplerin, gönderdiğin mesajlar, grupların, videoların ve onaylarınla tek bir JSON dosyası.", my_dl_b: "İndir (.json)",
+    my_consents: "Onaylarım", my_noconsent: "Henüz kayıtlı onay yok.", my_read: "{terms} ve {privacy} metnini oku.",
+    ck_terms: "Kullanım Şartları", ck_privacy: "Gizlilik Politikası", ck_transfer: "Yurt dışı aktarım (açık rıza)", ck_age13: "13 yaş beyanı", ck_account_deleted: "Hesap silindi",
+    my_del_d: "Hesabını, profilini, gönderilerini, yorumlarını, beğenilerini, mesajlarını ve eklerini, grup üyeliklerini, kurduğun grupları, videolarını ve yüklediğin dosyaları kalıcı olarak siler. Geri alınamaz. Bir kopya istiyorsan önce verilerini indir.",
+    my_del_admin: "Yönetici hesabı buradan silinemez.", my_del_type: "Onaylamak için kullanıcı adını yaz:", my_del_b: "Hesabımı kalıcı olarak sil",
+    my_del_q: "Son kontrol: hesabın ve paylaştığın her şey kalıcı olarak silinecek. Devam edilsin mi?",
+    my_del_vid: "Videoların siliniyor…", my_del_files: "Dosyaların siliniyor…", my_del_acc: "Hesabın siliniyor…", my_del_vfail: "Bir video silinemedi. Lütfen tekrar dene.",
+    rq_t: "Veri talebi ve iletişim", rq_short: "Verilerinle ilgili soru, düzeltme, itiraz ya da başka bir talep. Yalnızca site yöneticisi okuyabilir.", rq_open: "Formu aç",
+    rq_intro: "KVKK madde 11 / GDPR kapsamındaki taleplerin (bilgi, düzeltme, silme, itiraz) ya da başka her şey için bu formu kullan. Herkese açık değildir; yalnızca site yöneticisi görür. En geç 30 gün içinde ücretsiz yanıtlarız.",
+    rq_login: "Sana güvenle yanıt verebilmemiz için talebini giriş yaparak gönder. Giriş yapamıyorsan GitHub sayfamızda yalnızca kullanıcı adını yazarak (kişisel bilgi olmadan) kayıt aç.",
+    rq_access: "Bilgi: hakkımda hangi veriler var?", rq_correct: "Düzeltme", rq_delete: "Silme", rq_object: "İşlemeye itiraz", rq_other: "Diğer / iletişim",
+    rq_ph: "Talebini yaz…", rq_note: "Şifre ya da hassas bilgi yazma. Yanıtımız bu sayfada görünecek.", rq_send: "Gönder", rq_short2: "Biraz daha ayrıntı yaz.",
+    rq_sent: "Talep gönderildi.", rq_mine: "Taleplerim", rq_done: "yanıtlandı", rq_open_s: "bekliyor", rq_admin: "Veri talepleri", rq_answer: "Yanıtla", rq_reanswer: "Yanıtı düzenle",
     t_explore: "🌍 Keşfet", t_following: "👥 Takip", t_top: "🔥 Popüler",
     compose_ph: "Ne keşfettin? Bir deney, bir soru ya da bir fikir paylaş…", post: "Paylaş", attached: "Eklenen simülasyon", remove: "Kaldır",
     compose_hint: "İpucu: Herhangi bir simülasyonu aç ve “Toplulukta paylaş”a bas; kurduğun düzen buraya eklenir.",
@@ -725,8 +762,9 @@ function openProfile(edit) {
   $("#pCancel").hidden = !edit;
   let del = $("#pDelete");
   if (!del) { del = el("button", "ghost", ""); del.id = "pDelete"; del.style.color = "var(--red)"; $("#pCancel").after(del); }
-  del.textContent = t("delete_acc"); del.hidden = !edit;
-  del.onclick = async () => {
+  del.textContent = t("my_data_b"); del.hidden = !edit; del.style.color = "";
+  del.onclick = () => { $("#dProfile").close(); go({ verilerim: 1 }); };
+  if (false) del.onclick = async () => {
     const word = lang === "tr" ? "SİL" : "DELETE";
     if ((await askText(t("delete_acc_q")) || "").trim().toLocaleUpperCase(lang) !== word) return;
     del.disabled = true;
@@ -749,7 +787,7 @@ async function saveProfile(edit) {
   const location = $("#pLoc").value.trim();
   if (!display_name) return err(t("e_name"));
   if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) return err(t("e_user"));
-  if (!edit && !($("#pAge").checked && $("#pTerms").checked)) return err(t("e_checks"));
+  if (!edit && !($("#pAge").checked && $("#pTerms").checked && $("#pTransfer").checked)) return err(t("e_checks"));
   const links = [];
   for (const inp of document.querySelectorAll("#pLinks .plink")) {
     let v = inp.value.trim(); if (!v) continue;
@@ -774,6 +812,7 @@ async function saveProfile(edit) {
   if (error) { if (fresh.length) sb.storage.from("avatars").remove(fresh); }
   else { const gone = [oldPhoto, oldCover].filter((x) => x && x !== pf.photo && x !== pf.cover); if (gone.length) sb.storage.from("avatars").remove(gone); }
   if (error) return err(error.code === "23505" ? t("e_taken") : error.code === "P0001" ? (/Din|Religious/.test(error.message || "") ? t("religious") : t("reserved")) : t("error"));
+  if (!edit) await sb.rpc("accept_terms", { ver: TERMS_VERSION, age13: true, transfer: true });
   $("#dProfile").close();
   await loadMe(); renderHeader(); route();
 }
@@ -1234,6 +1273,7 @@ async function renderProfile(username) {
   r.append(avNode(pr, "av big"), info);
   if (session && me && pr.id === me.id) {
     const e = el("button", null, t("edit_profile")); e.onclick = () => openProfile(true); r.append(e);
+    const vd = el("button", "ghost", t("my_data_b")); vd.onclick = () => go({ verilerim: 1 }); r.append(vd);
   } else if (session) {
     const { data: f } = await sb.from("follows").select("follower").eq("follower", session.user.id).eq("followee", pr.id).maybeSingle();
     let on = !!f;
@@ -1431,6 +1471,7 @@ async function renderAdmin() {
     const ub = el("button", null, t("a_unban")); ub.onclick = async () => { if (await adminBan(b.user_id, b.username, false)) renderAdmin(); };
     r.append(ub); M.append(r);
   }
+  await adminRequests(M);
   M.append(el("h2", null, "📜 " + t("a_history")));
   const { data: hist } = await sb.rpc("admin_history");
   if (!hist || !hist.length) M.append(el("div", "muted small", "—"));
@@ -2155,6 +2196,172 @@ async function renderGroup(slug, tab, invite) {
   more.onclick = page; await page();
 }
 
+// =====================================================================
+// YASAL: onay, verilerim, veri talebi
+// =====================================================================
+const TERMS_VERSION = "2026-12-21";
+function legalLinks(txt) {
+  const sp = el("span");
+  for (const p of txt.split(/(\{terms\}|\{privacy\})/)) {
+    if (p === "{terms}" || p === "{privacy}") { const a = el("a", null, t(p.slice(1, -1))); a.href = `../sosyal/${p === "{terms}" ? "kosullar" : "gizlilik"}.html?lang=${lang}`; a.target = "_blank"; sp.append(a); }
+    else sp.append(p);
+  }
+  return sp;
+}
+// Şartlar değiştiyse (ya da hiç kayıt yoksa) yeni metni gösterip onay ister
+function maybeConsent() {
+  if (!session || !me || me.terms_version === TERMS_VERSION) return;
+  if (new URLSearchParams(location.search).get("verilerim")) return; // hesabını silmek isteyen engellenmesin
+  let d = $("#dConsent");
+  if (d && d.open) return;
+  if (!d) { d = el("dialog"); d.id = "dConsent"; document.body.append(d); d.addEventListener("cancel", (e) => e.preventDefault()); }
+  d.replaceChildren();
+  const box = el("div", "f"); box.style.gap = "10px";
+  box.append(el("h2", null, "📜 " + t("c_title")), el("p", "muted small", me.terms_version ? t("c_changed") : t("c_first")));
+  const ck = (txt) => { const l = el("label", "chk"); const i = el("input"); i.type = "checkbox"; l.append(i, typeof txt === "string" ? el("span", null, txt) : txt); box.append(l); return i; };
+  const a = ck(t("age_ok")), b = ck(legalLinks(t("terms_ok"))), c = ck(t("transfer_ok"));
+  const err = el("p", "err"); err.hidden = true;
+  const ok = el("button", "primary", t("c_accept"));
+  const out = el("button", "ghost", t("logout"));
+  const del = el("a", "muted small", t("c_delete")); del.href = link({ verilerim: 1 });
+  del.onclick = (e) => { e.preventDefault(); d.close(); go({ verilerim: 1 }); };
+  ok.onclick = async () => {
+    if (!(a.checked && b.checked && c.checked)) { err.textContent = t("e_checks"); err.hidden = false; return; }
+    ok.disabled = true;
+    const { error } = await sb.rpc("accept_terms", { ver: TERMS_VERSION, age13: true, transfer: true });
+    ok.disabled = false;
+    if (error) { err.textContent = error.code === "P0001" ? error.message : t("error"); err.hidden = false; return; }
+    me.terms_version = TERMS_VERSION; d.close(); toast(t("c_thanks"));
+  };
+  out.onclick = async () => { d.close(); try { await disablePush(); } catch {} await sb.auth.signOut(); };
+  box.append(err, ok, out, del); d.append(box); d.showModal();
+}
+async function videoFn(body) {
+  const { data: { session: s } } = await sb.auth.getSession();
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/video`, { method: "POST",
+    headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + (s ? s.access_token : SUPABASE_ANON_KEY) }, body: JSON.stringify(body) });
+  return r.json().catch(() => ({}));
+}
+async function removeFolder(bk, uid) {
+  for (let i = 0; i < 20; i++) {
+    const { data: files } = await sb.storage.from(bk).list(uid, { limit: 1000 });
+    if (!files || !files.length) return;
+    const { error } = await sb.storage.from(bk).remove(files.map((f) => `${uid}/${f.name}`));
+    if (error) return;
+  }
+}
+async function deleteMyAccount(confirmName, status) {
+  const uid = session.user.id;
+  status(t("my_del_vid"));
+  const { data: vids } = await sb.from("videos").select("id").eq("user_id", uid).limit(1000);
+  for (const v of vids || []) { const r = await videoFn({ a: "delete", id: v.id }); if (!r.ok) throw new Error(t("my_del_vfail")); }
+  status(t("my_del_files"));
+  for (const bk of ["snapshots", "media", "avatars"]) await removeFolder(bk, uid);
+  const { data: ms } = await sb.from("messages").select("kind,data").eq("sender", uid).in("kind", ["image", "video", "gif"]).limit(5000);
+  const paths = (ms || []).flatMap(dmPaths);
+  for (let i = 0; i < paths.length; i += 100) await sb.storage.from("dm").remove(paths.slice(i, i + 100));
+  status(t("my_del_acc"));
+  try { await disablePush(); } catch {}
+  const { error } = await sb.rpc("delete_my_account", { confirm_username: confirmName });
+  if (error) throw new Error(error.code === "P0001" ? error.message : t("error"));
+  await sb.auth.signOut();
+}
+async function renderMyData() {
+  const M = $("#main"); M.replaceChildren(backTo(me ? { u: me.username } : {}, me ? "← " + t("my_profile") : t("back_feed")));
+  M.append(el("h2", null, "🔐 " + t("my_t")));
+  if (!session) { M.append(el("div", "empty", t("login_to"))); return; }
+  M.append(el("p", "muted", t("my_intro")));
+  // İndir
+  const c1 = el("div", "card"); c1.append(el("h3", null, "⬇️ " + t("my_dl")), el("p", "muted small", t("my_dl_d")));
+  const dl = el("button", "primary", t("my_dl_b"));
+  dl.onclick = async () => {
+    dl.disabled = true; dl.textContent = "…";
+    const { data, error } = await sb.rpc("export_my_data");
+    dl.disabled = false; dl.textContent = t("my_dl_b");
+    if (error) return toast(t("error"));
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = el("a"); a.href = URL.createObjectURL(blob); a.download = `enetherion-verilerim-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  c1.append(dl); M.append(c1);
+  // Onaylar
+  const c2 = el("div", "card"); c2.append(el("h3", null, "📜 " + t("my_consents")));
+  const { data: cons } = await sb.from("consent_log").select("kind,version,created_at").eq("user_id", session.user.id).order("created_at", { ascending: false }).limit(20);
+  if (!cons || !cons.length) c2.append(el("p", "muted small", t("my_noconsent")));
+  for (const x of cons || []) c2.append(el("div", "muted small", `${t("ck_" + x.kind)} · ${x.version} · ${new Date(x.created_at).toLocaleString(lang === "tr" ? "tr-TR" : "en-GB")}`));
+  const lk = el("p", "small"); lk.style.marginTop = "8px"; lk.append(legalLinks(t("my_read"))); c2.append(lk);
+  M.append(c2);
+  // Talep
+  const c3 = el("div", "card"); c3.append(el("h3", null, "✉️ " + t("rq_t")), el("p", "muted small", t("rq_short")));
+  const rq = el("button", null, t("rq_open")); rq.onclick = () => go({ talep: 1 }); c3.append(rq); M.append(c3);
+  // Sil
+  const c4 = el("div", "card"); c4.style.borderColor = "rgba(255,107,107,.4)";
+  c4.append(el("h3", null, "🗑️ " + t("delete_acc")), el("p", "muted small", t("my_del_d")));
+  if (isAdmin()) { c4.append(el("p", "muted small", t("my_del_admin"))); M.append(c4); return; }
+  const inp = el("input"); inp.placeholder = me ? "@" + me.username : ""; inp.autocomplete = "off";
+  const st = el("p", "muted small"); st.hidden = true;
+  const db = el("button", null, t("my_del_b")); db.style.color = "var(--red)";
+  db.onclick = async () => {
+    const name = inp.value.trim().replace(/^@/, "");
+    if (!me || name.toLowerCase() !== me.username.toLowerCase()) { st.textContent = t("my_del_type"); st.hidden = false; return; }
+    if (!await ask(t("my_del_q"))) return;
+    db.disabled = true; inp.disabled = true;
+    try { await deleteMyAccount(name, (m) => { st.textContent = m; st.hidden = false; }); toast(t("deleted")); go({}); }
+    catch (e) { st.textContent = e.message || t("error"); st.hidden = false; db.disabled = false; inp.disabled = false; }
+  };
+  c4.append(el("p", "small", t("my_del_type")), inp, st, db); M.append(c4);
+}
+async function renderRequest() {
+  const M = $("#main"); M.replaceChildren(backTo(session ? { verilerim: 1 } : {}, session ? "← " + t("my_t") : t("back_feed")));
+  M.append(el("h2", null, "✉️ " + t("rq_t")));
+  M.append(el("p", "muted", t("rq_intro")));
+  if (!session || !me) {
+    const c = el("div", "card"); c.append(el("p", null, t("rq_login")));
+    const b = el("button", "primary", t("login")); b.onclick = needLogin; c.append(b); M.append(c); return;
+  }
+  const f = el("div", "card f"); f.style.gap = "10px";
+  const kind = el("select");
+  for (const k of ["access", "correct", "delete", "object", "other"]) { const o = el("option", null, t("rq_" + k)); o.value = k; kind.append(o); }
+  const body = el("textarea"); body.maxLength = 3000; body.placeholder = t("rq_ph"); body.style.minHeight = "120px";
+  const err = el("p", "err"); err.hidden = true;
+  const send = el("button", "primary", t("rq_send"));
+  send.onclick = async () => {
+    err.hidden = true; if (body.value.trim().length < 5) { err.textContent = t("rq_short2"); err.hidden = false; return; }
+    send.disabled = true;
+    const { error } = await sb.rpc("send_privacy_request", { p_kind: kind.value, p_body: body.value.trim() });
+    send.disabled = false;
+    if (error) { err.textContent = error.code === "P0001" ? error.message : t("error"); err.hidden = false; return; }
+    toast(t("rq_sent")); renderRequest();
+  };
+  f.append(kind, body, el("p", "muted small", t("rq_note")), err, send); M.append(f);
+  const { data: mine } = await sb.from("privacy_requests").select("*").eq("user_id", me.id).order("id", { ascending: false }).limit(20);
+  if (mine && mine.length) {
+    M.append(el("h3", null, t("rq_mine")));
+    for (const r of mine) {
+      const c = el("div", "card");
+      c.append(el("div", "muted small", `${t("rq_" + r.kind)} · ${ago(r.created_at)} · ${r.status === "done" ? "✅ " + t("rq_done") : "⏳ " + t("rq_open_s")}`), el("p", "body", r.body));
+      if (r.answer) c.append(el("p", "body", "↪ " + r.answer));
+      M.append(c);
+    }
+  }
+}
+async function adminRequests(M) {
+  const { data: rs } = await sb.from("privacy_requests").select("*").order("status").order("id", { ascending: false }).limit(50);
+  M.append(el("h2", null, "✉️ " + t("rq_admin")));
+  if (!rs || !rs.length) { M.append(el("div", "muted small", "—")); return; }
+  for (const r of rs) {
+    const c = el("div", "card");
+    c.append(el("div", "muted small", `@${r.username || "?"} · ${t("rq_" + r.kind)} · ${ago(r.created_at)} · ${r.status === "done" ? "✅" : "⏳"}`), el("p", "body", r.body));
+    if (r.answer) c.append(el("p", "body", "↪ " + r.answer));
+    const b = el("button", null, r.status === "done" ? t("rq_reanswer") : t("rq_answer"));
+    b.onclick = async () => {
+      const a = await askText(t("rq_answer"), r.answer || ""); if (a == null || !a.trim()) return;
+      const { error } = await sb.rpc("admin_answer_request", { rid: r.id, p_answer: a.trim() }); toast(error ? t("error") : t("a_done")); if (!error) renderAdmin();
+    };
+    c.append(b); M.append(c);
+  }
+}
+
 async function route() {
   const q = new URLSearchParams(location.search);
   if (!configured) {
@@ -2167,6 +2374,8 @@ async function route() {
   if (q.get("mesajlar")) return renderInbox();
   if (q.get("mesaj")) return renderChat(q.get("mesaj"));
   if (q.get("gruplar")) return renderGroups();
+  if (q.get("verilerim")) return renderMyData();
+  if (q.get("talep")) return renderRequest();
   if (q.get("gsohbet")) { const g = await loadGroup(q.get("gsohbet")); if (g) return renderChat(null, g); }
   if (q.get("g")) return renderGroup(q.get("g"), q.get("sekme") || "akis", q.get("davet"));
   if (q.get("admin")) return renderAdmin();
@@ -2192,6 +2401,7 @@ else {
   if (session && !me) openProfile(false);
   await loadGroupConvs();
   route();
+  maybeConsent();
   watchNotifs();
   sb.auth.onAuthStateChange(async (ev, s) => {
     if (ev === "INITIAL_SESSION" || ev === "TOKEN_REFRESHED") return;
@@ -2199,8 +2409,10 @@ else {
     if (session && !me) openProfile(false);
     if ($("#dLogin").open) $("#dLogin").close();
     route();
+    maybeConsent();
   });
 }
 </script>
+<script src="../sosyal/cerez.js"></script>
 </body>
 </html>

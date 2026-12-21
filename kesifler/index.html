@@ -559,5 +559,7 @@ fetch("../veri/kesifler.json?v=" + Math.floor(Date.now() / 600000))
   .catch(() => { $("#list").replaceChildren(el("div", "empty", t("loadErr"))); });
 setInterval(() => { if (data) render(); }, 60000);
 </script>
+<div data-legal></div>
+<script src="../sosyal/cerez.js"></script>
 </body>
 </html>
