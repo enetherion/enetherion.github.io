@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-20T09:03:04Z",
+"guncellendi": "2026-12-21T01:48:04Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -25,14 +25,146 @@
 "arxiv-phys": 15,
 "oa-tr": 6,
 "oa-asia": 6,
-"oa-mideast": 6,
-"oa-africa": 5,
-"oa-latam": 6,
-"oa-oceania": 5,
-"oa-europe": 5,
-"oa-namerica": 5
+"oa-mideast": 5,
+"oa-africa": 4,
+"oa-latam": 5,
+"oa-oceania": 4,
+"oa-europe": 3,
+"oa-namerica": 4
 },
 "ogeler": [
+{
+"id": "openalex:W7159036332",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Euclid. XII. Refining input galaxy shape distributions for shear calibration simulations",
+"link": "https://doi.org/10.1051/0004-6361/202660687",
+"yazar": "H. Jansen, Nicolas Martinet, Sebastian Grandis +97",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "The Euclid Wide Survey (EWS) will cover the majority of the extragalactic sky with a resolution similar to the Hubble Space Telescope. This unprecedented dataset will introduce a new era of precision cosmology. However, systematic effects need to be controlled better than ever. One of the sources of systematic…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AT",
+"CH",
+"DE",
+"DK",
+"ES",
+"FI",
+"FR",
+"GB",
+"IT",
+"NL",
+"NO",
+"US"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": null
+},
+{
+"id": "openalex:W7235198708",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "The mass density slope of early-type galaxies: Newest results from the redshift distribution of strong gravitational lenses",
+"link": "https://doi.org/10.1051/0004-6361/202661208",
+"yazar": "Xinyue Jiang, Shuo Cao, Wuzheng Guo +5",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "The mass distribution of early-type galaxies (ETGs) encodes key information about baryonic processes and dark-matter assembly. In this paper, we propose a new framework to investigate the mass-density profiles of ETGs and their evolution with redshift based on the redshift distribution of strong gravitational lenses.…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN",
+"PL"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": "roket"
+},
+{
+"id": "openalex:W7252719242",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Directed graph dynamic mode decomposition via augmented graph Fourier transform",
+"link": "https://doi.org/10.1108/atsip-03-2026-0023",
+"yazar": "Hiromu Kanauchi, Ryuto Ito, Hiroyasu Yasuda +3",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "Purpose This study aims to develop a dynamic modeling method for signals evolving on directed graphs (digraphs) by explicitly incorporating directionality and causality in networks, such as rivers. Conventional graph-based approaches often rely on undirected graph representations and therefore cannot reflect…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"JP"
+],
+"yer": "APSIPA Transactions on Signal and Information Processing",
+"sim": null,
+"oa": "https://www.emerald.com/atsip/article-pdf/doi/10.1108/ATSIP-03-2026-0023/12044042/atsip-03-2026-0023en.pdf"
+},
+{
+"id": "openalex:W7220382299",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "A multi-scale view of molecular gas and magnetic fields in the Antennae galaxies",
+"link": "https://doi.org/10.1051/0004-6361/202663427",
+"yazar": "Akhil Lasrado, Enrique López-Rodríguez, Claudia Cicone +5",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "Major mergers are transformative events in galaxy evolution, dynamically reshaping the stellar and gas makeup of the hosts, as well as the galaxy-scale magnetic fields (B-fields) that permeate their interstellar medium, altering the B-field strength and configuration. We studied the link between the co-evolving gas…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NO"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": "manyetizma"
+},
+{
+"id": "openalex:W7242014121",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "Observing biases and the quest for the disc mass. Bulk properties of protostellar discs from the 3mm and 7mm continuum",
+"link": "https://doi.org/10.1051/0004-6361/202662220",
+"yazar": "G. Columba, L. Testi, Ugo Lebreuilly +10",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "Constraining the bulk properties of young stellar objects (YSOs) from millimetre-continuum observations can be challenging, especially for Class 0/I discs that are still embedded in their envelopes. We explored the potential of using long millimetre-wavelengths (specifically 3,mm and 7,mm) to recover reliable disc…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ES"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": "yorunge"
+},
+{
+"id": "openalex:W7242521731",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "The black hole impostor HD,96670 has a variable radio counterpart. Evidence of colliding winds in an O + stripped helium star binary",
+"link": "https://doi.org/10.1051/0004-6361/202663291",
+"yazar": "U. Işsever, J. van den Eijnden, J. Bodensteiner +3",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "HD,96670 was recently identified as the first known Galactic binary containing an O-type (super)giant and an intermediate-mass stripped helium star. This replaced its previously proposed black hole X-ray binary classification. Its unusually bright and variable X-ray emission and highly variable optical wind line…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NL"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": "karadelik"
+},
+{
+"id": "openalex:W7225305016",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "ReveaLLAGN. II. Exploring the nuclear gas and stellar kinematics of nearby low-luminosity active galactic nuclei with JWST/NIRSpec integral field units",
+"link": "https://doi.org/10.1051/0004-6361/202661937",
+"yazar": "Antoine Dumont, Nadine Neumayer, Anil C. Seth +7",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "Context: Low-luminosity active galactic nuclei (LLAGNs) represent the most common mode of black hole accretion in the local Universe, yet their nuclear structure, stellar, and gas kinematics remain poorly constrained at parsec scales. Aims: We investigate the nuclear regions of eight nearby representative LLAGNs, the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": "karadelik"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
 "kaynak": "nasa",
