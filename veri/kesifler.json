@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-21T11:08:32Z",
+"guncellendi": "2026-12-21T16:04:01Z",
 "kaynak_durumu": {
-"nasa": 7,
+"nasa": 8,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -33,6 +33,18 @@
 "oa-namerica": 4
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
+"link": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+"tarih": "2026-12-21T15:00:28Z",
+"kredi": "NASA",
+"ozet": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
+"sim": "yorunge"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
 "kaynak": "nasa",
