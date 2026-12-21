@@ -321,6 +321,7 @@ const I18N = {
     g_make_mod: "Make moderator", g_unmake_mod: "Remove moderator", g_kick: "Remove", g_ban: "Remove and block", g_kick_q: "Remove this member?",
     g_approve: "Approve", g_reject: "Reject", g_noreqs: "No pending requests.", g_back: "← Groups", g_open_videos: "Open group videos →",
     g_videos_d: "Videos shared only in this group.", g_hide: "Hide group (admin)", g_show: "Unhide group (admin)", g_hidden: "This group is hidden by the moderators.",
+    g_safety: "🔒 Only group members can read this chat. Never share passwords, addresses or phone numbers. Report anything that goes wrong.",
     g_chat_join: "Only members can read and write in the group chat.",
     t_explore: "🌍 Explore", t_following: "👥 Following", t_top: "🔥 Popular",
     compose_ph: "What did you discover? Share an experiment, a question or an idea…", post: "Post", attached: "Attached simulation", remove: "Remove",
@@ -404,6 +405,7 @@ const I18N = {
     g_make_mod: "Yardımcı yönetici yap", g_unmake_mod: "Yöneticilikten al", g_kick: "Çıkar", g_ban: "Çıkar ve engelle", g_kick_q: "Bu üye çıkarılsın mı?",
     g_approve: "Onayla", g_reject: "Reddet", g_noreqs: "Bekleyen istek yok.", g_back: "← Gruplar", g_open_videos: "Grup videolarını aç →",
     g_videos_d: "Yalnızca bu grupta paylaşılan videolar.", g_hide: "Grubu gizle (yönetici)", g_show: "Grubu göster (yönetici)", g_hidden: "Bu grup yönetim tarafından gizlendi.",
+    g_safety: "🔒 Bu sohbeti yalnızca grup üyeleri okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters giderse şikâyet et.",
     g_chat_join: "Grup sohbetini yalnızca üyeler okuyup yazabilir.",
     t_explore: "🌍 Keşfet", t_following: "👥 Takip", t_top: "🔥 Popüler",
     compose_ph: "Ne keşfettin? Bir deney, bir soru ya da bir fikir paylaş…", post: "Paylaş", attached: "Eklenen simülasyon", remove: "Kaldır",
@@ -1517,7 +1519,7 @@ async function renderChat(username, grp = null) {
   }
   wrap.append(head);
   const list = el("div", "chat");
-  const safety = el("p", "muted small dmsafe", t("dm_safety")); list.append(safety);
+  const safety = el("p", "muted small dmsafe", grp ? t("g_safety") : t("dm_safety")); list.append(safety);
   wrap.append(list);
   // Ek seçici alanı + yazma çubuğu
   const tray = el("div", "tray"); tray.hidden = true;
