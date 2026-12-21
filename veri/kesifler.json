@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-21T07:44:54Z",
+"guncellendi": "2026-12-21T11:08:32Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -28,8 +28,8 @@
 "oa-mideast": 5,
 "oa-africa": 4,
 "oa-latam": 5,
-"oa-oceania": 4,
-"oa-europe": 3,
+"oa-oceania": 5,
+"oa-europe": 4,
 "oa-namerica": 4
 },
 "ogeler": [
@@ -177,6 +177,127 @@
 "sim": "karadelik"
 },
 {
+"id": "openalex:W7140191615",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Finite-size signatures of many-body mobility edges in one dimension from efficient and interpretable feature-based learning with Kolmogorov-Arnold networks",
+"link": "https://doi.org/10.1088/1674-1056/aed11a",
+"yazar": "Siqi Dai, Tian-Cheng Yi, Xingbo Wei +1",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "We study the many-body localization (MBL) transition in interacting fermionic systems on disordered one-dimensional lattices using a physics-informed machine-learning framework. Instead of feeding full many-body wave functions into the model, we construct a compact feature representation based on four physically…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Chinese Physics B",
+"sim": "kuantum",
+"oa": "https://arxiv.org/pdf/2603.21807"
+},
+{
+"id": "openalex:W7253355990",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "A counterexample to the purity conjecture of Mao, Wang, Gu and Li for uniform certification",
+"link": "https://doi.org/10.5281/zenodo.25466901",
+"yazar": "Haobo Ma, Wenlin Zhang",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "We refute Conjecture 2 of Mao, Wang, Gu and Li (arXiv:2508.09259v2, Supplementary Materials, p. 2, Two Conjectures) for finite-copy uniform certification at linked fidelity thresholds by constructing a six-qubit singlet and a rank-two state with identical laws in every common basis. Two bases determine the singlet…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"SG"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "kuantum"
+},
+{
+"id": "openalex:W7253383423",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Current-induced selective reconfiguration of domain walls and pathway switching in the magnetic Weyl semimetal EuB 6",
+"link": "https://doi.org/10.1088/0256-307x/44/2/020709",
+"yazar": "Zhaofeng Zhu, Shiyu Zhu, Yunhao 云昊 Wang 王 +8",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "Electrical control of magnetic domain walls (DWs) is of critical importance to magnetic memory and logic devices. In the magnetic Weyl semimetal EuB 6, theory predicts that charge accumulation in electronic states bound to domain walls can enable electrical manipulation of DWs, yet direct experimental evidence for…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Chinese Physics Letters",
+"sim": "manyetizma"
+},
+{
+"id": "openalex:W7253761399",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "¿Qué se veía en el cielo de Jerusalén entre el 12 y el 1 a. C.? Fenómenos propuestos como «estrella de Belén» calculados con JPL DE441",
+"link": "https://doi.org/10.5281/zenodo.25465529",
+"yazar": "Carlos Darío Vásconez Paredes",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "Nota de investigación 01 de Yachay Deep Research Institute. Presenta el cielo visible desde Jerusalén y Belén entre el 12 y el 1 a. C., calculado con la efeméride JPL DE441, en el marco de la discusión sobre la «estrella de Belén» reabierta por Adair (2026, doi:10.1038/s40494-026-03127-w). Se catalogaron 108…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"EC"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": null
+},
+{
+"id": "openalex:W7253383774",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "Projective pi-Flux Mirror Valves, Quasi-Bound-in-Continuum Buffers, and Palindromic Gate-Ordering Parity Extinction in Superconducting Qubit Ladders",
+"link": "https://doi.org/10.5281/zenodo.25466903",
+"yazar": "Robert Kadlec",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "Can a purely real, static superconducting qubit ladder—requiring zero complex hoppings, zero Floquet drives, and half the active tunable couplers of a standard whole-bond cut—enforce an exact broadband single-photon transmission zero, trap itinerant microwave wavepackets inside the passband, and separate…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CZ"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "kuantum"
+},
+{
+"id": "openalex:W7253183647",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "A rank-three counterexample to a conjecture on Bell-type operator bounds for the five-cycle (KCBS) scenario",
+"link": "https://doi.org/10.5281/zenodo.25467598",
+"yazar": "Yi Yu",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "For five projectors P_1,...,P_5 with P_i P_{i+1}=0 (indices mod 5), the conjecture of arXiv:2611.24604 v2 (conj:kcbs, 'pentagon bound') states that lambda_max(sum P_i) - 2 is at most max_i of the product of two order scores. We exhibit five rank-three projectors in dimension 15 for which this fails, with ratio at…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": null
+},
+{
+"id": "openalex:W7253445949",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Bit retrieval on a quantum path in linear evolution time",
+"link": "https://doi.org/10.5281/zenodo.25466207",
+"yazar": "Saman Farhat",
+"tarih": "2026-12-21T00:00:00Z",
+"ozet": "A particle moves along a path whose sites store bits. Each position measurement allows a local read and leaves the particle at the observed site. Given an address, how quickly can a controller read its bit by choosing when to measure? For a quantum walk with fixed nearest-neighbor coupling, our rule chooses waits from…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IR",
+"US"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "kuantum"
+},
+{
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -189,8 +310,8 @@
 },
 {
 "id": "openalex:W7166506371",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
 "tur": "makale",
 "baslik": "MSA-3D: Rotation curves and dark matter fractions at z~0.5-1.7 with JWST/NIRSpec",
 "link": "https://doi.org/10.1051/0004-6361/202661672",
@@ -273,7 +394,110 @@
 "CO"
 ],
 "yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": "ruzgar"
+"sim": "ruzgar",
+"oa": "https://zenodo.org/records/25433001/files/main.pdf"
+},
+{
+"id": "openalex:W7253109817",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "The Five-Party Schmidt-Rank Cone and Four-Party Rényi-0 Inequalities",
+"link": "https://doi.org/10.5281/zenodo.25465106",
+"yazar": "Ofek I. Cohen",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "A pure state of five parties has fifteen Schmidt ranks, one for each bipartition. We specify all homogeneous linear inequalities among their logarithms. The closed convex cone generated by these vectors, over arbitrary finite local dimensions, has 210 facets in eleven families under permutations of the parties. By…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IL"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": null
+},
+{
+"id": "openalex:W7253268006",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "An Integrated CRITIC–VIKOR Framework with Local Degree Dimension for Influential Node Identification in Complex Networks",
+"link": "https://doi.org/10.63841/iue34576",
+"yazar": "Khabat Atar Abdullah, Zhawen Mustafa, Darwn Ramazan Ali",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "Identifying influential nodes is an important task in complex-network analysis because structurally important nodes can strongly affect information diffusion, network connectivity, and system robustness. However, individual centrality measures capture different aspects of node importance and may produce inconsistent…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IQ"
+],
+"yer": "Academic Journal of International University of Erbil",
+"sim": "gorelilik"
+},
+{
+"id": "openalex:W7253663785",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Fell stability of the null generators of future causal boundaries under C^0_{\\mathrm{loc}} perturbations of the metric",
+"link": "https://doi.org/10.5281/zenodo.25456265",
+"yazar": "Mahmoud F. Abdel-Sattar",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "Let $S$ be a nonempty compact subset of a manifold $M$, and let $g_\\varepsilon\\to g_0$ in $C^0_{\\mathrm{loc}}$ be smooth Lorentzian metrics whose causal cones lie inside those of a fixed globally hyperbolic metric $\\tilde g$. The boundaries $N_\\varepsilon=\\partial J^+_{g_\\varepsilon}(S)$ converge to $N_0$ in the Fell…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"EG"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "gorelilik"
+},
+{
+"id": "openalex:W7214000787",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "Simulación Multiescala de Materiales Heterogéneos mediante un Esquema Híbrido que Combina el Método de Elementos Finitos y Operadores Neuronales de Fourier",
+"link": "https://doi.org/10.70567/mc.v43.ocsid8841",
+"yazar": "Braian A. Desía, Benjamín A. Tourn",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "El modelado multiescala de materiales heterogéneos bajo cargas externas implica resolver el problema de equilibrio mecánico en al menos dos escalas. Se plantea un esquema híbrido de dos escalas para materiales bifásicos de fracción de fase fija en régimen elástico: la macroescala se resuelve mediante el método de…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AR"
+],
+"yer": "Mecánica Computacional",
+"sim": null
+},
+{
+"id": "openalex:W7253093742",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "Bayesian Optimization Aplicada a Cavitación Láser bajo Excitación Acústica para la Identificación de Eventos Extremos de Luminiscencia",
+"link": "https://doi.org/10.70567/mc.v43.ocsid9023",
+"yazar": "Alberto F. Lara, Pablo Chehade, Thomás M. Pandiani +1",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "La combinación de cavitación láser y excitación acústica produce una dinámica de burbujas altamente no lineal, sensible a la energía del láser, la amplitud y frecuencia acústicas y la fase relativa entre el disparo láser y el campo acústico. Su alta dimensionalidad y carácter estocástico vuelven inviable una…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AR"
+],
+"yer": "Mecánica Computacional",
+"sim": "gorelilik"
+},
+{
+"id": "openalex:W7253091066",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Gravitational Geodes in a Partially Ordered Multiverse, Part 3: Unified gUest Observational Signatures, Accretion Imprints, and Sideways Coalescence of the Nucleated Minimal Gravitational Geode",
+"link": "https://doi.org/10.5281/zenodo.25437521",
+"yazar": "Danny Maynard",
+"tarih": "2026-12-20T00:00:00Z",
+"ozet": "This treatise (Part 03) establishes the multi-messenger observational framework for testing the Minimal Maynard Gravitational Geode (MGG) and Partially Ordered Black Hole (P = (U, = M_min(l_min), chi_min <= chi <= chi_max), partitioning compact stellar endpoints across sterile neutron stars, non-magnetized…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "karadelik"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
@@ -400,7 +624,8 @@
 "NG"
 ],
 "yer": "Sokoto Journal of Geographical Studies",
-"sim": "ses"
+"sim": "ses",
+"oa": "https://sjgs.org.ng/ojs/index.php/ogsdata/article/download/111/93"
 },
 {
 "id": "openalex:W7253011137",
@@ -480,14 +705,15 @@
 "link": "https://doi.org/10.1002/jcc.70605",
 "yazar": "Emmanouil C. Semidalas, Amir Karton",
 "tarih": "2026-12-19T00:00:00Z",
-"ozet": "We present the NCONF862 database, a large‐scale benchmark set of 862 CCSD(T)/CBS conformational energies calculated at the W1‐F12 level for saturated nitrogen hydrides (N 4 H 6, N 5 H 7, N 6 H 8, and N 7 H 9). The relative energies in NCONF862 range from 0.26 to 18.60 kcal/mol. Benchmarking against this reference data…",
+"ozet": "We present the NCONF862 database, a large-scale benchmark set of 862 CCSD(T)/CBS conformational energies calculated at the W1-F12 level for saturated nitrogen hydrides (N4H6, N5H7, N6H8, and N7H9). The relative energies in NCONF862 range from 0.26 to 18.60 kcal/mol. Benchmarking against this reference data shows that…",
 "kredi": "OpenAlex (CC0 metadata)",
 "ulkeler": [
 "AU",
 "GR"
 ],
 "yer": "Journal of Computational Chemistry",
-"sim": "gorelilik"
+"sim": "gorelilik",
+"oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jcc.70605"
 },
 {
 "id": "openalex:W7253050505",
@@ -680,6 +906,80 @@
 ],
 "yer": "Zenodo (CERN European Organization for Nuclear Research)",
 "sim": "manyetizma"
+},
+{
+"id": "openalex:W7253015769",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Derivation of Emission-Line Ratio Maps from Hubble Space Telescope Data Using Python and Analysis of Ionization Stratification in the Ring Nebula (M57)",
+"link": "https://doi.org/10.47119/ijrp10021111220269978",
+"yazar": "Mustafa S. Srayyih",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "This study uses narrow-band data from the Hubble Space Telescope (HST) to explore the ionization structure of the Ring Nebula, M57 (NGC 6720). Python was used to process and analyze images obtained through the F469N, F502N, F656N, F658N, and F673N filters, which correspond to the He II, [OIII], Hα, [NII], and [SII]…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IQ"
+],
+"yer": "International Journal of Research Publications",
+"sim": "gaz",
+"oa": "https://www.ijrp.org/paper-detail/9978.pdf"
+},
+{
+"id": "openalex:W7247636419",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Spectral Graph Analysis of Intra-African Trade Through Eigenvalue and Entropy Indicators for AfCFTA Monitoring",
+"link": "https://doi.org/10.3390/e28121418",
+"yazar": "Taiwo Marcus Akinmuyisitan, Olayiwola Babarinsa, Ojo Olaitan Moses +3",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Did intra-African export growth in the first years of the African Continental Free Trade Area (AfCFTA) come mainly from existing trade relationships or from newly observed corridors? We address this question with spectral graph measures and entropy-based indicators. We build the land-border graph of the 54 African…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"GB",
+"NG",
+"US"
+],
+"yer": "Entropy",
+"sim": "gaz"
+},
+{
+"id": "openalex:W7252984533",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Molecular Inventories of Exoplanet Atmospheres in the JWST Era: A Review of Transmission and Emission Spectroscopy",
+"link": "https://doi.org/10.62292/njp.v35(s).2026.792",
+"yazar": "Chijioke Onyia, Chukwujekwu Nworah Ofodum, Uju Sonnia Akubue +4",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "The James Webb Space Telescope (JWST) has moved exoplanet atmospheric science from a few broadband features to multi-species inventories, but earlier reviews predate most reanalyses and do not grade the evidence for individual detections. This narrative review synthesises JWST transmission, emission and phase-curve…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NG"
+],
+"yer": "Nigerian Journal of Physics",
+"sim": "yorunge",
+"oa": "https://njp.nipngr.org/index.php/njp/article/download/792/555"
+},
+{
+"id": "openalex:W7253021356",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Level set-inspired physics-informed deep neural networks for moving boundary problems",
+"link": "https://doi.org/10.1016/j.engappai.2026.116957",
+"yazar": "Sanchita Malla, Sitikantha Roy, Dietmar Oelz",
+"tarih": "2026-12-19T00:00:00Z",
+"ozet": "Physics-informed machine learning has shown significant success in solving parametric partial differential equations with fixed boundaries. However, its application to moving boundary problems remains relatively limited and often problem-specific. In this work, we introduce a deep learning framework inspired by the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU",
+"IN"
+],
+"yer": "Engineering Applications of Artificial Intelligence",
+"sim": "gorelilik",
+"oa": "https://www.sciencedirect.com/science/article/pii/S0952197626032410/pdf"
 },
 {
 "id": "nasa:https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
@@ -3448,309 +3748,6 @@
 "yer": "Journal of Physics G Nuclear and Particle Physics",
 "sim": "elektrik",
 "oa": "https://iopscience.iop.org/article/10.1088/1361-6471/aed0cf/pdf"
-},
-{
-"id": "openalex:W7252841997",
-"kaynak": "oa-tr",
-"kaynak_ad": "Research · Türkiye",
-"tur": "makale",
-"baslik": "Reflection-deformed intersubband response in finite GaAs/AlGaAs quantum-well models: spectral-weight bounds and iso-resonant coupling",
-"link": "https://doi.org/10.1088/1361-6463/aed0c7",
-"yazar": "Ahmet Taş",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "Intersubband resonance energies alone do not determine optical coupling. We examine this distinction in a finite GaAs/AlGaAs quantum-well effective model with reflection-deformed Wigner–Dunkl kinematics. Parity-resolved states, weighted dipoles and a reflection-dependent oscillator-strength sum rule are calculated…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TR"
-],
-"yer": "Journal of Physics D Applied Physics",
-"sim": "kuantum",
-"oa": "https://iopscience.iop.org/article/10.1088/1361-6463/aed0c7/pdf"
-},
-{
-"id": "openalex:W7252848116",
-"kaynak": "oa-tr",
-"kaynak_ad": "Research · Türkiye",
-"tur": "makale",
-"baslik": "SARI Part IV: Corrections to Parts I–III, a Numerical Study of Positive-Energy Warp Shells, and a Falsifiable Experimental Roadmap",
-"link": "https://doi.org/10.5281/zenodo.25378471",
-"yazar": "Mehmet Sari",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "This fourth report in the SARI series does four things. (i) It openly corrects Parts I–III: the stated thrusts of the SARI Casimir/dynamical-Casimir array exceed the photon-pressure bound F ≤ P/c by factors of 3×10^1 to 7×10^5; several efficiency constants were hand-calibrated; the FDTD model contained no moving…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TR"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": "gorelilik",
-"oa": "https://zenodo.org/records/25378472/files/SARI_Part_IV_v2.pdf"
-},
-{
-"id": "openalex:W2619150075",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Radioactive contamination of the soil of springs and wells of the Najaf Sea Depression",
-"link": "https://doi.org/10.36322/jksc.v1i3.4641",
-"yazar": "محمود عبدالحسن جويهل, عايد جاسم حسين",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "In it, the researcher determined the location of the study area and its climatic characteristics .",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IQ"
-],
-"yer": "Journal of Kufa Studies Center",
-"sim": null
-},
-{
-"id": "openalex:W7124692122",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Hysteresis in the complex nonlinear refractive index of a homogeneous and isotropic medium",
-"link": "https://doi.org/10.1103/wxrs-tdf4",
-"yazar": "Igor Kuzmenko, Y. B. Band, Yshai Avishai +1",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "We determine the permittivity, ϵ ( ω ) , for a medium with a cubic (Kerr) nonlinearity, modeling it as a Duffing oscillator driven at frequency ω , and show that the nonlinear refractive index n ( ω , E ( ω ) ) and the nonlinear absorption coefficient α ( ω , E ( ω ) ) exhibit hysteresis when the light intensity is…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IL"
-],
-"yer": "Physical Review A",
-"sim": "dalgalar",
-"oa": "https://arxiv.org/pdf/2601.11411"
-},
-{
-"id": "openalex:W7128807490",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Reionization bubbles from real-space cross-correlations of line-intensity maps",
-"link": "https://doi.org/10.1103/93wr-n2fd",
-"yazar": "Émilie Thélie, Sarah Libanore, Yonatan Sklansky +2",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "We propose a new way to reconstruct the ionized-bubble size distribution during the Epoch of Reionization (EoR) through the real-space cross-correlation of 21-cm and star-forming line-intensity maps. Understanding the evolution and timing of the EoR is crucial for both astrophysics and cosmology, and a wealth of…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IL",
-"US"
-],
-"yer": "Physical Review D",
-"sim": null,
-"oa": "https://arxiv.org/pdf/2602.12277"
-},
-{
-"id": "openalex:W7130696701",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Probing ultralight dark matter at the mega-planck scale with the thorium nuclear clock",
-"link": "https://doi.org/10.1038/s41467-026-79638-8",
-"yazar": "Jason Arakawa, Jack F. Doyle, Elina Fuchs +10",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "Ultralight dark matter is expected to induce oscillations of nuclear parameters. These oscillations are characterized by extremely weak couplings or high suppression scales, with the Planck scale – the characteristic scale of quantum gravity – serving as a natural benchmark. Probing this phenomenon requires systems…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"AT",
-"DE",
-"IL",
-"JP",
-"US"
-],
-"yer": "Nature Communications",
-"sim": "kuantum",
-"oa": "https://www.nature.com/articles/s41467-026-79638-8_reference.pdf"
-},
-{
-"id": "openalex:W7154980088",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Simultaneous PW-scale laser driven MeV x-ray and neutron beam characterization for dual probing capability",
-"link": "https://doi.org/10.1103/dkkp-rdhv",
-"yazar": "Itamar Cohen, Weipeng Yao, N. Mirkovic +28",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "Laser-driven, high-brilliance secondary sources (electrons, ions, neutrons, X-rays) open new perspectives for compact material probing and imaging of high-speed events. A key advantage is their ability to perform multiplexed probing, as these sources are generated simultaneously in a single shot using a single laser…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CA",
-"CZ",
-"FR",
-"IL",
-"RO",
-"US"
-],
-"yer": "Physical Review Accelerators and Beams",
-"sim": "optik"
-},
-{
-"id": "openalex:W7155177445",
-"kaynak": "oa-africa",
-"kaynak_ad": "Research · Africa",
-"tur": "makale",
-"baslik": "Propagation-based classification of linear magnetoelectric response in dielectrics",
-"link": "https://doi.org/10.1088/1402-4896/aec905",
-"yazar": "Eduardo Bittencourt, Elliton O. S. Brandão, Érico Goulart +1",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "We study electromagnetic wave propagation in homogeneous dielectrics endowed with a linear magnetoelectric (ME) response in the geometric-optics regime. Assuming isotropic permittivity and permeability while keeping a generic 3 × 3 ME matrix α i j, we derive the eikonal (Fresnel) eigenvalue problem for the…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"BR",
-"ZA"
-],
-"yer": "Physica Scripta",
-"sim": "manyetizma",
-"oa": "https://arxiv.org/pdf/2604.19235"
-},
-{
-"id": "openalex:W7204010728",
-"kaynak": "oa-africa",
-"kaynak_ad": "Research · Africa",
-"tur": "makale",
-"baslik": "Squeezed-Thermal Optomechanics: Tunable Quantum Correlations",
-"link": "https://doi.org/10.3390/photonics13121206",
-"yazar": "Tarekegn O, Misrak Getahun",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "We theoretically investigate quantum correlations in a driven optomechanical system comprising a degenerate parametric oscillator (DPO) cavity coupled to a squeezed vacuum reservoir and a mechanical mode coupled to a thermal bath. Employing the master equation formalism and mean-field decomposition, we derive exact…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ET"
-],
-"yer": "Photonics",
-"sim": "kuantum",
-"oa": "https://www.mdpi.com/2304-6732/13/12/1206/pdf"
-},
-{
-"id": "openalex:W7249786262",
-"kaynak": "oa-africa",
-"kaynak_ad": "Research · Africa",
-"tur": "makale",
-"baslik": "CM Microscopii: an ER UMa-type dwarf nova with a permanent-superhumper standstill",
-"link": "https://doi.org/10.1093/mnras/stag2444",
-"yazar": "Yusuke Tampo, David A. H. Buckley, Nikita Rawat +4",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "We report new optical studies of the cataclysmic variable, CM Mic, aiming to understand its hybrid light-curve properties of multiple dwarf-nova subtypes. The optical photometric observations covering superoutbursts and standstills that we study have been obtained from the Transiting Exoplanet Survey Satellite (TESS)…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"NL",
-"ZA"
-],
-"yer": "Monthly Notices of the Royal Astronomical Society",
-"sim": "yorunge",
-"oa": "https://academic.oup.com/mnras/advance-article-pdf/doi/10.1093/mnras/stag2444/75148147/stag2444.pdf"
-},
-{
-"id": "openalex:W7252851289",
-"kaynak": "oa-africa",
-"kaynak_ad": "Research · Africa",
-"tur": "makale",
-"baslik": "Forecast Horizon and Model Performance in Ambient Gamma Radiation Monitoring: Evidence from Five United States RadNet Stations",
-"link": "https://doi.org/10.3390/radiation6040052",
-"yazar": "Phoka Caiphus Rathebe, Thokozani Patrick Mbonane",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "We compared ordinary persistence, daily seasonal persistence, autoregressive ridge regression and histogram gradient boosting using hourly dose-equivalent-rate records from five US Environmental Protection Agency RadNet stations during 2022–2024. The primary models used radiation history and calendar terms, with…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ZA"
-],
-"yer": "Radiation",
-"sim": "gorelilik",
-"oa": "https://www.mdpi.com/2673-592X/6/4/52/pdf"
-},
-{
-"id": "openalex:W4404306861",
-"kaynak": "oa-oceania",
-"kaynak_ad": "Research · Oceania",
-"tur": "makale",
-"baslik": "Enumeration of all superconducting circuits up to five nodes",
-"link": "https://doi.org/10.1103/658l-x6gx",
-"yazar": "Eli J. Weissler, Mohit Bhat, Zhenxing Liu +1",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "Nonlinear superconducting circuits can be used as amplifiers, transducers, and qubits. Only a handful have been analyzed or built, so useful configurations likely remain undiscovered. In this paper, we enumerate all unique nonlinear superconducting circuits—up to five nodes in size—built of capacitors, inductors, and…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"AU",
-"CN",
-"US"
-],
-"yer": "Physical Review Research",
-"sim": "kuantum"
-},
-{
-"id": "openalex:W7203872572",
-"kaynak": "oa-oceania",
-"kaynak_ad": "Research · Oceania",
-"tur": "makale",
-"baslik": "Bayesian penalized-spline recovery of stochastic gravitational-wave backgrounds in LISA",
-"link": "https://doi.org/10.1103/19lc-bmw2",
-"yazar": "Nazeela Aimen, Patricio Maturana‐Russel, Avi Vajpeyi +2",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "The detection of a stochastic gravitational-wave background (SGWB) is a primary science objective for the Laser Interferometer Space Antenna (LISA). However, extracting these signals is difficult because both the signal and the instrumental noise are stochastic and overlapping in the millihertz band. In this work, we…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"FR",
-"NZ"
-],
-"yer": "Physical Review D",
-"sim": "optik",
-"oa": "https://arxiv.org/pdf/2608.20629"
-},
-{
-"id": "openalex:W7203920592",
-"kaynak": "oa-oceania",
-"kaynak_ad": "Research · Oceania",
-"tur": "makale",
-"baslik": "The Kick Velocities of Neutron Stars in Binary Systems",
-"link": "https://doi.org/10.3847/1538-4357/aeb549",
-"yazar": "Paul H. W. Disberg, Ilya Mandel, Ryosuke Hirai",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "Neutron stars (NSs) receive natal kicks on their formation in supernovae (SNe). We consider constraints placed on the natal kick magnitudes by NSs in different classes of binary systems. We compare observed systems to predictions from the COMPAS rapid population synthesis code, where we apply kick models with varied…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"AU"
-],
-"yer": "The Astrophysical Journal",
-"sim": "gorelilik",
-"oa": "https://iopscience.iop.org/article/10.3847/1538-4357/aeb549/pdf"
-},
-{
-"id": "arxiv:2612.29768",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Robust Quantum Communication with Energy-Time Entanglement",
-"link": "https://arxiv.org/abs/2612.29768",
-"yazar": "Markus Leipe, Manasa Vannadil Surendran, Nicolas Tangarife Villamizar +7",
-"tarih": "2026-12-17T23:05:36Z",
-"ozet": "Scaling quantum networks requires protocols that tolerate environmental fluctuations with minimal alignment. Polarization-based protocols require tracking of polarization transformations during transmission, whereas energy-time encodings require interferometric phase stabilization between distant parties.…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum"
-},
-{
-"id": "arxiv:2612.29765",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Embracing Complexity: A prescription to live with complex extensions of gravity",
-"link": "https://arxiv.org/abs/2612.29765",
-"yazar": "Stephon Alexander, Anamaria Hell",
-"tarih": "2026-12-17T23:04:46Z",
-"ozet": "We study complex extensions of gravitational theories within a perturbative framework. Such theories are particularly appealing due to their polynomial structure, which offers a natural path to quantize gravity. However, their actions are complex, and thus require additional conditions to avoid pathologies. In this…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null
-},
-{
-"id": "arxiv:2612.29761",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "A Concept for the LILA Observatory GW Detector",
-"link": "https://arxiv.org/abs/2612.29761",
-"yazar": "Volker Quetschke, Teviet Creighton, Philippe Lognonné +6",
-"tarih": "2026-12-17T22:53:49Z",
-"ozet": "This paper presents a concept and astrophysical reach for the Lunar Interferometer Laser Antenna (LILA) Observatory gravitational wave (GW) detector. Applying projected, but plausible noise limitations, we present a strain sensitivity to detect astrophysical gravitational waves in the frequency range from millihertz…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik"
 },
 {
 "id": "aps:http://link.aps.org/doi/10.1103/Physics.19.176",
