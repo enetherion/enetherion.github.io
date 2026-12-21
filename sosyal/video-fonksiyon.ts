@@ -5,7 +5,7 @@
 //   B2_KEY_ID, B2_APP_KEY, B2_BUCKET (ör. fizik-videolar), B2_ENDPOINT (ör. s3.eu-central-003.backblazeb2.com)
 // İşlemler (POST, giriş gerekir):
 //   {"a":"sign","size":N,"type":"video/mp4","thumb":true}  -> imzalı yükleme bağlantıları
-//   {"a":"finish","key":..,"thumb":..,"title":..,"description":..,"science":bool,"w":..,"h":..,"dur":..}
+//   {"a":"finish","key":..,"thumb":..,"title":..,"description":..,"science":bool,"w":..,"h":..,"dur":..,"group_id"?:..}
 //   {"a":"delete","id":N}            -> sahibi ya da yönetici siler (dosyalar dahil)
 //   {"a":"setup"}                    -> yalnızca yönetici: depoya tarayıcıdan yükleme izni (CORS) verir
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -71,11 +71,23 @@ Deno.serve(async (req) => {
       const { data: uu } = await ud.auth.getUser();
       if (uu?.user) { viewer = uu.user.id; const { data: ad } = await db.from("admins").select("user_id").eq("user_id", viewer).maybeSingle(); admin = !!ad; }
     }
-    const { data: rows } = await db.from("videos").select("id,user_id,hidden,video_key,thumb_key").in("id", ids);
+    const { data: rows } = await db.from("videos").select("id,user_id,hidden,group_id,video_key,thumb_key").in("id", ids);
+    // Grup videoları: açık (gizlenmemiş) grupta herkes, gizli grupta yalnızca üyeler
+    const gids = [...new Set((rows || []).map((r) => r.group_id).filter(Boolean))];
+    const gOpen = new Set<number>(), gMember = new Set<number>();
+    if (gids.length) {
+      const { data: gs } = await db.from("groups").select("id,privacy,hidden").in("id", gids);
+      for (const g of gs || []) if (g.privacy === "open" && !g.hidden) gOpen.add(g.id);
+      if (viewer) {
+        const { data: ms } = await db.from("group_members").select("group_id").eq("user_id", viewer).in("group_id", gids);
+        for (const m of ms || []) gMember.add(m.group_id);
+      }
+    }
     const full = new Set((Array.isArray(b.full) ? b.full : []).map(Number));
     const out: Record<string, { v?: string; t?: string }> = {};
     for (const r of rows || []) {
       if (r.hidden && r.user_id !== viewer && !admin) continue;
+      if (r.group_id && !admin && !gOpen.has(r.group_id) && !gMember.has(r.group_id)) continue;
       const o: { v?: string; t?: string } = {};
       if (r.thumb_key) o.t = await presignGet(r.thumb_key);
       if (full.has(r.id)) o.v = await presignGet(r.video_key);
@@ -154,9 +166,15 @@ Deno.serve(async (req) => {
     if (tkey && tsize > 2 * 1024 * 1024) { await del(tkey); }
     const dur = Number(b.dur), w = Math.round(Number(b.w)), h = Math.round(Number(b.h));
     if (!(dur > 0 && dur <= MAX_DUR) || !(w >= 16 && h >= 16)) { await del(key); if (tkey) await del(tkey); return fail("meta"); }
+    let gid: number | null = null;
+    if (b.group_id != null) {
+      gid = Number(b.group_id);
+      const { data: gm } = await db.from("group_members").select("user_id").eq("group_id", gid).eq("user_id", uid).maybeSingle();
+      if (!Number.isInteger(gid) || !gm) { await del(key); if (tkey) await del(tkey); await db.from("video_uploads").delete().in("key", [key, tkey || key]); return fail("group", 403); }
+    }
     const row = {
-      user_id: uid, title: String(b.title || "").trim().slice(0, 120), description: String(b.description || "").trim().slice(0, 3000),
-      sci_status: b.science ? "pending" : "none", video_url: objUrl(key), video_key: key,
+      user_id: uid, group_id: gid, title: String(b.title || "").trim().slice(0, 120), description: String(b.description || "").trim().slice(0, 3000),
+      sci_status: b.science && !gid ? "pending" : "none", video_url: objUrl(key), video_key: key,
       thumb_url: tkey && tsize > 0 && tsize <= 2 * 1024 * 1024 ? objUrl(tkey) : null, thumb_key: tkey && tsize > 0 ? tkey : null,
       w: Math.min(w, 8192), h: Math.min(h, 8192), duration: Math.max(1, Math.round(dur)), size_bytes: size,
     };
@@ -168,9 +186,14 @@ Deno.serve(async (req) => {
 
   if (b.a === "delete") {
     const id = Number(b.id);
-    const { data: v } = await db.from("videos").select("id,user_id,title,video_key,thumb_key").eq("id", id).maybeSingle();
+    const { data: v } = await db.from("videos").select("id,user_id,title,group_id,video_key,thumb_key").eq("id", id).maybeSingle();
     if (!v) return fail("notfound", 404);
-    if (v.user_id !== uid && !isAdmin) return fail("forbidden", 403);
+    let gmod = false;
+    if (v.group_id && v.user_id !== uid && !isAdmin) {
+      const { data: gm } = await db.from("group_members").select("role").eq("group_id", v.group_id).eq("user_id", uid).maybeSingle();
+      gmod = !!gm && (gm.role === "owner" || gm.role === "mod");
+    }
+    if (v.user_id !== uid && !isAdmin && !gmod) return fail("forbidden", 403);
     await del(v.video_key); if (v.thumb_key) await del(v.thumb_key);
     await db.from("videos").delete().eq("id", id);
     if (isAdmin && v.user_id !== uid) {
