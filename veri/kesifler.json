@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-21T20:58:47Z",
+"guncellendi": "2026-12-21T21:56:15Z",
 "kaynak_durumu": {
-"nasa": 7,
+"nasa": 8,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -33,6 +33,18 @@
 "oa-namerica": 4
 },
 "ogeler": [
+{
+"id": "nasa:https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA Looks Ahead to Moon Base Mission Control",
+"link": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+"tarih": "2026-12-21T21:05:16Z",
+"kredi": "NASA",
+"ozet": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
+"sim": "roket"
+},
 {
 "id": "nasa:https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
 "kaynak": "nasa",
@@ -80,6 +92,42 @@
 "kredi": "NASA",
 "ozet": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
 "sim": "yorunge"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.178",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "The Hidden Debt of Writing with AI",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.178",
+"tarih": "2026-12-21T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "AI can sharpen scientific writing, but outsourcing too much of the process can hinder our growth as writers—and thinkers. [Physics 19, 178] Published Mon Dec 21, 2026",
+"sim": null
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.180",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Magnetic-Field-Free Control of Josephson Diodes",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.180",
+"tarih": "2026-12-21T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "In carefully designed devices, geometry can control quantum interference and nonreciprocal currents in Josephson junctions. [Physics 19, 180] Published Mon Dec 21, 2026",
+"sim": "manyetizma"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s159",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Harnessing Tin Defects in Diamond",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s159",
+"tarih": "2026-12-21T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A tin-bearing diamond film hosts robust quantum states. Placing the film in an optical cavity makes those states easier to address. [Physics 19, s159] Published Mon Dec 21, 2026",
+"sim": "kuantum"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
@@ -4729,30 +4777,6 @@
 "sim": "yorunge"
 },
 {
-"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.154",
-"kaynak": "aps",
-"kaynak_ad": "APS Physics",
-"tur": "haber",
-"baslik": "The Art of Asking Questions: From Stephen Hawking to AI",
-"link": "http://link.aps.org/doi/10.1103/Physics.19.154",
-"tarih": "2026-11-18T10:00:00Z",
-"kredi": "APS Physics",
-"ozet": "A former collaborator of Stephen Hawking reflects on what his approach to research can teach us about doing science with AI. [Physics 19, 154] Published Wed Nov 18, 2026",
-"sim": null
-},
-{
-"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s146",
-"kaynak": "aps",
-"kaynak_ad": "APS Physics",
-"tur": "haber",
-"baslik": "Controlling Single-Molecule Toroics",
-"link": "http://link.aps.org/doi/10.1103/Physics.19.s146",
-"tarih": "2026-11-18T10:00:00Z",
-"kredi": "APS Physics",
-"ozet": "Researchers have proposed a feasible way to manipulate the ring-like magnetic configurations of certain molecules. [Physics 19, s146] Published Wed Nov 18, 2026",
-"sim": "manyetizma"
-},
-{
 "id": "esa:https://www.esa.int/articles/prodex-at-40-advancing-european-space-science",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -4762,18 +4786,6 @@
 "tarih": "2026-11-17T12:03:28Z",
 "kredi": "ESA",
 "sim": null
-},
-{
-"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.156",
-"kaynak": "aps",
-"kaynak_ad": "APS Physics",
-"tur": "haber",
-"baslik": "Hawking’s Black Hole Paradox Exposed Clash Between Physics Theories",
-"link": "http://link.aps.org/doi/10.1103/Physics.19.156",
-"tarih": "2026-11-17T10:00:00Z",
-"kredi": "APS Physics",
-"ozet": "Published 50 years ago, the information paradox dramatically illustrated the conflicts between general relativity and quantum mechanics. [Physics 19, 156] Published Tue Nov 17, 2026",
-"sim": "karadelik"
 },
 {
 "id": "noirlab:http://noirlab.edu/public/news/noirlab2628/",
