@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-21T21:56:15Z",
+"guncellendi": "2026-12-21T22:55:44Z",
 "kaynak_durumu": {
-"nasa": 8,
+"nasa": 9,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -33,6 +33,30 @@
 "oa-namerica": 4
 },
 "ogeler": [
+{
+"id": "nasa:https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA Awards Contracts to Expand Moon Base Development",
+"link": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+"tarih": "2026-12-21T22:06:50Z",
+"kredi": "NASA",
+"ozet": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at approximately $160 million for…",
+"sim": "roket"
+},
+{
+"id": "nasa:https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
+"link": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+"tarih": "2026-12-21T21:27:20Z",
+"kredi": "NASA",
+"ozet": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA photography exhibit featuring images selected by the crew and accompanied by their personal reflections. NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch…",
+"sim": "roket"
+},
 {
 "id": "nasa:https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
 "kaynak": "nasa",
