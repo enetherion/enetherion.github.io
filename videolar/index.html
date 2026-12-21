@@ -124,7 +124,6 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
 const I18N = {
   tr: {
     back: "← Simülasyonlar", title: "Videolar", search: "Videolarda ara…", upload: "＋ Video yükle", login: "Giriş yap", community: "Topluluk",
-    g_back: "Gruba dön", g_priv: "Bu grup gizli. Videolarını yalnızca üyeler izleyebilir.", g_notmember: "Buraya yalnızca grup üyeleri yükleyebilir.", g_upto: "Yüklenecek grup:",
     sci: "🔬 Bilim", gen: "🎬 Genel", sci_info: "Yalnızca onaylı bilim videoları: deneyler, belgeseller, anlatımlar.", gen_info: "Topluluğun tüm diğer videoları.",
     vertical: "📱 Dikey videolar", horizontal: "Videolar", none: "Henüz video yok. İlk videoyu sen yükle!", nores: "Sonuç bulunamadı.",
     views: "izlenme", like: "👍 Beğen", liked: "👍 Beğendin", share: "🔗 Bağlantı", copied: "Bağlantı kopyalandı", report: "⚑ Şikâyet et", del: "🗑 Sil",
@@ -148,7 +147,6 @@ const I18N = {
   },
   en: {
     back: "← Simulations", title: "Videos", search: "Search videos…", upload: "＋ Upload video", login: "Sign in", community: "Community",
-    g_back: "Back to group", g_priv: "This group is private. Only members can watch its videos.", g_notmember: "Only group members can upload here.", g_upto: "Uploading to group:",
     sci: "🔬 Science", gen: "🎬 General", sci_info: "Approved science videos only: experiments, documentaries, explainers.", gen_info: "Everything else from the community.",
     vertical: "📱 Vertical videos", horizontal: "Videos", none: "No videos yet. Be the first to upload!", nores: "No results.",
     views: "views", like: "👍 Like", liked: "👍 Liked", share: "🔗 Link", copied: "Link copied", report: "⚑ Report", del: "🗑 Delete",
@@ -220,7 +218,7 @@ function dlg(msg, input) {
 }
 
 let sb, session = null, me = null, isAdmin = false, admins = new Set();
-const VSEL = "id,user_id,group_id,title,description,sci_status,video_url,thumb_url,w,h,duration,views,like_count,comment_count,hidden,created_at,profiles!videos_user_id_fkey(username,display_name,avatar,photo)";
+const VSEL = "id,user_id,title,description,sci_status,video_url,thumb_url,w,h,duration,views,like_count,comment_count,hidden,created_at,profiles!videos_user_id_fkey(username,display_name,avatar,photo)";
 
 function header() {
   document.documentElement.lang = lang;
@@ -270,31 +268,12 @@ async function renderHome(sec, q) {
     const b = el("button", "tab" + (sec === k ? " on" : ""), lb); b.onclick = () => go({ b: k }); tabs.append(b);
   }
   M.append(tabs, el("p", "muted small secinfo", sec === "bilim" ? t("sci_info") : t("gen_info")));
-  let qq = sb.from("videos").select(VSEL).eq("hidden", false).is("group_id", null).order("created_at", { ascending: false }).limit(60);
+  let qq = sb.from("videos").select(VSEL).eq("hidden", false).order("created_at", { ascending: false }).limit(60);
   qq = sec === "bilim" ? qq.eq("sci_status", "approved") : qq.neq("sci_status", "approved");
   if (q) qq = qq.ilike("title", "%" + q.replace(/[%_\\]/g, (c) => "\\" + c) + "%");
   const { data, error } = await qq;
   if (error) { M.append(el("div", "empty", t("error"))); return; }
   await listInto(M, data, q ? t("nores") : t("none"));
-}
-
-async function renderGroupVideos(slug) {
-  const M = $("#main"); M.replaceChildren();
-  const { data: g } = await sb.from("groups").select("id,slug,name,emoji,privacy").eq("slug", slug).maybeSingle();
-  if (!g) { M.append(el("div", "empty", t("notfound"))); return; }
-  let member = false;
-  if (me) { const { data: m } = await sb.from("group_members").select("role").eq("group_id", g.id).eq("user_id", me.id).maybeSingle(); member = !!m; }
-  const h = el("div", "row"); h.style.cssText = "margin:6px 0 16px;justify-content:space-between;flex-wrap:wrap;gap:10px";
-  const w = el("div"); const nm = el("h2", null, g.emoji + " " + g.name); nm.style.margin = "0";
-  const back = el("a", "muted small", "← " + t("g_back")); back.href = "../topluluk/?g=" + encodeURIComponent(g.slug) + "&lang=" + lang;
-  w.append(nm, back); h.append(w);
-  if (member) { const ub = el("a", "primary", t("upload")); ub.href = link({ yukle: 1, grup: g.slug }); ub.onclick = (e) => { e.preventDefault(); go({ yukle: 1, grup: g.slug }); };
-    ub.style.cssText = "padding:8px 14px;border-radius:9px;text-decoration:none"; h.append(ub); }
-  M.append(h);
-  const { data, error } = await sb.from("videos").select(VSEL).eq("group_id", g.id).order("created_at", { ascending: false }).limit(100);
-  if (error) { M.append(el("div", "empty", t("error"))); return; }
-  if (!data.length && g.privacy === "private" && !member) { M.append(el("div", "empty", "🔒 " + t("g_priv"))); return; }
-  await listInto(M, (data || []).filter((v) => !v.hidden || v.user_id === me?.id), t("none"));
 }
 
 async function renderChannel(username) {
@@ -305,7 +284,7 @@ async function renderChannel(username) {
   const w = el("div"); const nm = el("h2", null, pr.display_name); nm.style.margin = "0"; if (admins.has(pr.id)) nm.append(el("span", "badge", "✔"));
   const pl = el("a", "muted small", "@" + pr.username + " · " + t("community") + " →"); pl.href = "../topluluk/?u=" + encodeURIComponent(pr.username) + "&lang=" + lang;
   w.append(nm, pl); h.append(a, w); M.append(h);
-  const { data } = await sb.from("videos").select(VSEL).eq("user_id", pr.id).is("group_id", null).order("created_at", { ascending: false }).limit(100);
+  const { data } = await sb.from("videos").select(VSEL).eq("user_id", pr.id).order("created_at", { ascending: false }).limit(100);
   await listInto(M, (data || []).filter((v) => !v.hidden || v.user_id === me?.id), t("none"));
 }
 
@@ -395,8 +374,7 @@ async function renderWatch(id) {
   // Sıradakiler: aynı bölümden
   side.append(el("h2", null, t("up_next")));
   let nq = sb.from("videos").select(VSEL).eq("hidden", false).neq("id", v.id).order("created_at", { ascending: false }).limit(15);
-  if (v.group_id) nq = nq.eq("group_id", v.group_id);
-  else { nq = nq.is("group_id", null); nq = v.sci_status === "approved" ? nq.eq("sci_status", "approved") : nq.neq("sci_status", "approved"); }
+  nq = v.sci_status === "approved" ? nq.eq("sci_status", "approved") : nq.neq("sci_status", "approved");
   const { data: nx } = await nq; await signUrls((nx || []).map((n) => n.id)); for (const n of nx || []) side.append(card(n, { noAv: true }));
   // İzlenme: aynı tarayıcıdan 6 saatte bir sayılır
   const seen = JSON.parse(localStorage.getItem("vseen") || "{}"); const now = Date.now();
@@ -426,20 +404,12 @@ function putOnce(url, blob, type, onProg) {
     x.onerror = () => bad(new Error("net")); x.ontimeout = () => bad(new Error("net")); x.send(blob);
   });
 }
-const ERRS = { group: "g_notmember", net: "u_net", daily: "u_daily", full: "u_full", nokey: "u_off", profile: "u_profile", banned: "u_banned", size: "u_big", type: "u_type", meta: "u_bad", title: "u_need" };
+const ERRS = { net: "u_net", daily: "u_daily", full: "u_full", nokey: "u_off", profile: "u_profile", banned: "u_banned", size: "u_big", type: "u_type", meta: "u_bad", title: "u_need" };
 
-async function renderUpload(gslug) {
+function renderUpload() {
   const M = $("#main"); M.replaceChildren();
   if (!me) { M.append(el("div", "empty", t("u_profile"))); return; }
-  let grp = null;
-  if (gslug) {
-    const { data: g } = await sb.from("groups").select("id,slug,name,emoji").eq("slug", gslug).maybeSingle();
-    const { data: m } = g ? await sb.from("group_members").select("role").eq("group_id", g.id).eq("user_id", me.id).maybeSingle() : { data: null };
-    if (!g || !m) { M.append(el("div", "empty", t("g_notmember"))); return; }
-    grp = g;
-  }
   const box = el("div", "up"); box.append(el("h2", null, t("u_title")));
-  if (grp) box.append(el("p", "muted", t("g_upto") + " " + grp.emoji + " " + grp.name));
   const inp = el("input"); inp.type = "file"; inp.accept = "video/mp4,video/webm,video/quicktime"; inp.hidden = true;
   const drop = el("div", "drop"); drop.append(el("div", null, "🎬"), el("b", null, t("u_pick")), el("div", "muted small", t("u_rules")));
   drop.firstChild.style.fontSize = "42px"; drop.onclick = () => inp.click();
@@ -455,7 +425,6 @@ async function renderUpload(gslug) {
   const bar = el("div", "bar"); const fill = el("span"); bar.append(fill); bar.hidden = true;
   const err = el("p", "err"); err.hidden = true;
   const goB = el("button", "primary", t("u_go")); goB.disabled = true;
-  if (grp) ch.hidden = true;
   box.append(drop, inp, prev, el("p", "muted small", t("u_hevc")), title, desc, ch, okl, bar, err, goB); M.append(box);
   const info = el("p", "small"); info.hidden = true; box.insertBefore(info, title);
   let file = null, meta = null;
@@ -522,7 +491,7 @@ async function renderUpload(gslug) {
       if (thumb && s.thumbUrl) await putFile(s.thumbUrl, thumb, "image/webp");
       await putFile(s.url, up, type, (p) => { fill.style.width = Math.max(base + 1, Math.round(base + p * (97 - base))) + "%"; goB.textContent = t("u_up") + " %" + Math.round(p * 100); });
       const fin = await fn({ a: "finish", key: s.key, thumb: thumb && s.thumbUrl ? s.thumb : null, title: title.value.trim(), description: desc.value.trim(),
-        science: !grp && box.querySelector("input[name=sec]:checked").value === "bilim", w, h, dur: meta.dur, group_id: grp ? grp.id : null });
+        science: box.querySelector("input[name=sec]:checked").value === "bilim", w, h, dur: meta.dur });
       if (!fin.id) throw new Error(fin.error || "finish");
       removeEventListener("beforeunload", warn);
       fill.style.width = "100%"; toast(t("u_done")); go({ v: fin.id });
@@ -635,8 +604,7 @@ function route() {
   const q = new URLSearchParams(location.search);
   document.title = t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
   if (q.get("v")) return renderWatch(+q.get("v"));
-  if (q.get("yukle")) return renderUpload(q.get("grup"));
-  if (q.get("grup")) return renderGroupVideos(q.get("grup"));
+  if (q.get("yukle")) return renderUpload();
   if (q.get("yonet")) return renderAdmin();
   if (q.get("kanal")) return renderChannel(q.get("kanal"));
   $("#q").value = q.get("ara") || "";
