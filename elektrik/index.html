@@ -141,6 +141,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -422,26 +423,29 @@ function draw() {
   ctx.lineWidth = 1.5;
   for (const p of parts) {
     if (p.trail.length < 2) continue;
-    ctx.strokeStyle = p.q > 0 ? COL.pplus : COL.pminus; ctx.globalAlpha = 0.6;
-    ctx.beginPath();
-    p.trail.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
-    ctx.stroke();
+    // iz geriye doğru solar
+    ctx.strokeStyle = p.q > 0 ? COL.pplus : COL.pminus; const L = p.trail.length;
+    for (let k = 0; k < 4; k++) {
+      const i0 = Math.floor(L * k / 4), i1 = Math.min(L - 1, Math.floor(L * (k + 1) / 4)); if (i1 <= i0) continue;
+      ctx.globalAlpha = 0.08 + 0.5 * ((k + 1) / 4) ** 1.5; ctx.beginPath();
+      for (let i = i0; i <= i1; i++) { const [sx, sy] = toScreen(p.trail[i][0], p.trail[i][1]); i === i0 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy); }
+      ctx.stroke();
+    }
   }
   ctx.globalAlpha = 1;
   for (const p of parts) {
     const [sx, sy] = toScreen(p.x, p.y);
-    ctx.fillStyle = p.q > 0 ? COL.pplus : COL.pminus;
-    ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10;
-    ctx.beginPath(); ctx.arc(sx, sy, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.globalCompositeOperation = "lighter";
+    Cizim.glow(ctx, sx, sy, 12, p.q > 0 ? COL.pplus : COL.pminus, 0.55); Cizim.glow(ctx, sx, sy, 3.5, "#ffffff", 0.95);
+    ctx.globalCompositeOperation = "source-over";
   }
-  ctx.shadowBlur = 0;
   // Sabit yükler
   for (const c of charges) {
     const [sx, sy] = toScreen(c.x, c.y), r = radPx(c);
-    ctx.fillStyle = c.q > 0 ? COL.plus : COL.minus;
-    ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = "#fff"; ctx.font = `700 ${Math.round(r * 1.1)}px system-ui, sans-serif`;
+    // yüklü metal küre: renkli boyalı yüzey, yumuşak gölge, parlama
+    ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.beginPath(); ctx.ellipse(sx + r * 0.15, sy + r * 0.25, r * 1.02, r * 1.02, 0, 0, 7); ctx.fill();
+    Cizim.sphere(ctx, sx, sy, r, c.q > 0 ? "#d8503a" : "#3e6fd0", { metal: true });
+    ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.font = `600 ${Math.round(r * 1.05)}px 'Inter Variable', system-ui, sans-serif`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(c.q > 0 ? "+" : "−", sx, sy + 1);
   }

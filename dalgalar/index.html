@@ -129,6 +129,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -356,12 +357,23 @@ const tmp = [0, 0, 0];
 function render() {
   const d = img.data;
   for (let i = 0, j = 0; i < N; i++, j += 4) {
-    if (wall[i]) { d[j] = 190; d[j + 1] = 196; d[j + 2] = 210; d[j + 3] = 255; continue; }
+    if (wall[i]) {
+      // taş/beton engel: üst-sol kenarı açık, alt-sağ kenarı koyu (kabartma)
+      const lit = (i % GX > 0 && !wall[i - 1]) || (i >= GX && !wall[i - GX]), dark = (i % GX < GX - 1 && !wall[i + 1]) || (i + GX < N && !wall[i + GX]);
+      const k = lit ? 1.25 : dark ? 0.6 : 1; d[j] = 118 * k; d[j + 1] = 116 * k; d[j + 2] = 110 * k; d[j + 3] = 255; continue;
+    }
     if (mode === "wave") {
-      // Tepe = turuncu, çukur = mavi
-      const v = Math.tanh(u[i] * 2.2), a = Math.abs(v);
-      if (v > 0) { d[j] = 5 + 250 * a; d[j + 1] = 7 + 140 * a; d[j + 2] = 13 + 40 * a; }
-      else { d[j] = 5 + 60 * a; d[j + 1] = 7 + 150 * a; d[j + 2] = 13 + 242 * a; }
+      // Dalga leğeni görünümü: su yüzeyinin eğimine göre ışık (tepeler parlak, çukurlar koyu) + yansıma
+      const x = i % GX;
+      const ul = x > 0 ? u[i - 1] : u[i], ur = x < GX - 1 ? u[i + 1] : u[i], uu = i >= GX ? u[i - GX] : u[i], ud = i + GX < N ? u[i + GX] : u[i];
+      const sx_ = (ur - ul) * 9, sy_ = (ud - uu) * 9, h = Math.tanh(u[i] * 2.2);
+      const nd = (sx_ * 0.6 + sy_ * 0.8) / Math.sqrt(1 + sx_ * sx_ + sy_ * sy_); // ışık sol üstten
+      const lam = Math.max(0, Math.min(1, 0.32 - 0.9 * nd));
+      const spec = Math.pow(Math.max(0, -nd), 4) * 1.4;
+      const up = Math.max(0, h) * 0.5;
+      d[j] = 4 + 46 * lam + 235 * spec + 40 * up;
+      d[j + 1] = 12 + 108 * lam + 230 * spec + 70 * up;
+      d[j + 2] = 17 + 128 * lam + 220 * spec + 75 * up;
     } else {
       ramp(1 - Math.exp(-Math.sqrt(inten[i]) * 3.2), tmp);
       d[j] = tmp[0]; d[j + 1] = tmp[1]; d[j + 2] = tmp[2];
@@ -374,8 +386,8 @@ function render() {
 
   const sx = W / GX, sy = H / GY;
   // Kaynaklar
-  ctx.fillStyle = "#ffffff";
-  for (const s of sources) { ctx.beginPath(); ctx.arc((s.x + 0.5) * sx, (s.y + 0.5) * sy, 4, 0, Math.PI * 2); ctx.fill(); }
+  // kaynaklar: suya dalıp çıkan küçük çelik uç
+  for (const s of sources) Cizim.sphere(ctx, (s.x + 0.5) * sx, (s.y + 0.5) * sy, 5, "#9aa1aa", { metal: true });
   if (plane) {
     ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.setLineDash([4, 5]); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo((PX + 0.5) * sx, 0); ctx.lineTo((PX + 0.5) * sx, H); ctx.stroke(); ctx.setLineDash([]);
@@ -392,7 +404,7 @@ function drawScreen(sx, sy) {
   ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0, H); ctx.stroke();
   ctx.fillStyle = "rgba(5,7,13,.55)"; ctx.fillRect(x0 + 1, 0, W - x0, H);
-  ctx.strokeStyle = "#ffd36b"; ctx.lineWidth = 2;
+  ctx.strokeStyle = "#e9b45a"; ctx.lineWidth = 1.8;
   ctx.beginPath();
   for (let y = SPONGE; y < GY - SPONGE; y++) {
     const px = x0 + (inten[y * GX + XS] / max) * span, py = (y + 0.5) * sy;

@@ -427,7 +427,12 @@ function render() {
   for (let y = 0; y < NY; y++) {
     for (let x = 0; x < NX; x++) {
       const i = y * NX + x, o = i * 4;
-      if (bar[i]) { data[o] = 200; data[o + 1] = 206; data[o + 2] = 218; data[o + 3] = 255; continue; }
+      if (bar[i]) {
+        // engel: fırçalanmış alüminyum, sol üstten ışık (kenara göre kabartma)
+        const lit = (x > 0 && !bar[i - 1]) || (y > 0 && !bar[i - NX]), dark = (x < NX - 1 && !bar[i + 1]) || (y < NY - 1 && !bar[i + NX]);
+        const k = (lit ? 1.18 : dark ? 0.55 : 0.9) * (0.96 + 0.08 * ((x * 7 + y * 13) % 5) / 5);
+        data[o] = Math.min(255, 168 * k); data[o + 1] = Math.min(255, 172 * k); data[o + 2] = Math.min(255, 178 * k); data[o + 3] = 255; continue;
+      }
       let s;
       if (view === "curl") {
         const xl = x > 0 ? i - 1 : i, xr = x < NX - 1 ? i + 1 : i, yu = y > 0 ? i - NX : i, yd = y < NY - 1 ? i + NX : i;
@@ -474,9 +479,9 @@ function advectSmoke(nsteps) {
 function drawChart(r) {
   const x0 = r.x, w = r.w, y0 = r.chartY, h = r.chartH;
   if (h < 40) return;
-  ctx.fillStyle = "#080b14"; ctx.fillRect(x0, y0, w, h);
-  ctx.strokeStyle = "#1b2335"; ctx.strokeRect(x0 + 0.5, y0 + 0.5, w - 1, h - 1);
-  ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left";
+  ctx.fillStyle = "#0d0f12"; ctx.fillRect(x0, y0, w, h);
+  ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.strokeRect(x0 + 0.5, y0 + 0.5, w - 1, h - 1);
+  ctx.fillStyle = "#8d9096"; ctx.font = "11px 'JetBrains Mono Variable', monospace"; ctx.textAlign = "left";
   ctx.fillText(t("chart"), x0, y0 - 8);
   const n = chartCl.length;
   if (n < 2) return;
@@ -507,8 +512,12 @@ function draw() {
   // Duman
   if (smoke) {
     const sx = r.w / NX, sy = r.h / NY;
-    ctx.fillStyle = "rgba(255,255,255,.55)";
-    for (let k = 0; k < np; k++) ctx.fillRect(r.x + px[k] * sx - 0.8, r.y + py[k] * sy - 0.8, 1.6, 1.6);
+    // duman: yumuşak, üst üste binince yoğunlaşan küçük bulutçuklar
+    if (!draw.puff) { const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d"), gr = g.createRadialGradient(8, 8, 0, 8, 8, 8); gr.addColorStop(0, "rgba(235,238,242,.55)"); gr.addColorStop(1, "rgba(235,238,242,0)"); g.fillStyle = gr; g.fillRect(0, 0, 16, 16); draw.puff = c; }
+    const ps = Math.max(3, sx * 2.2);
+    ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.5;
+    for (let k = 0; k < np; k++) ctx.drawImage(draw.puff, r.x + px[k] * sx - ps / 2, r.y + py[k] * sy - ps / 2, ps, ps);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
   }
   // Kuvvet okları (engelin ortasından)
   if (preset !== "empty" && steps > 400) {
@@ -521,9 +530,13 @@ function draw() {
       arrow(cx, cy, cx + cdAvg * sc, cy, "#ffb84d");
     }
   }
-  ctx.strokeStyle = "#1b2335"; ctx.strokeRect(r.x - 0.5, r.y - 0.5, r.w + 1, r.h + 1);
+  // tünel camı: kalın koyu çerçeve, iç kenarda ince yansıma
+  ctx.strokeStyle = "#2a2e35"; ctx.lineWidth = 4; ctx.strokeRect(r.x - 2, r.y - 2, r.w + 4, r.h + 4);
+  ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = 1; ctx.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
+  const gl = ctx.createLinearGradient(r.x, r.y, r.x, r.y + r.h * 0.35); gl.addColorStop(0, "rgba(255,255,255,.05)"); gl.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = gl; ctx.fillRect(r.x, r.y, r.w, r.h * 0.35);
   // Rüzgâr yönü
-  ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.font = "12px system-ui"; ctx.textAlign = "left";
+  ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.font = "11px 'JetBrains Mono Variable', monospace"; ctx.textAlign = "left";
   ctx.fillText("→ → →", r.x + 6, r.y + 16);
   drawChart(r);
 }

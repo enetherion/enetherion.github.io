@@ -305,34 +305,49 @@ function draw() {
   const { str, spec, wave } = layout();
   const ampPx = str.h * 0.85;
   // başlıklar
-  ctx.font = "12px system-ui, sans-serif"; ctx.fillStyle = "#8b93a7"; ctx.textAlign = "left";
+  ctx.font = "11px 'JetBrains Mono Variable', monospace"; ctx.fillStyle = "#8d9096"; ctx.textAlign = "left";
   ctx.fillText(t("string"), str.x0, str.y - str.h - 2);
-  // köprüler
-  ctx.fillStyle = "#5a4630";
-  for (const x of [str.x0, str.x1]) ctx.fillRect(x - 5, str.y - 14, 10, 28);
-  // dinlenme çizgisi
-  ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(str.x0, str.y); ctx.lineTo(str.x1, str.y); ctx.stroke();
+  // gül ağacı klavye: koyu ahşap, ince damar, nikel perde telleri (telin arkasında, gölgeli)
+  const fbT = str.y - 26, fbH = 52;
+  const wg = ctx.createLinearGradient(0, fbT, 0, fbT + fbH); wg.addColorStop(0, "#2a1a12"); wg.addColorStop(0.5, "#3a2418"); wg.addColorStop(1, "#1d120c");
+  ctx.fillStyle = wg; ctx.fillRect(str.x0, fbT, str.x1 - str.x0, fbH);
+  if (!draw.grain || draw.grain.w !== str.x1 - str.x0) {
+    const gc = document.createElement("canvas"); gc.width = Math.max(1, Math.round(str.x1 - str.x0)); gc.height = fbH; const gx2 = gc.getContext("2d");
+    for (let k = 0; k < 26; k++) { gx2.strokeStyle = `rgba(${k % 2 ? "0,0,0" : "120,80,50"},${0.06 + Math.random() * 0.08})`; gx2.lineWidth = 0.6 + Math.random() * 1.4; gx2.beginPath(); const y0 = Math.random() * fbH; gx2.moveTo(0, y0); for (let x = 0; x <= gc.width; x += 40) gx2.lineTo(x, y0 + Math.sin(x * 0.01 + k) * 2.5); gx2.stroke(); }
+    draw.grain = gc; gc.w = str.x1 - str.x0;
+  }
+  ctx.drawImage(draw.grain, str.x0, fbT);
+  for (let k = 1; k <= 19; k++) { // perdeler gerçek gitardaki yerlerinde: eşik → k. perde = ölçü × (1 − 2^(−k/12))
+    const fx = str.x0 + (1 - Math.pow(2, -k / 12)) * (str.x1 - str.x0);
+    ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.fillRect(fx, fbT, 2, fbH);
+    ctx.fillStyle = "rgba(196,200,206,.55)"; ctx.fillRect(fx - 1, fbT, 1.2, fbH);
+  }
+  // kemik köprüler
+  for (const x of [str.x0, str.x1]) {
+    const bg = ctx.createLinearGradient(x - 5, 0, x + 5, 0); bg.addColorStop(0, "#bdb4a0"); bg.addColorStop(0.4, "#f1ead8"); bg.addColorStop(1, "#9c937f");
+    ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(x - 4, str.y - 12, 11, 28);
+    ctx.fillStyle = bg; ctx.fillRect(x - 5, str.y - 14, 10, 28);
+  }
   // harmonik zarfı (hayalet): tek harmonik çalınıyorsa duran dalga zarfını göster
   const nz = [...amps].map((a, i) => (a ? i : 0)).filter(Boolean);
   if (nz.length === 1) {
     const n = nz[0], A = Math.abs(amps[n]) * Math.exp(-decay(n) * age) * ampPx;
-    ctx.strokeStyle = "rgba(110,168,255,.25)"; ctx.setLineDash([4, 5]);
+    ctx.strokeStyle = "rgba(233,180,90,.3)"; ctx.setLineDash([4, 5]);
     for (const s of [1, -1]) {
       ctx.beginPath();
       for (let i = 0; i <= 200; i++) { const x = i / 200; const px = str.x0 + x * (str.x1 - str.x0); const py = str.y - s * A * Math.sin(n * Math.PI * x); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
       ctx.stroke();
     }
     ctx.setLineDash([]);
-    ctx.fillStyle = "#ffb347";
+    ctx.fillStyle = "#e9b45a";
     for (let k = 1; k < n; k++) { ctx.beginPath(); ctx.arc(str.x0 + (k / n) * (str.x1 - str.x0), str.y, 4, 0, Math.PI * 2); ctx.fill(); }
   }
   // tel
   const thick = 1.2 + parseFloat($("#mu").value) * 0.22;
   const grad = ctx.createLinearGradient(0, str.y - 10, 0, str.y + 10);
-  grad.addColorStop(0, "#f4e3b5"); grad.addColorStop(1, "#b9975b");
-  ctx.strokeStyle = grad; ctx.lineWidth = thick;
-  ctx.beginPath();
+  grad.addColorStop(0, "#fff4d6"); grad.addColorStop(0.5, "#d9b66e"); grad.addColorStop(1, "#8a6a32");
+  ctx.lineCap = "round";
+  const stringPath = () => { ctx.beginPath();
   if (drag) {
     const px = str.x0 + drag.p * (str.x1 - str.x0);
     ctx.moveTo(str.x0, str.y); ctx.lineTo(px, str.y - drag.h * ampPx); ctx.lineTo(str.x1, str.y);
@@ -342,8 +357,11 @@ function draw() {
       const py = str.y - stringY(x, visT) * ampPx;
       i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
     }
-  }
-  ctx.stroke();
+  } };
+  // klavyeye düşen gölge, sonra bronz sarımlı tel
+  ctx.save(); ctx.translate(1.5, 4); stringPath(); ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = thick + 1; ctx.stroke(); ctx.restore();
+  stringPath(); ctx.strokeStyle = grad; ctx.lineWidth = thick; ctx.stroke();
+  ctx.save(); ctx.strokeStyle = "rgba(255,250,235,.5)"; ctx.lineWidth = Math.max(0.6, thick * 0.25); ctx.translate(0, -thick * 0.25); stringPath(); ctx.stroke(); ctx.restore();
   // flajole parmağı
   if (touchNode !== null) {
     const px = str.x0 + touchNode * (str.x1 - str.x0);
@@ -351,23 +369,24 @@ function draw() {
     ctx.beginPath(); ctx.ellipse(px, str.y - 16, 9, 13, 0, 0, Math.PI * 2); ctx.fill();
   }
   // spektrum
-  ctx.fillStyle = "#8b93a7"; ctx.fillText(t("spectrum"), spec.x, spec.y - 4);
-  ctx.strokeStyle = "#222b3d"; ctx.strokeRect(spec.x, spec.y, spec.w, spec.h);
+  ctx.fillStyle = "#8d9096"; ctx.font = "11px 'JetBrains Mono Variable', monospace"; ctx.fillText(t("spectrum"), spec.x, spec.y - 4);
+  ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.strokeRect(spec.x, spec.y, spec.w, spec.h);
   const nShow = 16, bw = spec.w / nShow;
   let maxA = 0; for (let n = 1; n <= nShow; n++) maxA = Math.max(maxA, Math.abs(amps[n]));
   for (let n = 1; n <= nShow; n++) {
     const a = maxA ? Math.abs(amps[n]) / maxA * Math.exp(-decay(n) * age) : 0;
     const hgt = a * (spec.h - 22);
-    ctx.fillStyle = `hsl(${210 - n * 9},80%,62%)`;
-    ctx.fillRect(spec.x + (n - 1) * bw + 3, spec.y + spec.h - 16 - hgt, bw - 6, hgt);
-    ctx.fillStyle = "#8b93a7"; ctx.textAlign = "center"; ctx.font = "10px system-ui, sans-serif";
+    const bx = spec.x + (n - 1) * bw + 3, by = spec.y + spec.h - 16 - hgt;
+    const sg = ctx.createLinearGradient(0, by, 0, by + hgt); sg.addColorStop(0, "#f0c77a"); sg.addColorStop(1, "rgba(233,180,90,.25)");
+    ctx.fillStyle = sg; ctx.fillRect(bx, by, bw - 6, hgt);
+    ctx.fillStyle = "#8d9096"; ctx.textAlign = "center"; ctx.font = "10px 'JetBrains Mono Variable', monospace";
     ctx.fillText(n, spec.x + (n - 0.5) * bw, spec.y + spec.h - 4);
   }
   ctx.textAlign = "left"; ctx.font = "12px system-ui, sans-serif";
   // ses dalgası (gerçek zaman ölçeği, 20 ms)
   if (wave) {
-    ctx.fillStyle = "#8b93a7"; ctx.fillText(t("wave"), wave.x, wave.y - 4);
-    ctx.strokeStyle = "#222b3d"; ctx.strokeRect(wave.x, wave.y, wave.w, wave.h);
+    ctx.fillStyle = "#8d9096"; ctx.fillText(t("wave"), wave.x, wave.y - 4);
+    ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.strokeRect(wave.x, wave.y, wave.w, wave.h);
     const F = f1(), mid = wave.y + wave.h / 2;
     let peak = 0; const vals = [];
     for (let i = 0; i <= 400; i++) {
