@@ -6,6 +6,8 @@
 // İşlemler (POST, giriş gerekir):
 //   {"a":"sign","size":N,"type":"video/mp4","thumb":true}  -> imzalı yükleme bağlantıları
 //   {"a":"finish","key":..,"thumb":..,"title":..,"description":..,"science":bool,"w":..,"h":..,"dur":..,"group_id"?:..}
+//   (finish ayrıca: visibility, comments_on, category, level, lang, tags[], sources[{ad,url}], sim, synthetic, license)
+//   {"a":"thumb","id":N} -> yeni kapak için imzalı bağlantı; {"a":"thumbset","id":N,"thumb":..} -> kapağı değiştirir
 //   {"a":"delete","id":N}            -> sahibi ya da yönetici siler (dosyalar dahil)
 //   {"a":"setup"}                    -> yalnızca yönetici: depoya tarayıcıdan yükleme izni (CORS) verir
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -51,6 +53,21 @@ async function head(key: string) {
 }
 async function del(key: string) { try { await aws.fetch(objUrl(key), { method: "DELETE" }); } catch { /* yok say */ } }
 
+// Ayrıntılar: tanınmayan değerler varsayılana düşer, asıl denetim veritabanındadır
+const pick1 = (v: unknown, ok: string, def: string) => (ok.split(" ").includes(String(v)) ? String(v) : def);
+function extras(b: Record<string, unknown>) {
+  const tags = [...new Set((Array.isArray(b.tags) ? b.tags : []).map((t) => String(t).replace(/[<>"#,\u0000-\u001f]/g, "").trim().toLowerCase().slice(0, 30)).filter((t) => t.length >= 2))].slice(0, 12);
+  const sources = (Array.isArray(b.sources) ? b.sources : []).map((s) => ({ ad: String(s?.ad || "").trim().slice(0, 120), url: String(s?.url || "").trim() }))
+    .filter((s) => /^https?:\/\/[^\s"'<>]{4,390}$/.test(s.url)).slice(0, 10);
+  return {
+    visibility: pick1(b.visibility, "public followers private", "public"), comments_on: b.comments_on !== false,
+    category: pick1(b.category, "fizik uzay kimya biyoloji matematik teknoloji dunya saglik tarih deney egitim gunluk eglence muzik oyun diger", "diger"),
+    level: pick1(b.level, "herkes orta ileri", "herkes"), lang: pick1(b.lang, "tr en de es fr ar ru yok diger", "tr"),
+    license: pick1(b.license, "standart ccby", "standart"), synthetic: b.synthetic === true, tags, sources,
+    sim: /^[a-z-]{2,20}$/.test(String(b.sim || "")) ? String(b.sim) : null,
+  };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return fail("method", 405);
@@ -71,7 +88,7 @@ Deno.serve(async (req) => {
       const { data: uu } = await ud.auth.getUser();
       if (uu?.user) { viewer = uu.user.id; const { data: ad } = await db.from("admins").select("user_id").eq("user_id", viewer).maybeSingle(); admin = !!ad; }
     }
-    const { data: rows } = await db.from("videos").select("id,user_id,hidden,group_id,video_key,thumb_key").in("id", ids);
+    const { data: rows } = await db.from("videos").select("id,user_id,hidden,group_id,visibility,video_key,thumb_key").in("id", ids);
     // Grup videoları: açık (gizlenmemiş) grupta herkes, gizli grupta yalnızca üyeler
     const gids = [...new Set((rows || []).map((r) => r.group_id).filter(Boolean))];
     const gOpen = new Set<number>(), gMember = new Set<number>();
@@ -83,11 +100,19 @@ Deno.serve(async (req) => {
         for (const m of ms || []) gMember.add(m.group_id);
       }
     }
+    // Yalnızca takipçilere açık videolar
+    const fol = new Set<string>();
+    const owners = [...new Set((rows || []).filter((r) => r.visibility === "followers").map((r) => r.user_id))];
+    if (viewer && owners.length) {
+      const { data: fs } = await db.from("follows").select("followee").eq("follower", viewer).in("followee", owners);
+      for (const f of fs || []) fol.add(f.followee);
+    }
     const full = new Set((Array.isArray(b.full) ? b.full : []).map(Number));
     const out: Record<string, { v?: string; t?: string }> = {};
     for (const r of rows || []) {
       if (r.hidden && r.user_id !== viewer && !admin) continue;
       if (r.group_id && !admin && !gOpen.has(r.group_id) && !gMember.has(r.group_id)) continue;
+      if (r.visibility !== "public" && r.user_id !== viewer && !admin && !(r.visibility === "followers" && fol.has(r.user_id))) continue;
       const o: { v?: string; t?: string } = {};
       if (r.thumb_key) o.t = await presignGet(r.thumb_key);
       if (full.has(r.id)) o.v = await presignGet(r.video_key);
@@ -176,12 +201,31 @@ Deno.serve(async (req) => {
       user_id: uid, group_id: gid, title: String(b.title || "").trim().slice(0, 120), description: String(b.description || "").trim().slice(0, 3000),
       sci_status: b.science && !gid ? "pending" : "none", video_url: objUrl(key), video_key: key,
       thumb_url: tkey && tsize > 0 && tsize <= 2 * 1024 * 1024 ? objUrl(tkey) : null, thumb_key: tkey && tsize > 0 ? tkey : null,
-      w: Math.min(w, 8192), h: Math.min(h, 8192), duration: Math.max(1, Math.round(dur)), size_bytes: size,
+      w: Math.min(w, 8192), h: Math.min(h, 8192), duration: Math.max(1, Math.round(dur)), size_bytes: size, ...extras(b),
     };
     const { data: v, error } = await db.from("videos").insert(row).select("id").single();
     if (error) return fail(error.message.includes("title") ? "title" : "db");
     await db.from("video_uploads").delete().in("key", [key, tkey || key]);
     return json({ id: v.id });
+  }
+
+  if (b.a === "thumb" || b.a === "thumbset") {
+    if (ban) return fail("banned", 403);
+    const { data: v } = await db.from("videos").select("id,user_id,thumb_key").eq("id", Number(b.id)).maybeSingle();
+    if (!v || v.user_id !== uid) return fail("forbidden", 403);
+    if (b.a === "thumb") {
+      const k = `v/${uid}/${rid()}.webp`; await db.from("video_uploads").insert({ key: k, user_id: uid });
+      return json({ thumb: k, thumbUrl: await presign(k, "image/webp") });
+    }
+    const k = String(b.thumb || "");
+    const { data: up } = await db.from("video_uploads").select("key").eq("key", k).eq("user_id", uid).maybeSingle();
+    if (!up || !/^v\/[0-9a-f-]{36}\/[0-9a-z]+\.webp$/.test(k)) return fail("key");
+    const n = await head(k); if (n <= 0) return fail("missing");
+    if (n > 2 * 1024 * 1024) { await del(k); return fail("size"); }
+    const { error } = await db.from("videos").update({ thumb_key: k, thumb_url: objUrl(k) }).eq("id", v.id);
+    if (error) return fail("db");
+    await db.from("video_uploads").delete().eq("key", k); if (v.thumb_key) await del(v.thumb_key);
+    return json({ ok: true });
   }
 
   if (b.a === "delete") {

@@ -125,7 +125,7 @@ begin
                                       from messages m where m.sender = me), '[]'),
     'gruplar', coalesce((select jsonb_agg(jsonb_build_object('grup', g.slug, 'ad', g.name, 'rol', gm.role, 'katilma', gm.created_at))
                          from group_members gm join groups g on g.id = gm.group_id where gm.user_id = me), '[]'),
-    'videolar', coalesce((select jsonb_agg(jsonb_build_object('id', v.id, 'baslik', v.title, 'aciklama', v.description, 'bilim', v.sci_status,
+    'videolar', coalesce((select jsonb_agg(jsonb_build_object('id', v.id, 'baslik', v.title, 'aciklama', v.description, 'bilim', v.sci_status, 'ayrinti', jsonb_build_object('gorunurluk', v.visibility, 'kategori', v.category, 'duzey', v.level, 'dil', v.lang, 'etiketler', v.tags, 'kaynaklar', v.sources, 'deney', v.sim, 'lisans', v.license),
                                                               'sure', v.duration, 'boyut', v.size_bytes, 'izlenme', v.views, 'zaman', v.created_at) order by v.id)
                           from videos v where v.user_id = me), '[]'),
     'video_yorumlari', coalesce((select jsonb_agg(jsonb_build_object('video', video_id, 'metin', body, 'zaman', created_at)) from video_comments where user_id = me), '[]'),
