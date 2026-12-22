@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-21T22:55:44Z",
+"guncellendi": "2026-12-22T01:27:34Z",
 "kaynak_durumu": {
 "nasa": 9,
 "stsci": 20,
@@ -33,6 +33,54 @@
 "oa-namerica": 4
 },
 "ogeler": [
+{
+"id": "openalex:W7252419554",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "امکان‌سنجی و بهینه‌سازی تولید چشمه کبالت-۶۰ برای دوربین‌های رادیوگرافی گاما در راکتور تحقیقاتی تهران",
+"link": "https://doi.org/10.24200/nst.2026.2143.2233",
+"yazar": "حسین خداداددهنوی, حمید جعفری, بهروز رک رک +1",
+"tarih": "2026-12-22T00:00:00Z",
+"ozet": "کبالت-۶۰ یکی از پرکاربردترین رادیوایزوتوپ‌ها در حوزه‌های صنعتی، پزشکی و تحقیقاتی است و در پرتودرمانی، رادیوگرافی صنعتی و کالیبراسیون آشکارسازها استفاده می‌شود. در این پژوهش، امکان تولید چشمه کبالت-۶۰ با فعالیت بالا در راکتور تحقیقاتی تهران برای استفاده در دوربین‌های رادیوگرافی گاما مورد مطالعه قرار گرفت. به این منظور،…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IR"
+],
+"yer": "مجله علوم، مهندسی و فناوری هسته‌ای",
+"sim": null,
+"oa": "https://jonsat.nstri.ir/article_1864_d072677d210ac4c03ba046120f0802ec.pdf"
+},
+{
+"id": "openalex:W7252492337",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "مقایسه ویژگی‌های دزیمتری نانوکامپوزیت‌ سیلیکون/RTV2 حاوی نانوذرات متفاوت برای پرتوهای ایکس ناحیه تشخیصی",
+"link": "https://doi.org/10.24200/nst.2026.2123.2228",
+"yazar": "فریده کیوانی‌هفشجانی, لیلا غلامزاده, شهریار ملکی +1",
+"tarih": "2026-12-22T00:00:00Z",
+"ozet": "در این پژوهش، عملکرد دزیمتری سه نانوکامپوزیت بر پایه پلیمر سیلیکونی RTV2 حاوی نانوذرات Bi2O3،Bi2WO6 و CuO به‌صورت مقایسه‌ای و تحت شرایط کاملاً یکسان بررسی شد. نمونه‌ها با کسرهای وزنی مختلف تهیه و با آزمون‌های پراش پرتو ایکس (XRD) و میکروسکوپ الکترونی روبشی گسیل میدانی (FESEM) مشخصه‌یابی شدند. اندازه‌گیری‌های دزیمتری…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IR"
+],
+"yer": "مجله علوم، مهندسی و فناوری هسته‌ای",
+"sim": null,
+"oa": "https://jonsat.nstri.ir/article_1867_a19acd7d2689207f9047f8cb01357370.pdf"
+},
+{
+"id": "nasa:https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’",
+"link": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+"tarih": "2026-12-21T23:43:48Z",
+"kredi": "NASA",
+"ozet": "Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Valle Grande” feature in our continued quest for discovery in Gale crater. It is winter on Mars, so we must consider the amount of power available in our planning.…",
+"sim": "yorunge"
+},
 {
 "id": "nasa:https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
 "kaynak": "nasa",
@@ -3832,42 +3880,6 @@
 ],
 "yer": "Physical Review D",
 "sim": null
-},
-{
-"id": "openalex:W7220912759",
-"kaynak": "oa-tr",
-"kaynak_ad": "Research · Türkiye",
-"tur": "makale",
-"baslik": "Bogoliubov–de Gennes spectrum, steady Cherenkov emission and recoil of solitons with third-order dispersion",
-"link": "https://doi.org/10.1088/1402-4896/aed0ea",
-"yazar": "Hasan N. Oğuz",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "Third-order dispersion turns the fundamental soliton of the nonlinear Schrödinger equation, which underlies optical analogues of event horizons in fibers, into a weakly radiating solitary wave. We study its linearization, its radiation and its recoil. The Bogoliubov–de Gennes problem must be posed about the stationary…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TR"
-],
-"yer": "Physica Scripta",
-"sim": "roket",
-"oa": "https://iopscience.iop.org/article/10.1088/1402-4896/aed0ea/pdf"
-},
-{
-"id": "openalex:W7252828953",
-"kaynak": "oa-tr",
-"kaynak_ad": "Research · Türkiye",
-"tur": "makale",
-"baslik": "Systematic investigation of the pygmy and giant dipole resonances in odd-mass 157- 171 Er isotopes within TGI-QPNM",
-"link": "https://doi.org/10.1088/1361-6471/aed0cf",
-"yazar": "E. Tabar, Gamze Hoşgör",
-"tarih": "2026-12-18T00:00:00Z",
-"ozet": "The pygmy dipole resonance (PDR) and giant dipole resonance (GDR) in the well-deformed odd-mass 157-171 Er isotopes are investigated within the framework of the Translational and Galilean Invariant Quasiparticle-Phonon Nuclear Model (TGI-QPNM). The model has a separable formalism, in which Pyatov's…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TR"
-],
-"yer": "Journal of Physics G Nuclear and Particle Physics",
-"sim": "elektrik",
-"oa": "https://iopscience.iop.org/article/10.1088/1361-6471/aed0cf/pdf"
 },
 {
 "id": "aps:http://link.aps.org/doi/10.1103/Physics.19.176",
