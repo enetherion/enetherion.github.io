@@ -9,7 +9,7 @@ begin
   if jsonb_typeof(s) <> 'array' or jsonb_array_length(s) > 10 then return false; end if;
   for e in select * from jsonb_array_elements(s) loop
     if jsonb_typeof(e) <> 'object' or exists (select 1 from jsonb_object_keys(e) k where k not in ('ad','url')) then return false; end if;
-    if coalesce(e->>'url', '') !~ '^https?://[^[:space:]"''<>]{4,390}$' or char_length(coalesce(e->>'ad', '')) > 120 then return false; end if;
+    if coalesce(e->>'url', '') !~ '^https?://[^[:space:]"''<>]{4,}$' or char_length(e->>'url') > 400 or char_length(coalesce(e->>'ad', '')) > 120 then return false; end if;
   end loop;
   return true;
 end $$;
