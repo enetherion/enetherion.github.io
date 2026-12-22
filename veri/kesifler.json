@@ -1,8 +1,8 @@
 {
-"guncellendi": "2026-12-22T20:07:02Z",
+"guncellendi": "2026-12-22T21:05:01Z",
 "kaynak_durumu": {
 "nasa": 10,
-"stsci": 20,
+"stsci": 0,
 "eso": 10,
 "webb": 10,
 "hubble": 10,
@@ -37,9 +37,9 @@
 "quanta": 5,
 "noaa": 10,
 "elife": 20,
-"plos-bio": 0,
+"plos-bio": 20,
 "plos-med": 20,
-"plos-comp": 20,
+"plos-comp": 0,
 "plos-climate": 20,
 "arxiv-ai": 15,
 "arxiv-math": 15,
@@ -70,6 +70,175 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-blood-markers-pulmonary-hypertension.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Blood markers point to a new way to assess pulmonary hypertension risk",
+"link": "https://medicalxpress.com/news/2026-12-blood-markers-pulmonary-hypertension.html",
+"tarih": "2026-12-22T21:00:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-student-outreach-food-insecure-students.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Student-led outreach helps food-insecure students use campus food aid",
+"link": "https://medicalxpress.com/news/2026-12-student-outreach-food-insecure-students.html",
+"tarih": "2026-12-22T21:00:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-cat-purring-math.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "What makes a cat keep purring—math may have the answer",
+"link": "https://phys.org/news/2026-12-cat-purring-math.html",
+"tarih": "2026-12-22T21:00:01Z",
+"kredi": "Phys.org",
+"sim": "ses",
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-period-tracking-apps-women-health.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "What period-tracking apps offer women's health and where they fall short",
+"link": "https://medicalxpress.com/news/2026-12-period-tracking-apps-women-health.html",
+"tarih": "2026-12-22T20:40:10Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-centuries-unverified-scientists-nautiluses-pearls.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "After centuries of unverified claims, scientists finally confirm that nautiluses make pearls too",
+"link": "https://phys.org/news/2026-12-centuries-unverified-scientists-nautiluses-pearls.html",
+"tarih": "2026-12-22T20:40:08Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-cancer-cell-lines-reveals-weak.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Map of more than 1,000 cancer cell lines reveals weak spots shared across organs",
+"link": "https://medicalxpress.com/news/2026-12-cancer-cell-lines-reveals-weak.html",
+"tarih": "2026-12-22T20:40:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-story-germ-warfare-rabbits-australia.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "The little-known story of how germ warfare against rabbits in Australia backfired in Europe",
+"link": "https://phys.org/news/2026-12-story-germ-warfare-rabbits-australia.html",
+"tarih": "2026-12-22T20:40:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-enzyme-tags-proteins-toxic-clumps.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Enzyme that tags proteins may help clean up toxic clumps in Parkinson's disease",
+"link": "https://phys.org/news/2026-12-enzyme-tags-proteins-toxic-clumps.html",
+"tarih": "2026-12-22T20:30:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-brainless-sea-anemone-reveals-unexpected.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "'Brainless' sea anemone reveals unexpected neural complexity around its mouth",
+"link": "https://phys.org/news/2026-12-brainless-sea-anemone-reveals-unexpected.html",
+"tarih": "2026-12-22T20:30:02Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "nasa:https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+"link": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+"tarih": "2026-12-22T20:29:55Z",
+"kredi": "NASA",
+"ozet": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launched its next-generation Nancy Grace…",
+"sim": "roket",
+"alan": "uzay"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-farming-fungi-habitats-outer-space.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "How farming waste and fungi could help build habitats in outer space",
+"link": "https://phys.org/news/2026-12-farming-fungi-habitats-outer-space.html",
+"tarih": "2026-12-22T20:20:08Z",
+"kredi": "Phys.org",
+"sim": "roket",
+"alan": "biyoloji"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-farming-fungi-habitats-outer-space.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "How farming waste and fungi could help build habitats in outer space",
+"link": "https://phys.org/news/2026-12-farming-fungi-habitats-outer-space.html",
+"tarih": "2026-12-22T20:20:08Z",
+"kredi": "Phys.org",
+"sim": "roket",
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-cytokine-pulse-genes-human-regulatory.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "A single cytokine pulse can switch on genes in human regulatory T cells",
+"link": "https://medicalxpress.com/news/2026-12-cytokine-pulse-genes-human-regulatory.html",
+"tarih": "2026-12-22T20:20:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ho-triggered-nanoswitch-high-atherosclerotic.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Researchers develop an H₂O₂- and light-triggered nanoswitch to target high-risk atherosclerotic plaques",
+"link": "https://medicalxpress.com/news/2026-12-ho-triggered-nanoswitch-high-atherosclerotic.html",
+"tarih": "2026-12-22T20:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-liquid-biopsy-cancer-months-imaging.html",
 "kaynak": "medxpress",
@@ -810,6 +979,48 @@
 "alan": "biyoloji"
 },
 {
+"id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004172",
+"kaynak": "plos-bio",
+"kaynak_ad": "PLOS Biology",
+"tur": "makale",
+"baslik": "Correction: Resistance mutation supply modulates the benefit of CRISPR immunity against virulent phages in Pseudomonas aeruginosa",
+"link": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004172",
+"tarih": "2026-12-22T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Rosanna C. T. Wright, Simon C. Lovell, Anna Richmond +7",
+"ozet": "by Rosanna C. T. Wright, Simon C. Lovell, Anna Richmond, Christian Harrison, Eleri Ashworth, Aras Kadioglu, Joanne L. Fothergill, Ville-Petri Friman, Edze R. Westra, Michael A. Brockhurst",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004169",
+"kaynak": "plos-bio",
+"kaynak_ad": "PLOS Biology",
+"tur": "makale",
+"baslik": "Correction: The RNA-binding protein RBM39 scaffolds an m 6 A-dependent RNA decay complex that destabilizes Tat transcripts and restricts HIV-1 reactivation",
+"link": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004169",
+"tarih": "2026-12-22T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Xiaohui Deng, Siyi Xie, Mo Zhou +15",
+"ozet": "by Xiaohui Deng, Siyi Xie, Mo Zhou, Quyu Yuan, Shuangxin Wu, Peiming Huang, Minghua Chen, Jianteng Zeng, Pengle Guo, Jie Qin, Cancan Chen, Jiaye Liu, Bingfeng Liu, Xin He, Liqin Sun, Hui Zhang, Linghua Li, Ting Pan",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004168",
+"kaynak": "plos-bio",
+"kaynak_ad": "PLOS Biology",
+"tur": "makale",
+"baslik": "Conscious monitoring brings spontaneous blinking into voluntary motor control",
+"link": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004168",
+"tarih": "2026-12-22T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Zengbo Xie, Qiuhai Yue, Huijun Wang +6",
+"ozet": "by Zengbo Xie, Qiuhai Yue, Huijun Wang, Feng Shu, Yuhui Huang, Pingping Qiu, Yiting Liu, Lanting Qiu, René Marois What is awareness for? The question is especially contested in the study of volition, where some accounts posit a causal role for awareness in voluntary action while others assign it mainly perceptual or…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-mutation-linked-nakajo-nishimura-syndrome.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -966,30 +1177,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-groceries-school-vapes-delivery-tobacco.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Groceries, school supplies and vapes: Delivery of tobacco products can violate university ordinances",
-"link": "https://medicalxpress.com/news/2026-12-groceries-school-vapes-delivery-tobacco.html",
-"tarih": "2026-12-22T12:20:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-women-resilient-age-brain.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Women are more resilient to age-related brain changes, study suggests",
-"link": "https://medicalxpress.com/news/2026-12-women-resilient-age-brain.html",
-"tarih": "2026-12-22T12:00:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-bacteria-toxic-impact-naphthenic-acids.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -1012,18 +1199,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-health-efficient.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "AI can make health care more efficient. But should it?",
-"link": "https://medicalxpress.com/news/2026-12-ai-health-efficient.html",
-"tarih": "2026-12-22T12:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261212075351.htm",
@@ -1134,18 +1309,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-late-night-snack-glass-science.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Late-night snack or glass of water? What science says about eating before bed",
-"link": "https://medicalxpress.com/news/2026-12-late-night-snack-glass-science.html",
-"tarih": "2026-12-22T01:20:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-tissue-culture-method-trees-wood.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -1156,18 +1319,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-neurodevelopmental-outcomes-worse-early-onset.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Neurodevelopmental outcomes worse with early-onset and preterm late-onset hypertensive disorders of pregnancy",
-"link": "https://medicalxpress.com/news/2026-12-neurodevelopmental-outcomes-worse-early-onset.html",
-"tarih": "2026-12-22T00:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-titanium-catalyst-polyester-bottles-reusable.html",
@@ -1192,18 +1343,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-hangover-isnt-holiday.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A hangover isn't the only concern after holiday drinking",
-"link": "https://medicalxpress.com/news/2026-12-hangover-isnt-holiday.html",
-"tarih": "2026-12-22T00:20:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-elements-idle-surface-atomically-thin.html",
