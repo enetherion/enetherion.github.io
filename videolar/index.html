@@ -54,6 +54,38 @@
   .shelf .card { scroll-snap-align:start; }
   .shelf .thumb { aspect-ratio:9/16; }
   .shelf .t { font-size:14px; }
+  /* Raflar (Netflix/YouTube tarzı) */
+  .hero { position:relative; border-radius:18px; overflow:hidden; background:#0b1020; aspect-ratio:21/9; max-height:420px; width:100%; margin:0 0 22px; display:block; text-decoration:none; color:inherit; }
+  @media (max-width:700px) { .hero { aspect-ratio:4/3; } }
+  .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero .ph { position:absolute; inset:0; display:grid; place-items:center; font-size:64px; }
+  .hero .shade { position:absolute; inset:0; background:linear-gradient(0deg, rgba(5,7,13,.96) 4%, rgba(5,7,13,.45) 45%, rgba(5,7,13,0) 75%); }
+  .hero .hin { position:absolute; left:0; right:0; bottom:0; padding:18px 20px; }
+  .hero .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--gold); margin-bottom:6px; }
+  .hero h3 { margin:0 0 6px; font-size:clamp(20px,3.4vw,34px); line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .hero .hbtn { display:inline-flex; gap:6px; align-items:center; margin-top:10px; background:#fff; color:#05070d; font-weight:700; border-radius:10px; padding:9px 18px; }
+  .rail { margin:0 0 22px; position:relative; }
+  .rail h2 { margin:0 0 10px; display:flex; align-items:baseline; gap:10px; }
+  .rail h2 small { font-size:13px; font-weight:400; color:var(--muted); }
+  .track { display:grid; grid-auto-flow:column; grid-auto-columns:clamp(220px, 23%, 300px); gap:12px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding:0 2px; padding:2px 2px 8px; scrollbar-width:none; }
+  .track::-webkit-scrollbar { display:none; }
+  .track.tall { grid-auto-columns:clamp(130px, 13%, 170px); }
+  .track.tall .thumb { aspect-ratio:9/16; }
+  .track.top { grid-auto-columns:clamp(250px, 26%, 320px); }
+  @media (max-width:700px) { .track { grid-auto-columns:72%; } .track.tall { grid-auto-columns:40%; } .track.top { grid-auto-columns:80%; } }
+  .track .card { scroll-snap-align:start; }
+  .track .t { font-size:14px; }
+  .track .card .av { display:none; }
+  .rank { position:relative; }
+  .rank .no { position:absolute; left:-4px; bottom:44px; z-index:1; font-size:76px; font-weight:900; line-height:1; color:#05070d; -webkit-text-stroke:2px #8b93a7; pointer-events:none; }
+  .rank .thumb { margin-left:34px; }
+  .rank .meta { margin-left:34px; }
+  .rail .nav { position:absolute; top:34px; bottom:60px; width:44px; border:0; border-radius:10px; background:rgba(5,7,13,.72); color:#fff; font-size:26px; padding:0; opacity:0; transition:opacity .15s; z-index:2; }
+  .rail:hover .nav { opacity:1; }
+  .rail .nav.l { left:-6px; } .rail .nav.r { right:-6px; }
+  html.phone .rail .nav { display:none; }
+  .prog { position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.2); }
+  .prog i { display:block; height:100%; background:var(--red); }
   .empty { padding:40px 10px; text-align:center; color:var(--muted); }
   /* İzleme sayfası */
   .watch { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:22px; }
@@ -128,6 +160,7 @@ const I18N = {
     back: "← Simülasyonlar", title: "Videolar", search: "Videolarda ara…", upload: "＋ Video yükle", login: "Giriş yap", community: "Topluluk",
     g_back: "Gruba dön", g_priv: "Bu grup gizli. Videolarını yalnızca üyeler izleyebilir.", g_notmember: "Buraya yalnızca grup üyeleri yükleyebilir.", g_upto: "Yüklenecek grup:",
     sci: "🔬 Bilim", gen: "🎬 Genel", sci_info: "Yalnızca onaylı bilim videoları: deneyler, belgeseller, anlatımlar.", gen_info: "Topluluğun tüm diğer videoları.",
+    home: "🏠 Ana sayfa", r_cont: "▶️ İzlemeye devam et", r_pop: "🔥 Şu an popüler", r_top: "🏆 En çok izlenen 10", r_new: "🆕 Yeni eklenenler", r_sci: "🔬 Bilim seçkisi", r_short: "📱 Dikey ve kısa", r_quick: "⚡ 2 dakikadan kısa", r_liked: "❤️ En çok beğenilen", r_talk: "💬 En çok konuşulan", r_from: "📺 {n} kanalından", r_all: "Tümü", featured: "ÖNE ÇIKAN", watch_now: "▶ İzle",
     vertical: "📱 Dikey videolar", horizontal: "Videolar", none: "Henüz video yok. İlk videoyu sen yükle!", nores: "Sonuç bulunamadı.",
     views: "izlenme", like: "👍 Beğen", liked: "👍 Beğendin", share: "🔗 Bağlantı", copied: "Bağlantı kopyalandı", report: "⚑ Şikâyet et", del: "🗑 Sil",
     more: "Devamını göster", less: "Daha az", comments: "Yorum", cph: "Yorum yaz…", send: "Gönder", login_to: "Yorum yapmak ve beğenmek için giriş yap.",
@@ -152,6 +185,7 @@ const I18N = {
     back: "← Simulations", title: "Videos", search: "Search videos…", upload: "＋ Upload video", login: "Sign in", community: "Community",
     g_back: "Back to group", g_priv: "This group is private. Only members can watch its videos.", g_notmember: "Only group members can upload here.", g_upto: "Uploading to group:",
     sci: "🔬 Science", gen: "🎬 General", sci_info: "Approved science videos only: experiments, documentaries, explainers.", gen_info: "Everything else from the community.",
+    home: "🏠 Home", r_cont: "▶️ Continue watching", r_pop: "🔥 Trending now", r_top: "🏆 Top 10 most watched", r_new: "🆕 Recently added", r_sci: "🔬 Science picks", r_short: "📱 Vertical & short", r_quick: "⚡ Under 2 minutes", r_liked: "❤️ Most liked", r_talk: "💬 Most discussed", r_from: "📺 From {n}", r_all: "See all", featured: "FEATURED", watch_now: "▶ Watch",
     vertical: "📱 Vertical videos", horizontal: "Videos", none: "No videos yet. Be the first to upload!", nores: "No results.",
     views: "views", like: "👍 Like", liked: "👍 Liked", share: "🔗 Link", copied: "Link copied", report: "⚑ Report", del: "🗑 Delete",
     more: "Show more", less: "Show less", comments: "Comments", cph: "Add a comment…", send: "Send", login_to: "Sign in to comment and like.",
@@ -269,16 +303,95 @@ async function listInto(M, vids, emptyText) {
 async function renderHome(sec, q) {
   const M = $("#main"); M.replaceChildren();
   const tabs = el("div", "tabs");
-  for (const [k, lb] of [["bilim", t("sci")], ["genel", t("gen")]]) {
-    const b = el("button", "tab" + (sec === k ? " on" : ""), lb); b.onclick = () => go({ b: k }); tabs.append(b);
+  for (const [k, lb] of [["ana", t("home")], ["bilim", t("sci")], ["genel", t("gen")]]) {
+    const b = el("button", "tab" + (sec === k ? " on" : ""), lb); b.onclick = () => go(k === "ana" ? {} : { b: k }); tabs.append(b);
   }
-  M.append(tabs, el("p", "muted small secinfo", sec === "bilim" ? t("sci_info") : t("gen_info")));
+  M.append(tabs);
+  if (sec === "ana" && !q) return renderRails(M);
+  if (sec === "ana") sec = "hepsi";
+  if (sec !== "hepsi") M.append(el("p", "muted small secinfo", sec === "bilim" ? t("sci_info") : t("gen_info")));
   let qq = sb.from("videos").select(VSEL).eq("hidden", false).is("group_id", null).order("created_at", { ascending: false }).limit(60);
-  qq = sec === "bilim" ? qq.eq("sci_status", "approved") : qq.neq("sci_status", "approved");
+  if (sec === "bilim") qq = qq.eq("sci_status", "approved"); else if (sec === "genel") qq = qq.neq("sci_status", "approved");
   if (q) qq = qq.ilike("title", "%" + q.replace(/[%_\\]/g, (c) => "\\" + c) + "%");
   const { data, error } = await qq;
   if (error) { M.append(el("div", "empty", t("error"))); return; }
   await listInto(M, data, q ? t("nores") : t("none"));
+}
+
+// ---------------- Raflı ana sayfa
+const HIST_KEY = "video_gecmis";
+function histGet() { try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]").filter((h) => h && Number.isInteger(h.id)); } catch { return []; } }
+function histPut(id, pos, dur) {
+  const h = histGet().filter((x) => x.id !== id);
+  h.unshift({ id, p: Math.round(pos), d: Math.round(dur || 0), at: Date.now() });
+  localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 30)));
+}
+function rail(title, vids, opts = {}) {
+  if (!vids.length) return null;
+  const box = el("section", "rail"); const h = el("h2", null, title);
+  if (opts.more) { const m = el("a", "small", t("r_all") + " →"); m.href = link(opts.more); m.onclick = (e) => { e.preventDefault(); go(opts.more); }; const sm = el("small"); sm.append(m); h.append(sm); }
+  const tr = el("div", "track" + (opts.cls ? " " + opts.cls : ""));
+  vids.forEach((v, i) => {
+    const c = card(v, { badge: true });
+    if (opts.rank) { const w = el("div", "rank"); w.append(el("span", "no", String(i + 1)), c); tr.append(w); }
+    else tr.append(c);
+    if (opts.hist) { const hh = opts.hist.get(v.id); if (hh && hh.d) { const pg = el("div", "prog"); const bar = el("i"); bar.style.width = Math.min(100, 100 * hh.p / hh.d) + "%"; pg.append(bar); c.querySelector(".thumb").append(pg); } }
+  });
+  const l = el("button", "nav l", "‹"), r = el("button", "nav r", "›");
+  l.onclick = () => tr.scrollBy({ left: -tr.clientWidth * 0.9, behavior: "smooth" });
+  r.onclick = () => tr.scrollBy({ left: tr.clientWidth * 0.9, behavior: "smooth" });
+  box.append(h, tr, l, r); return box;
+}
+async function renderRails(M) {
+  const { data, error } = await sb.from("videos").select(VSEL).eq("hidden", false).is("group_id", null).order("created_at", { ascending: false }).limit(150);
+  if (error) { M.append(el("div", "empty", t("error"))); return; }
+  const all = data || [];
+  if (!all.length) { M.append(el("div", "empty", t("none"))); return; }
+  const byId = new Map(all.map((v) => [v.id, v]));
+  const hist = histGet().filter((h) => h.d && h.p > 5 && h.p < h.d - 10);
+  const histMap = new Map(hist.map((h) => [h.id, h]));
+  // Geçmişte olup listede olmayanları da getir
+  const missing = hist.map((h) => h.id).filter((id) => !byId.has(id)).slice(0, 20);
+  if (missing.length) { const { data: ex } = await sb.from("videos").select(VSEL).in("id", missing).eq("hidden", false); for (const v of ex || []) byId.set(v.id, v); }
+  const take = (arr, n = 20) => arr.slice(0, n);
+  const horiz = all.filter((v) => v.h <= v.w), vert = all.filter((v) => v.h > v.w);
+  const age = (v) => (Date.now() - new Date(v.created_at)) / 864e5;
+  const hot = (v) => (v.views + 3 * v.like_count + 5 * v.comment_count) / Math.pow(age(v) + 2, 1.3);
+  const sortBy = (arr, f) => [...arr].sort((a, b) => f(b) - f(a));
+  const featured = sortBy(horiz.length ? horiz : all, hot)[0];
+  const rows = [];
+  const cont = hist.map((h) => byId.get(h.id)).filter(Boolean);
+  if (cont.length) rows.push([t("r_cont"), take(cont), { hist: histMap }]);
+  rows.push([t("r_pop"), take(sortBy(horiz, hot).filter((v) => v !== featured)), {}]);
+  if (vert.length) rows.push([t("r_short"), take(sortBy(vert, hot)), { cls: "tall" }]);
+  if (all.length >= 6) rows.push([t("r_top"), take(sortBy(all, (v) => v.views), 10), { rank: true, cls: "top" }]);
+  rows.push([t("r_new"), take(horiz), {}]);
+  const sci = all.filter((v) => v.sci_status === "approved");
+  if (sci.length) rows.push([t("r_sci"), take(sci), { more: { b: "bilim" } }]);
+  const quick = horiz.filter((v) => v.duration && v.duration <= 120);
+  if (quick.length >= 3) rows.push([t("r_quick"), take(sortBy(quick, hot)), {}]);
+  const liked = all.filter((v) => v.like_count > 0);
+  if (liked.length >= 3) rows.push([t("r_liked"), take(sortBy(liked, (v) => v.like_count)), {}]);
+  const talk = all.filter((v) => v.comment_count > 0);
+  if (talk.length >= 3) rows.push([t("r_talk"), take(sortBy(talk, (v) => v.comment_count)), {}]);
+  // En çok videosu olan kanallar
+  const ch = new Map(); for (const v of all) { const k = v.user_id; if (!ch.has(k)) ch.set(k, []); ch.get(k).push(v); }
+  for (const [, vs] of [...ch].filter(([, vs]) => vs.length >= 3).sort((a, b) => b[1].length - a[1].length).slice(0, 3)) {
+    const pr = vs[0].profiles || {}; rows.push([t("r_from").replace("{n}", pr.display_name || "?"), take(vs), pr.username ? { more: { kanal: pr.username } } : {}]);
+  }
+  // Küçük resimleri imzala (fonksiyon her çağrıda 100 kimlik kabul ediyor)
+  const ids = [...new Set([featured, ...rows.flatMap((r) => r[1])].filter(Boolean).map((v) => v.id))];
+  for (let i = 0; i < ids.length; i += 100) await signUrls(ids.slice(i, i + 100));
+  if (featured) {
+    const a = el("a", "hero"); a.href = link({ v: featured.id }); a.onclick = (e) => { e.preventDefault(); go({ v: featured.id }); };
+    const tu = thumbOf(featured);
+    if (tu && SIGN_RE.test(tu)) { const im = el("img"); im.alt = ""; im.src = tu; a.append(im); } else a.append(el("div", "ph", "🎬"));
+    const hin = el("div", "hin"); hin.append(el("div", "tag", "★ " + t("featured")), el("h3", null, featured.title));
+    const pr = featured.profiles || {};
+    hin.append(el("div", "muted small", `${pr.display_name || "?"} · ${fmtNum(featured.views)} ${t("views")} · ${fmtDur(featured.duration)}`), el("span", "hbtn", t("watch_now")));
+    a.append(el("div", "shade"), hin); M.append(a);
+  }
+  for (const [title, vids, opts] of rows) { const r = rail(title, vids, opts); if (r) M.append(r); }
 }
 
 async function renderGroupVideos(slug) {
@@ -324,6 +437,8 @@ async function renderWatch(id) {
   const pl = el("div", "player" + (v.h > v.w ? " tall" : "")); const vid = el("video");
   vid.controls = true; vid.playsInline = true; vid.preload = "metadata"; vid.src = sv.v; if (sv.t && SIGN_RE.test(sv.t)) vid.poster = sv.t;
   vid.style.aspectRatio = `${v.w} / ${v.h}`; pl.append(vid); left.append(pl);
+  { const prev = histGet().find((h) => h.id === v.id); if (prev && prev.p > 5 && prev.d && prev.p < prev.d - 10) vid.addEventListener("loadedmetadata", () => { vid.currentTime = prev.p; }, { once: true }); }
+  { let last = 0; vid.addEventListener("timeupdate", () => { if (Date.now() - last > 4000) { last = Date.now(); histPut(v.id, vid.currentTime, vid.duration || v.duration); } }); vid.addEventListener("pause", () => histPut(v.id, vid.currentTime, vid.duration || v.duration)); }
   if (v.hidden) left.append(el("p", "err", t("hidden")));
   left.append(el("h1", "vt", v.title));
   const pr = v.profiles || {};
@@ -643,7 +758,8 @@ function route() {
   if (q.get("yonet")) return renderAdmin();
   if (q.get("kanal")) return renderChannel(q.get("kanal"));
   $("#q").value = q.get("ara") || "";
-  return renderHome(q.get("b") === "genel" ? "genel" : "bilim", q.get("ara") || "");
+  const b = q.get("b");
+  return renderHome(b === "genel" || b === "bilim" ? b : "ana", q.get("ara") || "");
 }
 
 (async () => {

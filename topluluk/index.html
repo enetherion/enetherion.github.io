@@ -116,8 +116,18 @@
   .dmerr { margin:0; padding:6px max(12px, calc((100% - 860px) / 2)); }
   .tray { border-top:1px solid var(--border); background:var(--panel); padding:10px max(10px, calc((100% - 860px) / 2)); max-height:42vh; overflow-y:auto; }
   .amenu { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; }
-  .aopt { display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 4px; font-size:13px; }
-  .aopt .ai { font-size:26px; }
+  .amenu { display:flex !important; flex-direction:column; gap:2px; max-width:420px; }
+  .aopt { display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:14px; padding:11px 14px; font-size:15px; text-align:left; width:100%; background:transparent; border:0; border-radius:10px; }
+  .aopt:hover, .aopt:active { background:var(--panel2); }
+  .aopt .ai { font-size:22px; width:28px; text-align:center; }
+  .sheetbg { position:fixed; inset:0; z-index:60; background:rgba(3,5,10,.6); display:flex; align-items:flex-end; justify-content:center; }
+  .sheet { width:min(460px,100%); background:var(--panel); border:1px solid var(--border); border-radius:16px 16px 0 0; padding:8px 8px calc(10px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:2px; }
+  .sheet .aopt.danger { color:#ff7b86; }
+  .sheet .grab { width:40px; height:4px; border-radius:2px; background:var(--border); margin:4px auto 8px; }
+  .pact { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .pact button { flex:1 1 140px; white-space:nowrap; }
+  .pcard .inner .row .grow { min-width:0; }
+  .pcard .inner .row .name, .pcard .inner .row .handle { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .stkgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); gap:6px; }
   .stkb { display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 4px; }
   .stkb span { font-size:34px; } .stkb small { font-size:11px; color:var(--muted); text-align:center; }
@@ -397,7 +407,7 @@ const I18N = {
     dm_ph: "Write a message…", dm_send: "Send", dm_you: "You: ", dm_cant: "You can't message this person.", dm_new: "New message",
     dm_policy: "Who can send you the first message?", dm_p_everyone: "Everyone", dm_p_following: "Only people I follow (recommended)", dm_p_nobody: "No one",
     dm_safety: "🔒 Only you and this person can read this chat. Never share passwords, your address or phone number. If something feels wrong, report it or block the person.",
-    dm_report: "Report message", dm_delete: "Delete my message", dm_reported_note: "Message hidden (reported)",
+    dm_copy: "Copy text", dm_copied: "Copied", dm_report: "Report message", dm_delete: "Delete my message", dm_reported_note: "Message hidden (reported)",
     blk: "🚫 Block", unblk: "Unblock", blk_q: "Block @{u}? They won't be able to message you.", blk_done: "Blocked.", unblk_done: "Unblocked.", blk_info: "You blocked this person.",
     n_message: "sent you a message",
     founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
@@ -503,7 +513,7 @@ const I18N = {
     dm_ph: "Bir mesaj yaz…", dm_send: "Gönder", dm_you: "Sen: ", dm_cant: "Bu kişiye mesaj gönderemezsin.", dm_new: "Yeni mesaj",
     dm_policy: "Sana ilk mesajı kimler atabilir?", dm_p_everyone: "Herkes", dm_p_following: "Yalnızca takip ettiklerim (önerilen)", dm_p_nobody: "Hiç kimse",
     dm_safety: "🔒 Bu sohbeti yalnızca sen ve bu kişi okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters gelirse şikâyet et ya da kişiyi engelle.",
-    dm_report: "Mesajı şikâyet et", dm_delete: "Mesajımı sil", dm_reported_note: "Mesaj gizlendi (şikâyet edildi)",
+    dm_copy: "Metni kopyala", dm_copied: "Kopyalandı", dm_report: "Mesajı şikâyet et", dm_delete: "Mesajımı sil", dm_reported_note: "Mesaj gizlendi (şikâyet edildi)",
     blk: "🚫 Engelle", unblk: "Engeli kaldır", blk_q: "@{u} engellensin mi? Sana mesaj gönderemeyecek.", blk_done: "Engellendi.", unblk_done: "Engel kaldırıldı.", blk_info: "Bu kişiyi engelledin.",
     n_message: "sana mesaj gönderdi",
     founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
@@ -870,6 +880,17 @@ function mediaPaths(p) { const out = []; for (const m of p.media || []) { if (MP
 async function removePostFiles(p) {
   if (p.image_path) sb.storage.from("snapshots").remove([p.image_path]);
   const mp = mediaPaths(p); if (mp.length) sb.storage.from("media").remove(mp);
+}
+function actionSheet(opts) {
+  const bg = el("div", "sheetbg"); const sh = el("div", "sheet"); sh.append(el("div", "grab"));
+  const close = () => bg.remove();
+  for (const [ic, lb, fn, cls] of opts) {
+    const b = el("button", "aopt" + (cls ? " " + cls : "")); b.type = "button"; b.append(el("span", "ai", ic), el("span", null, lb));
+    b.onclick = () => { close(); fn(); }; sh.append(b);
+  }
+  const c = el("button", "aopt"); c.type = "button"; c.append(el("span", "ai", "✕"), el("span", null, t("cancel"))); c.onclick = close; sh.append(c);
+  bg.onclick = (e) => { if (e.target === bg) close(); };
+  bg.append(sh); document.body.append(bg);
 }
 function openLightbox(src) {
   if (window.openZoom) return window.openZoom(src);
@@ -1327,9 +1348,10 @@ async function renderProfile(username) {
   const info = el("div", "grow"); const pn = el("div", "name", pr.display_name); const pbd = badge(pr.id); if (pbd) pn.append(pbd);
   info.append(pn, el("div", "handle", "@" + pr.username));
   r.append(avNode(pr, "av big"), info);
+  const acts = el("div", "pact");
   if (session && me && pr.id === me.id) {
-    const e = el("button", null, t("edit_profile")); e.onclick = () => openProfile(true); r.append(e);
-    const vd = el("button", "ghost", t("my_data_b")); vd.onclick = () => go({ verilerim: 1 }); r.append(vd);
+    const e = el("button", null, "✏️ " + t("edit_profile")); e.onclick = () => openProfile(true); acts.append(e);
+    const vd = el("button", "ghost", t("my_data_b")); vd.onclick = () => go({ verilerim: 1 }); acts.append(vd);
   } else if (session) {
     const { data: f } = await sb.from("follows").select("follower").eq("follower", session.user.id).eq("followee", pr.id).maybeSingle();
     let on = !!f;
@@ -1341,12 +1363,13 @@ async function renderProfile(username) {
       if (res.error) return toast(t("error"));
       on = !on; b.className = on ? "on" : "primary"; b.textContent = t(on ? "following" : "follow");
     };
-    r.append(b);
+    acts.append(b);
     if (me) {
-      const mb = el("button", null, t("dm_btn")); mb.onclick = () => go({ mesaj: pr.username }); r.append(mb);
+      const mb = el("button", null, t("dm_btn")); mb.onclick = () => go({ mesaj: pr.username }); acts.append(mb);
     }
   }
   c.append(r);
+  if (acts.childElementCount) c.append(acts);
   if (pr.bio) c.append(el("p", "body", pr.bio));
   const meta = el("div", "pmeta");
   if (pr.location) meta.append(el("span", null, "📍 " + pr.location));
@@ -1736,14 +1759,18 @@ async function renderChat(username, grp = null) {
     b.append(el("span", "tm", fmtT(m.created_at) + (!grp && mine && m.read_at ? " ✓✓" : "")));
     if (!m.hidden || mine || gmod) {
       const x = el("button", "mx", "⋯"); x.type = "button"; x.title = mine || gmod ? t("dm_delete") : t("dm_report");
-      x.onclick = async () => {
-        if (mine || gmod) {
+      x.onclick = () => {
+        const opts = [];
+        if (m.body && !m.hidden) opts.push(["📋", t("dm_copy"), () => { navigator.clipboard?.writeText(m.body).then(() => toast(t("dm_copied")), () => {}); }]);
+        if (mine || gmod) opts.push(["🗑️", t("dm_delete"), async () => {
           if (!await ask(t("dm_delete") + "?")) return;
           const { error } = await sb.from("messages").delete().eq("id", m.id);
           if (error) return toast(t("error"));
           const ps = dmPaths(m); if (ps.length) sb.storage.from("dm").remove(ps);
           b.remove();
-        } else openReport({ message_id: m.id });
+        }, "danger"]);
+        if (!mine) opts.push(["🚩", t("dm_report"), () => openReport({ message_id: m.id }), "danger"]);
+        actionSheet(opts);
       };
       b.append(x);
     }
