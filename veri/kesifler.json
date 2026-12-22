@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-22T16:08:07Z",
+"guncellendi": "2026-12-22T17:11:22Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -39,8 +39,8 @@
 "elife": 20,
 "plos-bio": 20,
 "plos-med": 20,
-"plos-comp": 20,
-"plos-climate": 20,
+"plos-comp": 0,
+"plos-climate": 0,
 "arxiv-ai": 15,
 "arxiv-math": 15,
 "arxiv-bio": 15,
@@ -70,6 +70,102 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-parasitic-space-aliens-real-grinches.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Why parasitic space aliens could be the real Grinches",
+"link": "https://phys.org/news/2026-12-parasitic-space-aliens-real-grinches.html",
+"tarih": "2026-12-22T17:00:08Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-diagnosis-developmental-routes-brain-reveal.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "One diagnosis, two developmental routes: Brain charts reveal hidden diversity in ADHD",
+"link": "https://medicalxpress.com/news/2026-12-diagnosis-developmental-routes-brain-reveal.html",
+"tarih": "2026-12-22T17:00:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-cdc-measles-response-short-specifics.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "CDC releases a measles-response plan, but it's short on specifics",
+"link": "https://medicalxpress.com/news/2026-12-cdc-measles-response-short-specifics.html",
+"tarih": "2026-12-22T16:59:59Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-cataracts-bladders-rashes-medical-conditions.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Cataracts, bladders and rashes: The medical conditions named after Christmas trees",
+"link": "https://medicalxpress.com/news/2026-12-cataracts-bladders-rashes-medical-conditions.html",
+"tarih": "2026-12-22T16:40:06Z",
+"kredi": "Medical Xpress",
+"sim": "optik",
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-reveals-synonymous-mutations-thermal-oysters.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Study reveals how synonymous mutations shape thermal adaptation in oysters",
+"link": "https://phys.org/news/2026-12-reveals-synonymous-mutations-thermal-oysters.html",
+"tarih": "2026-12-22T16:40:01Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-hepatitis-evades-immune-decoy-shield.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "How hepatitis C evades the immune system with a decoy, shield and now a 'viral dial'",
+"link": "https://medicalxpress.com/news/2026-12-hepatitis-evades-immune-decoy-shield.html",
+"tarih": "2026-12-22T16:20:07Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-explore-mirna-therapy-ischemic-recovery.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Researchers explore exercise, miRNA therapy for ischemic stroke recovery",
+"link": "https://medicalxpress.com/news/2026-12-explore-mirna-therapy-ischemic-recovery.html",
+"tarih": "2026-12-22T16:20:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-seismic-story-thousands-earthquakes-shook.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "The seismic story behind the thousands of earthquakes that shook Santorini in 2025",
+"link": "https://phys.org/news/2026-12-seismic-story-thousands-earthquakes-shook.html",
+"tarih": "2026-12-22T16:20:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-chronic-stress-greater-physical-toll.html",
 "kaynak": "medxpress",
@@ -117,6 +213,19 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "nasa:https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "Space Out in the Large Magellanic Cloud",
+"link": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
+"tarih": "2026-12-22T15:57:10Z",
+"kredi": "NASA",
+"ozet": "The Large Magellanic Cloud (LMC) sparkles with stars in this image captured by NASA’s Nancy Grace Roman Space Telescope and released December 2026. The LMC, a satellite galaxy of our Milky Way, is so large and near that it spans a sky area twice as tall and 10 times wider than a full moon covers. […]",
+"sim": "roket",
+"alan": "uzay"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-joy-world-physical-therapy.html",
@@ -4745,6 +4854,19 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "fizik"
+},
+{
+"id": "noaa:https://www.noaa.gov/news/holiday-week-weather-strong-winter-storm-to-bring-arctic-blast-travel-troubles",
+"kaynak": "noaa",
+"kaynak_ad": "NOAA",
+"tur": "haber",
+"baslik": "Holiday week weather: Strong winter storm to bring arctic blast, travel troubles",
+"link": "https://www.noaa.gov/news/holiday-week-weather-strong-winter-storm-to-bring-arctic-blast-travel-troubles",
+"tarih": "2026-12-21T16:11:08Z",
+"kredi": "NOAA",
+"ozet": "Holiday week weather: Strong winter storm to bring arctic blast, travel troubles A car drives along a road during a winter storm on January 21, 2025, in Tallahassee, Florida (Image credit: M. Rodriguez/Getty Images) December 22, 2026 Weather this week will likely bring major holiday hassles to many Americans trying to…",
+"sim": null,
+"alan": "yer"
 },
 {
 "id": "arxiv:2612.35095",
