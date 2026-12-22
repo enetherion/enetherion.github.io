@@ -34,6 +34,8 @@
   header h1 { font-size:19px; margin:0; flex:1; }
   header .back { color: var(--muted); text-decoration:none; font-size:13px; }
   .me { display:flex; align-items:center; gap:6px; }
+  .me > button, #lang { white-space:nowrap; flex:none; }
+  @media (max-width:640px) { header h1 { display:none; } header .wrap { gap:4px; } .me { margin-left:auto; gap:2px; } header .back { white-space:nowrap; } header .wrap button.ghost { padding-left:8px; padding-right:8px; font-size:13px; } }
   .search { display:flex; gap:6px; margin:12px 0 0; }
   .search input { flex:1; background:var(--panel); border:1px solid var(--border); color:var(--text); border-radius:10px; padding:10px 12px; font:inherit; }
   .search input:focus { outline:none; border-color:var(--accent); }
@@ -52,7 +54,10 @@
   .gem { width:46px; height:46px; flex:none; border-radius:12px; background:var(--panel2); display:grid; place-items:center; font-size:26px; }
   .gem.big { width:72px; height:72px; font-size:42px; border-radius:18px; }
   .ghead { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
-  .ghead h2 { margin:0; overflow-wrap:anywhere; }
+  .ghead h2 { margin:0; overflow-wrap:break-word; min-width:0; }
+  .ghead > .grow { flex:1 1 200px; } .ghead > .row { flex:0 1 auto; } .ghead .grow > .row, .gcard .row { flex-wrap:wrap; }
+  .gcard .row b { min-width:0; overflow-wrap:break-word; }
+  @media (max-width:640px) { .ghead > .row { flex:1 0 100%; } .urow.gm { flex-wrap:wrap; } .urow.gm > .grow { flex:1 1 calc(100% - 70px); } .urow.gm > button { margin-left:0; } }
   .gdesc { white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0 0; color:#c7cdda; }
   .lock { font-size:12px; font-weight:700; padding:1px 7px; border-radius:6px; background:rgba(255,211,107,.15); color:#ffd36b; }
   .open { font-size:12px; font-weight:700; padding:1px 7px; border-radius:6px; background:rgba(95,211,154,.15); color:#5fd39a; }
@@ -2409,7 +2414,7 @@ async function renderGroup(slug, tab, invite) {
     const order = { owner: 0, mod: 1, member: 2 };
     const box = el("div", "card"); box.style.padding = "0";
     for (const m of (ms || []).sort((a, b) => order[a.role] - order[b.role])) {
-      const pr = m.profiles || {}; const row = el("div", "urow");
+      const pr = m.profiles || {}; const row = el("div", "urow gm");
       const a = el("a", "grow"); a.href = link({ u: pr.username }); a.style.cssText = "text-decoration:none;color:inherit;min-width:0";
       a.onclick = (e) => { e.preventDefault(); go({ u: pr.username }); };
       const nm = el("div", "name", pr.display_name || "?"); const bd = badge(m.user_id); if (bd) nm.append(bd);
@@ -2438,7 +2443,7 @@ async function renderGroup(slug, tab, invite) {
     const box = el("div", "card"); box.style.padding = "0";
     if (!rs || !rs.length) box.append(el("div", "empty", t("g_noreqs")));
     for (const r of rs || []) {
-      const pr = r.profiles || {}; const row = el("div", "urow");
+      const pr = r.profiles || {}; const row = el("div", "urow gm");
       const a = el("a", "grow"); a.href = link({ u: pr.username }); a.style.cssText = "text-decoration:none;color:inherit;min-width:0";
       a.append(el("div", "name", pr.display_name || "?"), el("div", "handle", "@" + (pr.username || "") + " · " + ago(r.created_at)));
       const ok = el("button", "primary small", t("g_approve")), no = el("button", "ghost small", t("g_reject"));

@@ -156,6 +156,9 @@
 
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
+import { ayrintiFormu, kunye, metin, STIL } from "./ayrinti.js";
+import { KAT, GOR, ad as bilgiAd } from "../sosyal/video-bilgi.js";
+{ const st = document.createElement("style"); st.textContent = STIL; document.head.append(st); }
 
 const I18N = {
   tr: {
@@ -173,9 +176,9 @@ const I18N = {
     u_ok: "Bu videonun hakları bende ya da paylaşma iznim var; çıplaklık, şiddet, nefret ve başkalarının kişisel bilgilerini içermiyor.",
     u_go: "Yükle", u_up: "Yükleniyor…", u_done: "Video yayınlandı!", u_long: "Video 10 dakikadan uzun.", u_big: "Video çok büyük (sıkıştırılmış hali 200 MB'ı, dosyanın kendisi 4 GB'ı geçemez).",
     u_type: "Bu dosya türü desteklenmiyor (MP4, WebM ya da MOV).", u_bad: "Video okunamadı. Telefonun HEVC biçimi bazı tarayıcılarda açılmayabilir; MP4 (H.264) dene.",
-    u_need: "Başlık yaz ve kutuyu işaretle.", u_daily: "Bugünlük yükleme sınırına (5 video) ulaştın.", u_full: "Video deposu doldu. Yönetici yer açana kadar yükleme yapılamıyor.",
+    u_need: "Yüklemek için içerik kutusunu işaretle.", u_daily: "Bugünlük yükleme sınırına (5 video) ulaştın.", u_full: "Video deposu doldu. Yönetici yer açana kadar yükleme yapılamıyor.",
     u_off: "Video yükleme henüz kurulmadı.", u_profile: "Önce Topluluk'ta profilini oluştur.", u_banned: "Hesabın engellendiği için yükleme yapamazsın.",
-    u_hevc: "Videon en fazla 1080p ve izlemeye uygun boyuta otomatik sıkıştırılır; iPhone (HEVC) videoları da her tarayıcıda açılan MP4'e çevrilir.", u_comp: "Sıkıştırılıyor…", u_will: "Yüklemeden önce sıkıştırılacak: {a} → yaklaşık {b} ({p})", u_asis: "Sıkıştırma gerekmiyor ({a}), olduğu gibi yüklenecek.", u_cfail: "Bu tarayıcı videoyu sıkıştıramadı. Chrome ya da Edge'in güncel sürümünü dene.", u_keep: "Sıkıştırma ve yükleme bitene kadar bu sayfayı kapatma.", u_probe: "Video inceleniyor…", u_net: "Yükleme sırasında bağlantı koptu. İnternetini kontrol edip tekrar dene.",
+    u_hevc: "Videon en fazla 1080p ve izlemeye uygun boyuta otomatik sıkıştırılır; iPhone (HEVC) videoları da her tarayıcıda açılan MP4'e çevrilir.", u_comp: "Sıkıştırılıyor…", u_will: "Yüklemeden önce sıkıştırılacak: {a} → yaklaşık {b} ({p})", u_asis: "Sıkıştırma gerekmiyor ({a}), olduğu gibi yüklenecek.", u_cfail: "Bu tarayıcı videoyu sıkıştıramadı. Chrome ya da Edge'in güncel sürümünü dene.", u_keep: "Sıkıştırma ve yükleme bitene kadar bu sayfayı kapatma.", u_probe: "Video inceleniyor…", u_ready: "Video hazır ({a}). Yükle'ye basınca gönderilecek.", u_net: "Yükleme sırasında bağlantı koptu. İnternetini kontrol edip tekrar dene.",
     del_q: "Bu video kalıcı olarak silinsin mi?", r_title: "Videoyu şikâyet et", r_note: "Ayrıntı (isteğe bağlı)", r_send: "Gönder", cancel: "Vazgeç", ok: "Tamam", reported: "Şikâyetin alındı. Teşekkürler!",
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret", r_sexual: "Cinsel içerik", r_violence: "Şiddet", r_misinfo: "Yanlış bilgi", r_child: "Çocuk istismarı", r_notscience: "Bilimsel değil", r_other: "Diğer",
     admin: "🛡 Video yönetimi", a_pending: "Bilim onayı bekleyenler", a_reports: "Video şikâyetleri", a_ok: "✔ Bilime al", a_no: "✖ Genel'de kalsın",
@@ -198,9 +201,9 @@ const I18N = {
     u_ok: "I own this video or have permission to share it; it has no nudity, violence, hate or other people's personal information.",
     u_go: "Upload", u_up: "Uploading…", u_done: "Your video is live!", u_long: "The video is longer than 10 minutes.", u_big: "The video is too large (max 200 MB after compression, 4 GB before).",
     u_type: "Unsupported file type (use MP4, WebM or MOV).", u_bad: "Couldn't read the video. HEVC phone videos may not open in some browsers; try MP4 (H.264).",
-    u_need: "Add a title and tick the box.", u_daily: "You reached today's upload limit (5 videos).", u_full: "Video storage is full. Uploads are paused until space is freed.",
+    u_need: "Tick the content box to upload.", u_daily: "You reached today's upload limit (5 videos).", u_full: "Video storage is full. Uploads are paused until space is freed.",
     u_off: "Video uploads aren't set up yet.", u_profile: "Create your profile in Community first.", u_banned: "Your account is blocked from uploading.",
-    u_hevc: "Your video is compressed to at most 1080p and a streaming-friendly size; iPhone (HEVC) videos are converted to MP4 that plays everywhere.", u_comp: "Compressing…", u_will: "Will be compressed before upload: {a} → about {b} ({p})", u_asis: "No compression needed ({a}); uploading as is.", u_cfail: "This browser couldn't compress the video. Try a recent Chrome or Edge.", u_keep: "Keep this page open until compression and upload finish.", u_probe: "Checking the video…", u_net: "The connection dropped during upload. Check your internet and try again.",
+    u_hevc: "Your video is compressed to at most 1080p and a streaming-friendly size; iPhone (HEVC) videos are converted to MP4 that plays everywhere.", u_comp: "Compressing…", u_will: "Will be compressed before upload: {a} → about {b} ({p})", u_asis: "No compression needed ({a}); uploading as is.", u_cfail: "This browser couldn't compress the video. Try a recent Chrome or Edge.", u_keep: "Keep this page open until compression and upload finish.", u_probe: "Checking the video…", u_ready: "Video ready ({a}). It is sent when you press Upload.", u_net: "The connection dropped during upload. Check your internet and try again.",
     del_q: "Delete this video permanently?", r_title: "Report video", r_note: "Details (optional)", r_send: "Send", cancel: "Cancel", ok: "OK", reported: "Thanks, we got your report.",
     r_spam: "Spam or ads", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence", r_misinfo: "Misinformation", r_child: "Child abuse", r_notscience: "Not scientific", r_other: "Other",
     admin: "🛡 Video moderation", a_pending: "Waiting for science review", a_reports: "Video reports", a_ok: "✔ Add to Science", a_no: "✖ Keep in General",
@@ -259,7 +262,7 @@ function dlg(msg, input) {
 }
 
 let sb, session = null, me = null, isAdmin = false, admins = new Set();
-const VSEL = "id,user_id,group_id,title,description,sci_status,video_url,thumb_url,w,h,duration,views,like_count,comment_count,hidden,created_at,profiles!videos_user_id_fkey(username,display_name,avatar,photo)";
+const VSEL = "id,user_id,group_id,title,description,sci_status,video_url,thumb_url,w,h,duration,views,like_count,comment_count,hidden,created_at,visibility,comments_on,category,level,lang,tags,sources,sim,synthetic,license,profiles!videos_user_id_fkey(username,display_name,avatar,photo)";
 
 function header() {
   document.documentElement.lang = lang;
@@ -286,6 +289,7 @@ function card(v, opts = {}) {
   else th.append(el("div", "ph", "🎬"));
   th.append(el("span", "dur", fmtDur(v.duration)));
   if (v.sci_status === "approved" && opts.badge) th.append(el("span", "sci", "🔬"));
+  if (v.visibility && v.visibility !== "public") th.append(el("span", "kilit", bilgiAd(GOR, v.visibility, lang)));
   const m = el("div", "meta"); const w = el("div", "grow");
   w.append(el("div", "t", v.title));
   const pr = v.profiles || {};
@@ -302,22 +306,28 @@ async function listInto(M, vids, emptyText) {
   if (horiz.length) { if (vert.length) M.append(el("h2", null, t("horizontal"))); const g = el("div", "grid"); for (const v of horiz) g.append(card(v)); M.append(g); }
 }
 
-async function renderHome(sec, q) {
+async function renderHome(sec, q, f = {}) {
   const M = $("#main"); M.replaceChildren();
   const tabs = el("div", "tabs");
   for (const [k, lb] of [["ana", t("home")], ["bilim", t("sci")], ["genel", t("gen")]]) {
     const b = el("button", "tab" + (sec === k ? " on" : ""), lb); b.onclick = () => go(k === "ana" ? {} : { b: k }); tabs.append(b);
   }
   M.append(tabs);
+  const kl = el("div", "katl"); const kb = (lb, on, q2) => { const b = el("button", on ? "on" : "", lb); b.onclick = () => go(q2); kl.append(b); };
+  if (f.etiket) kb("#" + f.etiket + " ×", true, {});
+  for (const k of KAT) kb(k[lang === "tr" ? 1 : 2], f.kat === k[0], f.kat === k[0] ? {} : { kat: k[0] });
+  M.append(kl);
+  if (f.kat || f.etiket) sec = "hepsi";
   if (sec === "ana" && !q) return renderRails(M);
   if (sec === "ana") sec = "hepsi";
   if (sec !== "hepsi") M.append(el("p", "muted small secinfo", sec === "bilim" ? t("sci_info") : t("gen_info")));
   let qq = sb.from("videos").select(VSEL).eq("hidden", false).is("group_id", null).order("created_at", { ascending: false }).limit(60);
   if (sec === "bilim") qq = qq.eq("sci_status", "approved"); else if (sec === "genel") qq = qq.neq("sci_status", "approved");
+  if (f.kat) qq = qq.eq("category", f.kat); if (f.etiket) qq = qq.contains("tags", [f.etiket]);
   if (q) qq = qq.ilike("title", "%" + q.replace(/[%_\\]/g, (c) => "\\" + c) + "%");
   const { data, error } = await qq;
   if (error) { M.append(el("div", "empty", t("error"))); return; }
-  await listInto(M, data, q ? t("nores") : t("none"));
+  await listInto(M, data, q || f.kat || f.etiket ? t("nores") : t("none"));
 }
 
 // ---------------- Raflı ana sayfa
@@ -463,12 +473,14 @@ async function renderWatch(id) {
   sh.onclick = async () => { const u = location.origin + location.pathname + "?v=" + v.id; try { await navigator.clipboard.writeText(u); toast(t("copied")); } catch { dlg(u); } };
   row.append(lb, sh);
   if (me && me.id !== v.user_id) { const rp = el("button", "pill ghost", t("report")); rp.onclick = () => openReport(v.id); row.append(rp); }
+  if (me && me.id === v.user_id) { const e = el("button", "pill", metin(lang, "edit")); e.onclick = () => go({ duzenle: v.id }); row.append(e); }
   if (me && (me.id === v.user_id || isAdmin)) {
     const d = el("button", "pill ghost", t("del")); d.style.color = "var(--red)";
     d.onclick = async () => { if (!await dlg(t("del_q"))) return; const r = await fn({ a: "delete", id: v.id }); if (r.ok) { toast(t("a_done")); go({}); } else toast(t("error")); };
     row.append(d);
   }
   left.append(row);
+  if (v.visibility !== "public") { const s = el("span", "status wait", bilgiAd(GOR, v.visibility, lang)); s.style.cssText = "margin:10px 8px 0 0"; left.append(s); }
   if (v.sci_status !== "none") {
     const s = el("span", "status " + (v.sci_status === "approved" ? "ok" : v.sci_status === "pending" ? "wait" : "no"),
       v.sci_status === "approved" ? t("st_ok") : v.sci_status === "pending" ? t("st_wait") : t("st_no"));
@@ -481,9 +493,11 @@ async function renderWatch(id) {
       mb.onclick = () => { const c = d.classList.toggle("clamp"); mb.textContent = c ? t("more") : t("less"); }; left.append(mb);
     }
   }
+  left.append(kunye(v, lang, go, (s) => { vid.currentTime = s; vid.play().catch(() => {}); pl.scrollIntoView({ block: "center", behavior: "smooth" }); }));
   // Yorumlar
   const ch2 = el("h2", null, `${v.comment_count} ${t("comments")}`); left.append(ch2);
-  if (me) {
+  if (!v.comments_on) left.append(el("p", "muted small", metin(lang, "com_off")));
+  else if (me) {
     const f = el("form", "row"); const ta = el("textarea"); ta.placeholder = t("cph"); ta.maxLength = 1000; ta.style.minHeight = "44px"; ta.rows = 1;
     const sb2 = el("button", "primary", t("send")); f.append(ta, sb2); left.append(f);
     f.onsubmit = async (e) => {
@@ -517,7 +531,7 @@ async function renderWatch(id) {
   let nq = sb.from("videos").select(VSEL).eq("hidden", false).neq("id", v.id).order("created_at", { ascending: false }).limit(15);
   if (v.group_id) nq = nq.eq("group_id", v.group_id);
   else { nq = nq.is("group_id", null); nq = v.sci_status === "approved" ? nq.eq("sci_status", "approved") : nq.neq("sci_status", "approved"); }
-  const { data: nx } = await nq; await signUrls((nx || []).map((n) => n.id)); for (const n of nx || []) side.append(card(n, { noAv: true }));
+  const { data: nx } = await nq; nx?.sort((a, b) => (b.category === v.category) - (a.category === v.category)); await signUrls((nx || []).map((n) => n.id)); for (const n of nx || []) side.append(card(n, { noAv: true }));
   // İzlenme: aynı tarayıcıdan 6 saatte bir sayılır
   const seen = JSON.parse(localStorage.getItem("vseen") || "{}"); const now = Date.now();
   if (!seen[v.id] || now - seen[v.id] > 6 * 3600e3) {
@@ -558,30 +572,20 @@ async function renderUpload(gslug) {
     if (!g || !m) { M.append(el("div", "empty", t("g_notmember"))); return; }
     grp = g;
   }
-  const box = el("div", "up"); box.append(el("h2", null, t("u_title")));
-  if (grp) box.append(el("p", "muted", t("g_upto") + " " + grp.emoji + " " + grp.name));
+  M.append(el("h1", null, metin(lang, "studio")));
+  if (grp) M.append(el("p", "muted", t("g_upto") + " " + grp.emoji + " " + grp.name));
   const inp = el("input"); inp.type = "file"; inp.accept = "video/mp4,video/webm,video/quicktime"; inp.hidden = true;
-  const drop = el("div", "drop"); drop.append(el("div", null, "🎬"), el("b", null, t("u_pick")), el("div", "muted small", t("u_rules")));
-  drop.firstChild.style.fontSize = "42px"; drop.onclick = () => (window.medyaSec ? window.medyaSec({ accept: inp.accept, camera: true, onFiles: (fs) => fs[0] && pick(fs[0]) }) : inp.click());
+  const box = el("div", "up"), err = el("p", "err"), info = el("p", "small muted"); err.hidden = true; info.hidden = true;
+  const drop = el("div", "drop"); drop.append(el("b", null, t("u_pick")), el("p", "muted small", t("u_rules")), el("p", "muted small", t("u_hevc")));
+  drop.tabIndex = 0; drop.setAttribute("role", "button"); drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drop.click(); } };
+  drop.onclick = () => (window.medyaSec ? window.medyaSec({ accept: inp.accept, camera: true, onFiles: (fs) => fs[0] && pick(fs[0]) }) : inp.click());
   drop.ondragover = (e) => { e.preventDefault(); drop.style.borderColor = "var(--accent)"; };
   drop.ondrop = (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); };
-  const prev = el("div", "prev"); prev.hidden = true;
-  const title = el("input"); title.maxLength = 120; title.placeholder = t("u_name");
-  const desc = el("textarea"); desc.maxLength = 3000; desc.placeholder = t("u_desc");
-  const ch = el("div", "choice");
-  const opt = (val, h, d, checked) => { const l = el("label"); const r = el("input"); r.type = "radio"; r.name = "sec"; r.value = val; r.checked = checked; const w = el("div"); w.append(el("b", null, h), el("div", "muted small", d)); l.append(r, w); return l; };
-  ch.append(opt("genel", t("u_gen"), t("u_gen_d"), true), opt("bilim", t("u_sci"), t("u_sci_d"), false));
-  const okl = el("label", "chk"); const ok = el("input"); ok.type = "checkbox"; okl.append(ok, el("span", null, t("u_ok")));
-  const bar = el("div", "bar"); const fill = el("span"); bar.append(fill); bar.hidden = true;
-  const err = el("p", "err"); err.hidden = true;
-  const goB = el("button", "primary", t("u_go")); goB.disabled = true;
-  if (grp) ch.hidden = true;
-  box.append(drop, inp, prev, el("p", "muted small", t("u_hevc")), title, desc, ch, okl, bar, err, goB); M.append(box);
-  const info = el("p", "small"); info.hidden = true; box.insertBefore(info, title);
-  let file = null, meta = null;
-  const showErr = (k) => { err.textContent = t(k); err.hidden = false; };
+  box.append(drop, inp, info, err); M.append(box);
+  const showErr = (k) => { info.hidden = true; err.textContent = t(k); err.hidden = false; };
+  inp.onchange = () => inp.files[0] && pick(inp.files[0]);
   async function pick(f) {
-    err.hidden = true; file = null; meta = null; goB.disabled = true; info.hidden = true;
+    err.hidden = true;
     const ext = (f.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase();
     const type = f.type || { mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm" }[ext] || "";
     if (!["video/mp4", "video/webm", "video/quicktime"].includes(type)) return showErr("u_type");
@@ -591,66 +595,89 @@ async function renderUpload(gslug) {
     const v = el("video"); v.src = URL.createObjectURL(f); v.controls = true; v.muted = true; v.playsInline = true; v.preload = "auto";
     let playable = true;
     try { await new Promise((ok2, bad) => { v.onloadeddata = ok2; v.onerror = bad; setTimeout(bad, 15000); }); if (!v.videoWidth) throw 0; } catch { playable = false; }
-    let w, h, dur, thumb = null;
-    if (playable) {
-      w = v.videoWidth; h = v.videoHeight; dur = v.duration;
-      try { v.currentTime = Math.min(1.5, dur / 3); await new Promise((r) => { v.onseeked = r; setTimeout(r, 4000); }); } catch {}
-      thumb = await grabThumb(v);
-      prev.replaceChildren(v); prev.hidden = false; v.currentTime = 0;
-    } else {
-      // 2) Oynatılamıyorsa dosyayı kütüphaneyle incele; sıkıştırınca oynatılabilir olacak
-      try { const pr = await probe(f); w = pr.w; h = pr.h; dur = pr.dur; } catch { info.hidden = true; return showErr("u_bad"); }
-      prev.replaceChildren(el("div", "empty", "🎬 " + f.name)); prev.hidden = false;
-    }
-    if (!(dur > 0)) { info.hidden = true; return showErr("u_bad"); }
-    if (dur > 600.5) { info.hidden = true; return showErr("u_long"); }
+    let w, h, dur;
+    if (playable) { w = v.videoWidth; h = v.videoHeight; dur = v.duration; }
+    else { try { const pr = await probe(f); w = pr.w; h = pr.h; dur = pr.dur; } catch { return showErr("u_bad"); } } // 2) Oynatılamıyorsa kütüphaneyle incele
+    if (!(dur > 0) || !isFinite(dur)) return showErr("u_bad");
+    if (dur > 600.5) return showErr("u_long");
     const plan = planFor(w, h);
-    const rate = (f.size * 8) / dur;
-    const need = !playable || type !== "video/mp4" || Math.min(w, h) > 1080 || rate > plan.br * 1.3;
-    const est = Math.round(((plan.br + 128000) * dur) / 8);
-    if (need) info.textContent = t("u_will").replace("{a}", fmtSize(f.size)).replace("{b}", fmtSize(est)).replace("{p}", plan.label);
-    else info.textContent = t("u_asis").replace("{a}", fmtSize(f.size));
-    if (!need && f.size > 200 * 1024 * 1024) { info.hidden = true; return showErr("u_big"); }
-    file = f; meta = { w, h, dur, thumb, type, need, playable, plan };
-    drop.hidden = true;
-    if (!title.value) title.value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 120);
-    goB.disabled = false;
+    const need = !playable || type !== "video/mp4" || Math.min(w, h) > 1080 || (f.size * 8) / dur > plan.br * 1.3;
+    if (!need && f.size > 200 * 1024 * 1024) return showErr("u_big");
+    studio(f, { w, h, dur, type, need, playable, plan }, v);
   }
-  inp.onchange = () => inp.files[0] && pick(inp.files[0]);
-  goB.onclick = async () => {
-    err.hidden = true;
-    if (!file || title.value.trim().length < 2 || !ok.checked) return showErr("u_need");
-    goB.disabled = true; bar.hidden = false; fill.style.width = "1%";
-    const warn = (e) => { e.preventDefault(); e.returnValue = ""; };
-    addEventListener("beforeunload", warn);
-    try {
-      let up = file, type = meta.type, w = meta.w, h = meta.h, thumb = meta.thumb;
-      let base = 0;
-      if (meta.need) {
-        goB.textContent = t("u_comp"); info.textContent = t("u_keep");
-        let out = null;
-        try { out = await compress(file, meta.plan, (p) => { fill.style.width = Math.max(1, Math.round(p * 60)) + "%"; goB.textContent = t("u_comp") + " %" + Math.round(p * 100); }); } catch (e) { console.warn(e); }
-        if (out && (out.blob.size < file.size || !meta.playable || meta.type !== "video/mp4")) { up = out.blob; type = "video/mp4"; w = out.w; h = out.h; }
-        else if (!meta.playable || file.size > 200 * 1024 * 1024) throw new Error("cfail");
-        base = 60;
+  function studio(file, meta, v) {
+    box.remove();
+    const wrap = el("div", "stuw"), yan = el("div", "stuy"), prev = el("div", "prev"), bar = el("div", "bar"), fill = el("span"), dur = el("p", "small muted"), bad = el("p", "err"); bar.append(fill); bad.hidden = true;
+    prev.append(meta.playable ? v : el("div", "empty", file.name));
+    const est = Math.round(((meta.plan.br + 128000) * meta.dur) / 8), oku = el("p", "small muted", `${fmtDur(meta.dur)} · ${meta.w}×${meta.h} · ${fmtSize(file.size)}`);
+    const baska = el("button", "ghost small", metin(lang, "other")); baska.onclick = () => { iptal = true; renderUpload(gslug); };
+    let iptal = false, bitti = false;
+    dur.textContent = meta.need ? t("u_will").replace("{a}", fmtSize(file.size)).replace("{b}", fmtSize(est)).replace("{p}", meta.plan.label) : t("u_asis").replace("{a}", fmtSize(file.size));
+    yan.append(prev, oku, bar, dur, bad, baska);
+    // Bilim / Genel seçimi ve içerik onayı
+    let ch = null;
+    if (!grp) { ch = el("div", "choice"); const opt = (val, h, d, checked) => { const l = el("label"); const r = el("input"); r.type = "radio"; r.name = "sec"; r.value = val; r.checked = checked; const w = el("div"); w.append(el("b", null, h), el("div", "muted small", d)); l.append(r, w); return l; };
+      ch.append(opt("genel", t("u_gen"), t("u_gen_d"), true), opt("bilim", t("u_sci"), t("u_sci_d"), false)); }
+    const okl = el("label", "chk"), ok = el("input"); ok.type = "checkbox"; okl.append(ok, el("span", null, t("u_ok")));
+    // Video, form doldurulurken arka planda hazırlanır; hiçbir şey "Yükle"ye basılmadan gönderilmez
+    const hazir = (async () => {
+      if (!meta.need) return { blob: file, type: meta.type, w: meta.w, h: meta.h };
+      let out = null;
+      try { out = await compress(file, meta.plan, (p) => { fill.style.width = Math.max(1, Math.round(p * 60)) + "%"; if (!bitti) dur.textContent = t("u_comp") + " %" + Math.round(p * 100); }); } catch (e) { console.warn(e); }
+      if (out && (out.blob.size < file.size || !meta.playable || meta.type !== "video/mp4")) return { blob: out.blob, type: "video/mp4", w: out.w, h: out.h };
+      if (!meta.playable || file.size > 200 * 1024 * 1024) throw new Error("cfail");
+      return { blob: file, type: meta.type, w: meta.w, h: meta.h };
+    })();
+    hazir.then((r) => { if (iptal) return; fill.style.width = "60%"; if (!bitti) dur.textContent = t("u_ready").replace("{a}", fmtSize(r.blob.size)); }, () => { bad.textContent = t("u_cfail"); bad.hidden = false; });
+    const form = ayrintiFormu({ lang, sure: meta.dur, grup: !!grp, bolum: ch, son: okl, bitirAd: t("u_go"), bitir: gonder });
+    form.baslik(file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " "));
+    (async () => { let k = []; if (meta.playable) k = await frames(file); if (!k.length) try { k = await frames((await hazir).blob); } catch {} if (!iptal) form.kareler(k); })();
+    wrap.append(form.node, yan); M.append(wrap); scrollTo(0, 0);
+    async function gonder() {
+      if (!ok.checked) return form.hata(t("u_need"));
+      form.hata(""); const b = form.bitirB; b.disabled = true; baska.hidden = true; bitti = true;
+      const warn = (e) => { e.preventDefault(); e.returnValue = ""; }; addEventListener("beforeunload", warn);
+      try {
+        b.textContent = t("u_comp"); dur.textContent = t("u_keep"); const r = await hazir;
+        if (r.blob.size > 200 * 1024 * 1024) throw new Error("size");
+        const thumb = form.kapak(); b.textContent = t("u_up");
+        const s = await fn({ a: "sign", size: r.blob.size, type: r.type, thumb: !!thumb }); if (!s.url) throw new Error(s.error || "sign");
+        if (thumb && s.thumbUrl) await putFile(s.thumbUrl, thumb, "image/webp");
+        await putFile(s.url, r.blob, r.type, (p) => { fill.style.width = Math.round(60 + p * 37) + "%"; b.textContent = t("u_up") + " %" + Math.round(p * 100); });
+        const fin = await fn({ a: "finish", key: s.key, thumb: thumb && s.thumbUrl ? s.thumb : null, ...form.deger(), science: !!ch && ch.querySelector("input:checked").value === "bilim", w: r.w, h: r.h, dur: meta.dur, group_id: grp ? grp.id : null });
+        if (!fin.id) throw new Error(fin.error || "finish");
+        removeEventListener("beforeunload", warn); fill.style.width = "100%"; toast(t("u_done")); go({ v: fin.id });
+      } catch (e) {
+        removeEventListener("beforeunload", warn); bitti = false; baska.hidden = false;
+        form.hata(t(e.message === "cfail" ? "u_cfail" : ERRS[e.message] || "error")); b.disabled = false; b.textContent = t("u_go");
       }
-      if (up.size > 200 * 1024 * 1024) throw new Error("size");
-      if (!thumb) { thumb = await thumbFromBlob(up); }
-      goB.textContent = t("u_up");
-      const s = await fn({ a: "sign", size: up.size, type, thumb: !!thumb });
-      if (!s.url) throw new Error(s.error || "sign");
-      if (thumb && s.thumbUrl) await putFile(s.thumbUrl, thumb, "image/webp");
-      await putFile(s.url, up, type, (p) => { fill.style.width = Math.max(base + 1, Math.round(base + p * (97 - base))) + "%"; goB.textContent = t("u_up") + " %" + Math.round(p * 100); });
-      const fin = await fn({ a: "finish", key: s.key, thumb: thumb && s.thumbUrl ? s.thumb : null, title: title.value.trim(), description: desc.value.trim(),
-        science: !grp && box.querySelector("input[name=sec]:checked").value === "bilim", w, h, dur: meta.dur, group_id: grp ? grp.id : null });
-      if (!fin.id) throw new Error(fin.error || "finish");
-      removeEventListener("beforeunload", warn);
-      fill.style.width = "100%"; toast(t("u_done")); go({ v: fin.id });
-    } catch (e) {
-      removeEventListener("beforeunload", warn);
-      const k = e.message === "cfail" ? "u_cfail" : ERRS[e.message]; showErr(k || "error"); goB.disabled = false; goB.textContent = t("u_go");
     }
-  };
+  }
+}
+// Kapak seçenekleri: videonun dört yerinden kare
+async function frames(blob) {
+  const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = URL.createObjectURL(blob); const r = [];
+  try {
+    await new Promise((ok2, bad) => { v.onloadeddata = ok2; v.onerror = bad; setTimeout(bad, 15000); });
+    for (const p of [0.1, 0.35, 0.6, 0.85]) { v.currentTime = v.duration * p; await new Promise((k) => { v.onseeked = k; setTimeout(k, 4000); }); const b = await grabThumb(v); if (b) r.push(b); }
+  } catch {} finally { URL.revokeObjectURL(v.src); }
+  return r;
+}
+async function renderEdit(id) {
+  const M = $("#main"); M.replaceChildren();
+  const { data: v } = me ? await sb.from("videos").select(VSEL).eq("id", id).eq("user_id", me.id).maybeSingle() : { data: null };
+  if (!v) { M.append(el("div", "empty", t("notfound"))); return; }
+  await signUrls([v.id], [v.id]); const sv = SIGNED[v.id] || {};
+  const wrap = el("div", "stuw"), yan = el("div", "stuy"), prev = el("div", "prev");
+  if (sv.v && SIGN_RE.test(sv.v)) { const x = el("video"); x.controls = true; x.playsInline = true; x.preload = "metadata"; x.src = sv.v; if (sv.t && SIGN_RE.test(sv.t)) x.poster = sv.t; prev.append(x); }
+  yan.append(prev, el("p", "small muted", `${fmtDur(v.duration)} · ${v.w}×${v.h} · ${fmtNum(v.views)} ${t("views")}`));
+  const form = ayrintiFormu({ lang, v, grup: !!v.group_id, simdiki: sv.t && SIGN_RE.test(sv.t) ? sv.t : null, bitirAd: metin(lang, "save"), bitir: async (f) => {
+    f.bitirB.disabled = true;
+    const { error } = await sb.from("videos").update(f.deger()).eq("id", v.id); let ok = !error; const k = f.kapak();
+    if (ok && k) try { const s = await fn({ a: "thumb", id: v.id }); if (!s.thumbUrl) throw 0; await putFile(s.thumbUrl, k, "image/webp"); const z = await fn({ a: "thumbset", id: v.id, thumb: s.thumb }); if (!z.ok) throw 0; delete SIGNED[v.id]; } catch { ok = false; }
+    f.bitirB.disabled = false; if (!ok) return f.hata(t("error")); toast(metin(lang, "saved")); go({ v: v.id });
+  } });
+  M.append(el("h1", null, metin(lang, "edit_t"))); wrap.append(form.node, yan); M.append(wrap);
 }
 
 // ---------------------------------------------------------------------
@@ -755,13 +782,15 @@ function route() {
   const q = new URLSearchParams(location.search);
   document.title = t("title") + " · Enetherion";
   if (q.get("v")) return renderWatch(+q.get("v"));
+  if (q.get("duzenle")) return renderEdit(+q.get("duzenle"));
   if (q.get("yukle")) return renderUpload(q.get("grup"));
   if (q.get("grup")) return renderGroupVideos(q.get("grup"));
   if (q.get("yonet")) return renderAdmin();
   if (q.get("kanal")) return renderChannel(q.get("kanal"));
   $("#q").value = q.get("ara") || "";
   const b = q.get("b");
-  return renderHome(b === "genel" || b === "bilim" ? b : "ana", q.get("ara") || "");
+  const kat = KAT.some((k) => k[0] === q.get("kat")) ? q.get("kat") : ""; const etiket = (q.get("etiket") || "").replace(/["{}\\,]/g, "").slice(0, 30);
+  return renderHome(b === "genel" || b === "bilim" ? b : "ana", q.get("ara") || "", { kat, etiket });
 }
 
 (async () => {
