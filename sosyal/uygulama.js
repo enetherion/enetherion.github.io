@@ -233,3 +233,84 @@
   addEventListener("appinstalled", () => { deferred = null; if (btn) btn.remove(); });
   if (isIOS) addEventListener("load", () => setTimeout(showButton, 1500));
 })();
+
+// ---------------------------------------------------------------- 6) Galeri / kamera izni
+// Site galeriye kendiliğinden ASLA erişemez; yalnızca kişinin seçtiği dosyaları görür.
+// İlk kullanımda bunu açıkça anlatıp onay ister; onay cihazda saklanır, istenince geri alınabilir.
+// Kullanım: window.medyaSec({ accept, multiple, camera: true|false, onFiles(files) })
+(() => {
+  const L = () => ((document.documentElement.lang || "").startsWith("tr") ? "tr" : "en");
+  const T = {
+    tr: { t: "Fotoğraf ve videolarına erişim", p: "Enetherion galerine kendiliğinden giremez. Yalnızca şimdi seçeceğin dosyaları görür ve yalnızca gönderdiklerini yükler. Kamerayı seçersen telefonun ayrıca kamera izni sorar.",
+          ok: "İzin ver ve devam et", no: "Vazgeç", gal: "Galeriden seç", cam: "Kamerayla çek", vcam: "Video çek", title: "Ekle" },
+    en: { t: "Access to your photos and videos", p: "Enetherion can't open your gallery on its own. It only sees the files you pick now and uploads only what you send. If you choose the camera, your phone will also ask for camera permission.",
+          ok: "Allow and continue", no: "Cancel", gal: "Choose from gallery", cam: "Take a photo", vcam: "Record video", title: "Add" },
+  };
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const css = document.createElement("style");
+  css.textContent = `
+  .mz-bg{position:fixed;inset:0;z-index:10050;background:rgba(4,5,7,.62);display:flex;align-items:flex-end;justify-content:center;animation:mzf .18s ease}
+  @media (min-width:700px){.mz-bg{align-items:center}}
+  .mz{width:min(420px,100%);background:#121418;color:#f1f0ec;border:1px solid #2a2d33;border-radius:16px 16px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom));
+    font:15px/1.5 Inter,system-ui,sans-serif;animation:mzu .24s cubic-bezier(.2,.8,.2,1)}
+  @media (min-width:700px){.mz{border-radius:14px}}
+  .mz h3{margin:0 0 6px;font:600 17px/1.3 "Source Serif 4",Georgia,serif}
+  .mz p{margin:0 0 14px;color:#a3a6ad;font-size:14px}
+  .mz button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-top:6px;border-radius:10px;border:1px solid #2a2d33;background:transparent;color:inherit;font:inherit;cursor:pointer;transition:background .15s}
+  .mz button:hover{background:#1b1e23}
+  .mz button.pri{background:#f1f0ec;color:#0a0b0d;border-color:#f1f0ec;justify-content:center;font-weight:600}
+  .mz button svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+  .mz .no{justify-content:center;color:#a3a6ad;border-color:transparent}
+  @keyframes mzf{from{opacity:0}}@keyframes mzu{from{transform:translateY(24px);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.mz-bg,.mz{animation:none}}`;
+  document.head.append(css);
+  const ICON = {
+    gal: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
+    cam: '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+    vcam: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg>',
+  };
+  function input(o, capture) {
+    const i = document.createElement("input"); i.type = "file"; i.hidden = true;
+    i.accept = capture === "vcam" ? "video/*" : capture ? "image/*" : o.accept || "image/*,video/*";
+    i.multiple = !capture && !!o.multiple;
+    if (capture) i.setAttribute("capture", "environment");
+    i.onchange = () => { const f = [...(i.files || [])]; i.remove(); if (f.length) o.onFiles(f); };
+    document.body.append(i); i.click();
+  }
+  function sheet(build) {
+    const bg = document.createElement("div"); bg.className = "mz-bg";
+    const c = document.createElement("div"); c.className = "mz"; bg.append(c);
+    const close = () => bg.remove();
+    bg.onclick = (e) => { if (e.target === bg) close(); };
+    document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", k); } });
+    build(c, close); document.body.append(bg);
+    return close;
+  }
+  function btn(c, cls, html, text, fn) { const b = document.createElement("button"); b.type = "button"; if (cls) b.className = cls; b.innerHTML = html; b.append(text); b.onclick = fn; c.append(b); return b; }
+  function chooser(o) {
+    const t = T[L()];
+    const vid = /video/.test(o.accept || "image/*,video/*"), img = /image/.test(o.accept || "image/*,video/*");
+    // Bilgisayarda kamera seçeneği yok: dosya seçici hemen açılır (dokunuş hâlâ geçerli)
+    if (!touch || o.camera === false) return input(o, null);
+    sheet((c, close) => {
+      const h = document.createElement("h3"); h.textContent = t.title; c.append(h);
+      btn(c, "", ICON.gal, t.gal, () => { close(); input(o, null); });
+      if (img) btn(c, "", ICON.cam, t.cam, () => { close(); input(o, "cam"); });
+      if (vid) btn(c, "", ICON.vcam, t.vcam, () => { close(); input(o, "vcam"); });
+      btn(c, "no", "", t.no, close);
+    });
+  }
+  window.medyaIzinVar = () => localStorage.getItem("medya_izin") === "1";
+  window.medyaIzinGeriAl = () => localStorage.removeItem("medya_izin");
+  window.medyaSec = function (o) {
+    if (window.medyaIzinVar()) return chooser(o);
+    const t = T[L()];
+    sheet((c, close) => {
+      const h = document.createElement("h3"); h.textContent = t.t;
+      const p = document.createElement("p"); p.textContent = t.p;
+      c.append(h, p);
+      btn(c, "pri", "", t.ok, () => { localStorage.setItem("medya_izin", "1"); close(); chooser(o); });
+      btn(c, "no", "", t.no, close);
+    });
+  };
+})();

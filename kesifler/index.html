@@ -146,6 +146,7 @@
     <div class="tabs" id="tabs"></div>
   </div>
 
+  <div class="chips" id="alanChips"></div>
   <div class="chips" id="srcChips"></div>
   <div class="chips" id="simChips"></div>
   <div class="meta" id="meta"></div>
@@ -264,6 +265,7 @@ const TABS = ["all", "haber", "makale", "klasik"];
 let data = null, tab = TABS.includes(url.get("t")) ? url.get("t") : "all";
 let srcFilter = null, simFilter = url.get("sim") || null, query = url.get("q") || "", shown = 30;
 let wSort = "relevance_score:desc";
+let alanFilter = url.get("a") || null;   // geçerliliği ALANLAR tanımlandıktan sonra denetlenir
 
 // =====================================================================
 // YARDIMCILAR (dışarıdan gelen metin her zaman textContent ile yazılır)
@@ -364,7 +366,52 @@ const TERMS = {
   "superiletken": "superconduct", "elektrik": "electric", "ses": "sound", "kaos": "chao", "gorelilik": "relativ", "zaman": "time",
   "buz": "ice", "su": "water", "iklim": "climate", "dunya": "earth", "mars": "mars", "jupiter": "jupiter", "saturn": "saturn",
   "asteroit": "asteroid", "meteor": "meteor", "kutup isigi": "aurora", "kuzey isiklari": "aurora", "nebula": "nebula", "bulutsu": "nebula",
+  // tıp ve sağlık
+  "kanser": "cancer", "tumor": "tumor", "asi": "vaccine", "asilar": "vaccine", "virus": "virus", "bakteri": "bacteri", "antibiyotik": "antibiotic",
+  "kalp": "heart", "seker hastaligi": "diabetes", "diyabet": "diabetes", "obezite": "obesity", "hastalik": "disease", "ilac": "drug",
+  "tedavi": "treatment", "saglik": "health", "beslenme": "nutrition", "bagisiklik": "immun", "enfeksiyon": "infection", "salgin": "pandemic",
+  "pandemi": "pandemic", "kok hucre": "stem cell", "alzheimer": "alzheimer", "demans": "dementia", "uyku": "sleep", "yaslanma": "aging",
+  "hamilelik": "pregnan", "bebek": "infant", "cocuk": "child", "gen tedavisi": "gene therapy", "mikrobiyom": "microbiome", "bagirsak": "gut",
+  "akciger": "lung", "karaciger": "liver", "bobrek": "kidney", "kemik": "bone", "kas": "muscle", "kan": "blood", "agri": "pain",
+  // beyin ve psikoloji
+  "beyin": "brain", "noron": "neuron", "sinir": "neuro", "bellek": "memory", "hafiza": "memory", "zeka": "intelligence", "bilinc": "conscious",
+  "depresyon": "depression", "kaygi": "anxiety", "anksiyete": "anxiety", "otizm": "autism", "psikoloji": "psycholog", "duygu": "emotion",
+  "ogrenme": "learning", "davranis": "behavior", "stres": "stress", "ruh sagligi": "mental health",
+  // biyoloji ve genetik
+  "dna": "dna", "rna": "rna", "gen": "gene", "genler": "gene", "genetik": "genetic", "genom": "genom", "hucre": "cell", "protein": "protein",
+  "evrim": "evolution", "tur": "species", "turler": "species", "hayvan": "animal", "bitki": "plant", "agac": "tree", "orman": "forest",
+  "bocek": "insect", "ari": "bees", "kus": "bird", "balik": "fish", "balina": "whale", "kopek": "dog", "kedi": "cat", "maymun": "primate",
+  "ekoloji": "ecolog", "biyolojik cesitlilik": "biodiversity", "nesli tukenme": "extinction", "mikrop": "microb", "mantar": "fung",
+  "fotosentez": "photosynthesis", "crispr": "crispr", "klon": "clon", "biyoloji": "biolog",
+  // yer ve iklim
+  "iklim degisikligi": "climate change", "kuresel isinma": "global warming", "deprem": "earthquake", "yanardag": "volcan", "volkan": "volcan",
+  "okyanus": "ocean", "deniz": "sea", "buzul": "glacier", "kuraklik": "drought", "sel": "flood", "kasirga": "hurricane", "orman yangini": "wildfire",
+  "hava durumu": "weather", "atmosfer": "atmosphere", "ozon": "ozone", "karbon": "carbon", "sera gazi": "greenhouse gas", "kirlilik": "pollution",
+  "plastik": "plastic", "jeoloji": "geolog", "tsunami": "tsunami", "mercan": "coral", "toprak": "soil", "tarim": "agricultur",
+  // kimya, malzeme, enerji
+  "kimya": "chemi", "molekul": "molecul", "element": "element", "katalizor": "catalyst", "polimer": "polymer", "malzeme": "material",
+  "nanoteknoloji": "nano", "pil": "battery", "batarya": "battery", "gunes enerjisi": "solar energy", "gunes paneli": "solar cell",
+  "nukleer": "nuclear", "fuzyon": "fusion", "hidrojen": "hydrogen", "enerji": "energy", "grafen": "graphene", "kristal": "crystal",
+  // teknoloji, bilgisayar, matematik
+  "yapay zeka": "artificial intelligence", "makine ogrenmesi": "machine learning", "derin ogrenme": "deep learning", "robot": "robot",
+  "bilgisayar": "computer", "algoritma": "algorithm", "yazilim": "software", "internet": "internet", "siber guvenlik": "cybersecurity",
+  "kuantum bilgisayar": "quantum computer", "cip": "chip", "matematik": "mathemat", "teorem": "theorem", "denklem": "equation",
+  "asal sayi": "prime number", "geometri": "geometry", "olasilik": "probability", "istatistik": "statistic",
+  // tarih öncesi ve arkeoloji
+  "dinozor": "dinosaur", "fosil": "fossil", "arkeoloji": "archaeolog", "antik": "ancient", "neandertal": "neanderthal", "mumya": "mummy",
+  "insan evrimi": "human evolution", "tas devri": "stone age", "piramit": "pyramid",
 };
+// Alanlar: yerel liste ve dünya araması için ortak süzgeç. oa = OpenAlex "field" kimlikleri
+const ALANLAR = {
+  uzay: { oa: "31", tr: "Uzay", en: "Space" }, fizik: { oa: "31", tr: "Fizik", en: "Physics" },
+  biyoloji: { oa: "13|11", tr: "Biyoloji & Genetik", en: "Biology & Genetics" }, tip: { oa: "27|24|30|36", tr: "Tıp & Sağlık", en: "Medicine & Health" },
+  beyin: { oa: "28|32", tr: "Beyin & Psikoloji", en: "Brain & Mind" }, kimya: { oa: "16|25|15", tr: "Kimya & Malzeme", en: "Chemistry & Materials" },
+  yer: { oa: "19|23", tr: "Yer & İklim", en: "Earth & Climate" }, teknoloji: { oa: "17|22|21", tr: "Teknoloji & YZ", en: "Tech & AI" },
+  matematik: { oa: "26", tr: "Matematik", en: "Mathematics" }, tarih: { oa: "12", tr: "Fosiller & Arkeoloji", en: "Fossils & Archaeology" },
+};
+const SIM_ALAN = { karadelik: "uzay", yorunge: "uzay", roket: "uzay", gorelilik: "uzay" };
+if (alanFilter && !ALANLAR[alanFilter]) alanFilter = null;
+const alanOf = (o) => o.alan || (o.sim ? SIM_ALAN[o.sim] || "fizik" : null);
 // Sorguyu kelime gruplarına böl: her grup için metinde Türkçesi YA DA İngilizcesi bulunmalı
 function queryGroups(q) {
   let rest = " " + norm(q).replace(/\s+/g, " ").trim() + " ";
@@ -387,11 +434,16 @@ function matches(o) {
     (I18N.en.sims[o.sim] || "") + " " + (I18N.tr.sims[o.sim] || "") + " " + (o.yil || "") +
     (extra ? " " + extra.en.join(" ") + " " + extra.tr.join(" ") : "") +
     (o.ulkeler ? " " + o.ulkeler.map((c) => countryName(c) + " " + (enNames.of(c) || "")).join(" ") + (o.ulkeler.includes("TR") ? " turkey turkiye" : "") : ""));
-  return groups.every((g) => g.some((w) => hay.includes(w)));
+  // Kısa kelimeler (≤4 harf: "arı", "aşı", "gen") yalnızca kelime başında eşleşsin; "various" içinde "ari" bulunmasın
+  // Türkçe kısa kelime ("arı", "aşı", "ay") yalnızca TAM kelime olarak; kısa İngilizce kök kelime başında eşleşsin
+  const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hit = (w, i) => i === 0 && w.length <= 4 ? new RegExp("(^|[^a-z0-9])" + esc(w) + "([^a-z0-9]|$)").test(hay)
+    : w.length <= 3 ? new RegExp("(^|[^a-z0-9])" + esc(w)).test(hay) : hay.includes(w);
+  return groups.every((g) => g.some(hit));
 }
 function inTab(o) { return tab === "all" || o.tur === tab; }
 function filtered() {
-  let list = allItems().filter((o) => matches(o));
+  let list = allItems().filter((o) => matches(o) && (!alanFilter || alanOf(o) === alanFilter));
   const counts = { all: list.length, haber: 0, makale: 0, klasik: 0 };
   for (const o of list) counts[o.tur]++;
   list = list.filter((o) => inTab(o) && (!srcFilter || o.kaynak === srcFilter) && (!simFilter || o.sim === simFilter));
@@ -462,7 +514,12 @@ function render() {
     tb.appendChild(b);
   }
   // kaynak ve konu çipleri
-  const pool = allItems().filter((o) => inTab(o) && matches(o));
+  // alan çipleri (her alanda kaç sonuç var)
+  const ac = $("#alanChips"); ac.replaceChildren();
+  const acnt = {}; for (const o of allItems()) if (inTab(o) && matches(o)) { const a = alanOf(o); if (a) acnt[a] = (acnt[a] || 0) + 1; }
+  ac.appendChild(mkChip(lang === "tr" ? "Tüm alanlar" : "All fields", !alanFilter, () => { alanFilter = null; shown = 30; render(); syncUrl(); worldSearch(); }));
+  for (const [k, A] of Object.entries(ALANLAR)) ac.appendChild(mkChip(`${A[lang]}${acnt[k] ? " · " + acnt[k] : ""}`, alanFilter === k, () => { alanFilter = alanFilter === k ? null : k; shown = 30; render(); syncUrl(); worldSearch(); }));
+  const pool = allItems().filter((o) => inTab(o) && matches(o) && (!alanFilter || alanOf(o) === alanFilter));
   const sc = $("#srcChips"); sc.replaceChildren();
   if (tab !== "klasik") {
     const srcs = [...new Map(pool.filter((o) => o.tur !== "klasik").map((o) => [o.kaynak, o.kaynak_ad])).entries()];
@@ -483,6 +540,10 @@ function render() {
   else if (!list.length) L.appendChild(el("div", "empty", t("none")));
   for (const o of list.slice(0, shown)) L.appendChild(row(o));
   $("#more").hidden = list.length <= shown;
+  // Bu sitede az sonuç varsa dünya çapındaki makaleler listenin ÜSTÜNE gelsin
+  const W = $("#world");
+  if (query.trim().length >= 3 && list.length < 3) { if (W.nextElementSibling !== $("#meta")) $("#meta").before(W); }
+  else if ($("#more").nextElementSibling !== W) $("#more").after(W);
   $("#meta").textContent = `${list.length} ${t("items")}` + (data ? ` · ${t("updated")}: ${ago(data.guncellendi)}` : "");
   $("#clear").hidden = !query;
 }
@@ -499,7 +560,8 @@ function worldSearch() {
   const W = $("#wlist"); W.replaceChildren(el("div", "empty", t("w_wait")));
   wTimer = setTimeout(async () => {
     const my = ++wSeq;
-    const api = "https://api.openalex.org/works?per-page=10&search=" + encodeURIComponent(englishQuery(q)) + "&sort=" + wSort +
+    const api = "https://api.openalex.org/works?per-page=15&search=" + encodeURIComponent(englishQuery(q)) + "&sort=" + wSort +
+      (alanFilter ? "&filter=primary_topic.field.id:" + ALANLAR[alanFilter].oa : "") +
       "&select=id,doi,display_name,publication_year,cited_by_count,authorships,primary_location,open_access,abstract_inverted_index";
     try {
       const r = await fetch(api);
@@ -555,6 +617,7 @@ function syncUrl() {
   const q = new URLSearchParams();
   if (query) q.set("q", query);
   if (tab !== "all") q.set("t", tab);
+  if (alanFilter) q.set("a", alanFilter);
   q.set("lang", lang);
   history.replaceState(null, "", "?" + q.toString());
 }

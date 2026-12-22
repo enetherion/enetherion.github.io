@@ -561,7 +561,7 @@ async function renderUpload(gslug) {
   if (grp) box.append(el("p", "muted", t("g_upto") + " " + grp.emoji + " " + grp.name));
   const inp = el("input"); inp.type = "file"; inp.accept = "video/mp4,video/webm,video/quicktime"; inp.hidden = true;
   const drop = el("div", "drop"); drop.append(el("div", null, "🎬"), el("b", null, t("u_pick")), el("div", "muted small", t("u_rules")));
-  drop.firstChild.style.fontSize = "42px"; drop.onclick = () => inp.click();
+  drop.firstChild.style.fontSize = "42px"; drop.onclick = () => (window.medyaSec ? window.medyaSec({ accept: inp.accept, camera: true, onFiles: (fs) => fs[0] && pick(fs[0]) }) : inp.click());
   drop.ondragover = (e) => { e.preventDefault(); drop.style.borderColor = "var(--accent)"; };
   drop.ondrop = (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); };
   const prev = el("div", "prev"); prev.hidden = true;
