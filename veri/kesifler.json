@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-22T22:55:02Z",
+"guncellendi": "2026-12-22T23:52:27Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-estrogen-cream-social-media.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Estrogen face cream is all over social media. Does it really work?",
+"link": "https://medicalxpress.com/news/2026-12-estrogen-cream-social-media.html",
+"tarih": "2026-12-22T23:20:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-noninvasive-liver-screening-colonoscopy-feasible.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Noninvasive liver assessment at time of screening colonoscopy is feasible, effective",
+"link": "https://medicalxpress.com/news/2026-12-noninvasive-liver-screening-colonoscopy-feasible.html",
+"tarih": "2026-12-22T23:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-metal-free-phosphor-blue-microsecond.html",
 "kaynak": "physorg-chem",
@@ -1126,30 +1150,6 @@
 "baslik": "How diseases like measles are making a comeback",
 "link": "https://medicalxpress.com/news/2026-12-diseases-measles-comeback.html",
 "tarih": "2026-12-22T14:50:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-medical-imaging-ai.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Teaching medical imaging AI when not to trust its own readings",
-"link": "https://medicalxpress.com/news/2026-12-medical-imaging-ai.html",
-"tarih": "2026-12-22T14:40:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-randomized-trial-commercial-black-vinegar.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "First randomized controlled trial examines whether a commercial black vinegar beverage can reduce alcohol intake",
-"link": "https://medicalxpress.com/news/2026-12-randomized-trial-commercial-black-vinegar.html",
-"tarih": "2026-12-22T14:20:05Z",
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
