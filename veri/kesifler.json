@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-22T15:19:41Z",
+"guncellendi": "2026-12-22T16:08:07Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,150 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-chronic-stress-greater-physical-toll.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Chronic stress takes greater physical toll on women of color with familial cancer risk, study finds",
+"link": "https://medicalxpress.com/news/2026-12-chronic-stress-greater-physical-toll.html",
+"tarih": "2026-12-22T16:00:11Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-simulations-drones-typhoons.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Simulations identify how drones could help during typhoons",
+"link": "https://phys.org/news/2026-12-simulations-drones-typhoons.html",
+"tarih": "2026-12-22T16:00:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-year-dna-evolutionary-history-mammal.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "300,000-year-old DNA expands evolutionary history of four mammal lineages",
+"link": "https://phys.org/news/2026-12-year-dna-evolutionary-history-mammal.html",
+"tarih": "2026-12-22T16:00:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-tracking-cognitive-function-paradata-unrelated.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Tracking cognitive function using paradata from unrelated surveys",
+"link": "https://medicalxpress.com/news/2026-12-tracking-cognitive-function-paradata-unrelated.html",
+"tarih": "2026-12-22T16:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-joy-world-physical-therapy.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Bringing more 'Joy to the World' through physical therapy",
+"link": "https://medicalxpress.com/news/2026-12-joy-world-physical-therapy.html",
+"tarih": "2026-12-22T15:40:05Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Stanford scientists discover a surprising seafood that may reverse signs of aging",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
+"tarih": "2026-12-22T15:37:12Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Stanford scientists discover a surprising seafood that may reverse signs of aging",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
+"tarih": "2026-12-22T15:37:12Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "Stanford scientists discover a surprising seafood that may reverse signs of aging",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
+"tarih": "2026-12-22T15:37:12Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-people-sick-science-leisure-sickness.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Why do some people get sick as soon as they take time off? The science behind 'leisure sickness'",
+"link": "https://medicalxpress.com/news/2026-12-people-sick-science-leisure-sickness.html",
+"tarih": "2026-12-22T15:20:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-mountain-parrots-sun.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Laughing mountain parrots find their place in the sun",
+"link": "https://phys.org/news/2026-12-mountain-parrots-sun.html",
+"tarih": "2026-12-22T15:20:05Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-experimental-mrna-therapy-schizophrenia.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Experimental mRNA therapy for schizophrenia shows promise",
+"link": "https://medicalxpress.com/news/2026-12-experimental-mrna-therapy-schizophrenia.html",
+"tarih": "2026-12-22T15:20:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-white-cooler-summer.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Do white clothes actually keep us cooler in summer? Not always",
+"link": "https://phys.org/news/2026-12-white-cooler-summer.html",
+"tarih": "2026-12-22T15:20:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-el-nio-peak-january-stay.html",
 "kaynak": "physorg-earth",
@@ -213,6 +357,18 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261213035426.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "Supermassive black holes may be hurtling through galaxies at millions of miles an hour",
+"link": "https://www.sciencedaily.com/releases/2026/12/261213035426.htm",
+"tarih": "2026-12-22T13:00:35Z",
+"kredi": "ScienceDaily",
+"sim": "karadelik",
+"alan": "kimya"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-hotter-cooler-temperatures-trees-leaf.html",
@@ -371,6 +527,42 @@
 "alan": "tip"
 },
 {
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261212075351.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Ancient forests swallowed by the ocean have become thriving underwater reefs",
+"link": "https://www.sciencedaily.com/releases/2026/12/261212075351.htm",
+"tarih": "2026-12-22T11:51:55Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261212075351.htm",
+"kaynak": "sd-earth",
+"kaynak_ad": "ScienceDaily · Earth & Climate",
+"tur": "haber",
+"baslik": "Ancient forests swallowed by the ocean have become thriving underwater reefs",
+"link": "https://www.sciencedaily.com/releases/2026/12/261212075351.htm",
+"tarih": "2026-12-22T11:51:55Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261212075355.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Scientists discover a hidden weakness in one of the deadliest forms of breast cancer",
+"link": "https://www.sciencedaily.com/releases/2026/12/261212075355.htm",
+"tarih": "2026-12-22T10:19:59Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
 "id": "physorg-earth:https://phys.org/news/2026-12-traffic-nosub2sub-pollution-halved-uk.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -417,6 +609,30 @@
 "kredi": "NASA",
 "sim": null,
 "alan": "uzay"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261218221246.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "This bacteria-powered computer gets more powerful as it grows",
+"link": "https://www.sciencedaily.com/releases/2026/12/261218221246.htm",
+"tarih": "2026-12-22T03:47:23Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261218221246.htm",
+"kaynak": "sd-tech",
+"kaynak_ad": "ScienceDaily · Computers & Math",
+"tur": "haber",
+"baslik": "This bacteria-powered computer gets more powerful as it grows",
+"link": "https://www.sciencedaily.com/releases/2026/12/261218221246.htm",
+"tarih": "2026-12-22T03:47:23Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "teknoloji"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-late-night-snack-glass-science.html",
@@ -2245,6 +2461,44 @@
 "alan": "teknoloji"
 },
 {
+"id": "elife:https://elifesciences.org/articles/114102",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Correction: The larva and adult of Helicoverpa armigera use differential gustatory receptors to sense sucrose",
+"link": "https://elifesciences.org/articles/114102",
+"tarih": "2026-12-22T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "elife:https://elifesciences.org/articles/113717",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Response to comment on 'A membrane-disruptive action of VBIT-4 challenges its role as a widely used VDAC1 oligomerization inhibitor'",
+"link": "https://elifesciences.org/articles/113717",
+"tarih": "2026-12-22T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "Ravishankar et al. showed that VBIT-4 perturbs reconstituted lipid membranes independently of VDAC1, with no VDAC1-specific binding detected under the conditions tested, and that it impairs mitochondrial function in cells and remains cytotoxic in the absence of VDAC1. Shoshan-Barmatz and colleagues argue that these…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "elife:https://elifesciences.org/articles/113529",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Comment on ‘A membrane-disruptive action of VBIT-4 challenges its role as a widely used VDAC1 oligomerization inhibitor’",
+"link": "https://elifesciences.org/articles/113529",
+"tarih": "2026-12-22T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "In a recent eLife article Ravishankar and colleagues reported that VBIT-4 partitions into lipid bilayers, alter membrane permeability, does not measurably affect VDAC1 clustering or channel properties under the conditions tested, and causes VDAC1-independent cytotoxicity (Ravishankar et al., 2026). They therefore…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
 "id": "nasa:https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -2773,7 +3027,7 @@
 "tur": "makale",
 "baslik": "Compressed coupled-cluster representation for antisymmetric functions",
 "link": "https://arxiv.org/abs/2612.35506",
-"yazar": "Fabian Faulsitch, Jifeng Luo, Yuehaw Khoo",
+"yazar": "Fabian Faulstich, Jifeng Luo, Yuehaw Khoo",
 "tarih": "2026-12-21T18:58:01Z",
 "ozet": "Constructing compact representations of high-dimensional functions is a central problem in applied mathematics. We study the approximation of antisymmetric functions arising in quantum many-body problems using the coupled-cluster exponential ansatz. Truncating this parametrization defines a nonlinear approximation…",
 "kredi": "arXiv (CC0 metadata)",
@@ -5351,6 +5605,30 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "fizik"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261221073127.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Boosting one protein helps the brain clear its own Alzheimer’s plaques",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221073127.htm",
+"tarih": "2026-12-21T12:31:27Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261221073127.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "Boosting one protein helps the brain clear its own Alzheimer’s plaques",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221073127.htm",
+"tarih": "2026-12-21T12:31:27Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
 },
 {
 "id": "arxiv:2612.34662",
