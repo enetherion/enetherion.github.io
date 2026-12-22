@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Community · Physics Playground</title>
 <meta name="description" content="Share the experiments you build in Physics Playground, follow other curious minds and discuss science.">
 <meta name="theme-color" content="#05070d">
@@ -538,6 +538,7 @@ function ago(iso) {
 }
 const link = (q) => "?" + new URLSearchParams({ ...q, lang }).toString();
 function go(q) { history.pushState(null, "", link(q)); route(); }
+window.spaGo = (q) => { delete q.lang; go(q); scrollTo(0, 0); };
 window.addEventListener("popstate", () => route());
 // Yalnızca bu sitenin simülasyon yolları kabul edilir
 const SIMS = Object.keys(I18N.en.sims);
@@ -626,6 +627,7 @@ function paintBell() {
   const b = $("#bell"); if (b) { const c = b.querySelector(".cnt"); c.textContent = unread > 99 ? "99+" : unread; c.hidden = !unread; }
   const m = $("#dmb"); if (m) { const c = m.querySelector(".cnt"); c.textContent = dmUnread > 99 ? "99+" : dmUnread; c.hidden = !dmUnread; }
   const tot = unread + dmUnread;
+  if (window.setNavBadge) window.setNavBadge(dmUnread);
   document.title = (tot ? `(${tot}) ` : "") + t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
 }
 function watchNotifs() {
@@ -870,6 +872,7 @@ async function removePostFiles(p) {
   const mp = mediaPaths(p); if (mp.length) sb.storage.from("media").remove(mp);
 }
 function openLightbox(src) {
+  if (window.openZoom) return window.openZoom(src);
   const d = el("dialog", "lb"); const im = el("img"); im.src = src; d.append(im);
   d.onclick = () => { d.close(); d.remove(); }; document.body.append(d); d.showModal();
 }
