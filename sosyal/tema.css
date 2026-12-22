@@ -168,7 +168,7 @@ dialog h2 { font-family:var(--serif); font-weight:560; font-size:21px !important
 .app select { padding:7px 10px !important; font-size:13.5px !important; }
 .app .stats { gap:1px !important; background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
 .app .stat { background:#0d0f12 !important; border:0 !important; border-radius:0 !important; padding:10px 12px !important; }
-.app .stat .k { font-family:var(--mono); font-size:10px !important; letter-spacing:.1em; text-transform:uppercase; color:var(--faint) !important; }
+.app .stat .k { font-size:11.5px !important; color:var(--faint) !important; }
 .app .stat .v { font-family:var(--mono); font-size:16px !important; color:var(--text); margin-top:3px; }
 .app .facts { background:transparent !important; border:0 !important; border-left:2px solid rgba(233,180,90,.5) !important; border-radius:0 !important; padding:4px 0 4px 12px !important; font-size:13px !important; color:#b6b8bc; }
 .app .facts b { color:var(--text) !important; font-family:var(--mono); font-size:12.5px; font-weight:500 !important; }
