@@ -11,6 +11,8 @@
   if (phone) html.classList.add("phone");
   const L = () => ((html.lang || "").startsWith("tr") ? "tr" : "en");
 
+  // Dokunmatikte basılı tutunca tarayıcının "yeni sekmede aç / bağlantıyı kopyala" menüsü çıkmasın (yazı kutuları hariç)
+  if (matchMedia("(pointer: coarse)").matches) addEventListener("contextmenu", (e) => { if (!e.target.closest?.("input,textarea,[contenteditable]")) e.preventDefault(); });
   // ---------------------------------------------------------------- 2) genel uygulama davranışı
   const css = document.createElement("style");
   css.textContent = `
@@ -19,7 +21,7 @@
   html.phone,html.app{overscroll-behavior-x:none}
   html.app{overscroll-behavior-y:none}
   img,video,canvas,iframe{max-width:100%}
-  html.phone button,html.phone a,html.app button,html.app a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  html.phone img,html.app img,html.phone button,html.phone a,html.app button,html.app a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   input,textarea,select{font-size:max(16px,1em)}
   /* alt menü */
   .anav{position:fixed;left:0;right:0;bottom:0;z-index:9990;display:flex;justify-content:space-around;align-items:stretch;

@@ -177,7 +177,9 @@
   .chatfull .tray { position:absolute; z-index:5; left:max(10px, calc((100% - 860px) / 2)); max-height:min(52vh, 440px); overflow-y:auto;
     border:1px solid var(--border); border-radius:14px; background:var(--panel); box-shadow:0 18px 50px rgba(0,0,0,.55); padding:8px;
     transform-origin:bottom left; animation:trayIn .2s cubic-bezier(.2,.8,.2,1); }
-  .chatfull .tray.attach { width:240px; }
+  .chatfull .tray.attach { width:max-content; max-width:190px; padding:4px; border-radius:12px; }
+  .chatfull .tray.attach .aopt { padding:7px 12px 7px 8px; gap:8px; font-size:13.5px; min-height:0; }
+  .chatfull .tray.attach .aopt .ai { width:20px; } .chatfull .tray.attach .aopt .ai .ic { width:17px; height:17px; }
   .chatfull .tray.side { width:min(380px, calc(100% - 20px)); padding:12px; }
   .chatfull .tray .amenu { max-width:none; }
   @keyframes trayIn { from { opacity:0; transform:translateY(8px) scale(.96); } }
