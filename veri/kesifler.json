@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-22T21:58:07Z",
+"guncellendi": "2026-12-22T22:55:02Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -39,7 +39,7 @@
 "elife": 20,
 "plos-bio": 20,
 "plos-med": 20,
-"plos-comp": 0,
+"plos-comp": 20,
 "plos-climate": 20,
 "arxiv-ai": 15,
 "arxiv-math": 15,
@@ -70,6 +70,152 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-metal-free-phosphor-blue-microsecond.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "A metal-free organic phosphor's blue glow fades on a microsecond scale",
+"link": "https://phys.org/news/2026-12-metal-free-phosphor-blue-microsecond.html",
+"tarih": "2026-12-22T22:30:01Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
+{
+"id": "nasa:https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+"link": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+"tarih": "2026-12-22T22:28:49Z",
+"kredi": "NASA",
+"ozet": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile…",
+"sim": "roket",
+"alan": "uzay"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-contrail-predictor-global-flights.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "'Contrail predictor' could help reduce global warming from flights",
+"link": "https://phys.org/news/2026-12-contrail-predictor-global-flights.html",
+"tarih": "2026-12-22T22:20:08Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-doctor-er-urgent.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "A doctor's take: A guide for choosing the ER vs. urgent care",
+"link": "https://medicalxpress.com/news/2026-12-doctor-er-urgent.html",
+"tarih": "2026-12-22T22:20:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-scientists-molecular-natural-defense-alzheimer.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Scientists find the molecular switch behind a natural defense against Alzheimer's disease",
+"link": "https://medicalxpress.com/news/2026-12-scientists-molecular-natural-defense-alzheimer.html",
+"tarih": "2026-12-22T22:20:04Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-sensor-technology-ai-human-animal.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Using sensor technology and AI to protect human, animal and environmental health",
+"link": "https://phys.org/news/2026-12-sensor-technology-ai-human-animal.html",
+"tarih": "2026-12-22T22:20:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-rare-cyclone-pair-straddles-equator.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Rare cyclone pair straddles the equator, where tropical storms usually struggle to form",
+"link": "https://phys.org/news/2026-12-rare-cyclone-pair-straddles-equator.html",
+"tarih": "2026-12-22T22:10:04Z",
+"kredi": "Phys.org",
+"sim": "yorunge",
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-viruses-method-infects-freshwater-microbial.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Catching viruses in the act: New method maps who infects whom in freshwater microbial communities",
+"link": "https://phys.org/news/2026-12-viruses-method-infects-freshwater-microbial.html",
+"tarih": "2026-12-22T22:10:02Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-tool-doctors-personalize-treatment.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Researchers develop AI tool to help doctors personalize treatment plans",
+"link": "https://medicalxpress.com/news/2026-12-ai-tool-doctors-personalize-treatment.html",
+"tarih": "2026-12-22T22:00:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-phase-century-energy-efficient.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "A phase of matter discovered more than a century ago could help make computers more energy efficient",
+"link": "https://phys.org/news/2026-12-phase-century-energy-efficient.html",
+"tarih": "2026-12-22T22:00:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-qa-adults-partner-gun-threats.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Q&A: 1 in 10 adults face partner gun threats; holidays add risk",
+"link": "https://medicalxpress.com/news/2026-12-qa-adults-partner-gun-threats.html",
+"tarih": "2026-12-22T22:00:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "nasa:https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+"link": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+"tarih": "2026-12-22T21:57:06Z",
+"kredi": "NASA",
+"ozet": "NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops, which help regulate temperatures, after one of the loops shutdown unexpectedly on Dec. 21. The first spacewalk is scheduled to begin at 7 a.m. EST on Thursday, Dec.…",
+"sim": "roket",
+"alan": "uzay"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-viruses-crispr-trigger-hidden-defense.html",
 "kaynak": "physorg-bio",
@@ -1021,30 +1167,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-community-pharmacies-play-key-role.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Community pharmacies can play key role in diabetes care, study shows",
-"link": "https://medicalxpress.com/news/2026-12-community-pharmacies-play-key-role.html",
-"tarih": "2026-12-22T14:00:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-cervical-cancer-hpv-worthwhile-term.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Preventing cervical cancer: Why HPV self-tests could prove worthwhile in the long term in East Africa",
-"link": "https://medicalxpress.com/news/2026-12-cervical-cancer-hpv-worthwhile-term.html",
-"tarih": "2026-12-22T14:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015034",
 "kaynak": "plos-comp",
 "kaynak_ad": "PLOS Computational Biology",
@@ -1129,18 +1251,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-mutation-linked-nakajo-nishimura-syndrome.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A mutation linked to Nakajo-Nishimura syndrome impairs muscle regeneration",
-"link": "https://medicalxpress.com/news/2026-12-mutation-linked-nakajo-nishimura-syndrome.html",
-"tarih": "2026-12-22T13:40:09Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-experimental-high-tide-outlook-months.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -1163,18 +1273,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-conversations-friends-parents-young-athletes.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Conversations with friends, parents shape young athletes' views on performance-enhancing drugs",
-"link": "https://medicalxpress.com/news/2026-12-conversations-friends-parents-young-athletes.html",
-"tarih": "2026-12-22T13:20:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261213035426.htm",
@@ -1295,6 +1393,32 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.177",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "A Possible Hint of a Mighty WIMP",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.177",
+"tarih": "2026-12-22T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A lone, high-energy event in the LUX-ZEPLIN detector is consistent with an interaction involving a weakly interacting massive particle—raising hopes that the detector might have caught a first glimpse of dark matter. [Physics 19, 177] Published Tue Dec 22, 2026",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s161",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "How Current Destroys Superconductivity",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s161",
+"tarih": "2026-12-22T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new theory shows that two different predictions for the maximum possible superconducting current in a thin strip turn out to be equivalent. [Physics 19, s161] Published Tue Dec 22, 2026",
+"sim": "devre",
+"alan": "fizik"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-traffic-nosub2sub-pollution-halved-uk.html",
@@ -3467,18 +3591,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-benin-native-palms-firstever-threat.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Benin's 12 native palms have 246 uses. First‑ever inventory shows some face threat of extinction",
-"link": "https://phys.org/news/2026-12-benin-native-palms-firstever-threat.html",
-"tarih": "2026-12-21T19:30:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-rna-enzyme-reverse-skew.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -3489,18 +3601,6 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "kimya"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-air-pollution-linked-faster-biological.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Air pollution linked to faster biological aging in women",
-"link": "https://phys.org/news/2026-12-air-pollution-linked-faster-biological.html",
-"tarih": "2026-12-21T19:00:09Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-air-pollution-linked-faster-biological.html",
@@ -12793,19 +12893,6 @@
 "alan": "uzay"
 },
 {
-"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.159",
-"kaynak": "aps",
-"kaynak_ad": "APS Physics",
-"tur": "haber",
-"baslik": "A Half Century of Possible Solutions to the Information Paradox",
-"link": "http://link.aps.org/doi/10.1103/Physics.19.159",
-"tarih": "2026-11-20T10:00:00Z",
-"kredi": "APS Physics",
-"ozet": "The fate of information falling into a black hole remains a mystery, albeit with many ideas for how to solve it. [Physics 19, 159] Published Fri Nov 20, 2026",
-"sim": "karadelik",
-"alan": "uzay"
-},
-{
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/bepicolombo/10-winners-welcome-bepicolombo-to-mercury",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -12816,19 +12903,6 @@
 "kredi": "ESA",
 "sim": "roket",
 "alan": "uzay"
-},
-{
-"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s144",
-"kaynak": "aps",
-"kaynak_ad": "APS Physics",
-"tur": "haber",
-"baslik": "Efficient Algorithm Slashes Pulsar Discovery Time",
-"link": "http://link.aps.org/doi/10.1103/Physics.19.s144",
-"tarih": "2026-11-19T10:00:00Z",
-"kredi": "APS Physics",
-"ozet": "Researchers using a cryptography-based method have identified a previously unknown pulsar from sparse data. [Physics 19, s144] Published Thu Nov 19, 2026",
-"sim": null,
-"alan": "fizik"
 },
 {
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/seven-spacecraft-observatory-to-study-plasma-universe",
