@@ -5,29 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Physics Playground</title>
 <style>
-  :root { --bg: #0b0f17; --card: #121826; --text: #e6e9ef; --muted: #8b93a7; --accent: #6ea8ff; --border: #222b3d; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 960px; margin: 0 auto; padding: 40px 16px; }
-  header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
-  h1 { font-size: 32px; margin: 0 0 6px; }
-  .sub { color: var(--muted); margin: 0 0 32px; }
-  button { background: #1b2335; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  a.card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
-  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .thumb { height: 150px; background: #05070d; display: grid; place-items: center; }
-  .card h2 { font-size: 18px; margin: 14px 16px 4px; }
-  .card p { color: var(--muted); font-size: 14px; margin: 0 16px 16px; line-height: 1.45; }
-  .tag { display: inline-block; font-size: 12px; color: var(--accent); margin: 0 16px 14px; }
-  .disc { display: block; background: linear-gradient(120deg, #142040, #1a1430); border: 1px solid #2d3a5c; border-radius: 14px; padding: 16px 18px; margin: -12px 0 24px; color: inherit; text-decoration: none; }
-  .disc:hover { border-color: var(--accent); }
-  .disc .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-  .disc b { font-size: 18px; }
-  .disc .go { color: var(--accent); font-size: 14px; }
-  .disc ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-  .disc li { font-size: 14px; color: #c3c9d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .disc li span { color: var(--muted); font-size: 12px; margin-right: 8px; }
+  :root { --bg:#0a0b0d; --card:#111316; --text:#ececea; --muted:#8d9096; --accent:#e9b45a; --border:rgba(255,255,255,.08); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); }
+  .top { position:sticky; top:0; z-index:20; background:rgba(10,11,13,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .top .in { max-width:1180px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:28px; }
+  .mark { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-family:var(--mono); font-size:13px; letter-spacing:.22em; font-weight:600; }
+  .mark svg { width:22px; height:22px; }
+  .nav { display:flex; gap:22px; flex:1; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:500; }
+  .nav a:hover, .nav a.on { color:var(--text); }
+  .tools { display:flex; gap:6px; }
+  .tools button { padding:6px 10px; font-family:var(--mono) !important; font-size:12px; }
+  main { max-width:1180px; margin:0 auto; padding:0 24px 72px; }
+  .hero { padding:84px 0 56px; border-bottom:1px solid var(--border); display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:48px; align-items:end; }
+  .hero h1 { font-size:clamp(40px,6.2vw,76px); line-height:1.02; margin:14px 0 20px; font-weight:520; }
+  .hero h1 em { font-style:italic; color:var(--accent); font-weight:440; }
+  .hero .sub { font-size:17px; color:var(--muted); line-height:1.6; max-width:520px; margin:0 0 28px; }
+  .cta { display:flex; gap:10px; flex-wrap:wrap; }
+  .cta a { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:6px; font-weight:600; font-size:14.5px; text-decoration:none; border:1px solid rgba(255,255,255,.16); color:var(--text); }
+  .cta a.primary { background:var(--ink); color:#0a0b0d; border-color:var(--ink); }
+  .cta a:hover { border-color:rgba(255,255,255,.34); }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .stats div { padding:18px 18px 16px; border-right:1px solid var(--border); }
+  .stats div:last-child { border-right:0; }
+  .stats b { display:block; font-family:var(--serif); font-size:34px; font-weight:500; letter-spacing:-.02em; line-height:1; margin-bottom:8px; }
+  .stats span { font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+  .sec { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:56px 0 18px; }
+  .sec h2 { font-family:var(--serif); font-weight:520; font-size:30px; margin:6px 0 0; letter-spacing:-.02em; }
+  .sec a { color:var(--muted); font-size:14px; text-decoration:none; display:inline-flex; gap:6px; align-items:center; }
+  .sec a:hover { color:var(--text); }
+  .news { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--border); }
+  .news a { padding:18px 22px 22px 0; text-decoration:none; color:var(--text); border-right:1px solid var(--border); margin-right:22px; display:flex; flex-direction:column; gap:10px; min-height:150px; }
+  .news a:last-child { border-right:0; margin-right:0; }
+  .news .src { font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+  .news .h { font-family:var(--serif); font-size:19px; line-height:1.3; font-weight:500; letter-spacing:-.01em; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  .news a:hover .h { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+  .duo a { display:flex; gap:18px; align-items:flex-start; padding:22px; border:1px solid var(--border); border-radius:10px; text-decoration:none; color:var(--text); background:var(--card); transition:border-color .15s; }
+  .duo a:hover { border-color:rgba(255,255,255,.18); }
+  .duo .ico { width:40px; height:40px; flex:none; border:1px solid rgba(255,255,255,.14); border-radius:8px; display:grid; place-items:center; color:var(--accent); }
+  .duo .ico .ic { width:20px; height:20px; }
+  .duo b { display:block; font-size:17px; font-weight:600; margin-bottom:4px; }
+  .duo p { margin:0; color:var(--muted); font-size:14.5px; line-height:1.55; }
+  .duo .go { margin-left:auto; color:var(--muted); align-self:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:10px; overflow:hidden; counter-reset:sim; }
+  a.card { display:flex; flex-direction:column; background:var(--bg) !important; border:0 !important; border-radius:0 !important; color:inherit; text-decoration:none; counter-increment:sim; position:relative; transition:background .15s; }
+  a.card:hover { background:#0f1114 !important; }
+  a.card::before { content:counter(sim, decimal-leading-zero); position:absolute; top:14px; left:16px; font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.08em; z-index:1; }
+  .thumb { height:170px; display:grid; place-items:center; background:radial-gradient(circle at 50% 55%, rgba(255,255,255,.035), transparent 60%), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0/24px 24px; border-bottom:1px solid var(--border); }
+  .thumb svg { filter:saturate(.75); opacity:.92; transition:opacity .2s, filter .2s; }
+  a.card:hover .thumb svg { filter:none; opacity:1; }
+  .card h2 { font-size:17px; font-weight:600; margin:18px 20px 6px; letter-spacing:-.01em; }
+  .card p { color:var(--muted); font-size:14px; margin:0 20px 18px; line-height:1.55; flex:1; }
+  .tag { display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin:0 20px 20px; }
+  @media (max-width:860px) {
+    .nav { display:none; }
+    .hero { grid-template-columns:1fr; padding:48px 0 36px; gap:32px; }
+    .news { grid-template-columns:1fr; }
+    .news a { border-right:0; margin-right:0; border-bottom:1px solid var(--border); padding:16px 0; min-height:0; }
+    .duo { grid-template-columns:1fr; }
+    .sec h2 { font-size:25px; }
+    .top .in, main { padding-left:18px; padding-right:18px; }
+  }
 </style>
 <meta name="description" content="Physics Playground: free interactive physics simulations you can play with, change and share. Chaos, gravity, waves, light, quantum, relativity, magnetism, rockets, black holes, sound and more.">
 <meta property="og:description" content="Physics Playground: free interactive physics simulations you can play with, change and share. Chaos, gravity, waves, light, quantum, relativity, magnetism, rockets, black holes, sound and more.">
@@ -37,31 +77,34 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Enetherion"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="/sosyal/tema.css">
 </head>
 <body>
+<div class="top"><div class="in">
+  <a class="mark" href="./" aria-label="Enetherion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="2.4" fill="#e9b45a" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(28 12 12)" opacity=".45"/></svg>ENETHERION</a>
+  <nav class="nav"><a class="on" href="./" data-i18n="n_sim"></a><a id="nK" href="kesifler/" data-i18n="n_disc"></a><a id="nT" href="topluluk/" data-i18n="n_comm"></a><a id="nV" href="videolar/" data-i18n="n_vid"></a></nav>
+  <div class="tools"><button id="help" class="ghost" title="?">?</button><button id="lang"></button></div>
+</div></div>
 <main>
-  <header>
+  <section class="hero">
     <div>
-      <h1 data-i18n="title"></h1>
+      <div class="eyebrow" data-i18n="eyebrow"></div>
+      <h1><span data-i18n="h1a"></span> <em data-i18n="h1b"></em></h1>
       <p class="sub" data-i18n="sub"></p>
+      <div class="cta"><a class="primary" href="#sims" data-i18n="cta1"></a><a id="ctaT" href="topluluk/" data-i18n="cta2"></a></div>
     </div>
-    <div style="display:flex;gap:8px"><button id="help" title="?">❓</button><button id="lang"></button></div>
-  </header>
+    <div class="stats"><div><b>14</b><span data-i18n="st1"></span></div><div><b id="stN">—</b><span data-i18n="st2"></span></div><div><b data-i18n="st3v"></b><span data-i18n="st3"></span></div></div>
+  </section>
 
-  <a class="disc" id="disc" href="kesifler/">
-    <div class="top"><b data-i18n="disc_t"></b><span class="go" data-i18n="disc_go"></span></div>
-    <ul id="discList"></ul>
-  </a>
-  <a class="disc" id="comm" href="topluluk/">
-    <div class="top"><b data-i18n="comm_t"></b><span class="go" data-i18n="comm_go"></span></div>
-    <p class="sub" style="margin:6px 0 0" data-i18n="comm_s"></p>
-  </a>
+  <div class="sec"><div><div class="eyebrow" data-i18n="disc_e"></div><h2 data-i18n="disc_t"></h2></div><a id="disc" href="kesifler/"><span data-i18n="disc_go"></span></a></div>
+  <div class="news" id="discList"></div>
 
-  <a class="disc" id="vids" href="videolar/">
-    <div class="top"><b data-i18n="vid_t"></b><span class="go" data-i18n="vid_go"></span></div>
-    <p class="sub" style="margin:6px 0 0" data-i18n="vid_s"></p>
-  </a>
+  <div class="duo">
+    <a id="comm" href="topluluk/"><span class="ico" data-ic="users"></span><span><b data-i18n="comm_t"></b><p data-i18n="comm_s"></p></span></a>
+    <a id="vids" href="videolar/"><span class="ico" data-ic="clapper"></span><span><b data-i18n="vid_t"></b><p data-i18n="vid_s"></p></span></a>
+  </div>
 
+  <div class="sec" id="sims"><div><div class="eyebrow" data-i18n="sim_e"></div><h2 data-i18n="sim_t"></h2></div></div>
   <div class="grid">
     <a class="card" href="cift-sarkac/">
       <div class="thumb">
@@ -271,8 +314,12 @@ const I18N = {
         rl_t: "Relativity", rl_d: "Light clocks, the twin paradox and cosmic muons: see time slow down on a live spacetime diagram.", rl_tag: "Einstein · Space · Time",
         rz_t: "Wind Tunnel", rz_d: "Real fluid dynamics: whirlpool streets behind cylinders, lift on wings, and any obstacle you draw.", rz_tag: "Fluids · Flight",
         dv_t: "Circuit Workshop", dv_d: "Wire batteries, bulbs, switches and capacitors. Watch the current flow — and blow a bulb or two.", dv_tag: "Electricity · Circuits",
-        disc_t: "🔭 Discoveries: news and new papers", disc_go: "See all →",
-        vid_t: "🎬 Videos", vid_go: "Watch →", vid_s: "Science videos and community videos, horizontal and vertical.", comm_t: "👥 Community", comm_go: "Join →", comm_s: "Share the experiments you build, follow other curious minds and talk science.",
+        disc_e: "Discoveries · updated hourly", disc_t: "Latest from the field", disc_go: "All news and papers →",
+        vid_t: "Videos", vid_s: "Explainers, experiments and documentaries — reviewed science picks and community uploads.", comm_t: "Community", comm_s: "Share the setups you build, follow curious people, talk science in groups and messages.",
+        n_sim: "Simulations", n_disc: "Discoveries", n_comm: "Community", n_vid: "Videos",
+        eyebrow: "Enetherion · An open physics laboratory", h1a: "Don't just read physics.", h1b: "Run it.",
+        cta1: "Open the laboratory", cta2: "Join the community", st1: "Live simulations", st2: "News & papers today", st3v: "Free", st3: "No ads, no paywall",
+        sim_e: "Laboratory", sim_t: "Simulations",
         mg_t: "Magnetism Lab", mg_d: "Magnets, compasses and current-carrying wires: see the invisible field and send charged particles spiralling.", mg_tag: "Magnetism · Electricity",
         rk_t: "Rockets & Orbits", rk_d: "Fire Newton's cannon, fly the ISS orbit and head for the Moon, with real Earth and Moon numbers.", rk_tag: "Space · Gravity",
         bh_t: "Black Hole", bh_d: "Watch a black hole bend starlight into an Einstein ring, and see which light rays escape or fall in.", bh_tag: "Einstein · Astronomy",
@@ -288,8 +335,12 @@ const I18N = {
         rl_t: "Görelilik", rl_d: "Işık saati, ikizler paradoksu ve kozmik müonlar: canlı uzay-zaman diyagramında zamanın yavaşlayışını gör.", rl_tag: "Einstein · Uzay · Zaman",
         rz_t: "Rüzgâr Tüneli", rz_d: "Gerçek akışkanlar dinamiği: silindir ardında girdap yolu, kanatta kaldırma kuvveti ve kendi çizdiğin engeller.", rz_tag: "Akışkanlar · Uçuş",
         dv_t: "Devre Atölyesi", dv_d: "Pil, ampul, anahtar ve kondansatör bağla. Akımın akışını izle; bir iki ampul patlatmak serbest.", dv_tag: "Elektrik · Devreler",
-        disc_t: "🔭 Keşifler: haberler ve yeni makaleler", disc_go: "Tümünü gör →",
-        vid_t: "🎬 Videolar", vid_go: "İzle →", vid_s: "Bilim videoları ve topluluk videoları; yatay ve dikey.", comm_t: "👥 Topluluk", comm_go: "Katıl →", comm_s: "Kurduğun deneyleri paylaş, meraklı insanları takip et, bilim konuş.",
+        disc_e: "Keşifler · saatlik güncellenir", disc_t: "Bilim dünyasından son gelişmeler", disc_go: "Tüm haber ve makaleler →",
+        vid_t: "Videolar", vid_s: "Anlatımlar, deneyler ve belgeseller: onaylı bilim seçkisi ve topluluk videoları.", comm_t: "Topluluk", comm_s: "Kurduğun deney düzeneklerini paylaş, meraklı insanları takip et, gruplarda ve mesajlarda bilim konuş.",
+        n_sim: "Simülasyonlar", n_disc: "Keşifler", n_comm: "Topluluk", n_vid: "Videolar",
+        eyebrow: "Enetherion · Açık fizik laboratuvarı", h1a: "Fiziği sadece okuma.", h1b: "Çalıştır.",
+        cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", st1: "Canlı simülasyon", st2: "Bugünkü haber ve makale", st3v: "Ücretsiz", st3: "Ödeme duvarı yok",
+        sim_e: "Laboratuvar", sim_t: "Simülasyonlar",
         mg_t: "Manyetizma Laboratuvarı", mg_d: "Mıknatıs, pusula ve akım taşıyan teller: görünmez alanı gör, yüklü parçacıkları sarmal çizdir.", mg_tag: "Manyetizma · Elektrik",
         rk_t: "Roket ve Yörünge", rk_d: "Newton'un topunu ateşle, ISS yörüngesinde uç ve Ay'a git. Dünya'nın ve Ay'ın gerçek sayılarıyla.", rk_tag: "Uzay · Kütleçekim",
         bh_t: "Kara Delik", bh_d: "Kara deliğin yıldız ışığını Einstein halkasına büküşünü izle; hangi ışınların kaçıp hangilerinin düştüğünü gör.", bh_tag: "Einstein · Astronomi",
@@ -301,19 +352,22 @@ function apply() {
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = I18N[lang][el.dataset.i18n]));
   document.querySelector("#lang").textContent = lang === "en" ? "TR" : "EN";
   document.querySelectorAll("a.card").forEach((a) => (a.href = a.getAttribute("href").split("?")[0] + "?lang=" + lang));
-  document.title = I18N[lang].title;
-  document.querySelector("#disc").href = "kesifler/?lang=" + lang;
-  document.querySelector("#comm").href = "topluluk/?lang=" + lang;
-  document.querySelector("#vids").href = "videolar/?lang=" + lang;
+  document.title = "Enetherion · " + I18N[lang].title;
+  for (const [id, u] of [["#disc", "kesifler/"], ["#nK", "kesifler/"], ["#comm", "topluluk/"], ["#nT", "topluluk/"], ["#ctaT", "topluluk/"], ["#vids", "videolar/"], ["#nV", "videolar/"]]) document.querySelector(id).href = u + "?lang=" + lang;
+  document.querySelectorAll("[data-ic]").forEach((e) => { if (!e.firstChild && window.icon) e.append(window.icon(e.dataset.ic)); });
 }
 // Keşifler şeridi: en yeni 3 haber başlığı (metin her zaman textContent ile)
 fetch("veri/kesifler.json?v=" + Math.floor(Date.now() / 600000)).then((r) => r.json()).then((d) => {
-  const ul = document.querySelector("#discList");
+  const box = document.querySelector("#discList");
   const seen = new Set(), pick = [];
+  const day = Date.now() - 864e5; let today = 0;
+  for (const o of d.ogeler) { const ts = Date.parse(o.tarih || o.yayin || o.zaman || ""); if (ts > day) today++; }
+  document.querySelector("#stN").textContent = today || d.ogeler.length;
   for (const o of d.ogeler) if (o.tur === "haber" && !seen.has(o.kaynak) && pick.length < 3) { seen.add(o.kaynak); pick.push(o); }
   for (const o of pick) {
-    const li = document.createElement("li"), sp = document.createElement("span");
-    sp.textContent = o.kaynak_ad; li.append(sp, document.createTextNode(o.baslik)); ul.appendChild(li);
+    const a = document.createElement("a"), sp = document.createElement("span"), h = document.createElement("span");
+    a.href = "kesifler/?lang=" + lang; sp.className = "src"; sp.textContent = o.kaynak_ad; h.className = "h"; h.textContent = o.baslik;
+    a.append(sp, h); box.appendChild(a);
   }
 }).catch(() => {});
 document.querySelector("#help").onclick = () => window.openTour && window.openTour();
@@ -324,5 +378,6 @@ apply();
 <script src="sosyal/tanitim.js"></script>
 <script src="sosyal/cerez.js"></script>
 <script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
 </body>
 </html>

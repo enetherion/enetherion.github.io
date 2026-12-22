@@ -2,11 +2,11 @@
 // 1) Uygulama olarak yüklenebilirlik ve çevrimdışı çalışma: simülasyonlar internetsiz de açılır.
 // 2) Anlık bildirimler.
 // Hesap, mesaj ve video verileri (Supabase, Backblaze) ASLA önbelleğe alınmaz.
-const SURUM = "v2-2026-12-22";
+const SURUM = "v3-2026-12-22";
 const ONBELLEK = "enetherion-" + SURUM;
 const SIMS = ["cift-sarkac", "yorunge", "dalgalar", "elektrik", "gaz", "optik", "kuantum", "gorelilik", "ruzgar", "devre", "manyetizma", "roket", "karadelik", "ses"];
 const ONCEDEN = ["/", "/cevrimdisi.html", "/manifest.webmanifest", "/favicon.svg", "/ikon-192.png", "/ikon-512.png",
-  "/sosyal/paylas.js", "/sosyal/cerez.js", "/sosyal/tanitim.js", "/sosyal/uygulama.js", ...SIMS.map((s) => `/${s}/`)];
+  "/sosyal/paylas.js", "/sosyal/cerez.js", "/sosyal/tanitim.js", "/sosyal/uygulama.js", "/sosyal/tema.css", "/sosyal/tema.js", ...SIMS.map((s) => `/${s}/`)];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
