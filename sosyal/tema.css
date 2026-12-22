@@ -191,7 +191,7 @@ dialog h2 { font-family:var(--serif); font-weight:560; font-size:21px !important
 
 /* ENETHERION logosu (Topluluk, Videolar, Keşifler başlıkları) */
 .brandmark { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--mono, "JetBrains Mono Variable", monospace); letter-spacing: .22em; color: var(--text, #ececea) !important; text-decoration: none !important; white-space: nowrap; flex: none; }
-.brandmark svg { width: 20px; height: 20px; flex: none; }
+.brandmark svg { width: 38px; height: 21px; flex: none; }
 .brandmark:hover { color: var(--accent, #e9b45a) !important; }
 header .back.back-hidden { display: none !important; }
 main > header .brandmark { margin-bottom: 14px; }

@@ -66,7 +66,7 @@
     new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
   // Topluluk, Videolar, Keşifler: başlığın üstünde ana sayfaya giden ENETHERION logosu (geri bağlantısının yerine)
-  const MARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="2.4" fill="#e9b45a" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(28 12 12)" opacity=".45"/></svg>ENETHERION';
+  const MARK = '<svg class="logo" viewBox="270 335 690 380" fill="none" aria-hidden="true"><path fill="#f1f1f8" d="M524 416H806L765 468H562Q548 494 541 521H721L685 569H536Q540 640 610 650H814L757 709H600C500 705 463 650 463 580C463 520 485 465 524 416Z"/><path stroke="#d5dcff" stroke-width="18" stroke-linecap="round" d="M452 506C330 590 255 692 345 699C490 706 800 575 904 476C965 415 945 361 850 362C790 364 735 378 685 392"/><circle cx="904" cy="476" r="34" fill="#9db6ff"/></svg>ENETHERION';
   function brand() {
     const sec = location.pathname.split("/")[1];
     if (!["topluluk", "videolar", "kesifler"].includes(sec) || document.querySelector(".brandmark")) return;

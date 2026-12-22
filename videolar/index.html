@@ -129,6 +129,7 @@
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1f2a40; border:1px solid var(--border); padding:10px 16px; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50; }
   .toast.show { opacity:1; }
   @media (max-width:640px) { .hbar h1 span { display:none; } .back { display:none; } .choice { grid-template-columns:1fr; } .grid { grid-template-columns:1fr; } }
+  @media (max-width:640px) { .hbar { flex-wrap:wrap; row-gap:8px; } .hbar #me { margin-left:auto; } .hbar .search { order:9; flex:1 0 100%; width:100%; max-width:none; } }
 </style>
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Enetherion"><meta name="apple-mobile-web-app-status-bar-style" content="black">

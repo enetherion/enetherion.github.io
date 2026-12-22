@@ -240,6 +240,8 @@
   dialog .f { display:flex; flex-direction:column; gap:10px; }
   .or { text-align:center; color:var(--muted); font-size:12.5px; margin:6px 0; }
   .google { display:flex; align-items:center; justify-content:center; gap:10px; background:#fff; color:#1f1f1f; border-color:#fff; font-weight:600; }
+  .rxmore { color:var(--muted); font-size:22px; } .rxall { display:grid; grid-template-columns:repeat(8,1fr); max-height:46vh; overflow-y:auto; padding:8px; overscroll-behavior:contain; } .rxall .rxe { font-size:23px; padding:6px 0; }
+  .hburst { position:absolute; left:50%; top:50%; font-size:42px; pointer-events:none; animation:hburst .7s ease-out both; } @keyframes hburst { 0% { transform:translate(-50%,-50%) scale(.2); opacity:0 } 35% { transform:translate(-50%,-50%) scale(1.25); opacity:1 } 100% { transform:translate(-50%,-50%) scale(1); opacity:0 } }
   .emojis { display:flex; flex-wrap:wrap; gap:6px; }
   .emojis button { font-size:20px; padding:4px 8px; }
   .menu { position:relative; }
@@ -959,6 +961,8 @@ function actionSheet(opts, rx) {
   if (rx) {
     const row = el("div", "rxrow keep");
     for (const e of rx.emojis) { const b = el("button", "rxe" + (rx.mine === e ? " on" : ""), e); b.type = "button"; b.onclick = () => { close(); rx.pick(e); }; row.append(b); }
+    if (rx.more && window.EMOJILER) { const b = el("button", "rxe rxmore", "+"); b.type = "button"; b.title = lang === "tr" ? "Başka emoji seç" : "Choose another emoji"; b.setAttribute("aria-label", b.title);
+      b.onclick = () => { const all = el("div", "rxall keep"); for (const g of window.EMOJILER) for (const e of g) { const x = el("button", "rxe", e); x.type = "button"; x.onclick = () => { close(); rx.more(e); }; all.append(x); } sh.replaceChildren(el("div", "grab"), all); }; row.append(b); }
     sh.append(row);
   }
   for (const [ic, lb, fn, cls] of opts) {
@@ -1768,6 +1772,9 @@ async function renderChat(username, grp = null) {
   const msgs = new Map(); // message_id -> mesaj
   let replyTo = null;
   const REACTS = ["👍", "❤️", "😂", "😮", "😢", "🙏", "🔥", "🤯", "👏", "🧪"];
+  let myEmo = []; try { myEmo = JSON.parse(localStorage.getItem("emojim") || "[]"); } catch {}
+  const quick = () => [...new Set([...myEmo, ...REACTS])].slice(0, 9);
+  const useEmo = (e) => { if (!quick().includes(e)) { myEmo = [e, ...myEmo.filter((x) => x !== e)].slice(0, 5); try { localStorage.setItem("emojim", JSON.stringify(myEmo)); } catch {} } };
   const polls = new Map(); // message_id -> yeniden çizme işlevi
   let lastDay = "";
   const fmtT = (d) => new Date(d).toLocaleTimeString(lang === "tr" ? "tr-TR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -1896,6 +1903,11 @@ async function renderChat(username, grp = null) {
       b.addEventListener("touchmove", (e) => { if (!on) return; const t0 = e.touches[0]; dx = t0.clientX - sx; if (Math.abs(t0.clientY - sy) > 24) { on = false; b.style.transform = ""; return; } if (dx > 0) b.style.transform = `translateX(${Math.min(dx, 70)}px)`; }, { passive: true });
       b.addEventListener("touchend", () => { if (on && dx > 56) setReply(m); on = false; b.style.transition = "transform .2s"; b.style.transform = ""; setTimeout(() => (b.style.transition = ""), 220); });
     }
+    if (!m.hidden && allowed) {
+      // Çift dokunma / çift tıklama: kalp
+      let last = 0; b.addEventListener("click", (e) => { if (e.target.closest("button,a,video,input")) return; const n = Date.now(); if (n - last > 300) { last = n; return; } last = 0; e.stopPropagation();
+        const h = el("span", "hburst", "❤️"); b.append(h); setTimeout(() => h.remove(), 700); if ((reacts.get(m.id) || new Map()).get(me.id) !== "❤️") toggleReact(m, "❤️"); });
+    }
     if (!m.hidden || mine || gmod) {
       const x = el("button", "mx", "⋯"); x.type = "button"; x.title = mine || gmod ? t("dm_delete") : t("dm_report");
       x.onclick = () => {
@@ -1910,7 +1922,7 @@ async function renderChat(username, grp = null) {
           b.remove();
         }, "danger"]);
         if (!mine) opts.push(["🚩", t("dm_report"), () => openReport({ message_id: m.id }), "danger"]);
-        actionSheet(opts, !m.hidden && allowed ? { emojis: REACTS, mine: (reacts.get(m.id) || new Map()).get(me.id), pick: (e) => toggleReact(m, e) } : null);
+        actionSheet(opts, !m.hidden && allowed ? { emojis: quick(), mine: (reacts.get(m.id) || new Map()).get(me.id), pick: (e) => toggleReact(m, e), more: (e) => { useEmo(e); if ((reacts.get(m.id) || new Map()).get(me.id) !== e) toggleReact(m, e); } } : null);
       };
       b.append(x);
     }
@@ -2699,5 +2711,6 @@ else {
 <script src="../sosyal/cerez.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
+<script src="/sosyal/emoji.js" defer></script>
 </body>
 </html>

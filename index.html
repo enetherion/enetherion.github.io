@@ -11,7 +11,7 @@
   .top { position:sticky; top:0; z-index:20; background:rgba(10,11,13,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
   .top .in { max-width:1180px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:28px; }
   .mark { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-family:var(--mono); font-size:13px; letter-spacing:.22em; font-weight:600; }
-  .mark svg { width:22px; height:22px; }
+  .mark svg { width:42px; height:23px; }
   .nav { display:flex; gap:22px; flex:1; }
   .nav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:500; }
   .nav a:hover, .nav a.on { color:var(--text); }
@@ -82,7 +82,7 @@
 </head>
 <body>
 <div class="top"><div class="in">
-  <a class="mark" href="./" aria-label="Enetherion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="2.4" fill="#e9b45a" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(28 12 12)" opacity=".45"/></svg>ENETHERION</a>
+  <a class="mark" href="./" aria-label="Enetherion"><svg class="logo" viewBox="270 335 690 380" fill="none"><path fill="#f1f1f8" d="M524 416H806L765 468H562Q548 494 541 521H721L685 569H536Q540 640 610 650H814L757 709H600C500 705 463 650 463 580C463 520 485 465 524 416Z"/><path stroke="#d5dcff" stroke-width="18" stroke-linecap="round" d="M452 506C330 590 255 692 345 699C490 706 800 575 904 476C965 415 945 361 850 362C790 364 735 378 685 392"/><circle cx="904" cy="476" r="34" fill="#9db6ff"/></svg>ENETHERION</a>
   <nav class="nav"><a class="on" href="./" data-i18n="n_sim"></a><a id="nK" href="kesifler/" data-i18n="n_disc"></a><a id="nT" href="topluluk/" data-i18n="n_comm"></a><a id="nV" href="videolar/" data-i18n="n_vid"></a></nav>
   <div class="tools"><button id="help" class="ghost" title="?">?</button><button id="lang"></button></div>
 </div></div>
