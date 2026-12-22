@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-22T17:11:22Z",
+"guncellendi": "2026-12-22T18:02:28Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -39,8 +39,8 @@
 "elife": 20,
 "plos-bio": 20,
 "plos-med": 20,
-"plos-comp": 0,
-"plos-climate": 0,
+"plos-comp": 20,
+"plos-climate": 20,
 "arxiv-ai": 15,
 "arxiv-math": 15,
 "arxiv-bio": 15,
@@ -70,6 +70,78 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-scientists-ordinary-gut-bacteria-longevity.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Scientists turn ordinary gut bacteria into longevity boosters for fruit flies",
+"link": "https://phys.org/news/2026-12-scientists-ordinary-gut-bacteria-longevity.html",
+"tarih": "2026-12-22T17:40:10Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ways-people-dementia-comfortable-christmas.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Five ways to make people living with dementia comfortable at Christmas",
+"link": "https://medicalxpress.com/news/2026-12-ways-people-dementia-comfortable-christmas.html",
+"tarih": "2026-12-22T17:40:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-grocery-prescription-blood-pressure-early.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Could a grocery prescription help lower blood pressure? A pilot program shows early promise",
+"link": "https://medicalxpress.com/news/2026-12-grocery-prescription-blood-pressure-early.html",
+"tarih": "2026-12-22T17:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-dishes-cancer-fatigue.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "What doing the dishes can mean to someone with cancer-related fatigue",
+"link": "https://medicalxpress.com/news/2026-12-dishes-cancer-fatigue.html",
+"tarih": "2026-12-22T17:20:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-brains.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "How our brains adapt to numbers",
+"link": "https://medicalxpress.com/news/2026-12-brains.html",
+"tarih": "2026-12-22T17:20:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-noctilucent-clouds-possibly.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Noctilucent clouds possibly already observed in 1884",
+"link": "https://phys.org/news/2026-12-noctilucent-clouds-possibly.html",
+"tarih": "2026-12-22T17:20:04Z",
+"kredi": "Phys.org",
+"sim": "ruzgar",
+"alan": "yer"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-parasitic-space-aliens-real-grinches.html",
 "kaynak": "physorg-bio",
