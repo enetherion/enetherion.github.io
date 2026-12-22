@@ -146,6 +146,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -501,18 +502,8 @@ function drawMagnet(m) {
   const [sx, sy] = toScreen(m.x, m.y);
   if (m.earth) {
     const R = 1.55 * U;
-    const g = ctx.createRadialGradient(sx - R * 0.3, sy - R * 0.3, R * 0.1, sx, sy, R);
-    g.addColorStop(0, "#3d7fd6"); g.addColorStop(0.7, "#1f4f8f"); g.addColorStop(1, "#173a66");
-    ctx.globalAlpha = 0.92; ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = "rgba(120,200,255,.5)"; ctx.lineWidth = 1.5; ctx.stroke();
-    // Kıta lekeleri (sadece süs)
-    ctx.fillStyle = "rgba(90,170,110,.75)";
-    for (const [dx, dy, r] of [[-0.35, -0.5, 0.42], [0.45, -0.1, 0.35], [0.1, 0.55, 0.3], [-0.6, 0.3, 0.22]]) {
-      ctx.beginPath(); ctx.ellipse(sx + dx * R, sy + dy * R, r * R, r * R * 0.7, dx, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.fillStyle = "#e6e9ef"; ctx.font = "600 13px system-ui, sans-serif"; ctx.textAlign = "center";
+    ctx.globalAlpha = 0.95; Cizim.drawPlanet(ctx, sx, sy, R, "earth", { light: [-0.5, -0.4, 0.77] }); ctx.globalAlpha = 1;
+    ctx.fillStyle = "#e6e9ef"; ctx.font = "600 13px 'Inter Variable', system-ui, sans-serif"; ctx.textAlign = "center";
     ctx.fillText("▲ " + t("geo_n"), sx, sy - R - 12);
     ctx.fillText("▼ " + t("geo_s"), sx, sy + R + 22);
     ctx.globalAlpha = 0.55;
@@ -520,10 +511,15 @@ function drawMagnet(m) {
   ctx.save();
   ctx.translate(sx, sy); ctx.rotate(m.a);
   const hl = MAG_L / 2 * U, hw = MAG_W / 2 * U;
-  ctx.fillStyle = COL.n; ctx.fillRect(0, -hw, hl, 2 * hw);
-  ctx.fillStyle = COL.s; ctx.fillRect(-hl, -hw, hl, 2 * hw);
-  ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.5; ctx.strokeRect(-hl, -hw, 2 * hl, 2 * hw);
-  ctx.fillStyle = "#fff"; ctx.font = `700 ${Math.round(hw * 1.2)}px system-ui, sans-serif`;
+  // boyalı çelik çubuk mıknatıs: yumuşak gölge, silindir gibi aydınlatma, ince parlama
+  ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillRect(-hl + 2, -hw + 3, 2 * hl, 2 * hw);
+  const shade = (c) => { const g = ctx.createLinearGradient(0, -hw, 0, hw); const k = Cizim.hex(c);
+    g.addColorStop(0, Cizim.rgba(Cizim.mix(k, [255, 255, 255], 0.35), 1)); g.addColorStop(0.3, Cizim.rgba(k, 1)); g.addColorStop(1, Cizim.rgba(Cizim.mix(k, [0, 0, 0], 0.55), 1)); return g; };
+  ctx.fillStyle = shade(COL.n); ctx.fillRect(0, -hw, hl, 2 * hw);
+  ctx.fillStyle = shade(COL.s); ctx.fillRect(-hl, -hw, hl, 2 * hw);
+  ctx.fillStyle = "rgba(255,255,255,.22)"; ctx.fillRect(-hl + 2, -hw + 2, 2 * hl - 4, Math.max(1, hw * 0.18));
+  ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 1; ctx.strokeRect(-hl + 0.5, -hw + 0.5, 2 * hl - 1, 2 * hw - 1);
+  ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.font = `600 ${Math.round(hw * 1.1)}px 'Inter Variable', system-ui, sans-serif`;
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (const [x, txt] of [[hl * 0.6, "N"], [-hl * 0.6, "S"]]) {
     ctx.save(); ctx.translate(x, 0); ctx.rotate(-m.a); ctx.fillText(txt, 0, 1); ctx.restore();

@@ -121,6 +121,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -471,28 +472,39 @@ function draw() {
     if (kind === "glass") {
       const p = toWorldPts(o, localShape(o));
       ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)))); ctx.closePath();
-      ctx.fillStyle = "rgba(120,200,255,.13)"; ctx.fill();
-      ctx.strokeStyle = "rgba(170,225,255,.75)"; ctx.lineWidth = 1.5; ctx.stroke();
+      // optik cam: hafif yeşilimsi gövde, köşeden vuran yansıma, parlak kenar
+      const xs = p.map((q) => sx(q[0])), ys = p.map((q) => sy(q[1]));
+      const gx0 = Math.min(...xs), gy0 = Math.min(...ys), gx1 = Math.max(...xs), gy1 = Math.max(...ys);
+      const gg = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
+      gg.addColorStop(0, "rgba(200,235,240,.20)"); gg.addColorStop(0.5, "rgba(140,200,210,.08)"); gg.addColorStop(1, "rgba(90,150,170,.16)");
+      ctx.fillStyle = gg; ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.strokeStyle = "rgba(215,240,245,.7)"; ctx.lineWidth = 1.2; ctx.stroke();
     } else if (kind === "mirror" || kind === "screen") {
       const p = toWorldPts(o, localShape(o));
       ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))));
-      ctx.strokeStyle = kind === "mirror" ? "#dfe4ee" : "rgba(255,255,255,.35)";
-      ctx.lineWidth = kind === "mirror" ? 4 : 8; ctx.stroke();
+      if (kind === "mirror") {
+        ctx.lineCap = "round"; ctx.strokeStyle = "#3a3f46"; ctx.lineWidth = 6; ctx.stroke();
+        ctx.strokeStyle = "#e9edf2"; ctx.lineWidth = 2.5; ctx.stroke(); ctx.lineCap = "butt";
+      } else { ctx.strokeStyle = "rgba(225,222,214,.28)"; ctx.lineWidth = 8; ctx.stroke(); ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 1; ctx.stroke(); }
     }
   }
 
   // Işınlar: renkler toplanarak karışır (kırmızı + yeşil + mavi = beyaz)
   const paths = traceAll();
   ctx.globalCompositeOperation = "lighter";
-  ctx.lineWidth = 1.6;
-  for (const [x1, y1, x2, y2, rgb, I] of paths) {
-    ctx.strokeStyle = `rgba(${Math.round(255 * rgb[0])},${Math.round(255 * rgb[1])},${Math.round(255 * rgb[2])},${Math.min(1, I * 0.95)})`;
-    ctx.beginPath(); ctx.moveTo(sx(x1), sy(y1)); ctx.lineTo(sx(x2), sy(y2)); ctx.stroke();
+  // iki geçiş: geniş soluk hale (havadaki saçılma) + ince parlak çekirdek
+  for (const [w, k] of [[6, 0.09], [1.4, 0.95]]) {
+    ctx.lineWidth = w;
+    for (const [x1, y1, x2, y2, rgb, I] of paths) {
+      ctx.strokeStyle = `rgba(${Math.round(255 * rgb[0])},${Math.round(255 * rgb[1])},${Math.round(255 * rgb[2])},${Math.min(1, I * k)})`;
+      ctx.beginPath(); ctx.moveTo(sx(x1), sy(y1)); ctx.lineTo(sx(x2), sy(y2)); ctx.stroke();
+    }
   }
   // Ekrana düşen ışık
   for (const [x, y, rgb, I] of screenHits) {
-    ctx.fillStyle = `rgba(${Math.round(255 * rgb[0])},${Math.round(255 * rgb[1])},${Math.round(255 * rgb[2])},${Math.min(1, I)})`;
-    ctx.beginPath(); ctx.arc(sx(x), sy(y), 3.5, 0, Math.PI * 2); ctx.fill();
+    const c = `rgb(${Math.round(255 * rgb[0])},${Math.round(255 * rgb[1])},${Math.round(255 * rgb[2])})`;
+    Cizim.glow(ctx, sx(x), sy(y), 9, c, Math.min(0.9, I * 0.8));
   }
   ctx.globalCompositeOperation = "source-over";
 
@@ -501,9 +513,10 @@ function draw() {
     if (TYPES[o.type].kind !== "source") continue;
     ctx.save(); ctx.translate(sx(o.x), sy(o.y)); ctx.rotate(o.a); ctx.scale(SC, SC);
     const col = o.color === "white" ? "#ffffff" : `rgb(${wavelengthRGB(LASER_WL[o.color]).map((v) => Math.round(v * 255)).join(",")})`;
-    if (o.type === "laser") { ctx.fillStyle = "#2a3346"; ctx.fillRect(-22, -8, 40, 16); ctx.fillStyle = col; ctx.fillRect(16, -4, 5, 8); }
-    if (o.type === "beam") { ctx.fillStyle = "#2a3346"; ctx.fillRect(-14, -62, 20, 124); ctx.fillStyle = col; ctx.fillRect(4, -58, 4, 116); }
-    if (o.type === "lamp") { ctx.shadowColor = col; ctx.shadowBlur = 20; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; }
+    const metal = (x, y, w, h) => { const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#5b616a"); g.addColorStop(0.35, "#2c3138"); g.addColorStop(1, "#16191d"); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fillRect(x, y, w, 1); };
+    if (o.type === "laser") { metal(-22, -8, 38, 16); ctx.fillStyle = "#0b0c0e"; ctx.fillRect(15, -5, 4, 10); ctx.globalCompositeOperation = "lighter"; Cizim.glow(ctx, 19, 0, 10, col, 0.7); ctx.globalCompositeOperation = "source-over"; }
+    if (o.type === "beam") { metal(-14, -62, 18, 124); ctx.fillStyle = col; ctx.globalAlpha = 0.9; ctx.fillRect(4, -58, 3, 116); ctx.globalAlpha = 1; }
+    if (o.type === "lamp") { ctx.globalCompositeOperation = "lighter"; Cizim.glow(ctx, 0, 0, 34, col, 0.35); ctx.globalCompositeOperation = "source-over"; Cizim.sphere(ctx, 0, 0, 11, "#fff6dc"); }
     ctx.restore();
   }
 
@@ -521,9 +534,9 @@ function draw() {
       }
     }
     const [hx, hy] = handlePos(selected);
-    ctx.strokeStyle = "#6ea8ff"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = "#e9b45a"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(sx(selected.x), sy(selected.y)); ctx.lineTo(sx(hx), sy(hy)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = "#6ea8ff"; ctx.beginPath(); ctx.arc(sx(hx), sy(hy), 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#e9b45a"; ctx.beginPath(); ctx.arc(sx(hx), sy(hy), 7, 0, Math.PI * 2); ctx.fill();
   }
   $("#info").textContent = `${pathCount} ${t("rays")}`;
   dirty = false;

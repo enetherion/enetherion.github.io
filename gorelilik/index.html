@@ -116,6 +116,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -415,18 +416,26 @@ function drawLaneScene(s) {
     const X = sceneX(e.x), Y = s.y + s.h * w.lane;
     const gu = gam(Math.min(0.9999, Math.abs(e.u)));
     if (w.type === "planet") {
-      ctx.fillStyle = "#3b82f6"; ctx.beginPath(); ctx.ellipse(X, Y, 18 / gu, 18, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.ellipse(X - 5 / gu, Y - 4, 6 / gu, 5, 0, 0, Math.PI * 2); ctx.fill();
+      // gerçekçi Dünya; hareket yönünde γ kat basık (boy kısalması)
+      ctx.save(); ctx.translate(X, Y); ctx.scale(1 / gu, 1); Cizim.drawPlanet(ctx, 0, 0, 18, "earth", { light: [-0.5, -0.4, 0.77] }); ctx.restore();
     } else if (w.type === "star") {
-      ctx.fillStyle = "#ffd36b"; ctx.shadowColor = "#ffd36b"; ctx.shadowBlur = 18;
-      ctx.beginPath(); ctx.ellipse(X, Y, 12 / gu, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.save(); ctx.translate(X, Y); ctx.scale(1 / gu, 1); Cizim.sun(ctx, 0, 0, 12, "#ffcf70"); ctx.restore();
     } else if (w.type === "ship") {
       // Boy kısalması: hareket yönünde γ kat kısa
       const len = Math.max(20, (w.len * pxPerUnit) / gu), dir = e.u >= 0 ? 1 : -1;
-      ctx.fillStyle = "#c3c9d6";
+      const hg = ctx.createLinearGradient(0, Y - 11, 0, Y + 11); hg.addColorStop(0, "#f4f5f7"); hg.addColorStop(0.45, "#c9cdd3"); hg.addColorStop(1, "#6d737c");
+      ctx.fillStyle = hg;
       ctx.beginPath(); ctx.moveTo(X - (dir * len) / 2, Y - 11); ctx.lineTo(X + (dir * len) / 2 - dir * 10, Y - 11);
       ctx.lineTo(X + (dir * len) / 2, Y); ctx.lineTo(X + (dir * len) / 2 - dir * 10, Y + 11); ctx.lineTo(X - (dir * len) / 2, Y + 11); ctx.closePath(); ctx.fill();
-      if (Math.abs(e.u) > 0.01) { ctx.fillStyle = "#ff8a4a"; ctx.beginPath(); ctx.moveTo(X - (dir * len) / 2, Y - 6); ctx.lineTo(X - (dir * len) / 2 - dir * 14, Y); ctx.lineTo(X - (dir * len) / 2, Y + 6); ctx.fill(); }
+      ctx.fillStyle = "#2b3a4f"; for (let k = 1; k <= 2; k++) { ctx.beginPath(); ctx.arc(X + dir * (len / 2 - 14 - k * 9), Y - 2, 2.4, 0, 7); ctx.fill(); }
+      if (Math.abs(e.u) > 0.01) {
+        const x0 = X - (dir * len) / 2, L = 16 + 6 * Math.random();
+        ctx.globalCompositeOperation = "lighter";
+        const fg = ctx.createLinearGradient(x0, 0, x0 - dir * L, 0); fg.addColorStop(0, "rgba(255,250,230,1)"); fg.addColorStop(0.3, "rgba(255,180,80,.85)"); fg.addColorStop(1, "rgba(255,80,20,0)");
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(x0, Y - 6); ctx.quadraticCurveTo(x0 - dir * L * 0.5, Y - 7, x0 - dir * L, Y); ctx.quadraticCurveTo(x0 - dir * L * 0.5, Y + 7, x0, Y + 6); ctx.fill();
+        Cizim.glow(ctx, x0 - dir * 4, Y, 16, "#ff9a3c", 0.3);
+        ctx.globalCompositeOperation = "source-over";
+      }
     } else if (w.type === "train") {
       const len = (w.len * pxPerUnit) / gu;
       ctx.fillStyle = "#2a3550"; ctx.fillRect(X - len / 2, Y - 16, len, 32);
@@ -439,8 +448,7 @@ function drawLaneScene(s) {
       ctx.fillRect(X - 2, Y + 3, 4, 10);
       if (w.id === "obsP") { ctx.strokeStyle = "#3a4560"; ctx.beginPath(); ctx.moveTo(s.x, Y + 14); ctx.lineTo(s.x + s.w, Y + 14); ctx.stroke(); }
     } else if (w.type === "photon") {
-      ctx.fillStyle = "#fff6b0"; ctx.shadowColor = "#fff6b0"; ctx.shadowBlur = 12;
-      ctx.beginPath(); ctx.arc(X, Y, 4, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.globalCompositeOperation = "lighter"; Cizim.glow(ctx, X, Y, 14, "#fff2b0", 0.55); Cizim.glow(ctx, X, Y, 4, "#ffffff", 1); ctx.globalCompositeOperation = "source-over";
     }
     // Işık saati: iki ayna arasında gidip gelen ışık; iz, seçili çerçevede çizilen yol
     if (w.lightclock) {

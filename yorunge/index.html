@@ -133,6 +133,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -185,6 +186,8 @@ const TRAIL_MAX = 600;    // İz uzunluğu (nokta sayısı)
 const MAX_BODIES = 40;
 const LAUNCH = 1.5;       // Sürükleme mesafesi -> fırlatma hızı çarpanı
 const PLANET_COLORS = ["#5aa0ff", "#4fd1a5", "#ff6b4a", "#c88cff", "#ffb84d", "#6ee7f9", "#f472b6"];
+// Gezegen rengi -> gerçekçi görünüm (cizim.js): mavi Dünya benzeri, kırmızı Mars benzeri, sarı Venüs benzeri, açık mavi buz devi
+const PLANET_LOOK = { "#5aa0ff": "earth", "#ff6b4a": "mars", "#ffb84d": "venus", "#6ee7f9": "ice", "#e0b48a": "jupiter" };
 
 // Eklenebilecek cisim türleri. Kütle oranları gerçeğe yakın tutuldu:
 // gezegenler yıldızdan binlerce kat hafif. (Ağır gezegenler birbirini savurur!)
@@ -509,19 +512,25 @@ const toWorld = (sx, sy) => [(sx - W / 2) / scale(), (sy - H / 2) / scale()];
 const radiusPx = (m) => Math.max(Math.min(2 + 1.6 * Math.log10(m * 1000 + 1), 5), radiusW(m) * scale());
 
 function draw() {
-  ctx.clearRect(0, 0, W, H);
-  // Arka plan yıldızları
-  for (const [x, y, a] of starfield) { ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(x, y, 1, 1); }
+  // Arka plan: gerçek renk sıcaklıklarında yıldızlar ve çok hafif bulutsu
+  if (!draw.sky || draw.sky.width !== Math.round(W) || draw.sky.height !== Math.round(H)) draw.sky = Cizim.stars(Math.round(W), Math.round(H), { seed: 5, density: 0.0005 });
+  ctx.drawImage(draw.sky, 0, 0, W, H);
+  let lightSrc = null; for (const b of bodies) if (b.m >= 50 && (!lightSrc || b.m > lightSrc.m)) lightSrc = b;
 
   // İzler
   if (showTrail) {
     ctx.lineWidth = 1.2;
     for (const b of bodies) {
       if (b.trail.length < 2) continue;
-      ctx.strokeStyle = b.color; ctx.globalAlpha = 0.45;
-      ctx.beginPath();
-      b.trail.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
-      ctx.stroke();
+      // iz geriye doğru solar: 4 parçada artan saydamlık
+      ctx.strokeStyle = b.color; const L = b.trail.length, parts = 4;
+      for (let k = 0; k < parts; k++) {
+        const i0 = Math.floor(L * k / parts), i1 = Math.min(L - 1, Math.floor(L * (k + 1) / parts));
+        if (i1 <= i0) continue;
+        ctx.globalAlpha = 0.08 + 0.42 * ((k + 1) / parts) ** 1.5; ctx.beginPath();
+        for (let i = i0; i <= i1; i++) { const [sx, sy] = toScreen(b.trail[i][0], b.trail[i][1]); i === i0 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy); }
+        ctx.stroke();
+      }
     }
     ctx.globalAlpha = 1;
   }
@@ -537,10 +546,14 @@ function draw() {
       g.addColorStop(0, `rgba(255,240,210,${Math.min(0.8, 0.7 * b.heat)})`); g.addColorStop(1, "rgba(255,150,60,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill();
     }
-    if (b.m >= 50) { ctx.shadowColor = b.color; ctx.shadowBlur = 25; }
-    ctx.fillStyle = b.heat ? mixColor(b.color, "#fff8e8", Math.min(0.85, b.heat * 0.8)) : b.color;
-    ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
-    ctx.shadowBlur = 0;
+    if (b.m >= 50) Cizim.sun(ctx, sx, sy, r, b.color);
+    else if (r < 3.5) Cizim.sphere(ctx, sx, sy, r, b.color);
+    else {
+      const look = b.m < 0.003 ? "rock" : b.m < 0.012 ? "moon" : b.m >= 0.5 ? (b.color === "#e0b48a" ? "jupiter" : b.color) : (PLANET_LOOK[b.color] || b.color);
+      const dir = lightSrc ? Math.atan2(lightSrc.y - b.y, lightSrc.x - b.x) : -2.3;
+      Cizim.drawPlanet(ctx, sx, sy, r, look, { dir, seed: (b.id || 0) % 7 });
+    }
+    if (b.heat) Cizim.glow(ctx, sx, sy, r * 1.4, "#fff2d8", Math.min(0.8, b.heat * 0.7));
   }
   drawImpacts();
 

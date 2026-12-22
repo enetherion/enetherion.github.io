@@ -122,6 +122,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER (iki dil). Yeni bir dil eklemek için buraya bir blok daha ekle.
@@ -297,20 +298,28 @@ function draw(p) {
   const o = origin();
   const n = pends.length;
   const r1 = 4 + 3 * Math.sqrt(p.m1), r2 = 4 + 3 * Math.sqrt(p.m2);
-  ctx.lineWidth = 2;
+  // tavan bağlantısı: küçük çelik plaka ve mil
+  const pg = ctx.createLinearGradient(0, o.y - 10, 0, o.y + 4); pg.addColorStop(0, "#5a5f66"); pg.addColorStop(0.5, "#c9ccd1"); pg.addColorStop(1, "#3c4046");
+  ctx.fillStyle = pg; ctx.fillRect(o.x - 26, o.y - 12, 52, 7);
+  ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fillRect(o.x - 26, o.y - 12, 52, 1);
   for (let i = n - 1; i >= 0; i--) {
     const g = geom(pends[i], p);
-    const col = colorOf(i, n);
-    ctx.globalAlpha = n > 1 ? 0.75 : 1;
-    ctx.strokeStyle = n > 1 ? col : "#c9d1e3";
-    ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(g.x1, g.y1); ctx.lineTo(g.x2, g.y2); ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(g.x1, g.y1, r1, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(g.x2, g.y2, r2, 0, Math.PI * 2); ctx.fill();
+    if (n === 1) {
+      // tek sarkaç: fırçalanmış çelik kollar, pirinç ve çelik bilyeler, zemine düşen yumuşak gölge
+      Cizim.rod(ctx, o.x, o.y, g.x1, g.y1, 4, "#aeb3bb");
+      Cizim.rod(ctx, g.x1, g.y1, g.x2, g.y2, 3.4, "#aeb3bb");
+      Cizim.sphere(ctx, g.x1, g.y1, r1, "#b8893a", { metal: true });
+      Cizim.sphere(ctx, g.x2, g.y2, r2, "#8f98a6", { metal: true });
+    } else {
+      const col = colorOf(i, n);
+      ctx.globalAlpha = 0.55; ctx.lineWidth = 1.6; ctx.strokeStyle = col;
+      ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(g.x1, g.y1); ctx.lineTo(g.x2, g.y2); ctx.stroke();
+      ctx.globalAlpha = 1;
+      Cizim.sphere(ctx, g.x1, g.y1, r1, col);
+      Cizim.sphere(ctx, g.x2, g.y2, r2, col);
+    }
   }
-  ctx.fillStyle = "#e6e9ef";
-  ctx.beginPath(); ctx.arc(o.x, o.y, 4, 0, Math.PI * 2); ctx.fill();
+  Cizim.sphere(ctx, o.x, o.y, 5, "#9aa0a8", { metal: true });
 }
 
 function drawTrail(p) {
@@ -324,7 +333,7 @@ function drawTrail(p) {
   pends.forEach((s, i) => {
     const g = geom(s, p);
     if (s.px !== null) {
-      tctx.strokeStyle = colorOf(i, n);
+      tctx.strokeStyle = n === 1 ? "rgba(233,180,90,.85)" : colorOf(i, n);
       tctx.beginPath(); tctx.moveTo(s.px, s.py); tctx.lineTo(g.x2, g.y2); tctx.stroke();
     }
     s.px = g.x2; s.py = g.y2;

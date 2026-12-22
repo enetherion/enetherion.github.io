@@ -157,6 +157,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -383,26 +384,15 @@ function fmtTime(s) {
 
 function drawEarth() {
   const [sx, sy] = toScreen(0, 0), R = R_E * S();
-  const glow = ctx.createRadialGradient(sx, sy, R * 0.98, sx, sy, R * 1.12);
-  glow.addColorStop(0, "rgba(110,170,255,.45)"); glow.addColorStop(1, "rgba(110,170,255,0)");
-  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sx, sy, R * 1.12, 0, Math.PI * 2); ctx.fill();
-  const g = ctx.createRadialGradient(sx - R * 0.35, sy - R * 0.35, R * 0.1, sx, sy, R);
-  g.addColorStop(0, "#4a8fe0"); g.addColorStop(0.75, "#1d4f93"); g.addColorStop(1, "#0f2c55");
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill();
-  ctx.save(); ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.clip();
-  ctx.fillStyle = "rgba(80,160,100,.8)";
-  for (const [dx, dy, r, a] of [[-0.3, -0.45, 0.38, 0.4], [0.45, -0.05, 0.3, -0.3], [0.05, 0.5, 0.28, 0.8], [-0.62, 0.25, 0.2, 0], [0.5, 0.6, 0.15, 0.3]]) {
-    ctx.beginPath(); ctx.ellipse(sx + dx * R, sy + dy * R, r * R, r * R * 0.65, a, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.restore();
+  Cizim.drawPlanet(ctx, sx, sy, R, "earth", { light: [-0.6, -0.35, 0.72] });
   // Newton'un dağı (yalnızca top deneylerinde)
   if (crafts.some((c) => c.kind === "ball")) {
     const top = R_E + MOUNTAIN, w = 0.09;
-    ctx.fillStyle = "#8a7a66";
     ctx.beginPath();
     const [ax, ay] = toScreen(R_E * Math.sin(-w), -R_E * Math.cos(-w));
     const [bx, by] = toScreen(0, -top);
     const [cx, cy] = toScreen(R_E * Math.sin(w), -R_E * Math.cos(w));
+    const mg = ctx.createLinearGradient(0, by, 0, ay); mg.addColorStop(0, "#9b8e7c"); mg.addColorStop(1, "#4d4338"); ctx.fillStyle = mg;
     ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy); ctx.fill();
     ctx.fillStyle = "#3b3b3b"; ctx.fillRect(bx - 5, by - 6, 14, 6);
   }
@@ -414,10 +404,8 @@ function drawMoon() {
   ctx.beginPath(); ctx.arc(ox, oy, A_M * S(), 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
   const [mx, my] = moonPos(simT), [sx, sy] = toScreen(mx, my);
   const R = Math.max(4, R_M * S());
-  const g = ctx.createRadialGradient(sx - R * 0.3, sy - R * 0.3, R * 0.1, sx, sy, R);
-  g.addColorStop(0, "#e8e6e0"); g.addColorStop(1, "#8d8a85");
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#c3c9d6"; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "center";
+  Cizim.drawPlanet(ctx, sx, sy, R, "moon", { light: [-0.6, -0.35, 0.72] });
+  ctx.fillStyle = "#c3c9d6"; ctx.font = "12px 'Inter Variable', system-ui, sans-serif"; ctx.textAlign = "center";
   ctx.fillText(t("moon"), sx, sy - R - 8);
 }
 function speedColor(v) {
@@ -425,8 +413,8 @@ function speedColor(v) {
   return `hsl(${200 - 190 * u}, 90%, 65%)`;
 }
 function draw() {
-  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
-  for (const [x, y, b] of stars) { ctx.fillStyle = `rgba(255,255,255,${0.15 + 0.5 * b})`; ctx.fillRect(x * W, y * H, 1.2, 1.2); }
+  if (!draw.sky || draw.sky.width !== Math.round(W) || draw.sky.height !== Math.round(H)) draw.sky = Cizim.stars(Math.round(W), Math.round(H), { seed: 11 });
+  ctx.drawImage(draw.sky, 0, 0, W, H);
   drawMoon();
   drawEarth();
   // izler
@@ -472,25 +460,30 @@ function draw() {
   for (const k of crafts) {
     const [sx, sy] = toScreen(k.x, k.y);
     if (k.dead) {
-      ctx.fillStyle = "#ff6b4a";
-      ctx.font = "16px system-ui"; ctx.textAlign = "center"; ctx.fillText("✸", sx, sy + 5);
+      Cizim.glow(ctx, sx, sy, 16, "#ff7a3c", 0.6); Cizim.glow(ctx, sx, sy, 5, "#fff2c0", 0.9);
       continue;
     }
     if (k.kind === "ball") {
-      ctx.fillStyle = "#f1f1f1"; ctx.beginPath(); ctx.arc(sx, sy, 3.5, 0, Math.PI * 2); ctx.fill();
+      Cizim.sphere(ctx, sx, sy, 3.8, "#8a8f96", { metal: true });
       continue;
     }
     const ang = Math.atan2(k.vy, k.vx);
     ctx.save(); ctx.translate(sx, sy); ctx.rotate(ang);
     const f = flames.find((fl) => fl.c === k && fl.until > now);
     if (f) {
-      ctx.fillStyle = "#ff9a3c";
-      const L = 10 + 8 * Math.random();
-      if (f.dir > 0) { ctx.beginPath(); ctx.moveTo(-6, -3); ctx.lineTo(-6 - L, 0); ctx.lineTo(-6, 3); ctx.fill(); }
-      else { ctx.beginPath(); ctx.moveTo(9, -3); ctx.lineTo(9 + L, 0); ctx.lineTo(9, 3); ctx.fill(); }
+      const L = 14 + 10 * Math.random(), x0 = f.dir > 0 ? -7 : 10, dir = f.dir > 0 ? -1 : 1;
+      ctx.globalCompositeOperation = "lighter";
+      const fg = ctx.createLinearGradient(x0, 0, x0 + dir * L, 0);
+      fg.addColorStop(0, "rgba(255,250,230,1)"); fg.addColorStop(0.25, "rgba(255,190,90,.9)"); fg.addColorStop(1, "rgba(255,80,20,0)");
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(x0, -3.2); ctx.quadraticCurveTo(x0 + dir * L * 0.5, -4.5, x0 + dir * L, 0); ctx.quadraticCurveTo(x0 + dir * L * 0.5, 4.5, x0, 3.2); ctx.fill();
+      Cizim.glow(ctx, x0 + dir * 4, 0, 14, "#ff9a3c", 0.35);
+      ctx.globalCompositeOperation = "source-over";
     }
-    ctx.fillStyle = "#e6e9ef";
-    ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(-6, -5); ctx.lineTo(-3, 0); ctx.lineTo(-6, 5); ctx.closePath(); ctx.fill();
+    // gövde: metalik, burun konisi, pencere ve kanatçıklar
+    const bg = ctx.createLinearGradient(0, -4, 0, 4); bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.45, "#d9dce1"); bg.addColorStop(1, "#7d838c");
+    ctx.fillStyle = "#9a3b2c"; ctx.beginPath(); ctx.moveTo(-4, -3.4); ctx.lineTo(-8, -6.5); ctx.lineTo(-7, -3.4); ctx.fill(); ctx.beginPath(); ctx.moveTo(-4, 3.4); ctx.lineTo(-8, 6.5); ctx.lineTo(-7, 3.4); ctx.fill();
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(11, 0); ctx.quadraticCurveTo(7, -3.6, 3, -3.6); ctx.lineTo(-7, -3.4); ctx.lineTo(-7, 3.4); ctx.lineTo(3, 3.6); ctx.quadraticCurveTo(7, 3.6, 11, 0); ctx.fill();
+    ctx.fillStyle = "#2b3a4f"; ctx.beginPath(); ctx.arc(3.5, 0, 1.4, 0, 7); ctx.fill();
     ctx.restore();
   }
   flames = flames.filter((fl) => fl.until > now);

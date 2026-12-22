@@ -120,6 +120,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -361,14 +362,19 @@ function drawPart(p, now) {
   const cx = (X1 + X2) / 2, cy = (Y1 + Y2) / 2, ang = Math.atan2(Y2 - Y1, X2 - X1);
   const L = S;
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
-  const lead = (h) => { ctx.strokeStyle = "#c8a46a"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(-h, 0); ctx.moveTo(h, 0); ctx.lineTo(L / 2, 0); ctx.stroke(); };
+  const lead = (h) => { ctx.strokeStyle = "#b8743f"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(-h, 0); ctx.moveTo(h, 0); ctx.lineTo(L / 2, 0); ctx.stroke(); };
   const sc = S / 60;
-  if (p === selected) { ctx.shadowColor = "#6ea8ff"; ctx.shadowBlur = 16; }
+  if (p === selected) { ctx.shadowColor = "#e9b45a"; ctx.shadowBlur = 16; }
   switch (p.type) {
     case "wire": {
       const hot = Math.min(1, Math.abs(p.I) / 20);
-      ctx.strokeStyle = hot > 0.25 ? `rgb(${200 + 55 * hot},${164 - 120 * hot},${106 - 80 * hot})` : "#c8a46a";
-      ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(L / 2, 0); ctx.stroke();
+      // bakır tel: koyu kenar, gövde ve üstte ince parlama; çok akımda kızarır
+      const body = hot > 0.25 ? `rgb(${200 + 55 * hot},${120 - 70 * hot},${70 - 50 * hot})` : "#b8743f";
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-L / 2, 1); ctx.lineTo(L / 2, 1); ctx.stroke();
+      ctx.strokeStyle = body; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(L / 2, 0); ctx.stroke();
+      ctx.strokeStyle = hot > 0.25 ? "rgba(255,230,180,.7)" : "rgba(255,214,170,.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-L / 2, -1); ctx.lineTo(L / 2, -1); ctx.stroke();
+      if (hot > 0.5) { ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = `rgba(255,120,40,${(hot - 0.5) * 0.5})`; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(L / 2, 0); ctx.stroke(); ctx.globalCompositeOperation = "source-over"; }
       break;
     }
     case "battery": {
@@ -416,7 +422,7 @@ function drawPart(p, now) {
       break;
     }
     case "switch": {
-      ctx.strokeStyle = "#c8a46a"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(-12 * sc, 0); ctx.moveTo(12 * sc, 0); ctx.lineTo(L / 2, 0); ctx.stroke();
+      ctx.strokeStyle = "#b8743f"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(-12 * sc, 0); ctx.moveTo(12 * sc, 0); ctx.lineTo(L / 2, 0); ctx.stroke();
       ctx.fillStyle = "#dfe4ee"; ctx.beginPath(); ctx.arc(-12 * sc, 0, 3.5 * sc, 0, Math.PI * 2); ctx.arc(12 * sc, 0, 3.5 * sc, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = p.closed ? "#6ee7a0" : "#ff9a8a"; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(-12 * sc, 0);
       const a = p.closed ? 0 : -0.6; ctx.lineTo(-12 * sc + 26 * sc * Math.cos(a), 26 * sc * Math.sin(a)); ctx.stroke();
@@ -457,7 +463,8 @@ function drawPart(p, now) {
 
 // Akan yükler: her parçada akımla orantılı hızda kayan noktalar
 function drawCharges(dt) {
-  ctx.fillStyle = electrons ? "#7cc4ff" : "#ffe08a";
+  const ccol = electrons ? "#8fc8ff" : "#ffe08a";
+  ctx.globalCompositeOperation = "lighter";
   for (const p of parts.values()) {
     if (p.type === "voltmeter") continue;
     const I = p.I;
@@ -467,21 +474,25 @@ function drawCharges(dt) {
     const X1 = gx(ax), Y1 = gy(ay), X2 = gx(bx), Y2 = gy(by);
     for (let k = 0; k < 3; k++) {
       let s = (k / 3 + p.phase) % 1; if (s < 0) s += 1;
-      ctx.beginPath(); ctx.arc(X1 + (X2 - X1) * s, Y1 + (Y2 - Y1) * s, 3, 0, Math.PI * 2); ctx.fill();
+      const X = X1 + (X2 - X1) * s, Y = Y1 + (Y2 - Y1) * s;
+      Cizim.glow(ctx, X, Y, 7, ccol, 0.45); Cizim.glow(ctx, X, Y, 2.6, "#ffffff", 0.9);
     }
   }
+  ctx.globalCompositeOperation = "source-over";
 }
 
 let hover = null;
 function draw(dt) {
-  ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
-  // Izgara noktaları
-  ctx.fillStyle = "rgba(255,255,255,.18)";
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { ctx.beginPath(); ctx.arc(gx(x), gy(y), 2.5, 0, Math.PI * 2); ctx.fill(); }
+  // devre tahtası: koyu yeşil-siyah laminat, delikli ızgara
+  ctx.fillStyle = "#0a0d0c"; ctx.fillRect(0, 0, W, H);
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    ctx.fillStyle = "rgba(255,255,255,.07)"; ctx.beginPath(); ctx.arc(gx(x), gy(y), 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#050606"; ctx.beginPath(); ctx.arc(gx(x), gy(y) + 0.4, 1.8, 0, Math.PI * 2); ctx.fill();
+  }
   // Yerleştirme önizlemesi
   if (hover && tool !== "hand" && tool !== "erase") {
     const [[ax, ay], [bx, by]] = ends(hover);
-    ctx.strokeStyle = "rgba(110,168,255,.45)"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(233,180,90,.35)"; ctx.lineWidth = 8; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(gx(ax), gy(ay)); ctx.lineTo(gx(bx), gy(by)); ctx.stroke();
   }
   // Önce teller, sonra diğer parçalar (ampul parıltısı üstte kalsın)
@@ -491,7 +502,7 @@ function draw(dt) {
   // Bağlantı noktaları (2'den fazla parça birleşiyorsa)
   const deg = new Map();
   for (const p of parts.values()) for (const e of ends(p)) { const k = e.join(","); deg.set(k, (deg.get(k) || 0) + 1); }
-  ctx.fillStyle = "#c8a46a";
+  ctx.fillStyle = "#c9cdd2";
   for (const [k, d] of deg) if (d > 2) { const [x, y] = k.split(",").map(Number); ctx.beginPath(); ctx.arc(gx(x), gy(y), 5, 0, Math.PI * 2); ctx.fill(); }
 }
 

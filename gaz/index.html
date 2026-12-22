@@ -123,6 +123,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -443,15 +444,20 @@ function resize() {
 }
 
 function speedColor(v) {
-  const f = Math.min(1, v / (2.6 * V0));
+  const f = Math.round(Math.min(1, v / (2.6 * V0)) * 15) / 15; // 16 renk basamağı: hazır küre görüntüleri yeniden kullanılır
   return `hsl(${220 - 220 * f}, 85%, ${55 + 10 * f}%)`;
 }
 
 function draw(p) {
   ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
   // Kutu
-  ctx.fillStyle = "#0a0f1a"; ctx.fillRect(L, TOP, xp - L, B - TOP);
-  ctx.strokeStyle = "#3a4560"; ctx.lineWidth = 2; ctx.strokeRect(L, TOP, xp - L, B - TOP);
+  // cam hazne: koyu iç, cam kenar ve üstte ince yansıma
+  const ig = ctx.createLinearGradient(0, TOP, 0, B); ig.addColorStop(0, "#0d1118"); ig.addColorStop(1, "#080a0e");
+  ctx.fillStyle = ig; ctx.fillRect(L, TOP, xp - L, B - TOP);
+  ctx.strokeStyle = "rgba(190,205,225,.28)"; ctx.lineWidth = 3; ctx.strokeRect(L - 1.5, TOP - 1.5, xp - L + 3, B - TOP + 3);
+  ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 1; ctx.strokeRect(L + 2, TOP + 2, xp - L - 4, B - TOP - 4);
+  const sh = ctx.createLinearGradient(L, TOP, L + (xp - L) * 0.5, TOP + (B - TOP) * 0.5); sh.addColorStop(0, "rgba(255,255,255,.035)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sh; ctx.fillRect(L, TOP, xp - L, B - TOP);
   // Isıtıcı: alt duvar sıcaklığına göre renk
   if (bath) {
     const f = Math.min(1, p.T / 900);
@@ -466,17 +472,17 @@ function draw(p) {
   }
   // Moleküller
   for (const q of parts) {
-    if (q.big) ctx.fillStyle = "#ffd36b";
-    else if (colorBySpecies) ctx.fillStyle = q.s === 0 ? "#ff6b4a" : "#4f8cff";
-    else ctx.fillStyle = speedColor(Math.hypot(q.vx, q.vy));
-    ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.fill();
+    const c = q.big ? "#c9a25a" : colorBySpecies ? (q.s === 0 ? "#ff6b4a" : "#4f8cff") : speedColor(Math.hypot(q.vx, q.vy));
+    Cizim.sphere(ctx, q.x, q.y, q.r, c, q.big ? { metal: true } : undefined);
   }
   // Bölme
-  if (divider) { ctx.fillStyle = "#bec4d2"; ctx.fillRect(dividerX - DIV_W, TOP, 2 * DIV_W, B - TOP); }
-  // Piston
-  ctx.fillStyle = "#8b93a7"; ctx.fillRect(xp, TOP, 6, B - TOP);
-  ctx.fillStyle = "#c3c9d6"; ctx.fillRect(xp + 6, (TOP + B) / 2 - 3, Math.max(0, RMAX - xp - 6), 6);
-  ctx.beginPath(); ctx.arc(xp + 3, (TOP + B) / 2, 10, 0, Math.PI * 2); ctx.fill();
+  if (divider) { const dg = ctx.createLinearGradient(dividerX - DIV_W, 0, dividerX + DIV_W, 0); dg.addColorStop(0, "#6c727b"); dg.addColorStop(0.5, "#d6d9de"); dg.addColorStop(1, "#5d636b"); ctx.fillStyle = dg; ctx.fillRect(dividerX - DIV_W, TOP, 2 * DIV_W, B - TOP); }
+  // Piston: fırçalanmış çelik plaka ve krom mil
+  const cy = (TOP + B) / 2;
+  Cizim.rod(ctx, xp + 6, cy, Math.max(xp + 7, RMAX), cy, 6, "#c3c7cd");
+  const pg = ctx.createLinearGradient(xp, 0, xp + 7, 0); pg.addColorStop(0, "#d9dce0"); pg.addColorStop(0.4, "#9aa0a8"); pg.addColorStop(1, "#555a61");
+  ctx.fillStyle = pg; ctx.fillRect(xp, TOP, 7, B - TOP);
+  Cizim.sphere(ctx, xp + 3.5, cy, 9, "#8f96a0", { metal: true });
 }
 
 function drawChart() {
@@ -501,12 +507,12 @@ function drawChart() {
     }
   }
   const max = Math.max(...hist, ...theory, 1e-6) * 1.1;
-  cctx.fillStyle = "rgba(110,168,255,.55)";
+  cctx.fillStyle = "rgba(140,150,165,.45)";
   for (let i = 0; i < bins; i++) {
     const bh = (hist[i] / max) * (h - 2 * pad);
     cctx.fillRect(pad + i * bw + 1, h - pad - bh, bw - 2, bh);
   }
-  cctx.strokeStyle = "#ffd36b"; cctx.lineWidth = 2; cctx.beginPath();
+  cctx.strokeStyle = "#e9b45a"; cctx.lineWidth = 1.6; cctx.beginPath();
   for (let i = 0; i < bins; i++) {
     const x = pad + (i + 0.5) * bw, y = h - pad - (theory[i] / max) * (h - 2 * pad);
     i ? cctx.lineTo(x, y) : cctx.moveTo(x, y);

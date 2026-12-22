@@ -3,7 +3,7 @@
 // 3) Telefonda alt menü  4) Parmakla yakınlaştırılabilen fotoğraf/GIF görüntüleyici (window.openZoom)
 // 5) "Uygulamayı yükle" düğmesi ve iPhone için ana ekrana ekleme talimatı
 (() => {
-  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));
+  if ("serviceWorker" in navigator && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));
   const html = document.documentElement;
   const standalone = matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches || navigator.standalone === true;
   const phone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
