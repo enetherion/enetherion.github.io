@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-22T05:11:42Z",
+"guncellendi": "2026-12-22T06:04:38Z",
 "kaynak_durumu": {
 "nasa": 9,
 "stsci": 20,
@@ -19,7 +19,7 @@
 "ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
-"arxiv-gr": 0,
+"arxiv-gr": 15,
 "arxiv-matter": 15,
 "arxiv-particle": 0,
 "arxiv-phys": 15,
@@ -33,6 +33,17 @@
 "oa-namerica": 4
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
+"link": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+"tarih": "2026-12-22T05:05:00Z",
+"kredi": "NASA",
+"sim": null
+},
 {
 "id": "openalex:W7252419554",
 "kaynak": "oa-asia",
@@ -215,6 +226,71 @@
 "sim": "kuantum"
 },
 {
+"id": "arxiv:2612.34225",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Time-Domain Quasiparticles from Complex-Frequency Excitation",
+"link": "https://arxiv.org/abs/2612.34225",
+"yazar": "Zhesen Yang, Jiangping Hu",
+"tarih": "2026-12-21T07:52:09Z",
+"ozet": "All energy levels of a finite closed quantum system are real, hiding its decaying quasiparticles. Here we show that quasiparticles depend on both the Hamiltonian and the observation time scale: relative to a decaying drive (i.e., complex-frequency excitation), the response settles on metastable plateaus, each with its…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik"
+},
+{
+"id": "arxiv:2612.34224",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Effectively one-dimensional streamers in nitrogen and air",
+"link": "https://arxiv.org/abs/2612.34224",
+"yazar": "Patrick P. Potts, Eduardo Cuervo Reyes, Edgar A. Engel",
+"tarih": "2026-12-21T07:52:08Z",
+"ozet": "We investigate effectively one-dimensional streamers by analyzing planar and spherically symmetric reductions of the three-dimensional fluid dynamics problem. For spherical streamers, a constant voltage results in an enhanced field ahead of the charge front, a crucial feature of positive streamers in air that allows…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "ruzgar"
+},
+{
+"id": "arxiv:2612.34205",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Angle-robust, helicity-selective second-harmonic generation in 3R-MoS$_2$ chiral flatband metasurfaces",
+"link": "https://arxiv.org/abs/2612.34205",
+"yazar": "Jin Zhang, Huifu Qiu, Xinyao Wu +5",
+"tarih": "2026-12-21T07:34:06Z",
+"ozet": "Chiral nonlinear metasurfaces enable helicity-selective frequency conversion by leveraging asymmetric coupling to left-handed (LCP) and right-handed circularly polarized (RCP) light alongside the local field enhancement of high-Q resonances. However, strong angular dispersion in such resonances induces detuning at a…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "cift-sarkac"
+},
+{
+"id": "arxiv:2612.34168",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "A unified wavelet-based boundary variation diminishing framework with characteristic-field-specific reconstruction for compressible flows",
+"link": "https://arxiv.org/abs/2612.34168",
+"yazar": "Bing Yang, Xiaojing Liu, Youhe Zhou +2",
+"tarih": "2026-12-21T07:01:02Z",
+"ozet": "We develop a wavelet-based boundary variation diminishing (BVD) framework for compressible flows that preserves accuracy in smooth regions, sharply captures discontinuities, and improves the resolution of shear-layer structures. BVD reconstruction selects among candidates by comparing total boundary variation (TBV).…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
+},
+{
+"id": "arxiv:2612.34145",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Quasi-bound rings in the continuum with photonic time crystals",
+"link": "https://arxiv.org/abs/2612.34145",
+"yazar": "Haoyu Qin, Weixuan Zhang, Lei Huang +1",
+"tarih": "2026-12-21T06:46:08Z",
+"ozet": "Trapping electromagnetic waves in open systems plays an important role in photonic science and applications. Bound states in the continuum (BICs) provide a powerful route towards this goal. To date,optical implementations have largely relied on elaborately engineered spatial structures, such as photonic crystals…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik"
+},
+{
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -224,6 +300,19 @@
 "tarih": "2026-12-21T05:05:00Z",
 "kredi": "NASA",
 "sim": null
+},
+{
+"id": "arxiv:2612.33833",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Smart-PhSoC: An Open-Source Agentic Framework for Photonic Integrated Circuit Automation",
+"link": "https://arxiv.org/abs/2612.33833",
+"yazar": "Marcelo E. V. Segatto",
+"tarih": "2026-12-21T01:55:49Z",
+"ozet": "Electronic-Photonic Design Automation (EPDA) is essential for scaling silicon photonic integrated circuits (PICs), yet workflows remain fragmented across heterogeneous electromagnetic solvers, circuit optimizers, and layout tools. We present Smart-PhSoC, an open-source agentic AI framework for end-to-end silicon…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "devre"
 },
 {
 "id": "openalex:W7159036332",
@@ -492,6 +581,19 @@
 "sim": null
 },
 {
+"id": "arxiv:2612.33681",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "A Distinguishing Observable for Pilot-Wave Theories on Closed Timelike Curves",
+"link": "https://arxiv.org/abs/2612.33681",
+"yazar": "Samuel Blitz",
+"tarih": "2026-12-20T21:43:47Z",
+"ozet": "For the same prepared state, Everettian quantum mechanics and Bohmian mechanics in quantum equilibrium ordinarily predict the same measurement statistics. However, in the presence of closed timelike curves, this is not obvious. We give sufficient conditions under which requiring almost all pilot-wave trajectories to…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum"
+},
+{
 "id": "arxiv:2612.33672",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -531,6 +633,32 @@
 "sim": "ruzgar"
 },
 {
+"id": "arxiv:2612.33604",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "The chaotic metric near an extremely compact object",
+"link": "https://arxiv.org/abs/2612.33604",
+"yazar": "Shokoufe Faraji, Samir D. Mathur",
+"tarih": "2026-12-20T19:56:10Z",
+"ozet": "We consider the metric outside an exotic compact object (ECO) which has a very high redshift at its surface. Far from the ECO surface, the multipole moments of the ECO are described by linear perturbations to the Schwarzschild geometry. We argue that as we approach the ECO surface, the nonlinearity of the vacuum…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "cift-sarkac"
+},
+{
+"id": "arxiv:2612.33595",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "FABLE: Learning 3D Fabrication Physics for Fabrication-Native Photonics",
+"link": "https://arxiv.org/abs/2612.33595",
+"yazar": "Hongjian Zhou, Haoyu Yang, Tianle Xu +5",
+"tarih": "2026-12-20T19:44:28Z",
+"ozet": "Photonic integrated circuits (PICs) are highly sensitive to post-fabrication three-dimensional (3D) geometry, yet existing design-for-manufacturability (DFM) methods largely rely on two-dimensional (2D) lithography models or simplified etching approximations that fail to capture complex pattern-dependent 3D…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "devre"
+},
+{
 "id": "arxiv:2612.33592",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -558,8 +686,8 @@
 },
 {
 "id": "arxiv:2612.33584",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
 "tur": "makale",
 "baslik": "Turbulent phenomena in a cascading pendulum",
 "link": "https://arxiv.org/abs/2612.33584",
@@ -571,8 +699,8 @@
 },
 {
 "id": "arxiv:2612.33570",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "Gravitational Faraday Rotation in Photon Rings: A Probe of Frame Dragging in General Axisymmetric Spacetimes",
 "link": "https://arxiv.org/abs/2612.33570",
@@ -596,6 +724,45 @@
 "sim": "manyetizma"
 },
 {
+"id": "arxiv:2612.33562",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Electromagnetic field in plasma Cosmology with a cosmological constant",
+"link": "https://arxiv.org/abs/2612.33562",
+"yazar": "D. Panigrahi, S> Chatterjee",
+"tarih": "2026-12-20T18:49:15Z",
+"ozet": "We investigate electromagnetic-wave propagation in a plasma within an exponentially expanding, spatially flat Friedmann--Robertson--Walker (FRW) universe with a positive cosmological constant Λ. Employing the well-known (3+1) formalism, the linearised electromagnetic-wave equation is solved exactly using Hankel…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gaz"
+},
+{
+"id": "arxiv:2612.33556",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Universal aspects of wave-induced Lagrangian drift",
+"link": "https://arxiv.org/abs/2612.33556",
+"yazar": "Andrew T. Russell, Michelle H. DiBenedetto",
+"tarih": "2026-12-20T18:39:23Z",
+"ozet": "Travelling waves induce a mean Lagrangian drift which in general differs from the Eulerian mean flow. This occurs across numerous scales and contexts such as ocean surface waves, swimming microorganisms, and boundary layer streaming. In this study, we unify these systems via a common framework which describes general…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "dalgalar"
+},
+{
+"id": "arxiv:2612.33554",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Optical Signatures of Black-Bounce Spacetimes in Modified Gravity",
+"link": "https://arxiv.org/abs/2612.33554",
+"yazar": "C. F. S. Pereira, Marcos V. de S. Silva, A. A. Araújo Filho +4",
+"tarih": "2026-12-20T18:36:04Z",
+"ozet": "The optical signatures of regular compact objects offer a promising avenue for investigating potential deviations from general relativity and exploring the causal nature of spacetime. In this work, we investigate the optical properties of a black-bounce geometry in the framework of modified gravity (MOG),which admits…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik"
+},
+{
 "id": "arxiv:2612.33535",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -610,8 +777,8 @@
 },
 {
 "id": "arxiv:2612.33518",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "Reconnection-Driven Penrose Process in Kerr Magnetospheres: High-Magnetization Limit and Maximum Power",
 "link": "https://arxiv.org/abs/2612.33518",
@@ -620,6 +787,19 @@
 "ozet": "Magnetic reconnection in the ergoregion of a rotating black hole can realize the Penrose process by producing negative-energy plasmoids. To determine how the upstream plasma supply regulates this mechanism, we couple global, stationary general-relativistic magnetohydrodynamic inflows with a local relativistic…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik"
+},
+{
+"id": "arxiv:2612.33501",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "An absolute continuity extension principle for Einstein--Maxwell--charged scalar field system with finite terminal Doppler exponent",
+"link": "https://arxiv.org/abs/2612.33501",
+"yazar": "Xinliang An, Haoyang Chen, Taoran He",
+"tarih": "2026-12-20T17:19:18Z",
+"ozet": "We prove a new extension principle for the spherically symmetric Einstein--Maxwell--charged scalar field system with absolutely continuous (AC) characteristic initial data. Rather than imposing a uniform upper bound for the Doppler exponent (blueshift) throughout the characteristic triangle as in An--Chen--He [1]…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "elektrik"
 },
 {
 "id": "arxiv:2612.33485",
@@ -648,9 +828,22 @@
 "sim": "optik"
 },
 {
+"id": "arxiv:2612.33480",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Wall-Contact-Induced Ciliary Arrest Stabilizes Noncentral Rotation of Volvox",
+"link": "https://arxiv.org/abs/2612.33480",
+"yazar": "Zhao Wang, Blaise Delmotte, Alan C. H. Tsang",
+"tarih": "2026-12-20T16:55:53Z",
+"ozet": "Microswimmers often switch between persistent surface migration and localized motions, yet the physical mechanisms governing this transition remain poorly understood. Here, we show that contact-induced ciliary arrest over a small patch stabilizes a noncentral rotational state of a multiciliated alga Volvox beneath a…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
+},
+{
 "id": "arxiv:2612.33473",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "Orbital and Spectroscopic Signatures of the MOND External Field Effect in Planetary and Binary Systems",
 "link": "https://arxiv.org/abs/2612.33473",
@@ -659,6 +852,19 @@
 "ozet": "In certain formulations of Modified Newtonian Dynamics (MOND), the Strong Equivalence Principle is violated for a self-gravitating system---such as a bound two-body system---because its internal dynamics also depends on the external gravitational field g_ext in which it is embedded. This phenomenon, known as the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "yorunge"
+},
+{
+"id": "arxiv:2612.33469",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "A Scalable Optical Computing Architecture for Large Language Model Inference",
+"link": "https://arxiv.org/abs/2612.33469",
+"yazar": "Yuxuan Deng, Lu He, Xiangdong Zhang",
+"tarih": "2026-12-20T16:42:55Z",
+"ozet": "The high bandwidth and parallelism of light could accelerate large language model inference, provided that optical processors can handle large weight matrices, preserve numerical accuracy and reduce the time per token. Here we present a multichip optical computing architecture that uses wavelength-division…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik"
 },
 {
 "id": "arxiv:2612.33454",
@@ -701,8 +907,8 @@
 },
 {
 "id": "arxiv:2612.33431",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
 "tur": "makale",
 "baslik": "Translation-rotation coupling for a chiral particle in free-molecular flow",
 "link": "https://arxiv.org/abs/2612.33431",
@@ -711,6 +917,19 @@
 "ozet": "Chiral particles tend to rotate as they translate through a fluid. This is well understood in hydrodynamics, where it is known that chirality gives rise to translation-rotation coupling. Here we discuss how particle shape affects this coupling in free-molecular flow using the simplest chiral particle as an example…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gaz"
+},
+{
+"id": "arxiv:2612.33430",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Scalar perturbations of rotating topological stars",
+"link": "https://arxiv.org/abs/2612.33430",
+"yazar": "Zoujian Cao, Giorgio Di Russo, Chenghao Yuan",
+"tarih": "2026-12-20T16:08:09Z",
+"ozet": "We study neutral massless scalar waves on rotating topological stars (RTS) and rotating black strings (RBS) at vanishing asymptotic Kaluza-Klein (KK) momentum. For the RTS, vanishing KK momentum fixes the Fourier momentum along the original circle to p=ξ^tω, where ξ^t is the time shift of the compact identification…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "dalgalar"
 },
 {
 "id": "arxiv:2612.33410",
@@ -752,6 +971,19 @@
 "sim": "optik"
 },
 {
+"id": "arxiv:2612.33379",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Asymptotics of the Tollmien-Schlichting instability in viscoelastic channel flow",
+"link": "https://arxiv.org/abs/2612.33379",
+"yazar": "Li Guanhan, Rich R. Kerswell",
+"tarih": "2026-12-20T15:17:08Z",
+"ozet": "Motivated by its likely role in elasto-inertial turbulence, we consider the large-Weissenberg-number (W) asymptotics of the Tollmien--Schlichting (TS) instability in channel flow for an Oldroyd-B fluid. The neutral curve is well known to dip slightly from the classical Newtonian threshold Reynolds number of…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "ruzgar"
+},
+{
 "id": "arxiv:2612.33356",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -787,6 +1019,19 @@
 "yazar": "Pengyi Chen, Kaichao Zhang, Junru Wu +6",
 "tarih": "2026-12-20T14:55:25Z",
 "ozet": "We study the stability and thermal melting of checkerboard Larkin-Ovchinnikov (LO2) order in the spin-imbalanced attractive Hubbard model on a square lattice. We extrapolate the Bogoliubov-de Gennes free energies to an infinite momentum basis and construct their lower convex envelope at fixed spin densities. At…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gaz"
+},
+{
+"id": "arxiv:2612.33348",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Flat Optics for Cooled Infrared Dewars: A Wide-Field-of-View Crystalline Silicon Metalens for MWIR Thermal Imaging",
+"link": "https://arxiv.org/abs/2612.33348",
+"yazar": "Ronen Mazurski, Jacob Engelberg, Noa Mazurski +1",
+"tarih": "2026-12-20T14:53:46Z",
+"ozet": "The miniaturization of mid-wave infrared (MWIR) imaging systems is fundamentally constrained by the bulk, weight, and material cost of conventional refractive optics. Although dielectric metasurfaces offer an ultra-flat alternative, realizing a monolithic MWIR metalens that simultaneously achieves a wide field of view…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gaz"
 },
@@ -856,9 +1101,35 @@
 "sim": "dalgalar"
 },
 {
+"id": "arxiv:2612.33309",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Cosmological implications and Dynamical system analysis for phantom dark energy and Hessence dark energy on Amended FRW",
+"link": "https://arxiv.org/abs/2612.33309",
+"yazar": "Moumita Dinda, Ratul Mandal, Ujjal Debnath",
+"tarih": "2026-12-20T14:31:19Z",
+"ozet": "This work explores the cosmological evolution of two dark energy models, namely phantom dark energy and Hessence dark energy, in the context of an Amended Friedmann-Robertson-Walker (AFRW) universe. The impact of these scalar field models on the expansion history and the late-time development of the universe are…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
+},
+{
+"id": "arxiv:2612.33306",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Enabling global optical clock networks for fundamental science with seafloor telecommunications cables",
+"link": "https://arxiv.org/abs/2612.33306",
+"yazar": "Max Tamussino, Sean Mulholland, Zitong Feng +9",
+"tarih": "2026-12-20T14:28:54Z",
+"ozet": "Networks of optical atomic clocks provide a powerful platform for tests of fundamental physics, including searches for variations of fundamental constants, violations of Lorentz invariance, and dark matter. Realising their full potential requires intercontinental comparisons at precisions beyond the capabilities of…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik"
+},
+{
 "id": "arxiv:2612.33272",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "Relativistic mean motion resonance breaking as a source of eccentric mergers near supermassive black holes",
 "link": "https://arxiv.org/abs/2612.33272",
@@ -895,6 +1166,45 @@
 "sim": "devre"
 },
 {
+"id": "arxiv:2612.33230",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Vanishing of the Kerr-Newman Love numbers at All Orders and the Role of Symmetries",
+"link": "https://arxiv.org/abs/2612.33230",
+"yazar": "Alex Kehagias, Antonio Riotto",
+"tarih": "2026-12-20T13:05:30Z",
+"ozet": "We study the static tidal response of Kerr-Newman black holes immersed in external axisymmetric tides. Using the Ernst formalism and Weyl coordinates, we obtain the tidally deformed Kerr-Newman black hole as the image of the tidally deformed Kerr black hole under a Harrison transformation, an element of the SU(2,1)…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "karadelik"
+},
+{
+"id": "arxiv:2612.33223",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "A revisit on the irregular universe in Nieh-Yan modified teleparallel gravity",
+"link": "https://arxiv.org/abs/2612.33223",
+"yazar": "Yuxuan Kang, Mingzhe Li",
+"tarih": "2026-12-20T13:02:29Z",
+"ozet": "The Nieh-Yan modified teleparallel gravity extends the general relativity equivalent model by introducing a coupling between the Nieh-Yan density and an axion-like field within the framework of teleparallel gravity. It predicts parity violations in gravitational waves while avoiding the pathologies inherent in other…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik"
+},
+{
+"id": "arxiv:2612.33220",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "CDT String Field Theory as a Fokker Planck-Hamiltonian",
+"link": "https://arxiv.org/abs/2612.33220",
+"yazar": "Jan Ambjø rn, Yuki Sato, Yoshiyuki Watabiki",
+"tarih": "2026-12-20T12:58:54Z",
+"ozet": "Associated with Generalized Causal Dynamical Triangulations (GCDT) is a string field theory that describes the propagation of one-dimensional spatial universes in proper time. Certain GCDT amplitudes where the proper time goes to infinity are reproduced by a matrix model. We show that the Fokker-Planck Hamiltonian…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
+},
+{
 "id": "arxiv:2612.33216",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -906,6 +1216,19 @@
 "ozet": "Contact repulsion stiffens the breathing motion of an ultralight-dark-matter core more strongly than its quadrupolar deformation. We show how a central black hole (BH), by compressing the core, can reverse the order of these two frequencies. For trial deformations of the equilibrium, the crossing occurs at U=T, where…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik"
+},
+{
+"id": "arxiv:2612.33209",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Incorporating spin corrections to the relative dynamics of a gravitational two-body system: harmonic-coordinate radiation reaction in the aligned-spin case",
+"link": "https://arxiv.org/abs/2612.33209",
+"yazar": "Donato Bini, Giorgio Di Russo",
+"tarih": "2026-12-20T12:48:12Z",
+"ozet": "We study the center-of-mass relative dynamics of a gravitational two-body system with aligned spins in harmonic coordinates, including spin corrections up to cubic order. Using the quasi-Keplerian parametrization of the conservative orbit and the energy and angular momentum balance along hyperboliclike orbits, we…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik"
 },
 {
 "id": "arxiv:2612.33124",
@@ -2605,19 +2928,6 @@
 "sim": "elektrik"
 },
 {
-"id": "arxiv:2612.32034",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "An iterative remapping-projection method for divergence-free and Reynolds-stress-consistent synthetic turbulence generation",
-"link": "https://arxiv.org/abs/2612.32034",
-"yazar": "Hongyuan Lin, Yi Liu, Shizhao Wang",
-"tarih": "2026-12-19T07:09:04Z",
-"ozet": "This short letter aims to present an iterative remapping-projection method for generating divergence-free and Reynolds-stress-consistent synthetic turbulence. Conventional local Cholesky mappings directly introduce divergence errors, while existing single-step methods struggle to find a realization satisfying both the…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "ruzgar"
-},
-{
 "id": "arxiv:2612.32025",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -2670,19 +2980,6 @@
 "sim": "optik"
 },
 {
-"id": "arxiv:2612.31970",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Observation of Temporal Topological Anderson Insulators",
-"link": "https://arxiv.org/abs/2612.31970",
-"yazar": "Xiaoqi Zhou, Weixuan Zhang, Xiangdong Zhang",
-"tarih": "2026-12-19T05:40:50Z",
-"ozet": "Spatial disorder can drive a topologically trivial insulator into a phase that supports protected boundary states, giving rise to topological Anderson insulators. In a periodically modulated electromagnetic medium, a wave can likewise localize at a temporal interface between two modulation sequences with distinct…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "dalgalar"
-},
-{
 "id": "arxiv:2612.31963",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -2718,19 +3015,6 @@
 "tarih": "2026-12-19T05:05:00Z",
 "kredi": "NASA",
 "sim": null
-},
-{
-"id": "arxiv:2612.31945",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Wavelength-selective Single-photon Quantum Sensing for Fast Plant Disease Detection",
-"link": "https://arxiv.org/abs/2612.31945",
-"yazar": "Yuyang Zhang, Shiqian Guo, Huaiyu Dai +1",
-"tarih": "2026-12-19T04:52:03Z",
-"ozet": "Hyperspectral sensing can detect early plant disease from subtle differences in leaf reflectance when symptoms are not yet visible. Conventional spectrometers illuminate leaf surfaces with intense light, which can change leaf properties that affect reflectance and interfere with disease detection. Single-photon…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum"
 },
 {
 "id": "arxiv:2612.31941",
@@ -2796,32 +3080,6 @@
 "ozet": "Along isotopic chains, odd-even staggering (OES) in binding energies decreases on average as N approaches 50, 82, and 126 from below. Its evolution is quantified by the two-neutron increment R_n^{rm OES}=Δ_n^{(3)}(N)-Δ_n^{(3)}(N-2)=(-1)^N R_n, where R_n is the two-neutron separation-energy residual. Using…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null
-},
-{
-"id": "arxiv:2612.31872",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Tunable single-photon scattering and reflection nonreciprocity in topological giant atom-waveguide coupled systems",
-"link": "https://arxiv.org/abs/2612.31872",
-"yazar": "Y. F. Zhu, Y. Q. Zhang, Z. H. Peng +5",
-"tarih": "2026-12-19T03:07:30Z",
-"ozet": "This paper investigates single-photon scattering and reflection nonreciprocity in a waveguide-QED system composed of a topological giant atom coupled to a one-dimensional infinite waveguide. The giant atom is formed by a finite Su-Schrieffer-Heeger (SSH) atomic chain, with only its first and last atoms coupled to the…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik"
-},
-{
-"id": "arxiv:2612.31861",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "The Effect of Numerical Discretization on Dissipation Scales in Ideal Magnetohydrodynamic Turbulence Simulations",
-"link": "https://arxiv.org/abs/2612.31861",
-"yazar": "Carolyn Wendeln, Andrew Christlieb, Brian W. O'Shea +1",
-"tarih": "2026-12-19T02:47:44Z",
-"ozet": "Magnetized turbulence is ubiquitous throughout astrophysical and terrestrial plasmas, and yet our understanding of its most basic form, ideal magnetohydrodynamic (MHD) turbulence, remains far from complete. A central challenge lies in characterizing energy transport both within and between kinetic and magnetic…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "manyetizma"
 },
 {
 "id": "arxiv:2612.31808",
@@ -3484,253 +3742,6 @@
 "yazar": "Abedennour Dib, Yusuf Emre Deniz, Tomislav Prokopec",
 "tarih": "2026-12-18T19:02:34Z",
 "ozet": "We study a generalised theory of electromagnetism (GEM) in an expanding universe. We quantise the theory and construct the photon propagator at leading adiabatic order in general expanding spacetimes. Unlike the de Broglie-Proca theory, in which the massive photon carries three dynamical degrees of freedom, the GEM…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik"
-},
-{
-"id": "arxiv:2612.31500",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Quantization of gravitational modes at null infinity---Part I: A regular representation with non-superselected memory",
-"link": "https://arxiv.org/abs/2612.31500",
-"yazar": "Rodrigo Andrade e Silva",
-"tarih": "2026-12-18T19:02:02Z",
-"ozet": "We address the quantum gravitational memory problem, understood as the question of whether it is possible to construct a quantum theory of radiative gravitational modes at null infinity, on a separable Hilbert space, in which memory is not superselected. Conventional approaches to quantizing the Ashtekar-Streubel…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum"
-},
-{
-"id": "arxiv:2612.31489",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "The sound of Rényi growth",
-"link": "https://arxiv.org/abs/2612.31489",
-"yazar": "Julio Virrueta",
-"tarih": "2026-12-18T19:00:03Z",
-"ozet": "After a global quench, the entanglement entropy of a holographic plasma grows linearly in time, at a rate set by the entanglement velocity v_{E}. We ask whether the Rényi entropies grow at the same rate, and we answer this question at first order in n-1, where the Rényi entropies are fixed by the capacity of…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum"
-},
-{
-"id": "arxiv:2612.31487",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Manifest horizon-infinity duality in the extremal Reissner-Nordström spacetime",
-"link": "https://arxiv.org/abs/2612.31487",
-"yazar": "Sagnik Saha, Hector O. Silva, Anıl Zenginoğlu",
-"tarih": "2026-12-18T19:00:03Z",
-"ozet": "A remarkable duality known as Couch-Torrence symmetry exists between extremal black hole horizons and null infinity that links horizon dynamics to the asymptotic structure of gravitational fields. To make this horizon-infinity duality manifest at the numerical level, we construct a hyperboloidal formulation of the…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik"
-},
-{
-"id": "arxiv:2612.31488",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Gravitational self-force in Lorenz gauge on Kerr spacetime: Precessing and eccentric bound orbits",
-"link": "https://arxiv.org/abs/2612.31488",
-"yazar": "Kevin Cunningham, Sam R. Dolan, Barry Wardell",
-"tarih": "2026-12-18T19:00:03Z",
-"ozet": "We implement a newly-formulated metric reconstruction procedure to calculate, for the first time, the Lorenz-gauge metric perturbation generated by a compact body on a generic (eccentric, precessing) orbit in Kerr spacetime. We then calculate the gravitational self-force acting on the body, both in the time domain and…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik"
-},
-{
-"id": "arxiv:2612.31475",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "A non-perturbative cosmological collider",
-"link": "https://arxiv.org/abs/2612.31475",
-"yazar": "Tarek Anous, Johnny Gleeson, Priyadarshi Paul +1",
-"tarih": "2026-12-18T19:00:01Z",
-"ozet": "We consider a massless fermion coupled to the Schwinger model via a quartic current-current interaction on a fixed de Sitter background. After computing the exact generating functional of massless fermion correlations, we employ it to compute the two and four point functions non-perturbatively. We study these at late…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null
-},
-{
-"id": "arxiv:2612.31480",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Yang-Mills and Gravity from Grassmannians",
-"link": "https://arxiv.org/abs/2612.31480",
-"yazar": "Mattia Arundine, Daniel Baumann, Luigi de Gennaro +4",
-"tarih": "2026-12-18T19:00:01Z",
-"ozet": "Cosmological correlators of gluons and gravitons are notoriously complicated, but simplify substantially in Grassmannian space, where the de Sitter isometries are manifest. We extend this framework to five points, where the analogs of Mandelstam invariants become quadratic in the Grassmannian minors, and we identify…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null
-},
-{
-"id": "arxiv:2612.31478",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Asymmetric binary modelling beyond vacuum GR: the interplay between scalar cloud and scalar charge",
-"link": "https://arxiv.org/abs/2612.31478",
-"yazar": "Andrea Maselli, Jack Purllant, Thomas P. Sotiriou",
-"tarih": "2026-12-18T19:00:01Z",
-"ozet": "Asymmetric binaries, such as extreme-mass-ratio inspirals, provide natural laboratories to probe both deviations from vacuum General Relativity and the astrophysical environments in which such binaries reside. We study the interplay between a scalar charge endowing the secondary body and an environmental scalar cloud…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik"
-},
-{
-"id": "arxiv:2612.31357",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Effective Field Theory of Global Axion Strings I. Derivation of the Worldsheet Action",
-"link": "https://arxiv.org/abs/2612.31357",
-"yazar": "Heejoo Kim, Seung J. Lee",
-"tarih": "2026-12-18T18:58:35Z",
-"ozet": "For a global axion string of unit winding, the classical action of a complex scalar field is written as the sum of a worldsheet action and a bulk action for the Kalb--Ramond field. The solutions inside and outside a tube surrounding the string are matched at its surface. The radius r_star of the tube plays the role of…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null
-},
-{
-"id": "arxiv:2612.31355",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Stasis in the string landscape",
-"link": "https://arxiv.org/abs/2612.31355",
-"yazar": "Muthusamy Rajaguru, Flavio Tonioni",
-"tarih": "2026-12-18T18:58:09Z",
-"ozet": "A population of non-relativistic particles in the early universe may be expected to either decay away or eventually dominate over radiation. Towers of states becoming light at large field distances in string compactifications admit a different possibility. A populated tower can drive the evolution of the modulus…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik"
-},
-{
-"id": "arxiv:2612.31354",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Bypassing slow metastable relaxation by shaping quantum fluctuations",
-"link": "https://arxiv.org/abs/2612.31354",
-"yazar": "Kilian Seibold, Sayak Ray",
-"tarih": "2026-12-18T18:57:54Z",
-"ozet": "Near first-order dissipative phase transitions, rare switching between metastable phases can severely slow relaxation. We show that shaping initial quantum fluctuations can make these phases form directly with their stationary populations, bypassing slow relaxation without changing the switching rates. In the…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum"
-},
-{
-"id": "arxiv:2612.31347",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Highly correlated charge jumps in gamma-irradiated semiconductor quantum devices",
-"link": "https://arxiv.org/abs/2612.31347",
-"yazar": "J. J. Lou, R. M. Oszwaldowski, A. R. Mills +9",
-"tarih": "2026-12-18T18:54:08Z",
-"ozet": "Background ionizing radiation is a concern for solid state quantum computing technology due to observations of errors correlated over many superconducting qubits fabricated on the same substrate. The effect of ionizing radiation has not been studied for spin qubits based on semiconductor quantum dots. We perform…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum"
-},
-{
-"id": "arxiv:2612.31337",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Determination of Bubble Wall Velocity from Entropy Production",
-"link": "https://arxiv.org/abs/2612.31337",
-"yazar": "Marcela Carena, Aurora Ireland, Benoit Laurent +2",
-"tarih": "2026-12-18T18:50:58Z",
-"ozet": "The terminal bubble wall velocity is a key input for predicting the cosmological signatures of first-order phase transitions, but its first-principles determination requires solving the scalar field equation of motion coupled to the Boltzmann equations of the plasma. We generalize the local thermal equilibrium (LTE)…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gaz"
-},
-{
-"id": "arxiv:2612.31332",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Investigation of single graphene quantum dots - hexagonal boron nitride heterostructures",
-"link": "https://arxiv.org/abs/2612.31332",
-"yazar": "Suman Sarkar, Hugo Levy-Falk, Océane Capelle +8",
-"tarih": "2026-12-18T18:49:31Z",
-"ozet": "hBN is a promising surface for hosting single emitters, particularly for quantum sensing applications. Here, we show that it is possible to isolate single graphene quantum dots, quantum emitters with high fluorescence quantum yield and dipole moment, at the surface of hexagonal Boron Nitride. Their optical properties…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum"
-},
-{
-"id": "arxiv:2612.31329",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Searching for Ultralight Dark Matter with Pulsar Timing Correlations as a Smoking Gun",
-"link": "https://arxiv.org/abs/2612.31329",
-"yazar": "Yonghao Liu, Boris Goncharov, Tao Liu +7",
-"tarih": "2026-12-18T18:48:14Z",
-"ozet": "We present the first dedicated search for pulsar auto- and cross-correlations induced by ultralight axion-like dark matter (ALDM) in timing, using the third data release of the Parkes Pulsar Timing Array (PTA) program. Pulsar correlations capture the spatial and temporal coherence of the macroscopic ALDM wave field…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "dalgalar"
-},
-{
-"id": "arxiv:2612.31327",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Regular black holes as exact vacuum solutions in mixed scalar-$f(R)$ gravity",
-"link": "https://arxiv.org/abs/2612.31327",
-"yazar": "Álvaro García-Cutillas, Ernesto Contreras, Pedro Bargueño",
-"tarih": "2026-12-18T18:47:31Z",
-"ozet": "Regular black holes are useful models to explore how singularities may be avoided. Establishing a theoretical framework in which these geometries are admitted as exact solutions is an important step towards understanding their dynamical properties. When interpreted within General Relativity, they usually require…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik"
-},
-{
-"id": "arxiv:2612.31325",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Minkowski cores in regular black holes: a geometric classification of convergence conditions",
-"link": "https://arxiv.org/abs/2612.31325",
-"yazar": "Antonio Panassiti, Stefano Liberati",
-"tarih": "2026-12-18T18:47:07Z",
-"ozet": "We investigate how static and spherically symmetric, asymptotically flat regular black holes with Minkowski core and g_{tt}g_{rr}=-1 violate the hypothesis of the Hawking--Penrose singularity theorem on convergence conditions. Expressing these conditions in terms of the first and second derivatives of the…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik"
-},
-{
-"id": "arxiv:2612.31314",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "An exact solution to the three-dimensional Ising model: the arithmetic construction",
-"link": "https://arxiv.org/abs/2612.31314",
-"yazar": "Jinzheng Li, Yuqi Li, Yidi Qi +1",
-"tarih": "2026-12-18T18:41:26Z",
-"ozet": "We give an exact solution for the dimensionless pressure of the three-dimensional Ising model with ferromagnetic nearest-neighbour interactions on the simple cubic lattice. The solution is valid at all positive temperatures and for arbitrary real uniform magnetic fields, including the critical point. In the isotropic…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "manyetizma"
-},
-{
-"id": "arxiv:2612.31300",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Equilibration of self-interacting neutrinos",
-"link": "https://arxiv.org/abs/2612.31300",
-"yazar": "Vincenzo Cirigliano, Duff Neill, Nikoli Ralph +1",
-"tarih": "2026-12-18T18:34:59Z",
-"ozet": "We show that closed systems of O(10) neutrinos self-interacting with the full low-energy Standard Model Hamiltonian exhibit approximate equilibration at the level of both momentum and flavor occupation numbers. Using plane waves in a box with periodic boundary conditions, we study both the approach to equilibrium and…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "dalgalar"
-},
-{
-"id": "arxiv:2612.31291",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Anisotropic Terahertz Lattice Modes of $α$-Benzophenone",
-"link": "https://arxiv.org/abs/2612.31291",
-"yazar": "Raiane S. Araújo, Nicolas M. Kawahala, Ricardo K. Machado +2",
-"tarih": "2026-12-18T18:29:35Z",
-"ozet": "Benzophenone is the parent compound of nonlinear optical materials and of drugs such as ketoprofen, but the polarization of the lattice modes of its stable α crystal, which lie in the terahertz (THz) range and test lattice-dynamics calculations, has not been resolved. Angle-resolved THz time-domain spectra of a…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "optik"
 },
