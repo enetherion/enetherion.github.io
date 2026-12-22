@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-22T14:59:29Z",
+"guncellendi": "2026-12-22T15:19:41Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-el-nio-peak-january-stay.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "El Niño to peak in January, then stay strong: UN",
+"link": "https://phys.org/news/2026-12-el-nio-peak-january-stay.html",
+"tarih": "2026-12-22T15:09:00Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-tool-menopause-treatment.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Researchers develop new tool for menopause treatment recommendations",
+"link": "https://medicalxpress.com/news/2026-12-tool-menopause-treatment.html",
+"tarih": "2026-12-22T15:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-diseases-measles-comeback.html",
 "kaynak": "medxpress",
