@@ -54,5 +54,16 @@
       if (!sched && q.size) { sched = true; requestAnimationFrame(flush); }
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
-  if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+
+  // Simülasyon sayfası: başlığın üstüne "LABORATUVAR · 07 / 14"
+  const SIMS = ["cift-sarkac","yorunge","dalgalar","elektrik","gaz","optik","kuantum","gorelilik","ruzgar","devre","manyetizma","roket","karadelik","ses"];
+  function simNo() {
+    const i = SIMS.indexOf(location.pathname.split("/")[1]); const h = document.querySelector(".app > .panel h1");
+    if (i < 0 || !h || h.previousElementSibling?.classList.contains("simno")) return;
+    const e = document.createElement("span"); e.className = "eyebrow simno";
+    const upd = () => { e.textContent = ((document.documentElement.lang || "").startsWith("tr") ? "LABORATUVAR · " : "LABORATORY · ") + String(i + 1).padStart(2, "0") + " / " + SIMS.length; };
+    upd(); h.before(e);
+    new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+  if (document.body) { start(); simNo(); } else addEventListener('DOMContentLoaded', () => { start(); simNo(); });
 })();
