@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-22T09:07:05Z",
+"guncellendi": "2026-12-22T10:05:47Z",
 "kaynak_durumu": {
 "nasa": 9,
 "stsci": 20,
@@ -579,6 +579,19 @@
 "sim": "optik"
 },
 {
+"id": "arxiv:2612.35434",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Torsional Carroll Supergravity",
+"link": "https://arxiv.org/abs/2612.35434",
+"yazar": "Francisco Barriga, Patrick Concha, Nelson Merino +2",
+"tarih": "2026-12-21T18:34:22Z",
+"ozet": "We construct the minimal mathcal{N}=1 and the extended mathcal{N}=2 supersymmetric extensions of three-dimensional Carrollian Mielke-Baekler gravity in the Chern-Simons formulation. Starting from the corresponding relativistic Mielke-Baekler superalgebras, we perform direct ultra-relativistic contractions and derive…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik"
+},
+{
 "id": "arxiv:2612.35422",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -618,6 +631,19 @@
 "sim": "cift-sarkac"
 },
 {
+"id": "arxiv:2612.35398",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Emergent early dark energy in teleparallel Galileon cosmology: From radiation domination to cosmic acceleration",
+"link": "https://arxiv.org/abs/2612.35398",
+"yazar": "Khireddine nouicer",
+"tarih": "2026-12-21T18:16:28Z",
+"ozet": "We investigate the cosmological evolution of a shift-symmetric cubic Galileon in power-law f(T) gravity, focusing on the non-tracker branch characterized by a nonvanishing conserved scalar charge. In the cubic-dominated metric limit, the Galileon fraction reaches a primordial maximum at a_c=2a_{rm eq}/3, independently…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null
+},
+{
 "id": "arxiv:2612.35392",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -642,6 +668,19 @@
 "ozet": "Recent cosmic microwave background (CMB) measurements favor values of the effective number of relativistic species, N_{rm eff}, somewhat below the Standard Model prediction of 3.044. Cosmological analyses of sterile neutrinos usually assume that active neutrinos retain their standard relic abundance, thereby imposing…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik"
+},
+{
+"id": "arxiv:2612.35386",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Gravitational Radiation from Extreme-Mass-Ratio Encounters to All Orders in Velocity",
+"link": "https://arxiv.org/abs/2612.35386",
+"yazar": "Sara Maggio, Julio Parra-Martinez, Davide Usseglio",
+"tarih": "2026-12-21T18:12:36Z",
+"ozet": "We present the first analytic self-force calculation of a gravitational waveform with full velocity dependence. For a compact object scattering off a Schwarzschild black hole, we compute the quadrupolar waveform in retarded time at first order in the mass ratio. Our expansion in Newton's constant G at fixed incoming…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "karadelik"
 },
 {
 "id": "arxiv:2612.35383",
@@ -3688,45 +3727,6 @@
 "ozet": "We study the repulsive kagome Hubbard model away from the upper van Hove singularity (vHs), where sublattice interference is less effective at suppressing scattering driven by the onsite repulsion U. Spin and charge fluctuations induce a nearest-neighbor attraction. The leading pairing instability is extended s wave…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "dalgalar"
-},
-{
-"id": "arxiv:2612.33309",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Cosmological implications and Dynamical system analysis for phantom dark energy and Hessence dark energy on Amended FRW",
-"link": "https://arxiv.org/abs/2612.33309",
-"yazar": "Moumita Dinda, Ratul Mandal, Ujjal Debnath",
-"tarih": "2026-12-20T14:31:19Z",
-"ozet": "This work explores the cosmological evolution of two dark energy models, namely phantom dark energy and Hessence dark energy, in the context of an Amended Friedmann-Robertson-Walker (AFRW) universe. The impact of these scalar field models on the expansion history and the late-time development of the universe are…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null
-},
-{
-"id": "arxiv:2612.33306",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Enabling global optical clock networks for fundamental science with seafloor telecommunications cables",
-"link": "https://arxiv.org/abs/2612.33306",
-"yazar": "Max Tamussino, Sean Mulholland, Zitong Feng +9",
-"tarih": "2026-12-20T14:28:54Z",
-"ozet": "Networks of optical atomic clocks provide a powerful platform for tests of fundamental physics, including searches for variations of fundamental constants, violations of Lorentz invariance, and dark matter. Realising their full potential requires intercontinental comparisons at precisions beyond the capabilities of…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik"
-},
-{
-"id": "arxiv:2612.33272",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Relativistic mean motion resonance breaking as a source of eccentric mergers near supermassive black holes",
-"link": "https://arxiv.org/abs/2612.33272",
-"yazar": "Jordan W. N. Moncrieff, Evgeni Grishin, Fiona H. Panther +1",
-"tarih": "2026-12-20T13:59:24Z",
-"ozet": "The disks of active galactic nuclei are a promising source of stellar mass black hole mergers. Mergers that occur close to the supermassive black hole (SMBH) could carry detectable imprints on the gravitational waveform, such as Doppler shifts and strong lensing. Here, we explore an understudied channel for producing…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
