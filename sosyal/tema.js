@@ -61,9 +61,19 @@
     const i = SIMS.indexOf(location.pathname.split("/")[1]); const h = document.querySelector(".app > .panel h1");
     if (i < 0 || !h || h.previousElementSibling?.classList.contains("simno")) return;
     const e = document.createElement("span"); e.className = "eyebrow simno";
-    const upd = () => { e.textContent = ((document.documentElement.lang || "").startsWith("tr") ? "LABORATUVAR · " : "LABORATORY · ") + String(i + 1).padStart(2, "0") + " / " + SIMS.length; };
+    const upd = () => { e.textContent = ((document.documentElement.lang || "").startsWith("tr") ? "ENETHERION · LABORATUVAR · " : "ENETHERION · LABORATORY · ") + String(i + 1).padStart(2, "0") + " / " + SIMS.length; };
     upd(); h.before(e);
     new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
-  if (document.body) { start(); simNo(); } else addEventListener('DOMContentLoaded', () => { start(); simNo(); });
+  // Topluluk, Videolar, Keşifler: başlığın üstünde ana sayfaya giden ENETHERION logosu (geri bağlantısının yerine)
+  const MARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="2.4" fill="#e9b45a" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(28 12 12)" opacity=".45"/></svg>ENETHERION';
+  function brand() {
+    const sec = location.pathname.split("/")[1];
+    if (!["topluluk", "videolar", "kesifler"].includes(sec) || document.querySelector(".brandmark")) return;
+    const back = document.querySelector("header .back"); if (!back) return;
+    const a = document.createElement("a"); a.className = "brandmark"; a.href = "/"; a.setAttribute("aria-label", "Enetherion"); a.innerHTML = MARK;
+    a.addEventListener("click", () => { a.href = "/?lang=" + (document.documentElement.lang || "tr"); });
+    back.before(a); back.classList.add("back-hidden");
+  }
+  if (document.body) { start(); simNo(); brand(); } else addEventListener('DOMContentLoaded', () => { start(); simNo(); brand(); });
 })();

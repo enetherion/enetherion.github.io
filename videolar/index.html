@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Videolar · Fizik Oyun Alanı</title>
+<title>Videolar · Enetherion</title>
 <meta name="description" content="Bilim videoları ve topluluk videoları: deneyler, belgeseller, anlatımlar. Yatay ve dikey videolar.">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -433,7 +433,7 @@ async function renderWatch(id) {
   await signUrls([v.id], [v.id]);
   const sv = SIGNED[v.id] || {};
   if (!sv.v || !SIGN_RE.test(sv.v)) { M.append(el("div", "empty", t("notfound"))); return; }
-  document.title = v.title + " · " + t("title");
+  document.title = v.title + " · " + t("title") + " · Enetherion";
   const wrap = el("div", "watch"), left = el("div"), side = el("div", "side");
   const pl = el("div", "player" + (v.h > v.w ? " tall" : "")); const vid = el("video");
   vid.controls = true; vid.playsInline = true; vid.preload = "metadata"; vid.src = sv.v; if (sv.t && SIGN_RE.test(sv.t)) vid.poster = sv.t;
@@ -752,7 +752,7 @@ let qT; $("#q").oninput = () => { clearTimeout(qT); qT = setTimeout(() => { cons
 
 function route() {
   const q = new URLSearchParams(location.search);
-  document.title = t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
+  document.title = t("title") + " · Enetherion";
   if (q.get("v")) return renderWatch(+q.get("v"));
   if (q.get("yukle")) return renderUpload(q.get("grup"));
   if (q.get("grup")) return renderGroupVideos(q.get("grup"));

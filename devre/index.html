@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Circuit Workshop — Build and Test Electric Circuits</title>
+<title>Circuit Workshop — Build and Test Electric Circuits · Enetherion</title>
 <style>
   :root {
     --bg: #05070d;
@@ -654,7 +654,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
   $("#lang").textContent = lang === "en" ? "TR" : "EN";
-  document.title = t("title");
+  document.title = t("title") + " · Enetherion";
   syncUI(); renderSel();
 }
 $("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };

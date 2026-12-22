@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Sound & Strings</title>
+<title>Sound & Strings · Enetherion</title>
 <style>
   :root {
     --bg: #05070d;
@@ -520,7 +520,7 @@ function applyLang() {
   $("#hint").textContent = t("hint");
   document.querySelectorAll("#keys button").forEach((b, i) => (b.textContent = NOTE_NAMES[lang][KEYS[i][0] % 12] + (KEYS[i][0] >= 12 ? "5" : "4")));
   $("#harm").firstChild.textContent = "1 (" + (lang === "tr" ? "temel" : "fund.") + ")";
-  document.title = t("title");
+  document.title = t("title") + " · Enetherion";
   updateNote();
 }
 

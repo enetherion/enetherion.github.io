@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Discoveries</title>
+<title>Keşifler · Enetherion</title>
 <style>
   :root {
     --bg: #05070d;
@@ -581,7 +581,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-ph]").forEach((e) => (e.placeholder = t(e.dataset.i18nPh)));
   $("#lang").textContent = lang === "en" ? "TR" : "EN";
   $("#note").textContent = t("note");
-  document.title = t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
+  document.title = t("title") + " · Enetherion";
   render();
 }
 

@@ -1,8 +1,8 @@
-// Fizik Oyun Alanı / Enetherion · service worker
+// Enetherion · service worker
 // 1) Uygulama olarak yüklenebilirlik ve çevrimdışı çalışma: simülasyonlar internetsiz de açılır.
 // 2) Anlık bildirimler.
 // Hesap, mesaj ve video verileri (Supabase, Backblaze) ASLA önbelleğe alınmaz.
-const SURUM = "v6-2026-12-22";
+const SURUM = "v7-2026-12-22";
 const ONBELLEK = "enetherion-" + SURUM;
 const SIMS = ["cift-sarkac", "yorunge", "dalgalar", "elektrik", "gaz", "optik", "kuantum", "gorelilik", "ruzgar", "devre", "manyetizma", "roket", "karadelik", "ses"];
 const ONCEDEN = ["/", "/cevrimdisi.html", "/manifest.webmanifest", "/favicon.svg", "/ikon-192.png", "/ikon-512.png",
@@ -58,7 +58,7 @@ self.addEventListener("fetch", (e) => {
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Fizik Oyun Alanı", {
+  e.waitUntil(self.registration.showNotification(d.title || "Enetherion", {
     body: d.body || "",
     icon: "/ikon-192.png",
     badge: "/ikon-rozet.png",

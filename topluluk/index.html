@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Community · Physics Playground</title>
-<meta name="description" content="Share the experiments you build in Physics Playground, follow other curious minds and discuss science.">
+<title>Topluluk · Enetherion</title>
+<meta name="description" content="Share the experiments you build in Enetherion, follow other curious minds and discuss science.">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -639,7 +639,7 @@ function paintBell() {
   const m = $("#dmb"); if (m) { const c = m.querySelector(".cnt"); c.textContent = dmUnread > 99 ? "99+" : dmUnread; c.hidden = !dmUnread; }
   const tot = unread + dmUnread;
   if (window.setNavBadge) window.setNavBadge(dmUnread);
-  document.title = (tot ? `(${tot}) ` : "") + t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
+  document.title = (tot ? `(${tot}) ` : "") + t("title") + " · Enetherion";
 }
 function watchNotifs() {
   if (notifChan) { sb.removeChannel(notifChan); notifChan = null; }
@@ -670,7 +670,7 @@ function renderHeader() {
   document.querySelectorAll("[data-i18n-ph]").forEach((e) => (e.placeholder = t(e.dataset.i18nPh)));
   $("#lang").textContent = lang === "en" ? "TR" : "EN";
   $("#back").href = "../?lang=" + lang;
-  document.title = t("title") + " · " + (lang === "tr" ? "Fizik Oyun Alanı" : "Physics Playground");
+  document.title = t("title") + " · Enetherion";
   const box = $("#me"); box.replaceChildren();
   if (!configured) return;
   if (!session) { const b = el("button", "primary", t("login")); b.onclick = () => $("#dLogin").showModal(); box.append(b); return; }
@@ -2128,7 +2128,7 @@ async function renderGroup(slug, tab, invite) {
   const M = $("#main"); M.replaceChildren(backTo({ gruplar: 1 }, t("g_back")));
   const g = await loadGroup(slug);
   if (!g) { M.append(el("div", "empty", t("not_found"))); return; }
-  document.title = g.name + " · " + t("g_t");
+  document.title = g.name + " · " + t("g_t") + " · Enetherion";
   const mod = ["owner", "mod"].includes(g.role) || isAdmin();
   const canSee = g.privacy === "open" || !!g.role || isAdmin();
   // Başlık kartı
