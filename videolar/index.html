@@ -288,7 +288,7 @@ function card(v, opts = {}) {
   const m = el("div", "meta"); const w = el("div", "grow");
   w.append(el("div", "t", v.title));
   const pr = v.profiles || {};
-  const by = el("div", "muted small", pr.display_name || "?"); if (admins.has(v.user_id)) by.append(el("span", "badge", "✔"));
+  const by = el("div", "muted small", pr.display_name || "?"); if (admins.has(v.user_id)) by.append(el("span", "badge", lang === "tr" ? "Kurucu" : "Founder"));
   w.append(by, el("div", "muted small", `${fmtNum(v.views)} ${t("views")} · ${ago(v.created_at)}`));
   if (!opts.noAv) m.append(avNode(pr)); m.append(w);
   a.append(th, m); return a;
@@ -419,7 +419,7 @@ async function renderChannel(username) {
   const { data: pr } = await sb.from("profiles").select("id,username,display_name,avatar,photo,bio").eq("username", username).maybeSingle();
   if (!pr) { M.append(el("div", "empty", t("notfound"))); return; }
   const h = el("div", "row"); h.style.margin = "6px 0 16px"; const a = avNode(pr); a.style.cssText = "width:64px;height:64px;font-size:32px";
-  const w = el("div"); const nm = el("h2", null, pr.display_name); nm.style.margin = "0"; if (admins.has(pr.id)) nm.append(el("span", "badge", "✔"));
+  const w = el("div"); const nm = el("h2", null, pr.display_name); nm.style.margin = "0"; if (admins.has(pr.id)) nm.append(el("span", "badge", lang === "tr" ? "Kurucu" : "Founder"));
   const pl = el("a", "muted small", "@" + pr.username + " · " + t("community") + " →"); pl.href = "../topluluk/?u=" + encodeURIComponent(pr.username) + "&lang=" + lang;
   w.append(nm, pl); h.append(a, w); M.append(h);
   const { data } = await sb.from("videos").select(VSEL).eq("user_id", pr.id).is("group_id", null).order("created_at", { ascending: false }).limit(100);
@@ -446,7 +446,7 @@ async function renderWatch(id) {
   const row = el("div", "acts");
   const ch = el("a", "row"); ch.href = link({ kanal: pr.username }); ch.style.cssText = "text-decoration:none;color:inherit;margin-right:auto";
   ch.onclick = (e) => { e.preventDefault(); go({ kanal: pr.username }); };
-  const cw = el("div"); const cn = el("b", null, pr.display_name || "?"); if (admins.has(v.user_id)) cn.append(el("span", "badge", "✔"));
+  const cw = el("div"); const cn = el("b", null, pr.display_name || "?"); if (admins.has(v.user_id)) cn.append(el("span", "badge", lang === "tr" ? "Kurucu" : "Founder"));
   cw.append(cn, el("div", "muted small", `${fmtNum(v.views)} ${t("views")} · ${ago(v.created_at)}`)); ch.append(avNode(pr), cw); row.append(ch);
   // Beğeni
   let liked = false;
@@ -499,7 +499,7 @@ async function renderWatch(id) {
     cl.replaceChildren(); ch2.textContent = `${(data || []).length} ${t("comments")}`;
     for (const c of data || []) {
       const r = el("div", "cmt"); const p = c.profiles || {}; r.append(avNode(p));
-      const w = el("div", "grow"); const top = el("div", "small"); const nm = el("b", null, p.display_name || "?"); if (admins.has(c.user_id)) nm.append(el("span", "badge", "✔"));
+      const w = el("div", "grow"); const top = el("div", "small"); const nm = el("b", null, p.display_name || "?"); if (admins.has(c.user_id)) nm.append(el("span", "badge", lang === "tr" ? "Kurucu" : "Founder"));
       top.append(nm, el("span", "muted", " · " + ago(c.created_at)));
       w.append(top, el("div", "b", c.body));
       if (me && (me.id === c.user_id || me.id === v.user_id || isAdmin)) {

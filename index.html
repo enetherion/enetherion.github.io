@@ -18,18 +18,17 @@
   .tools { display:flex; gap:6px; }
   .tools button { padding:6px 10px; font-family:var(--mono) !important; font-size:12px; }
   main { max-width:1180px; margin:0 auto; padding:0 24px 72px; }
-  .hero { padding:84px 0 56px; border-bottom:1px solid var(--border); display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:48px; align-items:end; }
-  .hero h1 { font-size:clamp(40px,6.2vw,76px); line-height:1.02; margin:14px 0 20px; font-weight:520; }
-  .hero h1 em { font-style:italic; color:var(--accent); font-weight:440; }
-  .hero .sub { font-size:17px; color:var(--muted); line-height:1.6; max-width:520px; margin:0 0 28px; }
+  .intro { padding:84px 0 56px; border-bottom:1px solid var(--border); display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:48px; align-items:end; }
+  .intro h1 { font-size:clamp(40px,6.2vw,76px); line-height:1.02; margin:14px 0 20px; font-weight:520; }
+  .intro h1 em { font-style:italic; color:var(--accent); font-weight:440; }
+  .intro .sub { font-size:17px; color:var(--muted); line-height:1.6; max-width:520px; margin:0 0 28px; }
   .cta { display:flex; gap:10px; flex-wrap:wrap; }
   .cta a { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:6px; font-weight:600; font-size:14.5px; text-decoration:none; border:1px solid rgba(255,255,255,.16); color:var(--text); }
   .cta a.primary { background:var(--ink); color:#0a0b0d; border-color:var(--ink); }
   .cta a:hover { border-color:rgba(255,255,255,.34); }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
-  .stats div { padding:18px 18px 16px; border-right:1px solid var(--border); }
-  .stats div:last-child { border-right:0; }
-  .stats b { display:block; font-family:var(--serif); font-size:34px; font-weight:500; letter-spacing:-.02em; line-height:1; margin-bottom:8px; }
+  .stats { display:flex; flex-direction:column; border-top:1px solid var(--border); }
+  .stats div { display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:16px 2px; border-bottom:1px solid var(--border); }
+  .stats b { font-family:var(--serif); font-size:34px; font-weight:500; letter-spacing:-.02em; line-height:1; order:2; }
   .stats span { font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
   .sec { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:56px 0 18px; }
   .sec h2 { font-family:var(--serif); font-weight:520; font-size:30px; margin:6px 0 0; letter-spacing:-.02em; }
@@ -61,7 +60,7 @@
   .tag { display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin:0 20px 20px; }
   @media (max-width:860px) {
     .nav { display:none; }
-    .hero { grid-template-columns:1fr; padding:48px 0 36px; gap:32px; }
+    .intro { grid-template-columns:1fr; padding:48px 0 36px; gap:32px; }
     .news { grid-template-columns:1fr; }
     .news a { border-right:0; margin-right:0; border-bottom:1px solid var(--border); padding:16px 0; min-height:0; }
     .duo { grid-template-columns:1fr; }
@@ -86,7 +85,7 @@
   <div class="tools"><button id="help" class="ghost" title="?">?</button><button id="lang"></button></div>
 </div></div>
 <main>
-  <section class="hero">
+  <section class="intro">
     <div>
       <div class="eyebrow" data-i18n="eyebrow"></div>
       <h1><span data-i18n="h1a"></span> <em data-i18n="h1b"></em></h1>
@@ -318,7 +317,7 @@ const I18N = {
         vid_t: "Videos", vid_s: "Explainers, experiments and documentaries — reviewed science picks and community uploads.", comm_t: "Community", comm_s: "Share the setups you build, follow curious people, talk science in groups and messages.",
         n_sim: "Simulations", n_disc: "Discoveries", n_comm: "Community", n_vid: "Videos",
         eyebrow: "Enetherion · An open physics laboratory", h1a: "Don't just read physics.", h1b: "Run it.",
-        cta1: "Open the laboratory", cta2: "Join the community", st1: "Live simulations", st2: "News & papers today", st3v: "Free", st3: "No ads, no paywall",
+        cta1: "Open the laboratory", cta2: "Join the community", st1: "Live simulations", st2: "News & papers today", st3v: "$0", st3: "Fees or paywalls",
         sim_e: "Laboratory", sim_t: "Simulations",
         mg_t: "Magnetism Lab", mg_d: "Magnets, compasses and current-carrying wires: see the invisible field and send charged particles spiralling.", mg_tag: "Magnetism · Electricity",
         rk_t: "Rockets & Orbits", rk_d: "Fire Newton's cannon, fly the ISS orbit and head for the Moon, with real Earth and Moon numbers.", rk_tag: "Space · Gravity",
@@ -335,11 +334,11 @@ const I18N = {
         rl_t: "Görelilik", rl_d: "Işık saati, ikizler paradoksu ve kozmik müonlar: canlı uzay-zaman diyagramında zamanın yavaşlayışını gör.", rl_tag: "Einstein · Uzay · Zaman",
         rz_t: "Rüzgâr Tüneli", rz_d: "Gerçek akışkanlar dinamiği: silindir ardında girdap yolu, kanatta kaldırma kuvveti ve kendi çizdiğin engeller.", rz_tag: "Akışkanlar · Uçuş",
         dv_t: "Devre Atölyesi", dv_d: "Pil, ampul, anahtar ve kondansatör bağla. Akımın akışını izle; bir iki ampul patlatmak serbest.", dv_tag: "Elektrik · Devreler",
-        disc_e: "Keşifler · saatlik güncellenir", disc_t: "Bilim dünyasından son gelişmeler", disc_go: "Tüm haber ve makaleler →",
+        disc_e: "KEŞİFLER · SAATLİK GÜNCELLENİR", disc_t: "Bilim dünyasından son gelişmeler", disc_go: "Tüm haber ve makaleler →",
         vid_t: "Videolar", vid_s: "Anlatımlar, deneyler ve belgeseller: onaylı bilim seçkisi ve topluluk videoları.", comm_t: "Topluluk", comm_s: "Kurduğun deney düzeneklerini paylaş, meraklı insanları takip et, gruplarda ve mesajlarda bilim konuş.",
         n_sim: "Simülasyonlar", n_disc: "Keşifler", n_comm: "Topluluk", n_vid: "Videolar",
-        eyebrow: "Enetherion · Açık fizik laboratuvarı", h1a: "Fiziği sadece okuma.", h1b: "Çalıştır.",
-        cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", st1: "Canlı simülasyon", st2: "Bugünkü haber ve makale", st3v: "Ücretsiz", st3: "Ödeme duvarı yok",
+        eyebrow: "ENETHERION · AÇIK FİZİK LABORATUVARI", h1a: "Fiziği sadece okuma.", h1b: "Çalıştır.",
+        cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", st1: "Canlı simülasyon", st2: "Bugünkü haber ve makale", st3v: "0 ₺", st3: "Ücret ve ödeme duvarı",
         sim_e: "Laboratuvar", sim_t: "Simülasyonlar",
         mg_t: "Manyetizma Laboratuvarı", mg_d: "Mıknatıs, pusula ve akım taşıyan teller: görünmez alanı gör, yüklü parçacıkları sarmal çizdir.", mg_tag: "Manyetizma · Elektrik",
         rk_t: "Roket ve Yörünge", rk_d: "Newton'un topunu ateşle, ISS yörüngesinde uç ve Ay'a git. Dünya'nın ve Ay'ın gerçek sayılarıyla.", rk_tag: "Uzay · Kütleçekim",

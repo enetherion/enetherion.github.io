@@ -559,7 +559,7 @@ let sb = null, session = null, me = null;     // me: kendi profilim
 let admins = new Set();                       // yönetici kullanıcı kimlikleri (rozet için)
 const isAdmin = () => !!(me && admins.has(me.id));
 async function loadAdmins() { const { data } = await sb.from("admins").select("user_id"); admins = new Set((data || []).map((r) => r.user_id)); }
-function badge(uid) { if (!admins.has(uid)) return null; const b = el("span", "badge", "✔ " + t("founder")); return b; }
+function badge(uid) { if (!admins.has(uid)) return null; const b = el("span", "badge", t("founder")); return b; }
 // Yönetici eylemleri
 async function adminHide(kind, id, hide) { const { error } = await sb.rpc("admin_set_hidden", { kind, item: id, hide }); toast(error ? t("error") : t("a_done")); return !error; }
 // Site içi onay / yazı pencereleri (tarayıcının kendi pencereleri bazı yerlerde engellenebiliyor)
