@@ -20,8 +20,8 @@ const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 const TEXT: Record<string, Record<string, string>> = {
-  tr: { title: "Fizik Oyun Alanı", like: "gönderini beğendi", comment: "gönderine yorum yaptı", follow: "seni takip etmeye başladı", message: "sana mesaj gönderdi" },
-  en: { title: "Physics Playground", like: "liked your post", comment: "commented on your post", follow: "started following you", message: "sent you a message" },
+  tr: { title: "Enetherion", like: "gönderini beğendi", comment: "gönderine yorum yaptı", follow: "seni takip etmeye başladı", message: "sana mesaj gönderdi" },
+  en: { title: "Enetherion", like: "liked your post", comment: "commented on your post", follow: "started following you", message: "sent you a message" },
 };
 
 let appServer: webpush.ApplicationServer | null = null;

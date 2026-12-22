@@ -145,6 +145,52 @@
   .bub .txt.clamp { display:-webkit-box; -webkit-line-clamp:14; -webkit-box-orient:vertical; overflow:hidden; }
   .bub .more { background:none; border:0; color:var(--accent); padding:2px 0; font-size:13px; cursor:pointer; }
   .bub.bare { background:none !important; padding:2px; text-align:center; }
+  /* --- sohbet: seçim yok, yumuşak geçişler, yanıt, tepki, durum --- */
+  .bub { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:pan-y; }
+  .bub .txt { -webkit-user-select:none; user-select:none; }
+  .chat .bub { animation:bubIn .22s cubic-bezier(.2,.8,.2,1) backwards; }
+  .chat.noanim .bub { animation:none; }
+  @keyframes bubIn { from { opacity:0; transform:translateY(8px) scale(.98); } }
+  .bub.flash { animation:bubFlash 1.2s ease; }
+  @keyframes bubFlash { 0%,40% { box-shadow:0 0 0 2px var(--accent, #e9b45a); } 100% { box-shadow:0 0 0 0 transparent; } }
+  .bub .quote { display:flex; flex-direction:column; align-items:flex-start !important; gap:1px; min-width:0; width:100%; text-align:left; background:rgba(255,255,255,.05); border:0; border-left:2px solid var(--accent, #e9b45a);
+    border-radius:6px; padding:5px 8px; margin:0 0 6px; color:inherit; font:inherit; font-size:13px; cursor:pointer; }
+  .bub .quote b { font-size:12px; color:var(--accent, #e9b45a); font-weight:600; }
+  .bub .quote span { max-width:100%; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bub .rx { display:flex; flex-wrap:wrap; gap:4px; margin:6px 0 0; }
+  .bub .rxc { background:rgba(255,255,255,.06); border:1px solid var(--border); border-radius:999px; padding:1px 8px; font-size:13px; line-height:1.6; color:inherit; cursor:pointer; transition:background .15s, border-color .15s; }
+  .bub .rxc.on { border-color:var(--accent, #e9b45a); background:rgba(233,180,90,.12); }
+  .bub .tm { display:flex; align-items:center; gap:4px; }
+  .bub.me .tm { justify-content:flex-end; }
+  .bub .st svg { width:16px; height:11px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; display:block; }
+  .bub .st.seen { color:var(--accent, #e9b45a); }
+  .seenline { align-self:flex-end; font-size:11px; color:var(--muted); margin:-2px 4px 4px; font-family:var(--mono, monospace); letter-spacing:.02em; animation:fadeIn .3s ease; }
+  .chsub.on { color:#7fd49a !important; }
+  .chsub.on::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#5cc982; margin-right:6px; vertical-align:1px; }
+  .replybar { display:flex; align-items:center; gap:10px; padding:8px max(12px, calc((100% - 860px) / 2)); background:var(--panel); border-top:1px solid var(--border); animation:slideUp .18s ease; }
+  .replybar .rbar { width:2px; align-self:stretch; background:var(--accent, #e9b45a); border-radius:2px; }
+  .replybar .rq { min-width:0; } .replybar .rq b { font-size:13px; color:var(--accent, #e9b45a); }
+  .replybar .rq .small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pushtip { align-self:center; display:flex; align-items:center; gap:8px; max-width:520px; width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:10px; font-size:13px; color:var(--muted); margin-bottom:8px; }
+  /* ek paneli: sohbeti kaplamaz, yazma çubuğunun üstünde yandan açılır */
+  .chatfull { position:fixed; }
+  .chatfull .tray { position:absolute; z-index:5; left:max(10px, calc((100% - 860px) / 2)); max-height:min(52vh, 440px); overflow-y:auto;
+    border:1px solid var(--border); border-radius:14px; background:var(--panel); box-shadow:0 18px 50px rgba(0,0,0,.55); padding:8px;
+    transform-origin:bottom left; animation:trayIn .2s cubic-bezier(.2,.8,.2,1); }
+  .chatfull .tray.attach { width:240px; }
+  .chatfull .tray.side { width:min(380px, calc(100% - 20px)); padding:12px; }
+  .chatfull .tray .amenu { max-width:none; }
+  @keyframes trayIn { from { opacity:0; transform:translateY(8px) scale(.96); } }
+  @keyframes slideUp { from { opacity:0; transform:translateY(6px); } }
+  @keyframes fadeIn { from { opacity:0; } }
+  .sheetbg { animation:fadeIn .18s ease; } .sheetbg .sheet { animation:sheetUp .26s cubic-bezier(.2,.8,.2,1); }
+  .sheetbg.out { opacity:0; transition:opacity .18s; } .sheetbg.out .sheet { transform:translateY(30px); transition:transform .18s; }
+  @keyframes sheetUp { from { transform:translateY(40px); opacity:.4; } }
+  .rxrow { display:grid; grid-template-columns:repeat(5, 1fr); gap:4px; padding:4px 4px 10px; margin-bottom:6px; border-bottom:1px solid var(--border); }
+  .rxe { background:none; border:0; font-size:24px; line-height:1; padding:6px; border-radius:10px; cursor:pointer; transition:transform .12s, background .15s; }
+  .rxe:active { transform:scale(1.25); } .rxe.on { background:rgba(233,180,90,.16); }
+  #main { animation:fadeIn .2s ease; }
+  @media (prefers-reduced-motion: reduce) { .chat .bub, .chatfull .tray, .sheetbg, .sheetbg .sheet, .replybar, #main, .seenline { animation:none !important; } }
   .stk { font-size:72px; line-height:1.1; }
   .stkl { font-size:12px; color:var(--muted); }
   .dm1 img, .dmgif, .dmvid { display:block; width:100%; max-height:420px; object-fit:contain; border-radius:12px; background:#000; cursor:zoom-in; margin-bottom:4px; }
@@ -283,6 +329,7 @@
     <div id="pLinks" class="f" style="gap:6px"></div>
     <div class="flabel" data-i18n="dm_policy"></div>
     <select id="pDm"></select>
+    <label class="chk" style="margin-top:6px"><input type="checkbox" id="pOnline"><span data-i18n="pf_online"></span></label>
     <div id="pChecks">
       <label class="chk"><input type="checkbox" id="pAge"><span data-i18n="age_ok"></span></label>
       <label class="chk" style="margin-top:8px"><input type="checkbox" id="pTerms"><span id="pTermsTxt"></span></label>
@@ -408,6 +455,10 @@ const I18N = {
     dm_ph: "Write a message…", dm_send: "Send", dm_you: "You: ", dm_cant: "You can't message this person.", dm_new: "New message",
     dm_policy: "Who can send you the first message?", dm_p_everyone: "Everyone", dm_p_following: "Only people I follow (recommended)", dm_p_nobody: "No one",
     dm_safety: "🔒 Only you and this person can read this chat. Never share passwords, your address or phone number. If something feels wrong, report it or block the person.",
+    pf_online: "Show when I'm online and last seen (only to people I chat with)",
+    dm_reply: "Reply", dm_react: "React", dm_online: "online", dm_seen_at: "last seen", dm_seen: "Seen", dm_sent: "Sent",
+    dm_today: "today", dm_yest: "yesterday", dm_photo: "Photo", dm_video: "Video", dm_typing_off: "", dm_push_t: "Get message notifications on this device",
+    dm_push_b: "Turn on", dm_push_ok: "Notifications are on", dm_orig_gone: "Original message unavailable",
     dm_copy: "Copy text", dm_copied: "Copied", dm_report: "Report message", dm_delete: "Delete my message", dm_reported_note: "Message hidden (reported)",
     blk: "🚫 Block", unblk: "Unblock", blk_q: "Block @{u}? They won't be able to message you.", blk_done: "Blocked.", unblk_done: "Unblocked.", blk_info: "You blocked this person.",
     n_message: "sent you a message",
@@ -514,6 +565,10 @@ const I18N = {
     dm_ph: "Bir mesaj yaz…", dm_send: "Gönder", dm_you: "Sen: ", dm_cant: "Bu kişiye mesaj gönderemezsin.", dm_new: "Yeni mesaj",
     dm_policy: "Sana ilk mesajı kimler atabilir?", dm_p_everyone: "Herkes", dm_p_following: "Yalnızca takip ettiklerim (önerilen)", dm_p_nobody: "Hiç kimse",
     dm_safety: "🔒 Bu sohbeti yalnızca sen ve bu kişi okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters gelirse şikâyet et ya da kişiyi engelle.",
+    pf_online: "Çevrim içi olduğumu ve son görülmemi göster (yalnızca sohbet ettiğim kişilere)",
+    dm_reply: "Yanıtla", dm_react: "Tepki ver", dm_online: "çevrim içi", dm_seen_at: "son görülme", dm_seen: "Görüldü", dm_sent: "Gönderildi",
+    dm_today: "bugün", dm_yest: "dün", dm_photo: "Fotoğraf", dm_video: "Video", dm_typing_off: "", dm_push_t: "Bu cihazda mesaj bildirimi al",
+    dm_push_b: "Aç", dm_push_ok: "Bildirimler açık", dm_orig_gone: "Asıl mesaj artık yok",
     dm_copy: "Metni kopyala", dm_copied: "Kopyalandı", dm_report: "Mesajı şikâyet et", dm_delete: "Mesajımı sil", dm_reported_note: "Mesaj gizlendi (şikâyet edildi)",
     blk: "🚫 Engelle", unblk: "Engeli kaldır", blk_q: "@{u} engellensin mi? Sana mesaj gönderemeyecek.", blk_done: "Engellendi.", unblk_done: "Engel kaldırıldı.", blk_info: "Bu kişiyi engelledin.",
     n_message: "sana mesaj gönderdi",
@@ -645,6 +700,11 @@ function watchNotifs() {
   if (notifChan) { sb.removeChannel(notifChan); notifChan = null; }
   clearInterval(notifTimer);
   if (!session) return refreshUnread();
+  // Çevrim içi: sayfa açık ve görünürken dakikada bir "buradayım" de (yalnızca ayarı açık olanlar)
+  if (!window._presT) {
+    const ping = () => { if (session && document.visibilityState === "visible" && (!me || me.show_online !== false)) sb.rpc("touch_presence").then(() => {}, () => {}); };
+    ping(); window._presT = setInterval(ping, 60000); document.addEventListener("visibilitychange", ping);
+  }
   notifChan = sb.channel("bildirim-" + session.user.id)
     .on("postgres_changes", { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${session.user.id}` }, (ev) => {
       refreshUnread();
@@ -758,13 +818,14 @@ function openProfile(edit) {
     try { pf[key] = await cropTo(f, W, H); $("#pErr").hidden = true; } catch { $("#pErr").textContent = t("pf_noimg"); $("#pErr").hidden = false; }
     paintPf();
   };
-  $("#pPhotoBtn").onclick = () => $("#pPhotoIn").click();
+  $("#pPhotoBtn").onclick = () => pickVia($("#pPhotoIn"));
   $("#pPhotoIn").onchange = pickImg($("#pPhotoIn"), 400, 400, "photoBlob");
   $("#pPhotoDel").onclick = () => { pf.photo = null; pf.photoBlob = null; paintPf(); };
-  $("#pCoverBtn").onclick = () => $("#pCoverIn").click();
+  $("#pCoverBtn").onclick = () => pickVia($("#pCoverIn"));
   $("#pCoverIn").onchange = pickImg($("#pCoverIn"), 1500, 500, "coverBlob");
   $("#pCoverDel").onclick = () => { pf.cover = null; pf.coverBlob = null; paintPf(); };
   $("#pLoc").value = edit ? (me.location || "") : "";
+  $("#pOnline").checked = !edit || me.show_online !== false;
   const dmSel = $("#pDm"); dmSel.replaceChildren();
   for (const k of ["following", "everyone", "nobody"]) { const o = el("option", null, t("dm_p_" + k)); o.value = k; dmSel.append(o); }
   dmSel.value = edit && me.dm_policy ? me.dm_policy : "following";
@@ -830,7 +891,7 @@ async function saveProfile(edit) {
     if (pf.coverBlob) { const path = `${uid}/b_${rid()}.webp`; const up = await sb.storage.from("avatars").upload(path, pf.coverBlob, { contentType: "image/webp" }); if (up.error) throw up.error; pf.cover = path; fresh.push(path); pf.coverBlob = null; }
   } catch { $("#pSave").disabled = false; $("#pSave").textContent = t("save"); if (fresh.length) sb.storage.from("avatars").remove(fresh); return err(t("error")); }
   $("#pSave").textContent = t("save");
-  const row = { display_name, avatar: pickedEmoji, bio, location, links, photo: pf.photo, banner: pf.cover, dm_policy: $("#pDm").value };
+  const row = { display_name, avatar: pickedEmoji, bio, location, links, photo: pf.photo, banner: pf.cover, dm_policy: $("#pDm").value, show_online: $("#pOnline").checked };
   const { error } = edit
     ? await sb.from("profiles").update(row).eq("id", session.user.id)
     : await sb.from("profiles").insert({ ...row, id: session.user.id, username, age_ok: true, terms_ok: true });
@@ -882,9 +943,22 @@ async function removePostFiles(p) {
   if (p.image_path) sb.storage.from("snapshots").remove([p.image_path]);
   const mp = mediaPaths(p); if (mp.length) sb.storage.from("media").remove(mp);
 }
-function actionSheet(opts) {
+// Dosya seçici her zaman izin penceresinden geçer (galeriye izinsiz erişim yok)
+function pickVia(inp, o = {}) {
+  if (!window.medyaSec) return inp.click();
+  window.medyaSec({ accept: inp.accept, multiple: inp.multiple, camera: o.camera, onFiles: (fs) => {
+    try { const dt = new DataTransfer(); fs.forEach((f) => dt.items.add(f)); inp.files = dt.files; } catch { return; }
+    inp.dispatchEvent(new Event("change"));
+  } });
+}
+function actionSheet(opts, rx) {
   const bg = el("div", "sheetbg"); const sh = el("div", "sheet"); sh.append(el("div", "grab"));
-  const close = () => bg.remove();
+  const close = () => { bg.classList.add("out"); setTimeout(() => bg.remove(), 180); };
+  if (rx) {
+    const row = el("div", "rxrow keep");
+    for (const e of rx.emojis) { const b = el("button", "rxe" + (rx.mine === e ? " on" : ""), e); b.type = "button"; b.onclick = () => { close(); rx.pick(e); }; row.append(b); }
+    sh.append(row);
+  }
   for (const [ic, lb, fn, cls] of opts) {
     const b = el("button", "aopt" + (cls ? " " + cls : "")); b.type = "button"; b.append(el("span", "ai", ic), el("span", null, lb));
     b.onclick = () => { close(); fn(); }; sh.append(b);
@@ -1094,7 +1168,7 @@ function composer(groupId = null) {
     });
     ruleP.hidden = !picks.length;
   }
-  mb.onclick = () => { if (att) { errp.textContent = t("m_simone"); errp.hidden = false; return; } fileIn.click(); };
+  mb.onclick = () => { if (att) { errp.textContent = t("m_simone"); errp.hidden = false; return; } pickVia(fileIn); };
   fileIn.onchange = async () => {
     const files = [...fileIn.files]; fileIn.value = ""; errp.hidden = true;
     for (const f of files) {
@@ -1639,8 +1713,10 @@ async function renderChat(username, grp = null) {
   } else {
     who.href = link({ u: o.username }); who.onclick = (e) => { e.preventDefault(); go({ u: o.username }); };
     const nm = el("div", "name", o.display_name); const bd = badge(o.id); if (bd) nm.append(bd);
-    who.append(nm, el("div", "handle", "@" + o.username));
+    const sub = el("div", "handle chsub", "@" + o.username);
+    who.append(nm, sub);
     head.append(bk, avNode(o), who);
+    var presenceEl = sub;
   }
   wrap.append(head);
   const list = el("div", "chat");
@@ -1653,9 +1729,17 @@ async function renderChat(username, grp = null) {
   const ta = el("textarea"); ta.maxLength = 4000; ta.placeholder = t("dm_ph"); ta.rows = 1;
   const send = el("button", "primary", t("dm_send")); send.type = "submit";
   bar.append(plus, ta, send);
+  // Gönder / ＋ düğmesine dokununca yazı kutusu odağı kaybetmesin -> klavye inip kalkmaz
+  for (const b of [send, plus]) for (const ev of ["pointerdown", "mousedown"]) b.addEventListener(ev, (e) => { if (document.activeElement === ta) e.preventDefault(); });
+  const replyBar = el("div", "replybar keep"); replyBar.hidden = true;
   const errp = el("p", "err dmerr"); errp.hidden = true;
   const fileIn = el("input"); fileIn.type = "file"; fileIn.hidden = true;
-  wrap.append(tray, errp, bar, fileIn); M.append(wrap);
+  wrap.append(tray, errp, replyBar, bar, fileIn); M.append(wrap);
+  // Klavye açılınca sohbet görünür alana sığsın (sayfa zıplamasın)
+  const vv = window.visualViewport;
+  const fit = () => { if (!vv) return; wrap.style.height = vv.height + "px"; wrap.style.top = vv.offsetTop + "px"; if (stickBottom) list.scrollTop = list.scrollHeight; };
+  let stickBottom = true;
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit(); }
 
   let cid = null, allowed = false;
   const gmod = grp ? ["owner", "mod"].includes(grp.role) || isAdmin() : false;
@@ -1677,12 +1761,40 @@ async function renderChat(username, grp = null) {
   }
 
   const votes = new Map(); // message_id -> Map(user_id -> opt)
+  const reacts = new Map(); // message_id -> Map(user_id -> emoji)
+  const reactDraw = new Map(); // message_id -> yeniden çizme işlevi
+  const msgs = new Map(); // message_id -> mesaj
+  let replyTo = null;
+  const REACTS = ["👍", "❤️", "😂", "😮", "😢", "🙏", "🔥", "🤯", "👏", "🧪"];
   const polls = new Map(); // message_id -> yeniden çizme işlevi
   let lastDay = "";
   const fmtT = (d) => new Date(d).toLocaleTimeString(lang === "tr" ? "tr-TR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
   const fmtD = (d) => new Date(d).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
   const atBottom = () => list.scrollHeight - list.scrollTop - list.clientHeight < 120;
-  const toBottom = () => { list.scrollTop = list.scrollHeight; };
+  const toBottom = (smooth) => { list.scrollTo({ top: list.scrollHeight, behavior: smooth ? "smooth" : "auto" }); };
+  list.addEventListener("scroll", () => { stickBottom = atBottom(); }, { passive: true });
+  const preview = (m) => m.body ? m.body.slice(0, 90) : m.kind === "image" ? "📷 " + t("dm_photo") : m.kind === "video" ? "🎬 " + t("dm_video")
+    : m.kind === "gif" ? "GIF" : m.kind === "sticker" ? (STICKERS[(m.data || {}).id] || "") : m.kind === "poll" ? "📊 " + ((m.data || {}).q || "") : m.kind === "sim" ? "🧪 " + (t("sims")[(m.data || {}).sim] || "") : "";
+  async function nameOf(uid) { if (uid === me.id) return lang === "tr" ? "Sen" : "You"; if (!grp) return o.display_name; const pr = await person(uid); return pr ? pr.display_name : "…"; }
+  function setReply(m) {
+    replyTo = m; replyBar.replaceChildren();
+    if (!m) { replyBar.hidden = true; return; }
+    const q = el("div", "rq grow"); const nm = el("b", null, "…"); nameOf(m.sender).then((n) => (nm.textContent = n));
+    q.append(nm, el("div", "muted small", preview(m)));
+    const x = el("button", "ghost", "✕"); x.type = "button"; x.title = t("cancel"); x.onclick = () => setReply(null);
+    replyBar.append(el("span", "rbar"), q, x); replyBar.hidden = false; ta.focus();
+  }
+  function jumpTo(id) {
+    const n = list.querySelector(`[data-id="${id}"]`); if (!n) return toast(t("dm_orig_gone"));
+    n.scrollIntoView({ behavior: "smooth", block: "center" }); n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
+  }
+  async function toggleReact(m, em) {
+    const rm = reacts.get(m.id) || new Map(); const mine = rm.get(me.id);
+    const res = mine === em ? await sb.from("dm_reactions").delete().eq("message_id", m.id).eq("user_id", me.id)
+                            : await sb.from("dm_reactions").upsert({ message_id: m.id, user_id: me.id, emoji: em });
+    if (res.error) return toast(t("error"));
+    if (mine === em) rm.delete(me.id); else rm.set(me.id, em); reacts.set(m.id, rm); reactDraw.get(m.id)?.();
+  }
 
   function pollBox(m) {
     const box = el("div", "poll");
@@ -1755,13 +1867,38 @@ async function renderChat(username, grp = null) {
       person(m.sender).then((pr) => { if (!pr) return; sn.textContent = pr.display_name; sn.href = link({ u: pr.username });
         sn.onclick = (e) => { e.preventDefault(); go({ u: pr.username }); }; const bd = badge(pr.id); if (bd) sn.append(bd); });
     }
+    msgs.set(m.id, m);
+    if (m.reply_to && !(m.hidden && !mine)) {
+      const qd = el("button", "quote"); qd.type = "button"; const qn = el("b", null, "…"); const qt = el("span", null, "…");
+      qd.append(qn, qt); qd.onclick = () => jumpTo(m.reply_to); b.append(qd);
+      const fill = (om) => { if (!om) { qn.textContent = ""; qt.textContent = t("dm_orig_gone"); return; } qt.textContent = preview(om); nameOf(om.sender).then((n) => (qn.textContent = n)); };
+      if (msgs.has(m.reply_to)) fill(msgs.get(m.reply_to));
+      else sb.from("messages").select(MSEL).eq("id", m.reply_to).maybeSingle().then((r) => { if (r.data) msgs.set(r.data.id, r.data); fill(r.data); });
+    }
     if (m.hidden && !mine) b.append(el("div", "txt", t("dm_reported_note")));
     else b.append(content(m, mine));
-    b.append(el("span", "tm", fmtT(m.created_at) + (!grp && mine && m.read_at ? " ✓✓" : "")));
+    const rx = el("div", "rx"); b.append(rx);
+    const drawRx = () => {
+      rx.replaceChildren(); const rm = reacts.get(m.id); if (!rm || !rm.size) { rx.hidden = true; return; }
+      rx.hidden = false; const cnt = new Map(); for (const e of rm.values()) cnt.set(e, (cnt.get(e) || 0) + 1);
+      for (const [e, n] of cnt) { const c = el("button", "rxc" + (rm.get(me.id) === e ? " on" : ""), e + (n > 1 ? " " + n : "")); c.type = "button"; c.onclick = () => toggleReact(m, e); rx.append(c); }
+    };
+    reactDraw.set(m.id, drawRx); drawRx();
+    const tm = el("span", "tm", fmtT(m.created_at)); b.append(tm);
+    if (!grp && mine) { const st = el("span", "st" + (m.read_at ? " seen" : "")); st.title = m.read_at ? t("dm_seen") + " · " + fmtT(m.read_at) : t("dm_sent");
+      st.innerHTML = m.read_at ? '<svg viewBox="0 0 18 12"><path d="M1 6.5l3.5 3.5L11 3M7 9.5l.5.5L17 3"/></svg>' : '<svg viewBox="0 0 18 12"><path d="M3 6.5l3.5 3.5L14 3"/></svg>'; tm.append(st); }
+    // Telefonda mesajı sağa kaydırınca yanıtla
+    if (!m.hidden) {
+      let sx = 0, sy = 0, dx = 0, on = false;
+      b.addEventListener("touchstart", (e) => { const t0 = e.touches[0]; sx = t0.clientX; sy = t0.clientY; dx = 0; on = true; }, { passive: true });
+      b.addEventListener("touchmove", (e) => { if (!on) return; const t0 = e.touches[0]; dx = t0.clientX - sx; if (Math.abs(t0.clientY - sy) > 24) { on = false; b.style.transform = ""; return; } if (dx > 0) b.style.transform = `translateX(${Math.min(dx, 70)}px)`; }, { passive: true });
+      b.addEventListener("touchend", () => { if (on && dx > 56) setReply(m); on = false; b.style.transition = "transform .2s"; b.style.transform = ""; setTimeout(() => (b.style.transition = ""), 220); });
+    }
     if (!m.hidden || mine || gmod) {
       const x = el("button", "mx", "⋯"); x.type = "button"; x.title = mine || gmod ? t("dm_delete") : t("dm_report");
       x.onclick = () => {
         const opts = [];
+        if (!m.hidden && allowed) opts.push(["↩️", t("dm_reply"), () => setReply(m)]);
         if (m.body && !m.hidden) opts.push(["📋", t("dm_copy"), () => { navigator.clipboard?.writeText(m.body).then(() => toast(t("dm_copied")), () => {}); }]);
         if (mine || gmod) opts.push(["🗑️", t("dm_delete"), async () => {
           if (!await ask(t("dm_delete") + "?")) return;
@@ -1771,11 +1908,17 @@ async function renderChat(username, grp = null) {
           b.remove();
         }, "danger"]);
         if (!mine) opts.push(["🚩", t("dm_report"), () => openReport({ message_id: m.id }), "danger"]);
-        actionSheet(opts);
+        actionSheet(opts, !m.hidden && allowed ? { emojis: REACTS, mine: (reacts.get(m.id) || new Map()).get(me.id), pick: (e) => toggleReact(m, e) } : null);
       };
       b.append(x);
     }
     list.append(b);
+  }
+  function drawSeen() {
+    if (grp) return; list.querySelectorAll(".seenline").forEach((n) => n.remove());
+    const mineAll = [...list.querySelectorAll(".bub.me")]; const last = mineAll[mineAll.length - 1]; if (!last) return;
+    const m = msgs.get(+last.dataset.id); if (!m || !m.read_at) return;
+    last.after(el("div", "seenline", t("dm_seen") + " · " + fmtT(m.read_at)));
   }
   async function markRead() {
     if (!cid || grp) return;
@@ -1783,7 +1926,7 @@ async function renderChat(username, grp = null) {
     await sb.from("notifications").update({ read: true }).eq("kind", "message").eq("actor_id", o.id).eq("read", false);
     refreshUnread();
   }
-  const MSEL = "id,sender,body,kind,data,created_at,read_at,hidden";
+  const MSEL = "id,sender,body,kind,data,created_at,read_at,hidden,reply_to";
   if (cid) {
     const { data: msgs } = await sb.from("messages").select(MSEL).eq("conv_id", cid).order("id", { ascending: false }).limit(200);
     const arr = (msgs || []).reverse();
@@ -1792,14 +1935,21 @@ async function renderChat(username, grp = null) {
       const { data: vs } = await sb.from("dm_votes").select("message_id,user_id,opt").in("message_id", pids);
       for (const v of vs || []) { if (!votes.has(v.message_id)) votes.set(v.message_id, new Map()); votes.get(v.message_id).set(v.user_id, v.opt); }
     }
+    const ids = arr.map((m) => m.id);
+    if (ids.length) {
+      const { data: rs } = await sb.from("dm_reactions").select("message_id,user_id,emoji").in("message_id", ids);
+      for (const r of rs || []) { if (!reacts.has(r.message_id)) reacts.set(r.message_id, new Map()); reacts.get(r.message_id).set(r.user_id, r.emoji); }
+    }
+    list.classList.add("noanim");
     for (const m of arr) bubble(m);
-    toBottom(); setTimeout(toBottom, 400);
+    drawSeen();
+    toBottom(); setTimeout(() => { toBottom(); list.classList.remove("noanim"); }, 400);
     markRead();
   }
   chatHook = (m) => {
     if (!cid || m.conv_id !== cid) return false;
     if (list.querySelector(`[data-id="${m.id}"]`)) return true;
-    const stick = atBottom(); bubble(m); if (stick || m.sender === me.id) toBottom();
+    const stick = atBottom(); bubble(m); drawSeen(); if (stick || m.sender === me.id) toBottom(true);
     if (m.sender !== me.id) markRead();
     return true;
   };
@@ -1810,7 +1960,42 @@ async function renderChat(username, grp = null) {
     else vm.set(r.user_id, r.opt);
     votes.set(r.message_id, vm); polls.get(r.message_id)();
   }).subscribe();
-  chatCleanup = () => { sb.removeChannel(vch); };
+  const rch = sb.channel("tepki-" + Date.now()).on("postgres_changes", { event: "*", schema: "public", table: "dm_reactions" }, (ev) => {
+    const r = ev.new && ev.new.message_id ? ev.new : ev.old; if (!r || !reactDraw.has(r.message_id)) return;
+    const rm = reacts.get(r.message_id) || new Map();
+    if (ev.eventType === "DELETE") rm.delete(ev.old.user_id); else rm.set(r.user_id, r.emoji);
+    reacts.set(r.message_id, rm); reactDraw.get(r.message_id)();
+  });
+  if (!grp) rch.on("postgres_changes", { event: "UPDATE", schema: "public", table: "messages" }, (ev) => {
+    const m = msgs.get(ev.new.id); if (!m || m.read_at || !ev.new.read_at) return;
+    m.read_at = ev.new.read_at; const n = list.querySelector(`[data-id="${m.id}"] .st`);
+    if (n) { n.classList.add("seen"); n.innerHTML = '<svg viewBox="0 0 18 12"><path d="M1 6.5l3.5 3.5L11 3M7 9.5l.5.5L17 3"/></svg>'; }
+    drawSeen();
+  });
+  rch.subscribe();
+  let presTimer = null;
+  if (!grp) {
+    const showPres = async () => {
+      const { data: ls, error } = await sb.rpc("chat_presence", { target: o.id });
+      if (error || !ls) { presenceEl.textContent = "@" + o.username; presenceEl.classList.remove("on"); return; }
+      const ago = Date.now() - new Date(ls).getTime();
+      if (ago < 2.5 * 60000) { presenceEl.textContent = t("dm_online"); presenceEl.classList.add("on"); return; }
+      presenceEl.classList.remove("on");
+      const d = new Date(ls), today = new Date(); const y = new Date(Date.now() - 864e5);
+      const day = d.toDateString() === today.toDateString() ? t("dm_today") : d.toDateString() === y.toDateString() ? t("dm_yest") : fmtD(ls);
+      presenceEl.textContent = `${t("dm_seen_at")}: ${day} ${fmtT(ls)}`;
+    };
+    showPres(); presTimer = setInterval(showPres, 30000);
+  }
+  // Bildirimler kapalıysa sohbette küçük bir öneri
+  if (!grp && allowed && "Notification" in window && "PushManager" in window && Notification.permission === "default" && !localStorage.getItem("dm_push_gizle")) {
+    const pb = el("div", "pushtip"); const tx = el("span", "grow", t("dm_push_t"));
+    const on = el("button", "primary small", t("dm_push_b")); on.type = "button";
+    const x = el("button", "ghost small", "✕"); x.type = "button"; x.onclick = () => { localStorage.setItem("dm_push_gizle", "1"); pb.remove(); };
+    on.onclick = async () => { try { await enablePush(); toast(t("dm_push_ok")); } catch { toast(t("error")); } pb.remove(); };
+    pb.append(tx, on, x); list.prepend(pb);
+  }
+  chatCleanup = () => { sb.removeChannel(vch); sb.removeChannel(rch); clearInterval(presTimer); if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); } };
 
   async function ensureConv() {
     if (cid) return cid;
@@ -1822,9 +2007,12 @@ async function renderChat(username, grp = null) {
     errp.hidden = true; send.disabled = true;
     try {
       await ensureConv();
-      const { data: m, error } = await sb.from("messages").insert({ conv_id: cid, sender: me.id, body: body || "", kind, data: data || null }).select(MSEL).single();
+      const row = { conv_id: cid, sender: me.id, body: body || "", kind, data: data || null };
+      if (replyTo) row.reply_to = replyTo.id;
+      const { data: m, error } = await sb.from("messages").insert(row).select(MSEL).single();
       if (error) throw error;
-      if (!list.querySelector(`[data-id="${m.id}"]`)) { bubble(m); toBottom(); }
+      setReply(null);
+      if (!list.querySelector(`[data-id="${m.id}"]`)) { bubble(m); drawSeen(); toBottom(true); }
       return true;
     } catch (er) { errp.textContent = er && (er.code === "P0001" || er.local) ? er.message : t("error"); errp.hidden = false; return false; }
     finally { send.disabled = false; }
@@ -1868,9 +2056,10 @@ async function renderChat(username, grp = null) {
   function openTray(mode) {
     if (trayMode === mode) return closeTray();
     trayMode = mode; tray.hidden = false; tray.replaceChildren(); plus.classList.add("on");
+    tray.className = "tray " + (mode === "menu" ? "attach" : "side"); tray.style.bottom = bar.offsetHeight + (replyBar.hidden ? 0 : replyBar.offsetHeight) + 8 + "px";
     if (mode === "menu") {
       const opts = [
-        ["📷", t("dm_a_media"), () => { fileIn.accept = "image/*,video/mp4,video/webm,video/quicktime"; fileIn.multiple = true; fileIn.click(); }],
+        ["📷", t("dm_a_media"), () => { closeTray(); fileIn.accept = "image/*,video/mp4,video/webm,video/quicktime"; fileIn.multiple = true; pickVia(fileIn, { camera: true }); }],
         ["🎞️", "GIF", () => openTray("gif")],
         ["😺", t("dm_a_stk"), () => openTray("stk")],
         ["🧪", t("dm_a_sim"), () => openTray("sim")],
@@ -1897,7 +2086,7 @@ async function renderChat(username, grp = null) {
       const top = el("div", "row"); top.style.gap = "6px";
       const q = el("input", "grow"); q.type = "search"; q.placeholder = t("gif_ph"); q.maxLength = 60;
       const dev = el("button", "ghost small", "📁 " + t("gif_device")); dev.type = "button";
-      dev.onclick = () => { fileIn.accept = "image/gif"; fileIn.multiple = false; fileIn.click(); };
+      dev.onclick = () => { fileIn.accept = "image/gif"; fileIn.multiple = false; pickVia(fileIn, { camera: false }); };
       top.append(q, dev);
       const grid = el("div", "gifgrid"); const note = el("div", "muted small gifnote", "Powered by KLIPY");
       tray.append(top, grid, note);
@@ -1957,10 +2146,12 @@ async function renderChat(username, grp = null) {
   ta.addEventListener("paste", (e) => { const fs = [...(e.clipboardData?.files || [])]; if (fs.length) { e.preventDefault(); sendFiles(fs); } });
   bar.onsubmit = async (e) => {
     e.preventDefault(); const body = ta.value.trim(); if (!body) return;
-    if (await sendMsg("text", null, body)) { ta.value = ""; grow(); }
-    ta.focus();
+    ta.value = ""; grow();   // hemen temizle: klavye açık kalır, yazı kutusu titremez
+    if (!await sendMsg("text", null, body)) { ta.value = body; grow(); }
   };
-  if (allowed) ta.focus();
+  if (allowed && !matchMedia("(pointer:coarse)").matches) ta.focus();
+  // Ek paneli dışına dokununca kapansın
+  list.addEventListener("pointerdown", () => { if (trayMode) closeTray(); });
 }
 
 // =====================================================================
@@ -2452,6 +2643,7 @@ async function adminRequests(M) {
 
 async function route() {
   const q = new URLSearchParams(location.search);
+  { const M0 = $("#main"); M0.style.animation = "none"; void M0.offsetWidth; if (!q.get("mesaj") && !q.get("gsohbet")) M0.style.animation = ""; }   // sayfa geçişinde yumuşak belirme
   if (!configured) {
     const M = $("#main"); M.replaceChildren();
     const c = el("div", "card setup"); c.append(el("h3", null, t("setup_t")), el("p", "muted", t("setup_b"))); M.append(c);
