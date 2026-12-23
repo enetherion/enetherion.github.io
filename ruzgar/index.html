@@ -123,6 +123,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -135,7 +136,7 @@ const I18N = {
     copied: "Link copied!", copy_manual: "Copy this link:", unstable: "The flow blew up — it was too fast or too thin. Restarted.",
     measure: "Measurements", s_re: "Reynolds number", s_st: "Strouhal (vortex rhythm)", s_cd: "Drag coefficient", s_cl: "Lift coefficient",
     st_wait: "Waiting for the vortices to settle into a rhythm…",
-    st_th: "Experiments on real cylinders in open air give about {th} at this Reynolds number; the nearby tunnel walls push the value up a little (10–15%).",
+    st_th: "Experiments on real cylinders in open air give about {th} at this Reynolds number; the tunnel walls push the value (and the drag, by about 10%) up a little.",
     st_none: "No steady vortex rhythm (below Re ≈ 47 the wake is calm).",
     view: "Colour shows", v_curl: "Swirl", v_speed: "Speed", v_press: "Pressure", smoke: "Smoke lines",
     tools: "Tool (on the tunnel)", t_draw: "Draw obstacle", t_erase: "Erase",
@@ -154,7 +155,7 @@ const I18N = {
     copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:", unstable: "Akış kararsızlaştı (çok hızlı ya da çok akışkan). Baştan başlatıldı.",
     measure: "Ölçümler", s_re: "Reynolds sayısı", s_st: "Strouhal (girdap ritmi)", s_cd: "Sürüklenme katsayısı", s_cl: "Kaldırma katsayısı",
     st_wait: "Girdapların bir ritme oturması bekleniyor…",
-    st_th: "Açık havadaki gerçek silindir deneyleri bu Reynolds sayısında yaklaşık {th} verir; tünel duvarlarının yakınlığı değeri biraz (%10–15) yükseltir.",
+    st_th: "Açık havadaki gerçek silindir deneyleri bu Reynolds sayısında yaklaşık {th} verir; tünel duvarlarının yakınlığı bu değeri (ve sürükleme katsayısını yaklaşık %10) biraz yükseltir.",
     st_none: "Düzenli bir girdap ritmi yok (Re ≈ 47'nin altında iz sakin kalır).",
     view: "Renkler neyi gösteriyor", v_curl: "Dönme", v_speed: "Hız", v_press: "Basınç", smoke: "Duman çizgileri",
     tools: "Araç (tünelde)", t_draw: "Engel çiz", t_erase: "Sil",
@@ -171,7 +172,14 @@ const I18N = {
 // =====================================================================
 // 2) LATTICE BOLTZMANN (D2Q9)
 // =====================================================================
-const NX = 260, NY = 100, N = NX * NY;
+// Hesap mümkünse ekran kartında yapılır (çok daha hızlı, daha ince ızgara); değilse işlemcide.
+const gl = (() => {
+  if (new URLSearchParams(location.search).get("gpu") === "0") return null;
+  const c = document.createElement("canvas"), g = c.getContext("webgl2", { antialias: false, depth: false, powerPreference: "high-performance" });
+  return g && g.getExtension("EXT_color_buffer_float") ? g : null;
+})();
+const KT = gl ? 1.4 : 1;                 // ızgara inceliği: şekillerin ölçüleri de bununla çarpılır
+const NX = Math.round(340 * KT), NY = Math.round(140 * KT), N = NX * NY;
 // 9 yön: dur, →, ↓, ←, ↑, ↘, ↙, ↖, ↗   (y aşağı doğru artar)
 const CX = [0, 1, 0, -1, 0, 1, -1, -1, 1];
 const CY = [0, 0, 1, 0, -1, 1, 1, -1, -1];
@@ -179,6 +187,8 @@ const WT = [4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36];
 const OPP = [0, 3, 4, 1, 2, 7, 8, 5, 6];
 let f = new Float32Array(9 * N), f2 = new Float32Array(9 * N);
 const bar = new Uint8Array(N);
+const pay = new Float32Array(N);        // hücrenin ne kadarı engelin içinde (0–1): çizimde pürüzsüz kenar için
+const komsu = new Uint8Array(N);        // 1: yanında engel var, 2: üst/alt duvara bitişik
 const ux = new Float32Array(N), uy = new Float32Array(N), rho = new Float32Array(N);
 const NU_MIN = 0.004;
 
@@ -193,8 +203,10 @@ function eq(i, r, vx, vy) {
   }
 }
 function initFlow() {
+  isaretle();
   for (let i = 0; i < N; i++) { eq(i, 1, U0, 0); rho[i] = 1; ux[i] = bar[i] ? 0 : U0; uy[i] = 0; }
   kick();
+  if (GPU) { GPU.engel(); GPU.kur(); }
 }
 // Engelin arkasında tek seferlik küçük bir yan itiş: kusursuz simetrik akış girdap üretmeye
 // çok geç başlar; gerçek dünyadaki küçük düzensizliklerin yerini tutar. Kısa sürede sönümlenir.
@@ -203,63 +215,159 @@ function kick() {
   for (let y = Math.round(probe.y); y < Math.min(NY - 1, probe.y + L / 2); y++)
     for (let x = Math.max(1, Math.round(probe.x - 2 * L)); x < Math.min(NX - 1, probe.x); x++) {
       const i = y * NX + x;
-      if (!bar[i]) eq(i, 1, U0, 0.12 * U0);
+      if (!bar[i]) { eq(i, 1, U0, 0.12 * U0); uy[i] = 0.12 * U0; }
     }
 }
 
-// Çarpışma: her hücre yerel dengeye doğru gevşer (viskozite buradan gelir)
-function collide() {
-  const w = omega;
-  for (let i = 0; i < N; i++) {
-    if (bar[i]) continue;
-    const f0 = f[i], f1 = f[N + i], f2_ = f[2 * N + i], f3 = f[3 * N + i], f4 = f[4 * N + i],
-          f5 = f[5 * N + i], f6 = f[6 * N + i], f7 = f[7 * N + i], f8 = f[8 * N + i];
-    const r = f0 + f1 + f2_ + f3 + f4 + f5 + f6 + f7 + f8;
-    const vx = (f1 - f3 + f5 - f6 - f7 + f8) / r;
-    const vy = (f2_ - f4 + f5 + f6 - f7 - f8) / r;
-    rho[i] = r; ux[i] = vx; uy[i] = vy;
-    const u2 = 1.5 * (vx * vx + vy * vy);
-    const a = (4 / 9) * r, b = r / 9, c = r / 36;
-    f[i]         = f0  + w * (a * (1 - u2) - f0);
-    let cu = 3 * vx;            f[N + i]     = f1  + w * (b * (1 + cu + 0.5 * cu * cu - u2) - f1);
-    cu = 3 * vy;                f[2 * N + i] = f2_ + w * (b * (1 + cu + 0.5 * cu * cu - u2) - f2_);
-    cu = -3 * vx;               f[3 * N + i] = f3  + w * (b * (1 + cu + 0.5 * cu * cu - u2) - f3);
-    cu = -3 * vy;               f[4 * N + i] = f4  + w * (b * (1 + cu + 0.5 * cu * cu - u2) - f4);
-    cu = 3 * (vx + vy);         f[5 * N + i] = f5  + w * (c * (1 + cu + 0.5 * cu * cu - u2) - f5);
-    cu = 3 * (-vx + vy);        f[6 * N + i] = f6  + w * (c * (1 + cu + 0.5 * cu * cu - u2) - f6);
-    cu = 3 * (-vx - vy);        f[7 * N + i] = f7  + w * (c * (1 + cu + 0.5 * cu * cu - u2) - f7);
-    cu = 3 * (vx - vy);         f[8 * N + i] = f8  + w * (c * (1 + cu + 0.5 * cu * cu - u2) - f8);
+function isaretle() {
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+    const i = y * NX + x; let k = 0;
+    if (x > 0 && y > 0 && x < NX - 1 && y < NY - 1) for (let d = 1; d < 9; d++) k |= bar[i - OFF[d]];
+    komsu[i] = k;
   }
 }
-
-// Akış: parçacıklar komşu hücreye geçer; engele çarpanlar geri seker (momentum değişimi = kuvvet)
-// "Çekme" biçimi: her iç hücre, komşusundan kendine gelen parçacığı alır. Komşu engelse,
-// kendi gönderdiği parçacık geri sekmiş demektir.
 const OFF = CX.map((c, d) => CY[d] * NX + c);
-function stream() {
+
+// Bir zaman adımı, iki iş birlikte:
+// 1) Akış: her hücre, komşularından kendine doğru gelen parçacıkları alır. Komşu engelse kendi gönderdiği
+//    parçacık geri sekmiş demektir (momentum değişimi = engele etkiyen kuvvet).
+// 2) Çarpışma: parçacıklar yerel dengeye doğru gevşer (viskozite buradan gelir).
+const omegaEksi = () => 1 / (0.1875 / (1 / omega - 0.5) + 0.5);
+const G = new Float64Array(9);
+function adim() {
+  const w = omega, wm = omegaEksi(), A = f, B = f2, N2 = 2 * N, N3 = 3 * N, N4 = 4 * N, N5 = 5 * N, N6 = 6 * N, N7 = 7 * N, N8 = 8 * N;
   let fx = 0, fy = 0;
   for (let y = 1; y < NY - 1; y++) {
-    for (let x = 1; x < NX - 1; x++) {
-      const j = y * NX + x;
-      if (bar[j]) continue;
-      f2[j] = f[j];
-      for (let d = 1; d < 9; d++) {
-        const s = j - OFF[d];
-        if (bar[s]) { const v = f[OPP[d] * N + j]; f2[d * N + j] = v; fx -= 2 * CX[d] * v; fy -= 2 * CY[d] * v; }
-        else f2[d * N + j] = f[d * N + s];
+    let j = y * NX + 1;
+    for (let x = 1; x < NX - 1; x++, j++) {
+      if (bar[j] === 1) continue;
+      let f0 = A[j], f1, f2_, f3, f4, f5, f6, f7, f8;
+      if (komsu[j] === 0) {
+        f1 = A[N + j - 1]; f2_ = A[N2 + j - NX]; f3 = A[N3 + j + 1]; f4 = A[N4 + j + NX];
+        f5 = A[N5 + j - NX - 1]; f6 = A[N6 + j - NX + 1]; f7 = A[N7 + j + NX + 1]; f8 = A[N8 + j + NX - 1];
+      } else {
+        for (let d = 1; d < 9; d++) {
+          const s = j - OFF[d];
+          if (bar[s] === 1) { const v = A[OPP[d] * N + j]; G[d] = v; fx -= 2 * CX[d] * v; fy -= 2 * CY[d] * v; }
+          else G[d] = A[d * N + s];
+        }
+        f1 = G[1]; f2_ = G[2]; f3 = G[3]; f4 = G[4]; f5 = G[5]; f6 = G[6]; f7 = G[7]; f8 = G[8];
       }
+      const r = f0 + f1 + f2_ + f3 + f4 + f5 + f6 + f7 + f8, ir = 1 / r;
+      const vx = (f1 - f3 + f5 - f6 - f7 + f8) * ir, vy = (f2_ - f4 + f5 + f6 - f7 - f8) * ir;
+      rho[j] = r; ux[j] = vx; uy[j] = vy;
+      const xx = vx * vx, yy = vy * vy, k = 1 - 1.5 * (xx + yy), b = w * r / 9, c = b / 4, x3 = 3 * vx, y3 = 3 * vy;
+      const p = vx + vy, m = vx - vy;
+      // İki hızlı gevşeme (TRT): karşılıklı yönlerin toplamı viskoziteyi, farkı duvar konumunun doğruluğunu belirler
+      B[j] = (1 - w) * f0 + 4 * b * k;
+      let s, v;
+      s = w * (0.5 * (f1 + f3)) - b * (k + 4.5 * xx); v = wm * (0.5 * (f1 - f3) - r / 9 * x3); B[N + j] = f1 - s - v; B[N3 + j] = f3 - s + v;
+      s = w * (0.5 * (f2_ + f4)) - b * (k + 4.5 * yy); v = wm * (0.5 * (f2_ - f4) - r / 9 * y3); B[N2 + j] = f2_ - s - v; B[N4 + j] = f4 - s + v;
+      s = w * (0.5 * (f5 + f7)) - c * (k + 4.5 * p * p); v = wm * (0.5 * (f5 - f7) - r / 12 * p); B[N5 + j] = f5 - s - v; B[N7 + j] = f7 - s + v;
+      s = w * (0.5 * (f8 + f6)) - c * (k + 4.5 * m * m); v = wm * (0.5 * (f8 - f6) - r / 12 * m); B[N8 + j] = f8 - s - v; B[N6 + j] = f6 - s + v;
     }
   }
-  const t = f; f = f2; f2 = t;
-  Fx = fx; Fy = fy;
-  // Kenarlar: sol, üst ve alt kenarda sabit rüzgâr; sağ kenarda akış serbestçe çıkar
-  for (let x = 0; x < NX; x++) { eq(x, 1, U0, 0); eq((NY - 1) * NX + x, 1, U0, 0); }
-  for (let y = 1; y < NY - 1; y++) {
-    eq(y * NX, 1, U0, 0);
-    const a = y * NX + NX - 1, b = a - 1;
-    for (let d = 0; d < 9; d++) f[d * N + a] = f[d * N + b];
+  f = B; f2 = A; Fx = fx; Fy = fy;
+  // Kenarlar: solda sabit rüzgâr, sağda serbest çıkış; üst ve altta sürtünmesiz duvar (parçacık ayna gibi yansır).
+  // Araba deneyinde alt kenar rüzgârla aynı hızda kayan zemindir.
+  const ust = NX, alt = (NY - 2) * NX, a = (NY - 1) * NX;
+  for (let x = 0; x < NX; x++) {
+    f[N2 + x] = f[N4 + ust + x]; f[N5 + x] = f[N8 + ust + x]; f[N6 + x] = f[N7 + ust + x];
+    if (preset === "car") eq(a + x, 1, U0, 0);
+    else { f[N4 + a + x] = f[N2 + alt + x]; f[N8 + a + x] = f[N5 + alt + x]; f[N7 + a + x] = f[N6 + alt + x]; }
+    ux[x] = ux[ust + x]; uy[x] = 0; rho[x] = rho[ust + x]; ux[a + x] = ux[alt + x]; uy[a + x] = 0; rho[a + x] = rho[alt + x];
+  }
+  for (let y = 0; y < NY; y++) {
+    const l = y * NX, s = l + NX - 1;
+    eq(l, 1, U0, 0); rho[l] = rho[l + 1];
+    for (let d = 0; d < 9; d++) f[d * N + s] = f[d * N + s - 1];
+    rho[s] = rho[s - 1]; ux[s] = ux[s - 1]; uy[s] = uy[s - 1];
   }
 }
+
+// ---- Aynı adımın ekran kartı sürümü. 9 parçacık yönü üç dokuda durur: (f0..f3) (f4..f7) (f8, yoğunluk, hız x, hız y).
+const GPU = gl && (() => {
+  const VS = `#version 300 es
+void main(){ gl_Position=vec4(vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.,0.,1.); }`;
+  const BAS = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D;
+layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2; layout(location=3) out vec4 o3; uniform float uU;
+const ivec2 S=ivec2(${NX},${NY}); const ivec2 C[9]=ivec2[9](ivec2(0,0),ivec2(1,0),ivec2(0,1),ivec2(-1,0),ivec2(0,-1),ivec2(1,1),ivec2(-1,1),ivec2(-1,-1),ivec2(1,-1)); const int O[9]=int[9](0,3,4,1,2,7,8,5,6);
+float W(int d){ return d==0?4./9.:d<5?1./9.:1./36.; }
+void den(float r, vec2 v, out float f[9]){ float k=1.-1.5*dot(v,v); for(int d=0;d<9;d++){ float c=3.*dot(vec2(C[d]),v); f[d]=W(d)*r*(k+c+.5*c*c); } }
+void yaz(float f[9], float r, vec2 v){ o0=vec4(f[0],f[1],f[2],f[3]); o1=vec4(f[4],f[5],f[6],f[7]); o2=vec4(f[8],r,v); }
+`;
+  const ILK = BAS + `uniform sampler2D tM; void main(){ vec4 m=texelFetch(tM,ivec2(gl_FragCoord.xy),0); float f[9]; den(m.x,m.yz,f); yaz(f,m.x,m.yz); o3=vec4(0.); }`;
+  const ADIM = BAS + `uniform sampler2D t0,t1,t2,tB; uniform float uW,uWm; uniform int uZemin;
+float oku(ivec2 p,int d){ return d<4?texelFetch(t0,p,0)[d]:d<8?texelFetch(t1,p,0)[d-4]:texelFetch(t2,p,0).x; }
+void main(){ ivec2 q=ivec2(gl_FragCoord.xy), p=q; float f[9]; o3=vec4(0.);
+ if(q.x==0||(q.y==S.y-1&&uZemin==1)){ den(1.,vec2(uU,0.),f); yaz(f,texelFetch(t2,ivec2(max(1,q.x),clamp(q.y,1,S.y-2)),0).y,vec2(uU,0.)); return; }
+ p=clamp(p,ivec2(1),S-2); if(texelFetch(tB,p,0).r>.5){ den(1.,vec2(0.),f); yaz(f,1.,vec2(0.)); return; }
+ vec2 F=vec2(0.); f[0]=oku(p,0); for(int d=1;d<9;d++){ ivec2 s=p-C[d]; if(texelFetch(tB,s,0).r>.5){ f[d]=oku(p,O[d]); F-=2.*vec2(C[d])*f[d]; } else f[d]=oku(s,d); }
+ float r=0.; vec2 v=vec2(0.); for(int d=0;d<9;d++){ r+=f[d]; v+=vec2(C[d])*f[d]; } v/=r; float e[9]; den(r,v,e); float g[9]; g[0]=f[0]-uW*(f[0]-e[0]);
+ for(int d=1;d<9;d++){ int b=O[d]; g[d]=f[d]-uW*.5*(f[d]+f[b]-e[d]-e[b])-uWm*.5*(f[d]-f[b]-e[d]+e[b]); }
+ if(q.y==0){ g[2]=g[4]; g[5]=g[8]; g[6]=g[7]; } else if(q.y==S.y-1){ g[4]=g[2]; g[8]=g[5]; g[7]=g[6]; }
+ yaz(g,r,v); if(q==p) o3=vec4(F,0.,0.); }`;
+  const prog = (fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); return p; };
+  const pI = prog(ILK), pA = prog(ADIM), yer = (p, n) => gl.getUniformLocation(p, n);
+  const dok = (ic, bicim, tur, veri) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, ic, NX, NY, 0, bicim, tur, veri); return t; };
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  const tak = [0, 1].map(() => { const t = [0, 1, 2, 3].map(() => dok(gl.RGBA32F, gl.RGBA, gl.FLOAT, null)), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); t.forEach((x, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, x, 0)); gl.drawBuffers([0, 1, 2, 3].map((i) => gl.COLOR_ATTACHMENT0 + i)); return { t, fb }; });
+  const tB = dok(gl.R8, gl.RED, gl.UNSIGNED_BYTE, null), tM = dok(gl.RGBA32F, gl.RGBA, gl.FLOAT, null), M = new Float32Array(4 * N), B8 = new Uint8Array(N);
+  let a = 0, kutu = null, FB = null, cit = null, istN = 0, istK = false;
+  const pbo = [gl.createBuffer(), gl.createBuffer()];
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo[0]); gl.bufferData(gl.PIXEL_PACK_BUFFER, 16 * N, gl.STREAM_READ);
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo[1]); gl.bufferData(gl.PIXEL_PACK_BUFFER, 16 * N, gl.STREAM_READ);
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+  const dagit = () => { for (let i = 0, j = 0; i < N; i++, j += 4) { rho[i] = M[j + 1]; ux[i] = M[j + 2]; uy[i] = M[j + 3]; } };
+  const topla = () => { Fx = Fy = 0; for (let j = 0; j < FB.length; j += 4) { Fx += FB[j]; Fy += FB[j + 1]; } };
+  gl.viewport(0, 0, NX, NY);
+  const bagla = (p, ad, i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(yer(p, ad), i); };
+  return {
+    engel() {   // engel haritasını yolla, kuvvetin okunacağı kutuyu bul
+      let x0 = NX, x1 = 0, y0 = NY, y1 = 0;
+      for (let i = 0; i < N; i++) { B8[i] = bar[i] ? 255 : 0; if (bar[i]) { const x = i % NX, y = (i / NX) | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+      kutu = x1 ? [Math.max(0, x0 - 1), Math.max(0, y0 - 1), Math.min(NX, x1 + 2), Math.min(NY, y1 + 2)] : null;
+      if (kutu) FB = new Float32Array(4 * (kutu[2] - kutu[0]) * (kutu[3] - kutu[1]));
+      gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, tB); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, NX, NY, gl.RED, gl.UNSIGNED_BYTE, B8);
+    },
+    // Beklemesiz okuma: sonuç hazır olana dek çizim sürer (ekran takılmaz)
+    get mesgul() { return !!cit; },
+    iste(n) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, tak[a].fb); istN = n; istK = !!kutu;
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo[0]); gl.readBuffer(gl.COLOR_ATTACHMENT2); gl.readPixels(0, 0, NX, NY, gl.RGBA, gl.FLOAT, 0);
+      if (kutu) { gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo[1]); gl.readBuffer(gl.COLOR_ATTACHMENT3); gl.readPixels(kutu[0], kutu[1], kutu[2] - kutu[0], kutu[3] - kutu[1], gl.RGBA, gl.FLOAT, 0); }
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+      cit = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
+    },
+    al() {      // hazırsa oku ve kaç adımın sonucu olduğunu söyle
+      const s = gl.clientWaitSync(cit, 0, 0);
+      if (s === gl.TIMEOUT_EXPIRED) return 0;
+      gl.deleteSync(cit); cit = null;
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo[0]); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, M); dagit();
+      if (istK && kutu) { gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo[1]); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, FB); topla(); } else Fx = Fy = 0;
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+      return istN;
+    },
+    kur() {     // yoğunluk ve hız dizilerinden denge dağılımı
+      if (cit) { gl.deleteSync(cit); cit = null; }
+      for (let i = 0; i < N; i++) { M[4 * i] = rho[i]; M[4 * i + 1] = ux[i]; M[4 * i + 2] = uy[i]; }
+      gl.useProgram(pI); bagla(pI, "tM", 4, tM); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, NX, NY, gl.RGBA, gl.FLOAT, M);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, tak[a].fb); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+    adimla(n) {
+      gl.useProgram(pA); gl.uniform1f(yer(pA, "uU"), U0); gl.uniform1f(yer(pA, "uW"), omega); gl.uniform1f(yer(pA, "uWm"), omegaEksi()); gl.uniform1i(yer(pA, "uZemin"), preset === "car" ? 1 : 0);
+      bagla(pA, "tB", 5, tB);
+      for (let k = 0; k < n; k++) { const b = 1 - a; for (let i = 0; i < 3; i++) bagla(pA, "t" + i, i, tak[a].t[i]); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, tak[b].fb); gl.drawArrays(gl.TRIANGLES, 0, 3); a = b; }
+    },
+    oku(hepsi) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, tak[a].fb);
+      if (hepsi) { gl.readBuffer(gl.COLOR_ATTACHMENT2); gl.readPixels(0, 0, NX, NY, gl.RGBA, gl.FLOAT, M); dagit(); }
+      Fx = Fy = 0;
+      if (kutu) { gl.readBuffer(gl.COLOR_ATTACHMENT3); gl.readPixels(kutu[0], kutu[1], kutu[2] - kutu[0], kutu[3] - kutu[1], gl.RGBA, gl.FLOAT, FB); topla(); }
+    },
+  };
+})();
 
 // =====================================================================
 // 3) ENGELLER ve DENEYLER
@@ -273,7 +381,7 @@ const CONTROLS = [
   { key: "Re",  min: 10,   max: 300,  step: 5,     value: 100,  dec: 0, for: "all" },
   { key: "U",   min: 0.04, max: 0.13, step: 0.005, value: 0.1,  dec: 3, for: "all" },
   { key: "aoa", min: -10,  max: 30,   step: 1,     value: 8,    dec: 0, for: ["wing"] },
-  { key: "spf", min: 2,    max: 30,   step: 1,     value: 8,    dec: 0, for: "all" },
+  { key: "spf", min: 2,    max: 40,   step: 1,     value: gl ? 14 : 8, dec: 0, for: "all" },
 ];
 const inputs = {};
 const P = () => Object.fromEntries(CONTROLS.map((c) => [c.key, parseFloat(inputs[c.key].value)]));
@@ -282,58 +390,76 @@ let preset = "cyl";
 let Lchar = 14;                       // karakteristik uzunluk (Re için)
 let probe = { x: 0, y: 0 };           // girdap ritmini ölçen nokta
 
+// Şekli doldur: her hücrede 8×8 alt noktanın kaçı içeride? Yarıdan çoksa hücre engeldir.
+function doldur(ic, x0, y0, x1, y1) {
+  for (let y = Math.max(0, Math.floor(y0)); y <= Math.min(NY - 1, y1); y++) for (let x = Math.max(0, Math.floor(x0)); x <= Math.min(NX - 1, x1); x++) {
+    let k = 0; for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) if (ic(x + (a + 0.5) / 8, y + (b + 0.5) / 8)) k++;
+    const i = y * NX + x; pay[i] = Math.max(pay[i], k / 64); if (k >= 32) bar[i] = 1;
+  }
+}
+const daire = (cx, cy, R) => doldur((x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= R * R, cx - R - 1, cy - R - 1, cx + R + 1, cy + R + 1);
 function polyFill(pts) {
-  // Çokgenin içindeki hücreleri engel yap
-  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
-    const px = x + 0.5, py = y + 0.5;
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  doldur((px, py) => {
     let inside = false;
     for (let a = 0, b = pts.length - 1; a < pts.length; b = a++) {
       const [xa, ya] = pts[a], [xb, yb] = pts[b];
       if ((ya > py) !== (yb > py) && px < ((xb - xa) * (py - ya)) / (yb - ya) + xa) inside = !inside;
     }
-    if (inside) bar[y * NX + x] = 1;
+    return inside;
+  }, Math.min(...xs) - 1, Math.min(...ys) - 1, Math.max(...xs) + 1, Math.max(...ys) + 1);
+}
+// Elle çizilen engelde hücre haritasını yumuşatarak düzgün bir kenar elde et
+function payElle() {
+  for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) {
+    const i = y * NX + x; let s = 0;
+    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) s += bar[i + b * NX + a] * (2 - Math.abs(a)) * (2 - Math.abs(b));
+    pay[i] = s / 16;
   }
 }
 function buildBarriers() {
   const p = P();
   if (preset === "custom") return;
-  bar.fill(0);
+  bar.fill(0); pay.fill(0);
   const cy = NY / 2;          // tam ortada (simetri bozan şey başlangıçtaki küçük itiş: kick())
   if (preset === "cyl") {
-    const D = 14, cx = 55; Lchar = D;
-    for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= (D / 2) ** 2) bar[y * NX + x] = 1;
+    const D = 14 * KT, cx = Math.round(110 * KT); Lchar = D;
+    daire(cx, cy, D / 2);
     probe = { x: cx + 3 * D, y: Math.round(cy) };
   } else if (preset === "wing") {
     // NACA 0012 kanat profili, açıyla döndürülmüş
     // Ekranda y aşağı doğru: pozitif açı burnu yukarı kaldırır
-    const C = 60, th = 0.12, a = (p.aoa * Math.PI) / 180, x0 = 50, y0 = cy, pts = [];
+    const C = 80 * KT, th = 0.12, a = (p.aoa * Math.PI) / 180, x0 = 75 * KT, y0 = cy, pts = [];
     const yt = (s) => 5 * th * C * (0.2969 * Math.sqrt(s) - 0.126 * s - 0.3516 * s * s + 0.2843 * s ** 3 - 0.1036 * s ** 4);
     for (let k = 0; k <= 40; k++) { const s = (1 - Math.cos((Math.PI * k) / 40)) / 2; pts.push([s * C, -yt(s)]); }
     for (let k = 40; k >= 0; k--) { const s = (1 - Math.cos((Math.PI * k) / 40)) / 2; pts.push([s * C, yt(s)]); }
     const qc = C * 0.25;
     polyFill(pts.map(([x, y]) => { const X = x - qc; return [x0 + qc + X * Math.cos(a) - y * Math.sin(a), y0 + X * Math.sin(a) + y * Math.cos(a)]; }));
     Lchar = C;
-    probe = { x: x0 + C + 40, y: Math.round(y0) };
+    probe = { x: x0 + C + 40 * KT, y: Math.round(y0) };
   } else if (preset === "plate") {
-    const h = 22, cx = 55; Lchar = h;
-    for (let y = Math.round(cy - h / 2); y < Math.round(cy + h / 2); y++) for (let x = cx - 1; x <= cx + 1; x++) bar[y * NX + x] = 1;
+    const h = 20 * KT, cx = Math.round(90 * KT); Lchar = h;
+    doldur((x, y) => Math.abs(x - cx) < 1.5 * KT && Math.abs(y - cy) < h / 2, cx - 5, cy - h, cx + 5, cy + h);
     probe = { x: cx + 3 * h, y: Math.round(cy) };
   } else if (preset === "car") {
     // Yandan görünüş: gövde + kabin + tekerlekler (zemin hareketli, gerçek rüzgâr tünelindeki gibi)
-    const g = NY - 12, x0 = 40;   // yerden yükseklik: altından da hava geçsin
-    polyFill([[x0, g - 6], [x0 + 4, g - 16], [x0 + 26, g - 18], [x0 + 38, g - 30], [x0 + 62, g - 30], [x0 + 76, g - 18], [x0 + 92, g - 16], [x0 + 94, g - 6]].map(([x, y]) => [x, y]));
-    for (const wx of [x0 + 18, x0 + 76]) for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) if ((x + 0.5 - wx) ** 2 + (y + 0.5 - (g - 4)) ** 2 <= 36) bar[y * NX + x] = 1;
-    Lchar = 30;
-    probe = { x: x0 + 130, y: g - 25 };
+    const g = NY - 6 * KT, x0 = 70 * KT, k = 1.25 * KT, yuvar = [];   // yerden yükseklik: altından da hava geçsin
+    // Gövde hattı: köşeleri yuvarlatılmış eğri (Chaikin yöntemiyle iki kez kesilir)
+    let P0 = [[0, 5], [1, 11], [6, 15], [26, 18], [38, 29], [46, 30.5], [60, 30], [74, 21], [88, 19], [94, 15], [95, 6], [90, 4], [5, 4]];
+    for (let t2 = 0; t2 < 3; t2++) P0 = P0.flatMap((p, i) => { const q = P0[(i + 1) % P0.length]; return [[0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1]], [0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1]]]; });
+    polyFill(P0.map(([x, y]) => [x0 + x * k, g - y * k]));
+    for (const wx of [18, 76]) daire(x0 + wx * k, g - 5.6 * k, 5.6 * k);
+    Lchar = 32 * KT;
+    probe = { x: x0 + 170 * KT, y: g - 25 * KT };
   } else {
-    Lchar = 14; probe = { x: 150, y: NY / 2 };
+    Lchar = 14 * KT; probe = { x: 200 * KT, y: NY / 2 };
   }
 }
 // Kullanıcının çizdiği engel için ölçek ve ölçüm noktası
 function measureCustom() {
   let y0 = NY, y1 = -1, x0 = NX, x1 = -1;
   for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) if (bar[y * NX + x]) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
-  if (y1 < 0) { Lchar = 14; probe = { x: 150, y: NY / 2 }; return; }
+  if (y1 < 0) { Lchar = 14 * KT; probe = { x: 200 * KT, y: NY / 2 }; return; }
   Lchar = Math.max(4, y1 - y0 + 1);
   probe = { x: Math.min(NX - 5, x1 + 2 * Lchar), y: Math.round((y0 + y1) / 2) };
 }
@@ -348,7 +474,7 @@ function effRe() { return (U0 * Lchar) / nu; }
 // =====================================================================
 // 4) ÖLÇÜM: Strouhal sayısı (girdap kopma frekansı) ve kuvvet katsayıları
 // =====================================================================
-const HIST = 12000;
+const HIST = 16000;
 let series = new Float32Array(HIST), sN = 0, steps = 0;
 let cdAvg = 0, clAvg = 0, stMeasured = null;
 const chartCl = [], chartCd = [];
@@ -359,7 +485,7 @@ function recordProbe() {
 }
 function computeSt() {
   // Isınma süresi bitmeli; son penceredeki yukarı yönlü sıfır geçişlerinden periyot
-  const warm = Math.max(3000, (4 * NX) / U0);
+  const warm = Math.max(3000, (3 * NX) / U0);
   if (steps < warm) return null;
   const n = Math.min(sN, HIST, Math.round(steps - warm));
   if (n < 800) return null;
@@ -403,77 +529,76 @@ function tunnelRect() {
   return { x: (W - ww) / 2, y: pad, w: ww, h, chartY: pad + h + 34, chartH: Math.min(chartH, H - (pad + h + 34) - pad) };
 }
 
-// Renk paletleri (önceden hesaplanmış)
-function lerpC(a, b, s) { return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s]; }
-function makeDiverging(neg, mid, pos) {
-  const pal = new Uint8Array(512 * 3);
-  for (let k = 0; k < 512; k++) { const s = k / 511 * 2 - 1; const c = s < 0 ? lerpC(mid, neg, Math.pow(-s, 0.8)) : lerpC(mid, pos, Math.pow(s, 0.8)); pal.set(c.map(Math.round), k * 3); }
-  return pal;
+// Alan ekran kartında çizilir: hücre değerleri pürüzsüz eğrilerle birleştirilir, engel kenarı keskin bir çizgidir
+const TUNEL = Cizim.golge(`uniform sampler2D tS,tP; uniform vec2 uG; uniform int uGor;
+vec3 cift(float s, vec3 a, vec3 m, vec3 b){ float k=pow(abs(s),.75); vec3 c=mix(m,s<0.?a:b,k); return c+vec3(.12)*smoothstep(.6,1.,abs(s)); }
+void main(){ vec2 g=P/uBoy*uG; float s=bik(tS,g).x, px=length(uG/uBoy)*uPx; vec3 c;
+ if(uGor==0) c=cift(clamp(s,-1.,1.),vec3(.20,.52,.95),vec3(.026,.032,.045),vec3(.96,.38,.24));
+ else if(uGor==1){ s=clamp(s,0.,1.); c=s<.25?mix(vec3(.02,.03,.07),vec3(.10,.17,.40),s*4.):s<.5?mix(vec3(.10,.17,.40),vec3(.20,.47,.62),s*4.-1.):s<.75?mix(vec3(.20,.47,.62),vec3(.93,.72,.38),s*4.-2.):mix(vec3(.93,.72,.38),vec3(1.,.97,.90),s*4.-3.); }
+ else c=cift(clamp(s,-1.,1.),vec3(.45,.38,.95),vec3(.026,.032,.045),vec3(.98,.62,.24));
+ vec3 w=bik(tP,g); float gol=bil(tP,g-vec2(1.6,2.2)); c*=1.-.5*gol;
+ float aa=max(length(w.yz)*px*.75,.015), m=smoothstep(.5-aa,.5+aa,w.x);
+ if(m>0.){ vec3 n=normalize(vec3(-w.yz*2.2,1.)), L=normalize(vec3(-.5,-.75,.55)); float d=max(0.,dot(n,L)), sp=pow(max(0.,dot(n,normalize(L+vec3(0,0,1)))),30.); float f=.96+.07*gur(vec3(P.x*.05,P.y*1.6,2.)); c=mix(c,(vec3(.46,.475,.50)*(.35+.95*d)+sp*.35)*f,m); }
+ c+=(hash1(vec3(P,1.))-.5)/255.; renk=vec4(c,1.); }`);
+const alan = new Float32Array(N), DS = { data: alan, w: NX, h: NY }, DP = { data: pay, w: NX, h: NY };
+function render(r) {
+  const sCurl = 1 / (0.35 * U0 / 6 + 1e-9) * 0.5, sSpeed = 1 / (1.6 * U0), sP = 1 / (U0 * U0 * 1.4) / 3;
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+    const i = y * NX + x;
+    if (view === "curl") {
+      const xl = x > 0 ? i - 1 : i, xr = x < NX - 1 ? i + 1 : i, yu = y > 0 ? i - NX : i, yd = y < NY - 1 ? i + NX : i;
+      alan[i] = -((uy[xr] - uy[xl]) - (ux[yd] - ux[yu])) * sCurl;   // ekranda saat yönünün tersi pozitif olacak şekilde
+    } else alan[i] = view === "speed" ? Math.hypot(ux[i], uy[i]) * sSpeed : bar[i] ? 0 : (rho[i] - 1) * sP;
+  }
+  if (TUNEL.ciz(ctx, r.x, r.y, r.w, r.h, { uG: [NX, NY], uGor: VIEWS.indexOf(view) }, { tS: DS, tP: DP })) return;
+  const data = img.data;   // ekran kartı yoksa sade yedek
+  for (let i = 0; i < N; i++) { const o = i * 4, s = alan[i], k = Math.min(1, Math.abs(s)); data[o] = bar[i] ? 150 : s > 0 ? 250 * k : 50 * k; data[o + 1] = bar[i] ? 152 : 110 * k; data[o + 2] = bar[i] ? 156 : s > 0 ? 60 * k : 240 * k; data[o + 3] = 255; }
+  octx.putImageData(img, 0, 0); ctx.drawImage(off, r.x, r.y, r.w, r.h);
 }
-function makeSeq(stops) {
-  const pal = new Uint8Array(512 * 3);
-  for (let k = 0; k < 512; k++) { const s = (k / 511) * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(s)); pal.set(lerpC(stops[i], stops[i + 1], s - i).map(Math.round), k * 3); }
-  return pal;
-}
-const PAL = {
-  curl: makeDiverging([60, 140, 255], [8, 11, 20], [255, 90, 70]),
-  speed: makeSeq([[8, 11, 30], [30, 70, 160], [40, 180, 200], [250, 220, 90], [255, 255, 240]]),
-  press: makeDiverging([120, 90, 255], [8, 11, 20], [255, 170, 60]),
-};
 
-function render() {
-  const data = img.data, pal = PAL[view];
-  const sCurl = 1 / (0.35 * U0 / 6 + 1e-9) * 0.5, sSpeed = 1 / (1.6 * U0), sP = 1 / (U0 * U0 * 1.4);
-  for (let y = 0; y < NY; y++) {
-    for (let x = 0; x < NX; x++) {
-      const i = y * NX + x, o = i * 4;
-      if (bar[i]) {
-        // engel: fırçalanmış alüminyum, sol üstten ışık (kenara göre kabartma)
-        const lit = (x > 0 && !bar[i - 1]) || (y > 0 && !bar[i - NX]), dark = (x < NX - 1 && !bar[i + 1]) || (y < NY - 1 && !bar[i + NX]);
-        const k = (lit ? 1.18 : dark ? 0.55 : 0.9) * (0.96 + 0.08 * ((x * 7 + y * 13) % 5) / 5);
-        data[o] = Math.min(255, 168 * k); data[o + 1] = Math.min(255, 172 * k); data[o + 2] = Math.min(255, 178 * k); data[o + 3] = 255; continue;
-      }
-      let s;
-      if (view === "curl") {
-        const xl = x > 0 ? i - 1 : i, xr = x < NX - 1 ? i + 1 : i, yu = y > 0 ? i - NX : i, yd = y < NY - 1 ? i + NX : i;
-        const c = (uy[xr] - uy[xl]) - (ux[yd] - ux[yu]);   // ekranda saat yönünün tersi pozitif olacak şekilde
-        s = Math.max(-1, Math.min(1, -c * sCurl));
-        s = (s + 1) / 2;
-      } else if (view === "speed") {
-        s = Math.min(1, Math.hypot(ux[i], uy[i]) * sSpeed);
-      } else {
-        s = Math.max(-1, Math.min(1, ((rho[i] - 1) / 3) * sP));
-        s = (s + 1) / 2;
-      }
-      const k = Math.round(s * 511) * 3;
-      data[o] = pal[k]; data[o + 1] = pal[k + 1]; data[o + 2] = pal[k + 2]; data[o + 3] = 255;
+// Duman: soldaki deliklerden aralıksız bırakılan izleyiciler. Aynı delikten çıkanlar bir ip gibi birleştirilip çizilir
+// (gerçek rüzgâr tünelindeki duman telleri de böyledir).
+let ipler = [], smokeTick = 0;
+function dumanSil() { ipler = []; }
+function hizAt(x, y) {
+  const ix = Math.min(NX - 2, Math.max(0, Math.floor(x - 0.5))), iy = Math.min(NY - 2, Math.max(0, Math.floor(y - 0.5)));
+  const fx = x - 0.5 - ix, fy = y - 0.5 - iy, i = iy * NX + ix;
+  return [(ux[i] * (1 - fx) + ux[i + 1] * fx) * (1 - fy) + (ux[i + NX] * (1 - fx) + ux[i + NX + 1] * fx) * fy, (uy[i] * (1 - fx) + uy[i + 1] * fx) * (1 - fy) + (uy[i + NX] * (1 - fx) + uy[i + NX + 1] * fx) * fy];
+}
+function advectSmoke(nsteps) {
+  if (!smoke) { dumanSil(); return; }
+  if (!ipler.length) for (let y = 5; y < NY - 3; y += NY / 22) ipler.push({ y, p: [] });
+  smokeTick += nsteps * U0;
+  const yeni = Math.floor(smokeTick); smokeTick -= yeni;   // uzun karelerde birden çok izleyici: ip kopmasın
+  for (const ip of ipler) {
+    for (const q of ip.p) {
+      if (q[2]) continue;
+      const [a, b] = hizAt(q[0], q[1]), [c, d] = hizAt(q[0] + a * nsteps / 2, q[1] + b * nsteps / 2);
+      q[0] += c * nsteps; q[1] += d * nsteps;
+      if (q[0] > NX || q[1] < 0 || q[1] > NY || pay[Math.floor(q[1]) * NX + Math.floor(q[0])] > 0.5) q[2] = 1;
+    }
+    for (let k = yeni - 1; k >= 0; k--) ip.p.push([0.5 + k + smokeTick, ip.y, 0]);
+    while (ip.p.length && ip.p[0][2]) ip.p.shift();
+    if (ip.p.length > 900) ip.p.shift();
+  }
+}
+function drawSmoke(r) {
+  const s = r.w / NX;
+  ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  ctx.lineJoin = ctx.lineCap = "round";
+  ctx.beginPath();
+  for (const ip of ipler) {
+    let onceki = null;
+    for (const q of ip.p) {
+      if (q[2]) { onceki = null; continue; }
+      const X = r.x + q[0] * s, Y = r.y + q[1] * s;
+      onceki && Math.hypot(q[0] - onceki[0], q[1] - onceki[1]) < 7 ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+      onceki = q;
     }
   }
-  octx.putImageData(img, 0, 0);
-}
-
-// Duman: soldan sıralar halinde bırakılan izleyiciler
-const MAXP = 2600;
-const px = new Float32Array(MAXP), py = new Float32Array(MAXP);
-let np = 0, smokeTick = 0;
-function advectSmoke(nsteps) {
-  if (!smoke) { np = 0; return; }
-  // Yeni duman: her 6 hücrede bir sıra
-  smokeTick += nsteps * U0;
-  while (smokeTick > 1.2) {
-    smokeTick -= 1.2;
-    for (let y = 4; y < NY - 4; y += 6) if (np < MAXP) { px[np] = 1.5; py[np] = y + 0.5; np++; }
-  }
-  for (let k = 0; k < np; k++) {
-    const x = px[k], y = py[k];
-    const ix = Math.min(NX - 2, Math.max(0, Math.floor(x - 0.5))), iy = Math.min(NY - 2, Math.max(0, Math.floor(y - 0.5)));
-    const fx = x - 0.5 - ix, fy = y - 0.5 - iy, i = iy * NX + ix;
-    const vx = (ux[i] * (1 - fx) + ux[i + 1] * fx) * (1 - fy) + (ux[i + NX] * (1 - fx) + ux[i + NX + 1] * fx) * fy;
-    const vy = (uy[i] * (1 - fx) + uy[i + 1] * fx) * (1 - fy) + (uy[i + NX] * (1 - fx) + uy[i + NX + 1] * fx) * fy;
-    px[k] = x + vx * nsteps; py[k] = y + vy * nsteps;
-    const j = Math.floor(py[k]) * NX + Math.floor(px[k]);
-    if (px[k] >= NX - 1 || px[k] < 0 || py[k] < 0 || py[k] >= NY || bar[j]) { np--; px[k] = px[np]; py[k] = py[np]; k--; }
-  }
+  ctx.strokeStyle = "rgba(235,238,242,.16)"; ctx.lineWidth = Math.max(2.6, s * 1.1); ctx.stroke();
+  ctx.strokeStyle = "rgba(241,242,244,.62)"; ctx.lineWidth = 1.05; ctx.stroke();
+  ctx.restore();
 }
 
 function drawChart(r) {
@@ -494,7 +619,7 @@ function drawChart(r) {
   ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.beginPath(); ctx.moveTo(x0, Y(0)); ctx.lineTo(x0 + w, Y(0)); ctx.stroke();
   ctx.textAlign = "right"; ctx.fillText(m.toFixed(1), x0 + w - 4, y0 + 14); ctx.fillText("0", x0 + w - 4, Y(0) - 4);
   for (const [arr, col] of [[chartCd, "#ffb84d"], [chartCl, "#6ea8ff"]]) {
-    ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.beginPath();
+    ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.beginPath();
     for (let k = 0; k < n; k++) { const X = x0 + (k / (CHART_N - 1)) * w; k ? ctx.lineTo(X, Y(arr[k])) : ctx.moveTo(X, Y(arr[k])); }
     ctx.stroke();
   }
@@ -506,19 +631,9 @@ const CHART_N = 400;
 function draw() {
   const r = tunnelRect();
   ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
-  render();
-  ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(off, r.x, r.y, r.w, r.h);
+  render(r);
   // Duman
-  if (smoke) {
-    const sx = r.w / NX, sy = r.h / NY;
-    // duman: yumuşak, üst üste binince yoğunlaşan küçük bulutçuklar
-    if (!draw.puff) { const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d"), gr = g.createRadialGradient(8, 8, 0, 8, 8, 8); gr.addColorStop(0, "rgba(235,238,242,.55)"); gr.addColorStop(1, "rgba(235,238,242,0)"); g.fillStyle = gr; g.fillRect(0, 0, 16, 16); draw.puff = c; }
-    const ps = Math.max(3, sx * 2.2);
-    ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.5;
-    for (let k = 0; k < np; k++) ctx.drawImage(draw.puff, r.x + px[k] * sx - ps / 2, r.y + py[k] * sy - ps / 2, ps, ps);
-    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
-  }
+  if (smoke) drawSmoke(r);
   // Kuvvet okları (engelin ortasından)
   if (preset !== "empty" && steps > 400) {
     let cx = 0, cy = 0, n = 0;
@@ -552,9 +667,16 @@ function arrow(x0, y0, x1, y1, col) {
 // =====================================================================
 // 6) DÖNGÜ
 // =====================================================================
+const oncekiProbe = () => uy[Math.round(probe.y) * NX + Math.round(probe.x)];
 function simulate(n) {
+  if (GPU) { const a = oncekiProbe(); GPU.adimla(n); GPU.oku(true); isle(n, Fx * n, Fy * n, a); return; }
   let sfx = 0, sfy = 0;
-  for (let k = 0; k < n; k++) { collide(); stream(); recordProbe(); sfx += Fx; sfy += Fy; steps++; }
+  for (let k = 0; k < n; k++) { adim(); recordProbe(); sfx += Fx; sfy += Fy; steps++; }
+  isle(n, sfx, sfy);
+}
+function isle(n, sfx, sfy, a) {
+  // Ekran kartından kare başına tek okuma gelir; girdap ritmi ölçümü için ara adımlar doğrusal doldurulur
+  if (a !== undefined) { const b = oncekiProbe(); for (let k = 1; k <= n; k++) { series[sN % HIST] = a + (b - a) * k / n; sN++; } steps += n; }
   const q = 0.5 * U0 * U0 * Lchar;
   const cd = sfx / n / q, cl = -sfy / n / q;
   // Kararsızlık kontrolü
@@ -586,8 +708,16 @@ function updateStats() {
   if (preset === "cyl" && Re >= 50 && Re <= 180 && st !== "none") cap += (cap ? " " : "") + t("st_th").replace("{th}", roshko(Re).toFixed(3));
   $("#stCap").textContent = cap;
 }
-function loop() {
-  if (running) simulate(P().spf);
+let last = performance.now(), birikim = 0;
+function loop(now) {
+  // Hız ekranın yenileme hızından bağımsız: saniyede 60·spf adım. Cihaz yetişemezse adım sayısı sınırlanır.
+  const dt = Math.min(0.034, Math.max(0, (now - last) / 1000)); last = now;
+  if (running) birikim = Math.min(birikim + dt * 60 * P().spf, 80);
+  const n = Math.floor(birikim);
+  if (GPU) {
+    if (GPU.mesgul) { const a = oncekiProbe(), m = GPU.al(); if (m) isle(m, Fx * m, Fy * m, a); }
+    if (running && n && !GPU.mesgul) { GPU.adimla(n); GPU.iste(n); birikim -= n; }
+  } else if (running && n) { simulate(n); birikim -= n; }
   draw();
   updateStats();
   requestAnimationFrame(loop);
@@ -605,8 +735,8 @@ function paint(x0, y0, x1, y1) {
   const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)) + 1;
   for (let s = 0; s <= n; s++) {
     const x = x0 + ((x1 - x0) * s) / n, y = y0 + ((y1 - y0) * s) / n;
-    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
-      if (dx * dx + dy * dy > 5) continue;
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+      if (dx * dx + dy * dy > 5 * KT) continue;
       const X = Math.floor(x + dx), Y = Math.floor(y + dy);
       if (X < 2 || X >= NX - 2 || Y < 1 || Y >= NY - 1) continue;
       const i = Y * NX + X;
@@ -614,6 +744,7 @@ function paint(x0, y0, x1, y1) {
       else if (bar[i]) { bar[i] = 0; eq(i, 1, 0, 0); }
     }
   }
+  isaretle(); payElle(); if (GPU) GPU.engel();
 }
 canvas.addEventListener("pointerdown", (e) => {
   const [x, y] = cellAt(e);
@@ -630,7 +761,7 @@ canvas.addEventListener("pointercancel", endDraw);
 function loadPreset(name, fromUrl = false) {
   preset = name;
   if (!fromUrl) { inputs.Re.value = PRESET_RE[name]; inputs.Re.show(); }
-  buildBarriers(); applyParams(); initFlow(); resetStats(); np = 0;
+  buildBarriers(); applyParams(); initFlow(); resetStats(); dumanSil();
   syncUI();
 }
 
@@ -665,7 +796,7 @@ for (const c of CONTROLS) {
   input.show();
   input.addEventListener("input", () => {
     input.show();
-    if (c.key === "aoa") { buildBarriers(); initFlow(); resetStats(); np = 0; }
+    if (c.key === "aoa") { buildBarriers(); initFlow(); resetStats(); dumanSil(); }
     if (c.key !== "spf") { applyParams(); resetStats(); }
   });
   inputs[c.key] = input;
@@ -673,7 +804,7 @@ for (const c of CONTROLS) {
 }
 $("#smokeBtn").onclick = () => { smoke = !smoke; syncUI(); };
 $("#play").onclick = () => { running = !running; syncUI(); };
-$("#reset").onclick = () => { if (preset === "custom") { applyParams(); initFlow(); resetStats(); np = 0; } else loadPreset(preset, true); };
+$("#reset").onclick = () => { if (preset === "custom") { applyParams(); initFlow(); resetStats(); dumanSil(); } else loadPreset(preset, true); };
 
 function syncUI() {
   document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === preset));
@@ -709,9 +840,11 @@ function encodeBar() {
 function decodeBar(s) {
   const runs = s.split(".").map((r) => parseInt(r, 36));
   if (runs.some((r) => !Number.isFinite(r) || r < 0)) return false;
-  let i = 0, cur = 0;
-  bar.fill(0);
-  for (const r of runs) { for (let k = 0; k < r && i < N; k++) bar[i++] = cur; cur ^= 1; }
+  const top = runs.reduce((a, b) => a + b, 0), eski = top === 26000, w = eski ? 260 : NX, h = eski ? 100 : NY;   // eski sürümde paylaşılan küçük ızgara
+  const src = new Uint8Array(w * h); let i = 0, cur = 0;
+  for (const r of runs) { for (let k = 0; k < r && i < src.length; k++) src[i++] = cur; cur ^= 1; }
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) bar[y * NX + x] = src[Math.floor(y * h / NY) * w + Math.floor(x * w / NX)];
+  payElle();
   return true;
 }
 $("#share").onclick = async () => {

@@ -116,6 +116,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/dunya.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
@@ -250,7 +251,7 @@ const PRESETS = {
       wls: [
         makeWL({ id: "train", type: "train", lane: 0.5, pts: [[-30, -30 * v], [30, 30 * v]], len: Lp }),
         makeWL({ id: "obsT", type: "person", lane: 0.5, pts: [[-30, -30 * v], [30, 30 * v]], clock: true, main: true, label: "obsTrain", color: "#ffb84d" }),
-        makeWL({ id: "obsP", type: "person", lane: 0.86, pts: [[-30, 0], [30, 0]], clock: true, label: "obsPlat", color: "#6ee7f9" }),
+        makeWL({ id: "obsP", type: "person", lane: 0.86, pts: [[-30, 0], [30, 0]], clock: true, label: "obsPlat", color: "#7fc3d8" }),
         ph(-h, 1), ph(-h, -1), ph(h, 1), ph(h, -1),
       ],
       events: [{ t: 0, x: -h, kind: "flash", id: "back" }, { t: 0, x: h, kind: "flash", id: "front" }],
@@ -319,7 +320,7 @@ function transformAll() {
   let x0 = Infinity, x1 = -Infinity;
   for (let k = 0; k <= 80; k++) {
     const T = T0 + ((T1 - T0) * k) / 80;
-    for (const w of sim.wls) { if (w.noBounds) continue; const e = eventAt(w, T); if (e && Math.abs(e.x) < 1e3) { x0 = Math.min(x0, e.x); x1 = Math.max(x1, e.x); } }
+    for (const w of sim.wls) { if (w.noBounds) continue; const e = eventAt(w, T); if (e && Math.abs(e.x) < 1000) { x0 = Math.min(x0, e.x); x1 = Math.max(x1, e.x); } }
   }
   for (const [tt, xx] of sim.window) { const [, x] = boost(tt, xx, B); x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
   const m = Math.max(0.6, (x1 - x0) * 0.12);
@@ -365,8 +366,13 @@ function resize() {
 }
 // Bölgeler: üstte sahne, altta diyagram
 const SCENE = () => ({ x: 16, y: 16, w: W - 32, h: Math.max(160, H * (W < 600 ? 0.46 : 0.4)) });
-// Işık saatinin boyu sahneye göre (dar/kısa ekranlarda küçülür, yazılarla çakışmaz)
-const LC = () => { const h = SCENE().h; return { hh: Math.min(46, h * 0.15), gap: Math.min(30, h * 0.1) }; };
+// Işık saatinin aynaları arası gerçek ölçektedir: ışık bir tık boyunca yukarı ve aşağı gider, yani ara = tık/2 ışık-yılı.
+// Böylece ekrandaki ışık her çerçevede tam c hızıyla ilerler. Dar ekranda tık 2, 3… yıl olur.
+const LC = () => {
+  const s = SCENE(), u = s.w / (bounds.x1 - bounds.x0), tik = Math.max(1, Math.ceil(44 / u));
+  return { tik, hh: Math.min(0.5 * tik * u, s.h * 0.2), gap: Math.min(30, s.h * 0.1) };
+};
+const YAZI = "'JetBrains Mono Variable', monospace";
 const DIAG = () => { const s = SCENE(); return { x: 16, y: s.y + s.h + 34, w: W - 32, h: H - (s.y + s.h + 34) - 16 }; };
 const fmt = (v, d = 2) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(d);
 const unitT = () => t(sim.tu);
@@ -376,22 +382,72 @@ function sceneAlt(x) { const s = SCENE(); return s.y + s.h - 18 - ((x - bounds.x
 
 function drawScene() {
   const s = SCENE();
-  ctx.fillStyle = "#080b14"; ctx.fillRect(s.x, s.y, s.w, s.h);
-  ctx.strokeStyle = "#1b2335"; ctx.strokeRect(s.x + 0.5, s.y + 0.5, s.w - 1, s.h - 1);
+  ctx.fillStyle = "#07080b"; ctx.fillRect(s.x, s.y, s.w, s.h);
+  if (!sim.vertical && preset !== "simul") {
+    if (!drawScene.gok || drawScene.gok.w !== Math.round(s.w) || drawScene.gok.h !== Math.round(s.h)) drawScene.gok = Cizim.stars(Math.round(s.w), Math.round(s.h), { seed: 21 });
+    ctx.globalAlpha = 0.75; ctx.drawImage(drawScene.gok, s.x, s.y, s.w, s.h); ctx.globalAlpha = 1;
+  }
+  ctx.strokeStyle = "rgba(255,255,255,.09)"; ctx.strokeRect(s.x + 0.5, s.y + 0.5, s.w - 1, s.h - 1);
   ctx.save(); ctx.beginPath(); ctx.rect(s.x, s.y, s.w, s.h); ctx.clip();
   if (sim.vertical) drawMuonScene(s); else drawLaneScene(s);
   ctx.restore();
   // Başlıkta çerçeve ve zaman
-  ctx.fillStyle = "#8b93a7"; ctx.font = "13px system-ui, sans-serif"; ctx.textAlign = "left";
+  ctx.fillStyle = "#9a9da3"; ctx.font = `12px ${YAZI}`; ctx.textAlign = "left";
   ctx.fillText(`${t("f_" + frameKey)} · t = ${fmt(Tv)} ${unitT()}`, s.x + 10, s.y + 20);
 }
 
-function clockLabel(x, y, tau, color = "#e6e9ef") {
-  ctx.font = "600 13px system-ui, sans-serif"; ctx.textAlign = "center";
-  const txt = `⏱ ${fmt(tau)}`;
-  const w = ctx.measureText(txt).width + 12;
-  ctx.fillStyle = "rgba(13,19,32,.85)"; ctx.fillRect(x - w / 2, y - 15, w, 20);
-  ctx.fillStyle = color; ctx.fillText(txt, x, y);
+function clockLabel(x, y, tau, color = "#f1f0ec") {
+  ctx.font = `600 13px ${YAZI}`; ctx.textAlign = "left";
+  const txt = fmt(tau), w = ctx.measureText(txt).width + 32, x0 = Math.max(SCENE().x + 4, Math.min(SCENE().x + SCENE().w - w - 4, x - w / 2));
+  ctx.fillStyle = "rgba(14,15,18,.88)"; ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect(x0, y - 15.5, w, 21, 6); ctx.fill(); ctx.stroke();
+  // küçük kadran: ibre kendi saatine göre döner (1 birim = 1 tur)
+  const cx = x0 + 13, cy = y - 5, a = tau * 2 * Math.PI - Math.PI / 2;
+  ctx.strokeStyle = color; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(cx, cy, 5.4, 0, 7); ctx.stroke();
+  ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 3.9 * Math.cos(a), cy + 3.9 * Math.sin(a)); ctx.stroke(); ctx.lineCap = "butt"; ctx.lineWidth = 1;
+  ctx.fillStyle = color; ctx.fillText(txt, x0 + 23, y);
+}
+
+// Durağan boyuyla çizilir; hareket yönündeki kısalma çağıranın ölçeklemesiyle gelir.
+function drawShip(L, h, on) {
+  const x = (k) => (k - 0.5) * L;
+  if (on) {
+    ctx.globalCompositeOperation = "lighter";
+    const F = L * (0.42 + 0.06 * Math.random()), g = ctx.createLinearGradient(x(0), 0, x(0) - F, 0);
+    g.addColorStop(0, "rgba(255,248,226,1)"); g.addColorStop(0.25, "rgba(255,190,96,.8)"); g.addColorStop(1, "rgba(255,90,30,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x(0.02), -h * 0.2); ctx.quadraticCurveTo(x(0) - F * 0.45, -h * 0.26, x(0) - F, 0); ctx.quadraticCurveTo(x(0) - F * 0.45, h * 0.26, x(0.02), h * 0.2); ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+  }
+  const kanat = (s) => { const g = ctx.createLinearGradient(0, 0, 0, s * h * 0.62); g.addColorStop(0, "#8d939c"); g.addColorStop(1, "#4b5058"); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x(0.34), s * h * 0.2); ctx.lineTo(x(0.05), s * h * 0.62); ctx.lineTo(x(0), s * h * 0.62); ctx.lineTo(x(0.04), s * h * 0.2); ctx.fill(); };
+  kanat(-1);
+  ctx.fillStyle = "#3a3e45"; ctx.beginPath(); ctx.moveTo(x(0.06), -h * 0.2); ctx.lineTo(x(0), -h * 0.27); ctx.lineTo(x(0), h * 0.27); ctx.lineTo(x(0.06), h * 0.2); ctx.fill();
+  const g = ctx.createLinearGradient(0, -h * 0.34, 0, h * 0.34); g.addColorStop(0, "#a9afb8"); g.addColorStop(0.3, "#f7f8f9"); g.addColorStop(0.62, "#c2c7ce"); g.addColorStop(1, "#5c626b");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x(0.04), -h * 0.26); ctx.bezierCurveTo(x(0.3), -h * 0.37, x(0.72), -h * 0.33, x(1), 0); ctx.bezierCurveTo(x(0.72), h * 0.33, x(0.3), h * 0.37, x(0.04), h * 0.26); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = "#e9b45a"; ctx.fillRect(x(0.2), -h, L * 0.025, 2 * h);
+  ctx.strokeStyle = "rgba(30,34,40,.35)"; ctx.lineWidth = 0.6; for (const k of [0.13, 0.42, 0.72]) { ctx.beginPath(); ctx.moveTo(x(k), -h); ctx.lineTo(x(k), h); ctx.stroke(); }
+  ctx.restore();
+  for (const k of [0.5, 0.6, 0.7]) { ctx.fillStyle = "#1b2531"; ctx.beginPath(); ctx.ellipse(x(k), -h * 0.05, L * 0.026, h * 0.085, 0, 0, 7); ctx.fill(); ctx.fillStyle = "rgba(190,220,240,.6)"; ctx.beginPath(); ctx.ellipse(x(k) - L * 0.006, -h * 0.08, L * 0.009, h * 0.03, 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = "#6f757e"; ctx.beginPath(); ctx.moveTo(x(0.3), h * 0.12); ctx.lineTo(x(0.02), h * 0.2); ctx.lineTo(x(0.02), h * 0.13); ctx.lineTo(x(0.3), h * 0.07); ctx.fill();
+  kanat(1);
+}
+function drawTrain(L, h) {
+  const x0 = -L / 2, r = h * 0.42;
+  ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(x0, h * 0.62, L, h * 0.1);
+  for (let k = 0; k < 4; k++) for (const d of [-0.11, 0.11]) { const X = x0 + L * (0.14 + k * 0.24) + d * h * 1.6; ctx.fillStyle = "#24272c"; ctx.beginPath(); ctx.arc(X, h * 0.56, h * 0.13, 0, 7); ctx.fill(); ctx.fillStyle = "#8b9099"; ctx.beginPath(); ctx.arc(X, h * 0.56, h * 0.05, 0, 7); ctx.fill(); }
+  const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, "#f2f3f5"); g.addColorStop(0.5, "#c5c9cf"); g.addColorStop(1, "#7d838c");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(x0, -h / 2, L, h, [r * 0.6, r * 1.4, r * 0.35, r * 0.6]); ctx.fill();
+  ctx.fillStyle = "#e9b45a"; ctx.fillRect(x0 + 2, h * 0.22, L - 4, h * 0.07);
+  // camlar: ortası gözlemci için açık bırakılır
+  const n = 9; for (let k = 0; k < n; k++) { const X = x0 + L * (0.05 + (0.9 * k) / n), w = (0.9 * L) / n * 0.8; const cg = ctx.createLinearGradient(0, -h * 0.34, 0, h * 0.1); cg.addColorStop(0, "#2a3542"); cg.addColorStop(1, "#141a21"); ctx.fillStyle = cg; ctx.beginPath(); ctx.roundRect(X, -h * 0.34, w, h * 0.42, 2.5); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.10)"; ctx.beginPath(); ctx.moveTo(X + w * 0.2, -h * 0.34); ctx.lineTo(X + w * 0.5, -h * 0.34); ctx.lineTo(X + w * 0.25, h * 0.08); ctx.lineTo(X, h * 0.08); ctx.fill(); }
+}
+function drawPerson(renk, h) {
+  ctx.fillStyle = renk; ctx.strokeStyle = renk; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.arc(0, -h * 0.86, h * 0.13, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-h * 0.15, -h * 0.66); ctx.quadraticCurveTo(0, -h * 0.74, h * 0.15, -h * 0.66); ctx.lineTo(h * 0.11, -h * 0.34); ctx.lineTo(-h * 0.11, -h * 0.34); ctx.fill();
+  ctx.lineWidth = h * 0.085; ctx.beginPath(); ctx.moveTo(-h * 0.15, -h * 0.63); ctx.lineTo(-h * 0.2, -h * 0.36); ctx.moveTo(h * 0.15, -h * 0.63); ctx.lineTo(h * 0.2, -h * 0.36); ctx.stroke();
+  ctx.lineWidth = h * 0.11; ctx.beginPath(); ctx.moveTo(-h * 0.055, -h * 0.36); ctx.lineTo(-h * 0.07, 0); ctx.moveTo(h * 0.055, -h * 0.36); ctx.lineTo(h * 0.07, 0); ctx.stroke();
+  ctx.lineCap = "butt"; ctx.lineJoin = "miter"; ctx.lineWidth = 1;
 }
 
 function drawLaneScene(s) {
@@ -421,41 +477,27 @@ function drawLaneScene(s) {
     } else if (w.type === "star") {
       ctx.save(); ctx.translate(X, Y); ctx.scale(1 / gu, 1); Cizim.sun(ctx, 0, 0, 12, "#ffcf70"); ctx.restore();
     } else if (w.type === "ship") {
-      // Boy kısalması: hareket yönünde γ kat kısa
-      const len = Math.max(20, (w.len * pxPerUnit) / gu), dir = e.u >= 0 ? 1 : -1;
-      const hg = ctx.createLinearGradient(0, Y - 11, 0, Y + 11); hg.addColorStop(0, "#f4f5f7"); hg.addColorStop(0.45, "#c9cdd3"); hg.addColorStop(1, "#6d737c");
-      ctx.fillStyle = hg;
-      ctx.beginPath(); ctx.moveTo(X - (dir * len) / 2, Y - 11); ctx.lineTo(X + (dir * len) / 2 - dir * 10, Y - 11);
-      ctx.lineTo(X + (dir * len) / 2, Y); ctx.lineTo(X + (dir * len) / 2 - dir * 10, Y + 11); ctx.lineTo(X - (dir * len) / 2, Y + 11); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#2b3a4f"; for (let k = 1; k <= 2; k++) { ctx.beginPath(); ctx.arc(X + dir * (len / 2 - 14 - k * 9), Y - 2, 2.4, 0, 7); ctx.fill(); }
-      if (Math.abs(e.u) > 0.01) {
-        const x0 = X - (dir * len) / 2, L = 16 + 6 * Math.random();
-        ctx.globalCompositeOperation = "lighter";
-        const fg = ctx.createLinearGradient(x0, 0, x0 - dir * L, 0); fg.addColorStop(0, "rgba(255,250,230,1)"); fg.addColorStop(0.3, "rgba(255,180,80,.85)"); fg.addColorStop(1, "rgba(255,80,20,0)");
-        ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(x0, Y - 6); ctx.quadraticCurveTo(x0 - dir * L * 0.5, Y - 7, x0 - dir * L, Y); ctx.quadraticCurveTo(x0 - dir * L * 0.5, Y + 7, x0, Y + 6); ctx.fill();
-        Cizim.glow(ctx, x0 - dir * 4, Y, 16, "#ff9a3c", 0.3);
-        ctx.globalCompositeOperation = "source-over";
-      }
+      // Boy kısalması: gemi durağan ölçüleriyle çizilir, hareket yönünde γ kat sıkıştırılır (alt sınır yok: 0,999c'de gerçekten incecik)
+      const L0 = w.len * pxPerUnit, dir = e.u >= 0 ? 1 : -1;
+      ctx.save(); ctx.translate(X, Y); ctx.scale(dir / gu, 1); drawShip(L0, Math.min(44, Math.max(24, L0 * 0.42)), Math.abs(e.u) > 0.01); ctx.restore();
     } else if (w.type === "train") {
-      const len = (w.len * pxPerUnit) / gu;
-      ctx.fillStyle = "#2a3550"; ctx.fillRect(X - len / 2, Y - 16, len, 32);
-      ctx.strokeStyle = "#6b7a99"; ctx.strokeRect(X - len / 2, Y - 16, len, 32);
-      ctx.fillStyle = "#9fb3d9";
-      const nwin = Math.max(2, Math.round(len / 26));
-      for (let k = 0; k < nwin; k++) ctx.fillRect(X - len / 2 + ((k + 0.25) * len) / nwin, Y - 10, (0.5 * len) / nwin, 8);
+      const th = Math.min(46, s.h * 0.16);
+      ctx.save(); ctx.translate(X, Y); ctx.scale(1 / gu, 1); drawTrain(w.len * pxPerUnit, th); ctx.restore();
+      ctx.fillStyle = "#6f757e"; ctx.fillRect(s.x, Y + th * 0.69, s.w, 2); ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.fillRect(s.x, Y + th * 0.69 + 2, s.w, 5);
     } else if (w.type === "person") {
-      ctx.fillStyle = w.color; ctx.beginPath(); ctx.arc(X, Y - 2, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillRect(X - 2, Y + 3, 4, 10);
-      if (w.id === "obsP") { ctx.strokeStyle = "#3a4560"; ctx.beginPath(); ctx.moveTo(s.x, Y + 14); ctx.lineTo(s.x + s.w, Y + 14); ctx.stroke(); }
+      const yer = w.id === "obsP";
+      if (yer) { const pg = ctx.createLinearGradient(0, Y + 14, 0, Y + 40); pg.addColorStop(0, "#2a2d33"); pg.addColorStop(1, "#111316"); ctx.fillStyle = pg; ctx.fillRect(s.x, Y + 14, s.w, 60); ctx.fillStyle = "#e9b45a"; ctx.fillRect(s.x, Y + 14, s.w, 1.5); }
+      ctx.save(); ctx.translate(X, Y + (yer ? 14 : 12)); ctx.scale(1 / gu, 1); drawPerson(w.color, yer ? 34 : 26); ctx.restore();
     } else if (w.type === "photon") {
       ctx.globalCompositeOperation = "lighter"; Cizim.glow(ctx, X, Y, 14, "#fff2b0", 0.55); Cizim.glow(ctx, X, Y, 4, "#ffffff", 1); ctx.globalCompositeOperation = "source-over";
     }
     // Işık saati: iki ayna arasında gidip gelen ışık; iz, seçili çerçevede çizilen yol
     if (w.lightclock) {
       const { hh, gap } = LC(), top = Y - gap - hh, mw = 34 / gu;
-      ctx.strokeStyle = "#dfe4ee"; ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X - mw / 2, top); ctx.lineTo(X - mw / 2, top + hh); ctx.moveTo(X + mw / 2, top); ctx.lineTo(X + mw / 2, top + hh); ctx.stroke();
+      ctx.strokeStyle = "#dfe2e7"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(X - mw / 2, top); ctx.lineTo(X + mw / 2, top); ctx.moveTo(X - mw / 2, top + hh); ctx.lineTo(X + mw / 2, top + hh); ctx.stroke();
-      const ph = ((e.tau % sim.tick) + sim.tick) % sim.tick / sim.tick, f = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+      const lt = LC().tik, ph = ((e.tau % lt) + lt) % lt / lt, f = ph < 0.5 ? ph * 2 : 2 - ph * 2;
       const py = top + hh - f * hh;
       const tr = trails.get(w.id) || [];
       // Yalnızca zaman ilerlediğinde nokta ekle (duraklatınca iz silinmesin)
@@ -464,44 +506,47 @@ function drawLaneScene(s) {
       trails.set(w.id, tr);
       ctx.strokeStyle = "rgba(255,246,176,.55)"; ctx.lineWidth = 1.5; ctx.beginPath();
       tr.forEach(([xx, yy], i) => (i ? ctx.lineTo(sceneX(xx), yy) : ctx.moveTo(sceneX(xx), yy))); ctx.stroke();
-      ctx.fillStyle = "#fff6b0"; ctx.shadowColor = "#fff6b0"; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.arc(X, py, 4, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.globalCompositeOperation = "lighter"; Cizim.glow(ctx, X, py, 15, "#ffd98a", 0.6); Cizim.glow(ctx, X, py, 4.5, "#ffffff", 1); ctx.globalCompositeOperation = "source-over";
       ctx.lineWidth = 1;
     }
     if (w.clock) clockLabel(X, w.lightclock ? Y - LC().gap - LC().hh - 10 : Y - 24, e.tau, w.color || "#e6e9ef");
-    if (w.label && !w.clock) { ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui"; ctx.textAlign = "center"; ctx.fillText(t(w.label), X, Y + 30); }
+    if (w.label && !w.clock) { ctx.fillStyle = "#9a9da3"; ctx.font = `11px ${YAZI}`; ctx.textAlign = "center"; ctx.fillText(t(w.label), X, Y + 30); }
     if (w.label && w.clock) {
-      ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui";
+      ctx.fillStyle = "#9a9da3"; ctx.font = `11px ${YAZI}`;
       // Işık saatli cisimlerde isim yana yazılır (alttaki saatle çakışmasın)
-      if (w.lightclock) { ctx.textAlign = "left"; ctx.fillText(t(w.label), X + 30, Y + 4); }
-      else { ctx.textAlign = "center"; ctx.fillText(t(w.label), X, Y + 34); }
+      if (w.lightclock) { ctx.textAlign = "left"; ctx.fillText(t(w.label), X + (w.len ? (w.len * pxPerUnit) / gu / 2 : 18) + 12, Y + 4); }
+      else { ctx.textAlign = "center"; ctx.fillText(t(w.label), X, Y + (w.id === "obsT" ? 52 : 36)); }
     }
   }
 }
 
 function drawMuonScene(s) {
-  // Yer ve atmosferin tepesi (müonun gözünden bunlar yukarı doğru koşar)
-  for (const w of sim.wls) {
-    if (w.type !== "ground" && w.type !== "top") continue;
-    const e = eventAt(w, Tv); if (!e) continue;
-    const Y = sceneAlt(e.x);
-    if (w.type === "ground") { ctx.fillStyle = "#16301f"; ctx.fillRect(s.x, Y, s.w, s.h); ctx.strokeStyle = "#34d399"; }
-    else { ctx.fillStyle = "rgba(110,168,255,.06)"; ctx.fillRect(s.x, Y, s.w, sceneAlt(eventAt(sim.wls[0], Tv)?.x ?? 0) - Y); ctx.strokeStyle = "rgba(110,168,255,.6)"; }
-    ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(s.x, Y); ctx.lineTo(s.x + s.w, Y); ctx.stroke(); ctx.lineWidth = 1;
-    ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui"; ctx.textAlign = "right"; ctx.fillText(t(w.label), s.x + s.w - 8, Y - 6);
+  // Yer ve atmosferin tepesi (müonun gözünden bunlar yukarı doğru koşar ve atmosfer γ kat incelir)
+  const yerE = eventAt(sim.wls[0], Tv), tepeE = eventAt(sim.wls[1], Tv), Yg = sceneAlt(yerE ? yerE.x : 0), Yt = sceneAlt(tepeE ? tepeE.x : MU_H);
+  const ag = ctx.createLinearGradient(0, Yt, 0, Yg); ag.addColorStop(0, "rgba(70,110,170,0)"); ag.addColorStop(0.55, "rgba(70,115,175,.13)"); ag.addColorStop(1, "rgba(130,175,215,.34)");
+  ctx.fillStyle = ag; ctx.fillRect(s.x, Yt, s.w, Yg - Yt);
+  ctx.setLineDash([3, 6]); ctx.strokeStyle = "rgba(170,200,230,.45)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(s.x, Yt); ctx.lineTo(s.x + s.w, Yt); ctx.stroke(); ctx.setLineDash([]);
+  // yer: iki sıra sırt
+  for (const [renk, yuk, f, k0] of [["#1d2a2c", 15, 0.011, 0], ["#10171a", 7, 0.023, 2]]) {
+    ctx.fillStyle = renk; ctx.beginPath(); ctx.moveTo(s.x, s.y + s.h);
+    for (let x = 0; x <= s.w; x += 4) ctx.lineTo(s.x + x, Yg - yuk * (0.5 + 0.28 * Math.sin(x * f + k0) + 0.16 * Math.sin(x * f * 2.7 + k0 * 2) + 0.06 * Math.sin(x * f * 7)));
+    ctx.lineTo(s.x + s.w, s.y + s.h); ctx.fill();
   }
+  ctx.fillStyle = "#0b1012"; ctx.fillRect(s.x, Yg, s.w, s.h);
+  ctx.fillStyle = "#b8bbc0"; ctx.font = `11px ${YAZI}`; ctx.textAlign = "right";
+  ctx.fillText(t("ground"), s.x + s.w - 8, Math.min(s.y + s.h - 5, Yg + 13)); ctx.fillText(t("top"), s.x + s.w - 8, Yt - 6);
   const fade = (T1 - T0) * 0.05;
   for (const w of sim.mu) {
     const X = s.x + 20 + w.lat * (s.w - 40);
     const last = w.v[w.v.length - 1];
     const e = eventAt(w, Tv);
-    if (e) { ctx.fillStyle = "#6ee7f9"; ctx.fillRect(X - 1.5, sceneAlt(e.x) - 1.5, 3, 3); }
+    if (e) { const Y = sceneAlt(e.x), iz = Math.abs(e.u) * 16; ctx.fillStyle = "rgba(160,215,235,.35)"; ctx.fillRect(X - 0.6, Y - iz, 1.2, iz); ctx.fillStyle = "#dff3fb"; ctx.beginPath(); ctx.arc(X, Y, 1.7, 0, 7); ctx.fill(); }
     else if (Tv > last.t) {
       const Y = sceneAlt(last.x);
       if (w.hit) {
         // Yere ulaşan müon: yerin üstünde parlak nokta (müonun çerçevesinde yer de hareket ettiği için yeri izler)
         const g = eventAt(sim.wls[0], Tv);
-        ctx.fillStyle = "#34d399"; ctx.fillRect(X - 2, sceneAlt(g ? g.x : last.x) - 4, 4, 4);
+        ctx.fillStyle = "#e9b45a"; ctx.beginPath(); ctx.arc(X, sceneAlt(g ? g.x : last.x) - 2, 2.2, 0, 7); ctx.fill();
       } else if (Tv - last.t < fade) {
         ctx.fillStyle = `rgba(255,107,74,${1 - (Tv - last.t) / fade})`; ctx.beginPath(); ctx.arc(X, Y, 4, 0, Math.PI * 2); ctx.fill();
       }
@@ -513,10 +558,11 @@ function drawMuonScene(s) {
 let dmap = null;
 function drawDiagram() {
   const d = DIAG();
-  ctx.fillStyle = "#080b14"; ctx.fillRect(d.x, d.y, d.w, d.h);
-  ctx.strokeStyle = "#1b2335"; ctx.strokeRect(d.x + 0.5, d.y + 0.5, d.w - 1, d.h - 1);
-  ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(t("diagram"), d.x, d.y - 10);
+  ctx.fillStyle = "#07080b"; ctx.fillRect(d.x, d.y, d.w, d.h);
+  ctx.strokeStyle = "rgba(255,255,255,.09)"; ctx.strokeRect(d.x + 0.5, d.y + 0.5, d.w - 1, d.h - 1);
+  ctx.fillStyle = "#9a9da3"; ctx.font = `11px ${YAZI}`; ctx.textAlign = "left";
+  let bas = t("diagram"); while (ctx.measureText(bas).width > d.w && bas.includes(" · ")) bas = bas.slice(0, bas.lastIndexOf(" · "));
+  ctx.fillText(bas, d.x, d.y - 10);
   // İpucu, başlıkla çakışacak kadar dar ekranlarda gizlenir
   if (ctx.measureText(t("diagram")).width + ctx.measureText(t("click_hint")).width + 24 < d.w) { ctx.textAlign = "right"; ctx.fillText(t("click_hint"), d.x + d.w, d.y - 10); }
   // Eşit ölçek: ışık tam 45°
@@ -533,17 +579,18 @@ function drawDiagram() {
   for (let x = Math.ceil(bounds.x0 / step) * step - step * 20; x < bounds.x1 + step * 20; x += step) { ctx.beginPath(); ctx.moveTo(DX(x), d.y); ctx.lineTo(DX(x), d.y + d.h); ctx.stroke(); }
   for (let tt = Math.floor(T0 / step) * step - step * 20; tt < T1 + step * 20; tt += step) { ctx.beginPath(); ctx.moveTo(d.x, DY(tt)); ctx.lineTo(d.x + d.w, DY(tt)); ctx.stroke(); }
   // Işık konisi (başlangıç olayından)
+  const UZ = 1.5 * Math.max(d.w, d.h) / k + xr + tr;   // çizgiler ekranın hemen dışında biter (binlerce görünmez kesik çizgi çizilmez)
   const [ot, ox0] = boost(0, sim.vertical ? MU_H : 0, B);
   ctx.strokeStyle = "rgba(255,211,107,.35)"; ctx.setLineDash([5, 5]);
-  ctx.beginPath(); ctx.moveTo(DX(ox0 - 1e3), DY(ot - 1e3)); ctx.lineTo(DX(ox0 + 1e3), DY(ot + 1e3));
-  ctx.moveTo(DX(ox0 + 1e3), DY(ot - 1e3)); ctx.lineTo(DX(ox0 - 1e3), DY(ot + 1e3)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(DX(ox0 - UZ), DY(ot - UZ)); ctx.lineTo(DX(ox0 + UZ), DY(ot + UZ));
+  ctx.moveTo(DX(ox0 + UZ), DY(ot - UZ)); ctx.lineTo(DX(ox0 - UZ), DY(ot + UZ)); ctx.stroke(); ctx.setLineDash([]);
 
   // Dünya çizgileri ve saat tıklamaları
   let muCount = 0;
   for (const w of sim.wls) {
     if (w.type === "muon") { if (muCount++ > 40) continue; }
-    const col = w.type === "photon" ? "rgba(255,246,176,.7)" : w.type === "muon" ? (w.hit ? "rgba(52,211,153,.35)" : "rgba(110,231,249,.25)") :
-      w.type === "planet" || w.id === "obsP" ? "#3b82f6" : w.type === "star" ? "#ffd36b" : w.type === "ground" ? "#34d399" : w.type === "top" ? "rgba(110,168,255,.6)" : w.id === "obsT" ? "#ffb84d" : "#c3c9d6";
+    const col = w.type === "photon" ? "rgba(255,246,176,.7)" : w.type === "muon" ? (w.hit ? "rgba(233,180,90,.4)" : "rgba(160,215,235,.22)") :
+      w.type === "planet" || w.id === "obsP" ? "#7fb2cf" : w.type === "star" ? "#ffd36b" : w.type === "ground" ? "#8fae8c" : w.type === "top" ? "rgba(170,200,230,.5)" : w.id === "obsT" ? "#ffb84d" : "#c3c9d6";
     if (w.type === "train") continue;
     ctx.strokeStyle = col; ctx.lineWidth = w.main ? 2.2 : 1.5;
     ctx.beginPath(); w.v.forEach((p, i) => (i ? ctx.lineTo(DX(p.x), DY(p.t)) : ctx.moveTo(DX(p.x), DY(p.t)))); ctx.stroke();
@@ -566,7 +613,7 @@ function drawDiagram() {
     if (e.kind === "flash") { ctx.fillStyle = "#fff0a0"; ctx.beginPath(); ctx.arc(DX(e.xv), DY(e.tv), 6, 0, Math.PI * 2); ctx.fill(); }
   }
   // "Şimdi" çizgisi: bu çerçevede aynı anda olan her şey
-  ctx.strokeStyle = "#6ea8ff"; ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "#f1f0ec"; ctx.lineWidth = 1.3;
   ctx.beginPath(); ctx.moveTo(d.x, DY(Tv)); ctx.lineTo(d.x + d.w, DY(Tv)); ctx.stroke();
   // Ana cismin "şimdi"si (eğik kesikli çizgi): onun için aynı anda olanlar
   const main = sim.wls.find((w) => w.main);
@@ -574,7 +621,7 @@ function drawDiagram() {
     const e = eventAt(main, Tv);
     if (e && Math.abs(e.u) > 0.005) {
       ctx.strokeStyle = "rgba(255,184,77,.85)"; ctx.setLineDash([6, 5]);
-      ctx.beginPath(); ctx.moveTo(DX(e.x - 1e3), DY(Tv - 1e3 * e.u)); ctx.lineTo(DX(e.x + 1e3), DY(Tv + 1e3 * e.u)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(DX(e.x - UZ), DY(Tv - UZ * e.u)); ctx.lineTo(DX(e.x + UZ), DY(Tv + UZ * e.u)); ctx.stroke(); ctx.setLineDash([]);
     }
   }
   // Cisimlerin şu anki olayı
@@ -585,7 +632,7 @@ function drawDiagram() {
   }
   ctx.restore();
   // Eksen etiketleri
-  ctx.fillStyle = "#8b93a7"; ctx.font = "12px system-ui"; ctx.textAlign = "left";
+  ctx.fillStyle = "#9a9da3"; ctx.font = `11px ${YAZI}`; ctx.textAlign = "left";
   ctx.fillText(`↑ ${t("f_" + frameKey)} t (${unitT()})`, d.x + 8, d.y + 16);
   ctx.textAlign = "right"; ctx.fillText(`x (${t(sim.xu === "km" ? "lus" : sim.xu)}) →`, d.x + d.w - 8, d.y + d.h - 8);
 }

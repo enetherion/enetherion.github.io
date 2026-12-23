@@ -133,13 +133,13 @@ const I18N = {
     share: "Share", copied: "Link copied!", copy_manual: "Copy this link:",
     selected: "Selected", add: "Add", experiments: "Experiments", settings: "Glass",
     nothing: "Tap an object to select it. Drag to move, drag the small round handle to rotate.",
-    del: "Delete", radius: "Curvature radius", focal: "Focal length (thin lens)", focalM: "Focal length (R/2)",
+    del: "Delete", radius: "Curvature radius", focal: "Focal length", focalM: "Focal length (R/2)",
     color: "Colour", c_white: "White", c_red: "Red", c_green: "Green", c_blue: "Blue",
     o_laser: "Laser", o_beam: "Light beam", o_lamp: "Lamp", o_convex: "Convex lens", o_concave: "Concave lens",
     o_prism: "Prism", o_block: "Glass block", o_mirror: "Mirror", o_cmirror: "Concave mirror", o_screen: "Screen",
     p_prism: "Prism rainbow", p_lens: "Focusing lens", p_telescope: "Telescope", p_fiber: "Light pipe", p_dish: "Concave mirror", p_empty: "Empty table",
     n: "Refractive index of glass", disp: "Colour splitting (dispersion)", partial: "Show partial reflections",
-    hint: "Drag: move · Handle: rotate · Wheel: rotate", rays: "rays",
+    hint: "Drag: move · Handle: rotate · Wheel: rotate", hint_t: "Drag: move · Gold dot: rotate", rays: "rays",
     about_h: "How does light bend?",
     about1: "Light slows down in glass. When it crosses into glass at an angle, one side of the beam slows first and the beam turns, following Snell's law: n₁·sin θ₁ = n₂·sin θ₂. A lens is just glass shaped so every ray turns by the right amount to meet at one point, the focus (the F marks).",
     about2: "Inside glass, light hitting the surface at a shallow enough angle cannot get out at all: it is totally reflected. That is how optical fibres carry the internet under the oceans. Try the “Light pipe” and tilt the laser.",
@@ -151,13 +151,13 @@ const I18N = {
     share: "Paylaş", copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
     selected: "Seçili", add: "Ekle", experiments: "Deneyler", settings: "Cam",
     nothing: "Seçmek için bir nesneye dokun. Taşımak için sürükle, döndürmek için küçük yuvarlak tutamacı sürükle.",
-    del: "Sil", radius: "Eğrilik yarıçapı", focal: "Odak uzaklığı (ince mercek)", focalM: "Odak uzaklığı (R/2)",
+    del: "Sil", radius: "Eğrilik yarıçapı", focal: "Odak uzaklığı", focalM: "Odak uzaklığı (R/2)",
     color: "Renk", c_white: "Beyaz", c_red: "Kırmızı", c_green: "Yeşil", c_blue: "Mavi",
     o_laser: "Lazer", o_beam: "Işık demeti", o_lamp: "Lamba", o_convex: "İnce kenarlı mercek", o_concave: "Kalın kenarlı mercek",
     o_prism: "Prizma", o_block: "Cam blok", o_mirror: "Ayna", o_cmirror: "Çukur ayna", o_screen: "Ekran",
     p_prism: "Prizmada gökkuşağı", p_lens: "Odaklayan mercek", p_telescope: "Teleskop", p_fiber: "Işık borusu", p_dish: "Çukur ayna", p_empty: "Boş masa",
     n: "Camın kırılma indisi", disp: "Renk ayrışması (dispersiyon)", partial: "Kısmi yansımaları göster",
-    hint: "Sürükle: taşı · Tutamaç: döndür · Tekerlek: döndür", rays: "ışın",
+    hint: "Sürükle: taşı · Tutamaç: döndür · Tekerlek: döndür", hint_t: "Sürükle: taşı · Altın nokta: döndür", rays: "ışın",
     about_h: "Işık nasıl kırılır?",
     about1: "Işık camda yavaşlar. Cama eğik girdiğinde demetin bir kenarı önce yavaşlar ve demet döner; buna Snell yasası denir: n₁·sin θ₁ = n₂·sin θ₂. Mercek, her ışını tam gereken kadar döndürüp hepsini tek bir noktada, odakta (F işaretleri) buluşturacak biçimde şekillendirilmiş camdır.",
     about2: "Cam içindeki ışık yüzeye yeterince yatık açıyla çarparsa hiç dışarı çıkamaz: tamamen geri yansır. Okyanusların altından interneti taşıyan optik fiberler böyle çalışır. “Işık borusu” deneyini aç ve lazeri eğ.",
@@ -180,13 +180,14 @@ function wavelengthRGB(l) {
   const f = l < 420 ? 0.3 + 0.7 * (l - 380) / 40 : l > 700 ? 0.3 + 0.7 * (780 - l) / 80 : 1;
   return [r * f, g * f, b * f];
 }
-// Beyaz ışık = 7 renk. Her kanalın toplamı 1 olacak şekilde ölçeklenir; üst üste binince tam beyaz olur.
-const WHITE_WL = [410, 450, 490, 530, 570, 610, 650];
-const WHITE_RGB = (() => {
-  const raw = WHITE_WL.map(wavelengthRGB), sum = [0, 0, 0];
+// Beyaz ışık pek çok dalga boyunun toplamıdır. Her kanalın toplamı 1 olacak şekilde ölçeklenir; üst üste binince tam beyaz olur.
+function beyaz(n) {
+  if (beyaz[n]) return beyaz[n];
+  const wl = Array.from({ length: n }, (_, i) => 395 + (290 * (i + 0.5)) / n), raw = wl.map(wavelengthRGB), sum = [0, 0, 0];
   for (const c of raw) for (let i = 0; i < 3; i++) sum[i] += c[i];
-  return raw.map((c) => c.map((v, i) => v / sum[i]));
-})();
+  return (beyaz[n] = wl.map((w, k) => [w, raw[k].map((v, i) => v / sum[i])]));
+}
+const BEYAZ_N = { laser: 96, beam: 48, lamp: 16 };
 const LASER_WL = { red: 650, green: 532, blue: 450 };
 
 // Cauchy denklemi: n(λ) = A + B/λ²  (λ mikrometre). A, 550 nm'deki indis olacak şekilde ayarlı.
@@ -297,7 +298,7 @@ function buildSegments() {
 function sourceRays(o) {
   const rays = [], c = Math.cos(o.a), s = Math.sin(o.a);
   const add = (x, y, dx, dy) => {
-    if (o.color === "white") WHITE_WL.forEach((wl, i) => rays.push({ x, y, dx, dy, I: 1, wl, rgb: WHITE_RGB[i] }));
+    if (o.color === "white") for (const [wl, rgb] of beyaz(BEYAZ_N[o.type])) rays.push({ x, y, dx, dy, I: 1, wl, rgb });
     else { const wl = LASER_WL[o.color]; rays.push({ x, y, dx, dy, I: 1, wl, rgb: wavelengthRGB(wl) }); }
   };
   if (o.type === "laser") add(o.x + 20 * c, o.y + 20 * s, c, s);
@@ -324,7 +325,7 @@ function traceAll() {
   const paths = [];
   screenHits = [];
   const bx = W / 2 / SC + 20, by = H / 2 / SC + 20;
-  const MAX_DEPTH = 80, BUDGET = 30000;
+  const MAX_DEPTH = 80, BUDGET = 60000;
   let budget = BUDGET;
   for (const o of objects) {
     if (TYPES[o.type].kind !== "source") continue;
@@ -398,7 +399,8 @@ function traceAll() {
 // =====================================================================
 const mk = (type, x, y, aDeg = 0, extra = {}) => ({ type, x, y, a: (aDeg * Math.PI) / 180, color: "white", R: TYPES[type].R, h: TYPES[type].h, ...extra });
 const PRESETS = {
-  prism: () => [mk("beam", -340, 0, -10, { color: "white" }), mk("prism", -40, 0, 0, { w: 280 }), mk("screen", 340, 140, 0)],
+  // Newton'ın deneyi: ince beyaz demet → prizma → perdede kesintisiz tayf
+  prism: () => [mk("laser", -330, 62, -16, { color: "white" }), mk("prism", -60, 0, 0, { w: 280 }), mk("screen", 345, 150, 0)],
   lens: () => [mk("beam", -330, 0, 0), mk("convex", -60, 0, 0)],
   // Kepler teleskobu: iki merceğin odakları çakışır → giren paralel demet daha dar ve paralel çıkar
   telescope: () => [mk("beam", -350, 0, 0, { color: "green" }), mk("convex", -200, 0, 0, { R: 300 }), mk("convex", 233, 0, 0, { R: 110, h: 150 })],
@@ -445,19 +447,28 @@ function resize() {
 }
 const sx = (x) => W / 2 + x * SC, sy = (y) => H / 2 + y * SC;
 
-// Seçili mercek/aynanın odak uzaklığı
-function focalLength(o) {
-  const n = nGlass(550);
-  if (o.type === "convex") return 1 / ((n - 1) * (2 / o.R));
-  if (o.type === "concave") return -1 / ((n - 1) * (2 / o.R));
-  if (o.type === "cmirror") return o.R / 2;
-  return null;
+// Seçili mercek/aynanın odak uzaklığı. Kalın mercek formülü: camın kalınlığı da hesaba katılır.
+function lensInfo(o) {
+  if (o.type === "cmirror") return { f: o.R / 2, mark: o.R / 2 };
+  if (o.type !== "convex" && o.type !== "concave") return null;
+  const n = nGlass(550), R = Math.max(o.R, o.h / 2 + 1), R1 = o.type === "convex" ? R : -R;
+  const d = o.type === "convex" ? 4 + 2 * (R - Math.sqrt(R * R - (o.h * o.h) / 4)) : 8;
+  const f = 1 / ((n - 1) * (2 / R1 - ((n - 1) * d) / (n * R * R)));
+  return { f, mark: d / 2 + f * (1 - ((n - 1) * d) / (n * R1)) };   // mark: odak noktasının mercek MERKEZİNE uzaklığı
 }
+const focalLength = (o) => { const l = lensInfo(o); return l ? l.f : null; };
 const handlePos = (o) => {
   const d = TYPES[o.type].kind === "source" ? 60 : (o.h || 190) / 2 + 34;
   if (TYPES[o.type].kind === "source") return [o.x + d * Math.cos(o.a), o.y + d * Math.sin(o.a)];
   return [o.x + d * Math.sin(o.a), o.y - d * Math.cos(o.a)];
 };
+
+function isikGL(paths) {
+  const n = paths.length + screenHits.length, A = new Float32Array(8 * n); let j = 0;
+  for (const [x1, y1, x2, y2, rgb, I] of paths) { A[j] = sx(x1); A[j + 1] = sy(y1); A[j + 2] = sx(x2); A[j + 3] = sy(y2); if (Math.abs(A[j] - A[j + 2]) + Math.abs(A[j + 1] - A[j + 3]) < 0.01) A[j + 2] = A[j] + 0.01; for (let k = 0; k < 3; k++) A[j + 4 + k] = rgb[k] * I; A[j + 7] = 0.85; j += 8; }
+  for (const [x, yy, rgb, I] of screenHits) { A[j] = A[j + 2] = sx(x); A[j + 1] = A[j + 3] = sy(yy); for (let k = 0; k < 3; k++) A[j + 4 + k] = rgb[k] * I * 0.8; A[j + 7] = 4.5; j += 8; }
+  return Cizim.isik(ctx, W, H, A, n);
+}
 
 function draw() {
   ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
@@ -492,21 +503,17 @@ function draw() {
 
   // Işınlar: renkler toplanarak karışır (kırmızı + yeşil + mavi = beyaz)
   const paths = traceAll();
-  ctx.globalCompositeOperation = "lighter";
-  // iki geçiş: geniş soluk hale (havadaki saçılma) + ince parlak çekirdek
-  for (const [w, k] of [[6, 0.09], [1.4, 0.95]]) {
-    ctx.lineWidth = w;
-    for (const [x1, y1, x2, y2, rgb, I] of paths) {
-      ctx.strokeStyle = `rgba(${Math.round(255 * rgb[0])},${Math.round(255 * rgb[1])},${Math.round(255 * rgb[2])},${Math.min(1, I * k)})`;
-      ctx.beginPath(); ctx.moveTo(sx(x1), sy(y1)); ctx.lineTo(sx(x2), sy(y2)); ctx.stroke();
+  if (!isikGL(paths)) {   // ekran kartı yoksa sade yedek
+    ctx.globalCompositeOperation = "lighter";
+    for (const [w, k] of [[6, 0.09], [1.4, 0.95]]) {
+      ctx.lineWidth = w;
+      for (const [x1, y1, x2, y2, rgb, I] of paths) {
+        ctx.strokeStyle = `rgba(${Math.round(255 * rgb[0])},${Math.round(255 * rgb[1])},${Math.round(255 * rgb[2])},${Math.min(1, I * k)})`;
+        ctx.beginPath(); ctx.moveTo(sx(x1), sy(y1)); ctx.lineTo(sx(x2), sy(y2)); ctx.stroke();
+      }
     }
+    ctx.globalCompositeOperation = "source-over";
   }
-  // Ekrana düşen ışık
-  for (const [x, y, rgb, I] of screenHits) {
-    const c = `rgb(${Math.round(255 * rgb[0])},${Math.round(255 * rgb[1])},${Math.round(255 * rgb[2])})`;
-    Cizim.glow(ctx, sx(x), sy(y), 9, c, Math.min(0.9, I * 0.8));
-  }
-  ctx.globalCompositeOperation = "source-over";
 
   // Kaynaklar
   for (const o of objects) {
@@ -522,11 +529,12 @@ function draw() {
 
   // Seçim: odak noktaları + döndürme tutamacı
   if (selected) {
-    const f = focalLength(selected);
-    if (f !== null) {
+    const li = lensInfo(selected);
+    if (li) {
+      const f = li.mark;
       const c = Math.cos(selected.a), s = Math.sin(selected.a);
       const pts = selected.type === "cmirror" ? [-f] : [f, -f];
-      ctx.fillStyle = "#ffd36b"; ctx.font = "600 12px system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillStyle = "#ffd36b"; ctx.font = "600 12px 'JetBrains Mono Variable', monospace"; ctx.textAlign = "center";
       for (const d of pts) {
         const X = sx(selected.x + d * c), Y = sy(selected.y + d * s);
         ctx.beginPath(); ctx.moveTo(X, Y - 6); ctx.lineTo(X + 6, Y); ctx.lineTo(X, Y + 6); ctx.lineTo(X - 6, Y); ctx.fill();
@@ -684,6 +692,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
   $("#lang").textContent = lang === "en" ? "TR" : "EN";
   document.title = t("title") + " · Enetherion";
+  if (matchMedia("(pointer: coarse)").matches) $('[data-i18n="hint"]').textContent = t("hint_t");
   renderSelBox(); dirty = true;
 }
 $("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };

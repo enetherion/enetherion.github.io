@@ -144,7 +144,7 @@ const I18N = {
     tools: "Tools", tool_drop: "Drop", tool_source: "Source", tool_wall: "Wall", tool_erase: "Eraser",
     experiments: "Experiments", settings: "Settings",
     p_one: "One source", p_two: "Two sources", p_double: "Double slit", p_single: "Single slit",
-    p_dish: "Dish antenna", p_empty: "Empty tank",
+    p_dish: "Dish antenna", p_refract: "Refraction", p_lens: "Lens", p_doppler: "Doppler effect", p_empty: "Empty tank",
     lambda: "Wavelength", sep: "Distance between slits / sources", width: "Slit width", speed: "Speed",
     hint_drop: "Tap: drop a stone", hint_source: "Tap: add a vibrating source (max 8)",
     hint_wall: "Drag: draw a wall", hint_erase: "Drag: erase walls and sources",
@@ -163,7 +163,7 @@ const I18N = {
     tools: "Araçlar", tool_drop: "Damla", tool_source: "Kaynak", tool_wall: "Duvar", tool_erase: "Silgi",
     experiments: "Deneyler", settings: "Ayarlar",
     p_one: "Tek kaynak", p_two: "İki kaynak", p_double: "Çift yarık", p_single: "Tek yarık",
-    p_dish: "Çanak anten", p_empty: "Boş tank",
+    p_dish: "Çanak anten", p_refract: "Kırılma", p_lens: "Mercek", p_doppler: "Doppler etkisi", p_empty: "Boş tank",
     lambda: "Dalga boyu", sep: "Yarıklar / kaynaklar arası mesafe", width: "Yarık genişliği", speed: "Hız",
     hint_drop: "Dokun: taş at", hint_source: "Dokun: titreşen kaynak ekle (en fazla 8)",
     hint_wall: "Sürükle: duvar çiz", hint_erase: "Sürükle: duvar ve kaynak sil",
@@ -186,12 +186,15 @@ const CONTROLS = [
 ];
 
 // Fizik sabitleri. Izgara: her hücre bir su noktası.
-const GX = 240;           // Yatay hücre sayısı (dikey sayı ekran oranına göre)
+const GX = innerWidth < 700 ? 280 : 360;   // Yatay hücre sayısı (dikey sayı ekran oranına göre)
+const KAT = GX / 240;     // Ayarlardaki uzunluk birimi ekran genişliğinin 1/240'ıdır; hücreye çevirmek için
+const px240 = (v) => Math.max(1, Math.round(v * KAT));
 const C = 0.5;            // Dalga hızı: adım başına 0,5 hücre
 const C2 = C * C;         // Sayısal kararlılık için C² ≤ 0,5 olmalı
-const SPONGE = 30;        // Kenarlarda dalgaları yutan "sünger" bölge (yansıma olmasın)
+const SPONGE = px240(30);        // Kenarlarda dalgaları yutan "sünger" bölge (yansıma olmasın)
 const GAMMA_MAX = 0.5;    // Süngerin en dış kenardaki sürtünmesi
 const MAX_SOURCES = 8;
+const ORT = 0.01 / KAT;   // parlaklık ortalamasının unutma hızı
 
 // =====================================================================
 // 3) DURUM
@@ -203,6 +206,7 @@ const t = (k) => I18N[lang][k] ?? k;
 
 let GY = 0, N = 0;
 let u, up, un, inten, wall, dA, dB; // alanlar (dA, dB: sünger katsayıları)
+let c2, camVar = false;              // hücre başına hızın karesi; camVar: ışığın yavaşladığı bir ortam var mı
 let sources = [];                    // titreşen nokta kaynaklar {x, y}
 let plane = false;                   // soldan düz (paralel) dalga kaynağı
 let PX = SPONGE + 2;                 // düz kaynağın sütunu
@@ -215,7 +219,7 @@ function allocate() {
   N = GX * GY;
   u = new Float32Array(N); up = new Float32Array(N); un = new Float32Array(N);
   inten = new Float32Array(N); wall = new Uint8Array(N);
-  dA = new Float32Array(N); dB = new Float32Array(N);
+  dA = new Float32Array(N); dB = new Float32Array(N); c2 = new Float32Array(N).fill(C2);
   // Sünger: kenara yaklaştıkça sürtünme yavaşça artar (ani artış yansıma yapardı).
   // Sürtünmeli dalga denklemi: u_tt + γ·u_t = c²·∇²u
   for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
@@ -238,37 +242,47 @@ function step(p) {
     for (let x = 1; x < GX - 1; x++, i++) {
       if (wall[i]) { un[i] = 0; continue; }
       const lap = u[i - 1] + u[i + 1] + u[i - GX] + u[i + GX] - 4 * u[i];
-      un[i] = (2 * u[i] - dB[i] * up[i] + C2 * lap) * dA[i];
+      un[i] = (2 * u[i] - dB[i] * up[i] + c2[i] * lap) * dA[i];
     }
   }
   [up, u, un] = [u, un, up];
   steps++;
 
   // Kaynaklar: belirli bir frekansta yukarı aşağı titreşen noktalar
-  const omega = (2 * Math.PI * C) / p.lambda;           // dalga boyu = 2πc/ω
-  const ramp = Math.min(1, steps / 60);                 // yumuşak başlangıç
+  // Izgarada ölçülen dalga boyu tam istenen değer olsun diye frekans ayrık dağılım bağıntısından bulunur:
+  // sin(ω/2) = C·sin(k/2),  k = 2π/λ
+  const k0 = 2 * Math.PI / (p.lambda * KAT), omega = 2 * Math.asin(C * Math.sin(k0 / 2));
+  const ramp = Math.min(1, steps / (60 * KAT));                 // yumuşak başlangıç
   const s = Math.sin(omega * steps) * ramp;
-  for (const src of sources) u[src.y * GX + src.x] = s;
+  for (const src of sources) {
+    if (!src.v) { u[src.y * GX + src.x] = s; continue; }
+    // Hareketli kaynak (Doppler): konumu hücreler arasında kayar, yumuşak bir tümsek gibi iter
+    src.fx += src.v * C; if (src.fx > GX - SPONGE) { src.fx = SPONGE; }
+    src.x = Math.round(src.fx);
+    for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) {
+      const i = (src.y + y) * GX + src.x + x; if (i > 0 && i < N) u[i] += s * 0.055 * Math.exp(-((src.x + x - src.fx) ** 2 + y * y) / 4);
+    }
+  }
   // Düz kaynak "yumuşak": değeri ezmek yerine üstüne ekler. Böylece geri dönen
   // dalgalar kaynağın içinden geçip süngerde kaybolur, ayna gibi yansımaz.
   // Genlik 1 olsun diye ekleme miktarı: ayrık denklemden A = q / (2C²·sin k),
   // k ise ayrık dağılım bağıntısından: sin(ω/2) = C·sin(k/2)
   if (plane) {
-    const k = 2 * Math.asin(Math.min(1, Math.sin(omega / 2) / C));
-    const q = s * 2 * C2 * Math.sin(k);
+    const q = s * 2 * C2 * Math.sin(k0);
     for (let y = 0; y < GY; y++) { const i = y * GX + PX; if (!wall[i]) u[i] += q; }
   }
 
   // Parlaklık = zamanla ortalanmış enerji (u²)
-  for (let i = 0; i < N; i++) inten[i] = inten[i] * 0.99 + u[i] * u[i] * 0.01;
+  if (steps % 3 === 0) for (let i = 0; i < N; i++) inten[i] += (u[i] * u[i] + 1e-12 - inten[i]) * 3 * ORT;   // 1e-12: sıfıra çok yakın sayılar işlemciyi yavaşlatır
 }
 
 // Damla: suya atılan taş gibi tek seferlik bir tümsek
 function drop(cx, cy) {
-  for (let y = cy - 6; y <= cy + 6; y++) for (let x = cx - 6; x <= cx + 6; x++) {
+  const R = px240(6), g = 5 * KAT * KAT;
+  for (let y = cy - R; y <= cy + R; y++) for (let x = cx - R; x <= cx + R; x++) {
     if (x < 1 || y < 1 || x >= GX - 1 || y >= GY - 1) continue;
     const r2 = (x - cx) ** 2 + (y - cy) ** 2;
-    const v = 1.6 * Math.exp(-r2 / 5);
+    const v = 1.6 * Math.exp(-r2 / g);
     u[y * GX + x] += v; up[y * GX + x] += v;
   }
 }
@@ -281,10 +295,21 @@ function paintWallRect(x0, y0, x1, y1) {
     for (let x = Math.max(0, x0); x <= Math.min(GX - 1, x1); x++) wall[y * GX + x] = 1;
 }
 function slitWall(wx, gaps) {           // gaps: [[merkez, genişlik], ...]
-  paintWallRect(wx, 0, wx + 1, GY - 1);
+  const D = px240(2) - 1;
+  paintWallRect(wx, 0, wx + D, GY - 1);
   for (const [c, w] of gaps) {
     const y0 = Math.round(c - w / 2);
-    for (let y = y0; y < y0 + w; y++) for (let x = wx; x <= wx + 1; x++) if (y >= 0 && y < GY) wall[y * GX + x] = 0;
+    for (let y = y0; y < y0 + w; y++) for (let x = wx; x <= wx + D; x++) if (y >= 0 && y < GY) wall[y * GX + x] = 0;
+  }
+}
+
+// Işığın yavaşladığı ortam (cam gibi): kırılma indisi n olan bölgede hız c/n
+function medium(n, inside) {
+  camVar = true;
+  // Sınırdaki hücreler kısmen içeride olabilir: 4×4 alt noktayla payı ölç (yumuşak kenar, daha doğru kırılma)
+  for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
+    let k = 0; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) k += inside(x + a / 4 - 0.375, y + b / 4 - 0.375) ? 1 : 0;
+    if (k) c2[y * GX + x] = C2 / (1 + (n - 1) * k / 16) ** 2;
   }
 }
 
@@ -292,15 +317,15 @@ const PRESETS = {
   one: () => { sources.push({ x: Math.round(GX * 0.5), y: Math.round(GY * 0.5) }); },
   two: (p) => {
     const x = Math.round(GX * 0.3), cy = GY / 2;
-    sources.push({ x, y: Math.round(cy - p.sep / 2) }, { x, y: Math.round(cy + p.sep / 2) });
+    sources.push({ x, y: Math.round(cy - p.sep * KAT / 2) }, { x, y: Math.round(cy + p.sep * KAT / 2) });
   },
   double: (p) => {
     plane = true;
-    slitWall(Math.round(GX * 0.32), [[GY / 2 - p.sep / 2, p.width], [GY / 2 + p.sep / 2, p.width]]);
+    slitWall(Math.round(GX * 0.32), [[GY / 2 - p.sep * KAT / 2, px240(p.width)], [GY / 2 + p.sep * KAT / 2, px240(p.width)]]);
   },
   single: (p) => {
     plane = true;
-    slitWall(Math.round(GX * 0.32), [[GY / 2, p.width * 2]]);
+    slitWall(Math.round(GX * 0.32), [[GY / 2, px240(p.width * 2)]]);
   },
   dish: () => {
     // Parabol ayna: x = xv − (y−yc)²/(4f), odak (xv − f, yc)
@@ -309,20 +334,28 @@ const PRESETS = {
       const dy = y - yc;
       if (Math.abs(dy) > GY * 0.4) continue;
       const x = Math.round(xv - (dy * dy) / (4 * f));
-      paintWallRect(x, y, x + 1, y);
+      paintWallRect(x, y, x + px240(2), y);
     }
     sources.push({ x: xv - f, y: Math.round(yc) });
   },
+  // Eğik yüzeyli cam: dalgalar yavaşlar, dalga boyu kısalır ve yön değişir
+  refract: () => { plane = true; medium(1.6, (x, y) => (x - GX * 0.42) > (y - GY / 2) * 0.55 && x < GX * 0.42 + (y - GY / 2) * 0.55 + GX * 0.42); },
+  // İki yüzü bombeli mercek: düz dalgaları bir noktada toplar
+  lens: () => {
+    plane = true; const R = GX * 0.34, cx = GX * 0.36, h = GX * 0.085;
+    medium(1.6, (x, y) => Math.hypot(x - (cx + R - h), y - GY / 2) < R && Math.hypot(x - (cx - R + h), y - GY / 2) < R);
+  },
+  doppler: () => { sources.push({ x: SPONGE, y: Math.round(GY / 2), fx: SPONGE, v: 0.5 }); },
   empty: () => {},
 };
 
 function loadPreset(name) {
   preset = name;
-  wall.fill(0); sources = []; plane = false;
+  wall.fill(0); sources = []; plane = false; c2.fill(C2); camVar = false;
   PRESETS[name](P());
   calm();
   document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
-  setMode(name === "double" || name === "single" ? "int" : mode);
+  setMode(name === "double" || name === "single" ? "int" : name === "refract" || name === "doppler" ? "wave" : mode);
 }
 
 // =====================================================================
@@ -340,50 +373,41 @@ function resize() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-// Parlaklık renk skalası: koyu → mavi → camgöbeği → beyaz
-const STOPS = [[0, 5, 7, 13], [0.35, 30, 70, 200], [0.7, 90, 220, 255], [1, 255, 255, 255]];
-function ramp(v, out) {
-  for (let k = 1; k < STOPS.length; k++) {
-    if (v <= STOPS[k][0]) {
-      const a = STOPS[k - 1], b = STOPS[k], f = (v - a[0]) / (b[0] - a[0]);
-      out[0] = a[1] + (b[1] - a[1]) * f; out[1] = a[2] + (b[2] - a[2]) * f; out[2] = a[3] + (b[3] - a[3]) * f;
-      return;
-    }
-  }
-  out[0] = 255; out[1] = 255; out[2] = 255;
-}
-
-const tmp = [0, 0, 0];
+// Su yüzeyi ekran kartında çizilir: ızgara değerleri iki kez türevlenebilir eğrilerle (B-spline) birleştirilir,
+// böylece dalgalar ve engeller her çözünürlükte pürüzsüz görünür.
+const SU = Cizim.golge(`uniform sampler2D tU,tW,tC; uniform vec2 uG; uniform int uKip, uCam, uDuvar; uniform float uEg;
+void main(){ vec2 g=P/uBoy*uG, o=uG/uBoy; float px=length(o)*uPx; vec3 c; vec3 q=uCam==1? bik(tC,g):vec3(1.,0.,0.); float cam=q.x;
+ if(uKip==0){ vec4 h=bik2(tU,g); float lap=h.w*uEg;
+  vec3 n=normalize(vec3(-h.yz*5.5*uEg,1.)); vec3 L=normalize(vec3(-.55,-.65,.62)), V=vec3(0.,0.,1.), H=normalize(L+V);
+  float dif=max(0.,dot(n,L)), sp=pow(max(0.,dot(n,H)),70.)*1.5+pow(max(0.,dot(n,H)),14.)*.22; float isik=clamp(1.-lap*3.2,.25,3.);  // dalga tepeleri ışığı mercek gibi toplar
+  float t=tanh(h.x*1.6)*.5+.5; c=mix(vec3(.010,.060,.095),vec3(.045,.30,.37),t*t*(3.-2.*t)); c*=(.30+1.05*dif)*mix(1.,isik,.45); vec3 R=reflect(-V,n); c+=vec3(.55,.75,.85)*pow(1.-max(0.,n.z),2.)*1.2*max(0.,.4-R.y); c+=vec3(1.,.96,.88)*sp; }
+ else { float v=1.-exp(-sqrt(max(0.,bik(tU,g).x))*3.2); c=v<.35?mix(vec3(.020,.022,.032),vec3(.13,.22,.62),v/.35):v<.7?mix(vec3(.13,.22,.62),vec3(.98,.66,.30),(v-.35)/.35):mix(vec3(.98,.66,.30),vec3(1.,.98,.93),(v-.7)/.3); }
+ if(uCam==1){ float ic=smoothstep(.85,.75,cam); c=mix(c,c*1.12+vec3(.055,.075,.085),ic); float k=abs(cam-.8)/max(length(q.yz)*px/uPx,1e-4); c+=vec3(.55,.62,.66)*(1.-smoothstep(.4,1.4,k))*step(.02,length(q.yz)); }
+ // engeller: kenarı yuvarlatılmış açık renk taş, üstten ışıklı, suya gölge düşürür
+ if(uDuvar==1){ vec3 ws=bik(tW,g); float w=ws.x, gol=bil(tW,g-vec2(2.2,2.6)); c*=1.-.45*smoothstep(.15,.75,gol)*(1.-smoothstep(.4,.6,w));
+ float aa=max(length(ws.yz)*px,.02), m=smoothstep(.5-aa,.5+aa,w); if(m>0.){ vec3 n=normalize(vec3(-ws.yz*3.2,1.)); float d=dot(n,normalize(vec3(-.5,-.6,.65))); float tx=fbm(vec3(P*.16,3.),4); c=mix(c,vec3(.60,.585,.55)*(.25+.85*max(0.,d))*(.86+.28*tx),m); } }
+ c+=(hash1(vec3(P,1.))-.5)/255.; renk=vec4(c,1.); }`);
+const DU = {}, DW = {}, DC = {};
+let duvarF = null, camF = null;
 function render() {
-  const d = img.data;
-  for (let i = 0, j = 0; i < N; i++, j += 4) {
-    if (wall[i]) {
-      // taş/beton engel: üst-sol kenarı açık, alt-sağ kenarı koyu (kabartma)
-      const lit = (i % GX > 0 && !wall[i - 1]) || (i >= GX && !wall[i - GX]), dark = (i % GX < GX - 1 && !wall[i + 1]) || (i + GX < N && !wall[i + GX]);
-      const k = lit ? 1.25 : dark ? 0.6 : 1; d[j] = 118 * k; d[j + 1] = 116 * k; d[j + 2] = 110 * k; d[j + 3] = 255; continue;
-    }
-    if (mode === "wave") {
-      // Dalga leğeni görünümü: su yüzeyinin eğimine göre ışık (tepeler parlak, çukurlar koyu) + yansıma
-      const x = i % GX;
-      const ul = x > 0 ? u[i - 1] : u[i], ur = x < GX - 1 ? u[i + 1] : u[i], uu = i >= GX ? u[i - GX] : u[i], ud = i + GX < N ? u[i + GX] : u[i];
-      const sx_ = (ur - ul) * 9, sy_ = (ud - uu) * 9, h = Math.tanh(u[i] * 2.2);
-      const nd = (sx_ * 0.6 + sy_ * 0.8) / Math.sqrt(1 + sx_ * sx_ + sy_ * sy_); // ışık sol üstten
-      const lam = Math.max(0, Math.min(1, 0.32 - 0.9 * nd));
-      const spec = Math.pow(Math.max(0, -nd), 4) * 1.4;
-      const up = Math.max(0, h) * 0.5;
-      d[j] = 4 + 46 * lam + 235 * spec + 40 * up;
-      d[j + 1] = 12 + 108 * lam + 230 * spec + 70 * up;
-      d[j + 2] = 17 + 128 * lam + 220 * spec + 75 * up;
-    } else {
-      ramp(1 - Math.exp(-Math.sqrt(inten[i]) * 3.2), tmp);
-      d[j] = tmp[0]; d[j + 1] = tmp[1]; d[j + 2] = tmp[2];
-    }
-    d[j + 3] = 255;
+  duvarF ??= new Float32Array(N); camF ??= new Float32Array(N);
+  // Engel haritasını hafifçe yumuşat: basamaklı hücreler düzgün bir eğriye dönüşür
+  let duvar = 0;
+  for (let i = GX + 1; i < N - GX - 1; i++) {
+    const v = wall[i] * 4 + (wall[i - 1] + wall[i + 1] + wall[i - GX] + wall[i + GX]) * 2 + wall[i - GX - 1] + wall[i - GX + 1] + wall[i + GX - 1] + wall[i + GX + 1];
+    duvarF[i] = v / 11; duvar |= v;
   }
-  gctx.putImageData(img, 0, 0);
-  ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(grid, 0, 0, W, H);
-
+  if (camVar) for (let i = 0; i < N; i++) camF[i] = Math.sqrt(c2[i]) / C;
+  Object.assign(DU, { data: mode === "wave" ? u : inten, w: GX, h: GY }); Object.assign(DW, { data: duvarF, w: GX, h: GY }); Object.assign(DC, { data: camF, w: GX, h: GY });
+  if (!SU.ciz(ctx, 0, 0, W, H, { uG: [GX, GY], uKip: mode === "wave" ? 0 : 1, uCam: camVar ? 1 : 0, uDuvar: duvar ? 1 : 0, uEg: plane ? 0.4 : 1.1 }, { tU: DU, tW: DW, tC: DC })) {
+    // ekran kartı yoksa sade yedek
+    const d = img.data;
+    for (let i = 0, j = 0; i < N; i++, j += 4) {
+      const v = wall[i] ? 0.6 : mode === "wave" ? 0.3 + 0.3 * Math.tanh(u[i] * 2) : 1 - Math.exp(-Math.sqrt(inten[i]) * 3.2);
+      d[j] = 255 * v * (wall[i] ? 1 : 0.6); d[j + 1] = 240 * v; d[j + 2] = 235 * v; d[j + 3] = 255;
+    }
+    gctx.putImageData(img, 0, 0); ctx.drawImage(grid, 0, 0, W, H);
+  }
   const sx = W / GX, sy = H / GY;
   // Kaynaklar
   // kaynaklar: suya dalıp çıkan küçük çelik uç
@@ -397,14 +421,14 @@ function render() {
 }
 
 function drawScreen(sx, sy) {
-  const XS = GX - SPONGE - 6;
+  const XS = GX - SPONGE - px240(6);
   let max = 1e-9;
   for (let y = SPONGE; y < GY - SPONGE; y++) max = Math.max(max, inten[y * GX + XS]);
   const x0 = (XS + 0.5) * sx, span = W - x0 - 8;
   ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0, H); ctx.stroke();
   ctx.fillStyle = "rgba(5,7,13,.55)"; ctx.fillRect(x0 + 1, 0, W - x0, H);
-  ctx.strokeStyle = "#e9b45a"; ctx.lineWidth = 1.8;
+  ctx.strokeStyle = "#e9b45a"; ctx.lineWidth = 1.8; ctx.lineJoin = "round";
   ctx.beginPath();
   for (let y = SPONGE; y < GY - SPONGE; y++) {
     const px = x0 + (inten[y * GX + XS] / max) * span, py = (y + 0.5) * sy;
@@ -418,11 +442,13 @@ function drawScreen(sx, sy) {
 // =====================================================================
 // 7) ANA DÖNGÜ
 // =====================================================================
-function frame() {
-  const p = P();
-  if (running) for (let k = 0; k < p.speed; k++) step(p);
+let last = performance.now(), birikim = 0;
+function frame(now) {
+  // Hız, ekranın yenileme hızından bağımsız: saniyede 60·hız·KAT adım
+  const p = P(), dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+  if (running) { birikim += dt * 60 * p.speed * KAT; while (birikim >= 1) { step(p); birikim--; } }
   render();
-  $("#info").textContent = `${t("time")}: ${(steps / 60).toFixed(1)} s`;
+  $("#info").textContent = `${t("time")}: ${(steps / 60 / KAT).toFixed(1)} s`;
   requestAnimationFrame(frame);
 }
 
@@ -490,11 +516,11 @@ function brush(cx, cy, rad, fn) {
     if (x >= 0 && y >= 0 && x < GX && y < GY && (x - cx) ** 2 + (y - cy) ** 2 <= rad * rad) fn(y * GX + x);
 }
 function paintAt(cx, cy) {
-  if (tool === "wall") brush(cx, cy, 1, (i) => { wall[i] = 1; u[i] = up[i] = 0; });
+  if (tool === "wall") brush(cx, cy, px240(1), (i) => { wall[i] = 1; u[i] = up[i] = 0; });
   if (tool === "erase") {
-    brush(cx, cy, 3, (i) => (wall[i] = 0));
-    sources = sources.filter((s) => (s.x - cx) ** 2 + (s.y - cy) ** 2 > 16);
-    if (plane && Math.abs(cx - PX) <= 3) plane = false;
+    brush(cx, cy, px240(3), (i) => (wall[i] = 0));
+    sources = sources.filter((s) => (s.x - cx) ** 2 + (s.y - cy) ** 2 > 16 * KAT * KAT);
+    if (plane && Math.abs(cx - PX) <= 3 * KAT) plane = false;
   }
 }
 let painting = null;
@@ -558,6 +584,7 @@ $("#share").onclick = async () => {
   q.set("w", encodeWalls());
   q.set("s", sources.map((s) => `${(s.x / GX).toFixed(3)},${(s.y / GY).toFixed(3)}`).join(";"));
   if (plane) q.set("pl", "1");
+  if (["refract", "lens", "doppler"].includes(preset)) { for (const k of ["g", "w", "s", "pl"]) q.delete(k); q.set("p", preset); }
   q.set("m", mode); q.set("lang", lang);
   const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
   try { await navigator.clipboard.writeText(link); toast(t("copied")); }
@@ -583,7 +610,7 @@ function loadFromUrl() {
 // =====================================================================
 window.addEventListener("resize", resize);
 resize();
-GY = Math.max(80, Math.min(400, Math.round((GX * H) / Math.max(W, 1))));
+GY = Math.max(80, Math.min(560, Math.round((GX * H) / Math.max(W, 1))));
 grid.width = GX; grid.height = GY;
 img = gctx.createImageData(GX, GY);
 allocate();

@@ -66,7 +66,8 @@
   @media (max-width: 800px) {
     .hud { flex-direction: column; gap: 3px; font-size: 12px; }
     .hud > :last-child { opacity: .8; }
-    .note { top: 52px; font-size: 24px; }
+    .note { top: 62px; font-size: 18px; }
+    .hud > :last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; align-self: flex-start; }
     .app { flex-direction: column; height: auto; }
     .stage { height: 60vh; flex: none; }
     .panel { width: 100%; border-left: none; border-top: 1px solid var(--border); padding: 16px; }
@@ -212,7 +213,7 @@ const T = () => parseFloat($("#ten").value);                // N
 const L = () => parseFloat($("#len").value);                // m
 const MU = () => parseFloat($("#mu").value) / 1000;         // kg/m (arayüzde g/m)
 const f1 = () => Math.sqrt(T() / MU()) / (2 * L());
-const decay = (n) => 0.9 + 0.35 * n;                        // yüksek harmonikler daha çabuk söner (1/s)
+const decay = (n) => 0.55 + 0.12 * n + 0.012 * n * n;                        // yüksek harmonikler daha çabuk söner (1/s)
 
 // Teli p noktasından (0..1) h yüksekliğinde üçgen şeklinde çekip bırakma:
 // aₙ = 2h sin(nπp) / (n²π² p (1−p))
@@ -259,9 +260,9 @@ function playSound() {
       const peak = 0.55 * Math.abs(a);
       g.gain.setValueAtTime(0, now);
       g.gain.linearRampToValueAtTime(peak, now + 0.004);
-      g.gain.setTargetAtTime(0, now + 0.004, 1 / decay(n) / 1.2);
+      g.gain.setTargetAtTime(0, now + 0.004, 1 / decay(n));
       o.connect(g); g.connect(master);
-      o.start(now); o.stop(now + 6);
+      o.start(now); o.stop(now + 9);
       voices.push({ o, g });
     }
   } catch (e) { /* ses desteklenmiyorsa sessiz devam et */ }
@@ -382,7 +383,7 @@ function draw() {
     ctx.fillStyle = "#8d9096"; ctx.textAlign = "center"; ctx.font = "10px 'JetBrains Mono Variable', monospace";
     ctx.fillText(n, spec.x + (n - 0.5) * bw, spec.y + spec.h - 4);
   }
-  ctx.textAlign = "left"; ctx.font = "12px system-ui, sans-serif";
+  ctx.textAlign = "left"; ctx.font = "11px 'JetBrains Mono Variable', monospace";
   // ses dalgası (gerçek zaman ölçeği, 20 ms)
   if (wave) {
     ctx.fillStyle = "#8d9096"; ctx.fillText(t("wave"), wave.x, wave.y - 4);
@@ -396,7 +397,7 @@ function draw() {
       vals.push(y); peak = Math.max(peak, Math.abs(y));
     }
     const sc = peak > 1e-9 ? (wave.h / 2 - 8) / Math.max(peak, 0.05 * Math.exp(-age)) : 0;
-    ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 1.5; ctx.beginPath();
+    ctx.strokeStyle = "#d8dade"; ctx.lineWidth = 1.5; ctx.beginPath();
     vals.forEach((y, i) => { const px = wave.x + (i / 400) * wave.w, py = mid - y * Math.min(sc, (wave.h / 2 - 8) / Math.max(peak, 1e-9)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
     ctx.stroke();
   }

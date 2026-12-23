@@ -303,14 +303,14 @@ const PRESETS = {
     place("ammeter", 2, 5, "h");
   },
   divider() {
-    loop(2, 1, 7, 6); place("battery", 2, 3, "v");
-    place("resistor", 7, 2, "v", { value: 20 }); place("resistor", 7, 4, "v", { value: 10 });
-    place("wire", 7, 3, "h"); place("voltmeter", 8, 3, "v"); place("wire", 8, 4, "v"); place("wire", 8, 5, "v"); place("wire", 7, 6, "h");
+    loop(1, 1, 5, 6); place("battery", 1, 3, "v");
+    place("resistor", 5, 2, "v", { value: 20 }); place("resistor", 5, 4, "v", { value: 10 });
+    place("wire", 5, 3, "h"); place("wire", 6, 3, "h"); place("voltmeter", 7, 4, "v"); place("wire", 7, 3, "v"); place("wire", 7, 5, "v"); place("wire", 5, 6, "h"); place("wire", 6, 6, "h");
   },
   rc() {
-    loop(2, 2, 7, 5); place("battery", 2, 3, "v"); place("switch", 3, 2, "h"); place("resistor", 5, 2, "h", { value: 10 });
-    place("capacitor", 7, 3, "v", { value: 0.5 });
-    place("wire", 7, 3, "h"); place("voltmeter", 8, 3, "v"); place("wire", 7, 4, "h");
+    loop(1, 2, 5, 5); place("battery", 1, 3, "v"); place("switch", 2, 2, "h"); place("resistor", 4, 2, "h", { value: 10 });
+    place("capacitor", 5, 3, "v", { value: 0.5 });
+    place("wire", 5, 3, "h"); place("wire", 6, 3, "h"); place("voltmeter", 7, 3, "v"); place("wire", 5, 4, "h"); place("wire", 6, 4, "h");
   },
   short() { loop(2, 2, 7, 5); place("battery", 2, 3, "v"); place("bulb", 7, 3, "v"); place("wire", 4, 2, "v"); place("wire", 4, 3, "v"); place("wire", 4, 4, "v"); },
   empty() {},
@@ -356,105 +356,135 @@ const fmt = (v, u) => {
   return (v * 1000).toFixed(1) + " m" + u;
 };
 
-function drawPart(p, now) {
+// Direnç renk kodu: iki rakam + çarpan + tolerans (altın %5)
+const BANT = ["#111111", "#6b3a1e", "#c0392b", "#d9782d", "#e0c040", "#3f8f4f", "#2f62b0", "#7a4bb0", "#8a8a8a", "#f0f0f0"], ALTIN = "#c9a24a";
+function bantlar(v) {
+  if (v < 10) { const n = Math.round(v * 10); return [BANT[Math.floor(n / 10)], BANT[n % 10], ALTIN, ALTIN]; }
+  if (v < 100) { const n = Math.round(v); return [BANT[Math.floor(n / 10)], BANT[n % 10], BANT[0], ALTIN]; }
+  return [BANT[1], BANT[0], BANT[1], ALTIN];
+}
+const OLCEK = { ammeter: [0.1, 0.3, 1, 3, 10, 30, 100, 300], voltmeter: [1, 3, 10, 30, 100] };
+const YAZI = "'JetBrains Mono Variable', monospace";
+
+function drawPart(p) {
   const [[ax, ay], [bx, by]] = ends(p);
   const X1 = gx(ax), Y1 = gy(ay), X2 = gx(bx), Y2 = gy(by);
-  const cx = (X1 + X2) / 2, cy = (Y1 + Y2) / 2, ang = Math.atan2(Y2 - Y1, X2 - X1);
-  const L = S;
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
-  const lead = (h) => { ctx.strokeStyle = "#b8743f"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(-h, 0); ctx.moveTo(h, 0); ctx.lineTo(L / 2, 0); ctx.stroke(); };
-  const sc = S / 60;
-  if (p === selected) { ctx.shadowColor = "#e9b45a"; ctx.shadowBlur = 16; }
+  const vert = p.o === "v", sc = S / 60, L = S / sc;
+  ctx.save(); ctx.translate((X1 + X2) / 2, (Y1 + Y2) / 2); ctx.scale(sc, sc); if (vert) ctx.rotate(Math.PI / 2);
+  // Işık her zaman sol üstten: dönük parçada yerel eksen ters döner
+  const hy = vert ? 1 : -1;
+  const silindir = (h, d) => { const g = ctx.createLinearGradient(0, hy * h, 0, -hy * h); d.forEach(([k, c]) => g.addColorStop(k, c)); return g; };
+  const cizgi = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const kutu = (x, y, w, h, q) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, q); ctx.fill(); };
+  const yazi = (s, x, y, renk = "#b9bbc0", boy = 11, kal = 500) => { ctx.save(); ctx.translate(x, y); if (vert) ctx.rotate(-Math.PI / 2); ctx.fillStyle = renk; ctx.font = `${kal} ${boy}px ${YAZI}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, 0, 0.5); ctx.restore(); };
+  // Etiket: yatay parçada altta, dikey parçada sağda (sağ kenara yakınsa ya da kondansatörse solda)
+  const sol = p.type === "capacitor" || p.x >= COLS - 2;
+  const etiket = (s, uz, renk, kutulu) => {
+    ctx.save(); if (vert) ctx.rotate(-Math.PI / 2);
+    ctx.font = `500 11px ${YAZI}`; const w = ctx.measureText(s).width, x = vert ? (sol ? -uz - 4 - w : uz + 4) : -w / 2, yy = vert ? 0 : uz + 9;
+    if (kutulu) { ctx.fillStyle = "rgba(14,15,18,.92)"; ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(x - 5, yy - 9, w + 10, 18, 5); ctx.fill(); ctx.stroke(); }
+    ctx.fillStyle = renk; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(s, x, yy + 0.5); ctx.restore();
+  };
+  const golge = (w, h) => { ctx.save(); ctx.translate(vert ? 3 : 2, vert ? -2 : 3); ctx.fillStyle = "rgba(0,0,0,.45)"; kutu(-w / 2, -h / 2, w, h, 6); ctx.restore(); };
+  const uc = (h) => { ctx.lineCap = "round"; ctx.strokeStyle = "#7e4a26"; ctx.lineWidth = 3.6; cizgi(-L / 2, 0, -h, 0); cizgi(h, 0, L / 2, 0); ctx.strokeStyle = "#d59263"; ctx.lineWidth = 1.5; cizgi(-L / 2, hy * 0.6, -h, hy * 0.6); cizgi(h, hy * 0.6, L / 2, hy * 0.6); ctx.lineCap = "butt"; };
+  if (p === selected) { ctx.strokeStyle = "rgba(233,180,90,.9)"; ctx.fillStyle = "rgba(233,180,90,.07)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.roundRect(-29, p.type === "wire" ? -8 : -22, 58, p.type === "wire" ? 16 : 44, 8); ctx.fill(); ctx.stroke(); }
+  const s = p.plus === "b" ? 1 : -1;   // + ucunun yönü (yerel x)
   switch (p.type) {
     case "wire": {
       const hot = Math.min(1, Math.abs(p.I) / 20);
-      // bakır tel: koyu kenar, gövde ve üstte ince parlama; çok akımda kızarır
-      const body = hot > 0.25 ? `rgb(${200 + 55 * hot},${120 - 70 * hot},${70 - 50 * hot})` : "#b8743f";
       ctx.lineCap = "round";
-      ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-L / 2, 1); ctx.lineTo(L / 2, 1); ctx.stroke();
-      ctx.strokeStyle = body; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(L / 2, 0); ctx.stroke();
-      ctx.strokeStyle = hot > 0.25 ? "rgba(255,230,180,.7)" : "rgba(255,214,170,.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-L / 2, -1); ctx.lineTo(L / 2, -1); ctx.stroke();
-      if (hot > 0.5) { ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = `rgba(255,120,40,${(hot - 0.5) * 0.5})`; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(L / 2, 0); ctx.stroke(); ctx.globalCompositeOperation = "source-over"; }
+      ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = 5; cizgi(-L / 2, -hy * 1.4, L / 2, -hy * 1.4);
+      ctx.strokeStyle = hot > 0.25 ? `rgb(${170 + 80 * hot},${95 - 45 * hot},${50 - 30 * hot})` : "#a4653a"; ctx.lineWidth = 3.8; cizgi(-L / 2, 0, L / 2, 0);
+      ctx.strokeStyle = hot > 0.25 ? "rgba(255,225,170,.8)" : "#dfa277"; ctx.lineWidth = 1.2; cizgi(-L / 2, hy * 0.8, L / 2, hy * 0.8);
+      if (hot > 0.5) { ctx.globalCompositeOperation = "lighter"; for (const [w, a] of [[16, 0.12], [9, 0.22]]) { ctx.strokeStyle = `rgba(255,110,40,${(hot - 0.5) * 2 * a})`; ctx.lineWidth = w; cizgi(-L / 2, 0, L / 2, 0); } ctx.globalCompositeOperation = "source-over"; }
       break;
     }
     case "battery": {
-      lead(14 * sc);
-      ctx.fillStyle = "#2a3346"; ctx.fillRect(-14 * sc, -13 * sc, 28 * sc, 26 * sc);
-      const s = p.plus === "b" ? 1 : -1;   // + ucunun yönü (yerel x)
-      ctx.fillStyle = "#ff6b4a"; ctx.fillRect(s > 0 ? 2 * sc : -14 * sc, -13 * sc, 12 * sc, 26 * sc);
-      ctx.fillStyle = "#e6e9ef"; ctx.font = `700 ${12 * sc}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.save(); ctx.rotate(-ang);
-      const vert = Math.abs(Math.sin(ang)) > 0.5;
-      ctx.textAlign = vert ? "right" : "center";
-      ctx.fillText(`${p.value.toFixed(p.value % 1 ? 1 : 0)} V`, vert ? -20 * sc : 0, vert ? 0 : 24 * sc);
-      ctx.textAlign = "center";
-      ctx.restore();
-      ctx.fillStyle = "#fff"; ctx.font = `700 ${11 * sc}px system-ui`;
-      ctx.save(); ctx.translate(s * 8 * sc, 0); ctx.rotate(-ang); ctx.fillText("+", 0, 0); ctx.restore();
-      ctx.save(); ctx.translate(-s * 8 * sc, 0); ctx.rotate(-ang); ctx.fillText("−", 0, 0); ctx.restore();
+      uc(20); golge(42, 24);
+      ctx.save(); ctx.scale(s, 1);            // + ucu sağa bakacak biçimde çiz
+      ctx.fillStyle = silindir(4.5, [[0, "#f3f4f5"], [0.5, "#aeb3ba"], [1, "#5f656d"]]); kutu(20, -4.5, 4.5, 9, 1.5);
+      ctx.fillStyle = "#17191d"; kutu(-21, -11.5, 42, 23, 3);
+      ctx.save(); ctx.beginPath(); ctx.roundRect(-21, -11.5, 42, 23, 3); ctx.clip();
+      ctx.fillStyle = "#c98f45"; ctx.fillRect(8, -12, 14, 24);
+      ctx.fillStyle = "#f0d29a"; ctx.fillRect(7, -12, 1, 24);
+      ctx.fillStyle = "#8f959d"; ctx.fillRect(-21, -12, 2.4, 24); ctx.fillRect(19, -12, 2, 24);
+      ctx.fillStyle = silindir(11.5, [[0, "rgba(0,0,0,.35)"], [0.16, "rgba(255,255,255,.16)"], [0.3, "rgba(255,255,255,.42)"], [0.42, "rgba(255,255,255,.06)"], [0.75, "rgba(0,0,0,.28)"], [1, "rgba(0,0,0,.62)"]]); ctx.fillRect(-21, -12, 42, 24);
+      ctx.restore(); ctx.restore();
+      yazi("+", s * 14, 0, "#1a1206", 13, 700); yazi("−", -s * 14, 0, "#d7d9dd", 13, 700);
+      etiket(`${p.value.toFixed(p.value % 1 ? 1 : 0)} V`, 14, "#e9b45a");
       break;
     }
     case "resistor": {
-      lead(16 * sc);
-      ctx.strokeStyle = "#e6e9ef"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-16 * sc, 0);
-      for (let k = 0; k < 6; k++) ctx.lineTo((-16 + (k + 0.5) * 32 / 6) * sc, (k % 2 ? 7 : -7) * sc);
-      ctx.lineTo(16 * sc, 0); ctx.stroke();
-      ctx.save(); ctx.rotate(-ang); ctx.fillStyle = "#8b93a7"; ctx.font = `${11 * sc}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      const vr = Math.abs(Math.sin(ang)) > 0.5;
-      ctx.textAlign = vr ? "left" : "center"; ctx.fillText(`${p.value} Ω`, vr ? 14 * sc : 0, vr ? 0 : -17 * sc); ctx.restore();
+      uc(17); golge(36, 14);
+      const govde = () => { ctx.beginPath(); ctx.moveTo(-18, 0); ctx.bezierCurveTo(-18, -8.5, -14, -8.5, -11, -7.6); ctx.bezierCurveTo(-8, -6, -8, -6, -5, -6); ctx.lineTo(5, -6); ctx.bezierCurveTo(8, -6, 8, -6, 11, -7.6); ctx.bezierCurveTo(14, -8.5, 18, -8.5, 18, 0); ctx.bezierCurveTo(18, 8.5, 14, 8.5, 11, 7.6); ctx.bezierCurveTo(8, 6, 8, 6, 5, 6); ctx.lineTo(-5, 6); ctx.bezierCurveTo(-8, 6, -8, 6, -11, 7.6); ctx.bezierCurveTo(-14, 8.5, -18, 8.5, -18, 0); ctx.closePath(); };
+      govde(); ctx.fillStyle = "#d8bd92"; ctx.fill(); ctx.save(); ctx.clip();
+      bantlar(p.value).forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect([-13.5, -6, 0, 10.5][k], -9, 3.4, 18); });
+      ctx.fillStyle = silindir(8.5, [[0, "rgba(0,0,0,.2)"], [0.2, "rgba(255,255,255,.2)"], [0.32, "rgba(255,255,255,.6)"], [0.46, "rgba(255,255,255,.05)"], [0.8, "rgba(0,0,0,.25)"], [1, "rgba(0,0,0,.5)"]]); ctx.fillRect(-19, -9, 38, 18); ctx.restore();
+      const P = p.I * p.I * p.value; if (P > 2) { ctx.globalCompositeOperation = "lighter"; govde(); ctx.fillStyle = `rgba(255,80,20,${Math.min(0.55, (P - 2) / 40)})`; ctx.fill(); ctx.globalCompositeOperation = "source-over"; }
+      etiket(`${p.value} Ω`, 10, "#b9bbc0");
       break;
     }
     case "bulb": {
-      lead(13 * sc);
-      const P = p.I * p.I * p.value, b = p.burnt ? 0 : Math.min(1.2, P / BULB_FULL);
-      if (b > 0.01) {
-        const g = ctx.createRadialGradient(0, 0, 2, 0, 0, 44 * sc * Math.sqrt(b));
-        g.addColorStop(0, `rgba(255,236,150,${0.9 * Math.min(1, b)})`); g.addColorStop(1, "rgba(255,200,80,0)");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 44 * sc * Math.sqrt(b), 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.fillStyle = p.burnt ? "#2b2b2b" : `rgb(${60 + 195 * Math.min(1, b)},${60 + 176 * Math.min(1, b)},${70 + 80 * Math.min(1, b)})`;
-      ctx.strokeStyle = "#dfe4ee"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(0, 0, 13 * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = p.burnt ? "#666" : "#5a4a2a"; ctx.lineWidth = 1.5; ctx.beginPath();
-      if (p.burnt) { ctx.moveTo(-6 * sc, -6 * sc); ctx.lineTo(6 * sc, 6 * sc); ctx.moveTo(6 * sc, -6 * sc); ctx.lineTo(-6 * sc, 6 * sc); }
-      else { ctx.moveTo(-8 * sc, 0); for (let k = 0; k < 4; k++) ctx.arc((-6 + k * 4) * sc, 0, 2 * sc, Math.PI, 0); }
-      ctx.stroke();
+      const P = p.I * p.I * p.value, b = p.burnt ? 0 : Math.min(1.4, P / BULB_FULL), k = Math.min(1, b);
+      uc(14);
+      if (b > 0.004) { ctx.globalCompositeOperation = "lighter"; const R = 24 + 58 * Math.sqrt(b), g = ctx.createRadialGradient(0, 0, 3, 0, 0, R); const c = `255,${Math.round(130 + 85 * k)},${Math.round(50 + 105 * k)}`; g.addColorStop(0, `rgba(${c},${0.75 * Math.pow(k, 0.6)})`); g.addColorStop(0.3, `rgba(${c},${0.26 * Math.pow(k, 0.6)})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill(); ctx.globalCompositeOperation = "source-over"; }
+      // pirinç halka, cam küre, tutucu teller ve sarmal flaman
+      ctx.strokeStyle = silindir(17, [[0, "#f1d79c"], [0.5, "#a9803a"], [1, "#54401c"]]); ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, 0, 16.6, 0, 7); ctx.stroke();
+      const cg = ctx.createRadialGradient(-3, hy * 5, 1, 0, 0, 16); cg.addColorStop(0, p.burnt ? "rgba(70,66,62,.75)" : `rgba(${70 + 185 * k},${80 + 150 * k},${92 + 80 * k},${0.32 + 0.45 * k})`); cg.addColorStop(1, p.burnt ? "rgba(16,15,14,.92)" : `rgba(${24 + 200 * k},${28 + 130 * k},${34 + 46 * k},.6)`);
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, 15.3, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#8d929a"; ctx.lineWidth = 1.2; cizgi(-14, 0, -7, 0); cizgi(7, 0, 14, 0);
+      const flaman = () => { ctx.beginPath(); for (let i = 0; i <= 84; i++) { const u = i / 84, a = u * 10 * Math.PI, x = -7 + 14 * u + Math.cos(a) * 0.7 - 0.7, yy = -Math.sin(a) * 3.4; if (p.burnt && u > 0.42 && u < 0.6) { ctx.moveTo(x, yy); continue; } i ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke(); };
+      if (k > 0.004) { ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = `rgba(255,${Math.round(110 + 110 * k)},${Math.round(30 + 110 * k)},${0.5 * Math.sqrt(k)})`; ctx.lineWidth = 2.6; flaman(); ctx.globalCompositeOperation = "source-over"; }
+      ctx.strokeStyle = p.burnt ? "#5b5752" : `rgb(${120 + 135 * Math.pow(k, 0.3)},${100 + 148 * Math.pow(k, 0.6)},${88 + 140 * k})`; ctx.lineWidth = 0.8; flaman();
+      ctx.save(); if (vert) ctx.rotate(-Math.PI / 2); ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineCap = "round"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, 12.2, Math.PI * 1.08, Math.PI * 1.36); ctx.stroke(); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, 12.2, Math.PI * 1.41, Math.PI * 1.46); ctx.stroke(); ctx.lineCap = "butt"; ctx.restore();
       break;
     }
     case "switch": {
-      ctx.strokeStyle = "#b8743f"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(-12 * sc, 0); ctx.moveTo(12 * sc, 0); ctx.lineTo(L / 2, 0); ctx.stroke();
-      ctx.fillStyle = "#dfe4ee"; ctx.beginPath(); ctx.arc(-12 * sc, 0, 3.5 * sc, 0, Math.PI * 2); ctx.arc(12 * sc, 0, 3.5 * sc, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = p.closed ? "#6ee7a0" : "#ff9a8a"; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(-12 * sc, 0);
-      const a = p.closed ? 0 : -0.6; ctx.lineTo(-12 * sc + 26 * sc * Math.cos(a), 26 * sc * Math.sin(a)); ctx.stroke();
+      uc(15); golge(44, 18);
+      ctx.fillStyle = "#22252a"; kutu(-22, -9, 44, 18, 4); ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.roundRect(-22, -9, 44, 18, 4); ctx.stroke();
+      ctx.fillStyle = "#b98d3e"; kutu(-18, -4.5, 8, 9, 1.5); kutu(10, -4.5, 8, 9, 1.5); ctx.fillStyle = "#e8c983"; ctx.fillRect(-18, hy > 0 ? 2.8 : -4.5, 8, 1.6); ctx.fillRect(10, hy > 0 ? 2.8 : -4.5, 8, 1.6);
+      ctx.save(); ctx.translate(-14, 0); ctx.rotate(p.closed ? 0 : hy * 0.62);
+      ctx.fillStyle = "rgba(0,0,0,.4)"; kutu(0, -hy * 2 - 2, 33, 4, 2);
+      ctx.fillStyle = silindir(2.2, [[0, "#fbe9bd"], [0.5, "#cfa452"], [1, "#7c5c22"]]); kutu(-2, -2.2, 28, 4.4, 2);
+      ctx.fillStyle = silindir(3.6, [[0, "#5b616a"], [0.4, "#2d3138"], [1, "#101215"]]); kutu(22, -3.6, 15, 7.2, 3.4); ctx.restore();
+      ctx.fillStyle = "#f2e2b6"; ctx.beginPath(); ctx.arc(-14, 0, 2, 0, 7); ctx.fill(); ctx.fillStyle = "#6a4f1f"; ctx.beginPath(); ctx.arc(-14, 0, 0.8, 0, 7); ctx.fill();
       break;
     }
     case "capacitor": {
-      lead(5 * sc);
-      ctx.strokeStyle = "#e6e9ef"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(-5 * sc, -14 * sc); ctx.lineTo(-5 * sc, 14 * sc); ctx.moveTo(5 * sc, -14 * sc); ctx.lineTo(5 * sc, 14 * sc); ctx.stroke();
-      // Dolum çubuğu: 12 V'ta tam dolu
+      uc(15); golge(34, 24);
+      ctx.save(); ctx.scale(s, 1);
+      ctx.fillStyle = "#1f3345"; kutu(-16, -11.5, 32, 23, 3.5);
+      ctx.save(); ctx.beginPath(); ctx.roundRect(-16, -11.5, 32, 23, 3.5); ctx.clip();
+      ctx.fillStyle = "#c9ced4"; ctx.fillRect(-12.5, -12, 6.5, 24); ctx.fillStyle = "#98a0a8"; ctx.fillRect(13, -12, 3, 24); ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.fillRect(11.4, -12, 1, 24);
+      ctx.fillStyle = silindir(11.5, [[0, "rgba(0,0,0,.3)"], [0.18, "rgba(255,255,255,.12)"], [0.3, "rgba(255,255,255,.45)"], [0.42, "rgba(255,255,255,.05)"], [0.75, "rgba(0,0,0,.25)"], [1, "rgba(0,0,0,.6)"]]); ctx.fillRect(-16, -12, 32, 24); ctx.restore(); ctx.restore();
+      yazi("−", -s * 9.2, 0, "#16191d", 12, 700); yazi("+", s * 6, 0, "#e8eaed", 12, 700);
+      // Dolum göstergesi: 12 V'ta tam dolu
       const q = Math.max(-1, Math.min(1, p.vc / 12));
-      ctx.save(); ctx.rotate(-ang);
-      ctx.fillStyle = "rgba(255,255,255,.1)"; ctx.fillRect(16 * sc, -14 * sc, 6 * sc, 28 * sc);
-      ctx.fillStyle = q >= 0 ? "#6ea8ff" : "#ff8a4a"; ctx.fillRect(16 * sc, 14 * sc - 28 * sc * Math.abs(q), 6 * sc, 28 * sc * Math.abs(q));
+      ctx.save(); if (vert) ctx.rotate(-Math.PI / 2);
+      const X = vert ? 17 : -17, Y = vert ? -17 : 15, w = vert ? 4 : 34, h = vert ? 34 : 4;
+      ctx.fillStyle = "rgba(255,255,255,.10)"; kutu(X, Y, w, h, 2); ctx.fillStyle = q >= 0 ? "#e9b45a" : "#d9663f";
+      if (Math.abs(q) > 0.01) vert ? kutu(X, Y + h * (1 - Math.abs(q)), w, h * Math.abs(q), 2) : kutu(X, Y, w * Math.abs(q), h, 2);
       ctx.restore();
-      ctx.save(); ctx.translate((p.plus === "b" ? 1 : -1) * 11 * sc, -12 * sc); ctx.rotate(-ang); ctx.fillStyle = "#ff6b4a"; ctx.font = `700 ${11 * sc}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("+", 0, 0); ctx.restore();
+      etiket(`${p.value} F`, vert ? 12 : 20, "#b9bbc0");
       break;
     }
     case "ammeter": case "voltmeter": {
-      lead(15 * sc);
-      ctx.fillStyle = "#0d1320"; ctx.strokeStyle = p.type === "ammeter" ? "#ffd36b" : "#6ee7f9"; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.arc(0, 0, 15 * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.save(); ctx.rotate(-ang); ctx.fillStyle = ctx.strokeStyle; ctx.font = `700 ${13 * sc}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(p.type === "ammeter" ? "A" : "V", 0, 1);
-      // Okuma etiketi
-      const txt = p.type === "ammeter" ? fmt(Math.abs(p.I), "A") : fmt(Math.abs(p.V), "V");
-      ctx.font = `700 ${12 * sc}px system-ui`;
-      const w = ctx.measureText(txt).width + 10;
-      const oy = Math.abs(Math.sin(ang)) > 0.5 ? 0 : -30 * sc, ox = Math.abs(Math.sin(ang)) > 0.5 ? 20 * sc + w / 2 : 0;
-      ctx.fillStyle = "rgba(13,19,32,.92)"; ctx.fillRect(ox - w / 2, oy - 10 * sc, w, 20 * sc);
-      ctx.fillStyle = p.type === "ammeter" ? "#ffd36b" : "#6ee7f9"; ctx.fillText(txt, ox, oy);
+      const am = p.type === "ammeter", d = Math.abs(am ? p.I : p.V), tam = OLCEK[p.type].find((x) => x >= d * 0.98) || d;
+      uc(18); golge(38, 38);
+      ctx.save(); if (vert) ctx.rotate(-Math.PI / 2);
+      const kg = ctx.createLinearGradient(-19, -19, 19, 19); kg.addColorStop(0, "#d9dce0"); kg.addColorStop(0.45, "#6f757d"); kg.addColorStop(1, "#24272c");
+      ctx.fillStyle = kg; ctx.beginPath(); ctx.arc(0, 0, 19, 0, 7); ctx.fill();
+      const yg = ctx.createRadialGradient(-4, -6, 2, 0, 0, 17); yg.addColorStop(0, "#fbf8ef"); yg.addColorStop(1, "#ddd6c4"); ctx.fillStyle = yg; ctx.beginPath(); ctx.arc(0, 0, 16.4, 0, 7); ctx.fill();
+      const aci = (u) => Math.PI * (1.2 + 0.6 * u), my = 6;
+      ctx.strokeStyle = "#3a3833"; for (let i = 0; i <= 10; i++) { const a = aci(i / 10), r1 = i % 5 ? 16.5 : 14.8; ctx.lineWidth = i % 5 ? 0.6 : 1.1; cizgi(Math.cos(a) * r1, my + Math.sin(a) * r1, Math.cos(a) * 18, my + Math.sin(a) * 18); }
+      p.ibre = (p.ibre || 0) + (Math.min(1, d / tam) - (p.ibre || 0)) * 0.2;
+      const a = aci(p.ibre); ctx.lineCap = "round"; ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 1.4; cizgi(1, my + 1.4, 1 + Math.cos(a) * 16, my + 1.4 + Math.sin(a) * 16);
+      ctx.strokeStyle = "#b8371f"; ctx.lineWidth = 1.2; cizgi(0, my, Math.cos(a) * 16.4, my + Math.sin(a) * 16.4); ctx.lineCap = "butt";
+      ctx.fillStyle = "#2a2c30"; ctx.beginPath(); ctx.arc(0, my, 2.3, 0, 7); ctx.fill();
+      ctx.fillStyle = "#2a2c30"; ctx.font = `700 7px ${YAZI}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(am ? "A" : "V", -8.5, 8.5); ctx.font = `500 5px ${YAZI}`; ctx.fillText(tam < 1 ? tam * 1000 + "m" : Math.round(tam), 9, 8.5);
+      ctx.fillStyle = "rgba(255,255,255,.22)"; ctx.beginPath(); ctx.ellipse(-4, -8, 9, 5, -0.5, 0, 7); ctx.fill();
       ctx.restore();
+      etiket(fmt(d, am ? "A" : "V"), vert ? 25 : 20, am ? "#e9b45a" : "#9fd0df", true);
       break;
     }
   }
@@ -463,7 +493,8 @@ function drawPart(p, now) {
 
 // Akan yükler: her parçada akımla orantılı hızda kayan noktalar
 function drawCharges(dt) {
-  const ccol = electrons ? "#8fc8ff" : "#ffe08a";
+  const ccol = electrons ? "#8fc8ff" : "#ffd27a";
+  const spr = drawCharges[ccol] || (drawCharges[ccol] = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); g.scale(4, 4); Cizim.glow(g, 8, 8, 8, ccol, 0.5); Cizim.glow(g, 8, 8, 2.6, "#ffffff", 1); return c; })());
   ctx.globalCompositeOperation = "lighter";
   for (const p of parts.values()) {
     if (p.type === "voltmeter") continue;
@@ -475,7 +506,7 @@ function drawCharges(dt) {
     for (let k = 0; k < 3; k++) {
       let s = (k / 3 + p.phase) % 1; if (s < 0) s += 1;
       const X = X1 + (X2 - X1) * s, Y = Y1 + (Y2 - Y1) * s;
-      Cizim.glow(ctx, X, Y, 7, ccol, 0.45); Cizim.glow(ctx, X, Y, 2.6, "#ffffff", 0.9);
+      ctx.drawImage(spr, X - 8, Y - 8, 16, 16);
     }
   }
   ctx.globalCompositeOperation = "source-over";
@@ -483,10 +514,11 @@ function drawCharges(dt) {
 
 let hover = null;
 function draw(dt) {
-  // devre tahtası: koyu yeşil-siyah laminat, delikli ızgara
-  ctx.fillStyle = "#0a0d0c"; ctx.fillRect(0, 0, W, H);
+  // devre tahtası: koyu laminat, kalaylı delikler
+  const zg = ctx.createRadialGradient(W * 0.4, H * 0.3, 0, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.6); zg.addColorStop(0, "#12161a"); zg.addColorStop(1, "#08090b");
+  ctx.fillStyle = zg; ctx.fillRect(0, 0, W, H);
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-    ctx.fillStyle = "rgba(255,255,255,.07)"; ctx.beginPath(); ctx.arc(gx(x), gy(y), 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(214,176,120,.20)"; ctx.beginPath(); ctx.arc(gx(x), gy(y), 3.4, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#050606"; ctx.beginPath(); ctx.arc(gx(x), gy(y) + 0.4, 1.8, 0, Math.PI * 2); ctx.fill();
   }
   // Yerleştirme önizlemesi
@@ -498,12 +530,12 @@ function draw(dt) {
   // Önce teller, sonra diğer parçalar (ampul parıltısı üstte kalsın)
   for (const p of parts.values()) if (p.type === "wire") drawPart(p);
   drawCharges(dt);
+  // Yük noktaları parçaların içinden geçerken gövdenin altında kalır
   for (const p of parts.values()) if (p.type !== "wire") drawPart(p);
   // Bağlantı noktaları (2'den fazla parça birleşiyorsa)
   const deg = new Map();
   for (const p of parts.values()) for (const e of ends(p)) { const k = e.join(","); deg.set(k, (deg.get(k) || 0) + 1); }
-  ctx.fillStyle = "#c9cdd2";
-  for (const [k, d] of deg) if (d > 2) { const [x, y] = k.split(",").map(Number); ctx.beginPath(); ctx.arc(gx(x), gy(y), 5, 0, Math.PI * 2); ctx.fill(); }
+  for (const [k, d] of deg) if (d > 2) { const [x, y] = k.split(",").map(Number); Cizim.sphere(ctx, gx(x), gy(y), 4.6, "#aeb3ba", { metal: true }); }   // lehim
 }
 
 // =====================================================================

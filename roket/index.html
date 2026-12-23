@@ -141,6 +141,13 @@
     <div class="section" data-i18n="experiments"></div>
     <div class="chips" id="presets"></div>
 
+    <div class="section" data-i18n="view_h"></div>
+    <div class="chips" id="cams">
+      <button data-c="earth" data-i18n="v_earth"></button>
+      <button data-c="ship" data-i18n="v_ship"></button>
+      <button data-c="moon" data-i18n="v_moon"></button>
+    </div>
+
     <div class="section" data-i18n="settings"></div>
     <label class="row">
       <span data-i18n="warp"></span><output id="warpOut"></output>
@@ -157,11 +164,13 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/dunya.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
 // =====================================================================
+const DOKUN = matchMedia("(pointer: coarse)").matches;   // dokunmatik ekran
 const I18N = {
   en: {
     back: "← All simulations", title: "Rockets & Orbits",
@@ -170,13 +179,13 @@ const I18N = {
     copied: "Link copied!", copy_manual: "Copy this link:",
     readout: "Spacecraft", alt: "Altitude", spd: "Speed", ap: "Highest point", pe: "Lowest point",
     per: "One orbit takes", kind: "Path",
-    k_circ: "circle", k_ell: "ellipse", k_esc: "escaping", k_crash: "crashed", k_fall: "falling",
+    k_circ: "circle", k_ell: "ellipse", k_esc: "escaping", k_crash: "crashed", k_home: "back home: re-entry", k_fall: "falling",
     cannon_h: "Newton's cannon", cannon_v: "Muzzle speed", cannon_fire: "Fire from the mountain",
     engine_h: "Engine", dv: "Burn size (Δv)", prograde: "Burn forward ▲", retrograde: "Burn backward ▼",
     experiments: "Experiments", settings: "Settings", warp: "Time speed",
     p_cannon: "Newton's cannon", p_iss: "ISS orbit", p_hohmann: "Climb to a higher orbit", p_escape: "Escape velocity",
-    p_moon: "Trip to the Moon",
-    hint: "Wheel / +− : zoom · ↑ ↓ : engine burns · Space: pause",
+    p_moon: "Trip to the Moon", view_h: "Camera", v_earth: "Earth", v_ship: "Follow craft", v_moon: "Moon", closest: "Closest to the Moon",
+    hint: DOKUN ? "Pinch or use +− to zoom" : "Wheel / +− : zoom · ↑ ↓ : engine burns · Space: pause",
     crash: "Impact!", moon: "Moon", t_plus: "T+",
     about_h: "What am I looking at?",
     about1: "Isaac Newton imagined a cannon on a very tall mountain. Fire slowly and the ball falls nearby; fire faster and it lands further away. At about 7.9 km/s the ground curves away beneath it as fast as it falls: the ball keeps falling but never lands. That is an orbit. The ISS does exactly this, 400 km up, going round every hour and a half.",
@@ -190,13 +199,13 @@ const I18N = {
     copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
     readout: "Uzay aracı", alt: "Yükseklik", spd: "Hız", ap: "En yüksek nokta", pe: "En alçak nokta",
     per: "Bir tur süresi", kind: "Yol",
-    k_circ: "çember", k_ell: "elips", k_esc: "kaçıyor", k_crash: "çarptı", k_fall: "düşüyor",
+    k_circ: "çember", k_ell: "elips", k_esc: "kaçıyor", k_crash: "çarptı", k_home: "eve döndü: atmosfere giriş", k_fall: "düşüyor",
     cannon_h: "Newton'un topu", cannon_v: "Atış hızı", cannon_fire: "Dağdan ateşle",
     engine_h: "Motor", dv: "Ateşleme miktarı (Δv)", prograde: "İleri ateşle ▲", retrograde: "Geri ateşle ▼",
     experiments: "Deneyler", settings: "Ayarlar", warp: "Zaman hızı",
     p_cannon: "Newton'un topu", p_iss: "ISS yörüngesi", p_hohmann: "Daha yükseğe çık", p_escape: "Kaçış hızı",
-    p_moon: "Ay'a yolculuk",
-    hint: "Tekerlek / +− : yakınlaş · ↑ ↓ : motor · Boşluk: duraklat",
+    p_moon: "Ay'a yolculuk", view_h: "Kamera", v_earth: "Dünya", v_ship: "Aracı izle", v_moon: "Ay", closest: "Ay'a en yakın geçiş",
+    hint: DOKUN ? "İki parmakla ya da +− ile yakınlaş" : "Tekerlek / +− : yakınlaş · ↑ ↓ : motor · Boşluk: duraklat",
     crash: "Çarpma!", moon: "Ay", t_plus: "T+",
     about_h: "Ne görüyorum?",
     about1: "Isaac Newton çok yüksek bir dağın tepesinde duran bir top hayal etti. Yavaş ateşlersen gülle yakına düşer, hızlı ateşlersen daha uzağa. Saniyede yaklaşık 7,9 km hızda ise yer, gülle düştüğü kadar hızla altından kıvrılıp uzaklaşır: gülle düşmeye devam eder ama hiç yere değmez. İşte yörünge budur. Uluslararası Uzay İstasyonu (ISS) tam olarak bunu yapar: 400 km yükseklikte, bir buçuk saatte bir tur atar.",
@@ -212,7 +221,7 @@ const MU_E = 398600.4, R_E = 6371;          // Dünya: GM (km³/s²) ve yarıça
 const MU_M = 4902.8, R_M = 1737, A_M = 384400;   // Ay: GM, yarıçap, yörünge yarıçapı
 const W_M = Math.sqrt((MU_E + MU_M) / A_M ** 3); // Ay'ın açısal hızı (27,3 günde bir tur)
 const MOUNTAIN = 400;                        // Newton'un hayali dağı (ISS yüksekliğinde, km)
-const TRAIL_MAX = 5000;
+const TRAIL_MAX = 2400;
 
 const $ = (s) => document.querySelector(s);
 const url = new URLSearchParams(location.search);
@@ -223,6 +232,7 @@ let crafts = [];        // {x, y, vx, vy, trail, dead, crashAt, kind}
 let simT = 0, moonOn = false, moonA0 = 0, running = true, preset = "cannon";
 let viewR = 12000;      // ekranın yarı yüksekliği (km)
 let flames = [];        // ateşleme alevleri {craft, until}
+let moonMin = Infinity;   // bu uçuşta Ay yüzeyine en yakın geçiş (km)
 let predict = null, predictAge = 99;
 
 // =====================================================================
@@ -239,6 +249,8 @@ function accel(x, y, time) {
     const [mx, my] = moonPos(time);
     const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy, d = Math.sqrt(d2);
     ax -= MU_M * dx / (d2 * d); ay -= MU_M * dy / (d2 * d);
+    // Koordinatların merkezi Dünya'dır ve Dünya da Ay'a doğru düşer: bu ivmeyi çıkarmak gerekir
+    ax -= MU_M * mx / A_M ** 3; ay -= MU_M * my / A_M ** 3;
   }
   return [ax, ay];
 }
@@ -343,7 +355,7 @@ const PRESETS = {
     setDv(0.5);
   },
 };
-const MOON_PHASE = 3.70, TLI_DV = 3.14;   // tarama ile bulundu: Ay yüzeyinden ~8.700 km geçip Dünya'ya geri dönen "serbest dönüş" yolu (Apollo gibi)
+const MOON_PHASE = 3.83, TLI_DV = 3.15;   // tarama ile bulundu: Ay yüzeyinden ~2.750 km geçip motor çalıştırmadan 6,7 günde Dünya'ya dönen "serbest dönüş" yolu (Apollo 13 gibi)
 function fireCannon(v) {
   const r = R_E + MOUNTAIN;
   const k = craft(0, -r, v ?? parseFloat($("#cv").value), 0, "ball");
@@ -353,9 +365,9 @@ function fireCannon(v) {
   predictAge = 99;
 }
 function loadPreset(name) {
-  preset = name; simT = 0; flames = []; crafts = [];
+  preset = name; simT = 0; flames = []; crafts = []; cam = "earth"; moonMin = Infinity;
   PRESETS[name]();
-  predictAge = 99;
+  predictAge = 99; camShow();
   document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
 }
 
@@ -373,8 +385,20 @@ function resize() {
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
+// Kamera: Dünya'ya, araca ya da Ay'a kilitlenir
+let cam = "earth", camX = 0, camY = 0;
+function camUpdate() {
+  const c = active();
+  [camX, camY] = cam === "ship" && c ? [c.x, c.y] : cam === "moon" && moonOn ? moonPos(simT) : [0, 0];
+}
+function setCam(k) {
+  if (k === "moon" && !moonOn) k = "earth";
+  if (k !== cam) viewR = k === "moon" ? 60000 : k === "ship" ? (moonOn ? 40000 : 3000) : moonOn ? 440000 : 12500;
+  cam = k; camShow();
+}
+const camShow = () => document.querySelectorAll("#cams button").forEach((b) => { b.classList.toggle("on", b.dataset.c === cam); b.disabled = b.dataset.c === "moon" && !moonOn; b.style.opacity = b.disabled ? 0.4 : 1; });
 const S = () => (Math.min(W, H) / 2) / viewR;   // piksel / km
-const toScreen = (x, y) => [W / 2 + x * S(), H / 2 + y * S()];
+const toScreen = (x, y) => [W / 2 + (x - camX) * S(), H / 2 + (y - camY) * S()];
 const fmtKm = (km) => (Math.abs(km) >= 10000 ? Math.round(km).toLocaleString(lang) : km.toFixed(0)) + " km";
 function fmtTime(s) {
   if (!Number.isFinite(s)) return "–";
@@ -384,7 +408,7 @@ function fmtTime(s) {
 
 function drawEarth() {
   const [sx, sy] = toScreen(0, 0), R = R_E * S();
-  Cizim.drawPlanet(ctx, sx, sy, R, "earth", { light: [-0.6, -0.35, 0.72] });
+  Cizim.drawPlanet(ctx, sx, sy, R, "earth", { light: [-0.6, -0.35, 0.72], rot: 0.5 - (simT / 86164) * 2 * Math.PI, tek: "dunya" });   // kendi ekseninde 23 sa 56 dk'da bir tur
   // Newton'un dağı (yalnızca top deneylerinde)
   if (crafts.some((c) => c.kind === "ball")) {
     const top = R_E + MOUNTAIN, w = 0.09;
@@ -394,7 +418,10 @@ function drawEarth() {
     const [cx, cy] = toScreen(R_E * Math.sin(w), -R_E * Math.cos(w));
     const mg = ctx.createLinearGradient(0, by, 0, ay); mg.addColorStop(0, "#9b8e7c"); mg.addColorStop(1, "#4d4338"); ctx.fillStyle = mg;
     ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy); ctx.fill();
-    ctx.fillStyle = "#3b3b3b"; ctx.fillRect(bx - 5, by - 6, 14, 6);
+    // top: tunç namlu ve ahşap kundak
+    const g = ctx.createLinearGradient(0, by - 8, 0, by - 2); g.addColorStop(0, "#f0cf94"); g.addColorStop(1, "#6e4a1c");
+    ctx.fillStyle = "#4a3422"; ctx.beginPath(); ctx.arc(bx, by - 1.5, 3.4, 0, 7); ctx.fill();
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(bx - 5, by - 7.5, 15, 5, 2); ctx.fill();
   }
 }
 function drawMoon() {
@@ -410,10 +437,24 @@ function drawMoon() {
 }
 function speedColor(v) {
   const u = Math.max(0, Math.min(1, (v - 3) / 9));
-  return `hsl(${200 - 190 * u}, 90%, 65%)`;
+  return Cizim.rgba(u < 0.5 ? Cizim.mix([126, 170, 205], [241, 230, 200], u * 2) : Cizim.mix([241, 230, 200], [240, 122, 72], u * 2 - 1), 1);
+}
+function drawISS() {
+  // Uluslararası Uzay İstasyonu: kafes kiriş, sekiz güneş paneli, basınçlı modüller, radyatörler
+  ctx.scale(1.25, 1.25);
+  for (const s of [-1, 1]) for (const k of [9, 13.4]) for (const y of [-1, 1]) {
+    const g = ctx.createLinearGradient(s * k - 1.7, 0, s * k + 1.7, 0); g.addColorStop(0, "#c98f3c"); g.addColorStop(0.5, "#7d5320"); g.addColorStop(1, "#b37a30");
+    ctx.fillStyle = g; ctx.fillRect(s * k - 1.7, y > 0 ? 1.2 : -10.2, 3.4, 9);
+    ctx.strokeStyle = "rgba(20,14,6,.7)"; ctx.lineWidth = 0.35; ctx.beginPath(); ctx.moveTo(s * k, y * 1.2); ctx.lineTo(s * k, y * 10.2); for (let q = 3; q < 10; q += 2) { ctx.moveTo(s * k - 1.7, y * q); ctx.lineTo(s * k + 1.7, y * q); } ctx.stroke();
+  }
+  ctx.fillStyle = "#c9ccd2"; ctx.fillRect(-15, -0.6, 30, 1.2);
+  ctx.fillStyle = "#eef0f2"; for (const s of [-1, 1]) ctx.fillRect(s * 4.6 - 0.9, 0.8, 1.8, 5);
+  const m = ctx.createLinearGradient(-1.7, 0, 1.7, 0); m.addColorStop(0, "#f8f8f8"); m.addColorStop(1, "#80858e");
+  ctx.fillStyle = m; ctx.beginPath(); ctx.roundRect(-1.6, -8, 3.2, 15, 1.4); ctx.fill(); ctx.beginPath(); ctx.roundRect(-4.4, -5.6, 8.8, 2.6, 1.2); ctx.fill();
 }
 function draw() {
-  if (!draw.sky || draw.sky.width !== Math.round(W) || draw.sky.height !== Math.round(H)) draw.sky = Cizim.stars(Math.round(W), Math.round(H), { seed: 11 });
+  camUpdate();
+  if (!draw.sky || draw.sky.w !== Math.round(W) || draw.sky.h !== Math.round(H)) draw.sky = Cizim.stars(Math.round(W), Math.round(H), { seed: 11 });
   ctx.drawImage(draw.sky, 0, 0, W, H);
   drawMoon();
   drawEarth();
@@ -421,7 +462,7 @@ function draw() {
   for (const c of crafts) {
     if (c.trail.length < 2) continue;
     ctx.strokeStyle = c.kind === "ball" ? speedColor(c.v0) : "rgba(255,210,120,.75)";
-    ctx.lineWidth = 1.6; ctx.globalAlpha = 0.85;
+    ctx.lineWidth = 1.8; ctx.globalAlpha = 0.9; ctx.lineJoin = ctx.lineCap = "round";
     ctx.beginPath();
     c.trail.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
     const [ex, ey] = toScreen(c.x, c.y); ctx.lineTo(ex, ey);
@@ -430,7 +471,7 @@ function draw() {
   ctx.globalAlpha = 1;
   // tahmin edilen yol
   if (predict && predict.pts.length > 1) {
-    ctx.strokeStyle = "rgba(110,168,255,.8)"; ctx.setLineDash([6, 6]); ctx.lineWidth = 1.3;
+    ctx.strokeStyle = "rgba(241,240,236,.5)"; ctx.setLineDash([6, 6]); ctx.lineWidth = 1.3;
     ctx.beginPath();
     predict.pts.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
     ctx.stroke(); ctx.setLineDash([]);
@@ -479,6 +520,7 @@ function draw() {
       Cizim.glow(ctx, x0 + dir * 4, 0, 14, "#ff9a3c", 0.35);
       ctx.globalCompositeOperation = "source-over";
     }
+    if (preset === "iss" && !moonOn) { drawISS(); ctx.restore(); continue; }
     // gövde: metalik, burun konisi, pencere ve kanatçıklar
     const bg = ctx.createLinearGradient(0, -4, 0, 4); bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.45, "#d9dce1"); bg.addColorStop(1, "#7d838c");
     ctx.fillStyle = "#9a3b2c"; ctx.beginPath(); ctx.moveTo(-4, -3.4); ctx.lineTo(-8, -6.5); ctx.lineTo(-7, -3.4); ctx.fill(); ctx.beginPath(); ctx.moveTo(-4, 3.4); ctx.lineTo(-8, 6.5); ctx.lineTo(-7, 3.4); ctx.fill();
@@ -496,12 +538,13 @@ function updateStats() {
   const r = Math.hypot(c.x, c.y);
   set("#sAlt", fmtKm(r - R_E));
   set("#sSpd", Math.hypot(c.vx, c.vy).toFixed(2) + " km/s");
-  if (c.dead) { set("#sKind", t("k_crash")); set("#sAp", "–"); set("#sPe", "–"); set("#sPer", "–"); return; }
+  if (c.dead) { set("#sKind", t(moonOn && c.crashAt[2] === "earth" && simT > 4 * 86400 ? "k_home" : "k_crash")); set("#sAp", "–"); set("#sPe", "–"); set("#sPer", "–"); return; }
   if (moonOn) {
     // Ay varken iki cisim formülleri yanıltır: yalnızca Ay'a uzaklığı göster
     const [mx, my] = moonPos(simT);
     set("#sAp", "–"); set("#sPe", "–"); set("#sPer", "–");
     set("#sKind", t("moon") + ": " + fmtKm(Math.hypot(c.x - mx, c.y - my) - R_M));
+    if (moonMin < 60000) set("#sKind", t("closest") + ": " + fmtKm(moonMin));
     return;
   }
   const el = elements(c);
@@ -524,11 +567,17 @@ function frame(now) {
     const total = dt * warp();
     for (const c of crafts) {
       if (c.dead) continue;
-      advance(c, simT, total);
-      const lt = c.trail[c.trail.length - 1];
-      if (!lt || Math.hypot(c.x - lt[0], c.y - lt[1]) > viewR / 400) { c.trail.push([c.x, c.y]); if (c.trail.length > TRAIL_MAX) c.trail.shift(); }
+      // Zaman çok hızlıyken iz köşeli görünmesin diye kareyi yörüngenin küçük dilimlerine böl
+      for (let done = 0; done < total && !c.dead;) {
+        const h = Math.min(total - done, stepSize(c, simT + done) * 18); advance(c, simT + done, h); done += h;
+        const lt = c.trail[c.trail.length - 1];
+        if (!lt || Math.hypot(c.x - lt[0], c.y - lt[1]) > viewR / 400) c.trail.push([c.x, c.y]);
+      }
+      if (c.trail.length > TRAIL_MAX) c.trail.splice(0, c.trail.length - TRAIL_MAX);
     }
     simT += total;
+    const k = active();
+    if (moonOn && k && !k.dead) { const [mx, my] = moonPos(simT); moonMin = Math.min(moonMin, Math.hypot(k.x - mx, k.y - my) - R_M); }
   }
   if (++predictAge > 20) { predict = makePrediction(); predictAge = 0; }
   if (now - statT > 150) { updateStats(); statT = now; $("#clock").textContent = `${t("t_plus")} ${fmtTime(simT)}`; }
@@ -539,7 +588,7 @@ function frame(now) {
 // =====================================================================
 // 7) ETKİLEŞİM
 // =====================================================================
-function zoomBy(f) { viewR = Math.max(7000, Math.min(600000, viewR * f)); predictAge = 99; }
+function zoomBy(f) { viewR = Math.max(cam === "earth" ? 7000 : 400, Math.min(600000, viewR * f)); predictAge = 99; }
 $("#zin").onclick = () => zoomBy(1 / 1.4);
 $("#zout").onclick = () => zoomBy(1.4);
 canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoomBy(e.deltaY > 0 ? 1.15 : 1 / 1.15); }, { passive: false });
@@ -553,7 +602,7 @@ canvas.addEventListener("touchmove", (e) => {
 canvas.addEventListener("touchend", () => (pinch = null));
 
 $("#cfire").onclick = () => {
-  if (preset !== "cannon" && preset !== "escape") { moonOn = false; crafts = []; simT = 0; viewR = Math.max(viewR, 12500); preset = null; markPreset(); }
+  if (preset !== "cannon" && preset !== "escape") { moonOn = false; crafts = []; simT = 0; cam = "earth"; camShow(); viewR = Math.max(viewR, 12500); preset = null; markPreset(); }
   fireCannon();
 };
 $("#pro").onclick = () => burn(+parseFloat($("#dv").value));
@@ -565,6 +614,7 @@ for (const key of Object.keys(PRESETS)) {
   b.onclick = () => loadPreset(key);
   $("#presets").appendChild(b);
 }
+document.querySelectorAll("#cams button").forEach((b) => (b.onclick = () => setCam(b.dataset.c)));
 function setCv(v) { $("#cv").value = v; cvShow(); }
 function setDv(v) { $("#dv").value = v; dvShow(); }
 function setWarp(v) { $("#warp").value = v; warpShow(); }

@@ -143,7 +143,7 @@ const I18N = {
     legend_speed: "Bars: measured speeds · Line: Maxwell–Boltzmann prediction",
     legend_height: "Bars: molecules at each height · Line: barometric formula",
     about_h: "What's going on?",
-    about1: "Temperature is nothing more than how fast the molecules move on average; the colours show each molecule's speed, from slow blue to fast red. Even at a fixed temperature the speeds are spread out in a very specific way, the Maxwell–Boltzmann distribution shown in the chart.",
+    about1: "Temperature is nothing more than how fast the molecules move on average; the colours show each molecule's speed, from slow blue to fast gold and white. Even at a fixed temperature the speeds are spread out in a very specific way, the Maxwell–Boltzmann distribution shown in the chart.",
     about2: "Pressure is the push of countless tiny collisions with the walls. Double the molecules or the temperature and the pressure doubles: PV = NkT. Push the piston in quickly and the gas heats up, just like a bicycle pump; pull it out and the gas cools. The measured value sits slightly above 1 because real molecules take up space (van der Waals).",
     about3: "In 1827 Robert Brown saw pollen grains jiggling in water. In 1905 Einstein explained it: invisible molecules keep kicking the grain from random sides, and Jean Perrin's measurements soon after convinced the world that atoms are real. And once two gases mix, you can wait forever: they never unmix by themselves. That is entropy, and the arrow of time."
   },
@@ -161,7 +161,7 @@ const I18N = {
     legend_speed: "Çubuklar: ölçülen hızlar · Çizgi: Maxwell–Boltzmann tahmini",
     legend_height: "Çubuklar: her yükseklikteki molekül sayısı · Çizgi: barometrik formül",
     about_h: "Ne oluyor?",
-    about1: "Sıcaklık, moleküllerin ortalama ne kadar hızlı hareket ettiğinden başka bir şey değildir; renkler her molekülün hızını gösterir: yavaşlar mavi, hızlılar kırmızı. Sıcaklık sabitken bile hızlar çok belirli bir şekilde dağılır: grafikteki Maxwell–Boltzmann dağılımı.",
+    about1: "Sıcaklık, moleküllerin ortalama ne kadar hızlı hareket ettiğinden başka bir şey değildir; renkler her molekülün hızını gösterir: yavaşlar mavi, hızlılar altın ve beyaz. Sıcaklık sabitken bile hızlar çok belirli bir şekilde dağılır: grafikteki Maxwell–Boltzmann dağılımı.",
     about2: "Basınç, duvarlara çarpan sayısız küçük çarpışmanın itmesidir. Molekül sayısını ya da sıcaklığı iki katına çıkarırsan basınç da iki katına çıkar: PV = NkT. Pistonu hızla içeri itersen gaz ısınır, tıpkı bisiklet pompası gibi; dışarı çekersen soğur. Ölçülen değer 1'in biraz üstündedir, çünkü gerçek moleküller yer kaplar (van der Waals).",
     about3: "1827'de Robert Brown sudaki polen tanelerinin titrediğini gördü. 1905'te Einstein açıkladı: görünmez moleküller taneyi rastgele yönlerden tekmeliyordu. Kısa süre sonra Jean Perrin'in ölçümleri dünyayı atomların gerçek olduğuna ikna etti. Ve iki gaz bir kez karışınca sonsuza kadar bekleyebilirsin, kendi kendilerine asla ayrışmazlar. İşte entropi ve zamanın yönü budur."
   }
@@ -178,7 +178,11 @@ const CONTROLS = [
 ];
 const V0 = 150;                          // 300 K'de tipik hız ölçeği (piksel/s)
 const kT = (T) => (V0 * V0 * T) / 300;   // k·T, simülasyon birimlerinde (molekül kütlesi = 1)
-const R_SMALL = 4, R_BROWN = 3;
+// Molekül yarıçapı kutuya göre seçilir: hepsi birlikte alanın yalnızca %3,5'ini kaplar.
+// Daha büyük olsalardı kalabalık kutuda gaz "ideal" olmaktan çıkar, PV/NkT 1'den çok uzaklaşırdı.
+const DOLULUK = 0.035;
+let rMol = 4;
+function molBoy(n) { rMol = Math.min(5, Math.max(1.5, Math.sqrt((DOLULUK * (RMAX - L) * (B - TOP)) / (Math.PI * n)))); cellSize = Math.max(6, 2 * rMol + 2); }
 const BIG = { r: 14, m: 40 };            // Brown parçacığı: 40 kat ağır
 const PISTON_MAX_V = 260;                // pistonun en yüksek hızı (piksel/s)
 const PISTON_K = 4;                      // hedefe yaklaşma hızı (1/s): kalan mesafe × 4
@@ -224,27 +228,27 @@ function spawn(n, r, x0, x1, Tval, species, m = 1) {
 // 4) DENEYLER
 // =====================================================================
 const PRESETS = {
-  gas: (p) => { spawn(p.N, R_SMALL, L, xp, p.T, 0); },
+  gas: (p) => { spawn(p.N, rMol, L, xp, p.T, 0); },
   mix: (p) => {
     setDivider(true);
-    spawn(p.N / 2, R_SMALL, L, dividerX - DIV_W, p.T, 0);
-    spawn(p.N / 2, R_SMALL, dividerX + DIV_W, xp, p.T, 1);
+    spawn(p.N / 2, rMol, L, dividerX - DIV_W, p.T, 0);
+    spawn(p.N / 2, rMol, dividerX + DIV_W, xp, p.T, 1);
     colorBySpecies = true;
   },
   hotcold: (p) => {
     setDivider(true);
-    spawn(p.N / 2, R_SMALL, L, dividerX - DIV_W, 700, 0);
-    spawn(p.N / 2, R_SMALL, dividerX + DIV_W, xp, 80, 0);
+    spawn(p.N / 2, rMol, L, dividerX - DIV_W, 700, 0);
+    spawn(p.N / 2, rMol, dividerX + DIV_W, xp, 80, 0);
   },
   brown: (p) => {
     // Titreme net görünsün diye kalabalık bir gaz: parçacık sık sık itilsin
     const n = Math.max(p.N, 750);
-    inputs.N.value = n; inputs.N.show();
+    inputs.N.value = n; inputs.N.show(); molBoy(n);
     const cx = (L + xp) / 2, cy = (TOP + B) / 2;
     parts.push({ x: cx, y: cy, vx: 0, vy: 0, r: BIG.r, m: BIG.m, s: 2, side: 0, big: true });
-    spawn(n, R_BROWN, L, xp, p.T, 0);
+    spawn(n, rMol, L, xp, p.T, 0);
   },
-  atmos: (p) => { gravity = true; bath = true; spawn(p.N, R_SMALL, L, xp, p.T, 0); },
+  atmos: (p) => { gravity = true; bath = true; spawn(p.N, rMol, L, xp, p.T, 0); },
 };
 
 function setDivider(on) {
@@ -261,7 +265,7 @@ function loadPreset(name) {
   parts = []; bigTrail = [];
   bath = false; gravity = false; divider = false; colorBySpecies = false;
   inputs.vol.value = 1; inputs.vol.show();
-  xp = targetPiston(); vp = 0;
+  xp = targetPiston(); vp = 0; molBoy(P().N);
   PRESETS[name](P());
   resetStats();
   syncButtons();
@@ -430,7 +434,7 @@ function resize() {
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   L = MARGIN; TOP = MARGIN; RMAX = W - MARGIN; B = H - MARGIN;
-  cellSize = 2 * R_SMALL + 2;
+  molBoy(P().N); for (const p of parts) if (!p.big) p.r = rMol;
   // Moleküllerin kutu içindeki göreli konumunu koru
   for (const p of parts) {
     p.x = L + ((p.x - oldL) / oldRange) * (RMAX - L);
@@ -443,9 +447,13 @@ function resize() {
   cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
+const HIZ = Array.from({ length: 16 }, (_, i) => {   // yavaş: çelik mavisi → altın → akkor beyaz
+  const d = [[62, 98, 168], [118, 140, 176], [233, 180, 90], [255, 244, 224]], s = (i / 15) * 3, k = Math.min(2, Math.floor(s)), a = s - k;
+  return "#" + d[k].map((c, j) => Math.round(c + (d[k + 1][j] - c) * a).toString(16).padStart(2, "0")).join("");
+});
 function speedColor(v) {
   const f = Math.round(Math.min(1, v / (2.6 * V0)) * 15) / 15; // 16 renk basamağı: hazır küre görüntüleri yeniden kullanılır
-  return `hsl(${220 - 220 * f}, 85%, ${55 + 10 * f}%)`;
+  return HIZ[Math.round(f * 15)];
 }
 
 function draw(p) {
@@ -460,10 +468,10 @@ function draw(p) {
   ctx.fillStyle = sh; ctx.fillRect(L, TOP, xp - L, B - TOP);
   // Isıtıcı: alt duvar sıcaklığına göre renk
   if (bath) {
-    const f = Math.min(1, p.T / 900);
-    ctx.strokeStyle = `hsl(${220 - 220 * f}, 90%, 60%)`; ctx.lineWidth = 5;
-    ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 14;
-    ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(xp, B); ctx.stroke(); ctx.shadowBlur = 0;
+    const f = Math.min(1, p.T / 900), renk = `${Math.round(90 + 165 * f)},${Math.round(110 + 30 * f)},${Math.round(170 - 120 * f)}`;
+    const hg = ctx.createLinearGradient(0, B - 46, 0, B); hg.addColorStop(0, `rgba(${renk},0)`); hg.addColorStop(1, `rgba(${renk},.34)`);
+    ctx.fillStyle = hg; ctx.fillRect(L, B - 46, xp - L, 46);
+    ctx.fillStyle = `rgb(${renk})`; ctx.fillRect(L, B - 1, xp - L, 5);
   }
   // Brown parçacığının izi
   if (bigTrail.length > 1) {
@@ -472,7 +480,7 @@ function draw(p) {
   }
   // Moleküller
   for (const q of parts) {
-    const c = q.big ? "#c9a25a" : colorBySpecies ? (q.s === 0 ? "#ff6b4a" : "#4f8cff") : speedColor(Math.hypot(q.vx, q.vy));
+    const c = q.big ? "#c9a25a" : colorBySpecies ? (q.s === 0 ? "#e9853f" : "#58b3c7") : speedColor(Math.hypot(q.vx, q.vy));
     Cizim.sphere(ctx, q.x, q.y, q.r, c, q.big ? { metal: true } : undefined);
   }
   // Bölme
@@ -534,7 +542,7 @@ function frame(now) {
     // Adım: en hızlı molekül bir adımda yarıçapının %40'ından fazla gitmesin
     let vmax = 1; for (const q of parts) vmax = Math.max(vmax, Math.abs(q.vx) + Math.abs(q.vy));
     vmax = Math.max(vmax, PISTON_MAX_V);
-    const n = Math.min(40, Math.max(1, Math.ceil((total * vmax) / (0.4 * R_BROWN))));
+    const n = Math.min(40, Math.max(1, Math.ceil((total * vmax) / (0.4 * rMol))));
     for (let k = 0; k < n; k++) step(total / n, p);
     const big = parts.find((q) => q.big);
     if (big) { bigTrail.push([big.x, big.y]); if (bigTrail.length > 3000) bigTrail.shift(); }

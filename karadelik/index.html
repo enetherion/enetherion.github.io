@@ -107,6 +107,12 @@
       <button data-mode="rays" data-i18n="m_rays"></button>
     </div>
 
+    <div class="chips" id="opts" style="margin-top:8px">
+      <button data-o="disk" data-i18n="o_disk"></button>
+      <button data-o="dop" data-i18n="o_dop"></button>
+      <button data-o="star" data-i18n="o_star"></button>
+    </div>
+
     <div class="section" data-i18n="experiments"></div>
     <div class="chips" id="presets"></div>
 
@@ -114,6 +120,10 @@
     <label class="row">
       <span data-i18n="mass"></span><output id="massOut"></output>
       <input id="mass" type="range" min="0" max="10" step="0.01" value="6.62">
+    </label>
+    <label class="row" id="elRow">
+      <span data-i18n="el"></span><output id="elOut"></output>
+      <input id="el" type="range" min="-89" max="89" step="1" value="8">
     </label>
     <label class="row" id="sizeRow">
       <span data-i18n="size"></span><output id="sizeOut"></output>
@@ -126,11 +136,13 @@
       <p data-i18n="about1"></p>
       <p data-i18n="about2"></p>
       <p data-i18n="about3"></p>
+      <p data-i18n="about4"></p>
     </div>
   </aside>
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
 // 1) METİNLER
@@ -142,9 +154,9 @@ const I18N = {
     play: "Play", pause: "Pause", share: "Share", copied: "Link copied!", copy_manual: "Copy this link:",
     view: "View", m_lens: "Telescope view", m_rays: "Light rays (side view)",
     experiments: "Experiments", settings: "Settings",
-    p_ring: "Einstein ring", p_drift: "Passing in front of stars", p_rays: "Light ray fan", p_orbit: "Light orbiting the hole",
+    p_disk: "Glowing gas disc", p_top: "From above", p_ring: "Einstein ring", el: "Viewing angle above the disc", o_disk: "Gas disc", o_dop: "Doppler effect", o_star: "Stars", p_drift: "Passing in front of stars", p_rays: "Light ray fan", p_orbit: "Light orbiting the hole",
     mass: "Mass", size: "How big it looks", sun: "Suns",
-    hint_lens: "Drag: move the black hole in front of the stars",
+    hint_lens: "Drag: travel around the black hole",
     hint_rays: "Tap or drag on the left: shoot a light ray",
     f_rs: "Event horizon radius", f_ph: "Light can orbit at", f_sh: "Shadow looks", f_like: "Like",
     like0: "a star that collapsed", like1: "Sagittarius A*, at our galaxy's heart", like2: "M87*, the first black hole ever photographed", like_mid: "a mid-size black hole",
@@ -152,8 +164,9 @@ const I18N = {
     escaped: "escaped, bent by", captured: "fell in", b: "Aim (b)",
     about_h: "What am I looking at?",
     about1: "A black hole is mass squeezed so tightly that, inside a certain radius (the event horizon), nothing can get out, not even light. That radius depends only on the mass: about 3 km for every Sun's worth. Squeeze the Earth to the size of a peanut and it would become one.",
-    about2: "Gravity bends light. Light that passes close to the hole is bent so much that the stars behind it appear smeared into arcs, and when a star or galaxy sits exactly behind, its light arrives from all sides at once and forms a ring: an Einstein ring. Astronomers see these rings around galaxies and use them as natural telescopes.",
-    about3: "In the side view, rays come in from the left. Far away they barely bend; closer in they bend more; a ray aimed at about 2.6 horizon radii from the centre circles the hole on the 'photon sphere' before it escapes or falls in. Anything aimed closer falls in, which is why the black 'shadow' (as in the famous M87* and Sagittarius A* images) is about 2.6 times larger than the horizon itself. The paths here are computed from Einstein's equations, not drawn by hand."
+    about2: "Gravity bends light. Light that passes close to the hole is bent so much that the sky behind it is distorted: galaxies are smeared into arcs, and when one sits exactly behind, its light arrives from all sides at once and forms a ring: an Einstein ring. Astronomers see these rings around galaxies and use them as natural telescopes.",
+    about3: "In the side view, rays come in from the left. Far away they barely bend; closer in they bend more; a ray aimed at about 2.6 horizon radii from the centre circles the hole on the 'photon sphere' before it escapes or falls in. Anything aimed closer falls in, which is why the black 'shadow' (as in the famous M87* and Sagittarius A* images) is about 2.6 times larger than the horizon itself. The paths here are computed from Einstein's equations, not drawn by hand.",
+    about4: "Gas falling towards a black hole spreads into a disc and heats up until it glows. The arch above the shadow is not a second disc: it is the far side of the same one, its light bent up and over the hole. The side turning towards you looks brighter and whiter, the side moving away dimmer and redder (the Doppler effect, plus gravity's own reddening). The disc starts at three horizon radii, the closest stable orbit. Colours are chosen for the eye: real discs shine mostly in ultraviolet and X-rays."
   },
   tr: {
     back: "← Tüm simülasyonlar", title: "Kara Delik",
@@ -161,9 +174,9 @@ const I18N = {
     play: "Oynat", pause: "Duraklat", share: "Paylaş", copied: "Link kopyalandı!", copy_manual: "Bu linki kopyala:",
     view: "Görünüm", m_lens: "Teleskop görünümü", m_rays: "Işık ışınları (yandan)",
     experiments: "Deneyler", settings: "Ayarlar",
-    p_ring: "Einstein halkası", p_drift: "Yıldızların önünden geçiş", p_rays: "Işın yelpazesi", p_orbit: "Deliğin etrafında dönen ışık",
+    p_disk: "Parlayan gaz diski", p_top: "Tepeden bakış", p_ring: "Einstein halkası", el: "Diske bakış açısı", o_disk: "Gaz diski", o_dop: "Doppler etkisi", o_star: "Yıldızlar", p_drift: "Yıldızların önünden geçiş", p_rays: "Işın yelpazesi", p_orbit: "Deliğin etrafında dönen ışık",
     mass: "Kütle", size: "Ekrandaki büyüklük", sun: "Güneş",
-    hint_lens: "Sürükle: kara deliği yıldızların önünde gezdir",
+    hint_lens: "Sürükle: kara deliğin çevresinde dolaş",
     hint_rays: "Solda dokun veya sürükle: ışık ışını gönder",
     f_rs: "Olay ufku yarıçapı", f_ph: "Işığın dönebildiği yer", f_sh: "Gölgesi görünür", f_like: "Benzeri",
     like0: "çöken bir yıldız", like1: "Samanyolu'nun merkezindeki Sagittarius A*", like2: "ilk fotoğrafı çekilen kara delik M87*", like_mid: "orta büyüklükte bir kara delik",
@@ -171,8 +184,9 @@ const I18N = {
     escaped: "kaçtı, bükülme", captured: "düştü", b: "Nişan (b)",
     about_h: "Ne görüyorum?",
     about1: "Kara delik, öyle sıkıştırılmış bir kütledir ki belli bir yarıçapın (olay ufkunun) içinden hiçbir şey, ışık bile dışarı çıkamaz. Bu yarıçap yalnızca kütleye bağlıdır: Güneş kütlesi başına yaklaşık 3 km. Dünya'yı bir fıstık büyüklüğüne sıkıştırsaydık o da kara delik olurdu.",
-    about2: "Kütleçekimi ışığı büker. Deliğin yakınından geçen ışık o kadar çok bükülür ki arkadaki yıldızlar yaylar hâlinde uzamış görünür. Bir yıldız ya da gökada tam arkada durduğunda ışığı her yandan aynı anda gelir ve bir halka oluşturur: Einstein halkası. Gökbilimciler bu halkaları gökadaların etrafında görür ve onları doğal teleskop olarak kullanır.",
-    about3: "Yandan görünümde ışınlar soldan gelir. Uzaktan geçenler zar zor bükülür, yaklaştıkça daha çok bükülür. Merkezden yaklaşık 2,6 ufuk yarıçapı uzağa nişan alan bir ışın, kaçmadan ya da düşmeden önce 'foton küresi' üzerinde deliğin etrafında tur atar. Daha yakına nişan alan her şey düşer. Bu yüzden siyah 'gölge' (ünlü M87* ve Sagittarius A* fotoğraflarındaki gibi), ufkun kendisinden yaklaşık 2,6 kat büyüktür. Buradaki yollar elle çizilmedi, Einstein'ın denklemlerinden hesaplandı."
+    about2: "Kütleçekimi ışığı büker. Deliğin yakınından geçen ışık o kadar çok bükülür ki arkadaki gökyüzü biçim değiştirir: gökadalar yaylar hâlinde uzar. Bir gökada tam arkada durduğunda ışığı her yandan aynı anda gelir ve bir halka oluşturur: Einstein halkası. Gökbilimciler bu halkaları gökadaların etrafında görür ve onları doğal teleskop olarak kullanır.",
+    about3: "Yandan görünümde ışınlar soldan gelir. Uzaktan geçenler zar zor bükülür, yaklaştıkça daha çok bükülür. Merkezden yaklaşık 2,6 ufuk yarıçapı uzağa nişan alan bir ışın, kaçmadan ya da düşmeden önce 'foton küresi' üzerinde deliğin etrafında tur atar. Daha yakına nişan alan her şey düşer. Bu yüzden siyah 'gölge' (ünlü M87* ve Sagittarius A* fotoğraflarındaki gibi), ufkun kendisinden yaklaşık 2,6 kat büyüktür. Buradaki yollar elle çizilmedi, Einstein'ın denklemlerinden hesaplandı.",
+    about4: "Kara deliğe düşen gaz bir disk hâlinde yayılır ve ısınıp parlar. Gölgenin üstündeki kemer ikinci bir disk değildir: aynı diskin arka yüzüdür, ışığı bükülüp deliğin üstünden sana ulaşır. Sana doğru dönen taraf daha parlak ve beyaz, senden uzaklaşan taraf daha sönük ve kızıl görünür (Doppler etkisi ve kütleçekiminin kızartması). Disk, en yakın kararlı yörünge olan üç ufuk yarıçapında başlar. Renkler göze göre seçildi: gerçek diskler en çok morötesi ve X ışınlarında parlar."
   }
 };
 
@@ -193,7 +207,7 @@ function traceRay(b, wantPts, rStart = 40) {
   const phi0 = phi;
   let captured = false;
   for (let n = 0; n < 200000; n++) {
-    if (wantPts && n % 3 === 0) { const r = 1 / u; pts.push([-r * Math.cos(phi), r * Math.sin(phi)]); }
+    if (wantPts && n % 8 === 0) { const r = 1 / u; pts.push([-r * Math.cos(phi), r * Math.sin(phi)]); }
     // RK4, adım: ufka yakınken küçülür
     const h = RK_H * (u > 0.25 ? 0.5 : 1) * (u < 0.02 ? 6 : 1);
     const [a1, b1] = deriv(u, w);
@@ -240,8 +254,13 @@ let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr
 const t = (k) => I18N[lang][k] ?? k;
 
 let mode = "lens", preset = "ring", running = true;
-let hole = { x: 0, y: 0 };          // kara deliğin yeri (ekran merkezine göre piksel)
-let drift = 0;                      // geçiş deneyinde hız (px/s)
+const DM = 60;                      // kameranın uzaklığı (M; 30 ufuk yarıçapı)
+let az = 0.6;                       // kameranın çevredeki açısı (yükseklik açısı "el" kaydırıcısında)
+let drift = 0;                      // çevresinde kendiliğinden dolaşma hızı (radyan/s)
+let hole = { x: 0, y: 0 };          // yedek çizimde deliğin yeri
+let simT = 0, oran = 0, yavas = 0;  // disk saati, çizim çözünürlüğü, yavaş kare sayacı
+let gal = null;                     // Einstein halkası deneyinde tam arkada duran gökadanın yönü
+const opt = { disk: true, dop: true, star: true };
 let rays = [];                      // yandan görünüm ışınları {b, pts, captured, defl, prog}
 let dirty = true;
 
@@ -311,7 +330,9 @@ const scale = () => parseFloat($("#size").value);   // 1 M kaç piksel (teleskop
 
 // Teleskop görünümü: her piksel için ışının ne kadar büküldüğünü bulup gökyüzünden o noktayı okur.
 // İnce mercek denklemi: β = θ − K·α(b)  (K: kaynağın uzaklığına bağlı katsayı, piksel)
+// (Yalnızca ekran kartı desteği olmayan cihazlarda kullanılan sade yedek)
 function renderLens() {
+  if (!skyData) buildSky();
   const step = W * H > 500000 ? 3 : 2;
   const gw = Math.ceil(W / step), gh = Math.ceil(H / step);
   if (off.width !== gw || off.height !== gh) { off.width = gw; off.height = gh; }
@@ -341,6 +362,48 @@ function renderLens() {
   ctx.drawImage(off, 0, 0, gw * step, gh * step);
 }
 
+// ---- Asıl görünüm: her piksel için ışık ışını Schwarzschild uzay-zamanında geriye doğru izlenir (birim: ufuk yarıçapı = 1).
+// Yol denklemi: d²x/dλ² = −(3/2)·h²·x/r⁵ (h: ışının açısal momentumu). Işın ya deliğe düşer, ya diskten geçer, ya gökyüzüne kaçar.
+const DELIK = Cizim.golge(`uniform float uS,uD,uT,uAz,uEl; uniform int uDisk,uDop,uYil; uniform vec4 uGal;
+vec3 isi(float T){ float t=T/100.; vec3 c; c.r=t<66.?1.:clamp(1.293*pow(t-60.,-.1332),0.,1.); c.g=t<66.?clamp(.39*log(t)-.632,0.,1.):clamp(1.13*pow(t-60.,-.0755),0.,1.); c.b=t>=66.?1.:t<19.?0.:clamp(.543*log(t-10.)-1.196,0.,1.); return c*c; }
+// Yıldızlar: küp yüzüne açılmış ızgarada hücre başına bir nokta. Yıldız çok uzak olduğundan bükülse de nokta kalır.
+vec3 yildiz(vec3 d, vec3 jx, vec3 jy, float F, float esik, float buy){
+ vec3 a=abs(d); int e=a.x>a.y&&a.x>a.z?0:a.y>a.z?1:2; vec3 q=e==0?d.xyz:e==1?d.yzx:d.zxy; float s=sign(q.x); vec2 uv=q.yz/abs(q.x); vec2 g=uv*F, i=floor(g);
+ vec3 h=hash3(vec3(i+100.,float(e)*7.+s*3.+F)); if(h.z>esik) return vec3(0.); vec3 h2=hash3(vec3(i+33.,float(e)*5.+s+F*2.)); vec2 p=(i+.12+.76*h.xy)/F; vec3 t=normalize(vec3(s,p.x,p.y)); t=e==0?t:e==1?t.zxy:t.yzx;
+ vec3 dl=t-d; float A=dot(jx,jx),B=dot(jx,jy),C=dot(jy,jy),det=A*C-B*B; if(det<1e-22) return vec3(0.); vec2 r=vec2(dot(jx,dl),dot(jy,dl)); vec2 o=vec2(C*r.x-B*r.y,A*r.y-B*r.x)/det;
+ float ayak=sqrt(sqrt(det)); float bg=pow(h2.x,7.); float R=(.55+1.15*bg)*buy/uPx; float L=length(o); float par=(.35+.65*h2.y+bg)*smoothstep(R+.7,R-.7,L)+ (bg>.25?.35*bg*exp(-L*uPx/2.2)*smoothstep(1.,.2,L*ayak*F/.12):0.);
+ par*=smoothstep(.30,.12,ayak*F); return mix(mix(vec3(1.,.72,.5),vec3(1.,.95,.9),h2.z*2.),vec3(.68,.79,1.),clamp(h2.z*2.-1.,0.,1.))*par; }
+vec3 gokada(vec3 d, vec3 c, float R, float aci, vec3 renk1){ float k=dot(d,c); if(k<.9) return vec3(0.); vec3 u=normalize(cross(c,vec3(.1,1.,.2))),v=cross(c,u); vec2 p=vec2(dot(d,u),dot(d,v))/R; float ca=cos(aci),sa=sin(aci); p=mat2(ca,-sa,sa,ca)*p; p.y*=1.9; float r=length(p); if(r>3.) return vec3(0.); float th=atan(p.y,p.x); float kol=.5+.5*cos(2.*th-5.5*log(r+.08)); float I=1.5*exp(-r*r*26.)+.62*exp(-r*2.4)*(.35+.9*kol*smoothstep(.1,.35,r)); I*=.75+.5*fbm(vec3(p*3.5,aci),4); return I*mix(vec3(1.,.86,.62),renk1,smoothstep(.05,.7,r)); }
+void main(){
+ vec2 q=P-uBoy*.5; float al=atan(length(q)/(uS*uD)); float ce=cos(uEl),se=sin(uEl),ca=cos(uAz),sa=sin(uAz);
+ vec3 er=vec3(ce*sa,se,ce*ca), ex=vec3(ca,0.,-sa), ey=cross(er,ex); vec2 qn=q/max(length(q),1e-5); vec3 yan=ex*qn.x-ey*qn.y;
+ // yerel bakış açısından gerçek nişan uzaklığı b; başlangıç hızı enerjisi 1 olacak biçimde
+ float b=uD*sin(al)/sqrt(1.-1./uD), vt=b/uD, vr=sqrt(max(0.,1.+b*b/(uD*uD*uD)-vt*vt)); vec3 x=er*uD, v=-er*vr+yan*vt; vec3 Lv=cross(x,v); float h2=dot(Lv,Lv);
+ vec3 top=vec3(0.); float gec=1.; bool dus=false;
+ // diskten uzaktaki boşluğu düz çizgiye yakın büyük adımlarla geç
+ for(int n=0;n<260;n++){ float r2=dot(x,x), r=sqrt(r2); if(r<1.005){ dus=true; break; } if(r>uD*1.02&&dot(x,v)>0.) break;
+  float hs=clamp(.075*r*(r>4.?1.5:1.),.02,3.); if(r<2.2) hs=.06*r; vec3 a=-1.5*h2*x/(r2*r2*r); vec3 vh=v+a*hs*.5; vec3 y=x+vh*hs; float ry=dot(y,y); v=vh-.75*hs*h2*y/(ry*ry*sqrt(ry));
+  if(uDisk==1&&x.y*y.y<0.){ float f=x.y/(x.y-y.y); vec3 c=mix(x,y,f); float R=length(c.xz);
+   if(R>3.&&R<10.5){ float Om=sqrt(.5/(R*R*R)); float g=uDop==1? sqrt(1.-1.5/R)/(1.+Om*Lv.y) : sqrt(1.-1.5/R)*1.15;
+    // iç bölge daha hızlı döndüğü için desen sarılır: iki faz arasında yumuşak geçiş sarmalı tazeler
+    float s=0.; float per=46.; for(int k=0;k<2;k++){ float ph=fract(uT/per+.5*float(k)); float t=ph*per+18.; float an=-Om*t*2.2; vec2 w=mat2(cos(an),-sin(an),sin(an),cos(an))*c.xz; s+=(1.-abs(2.*ph-1.))*fbm(vec3(w*1.05,R*.6+float(k)*9.),6); }
+    float cizgi=fbm(vec3(R*4.2,3.,7.),4); float yog=smoothstep(.30,.72,s*.75+cizgi*.35); float ic=smoothstep(3.,3.25,R), dis=1.-smoothstep(6.4,10.5,R);
+    float Tt=pow(3./R,.75)*pow(max(0.,1.-.93*sqrt(3./R)),.25)*1.75; float Tk=5600.*Tt*g; float I=pow(Tt*g,4.)*2.6*(.28+1.25*yog)*ic*dis; float op=clamp((.45+.65*yog)*ic*dis,0.,1.);
+    top+=gec*I*isi(clamp(Tk,1100.,16000.)); gec*=1.-op*.93; if(gec<.02) break; } }
+  x=y; }
+ vec3 d=normalize(v), jx=dFdx(d), jy=dFdy(d); vec3 gk=vec3(0.);
+ if(uYil==1){ gk+=yildiz(d,jx,jy,22.,.16,1.3)+yildiz(d,jx,jy,46.,.2,.95)*.75+yildiz(d,jx,jy,90.,.22,.7)*.5;
+  float bant=exp(-pow(dot(d,normalize(vec3(.3,.75,.5)))*3.2,2.)); float n=fbm(d*5.,5); gk+=bant*(vec3(.085,.075,.095)*smoothstep(.3,.8,n)+vec3(.05,.03,.02)*smoothstep(.5,.8,fbm(d*11.+4.,4)));
+  gk+=.8*gokada(d,normalize(vec3(-.55,.12,-.83)),.035,.6,vec3(.55,.68,1.))+.7*gokada(d,normalize(vec3(-.25,-.10,-.96)),.022,2.1,vec3(.9,.62,.95))+.7*gokada(d,normalize(vec3(.35,.22,-.9)),.028,1.2,vec3(.6,.75,1.))+.7*gokada(d,normalize(vec3(.8,-.05,.6)),.03,.2,vec3(1.,.7,.55)); }
+ if(uGal.w>0.) gk+=1.25*gokada(d,uGal.xyz,uGal.w,.5,vec3(.55,.70,1.));
+ vec3 c=top+(dus?vec3(0.):gk*gec); c=1.-exp(-c*1.35); c=pow(c,vec3(.4545*1.12)); c+=(hash1(vec3(P,1.))-.5)/255.; renk=vec4(c,1.); }`);
+const camDir = (a, e) => [Math.cos(e) * Math.sin(a), Math.sin(e), Math.cos(e) * Math.cos(a)];
+const elR = () => parseFloat($("#el").value) * Math.PI / 180;
+function renderHole() {
+  const tam = Math.min(DPR, 2); if (!oran) oran = Math.min(tam, 1.5);
+  return DELIK.ciz(ctx, 0, 0, W, H, { uS: scale() * 2, uD: DM / 2, uT: simT, uAz: az, uEl: elR(), uDisk: opt.disk ? 1 : 0, uDop: opt.dop ? 1 : 0, uYil: opt.star ? 1 : 0, uGal: gal ? [...gal, 0.045] : [0, 0, 1, 0] }, {}, running && (opt.disk || drift) ? oran : tam);
+}
+
 // Yandan görünüm ölçeği: ekrana ±~24 M sığar
 const RS = () => Math.min(W, H) / 48;
 const toScreenR = (x, y) => [W / 2 + x * RS(), H / 2 - y * RS()];
@@ -363,7 +426,7 @@ function renderRays(dt) {
   ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, W, H);
   const k = RS(), [cx, cy] = toScreenR(0, 0);
   // ızgara: uzay-zamanın "çukuru" hissi için hafif halkalar
-  ctx.strokeStyle = "rgba(110,168,255,.07)"; ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(241,240,236,.05)"; ctx.lineWidth = 1;
   for (let r = 4; r < 40; r += 4) { ctx.beginPath(); ctx.arc(cx, cy, r * k, 0, Math.PI * 2); ctx.stroke(); }
   // foton küresi ve gölge sınırı
   ctx.setLineDash([4, 5]);
@@ -377,23 +440,24 @@ function renderRays(dt) {
   ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(cx, cy, 2 * k, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.stroke();
   ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,210,120,.85)";
-  ctx.fillText(lang === "tr" ? "foton küresi" : "photon sphere", cx + 3 * k * 0.72 + 4, cy - 3 * k * 0.72);
+  const etk = (s, x, yy) => { ctx.save(); ctx.font = "12px 'JetBrains Mono Variable', monospace"; const w = ctx.measureText(s).width; ctx.globalAlpha = 0.85; const f = ctx.fillStyle; ctx.fillStyle = "#0a0b0d"; ctx.beginPath(); ctx.roundRect(x - 6, yy - 13, w + 12, 18, 5); ctx.fill(); ctx.globalAlpha = 1; ctx.fillStyle = f; ctx.fillText(s, x, yy); ctx.restore(); };
+  etk(lang === "tr" ? "foton küresi" : "photon sphere", cx + 3 * k * 0.72 + 14, cy - 3 * k * 0.72 - 10);
   ctx.fillStyle = "rgba(255,255,255,.6)";
-  ctx.fillText(lang === "tr" ? "olay ufku" : "event horizon", cx + 2 * k * 0.3, cy + 2 * k + 14);
+  etk(lang === "tr" ? "olay ufku" : "event horizon", cx + 3 * k * 0.72 + 14, cy + 3 * k * 0.72 + 20);
   // ışınlar: baştan sona doğru akarak çizilir
   for (const ry of rays) {
-    if (running) ry.prog = Math.min(ry.pts.length, ry.prog + dt * 1100 * parseFloat($("#speedR")?.value || 1));
+    if (running) ry.prog = Math.min(ry.pts.length, ry.prog + dt * 420 * parseFloat($("#speedR")?.value || 1));
     const n = Math.floor(ry.prog);
     if (n < 2) continue;
     const col = rayColor(ry);
-    ctx.strokeStyle = col + "0.85)"; ctx.lineWidth = 1.6;
+    ctx.strokeStyle = col + "0.85)"; ctx.lineWidth = 1.6; ctx.lineJoin = ctx.lineCap = "round";
     ctx.beginPath();
     for (let i = 0; i < n; i++) { const [sx, sy] = toScreenR(...ry.pts[i]); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); }
     ctx.stroke();
     if (n < ry.pts.length) {
       const [sx, sy] = toScreenR(...ry.pts[n - 1]);
-      ctx.fillStyle = col + "1)"; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.globalCompositeOperation = "lighter"; Cizim.glow(ctx, sx, sy, 12, "#ffe9c0", 0.7); ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(sx, sy, 2, 0, Math.PI * 2); ctx.fill();
     }
   }
 }
@@ -419,8 +483,14 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
   if (mode === "lens") {
-    if (running && drift) { hole.x += drift * dt; if (hole.x > W / 2 + 120) hole.x = -W / 2 - 120; dirty = true; }
-    if (dirty) { renderLens(); dirty = false; }
+    if (running && drift) { az += drift * dt; dirty = true; }
+    if (running && opt.disk) { simT += dt * 5; dirty = true; }
+    if (dirty) {
+      if (!renderHole()) renderLens();
+      dirty = false;
+      // Yavaş cihazda çözünürlüğü kendiliğinden düşür
+      if (running && (opt.disk || drift)) { yavas = Math.max(0, yavas + (dt > 0.03 ? 1 : -0.3)); if (yavas > 14 && oran > 0.6) { oran *= 0.8; yavas = 0; } }
+    }
   } else {
     renderRays(dt);
   }
@@ -441,14 +511,14 @@ function shootAt(sx, sy) {
 canvas.addEventListener("pointerdown", (e) => {
   const [sx, sy] = pt(e);
   canvas.setPointerCapture(e.pointerId);
-  if (mode === "lens") { drag = { sx, sy, hx: hole.x, hy: hole.y }; canvas.style.cursor = "grabbing"; drift = 0; }
+  if (mode === "lens") { drag = { sx, sy, az, el: +$("#el").value }; canvas.style.cursor = "grabbing"; drift = 0; }
   else { drag = { lastY: sy }; shootAt(sx, sy); }
 });
 canvas.addEventListener("pointermove", (e) => {
   const [sx, sy] = pt(e);
   if (mode === "lens") {
-    if (drag) { hole.x = drag.hx + sx - drag.sx; hole.y = drag.hy + sy - drag.sy; dirty = true; }
-    const b = Math.hypot(sx - W / 2 - hole.x, sy - H / 2 - hole.y) / scale();
+    if (drag) { const k = opt.disk ? 0.006 : 0.0022; az = drag.az - (sx - drag.sx) * k; setEl(drag.el + (sy - drag.sy) * k * 57); }
+    const b = DM * Math.sin(Math.atan(Math.hypot(sx - W / 2, sy - H / 2) / (scale() * DM))) / Math.sqrt(1 - 2 / DM);
     $("#probe").textContent = b <= BC ? t("captured") : `${t("b")}: ${(b / 2).toFixed(1)} ${t("times")} · ${(deflection(b) * 180 / Math.PI).toFixed(1)}°`;
   } else if (drag && Math.abs(sy - drag.lastY) > 10) { drag.lastY = sy; shootAt(sx, sy); }
 });
@@ -456,11 +526,16 @@ canvas.addEventListener("pointerup", () => { drag = null; canvas.style.cursor = 
 canvas.addEventListener("pointercancel", () => (drag = null));
 
 const PRESETS = {
-  ring: () => { setMode("lens"); hole = { x: 0, y: 0 }; drift = 0; setSize(14); },
-  drift: () => { setMode("lens"); hole = { x: -W / 2 - 60, y: -H * 0.08 }; drift = 45; setSize(10); },
+  disk: () => { setMode("lens"); view(true, 0.6, 8, 0, 15); },
+  top: () => { setMode("lens"); view(true, 0.6, 62, 0, 13); },
+  ring: () => { setMode("lens"); view(false, 0.35, 6, 0, 13); gal = camDir(az, elR()).map((v) => -v); },
+  drift: () => { setMode("lens"); view(false, -0.5, 4, 0.035, 11); },
   rays: () => { setMode("rays"); rebuildRays(); },
   orbit: () => { setMode("rays"); rebuildRays(); },
 };
+function view(disk, a, e, d, s) { opt.disk = disk; opt.star = true; az = a; setEl(e); drift = d; gal = null; setSize(s); optShow(); }
+function setEl(v) { $("#el").value = v; $("#elOut").textContent = Math.round(+$("#el").value) + "°"; dirty = true; }
+function optShow() { document.querySelectorAll("#opts button").forEach((b) => b.classList.toggle("on", opt[b.dataset.o])); }
 function loadPreset(name) {
   preset = name;
   PRESETS[name]();
@@ -470,7 +545,7 @@ function loadPreset(name) {
 function setMode(m) {
   mode = m;
   document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
-  $("#sizeRow").style.display = m === "lens" ? "" : "none";
+  for (const id of ["#sizeRow", "#elRow", "#opts"]) $(id).style.display = m === "lens" ? "" : "none";
   canvas.style.cursor = m === "lens" ? "grab" : "crosshair";
   $("#hint").textContent = t("hint_" + m);
   $("#probe").textContent = "";
@@ -489,6 +564,8 @@ for (const key of Object.keys(PRESETS)) {
   b.onclick = () => loadPreset(key);
   $("#presets").appendChild(b);
 }
+document.querySelectorAll("#opts button").forEach((b) => (b.onclick = () => { opt[b.dataset.o] = !opt[b.dataset.o]; optShow(); dirty = true; }));
+$("#el").addEventListener("input", () => setEl(+$("#el").value));
 $("#mass").addEventListener("input", updateFacts);
 $("#size").addEventListener("input", () => { updateFacts(); dirty = true; });
 $("#play").onclick = () => { running = !running; applyLang(); };
@@ -519,7 +596,7 @@ $("#share").onclick = async () => {
   const q = new URLSearchParams();
   if (preset) q.set("p", preset); else q.set("m", mode);
   q.set("mass", $("#mass").value); q.set("s", $("#size").value);
-  if (mode === "lens") q.set("h", Math.round(hole.x) + "," + Math.round(hole.y));
+  if (mode === "lens") q.set("c", [az.toFixed(2), $("#el").value, opt.disk ? 1 : 0, opt.dop ? 1 : 0, opt.star ? 1 : 0].join(","));
   q.set("lang", lang);
   const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
   try { await navigator.clipboard.writeText(link); toast(t("copied")); }
@@ -529,14 +606,13 @@ $("#share").onclick = async () => {
 // =====================================================================
 // 9) BAŞLAT
 // =====================================================================
-buildSky();
 window.addEventListener("resize", resize);
 resize();
 const um = parseFloat(url.get("mass")); if (Number.isFinite(um)) $("#mass").value = Math.max(0, Math.min(10, um));
-loadPreset(PRESETS[url.get("p")] ? url.get("p") : "ring");
+loadPreset(PRESETS[url.get("p")] ? url.get("p") : "disk");
 if (!url.get("p") && url.get("m") === "rays") setMode("rays");
 const us = parseFloat(url.get("s")); if (Number.isFinite(us)) setSize(Math.max(4, Math.min(30, us)));
-const uh = (url.get("h") || "").split(",").map(Number); if (uh.length === 2 && uh.every(Number.isFinite)) { hole = { x: uh[0], y: uh[1] }; drift = 0; }
+const uc = (url.get("c") || "").split(",").map(Number); if (uc.length === 5 && uc.every(Number.isFinite)) { az = uc[0]; opt.disk = !!uc[2]; opt.dop = !!uc[3]; opt.star = !!uc[4]; setEl(uc[1]); optShow(); }
 applyLang();
 requestAnimationFrame(frame);
 </script>

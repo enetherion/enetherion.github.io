@@ -155,13 +155,13 @@ const I18N = {
     tools: "Tools", tool_plus: "Charge", tool_minus: "Charge", tool_pplus: "Particle", tool_pminus: "Particle", tool_erase: "Eraser",
     mag: "New charge size", show: "Show", l_lines: "Field lines", l_pot: "Voltage map", l_eq: "Equal-voltage lines",
     experiments: "Experiments", settings: "Settings", speed: "Speed",
-    p_dipole: "Dipole", p_like: "Two alike", p_quad: "Quadrupole", p_plates: "Capacitor", p_empty: "Empty",
+    p_dipole: "Dipole", p_like: "Two alike", p_quad: "Quadrupole", p_plates: "Capacitor", p_empty: "Empty", p_atom: "Atom", p_gas: "Metal disc",
     hint_plus: "Tap: add + charge · Drag a charge to move it", hint_minus: "Tap: add − charge · Drag a charge to move it",
     hint_pplus: "Tap: drop + particle · Drag: throw", hint_pminus: "Tap: drop − particle · Drag: throw",
     hint_erase: "Tap: remove charges and particles",
     field: "Field", voltage: "Voltage",
     about_h: "What am I looking at?",
-    about1: "Charges push and pull each other: like charges repel, opposite charges attract, with a force that grows with the charges and falls with the square of the distance (Coulomb's law). The charges here are fixed in place; the small particles are free to move.",
+    about1: "Charges push and pull each other: like charges repel, opposite charges attract, with a force that grows with the charges and falls with the square of the distance (Coulomb's law). The big charges here are fixed in place; the small particles are free to move, and they push and pull each other as well.",
     about2: "Field lines show which way a + particle would be pushed. They start on + charges, end on − charges and never cross; where they crowd together the field is strong. The colours show voltage (red high, blue low), and the thin lines join points of equal voltage. They always meet the field lines at right angles.",
     about3: "Between two oppositely charged plates the field is almost perfectly uniform. That is how a capacitor stores energy, and how old tube TVs steered their electron beams across the screen. Fire a particle into the “Capacitor” and watch it curve."
   },
@@ -173,13 +173,13 @@ const I18N = {
     tools: "Araçlar", tool_plus: "Yük", tool_minus: "Yük", tool_pplus: "Parçacık", tool_pminus: "Parçacık", tool_erase: "Silgi",
     mag: "Yeni yükün büyüklüğü", show: "Göster", l_lines: "Alan çizgileri", l_pot: "Voltaj haritası", l_eq: "Eş voltaj çizgileri",
     experiments: "Deneyler", settings: "Ayarlar", speed: "Hız",
-    p_dipole: "Dipol", p_like: "İki aynı yük", p_quad: "Dörtlü", p_plates: "Kondansatör", p_empty: "Boş",
+    p_dipole: "Dipol", p_like: "İki aynı yük", p_quad: "Dörtlü", p_plates: "Kondansatör", p_empty: "Boş", p_atom: "Atom", p_gas: "Metal disk",
     hint_plus: "Dokun: + yük ekle · Yükü sürükleyerek taşı", hint_minus: "Dokun: − yük ekle · Yükü sürükleyerek taşı",
     hint_pplus: "Dokun: + parçacık bırak · Sürükle: fırlat", hint_pminus: "Dokun: − parçacık bırak · Sürükle: fırlat",
     hint_erase: "Dokun: yük ve parçacık sil",
     field: "Alan", voltage: "Voltaj",
     about_h: "Ne görüyorum?",
-    about1: "Yükler birbirini iter ve çeker: aynı işaretli yükler birbirini iter, zıt işaretliler çeker. Kuvvet yükler büyüdükçe artar, uzaklığın karesiyle azalır (Coulomb yasası). Buradaki büyük yükler yerinde sabit; küçük parçacıklar ise serbestçe hareket eder.",
+    about1: "Yükler birbirini iter ve çeker: aynı işaretli yükler birbirini iter, zıt işaretliler çeker. Kuvvet yükler büyüdükçe artar, uzaklığın karesiyle azalır (Coulomb yasası). Buradaki büyük yükler yerinde sabittir; küçük parçacıklar serbestçe hareket eder ve birbirlerini de iter, çeker.",
     about2: "Alan çizgileri, + bir parçacığın hangi yöne itileceğini gösterir. + yüklerden çıkar, − yüklerde biter ve asla kesişmez; sıklaştıkları yerde alan güçlüdür. Renkler voltajı gösterir (kırmızı yüksek, mavi düşük), ince çizgiler ise aynı voltajdaki noktaları birleştirir. Bu çizgiler alan çizgilerini her zaman dik açıyla keser.",
     about3: "Zıt yüklü iki levhanın arasında alan neredeyse tamamen düzgündür. Kondansatörler enerjiyi böyle depolar; eski tüplü televizyonlar da elektron demetini ekranda böyle yönlendirirdi. “Kondansatör” deneyine bir parçacık fırlat ve nasıl büküldüğünü izle."
   }
@@ -192,7 +192,9 @@ const K = 3;              // Coulomb sabiti (parçacık hareketi için, simülas
 const MAX_CHARGES = 12;
 const MAX_PARTS = 30;
 const LAUNCH = 1.5;       // sürükleme mesafesi -> fırlatma hızı
-const TRAIL_MAX = 500;
+const TRAIL_MAX = 700;
+const QP = 0.25;          // serbest parçacığın kaynak yükü: büyük yüklerin birim yükünün dörtte biri
+const SOFT = 0.004;       // iki parçacık üst üste binince kuvvet sonsuza gitmesin
 const COL = { plus: "#ff6b4a", minus: "#4f8cff", pplus: "#ffd36b", pminus: "#7dd3fc" };
 
 const $ = (s) => document.querySelector(s);
@@ -200,6 +202,7 @@ const url = new URLSearchParams(location.search);
 let lang = url.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
 const t = (k) => I18N[lang][k] ?? k;
 
+let disk = 0;             // metal diskin yarıçapı (0: disk yok). İçinde yükler direnç görür, dışına çıkamaz
 let charges = [];         // sabit yükler {x, y, q}
 let parts = [];           // serbest parçacıklar {x, y, vx, vy, q, trail}
 let tool = "plus", preset = "dipole", running = true;
@@ -233,42 +236,86 @@ const rad = (c) => radPx(c) / U;               // dünyadaki yarıçapı
 // Alan çizgilerini izle: + yüklerden başla, alanın yönünde küçük adımlarla ilerle
 function traceLines() {
   const lines = [];
-  const pos = charges.filter((c) => c.q > 0), neg = charges.filter((c) => c.q < 0);
-  const starts = pos.length ? pos : neg;
-  const dir = pos.length ? 1 : -1;               // sadece − yük varsa geriye doğru izle
   const bx = W / 2 / U + 0.3, by = H / 2 / U + 0.3;
-  for (const c of starts) {
-    const n = 6 * Math.abs(c.q);                 // çizgi sayısı yükle orantılı
+  const izle = (c, a, dir) => {
     const r0 = rad(c) * 1.05;
+    let x = c.x + r0 * Math.cos(a), y = c.y + r0 * Math.sin(a), end = null;
+    const pts = [[x, y]];
+    for (let s = 0; s < 2500; s++) {
+      let dmin = Infinity;
+      for (const o of charges) {
+        const d = Math.hypot(x - o.x, y - o.y);
+        if (d < rad(o) && (o !== c || s > 20)) { end = o; break; }
+        dmin = Math.min(dmin, d);
+      }
+      if (end) break;
+      const h = Math.min(0.05, Math.max(0.004, 0.2 * dmin));
+      // İkinci dereceden Runge-Kutta (orta nokta) ile bir adım
+      let [ex, ey] = field(x, y); let m = Math.hypot(ex, ey) || 1e-12;
+      const mx = x + (dir * ex / m) * h / 2, my = y + (dir * ey / m) * h / 2;
+      [ex, ey] = field(mx, my); m = Math.hypot(ex, ey) || 1e-12;
+      x += (dir * ex / m) * h; y += (dir * ey / m) * h;
+      pts.push([x, y]);
+      if (Math.abs(x) > bx * 1.6 || Math.abs(y) > by * 1.6) break;
+    }
+    if (pts.length > 2) lines.push({ pts, dir, from: c, to: end });
+    return { end, a: end && Math.atan2(y - end.y, x - end.x) };
+  };
+  const son = new Map(charges.map((c) => [c, []]));      // − yüklere varan çizgilerin geliş açıları
+  for (const c of charges) if (c.q > 0) {
+    const n = 6 * c.q;                                   // çizgi sayısı yükle orantılı
+    for (let k = 0; k < n; k++) { const e = izle(c, ((k + 0.5) / n) * 2 * Math.PI, 1); if (e.end) son.get(e.end).push(e.a); }
+  }
+  // Uzaktan (sonsuzdan) gelip − yükte biten çizgiler: boş kalan açılardan geriye doğru izle
+  for (const c of charges) if (c.q < 0) {
+    const n = 6 * -c.q;
     for (let k = 0; k < n; k++) {
       const a = ((k + 0.5) / n) * 2 * Math.PI;
-      let x = c.x + r0 * Math.cos(a), y = c.y + r0 * Math.sin(a);
-      const pts = [[x, y]];
-      let end = null;
-      for (let s = 0; s < 2500; s++) {
-        let dmin = Infinity;
-        for (const o of charges) {
-          const d = Math.hypot(x - o.x, y - o.y);
-          if (d < rad(o) && (o !== c || s > 20)) { end = o; break; }
-          dmin = Math.min(dmin, d);
-        }
-        if (end) break;
-        const h = Math.min(0.05, Math.max(0.004, 0.2 * dmin));
-        // İkinci dereceden Runge-Kutta (orta nokta) ile bir adım
-        let [ex, ey] = field(x, y); let m = Math.hypot(ex, ey) || 1e-12;
-        const mx = x + (dir * ex / m) * h / 2, my = y + (dir * ey / m) * h / 2;
-        [ex, ey] = field(mx, my); m = Math.hypot(ex, ey) || 1e-12;
-        x += (dir * ex / m) * h; y += (dir * ey / m) * h;
-        pts.push([x, y]);
-        if (Math.abs(x) > bx || Math.abs(y) > by) break;
-      }
-      lines.push({ pts, dir, from: c, to: end });
+      if (son.get(c).every((b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) > 0.75 * Math.PI * 2 / n)) izle(c, a, -1);
     }
   }
   return lines;
 }
 
-// Parçacığı "total" saniye ilerlet: uyarlanır adımlı hız-Verlet.
+// Bütün serbest parçacıkları birlikte ilerlet: hem sabit yükler hem birbirleri (karşılıklı Coulomb kuvveti)
+function forces(ps) {
+  for (const p of ps) { const [ex, ey] = field(p.x, p.y); p.ax = K * p.q * ex; p.ay = K * p.q * ey; }
+  for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+    const a = ps[i], b = ps[j], dx = a.x - b.x, dy = a.y - b.y, r2 = dx * dx + dy * dy + SOFT, f = K * QP * a.q * b.q / (r2 * Math.sqrt(r2));
+    a.ax += f * dx; a.ay += f * dy; b.ax -= f * dx; b.ay -= f * dy;
+  }
+}
+function advanceAll(ps, total) {
+  let done = 0, n = 0;
+  forces(ps);
+  while (total - done > 1e-9 && n++ < 3000 && ps.length) {
+    let h = Math.min(0.004, total - done);
+    for (let i = 0; i < ps.length; i++) {
+      const p = ps[i], v = Math.hypot(p.vx, p.vy) + 1e-6;
+      for (const c of charges) {
+        const d = Math.hypot(p.x - c.x, p.y - c.y);
+        if (d < rad(c)) { p.dead = true; break; }
+        h = Math.min(h, 0.05 * d / v, 0.05 * Math.sqrt((d * d * d) / (K * Math.abs(c.q))));
+      }
+      for (let j = i + 1; j < ps.length; j++) {
+        const q = ps[j], d2 = (p.x - q.x) ** 2 + (p.y - q.y) ** 2 + SOFT, d = Math.sqrt(d2);
+        h = Math.min(h, 0.08 * Math.sqrt(d2 * d / (2 * K * QP)), 0.08 * d / (Math.hypot(p.vx - q.vx, p.vy - q.vy) + 1e-6));
+      }
+    }
+    if (ps.some((p) => p.dead)) { ps = ps.filter((p) => !p.dead); forces(ps); continue; }
+    h = Math.max(1e-5, h);
+    for (const p of ps) { p.vx += p.ax * h / 2; p.vy += p.ay * h / 2; p.x += p.vx * h; p.y += p.vy * h; }
+    forces(ps);
+    for (const p of ps) { p.vx += p.ax * h / 2; p.vy += p.ay * h / 2; }
+    if (disk) for (const p of ps) {
+      const r = Math.hypot(p.x, p.y), d = Math.exp(-1.6 * h); p.vx *= d; p.vy *= d;
+      if (r > disk) { const nx = p.x / r, ny = p.y / r, v = p.vx * nx + p.vy * ny; p.x = nx * disk; p.y = ny * disk; if (v > 0) { p.vx -= v * nx; p.vy -= v * ny; } }
+    }
+    done += h;
+  }
+}
+
+// Tek parçacığı (yol tahmini için) "total" saniye ilerlet: uyarlanır adımlı hız-Verlet.
 // Yüke yaklaştıkça adım küçülür (kütleçekim simülasyonundan öğrendiğimiz ders!)
 function advanceParticle(p, total) {
   let done = 0, n = 0;
@@ -293,9 +340,10 @@ function advanceParticle(p, total) {
 
 // Fırlatırken parçacığın yolunu tahmin et
 function predict(p0) {
-  const p = { ...p0 }, pts = [[p.x, p.y]];
+  // Diğer serbest parçacıkların o anki hareketi de hesaba katılır
+  const p = { ...p0 }, pts = [[p.x, p.y]], all = [p, ...parts.slice(0, 12).map((o) => ({ ...o, trail: null }))];
   for (let k = 0; k < 150 && !p.dead; k++) {
-    advanceParticle(p, 0.02);
+    advanceAll(all.filter((o) => !o.dead), 0.02);
     pts.push([p.x, p.y]);
     if (Math.abs(p.x) > W / U || Math.abs(p.y) > H / U) break;
   }
@@ -318,11 +366,22 @@ const PRESETS = {
     // Alttan yukarı doğru uçan bir + parçacık: − levhaya doğru bükülecek
     parts.push(makePart(-0.4, 3.6, 0, -2.2, 1));
   },
+  // Çekirdeğin çevresinde dönen iki − yük (gerçek atomda elektronlar gezegen gibi dönmez; bu klasik bir modeldir)
+  atom: () => {
+    charges = [{ x: 0, y: 0, q: 3 }];
+    const v = (r, k) => Math.sqrt(K * 3 / r - k * K * QP / (4 * r));
+    parts.push(makePart(1.7, 0, 0, v(1.7, 1), -1), makePart(-1.7, 0, 0, -v(1.7, 1), -1), makePart(0, 3.1, -v(3.1, 0) * 0.97, 0, -1));
+  },
+  // Metal diske bırakılan 24 eş yük birbirini iter ve kenara yığılır: iletkenlerde fazla yük yüzeyde toplanır
+  gas: () => {
+    charges = []; disk = 3;
+    for (let i = 0; i < 24; i++) { const r = 0.2 * Math.sqrt(i + 0.5), a = i * 2.39996; parts.push(makePart(r * Math.cos(a), r * Math.sin(a), 0, 0, 1)); }
+  },
   empty: () => { charges = []; },
 };
 function makePart(x, y, vx, vy, q) { return { x, y, vx, vy, q, trail: [] }; }
 function loadPreset(name) {
-  preset = name; parts = [];
+  preset = name; parts = []; disk = 0;
   PRESETS[name]();
   dirty = true;
   document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
@@ -334,9 +393,14 @@ function loadPreset(name) {
 const stage = $("#stage");
 const bg = $("#bg"), bctx = bg.getContext("2d");
 const canvas = $("#main"), ctx = canvas.getContext("2d");
-const potCanvas = document.createElement("canvas"), pctx = potCanvas.getContext("2d");
 let W = 0, H = 0, U = 100;
-const CELL = 2;   // voltaj haritasının çözünürlüğü (piksel)
+// Voltaj haritası ve eş voltaj çizgileri: ekran kartında her piksel için doğrudan formülden, her çözünürlükte pürüzsüz
+const HARITA = Cizim.golge(`uniform vec3 uQ[12]; uniform int uN, uPot, uEs; uniform vec3 uUW;
+void main(){ vec2 w=(P-uUW.yz)/uUW.x; float v=0.; vec2 g=vec2(0.); for(int i=0;i<uN;i++){ vec2 d=w-uQ[i].xy; float r2=dot(d,d)+1e-6, r=sqrt(r2); v+=uQ[i].z/r; g-=uQ[i].z*d/(r2*r); }
+ vec3 c=vec3(.020,.027,.048);
+ if(uPot==1){ float a=tanh(abs(v)*.42); vec3 k=v>0.?mix(vec3(.45,.12,.10),vec3(.98,.46,.25),a):mix(vec3(.07,.16,.42),vec3(.32,.60,1.),a); c=mix(c,k,a*.86); }
+ if(uEs==1){ float s=v/.4, gr=length(g)/.4/uUW.x+1e-9, ds=abs(s-floor(s+.5))/gr, sp=1./gr, a=(1.-smoothstep(.25,.25+max(.8,uPx*1.4),ds))*clamp((sp-4.)/7.,0.,1.)*.42; c=mix(c,vec3(1.),a); }
+ c+=(hash1(vec3(P,1.))-.5)/255.; renk=vec4(c,1.); }`);
 
 function resize() {
   const dpr = window.devicePixelRatio || 1;
@@ -356,51 +420,25 @@ const toWorld = (sx, sy) => [(sx - W / 2) / U, (sy - H / 2) / U];
 // Yalnızca yükler değişince yeniden hesaplanır.
 function renderBackground(fast = false) {
   bctx.fillStyle = "#05070d"; bctx.fillRect(0, 0, W, H);
-  if (layers.pot || layers.eq) {
-    const cell = fast ? 4 : CELL;   // sürüklerken kaba ve hızlı, bırakınca ince
-    const gw = Math.ceil(W / cell), gh = Math.ceil(H / cell);
-    potCanvas.width = gw; potCanvas.height = gh;
-    const STEP = 0.4;               // eş voltaj çizgileri arasındaki voltaj farkı
-    const S = new Float32Array(gw * gh);   // voltaj / STEP
-    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
-      const [x, y] = toWorld((i + 0.5) * cell, (j + 0.5) * cell);
-      S[j * gw + i] = potential(x, y) / STEP;
-    }
-    const img = pctx.createImageData(gw, gh), d = img.data;
-    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
-      const k = j * gw + i, o = k * 4, s = S[k], v = s * STEP;
-      let r = 5, g = 7, b = 13;
-      if (layers.pot) {
-        const a = Math.tanh(Math.abs(v) * 0.45) * 0.8;
-        if (v > 0) { r += 250 * a; g += 95 * a; b += 50 * a; }
-        else { r += 55 * a; g += 120 * a; b += 242 * a; }
+  if ((layers.pot || layers.eq) && charges.length) {
+    const Q = new Float32Array(36); charges.forEach((c, i) => Q.set([c.x, c.y, c.q], 3 * i));
+    if (!HARITA.ciz(bctx, 0, 0, W, H, { uQ: Q, uN: charges.length, uPot: layers.pot ? 1 : 0, uEs: layers.eq ? 1 : 0, uUW: [U, W / 2, H / 2] }) && layers.pot) {
+      for (let y = 0; y < H; y += 5) for (let x = 0; x < W; x += 5) {   // ekran kartı yoksa sade yedek
+        const v = potential(...toWorld(x + 2.5, y + 2.5)), a = Math.tanh(Math.abs(v) * 0.45) * 0.8;
+        bctx.fillStyle = v > 0 ? `rgb(${5 + 250 * a},${7 + 95 * a},${13 + 50 * a})` : `rgb(${5 + 55 * a},${7 + 120 * a},${13 + 242 * a})`; bctx.fillRect(x, y, 5, 5);
       }
-      if (layers.eq && i > 0 && j > 0 && i < gw - 1 && j < gh - 1 && Math.abs(s) < 12.5) {
-        // Yumuşak çizgi: en yakın eş voltaj seviyesine piksel cinsinden uzaklık
-        // = (seviye farkı) / (voltajın piksel başına değişimi)
-        const gx = (S[k + 1] - S[k - 1]) / 2, gy = (S[k + gw] - S[k - gw]) / 2;
-        const grad = Math.hypot(gx, gy) / cell + 1e-9;          // seviye / piksel
-        const distPx = Math.abs(s - Math.round(s)) / grad;
-        const spacingPx = 1 / grad;                            // iki çizgi arası piksel
-        const fade = Math.min(1, Math.max(0, (spacingPx - 3) / 5)); // çok sıkışınca soldur
-        const a = Math.max(0, Math.min(1, 1.1 - distPx)) * fade * 0.6;
-        r += (255 - r) * a; g += (255 - g) * a; b += (255 - b) * a;
-      }
-      d[o] = r; d[o + 1] = g; d[o + 2] = b; d[o + 3] = 255;
     }
-    pctx.putImageData(img, 0, 0);
-    bctx.imageSmoothingEnabled = true;
-    bctx.drawImage(potCanvas, 0, 0, gw * cell, gh * cell);
   }
   fieldLines = layers.lines ? traceLines() : [];
-  bctx.lineWidth = 1.3;
-  bctx.strokeStyle = "rgba(255,255,255,.6)"; bctx.fillStyle = "rgba(255,255,255,.75)";
+  bctx.lineWidth = 1.2; bctx.lineJoin = bctx.lineCap = "round";
+  bctx.strokeStyle = "rgba(241,240,236,.62)"; bctx.fillStyle = "rgba(241,240,236,.9)";
   for (const L of fieldLines) {
     bctx.beginPath();
     L.pts.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? bctx.lineTo(sx, sy) : bctx.moveTo(sx, sy); });
     bctx.stroke();
-    // Ortaya yön oku
-    const m = Math.floor(L.pts.length / 2);
+    // Ortaya yön oku (ekran dışına uzayan çizgilerde görünen parçanın ortasına)
+    const vis = L.pts.findIndex(([x, y]) => Math.abs(x * U) > W / 2 || Math.abs(y * U) > H / 2);
+    const m = Math.floor((vis > 6 ? vis : L.pts.length) / 2);
     if (L.pts.length > 6) {
       const [ax, ay] = toScreen(...L.pts[m - 2]), [bx2, by2] = toScreen(...L.pts[m + 2]);
       let ang = Math.atan2(by2 - ay, bx2 - ax);
@@ -408,8 +446,9 @@ function renderBackground(fast = false) {
       const [cx, cy] = toScreen(...L.pts[m]);
       bctx.beginPath();
       bctx.moveTo(cx + 6 * Math.cos(ang), cy + 6 * Math.sin(ang));
-      bctx.lineTo(cx + 6 * Math.cos(ang + 2.5), cy + 6 * Math.sin(ang + 2.5));
-      bctx.lineTo(cx + 6 * Math.cos(ang - 2.5), cy + 6 * Math.sin(ang - 2.5));
+      bctx.lineTo(cx + 5 * Math.cos(ang + 2.6), cy + 5 * Math.sin(ang + 2.6));
+      bctx.lineTo(cx - 2 * Math.cos(ang), cy - 2 * Math.sin(ang));
+      bctx.lineTo(cx + 5 * Math.cos(ang - 2.6), cy + 5 * Math.sin(ang - 2.6));
       bctx.fill();
     }
   }
@@ -420,14 +459,20 @@ function draw() {
   if (dirty) renderBackground(!!dragCharge);
   ctx.clearRect(0, 0, W, H);
   // Parçacık izleri
-  ctx.lineWidth = 1.5;
+  if (disk) {
+    const R = disk * U + 9, g = ctx.createLinearGradient(W / 2 - R, H / 2 - R, W / 2 + R, H / 2 + R);
+    [[0, "#5d626b"], [0.3, "#30343b"], [0.5, "#4a4f58"], [0.72, "#24272d"], [1, "#3c4048"]].forEach(([a, c]) => g.addColorStop(a, c));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+  ctx.lineWidth = 1.6; ctx.lineJoin = ctx.lineCap = "round";
   for (const p of parts) {
     if (p.trail.length < 2) continue;
     // iz geriye doğru solar
     ctx.strokeStyle = p.q > 0 ? COL.pplus : COL.pminus; const L = p.trail.length;
-    for (let k = 0; k < 4; k++) {
-      const i0 = Math.floor(L * k / 4), i1 = Math.min(L - 1, Math.floor(L * (k + 1) / 4)); if (i1 <= i0) continue;
-      ctx.globalAlpha = 0.08 + 0.5 * ((k + 1) / 4) ** 1.5; ctx.beginPath();
+    for (let k = 0; k < 10; k++) {
+      const i0 = Math.floor(L * k / 10), i1 = Math.min(L - 1, Math.floor(L * (k + 1) / 10)); if (i1 <= i0) continue;
+      ctx.globalAlpha = 0.05 + 0.6 * ((k + 1) / 10) ** 1.6; ctx.beginPath();
       for (let i = i0; i <= i1; i++) { const [sx, sy] = toScreen(p.trail[i][0], p.trail[i][1]); i === i0 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy); }
       ctx.stroke();
     }
@@ -436,8 +481,9 @@ function draw() {
   for (const p of parts) {
     const [sx, sy] = toScreen(p.x, p.y);
     ctx.globalCompositeOperation = "lighter";
-    Cizim.glow(ctx, sx, sy, 12, p.q > 0 ? COL.pplus : COL.pminus, 0.55); Cizim.glow(ctx, sx, sy, 3.5, "#ffffff", 0.95);
+    Cizim.glow(ctx, sx, sy, 12, p.q > 0 ? COL.pplus : COL.pminus, 0.5);
     ctx.globalCompositeOperation = "source-over";
+    Cizim.sphere(ctx, sx, sy, 4.4, p.q > 0 ? COL.pplus : COL.pminus);
   }
   // Sabit yükler
   for (const c of charges) {
@@ -473,10 +519,12 @@ function frame(now) {
   last = now;
   if (running && dt > 0) {
     const total = dt * parseFloat($("#speed").value);
+    advanceAll(parts, total);
     for (const p of parts) {
-      advanceParticle(p, total);
       if (Math.abs(p.x) > W / U * 2 || Math.abs(p.y) > H / U * 2) p.dead = true;
-      p.trail.push([p.x, p.y]); if (p.trail.length > TRAIL_MAX) p.trail.shift();
+      const s = p.trail[p.trail.length - 1];
+      if (!s || Math.hypot(p.x - s[0], p.y - s[1]) * U > 1.5) p.trail.push([p.x, p.y]);
+      if (p.trail.length > (preset === "gas" ? 120 : TRAIL_MAX)) p.trail.shift();
     }
     parts = parts.filter((p) => !p.dead);
   }
@@ -599,6 +647,7 @@ $("#share").onclick = async () => {
   q.set("c", charges.map((c) => [r(c.x), r(c.y), c.q].join(",")).join(";"));
   q.set("l", ["lines", "pot", "eq"].map((k) => (layers[k] ? 1 : 0)).join(""));
   q.set("lang", lang);
+  if (preset === "gas" || preset === "atom") { q.delete("c"); q.set("p", preset); }
   const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
   try { await navigator.clipboard.writeText(link); toast(t("copied")); }
   catch { prompt(t("copy_manual"), link); }

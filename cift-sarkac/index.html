@@ -286,11 +286,11 @@ function geom(s, p) {
   return { x1, y1, x2, y2 };
 }
 
-const colorOf = (i, n) => `hsl(${n === 1 ? 215 : Math.round((i / n) * 300)}, 90%, 62%)`;
+const colorOf = (i, n) => `hsl(${Math.round(28 + (i / n) * 250)}, 72%, 64%)`;
 
 function clearTrail() {
   tctx.clearRect(0, 0, W, H);
-  for (const s of pends) s.px = null;
+  for (const s of pends) s.iz = [];
 }
 
 function draw(p) {
@@ -315,29 +315,59 @@ function draw(p) {
       ctx.globalAlpha = 0.55; ctx.lineWidth = 1.6; ctx.strokeStyle = col;
       ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(g.x1, g.y1); ctx.lineTo(g.x2, g.y2); ctx.stroke();
       ctx.globalAlpha = 1;
-      Cizim.sphere(ctx, g.x1, g.y1, r1, col);
-      Cizim.sphere(ctx, g.x2, g.y2, r2, col);
+      if (n < 13) Cizim.sphere(ctx, g.x1, g.y1, r1 * 0.8, col);
+      Cizim.sphere(ctx, g.x2, g.y2, n < 13 ? r2 : r2 * 0.7, col);
     }
   }
   Cizim.sphere(ctx, o.x, o.y, 5, "#9aa0a8", { metal: true });
 }
 
+// İz, geçtiği noktaların listesidir (metre cinsinden) ve her karede çizgi olarak yeniden çizilir:
+// yaşlandıkça incelip söner, geride leke bırakmaz, her çözünürlükte keskindir.
+function recordTrail(p) {
+  for (const s of pends) {
+    const x = p.L1 * Math.sin(s.t1) + p.L2 * Math.sin(s.t2), y = p.L1 * Math.cos(s.t1) + p.L2 * Math.cos(s.t2);
+    s.iz.push(x, y);
+    if (s.iz.length > 2 * izBoyu() + 200) s.iz.splice(0, s.iz.length - 2 * izBoyu());
+  }
+}
+let izTampon = new Float32Array(0);
+function renk3(i, n) { const h = (28 + (i / n) * 250) / 60, f = (k) => { const q = (k + h * 2) % 12; return 0.5 - 0.42 * Math.max(-1, Math.min(q - 3, 9 - q, 1)); }; return [f(0), f(8), f(4)]; }
+const izBoyu = () => (pends.length === 1 ? 1600 : pends.length < 12 ? 300 : 110);   // nokta sayısı (saniyede 100)
 function drawTrail(p) {
-  // Eski izleri yavaşça sil
-  tctx.globalCompositeOperation = "destination-out";
-  tctx.fillStyle = "rgba(0,0,0,0.012)";
-  tctx.fillRect(0, 0, W, H);
-  tctx.globalCompositeOperation = "source-over";
-  tctx.lineWidth = 1.5;
-  const n = pends.length;
+  tctx.clearRect(0, 0, W, H);
+  const o = origin(), sc = scaleFor(p), n = pends.length, boy = izBoyu(), dil = n === 1 ? 40 : n < 12 ? 7 : 4;
+  // Ekran kartı varsa ışık çizgileri olarak
+  let m = 0; for (const s of pends) m += s.iz.length / 2;
+  if (izTampon.length < 8 * (m + 1)) izTampon = new Float32Array(16 * (m + 200));
+  const A = izTampon; let j = 0;
   pends.forEach((s, i) => {
-    const g = geom(s, p);
-    if (s.px !== null) {
-      tctx.strokeStyle = n === 1 ? "rgba(233,180,90,.85)" : colorOf(i, n);
-      tctx.beginPath(); tctx.moveTo(s.px, s.py); tctx.lineTo(g.x2, g.y2); tctx.stroke();
+    const son = s.iz.length / 2, bas = Math.max(0, son - boy), [R, G, B] = n === 1 ? [1, 0.6, 0.2] : renk3(i, n), par = n === 1 ? 0.75 : n < 12 ? 0.55 : 0.3;
+    for (let k = Math.max(1, bas); k < son; k++) {
+      const f = 1 - (son - k) / boy, I = par * f * f;
+      A[j] = o.x + s.iz[2 * k - 2] * sc; A[j + 1] = o.y + s.iz[2 * k - 1] * sc; A[j + 2] = o.x + s.iz[2 * k] * sc; A[j + 3] = o.y + s.iz[2 * k + 1] * sc;
+      if (Math.abs(A[j] - A[j + 2]) + Math.abs(A[j + 1] - A[j + 3]) < 0.02) continue;
+      A[j + 4] = R * I; A[j + 5] = G * I; A[j + 6] = B * I; A[j + 7] = 0.7 + 0.5 * f; j += 8;
     }
-    s.px = g.x2; s.py = g.y2;
   });
+  if (Cizim.isik(tctx, W, H, A, j / 8, { hale: 0.09, pozlama: 2.4 })) return;
+  tctx.lineCap = "butt"; tctx.lineJoin = n === 1 ? "round" : "bevel";
+  pends.forEach((s, i) => {
+    const son = s.iz.length / 2, bas = Math.max(0, son - boy);
+    if (son < 2) return;
+    tctx.strokeStyle = n === 1 ? "rgb(233,180,90)" : colorOf(i, n);
+    for (let d = 0; d < dil; d++) {
+      const a = Math.max(bas, Math.round(son - boy * (1 - d / dil))), b = Math.min(son - 1, Math.round(son - boy * (1 - (d + 1) / dil)));
+      if (b <= a) continue;
+      const f = (d + 1) / dil;
+      tctx.globalAlpha = (n === 1 ? 0.95 : 0.7) * f * f; tctx.lineWidth = 0.6 + 1.5 * f;
+      tctx.beginPath(); tctx.moveTo(o.x + s.iz[2 * a] * sc, o.y + s.iz[2 * a + 1] * sc);
+      for (let k = a + 1; k <= b; k++) tctx.lineTo(o.x + s.iz[2 * k] * sc, o.y + s.iz[2 * k + 1] * sc);
+      if (d === dil - 1) { const g = geom(s, p); tctx.lineTo(g.x2, g.y2); }
+      tctx.stroke();
+    }
+  });
+  tctx.globalAlpha = 1;
 }
 
 // =====================================================================
@@ -350,13 +380,13 @@ const rad = (d) => (d * Math.PI) / 180;
 function setStart(t1, t2) {
   const n = parseInt(inputs.count.value, 10);
   pends = [];
-  for (let i = 0; i < n; i++) pends.push({ t1: t1 + i * EPS, t2, w1: 0, w2: 0, px: null, py: null });
+  for (let i = 0; i < n; i++) pends.push({ t1: t1 + i * EPS, t2, w1: 0, w2: 0, iz: [] });
   simTime = 0;
   clearTrail();
 }
 function reset() { setStart(rad(+inputs.theta1.value), rad(+inputs.theta2.value)); }
 
-let last = performance.now();
+let last = performance.now(), izSaat = 0;
 function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
@@ -365,10 +395,13 @@ function frame(now) {
     const total = dt * p.speed;
     const n = Math.max(1, Math.ceil(total / H_STEP));
     const h = total / n;
-    for (let k = 0; k < n; k++) for (const s of pends) step(s, p, h);
-    simTime += total;
-    if (showTrail) drawTrail(p);
+    for (let k = 0; k < n; k++) {
+      for (const s of pends) step(s, p, h);
+      simTime += h; izSaat += h;
+      if (showTrail && izSaat >= 0.01) { izSaat %= 0.01; recordTrail(p); }
+    }
   }
+  if (showTrail) drawTrail(p);
   draw(p);
   $("#time").textContent = `${t("time")}: ${simTime.toFixed(1)} s`;
   requestAnimationFrame(frame);

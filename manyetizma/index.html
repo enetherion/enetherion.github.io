@@ -121,7 +121,9 @@
       <button data-layer="lines" class="on" data-i18n="l_lines"></button>
       <button data-layer="compass" class="on" data-i18n="l_compass"></button>
       <button data-layer="map" class="on" data-i18n="l_map"></button>
+      <button data-layer="dust" data-i18n="l_dust"></button>
     </div>
+    <div class="buttons" style="margin-top:10px"><button id="freeBtn" data-i18n="free"></button></div>
 
     <div class="section" data-i18n="experiments"></div>
     <div class="chips" id="presets"></div>
@@ -141,11 +143,13 @@
       <p data-i18n="about1"></p>
       <p data-i18n="about2"></p>
       <p data-i18n="about3"></p>
+      <p data-i18n="about4"></p>
     </div>
   </aside>
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/dunya.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script>
 // =====================================================================
@@ -160,9 +164,10 @@ const I18N = {
     tools: "Tools", tool_magnet: "Magnet", tool_wout: "Current out", tool_win: "Current in",
     tool_pplus: "+ particle", tool_pminus: "− particle", tool_erase: "Eraser",
     strength: "New magnet / current strength", show: "Show",
-    l_lines: "Field lines", l_compass: "Compasses", l_map: "Field strength",
+    l_lines: "Field lines", l_compass: "Compasses", l_map: "Field strength", l_dust: "Iron filings", free: "Let magnets move", p_free: "Magnets set free", p_aurora: "Solar wind", p_trap: "Trapped particle",
+    still: "A charge at rest feels no magnetic force: drag to throw it",
     experiments: "Experiments", settings: "Settings", speed: "Speed",
-    bz: "Field into/out of screen (for particles)",
+    bz: "Extra uniform field into/out of the screen",
     p_bar: "Bar magnet", p_attract: "Opposite poles", p_repel: "Like poles", p_wire: "Current in a wire",
     p_coil: "Electromagnet (coil)", p_cyclo: "Charged particles", p_earth: "Earth's field",
     hint_magnet: "Tap: add magnet · Drag middle: move · Drag an end: rotate",
@@ -174,7 +179,8 @@ const I18N = {
     about_h: "What am I looking at?",
     about1: "Every magnet has a north (N) and a south (S) pole. Field lines leave the north pole and curve round into the south pole; each little compass needle turns to point along them (red end = north). Opposite poles pull, like poles push, and you can see why: between opposite poles the lines join up, between like poles they squeeze and turn away. Earth is a giant magnet too, and the pole near geographic north is in fact a magnetic south pole: that is why the red end of a compass points north.",
     about2: "In 1820 Ørsted noticed that a wire carrying current deflects a compass. The field of a straight wire runs in circles around it (curl the fingers of your right hand, thumb along the current). Wind the wire into a coil and the circles add up into a strong, uniform field inside: an electromagnet. Motors, speakers, MRI scanners and scrapyard cranes are all built on this.",
-    about3: "A charge moving through a magnetic field feels a sideways push (the Lorentz force), so it does not speed up, it turns. In a field pointing into or out of the screen it runs in perfect circles: faster or lighter particles make bigger circles, and opposite charges circle the opposite way. Particle accelerators, old TV tubes and the northern lights all use this."
+    about3: "A charge moving through a magnetic field feels a push at right angles to both its motion and the field (the Lorentz force). It never speeds up, it turns. Throw a particle past a magnet: the field lies in the plane of the screen, so the push is towards you or away from you. The particle swells as it comes closer and shrinks as it recedes. A field pointing out of the screen bends it into circles instead. A charge at rest feels nothing at all.",
+    about4: "Near Earth the same force steers the solar wind around the planet, bounces trapped particles between the poles (the Van Allen belts) and guides some of them down near the poles, where they light up the aurora. Sizes and strengths here are chosen to be easy to see, not to scale."
   },
   tr: {
     back: "← Tüm simülasyonlar", title: "Manyetizma Laboratuvarı",
@@ -184,9 +190,10 @@ const I18N = {
     tools: "Araçlar", tool_magnet: "Mıknatıs", tool_wout: "Akım dışarı", tool_win: "Akım içeri",
     tool_pplus: "+ parçacık", tool_pminus: "− parçacık", tool_erase: "Silgi",
     strength: "Yeni mıknatıs / akım gücü", show: "Göster",
-    l_lines: "Alan çizgileri", l_compass: "Pusulalar", l_map: "Alan şiddeti",
+    l_lines: "Alan çizgileri", l_compass: "Pusulalar", l_map: "Alan şiddeti", l_dust: "Demir tozu", free: "Mıknatısları serbest bırak", p_free: "Serbest mıknatıslar", p_aurora: "Güneş rüzgârı", p_trap: "Hapsolan parçacık",
+    still: "Duran yük manyetik kuvvet hissetmez: sürükleyip fırlat",
     experiments: "Deneyler", settings: "Ayarlar", speed: "Hız",
-    bz: "Ekrana dik alan (parçacıklar için)",
+    bz: "Ekrana dik, düzgün ek alan",
     p_bar: "Çubuk mıknatıs", p_attract: "Zıt kutuplar", p_repel: "Aynı kutuplar", p_wire: "Akım taşıyan tel",
     p_coil: "Elektromıknatıs (bobin)", p_cyclo: "Yüklü parçacıklar", p_earth: "Dünya'nın alanı",
     hint_magnet: "Dokun: mıknatıs ekle · Ortasından sürükle: taşı · Ucundan sürükle: döndür",
@@ -198,7 +205,8 @@ const I18N = {
     about_h: "Ne görüyorum?",
     about1: "Her mıknatısın bir kuzey (N) ve bir güney (S) kutbu vardır. Alan çizgileri kuzey kutbundan çıkar ve kıvrılarak güney kutbuna girer; her küçük pusula iğnesi bu çizgilerin yönüne döner (kırmızı uç = kuzey). Zıt kutuplar çeker, aynı kutuplar iter. Nedenini görebilirsin: zıt kutupların arasında çizgiler birleşir, aynı kutupların arasında sıkışıp birbirinden kaçar. Dünya da dev bir mıknatıstır ve coğrafi kuzeye yakın olan kutbu aslında manyetik güney kutbudur. Pusulanın kırmızı ucunun kuzeyi göstermesinin nedeni budur.",
     about2: "1820'de Ørsted, akım taşıyan bir telin yanındaki pusulanın saptığını fark etti. Düz bir telin alanı, telin etrafında çemberler çizer (sağ elinin başparmağı akım yönünde olacak şekilde parmaklarını kıvır). Teli bobin gibi sararsan bu çemberler toplanır ve içeride güçlü, düzgün bir alan oluşur: elektromıknatıs. Motorlar, hoparlörler, MR cihazları ve hurdalıklardaki vinçler bu ilkeyle çalışır.",
-    about3: "Manyetik alanda hareket eden bir yük, hareketine dik bir itme hisseder (Lorentz kuvveti). Bu yüzden hızlanmaz, döner. Ekrana dik bir alanda kusursuz çemberler çizer: daha hızlı ya da daha ağır parçacıklar daha büyük çember çizer, zıt yükler ise ters yönde döner. Parçacık hızlandırıcılar, eski tüplü televizyonlar ve kutup ışıkları bu etkiyi kullanır."
+    about3: "Manyetik alanda hareket eden bir yük, hem hareketine hem alana dik bir itme hisseder (Lorentz kuvveti). Hızlanmaz, döner. Bir mıknatısın yanından parçacık fırlat: alan ekran düzleminde olduğu için itme sana doğru ya da senden uzağa olur. Parçacık yaklaşınca büyür, uzaklaşınca küçülür. Ekrana dik bir alan ise onu çember çizmeye zorlar. Duran bir yük hiçbir kuvvet hissetmez.",
+    about4: "Dünya'nın çevresinde aynı kuvvet güneş rüzgârını gezegenin etrafından dolaştırır, hapsolan parçacıkları kutuplar arasında sektirir (Van Allen kuşakları) ve bir kısmını kutuplara indirir; kutup ışıklarını onlar yakar. Buradaki boyutlar ve şiddetler ölçekli değil, kolay görülecek biçimde seçildi."
   }
 };
 
@@ -209,7 +217,7 @@ const MAG_L = 1.6, MAG_W = 0.42;   // mıknatıs boyu ve eni (dünya birimi)
 const POLE_IN = 0.14;              // kutup noktasının uçtan içeri uzaklığı
 const KW = 0.6;                    // tel alanı katsayısı: B = KW·I / r
 const WIRE_R = 0.13;               // tel çizim yarıçapı
-const MAX_OBJ = 16, MAX_PARTS = 30, TRAIL_MAX = 600, LAUNCH = 1.5;
+const MAX_OBJ = 16, MAX_PARTS = 60, TRAIL_MAX = 700, LAUNCH = 1.5;
 const COL = { n: "#ff5d5d", s: "#4f8cff", wire: "#ffb347", pplus: "#ffd36b", pminus: "#7dd3fc" };
 
 const $ = (s) => document.querySelector(s);
@@ -220,7 +228,10 @@ const t = (k) => I18N[lang][k] ?? k;
 let objs = [];       // {type:"mag", x, y, a, s, earth?} | {type:"wire", x, y, I}
 let parts = [];      // {x, y, vx, vy, q, trail}
 let tool = "magnet", preset = "bar", running = true;
-const layers = { lines: true, compass: true, map: true };
+const layers = { lines: true, compass: true, map: true, dust: false };
+let moving = false, sayac = 0;
+let free = false, wind = 0, flashes = [];       // serbest mıknatıslar, güneş rüzgârı sayacı, çarpma parıltıları
+const EARTH_R = 1.55, EARTH_K = 14;             // Dünya'nın çizim yarıçapı ve alan çarpanı (gözle görülür olsun diye büyütülmüş)
 let dirty = true, fieldLines = [];
 
 // =====================================================================
@@ -229,7 +240,8 @@ let dirty = true, fieldLines = [];
 // Mıknatıs: uçlarında zıt "manyetik yük" bulunan kutup modeli (dışarıdaki alan için doğru sonucu verir).
 function poles(m) {
   const d = MAG_L / 2 - POLE_IN, c = Math.cos(m.a), s = Math.sin(m.a);
-  return [[m.x + d * c, m.y + d * s, m.s], [m.x - d * c, m.y - d * s, -m.s]];   // N (+), S (−)
+  const q = m.earth ? m.s * EARTH_K : m.s;
+  return [[m.x + d * c, m.y + d * s, q], [m.x - d * c, m.y - d * s, -q]];   // N (+), S (−)
 }
 // Düzlemdeki manyetik alan B = (Bx, By)
 function field(x, y) {
@@ -251,7 +263,32 @@ function field(x, y) {
   }
   return [bx, by];
 }
+// Üç boyutlu alan: mıknatısların kutupları z = 0 düzleminde, teller z boyunca sonsuz, üstüne düzgün Bz eklenir
+const B3 = [0, 0, 0];
+function field3(x, y, z, src) {
+  let bx = 0, by = 0, b_z = src.bz;
+  for (const [px, py, q] of src.poles) {
+    const dx = x - px, dy = y - py, r2 = dx * dx + dy * dy + z * z + 1e-4, inv = q / (r2 * Math.sqrt(r2));
+    bx += dx * inv; by += dy * inv; b_z += z * inv;
+  }
+  for (const w of src.wires) {
+    const dx = x - w.x, dy = y - w.y, k = KW * w.I / (dx * dx + dy * dy + 1e-4);
+    bx += dy * k; by += -dx * k;
+  }
+  B3[0] = bx; B3[1] = by; B3[2] = b_z; return B3;
+}
+const sources = () => ({ bz: bz(), poles: objs.filter((o) => o.type === "mag").flatMap(poles), wires: objs.filter((o) => o.type === "wire") });
+// Parçacık katı bir cisme çarptı mı? (mıknatıs: kare kesitli çubuk, Dünya: küre, tel: silindir)
+function hits(x, y, z) {
+  for (const o of objs) {
+    if (o.earth) { if (x * x + y * y + z * z < EARTH_R * EARTH_R) return true; }
+    else if (o.type === "mag") { if (Math.abs(z) < MAG_W / 2 && insideMagnet(o, x, y)) return true; }
+    else if (Math.hypot(x - o.x, y - o.y) < WIRE_R * 0.9) return true;
+  }
+  return false;
+}
 const insideMagnet = (m, x, y) => {
+  if (m.earth) return Math.hypot(x - m.x, y - m.y) < EARTH_R;
   const c = Math.cos(m.a), s = Math.sin(m.a), dx = x - m.x, dy = y - m.y;
   return Math.abs(dx * c + dy * s) < MAG_L / 2 && Math.abs(-dx * s + dy * c) < MAG_W / 2;
 };
@@ -275,12 +312,12 @@ function nearestSource(x, y) {
 function traceLines(fast) {
   const lines = [];
   if (!objs.length) return lines;
-  const dsep = (fast ? 40 : 28) / U, dtest = dsep * 0.5;
-  const grid = new Map(), key = (x, y) => Math.floor(x / dsep) + "," + Math.floor(y / dsep);
+  const dsep = (fast ? 36 : 28) / U, dtest = dsep * 0.5;
+  const grid = new Map(), kod = (i, j) => (i + 4096) * 8192 + j + 4096, key = (x, y) => kod(Math.floor(x / dsep), Math.floor(y / dsep));
   const near = (x, y, id) => {
     const gx = Math.floor(x / dsep), gy = Math.floor(y / dsep);
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
-      const c = grid.get((gx + i) + "," + (gy + j));
+      const c = grid.get(kod(gx + i, gy + j));
       if (!c) continue;
       for (const p of c) if (p[2] !== id && (p[0] - x) ** 2 + (p[1] - y) ** 2 < dtest * dtest) return true;
     }
@@ -342,27 +379,88 @@ function traceLines(fast) {
   return lines;
 }
 
-// Parçacıklar sadece ekrana dik alanı (Bz) hisseder: F = q v × B -> hızın yönü döner, büyüklüğü değişmez.
+// Lorentz kuvveti: a = q v × B. Hızın büyüklüğü değişmez, yalnızca yönü döner (Boris yöntemi: her adım tam bir dönme).
 function bz() { return parseFloat($("#bz").value); }
-function advanceParticle(p, total) {
-  const B = bz();
-  let done = 0;
-  while (total - done > 1e-9) {
-    const h = Math.min(0.005, total - done);
-    const phi = p.q * B * h;                       // ekran koordinatında (y aşağı) saat yönünde dönüş, q·B > 0 için
-    const c = Math.cos(phi), s = Math.sin(phi);
-    const vx = p.vx * c - p.vy * s, vy = p.vx * s + p.vy * c;
-    p.x += (p.vx + vx) / 2 * h; p.y += (p.vy + vy) / 2 * h;
-    p.vx = vx; p.vy = vy;
+function advanceParticle(p, total, src = sources()) {
+  let done = 0, n = 0;
+  while (total - done > 1e-9 && n++ < 4000 && !p.dead) {
+    let [bx, by, b_z] = field3(p.x, p.y, p.z, src);
+    // adım, dönme açısı 0,06 radyanı geçmeyecek kadar küçük seçilir
+    const h = Math.min(0.005, total - done, 0.06 / (Math.hypot(bx, by, b_z) + 1e-9));
+    p.x += p.vx * h / 2; p.y += p.vy * h / 2; p.z += p.vz * h / 2;
+    [bx, by, b_z] = field3(p.x, p.y, p.z, src);
+    // Ekranda y aşağı doğru olduğundan eksen takımı solaktır: çarpımın işareti ters döner
+    const k = -p.q * h / 2, tx = bx * k, ty = by * k, tz = b_z * k, s = 2 / (1 + tx * tx + ty * ty + tz * tz);
+    const ax = p.vx + (p.vy * tz - p.vz * ty), ay = p.vy + (p.vz * tx - p.vx * tz), az = p.vz + (p.vx * ty - p.vy * tx);
+    p.vx += s * (ay * tz - az * ty); p.vy += s * (az * tx - ax * tz); p.vz += s * (ax * ty - ay * tx);
+    p.x += p.vx * h / 2; p.y += p.vy * h / 2; p.z += p.vz * h / 2;
     done += h;
+    if (hits(p.x, p.y, p.z)) { p.dead = p.hit = true; }
   }
 }
+
+// Serbest mıknatıslar: kutuplar arası kuvvet q₁q₂/r², tellerin kutuplara kuvveti q·B ve bunların torkları.
+// Masanın sürtünmesi hareketi yavaşlatır. Teller yerinde sabittir.
+const M_MAG = 6, I_MAG = M_MAG * (MAG_L ** 2 + MAG_W ** 2) / 12, RUB = 1.1;
+const CIRC = [-3, -2, -1, 0, 1, 2, 3].map((k) => k * (MAG_L - MAG_W) / 6);   // çubuğu saran çemberler (çarpışma için)
+function moveMagnets(total) {
+  const ms = objs.filter((o) => o.type === "mag" && !o.earth), ws = objs.filter((o) => o.type === "wire");
+  if (!ms.length) return false;
+  for (const m of ms) { m.vx ??= 0; m.vy ??= 0; m.w ??= 0; }
+  const held = drag && drag.o, steps = Math.max(1, Math.ceil(total / 0.004)), h = total / steps;
+  const lx = W / 2 / U - 0.3, ly = H / 2 / U - 0.3;
+  let moved = 0;
+  for (let n = 0; n < steps; n++) {
+    const P = ms.map(poles);
+    ms.forEach((m, i) => {
+      if (m === held) { m.vx = m.vy = m.w = 0; return; }
+      let fx = 0, fy = 0, tq = 0;
+      for (const [x, y, q] of P[i]) {
+        let bx = 0, by = 0;
+        P.forEach((R, j) => { if (j !== i) for (const [a, b, s] of R) { const dx = x - a, dy = y - b, r2 = dx * dx + dy * dy + 0.03, v = s / (r2 * Math.sqrt(r2)); bx += dx * v; by += dy * v; } });
+        for (const w of ws) { const dx = x - w.x, dy = y - w.y, k = KW * w.I / (dx * dx + dy * dy + 0.01); bx += dy * k; by -= dx * k; }
+        fx += q * bx; fy += q * by; tq += (x - m.x) * q * by - (y - m.y) * q * bx;
+      }
+      const d = Math.exp(-RUB * h);
+      m.vx = (m.vx + fx / M_MAG * h) * d; m.vy = (m.vy + fy / M_MAG * h) * d; m.w = (m.w + tq / I_MAG * h) * d;
+      m.x += m.vx * h; m.y += m.vy * h; m.a += m.w * h;
+      if (Math.abs(m.x) > lx) { m.x = Math.sign(m.x) * lx; m.vx *= -0.3; }
+      if (Math.abs(m.y) > ly) { m.y = Math.sign(m.y) * ly; m.vy *= -0.3; }
+      moved = Math.max(moved, Math.hypot(m.vx, m.vy), Math.abs(m.w));
+    });
+    // Çarpışmalar: iç içe giren çemberleri ayır, yaklaşma hızını sıfırla
+    const push = (m, px, py, nx, ny, dep, o) => {
+      const arm = (q) => (q ? (px - q.x) * ny - (py - q.y) * nx : 0), im = m === held ? 0 : 1 / M_MAG, ii = m === held ? 0 : 1 / I_MAG;
+      const om = !o || o === held ? 0 : 1 / M_MAG, oi = !o || o === held ? 0 : 1 / I_MAG, ra = arm(m), rb = arm(o);
+      const den = im + ii * ra * ra + om + oi * rb * rb; if (!den) return;
+      const vn = (m.vx - m.w * (py - m.y)) * nx + (m.vy + m.w * (px - m.x)) * ny - (o ? (o.vx - o.w * (py - o.y)) * nx + (o.vy + o.w * (px - o.x)) * ny : 0);
+      const J = Math.max(0, -vn * 1.05) / den, C = 0.5 * dep / den;
+      m.vx += J * im * nx; m.vy += J * im * ny; m.w += J * ii * ra; m.x += C * im * nx; m.y += C * im * ny; m.a += C * ii * ra;
+      if (o) { o.vx -= J * om * nx; o.vy -= J * om * ny; o.w -= J * oi * rb; o.x -= C * om * nx; o.y -= C * om * ny; o.a -= C * oi * rb; }
+    };
+    for (let i = 0; i < ms.length; i++) {
+      const A = ms[i];
+      for (const u of CIRC) {
+        const ax = A.x + u * Math.cos(A.a), ay = A.y + u * Math.sin(A.a);
+        for (const w of ws) { const dx = ax - w.x, dy = ay - w.y, d = Math.hypot(dx, dy) || 1e-6, R = MAG_W / 2 + WIRE_R; if (d < R) push(A, w.x + dx / d * WIRE_R, w.y + dy / d * WIRE_R, dx / d, dy / d, R - d, null); }
+        for (let j = i + 1; j < ms.length; j++) {
+          const B = ms[j]; if (Math.hypot(A.x - B.x, A.y - B.y) > MAG_L + 0.2) continue;
+          for (const v of CIRC) {
+            const bx = B.x + v * Math.cos(B.a), by = B.y + v * Math.sin(B.a), dx = ax - bx, dy = ay - by, d = Math.hypot(dx, dy) || 1e-6;
+            if (d < MAG_W) push(A, (ax + bx) / 2, (ay + by) / 2, dx / d, dy / d, MAG_W - d, B);
+          }
+        }
+      }
+    }
+  }
+  return moved > 0.012;
+}
 function predict(p0) {
-  const p = { ...p0 }, pts = [[p.x, p.y]];
-  for (let k = 0; k < 160; k++) {
-    advanceParticle(p, 0.03);
-    pts.push([p.x, p.y]);
-    if (Math.abs(p.x) > W / U || Math.abs(p.y) > H / U) break;
+  const p = { ...p0 }, pts = [[p.x, p.y, p.z]], src = sources();
+  for (let k = 0; k < 160 && !p.dead; k++) {
+    advanceParticle(p, 0.03, src);
+    pts.push([p.x, p.y, p.z]);
+    if (Math.abs(p.x) > W / U || Math.abs(p.y) > H / U || Math.abs(p.z) > 7) break;
   }
   return pts;
 }
@@ -393,10 +491,17 @@ const PRESETS = {
     objs = [mag(0, 0, Math.PI / 2 + 0.19, 3, { earth: true })];
     setBz(0);
   },
+  // Güneşten gelen parçacıklar: çoğu saptırılır, bazıları kutuplara yakın iner
+  aurora: () => { PRESETS.earth(); wind = 1; },
+  // Kuşakta hapsolan parçacıklar: alan çizgisi etrafında sarmal çizer, kutuplar arasında sekerler
+  trap: () => { PRESETS.earth(); parts.push(makePart(2.6, 0, 0.35, 0.75, 1), makePart(-2.9, 0, 0.3, -0.6, -1)); },
+  // Birbirini çekip döndüren serbest mıknatıslar
+  free: () => { objs = [mag(-1.9, 0.5, 0.6, 2), mag(1.7, -0.4, 2.4, 2), mag(0.2, 2.2, -0.3, 2)]; setBz(0); setFree(true); },
 };
-function makePart(x, y, vx, vy, q) { return { x, y, vx, vy, q, trail: [] }; }
+function setFree(v) { free = v; for (const o of objs) o.vx = o.vy = o.w = 0; $("#freeBtn").classList.toggle("on", v); }
+function makePart(x, y, vx, vy, q, z = 0, vz = 0) { return { x, y, z, vx, vy, vz, q, trail: [] }; }
 function loadPreset(name) {
-  preset = name; parts = [];
+  preset = name; parts = []; flashes = []; wind = 0; setFree(false);
   PRESETS[name]();
   dirty = true;
   document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.p === name));
@@ -409,7 +514,6 @@ function setBz(v) { $("#bz").value = v; bzShow(); }
 const stage = $("#stage");
 const bg = $("#bg"), bctx = bg.getContext("2d");
 const canvas = $("#main"), ctx = canvas.getContext("2d");
-const mapCanvas = document.createElement("canvas"), mctx = mapCanvas.getContext("2d");
 let W = 0, H = 0, U = 100;
 
 function resize() {
@@ -426,24 +530,24 @@ function resize() {
 const toScreen = (x, y) => [W / 2 + x * U, H / 2 + y * U];
 const toWorld = (sx, sy) => [(sx - W / 2) / U, (sy - H / 2) / U];
 
+// Alan şiddeti haritası ve demir tozu, ekran kartında her piksel için doğrudan formülden hesaplanır
+const HARITA = Cizim.golge(`uniform vec3 uK[32], uT[16]; uniform int uKn, uTn, uToz, uHar; uniform vec3 uUW;
+vec2 alan(vec2 p){ vec2 b=vec2(0.); for(int i=0;i<uKn;i++){ vec2 d=p-uK[i].xy; float r2=dot(d,d)+1e-4; b+=d*uK[i].z/(r2*sqrt(r2)); } for(int i=0;i<uTn;i++){ vec2 d=p-uT[i].xy; b+=vec2(d.y,-d.x)*uT[i].z/(dot(d,d)+1e-4); } return b; }
+void main(){ vec2 w=(P-uUW.yz)/uUW.x; vec3 c=vec3(.020,.024,.035);
+ if(uHar==1){ float a=clamp((log(length(alan(w))+1e-9)/2.302585+1.6)/2.6,0.,1.); c=mix(c,vec3(.075,.085,.20),smoothstep(0.,.45,a)); c=mix(c,vec3(.25,.20,.50),smoothstep(.35,.8,a)); c=mix(c,vec3(.62,.42,.62),smoothstep(.78,1.,a)); }
+ if(uToz==1){ float G=6.; vec2 h=floor(P/G); float s=0.; for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec2 q=h+vec2(i,j); vec3 r=hash3(vec3(q,3.)); vec2 o=(q+.15+.7*r.xy)*G; vec2 b=alan((o-uUW.yz)/uUW.x); float m=length(b); if(m<1e-5) continue; vec2 u=b/m; float a=(r.z-.5)*.35; u=vec2(u.x*cos(a)-u.y*sin(a),u.x*sin(a)+u.y*cos(a)); float g=clamp((log(m)/2.302585+1.7)/2.,0.,1.); if(r.z>.35+g) continue;
+   vec2 d=P-o; float L=2.+4.2*g; float x=clamp(dot(d,u),-L,L); float e=length(d-u*x); s=max(s,(1.-smoothstep(.35,.35+max(.9,uPx*1.3),e))*(.35+.6*g)*(.65+.35*r.x)); } c=mix(c,vec3(.80,.79,.76),s); }
+ c+=(hash1(vec3(P,1.))-.5)/255.; renk=vec4(c,1.); }`);
 function renderBackground(fast = false) {
   bctx.fillStyle = "#05070d"; bctx.fillRect(0, 0, W, H);
-  // Alan şiddeti haritası (logaritmik parlaklık)
-  if (layers.map && objs.length) {
-    const cell = fast ? 6 : 3;
-    const gw = Math.ceil(W / cell), gh = Math.ceil(H / cell);
-    mapCanvas.width = gw; mapCanvas.height = gh;
-    const img = mctx.createImageData(gw, gh), d = img.data;
-    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
-      const [x, y] = toWorld((i + 0.5) * cell, (j + 0.5) * cell);
-      const [ex, ey] = field(x, y);
-      const a = Math.max(0, Math.min(1, (Math.log10(Math.hypot(ex, ey) + 1e-9) + 1.6) / 2.4));
-      const o = (j * gw + i) * 4;
-      d[o] = 5 + 95 * a * a; d[o + 1] = 7 + 60 * a; d[o + 2] = 13 + 120 * a; d[o + 3] = 255;
+  const K = new Float32Array(96), T = new Float32Array(48); let kn = 0, tn = 0;
+  for (const o of objs) if (o.type === "mag") for (const [x, y, q] of poles(o)) { K.set([x, y, o.earth ? q / 6 : q], 3 * kn++); } else T.set([o.x, o.y, KW * o.I], 3 * tn++);
+  const gl = objs.length && (layers.map || layers.dust) && HARITA.ciz(bctx, 0, 0, W, H, { uK: K, uT: T, uKn: kn, uTn: tn, uToz: layers.dust ? 1 : 0, uHar: layers.map ? 1 : 0, uUW: [U, W / 2, H / 2] }, {}, fast && layers.dust ? 1 : 0);
+  if (layers.map && objs.length && !gl) {   // ekran kartı yoksa sade yedek
+    for (let y = 0; y < H; y += 6) for (let x = 0; x < W; x += 6) {
+      const a = Math.max(0, Math.min(1, (Math.log10(Math.hypot(...field(...toWorld(x + 3, y + 3))) + 1e-9) + 1.6) / 2.4));
+      bctx.fillStyle = `rgb(${5 + 95 * a * a},${7 + 60 * a},${13 + 120 * a})`; bctx.fillRect(x, y, 6, 6);
     }
-    mctx.putImageData(img, 0, 0);
-    bctx.imageSmoothingEnabled = true;
-    bctx.drawImage(mapCanvas, 0, 0, gw * cell, gh * cell);
   }
   // Ekrana dik alan işaretleri (⊙ dışarı / ⊗ içeri)
   const B = bz();
@@ -457,8 +561,8 @@ function renderBackground(fast = false) {
   }
   // Alan çizgileri
   fieldLines = layers.lines ? traceLines(fast) : [];
-  bctx.lineWidth = 1.3;
-  bctx.strokeStyle = "rgba(255,255,255,.55)"; bctx.fillStyle = "rgba(255,255,255,.7)";
+  bctx.lineWidth = 1.2; bctx.lineJoin = bctx.lineCap = "round";
+  bctx.strokeStyle = "rgba(241,240,236,.5)"; bctx.fillStyle = "rgba(241,240,236,.8)";
   for (const L of fieldLines) {
     bctx.beginPath();
     L.pts.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? bctx.lineTo(sx, sy) : bctx.moveTo(sx, sy); });
@@ -470,8 +574,9 @@ function renderBackground(fast = false) {
       const [cx, cy] = toScreen(...L.pts[m]);
       bctx.beginPath();
       bctx.moveTo(cx + 6 * Math.cos(ang), cy + 6 * Math.sin(ang));
-      bctx.lineTo(cx + 6 * Math.cos(ang + 2.5), cy + 6 * Math.sin(ang + 2.5));
-      bctx.lineTo(cx + 6 * Math.cos(ang - 2.5), cy + 6 * Math.sin(ang - 2.5));
+      bctx.lineTo(cx + 5 * Math.cos(ang + 2.6), cy + 5 * Math.sin(ang + 2.6));
+      bctx.lineTo(cx - 2 * Math.cos(ang), cy - 2 * Math.sin(ang));
+      bctx.lineTo(cx + 5 * Math.cos(ang - 2.6), cy + 5 * Math.sin(ang - 2.6));
       bctx.fill();
     }
   }
@@ -486,12 +591,15 @@ function renderBackground(fast = false) {
       if (m < 1e-5) continue;
       const ux = ex / m, uy = ey / m;
       const al = Math.max(0.25, Math.min(1, (Math.log10(m) + 1.8) / 1.6));
+      // elmas biçimli iki renkli iğne, ortasında mil
+      const L = len * 0.72, w = 2.5, nx = -uy * w, ny = ux * w;
       bctx.globalAlpha = al;
-      bctx.lineWidth = 3; bctx.lineCap = "round";
-      bctx.strokeStyle = COL.n;
-      bctx.beginPath(); bctx.moveTo(sx, sy); bctx.lineTo(sx + ux * len / 2, sy + uy * len / 2); bctx.stroke();
-      bctx.strokeStyle = "#e6e9ef";
-      bctx.beginPath(); bctx.moveTo(sx, sy); bctx.lineTo(sx - ux * len / 2, sy - uy * len / 2); bctx.stroke();
+      for (const [k, c1, c2] of [[1, "#ff6a5e", "#c93a35"], [-1, "#f4f2ec", "#a9abb2"]]) {
+        const tx = sx + ux * L * k, ty = sy + uy * L * k;
+        bctx.fillStyle = c1; bctx.beginPath(); bctx.moveTo(tx, ty); bctx.lineTo(sx + nx, sy + ny); bctx.lineTo(sx, sy); bctx.fill();
+        bctx.fillStyle = c2; bctx.beginPath(); bctx.moveTo(tx, ty); bctx.lineTo(sx - nx, sy - ny); bctx.lineTo(sx, sy); bctx.fill();
+      }
+      bctx.fillStyle = "#15171b"; bctx.beginPath(); bctx.arc(sx, sy, 0.9, 0, 7); bctx.fill();
     }
     bctx.globalAlpha = 1; bctx.lineCap = "butt";
   }
@@ -501,24 +609,27 @@ function renderBackground(fast = false) {
 function drawMagnet(m) {
   const [sx, sy] = toScreen(m.x, m.y);
   if (m.earth) {
-    const R = 1.55 * U;
-    ctx.globalAlpha = 0.95; Cizim.drawPlanet(ctx, sx, sy, R, "earth", { light: [-0.5, -0.4, 0.77] }); ctx.globalAlpha = 1;
+    const R = EARTH_R * U;
+    Cizim.drawPlanet(ctx, sx, sy, R, "earth", { light: [-0.72, -0.3, 0.62] });
     ctx.fillStyle = "#e6e9ef"; ctx.font = "600 13px 'Inter Variable', system-ui, sans-serif"; ctx.textAlign = "center";
     ctx.fillText("▲ " + t("geo_n"), sx, sy - R - 12);
     ctx.fillText("▼ " + t("geo_s"), sx, sy + R + 22);
-    ctx.globalAlpha = 0.55;
+    return;
   }
   ctx.save();
   ctx.translate(sx, sy); ctx.rotate(m.a);
   const hl = MAG_L / 2 * U, hw = MAG_W / 2 * U;
   // boyalı çelik çubuk mıknatıs: yumuşak gölge, silindir gibi aydınlatma, ince parlama
-  ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillRect(-hl + 2, -hw + 3, 2 * hl, 2 * hw);
-  const shade = (c) => { const g = ctx.createLinearGradient(0, -hw, 0, hw); const k = Cizim.hex(c);
-    g.addColorStop(0, Cizim.rgba(Cizim.mix(k, [255, 255, 255], 0.35), 1)); g.addColorStop(0.3, Cizim.rgba(k, 1)); g.addColorStop(1, Cizim.rgba(Cizim.mix(k, [0, 0, 0], 0.55), 1)); return g; };
-  ctx.fillStyle = shade(COL.n); ctx.fillRect(0, -hw, hl, 2 * hw);
-  ctx.fillStyle = shade(COL.s); ctx.fillRect(-hl, -hw, hl, 2 * hw);
-  ctx.fillStyle = "rgba(255,255,255,.22)"; ctx.fillRect(-hl + 2, -hw + 2, 2 * hl - 4, Math.max(1, hw * 0.18));
-  ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 1; ctx.strokeRect(-hl + 0.5, -hw + 0.5, 2 * hl - 1, 2 * hw - 1);
+  const cr = hw * 0.2, box = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  for (let k = 4; k > 0; k--) { ctx.fillStyle = "rgba(0,0,0,.11)"; box(-hl - k + 2, -hw - k + 4, 2 * hl + 2 * k, 2 * hw + 2 * k, cr + k); ctx.fill(); }
+  const shade = (c) => { const g = ctx.createLinearGradient(0, -hw, 0, hw); const k = Cizim.hex(c), m = (to, a) => Cizim.rgba(Cizim.mix(k, to, a), 1);
+    g.addColorStop(0, m([255, 255, 255], 0.5)); g.addColorStop(0.09, m([255, 255, 255], 0.12)); g.addColorStop(0.45, m([0, 0, 0], 0.06)); g.addColorStop(0.9, m([0, 0, 0], 0.42)); g.addColorStop(1, m([0, 0, 0], 0.62)); return g; };
+  ctx.fillStyle = shade("#d8413c"); box(0, -hw, hl, 2 * hw, [0, cr, cr, 0]); ctx.fill();
+  ctx.fillStyle = shade("#3a68c4"); box(-hl, -hw, hl, 2 * hw, [cr, 0, 0, cr]); ctx.fill();
+  const gl = ctx.createLinearGradient(-hl, 0, hl, 0); gl.addColorStop(0, "rgba(255,255,255,.03)"); gl.addColorStop(0.35, "rgba(255,255,255,.28)"); gl.addColorStop(0.6, "rgba(255,255,255,.08)"); gl.addColorStop(1, "rgba(255,255,255,.2)");
+  ctx.fillStyle = gl; box(-hl + 3, -hw * 0.74, 2 * hl - 6, hw * 0.3, hw * 0.15); ctx.fill();
+  ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.fillRect(-0.5, -hw, 1, 2 * hw);
+  ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.lineWidth = 1; box(-hl, -hw, 2 * hl, 2 * hw, cr); ctx.stroke();
   ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.font = `600 ${Math.round(hw * 1.1)}px 'Inter Variable', system-ui, sans-serif`;
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (const [x, txt] of [[hl * 0.6, "N"], [-hl * 0.6, "S"]]) {
@@ -529,11 +640,13 @@ function drawMagnet(m) {
 }
 function drawWire(w) {
   const [sx, sy] = toScreen(w.x, w.y), r = WIRE_R * U + 2 * Math.abs(w.I);
-  ctx.fillStyle = "#2a1d0c"; ctx.strokeStyle = COL.wire; ctx.lineWidth = 2;
-  ctx.shadowColor = COL.wire; ctx.shadowBlur = 8 + 3 * Math.abs(w.I);
-  ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = ctx.strokeStyle = COL.wire;
+  // bakır telin kesiti: akım arttıkça parlayan hale, koyu yalıtkan kılıf, metal yüzey
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; Cizim.glow(ctx, sx, sy, r * (2 + 0.5 * Math.abs(w.I)), COL.wire, 0.4); ctx.restore();
+  ctx.fillStyle = "#17130e"; ctx.beginPath(); ctx.arc(sx, sy, r * 1.18, 0, 7); ctx.fill();
+  const cu = ctx.createRadialGradient(sx - r * 0.35, sy - r * 0.4, r * 0.1, sx, sy, r);
+  cu.addColorStop(0, "#ffd9a8"); cu.addColorStop(0.45, "#d98b47"); cu.addColorStop(1, "#7a421c");
+  ctx.fillStyle = cu; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill();
+  ctx.fillStyle = ctx.strokeStyle = "#22130a"; ctx.lineCap = "round";
   if (w.I > 0) { ctx.beginPath(); ctx.arc(sx, sy, r * 0.28, 0, Math.PI * 2); ctx.fill(); }
   else {
     const k = r * 0.5; ctx.lineWidth = 2.2;
@@ -542,25 +655,29 @@ function drawWire(w) {
 }
 
 function draw() {
-  if (dirty) renderBackground(!!drag);
+  if (dirty && !(moving && ++sayac % 2)) renderBackground(!!drag || moving);
   ctx.clearRect(0, 0, W, H);
   for (const o of objs) o.type === "mag" ? drawMagnet(o) : drawWire(o);
-  ctx.lineWidth = 1.5;
+  ctx.lineJoin = ctx.lineCap = "round";
+  const zk = (z) => Math.max(0.45, Math.min(2.4, 1 + 0.32 * z));   // bize yaklaşan büyür, uzaklaşan küçülür
   for (const p of parts) {
-    if (p.trail.length < 2) continue;
-    ctx.strokeStyle = p.q > 0 ? COL.pplus : COL.pminus; ctx.globalAlpha = 0.6;
-    ctx.beginPath();
-    p.trail.forEach(([x, y], i) => { const [sx, sy] = toScreen(x, y); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
-    ctx.stroke();
+    const T = p.trail, L = T.length; if (L < 2) continue;
+    ctx.strokeStyle = p.q > 0 ? COL.pplus : COL.pminus;
+    for (let i0 = 0; i0 < L - 1; i0 += 12) {
+      const i1 = Math.min(L - 1, i0 + 12), k = zk(T[i1][2]);
+      ctx.globalAlpha = (0.08 + 0.62 * (i1 / L) ** 1.6) * Math.min(1, 0.35 + 0.65 * k); ctx.lineWidth = 1.4 * k;
+      ctx.beginPath(); for (let i = i0; i <= i1; i++) { const sx = W / 2 + T[i][0] * U, sy = H / 2 + T[i][1] * U; i === i0 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy); } ctx.stroke();
+    }
   }
   ctx.globalAlpha = 1;
-  for (const p of parts) {
-    const [sx, sy] = toScreen(p.x, p.y);
-    ctx.fillStyle = p.q > 0 ? COL.pplus : COL.pminus;
-    ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10;
-    ctx.beginPath(); ctx.arc(sx, sy, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.globalCompositeOperation = "lighter";
+  for (const f of flashes) { const [sx, sy] = toScreen(f.x, f.y), a = 1 - f.t; Cizim.glow(ctx, sx, sy, (f.e ? 26 : 14) * (0.6 + f.t), f.e ? "#5dffb0" : "#ffe6b0", 0.8 * a); }
+  ctx.globalCompositeOperation = "source-over";
+  for (const p of [...parts].sort((a, b) => a.z - b.z)) {
+    const [sx, sy] = toScreen(p.x, p.y), k = zk(p.z), c = p.q > 0 ? COL.pplus : COL.pminus;
+    ctx.globalCompositeOperation = "lighter"; Cizim.glow(ctx, sx, sy, 11 * k, c, 0.5); ctx.globalCompositeOperation = "source-over";
+    Cizim.sphere(ctx, sx, sy, 4.2 * k, c);
   }
-  ctx.shadowBlur = 0;
   if (throwing) {
     const col = throwing.q > 0 ? COL.pplus : COL.pminus;
     if (throwing.path) {
@@ -584,10 +701,25 @@ function frame(now) {
   last = now;
   if (running && dt > 0) {
     const total = dt * parseFloat($("#speed").value);
+    const kay = free && moveMagnets(total);
+    if (kay || moving) dirty = true;      // hareket bitince bir kez de ince ayrıntıyla çiz
+    moving = kay;
+    if (wind) {   // güneş rüzgârı: soldan gelen + yükler
+      wind += total;
+      if (wind > 1.16 && parts.length < 46) { wind = 1; parts.push(makePart(-W / 2 / U - 0.4, (Math.random() - 0.5) * 7, 2.6 + Math.random(), 0, 1, (Math.random() - 0.5) * 3)); }
+    }
+    for (const f of flashes) f.t += dt * 1.4;
+    flashes = flashes.filter((f) => f.t < 1);
+    const src = sources();
     for (const p of parts) {
-      advanceParticle(p, total);
+      p.age = (p.age || 0) + total;
+      advanceParticle(p, total, src);
+      if (p.hit) flashes.push({ x: p.x, y: p.y, t: 0, e: objs.some((o) => o.earth) });
+      if (Math.abs(p.z) > 7) p.dead = true;
       if (Math.abs(p.x) > W / U * 2 || Math.abs(p.y) > H / U * 2) p.dead = true;
-      p.trail.push([p.x, p.y]); if (p.trail.length > TRAIL_MAX) p.trail.shift();
+      const s = p.trail[p.trail.length - 1];
+      if (!s || Math.hypot(p.x - s[0], p.y - s[1], p.z - s[2]) * U > 1.5) p.trail.push([p.x, p.y, p.z]);
+      if (p.trail.length > (wind ? 110 : TRAIL_MAX)) p.trail.shift();
     }
     parts = parts.filter((p) => !p.dead);
   }
@@ -670,7 +802,10 @@ canvas.addEventListener("pointermove", (e) => {
   }
 });
 canvas.addEventListener("pointerup", () => {
-  if (throwing && parts.length < MAX_PARTS) parts.push(throwFromDrag());
+  if (throwing && parts.length < MAX_PARTS) {
+    const p = throwFromDrag(); parts.push(p);
+    if (!p.vx && !p.vy) toast(t("still"));
+  }
   if (drag) dirty = true;
   throwing = null; drag = null; canvas.style.cursor = "crosshair";
 });
@@ -708,7 +843,8 @@ $("#bz").addEventListener("input", () => { bzShow(); dirty = true; });
 const speedShow = () => ($("#speedOut").textContent = parseFloat($("#speed").value).toFixed(1) + "×");
 $("#speed").addEventListener("input", speedShow);
 $("#play").onclick = () => { running = !running; applyLang(); };
-$("#clearParts").onclick = () => (parts = []);
+$("#clearParts").onclick = () => { parts = []; wind = 0; };
+$("#freeBtn").onclick = () => setFree(!free);
 $("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); };
 window.addEventListener("keydown", (e) => {
   if (e.target.tagName === "INPUT") return;
@@ -730,14 +866,15 @@ function applyLang() {
 function toast(msg) {
   const el = $("#toast");
   el.textContent = msg; el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 1800);
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), msg.length > 30 ? 3400 : 1800);
 }
 $("#share").onclick = async () => {
   const r = (n) => +n.toFixed(2);
   const q = new URLSearchParams();
   q.set("o", objs.map((o) => o.type === "mag" ? ["m", r(o.x), r(o.y), r(o.a), o.s, o.earth ? 1 : 0].join(",") : ["w", r(o.x), r(o.y), o.I].join(",")).join(";"));
   q.set("bz", $("#bz").value);
-  q.set("l", ["lines", "compass", "map"].map((k) => (layers[k] ? 1 : 0)).join(""));
+  q.set("l", ["lines", "compass", "map", "dust"].map((k) => (layers[k] ? 1 : 0)).join(""));
+  if (free) q.set("f", 1);
   q.set("lang", lang);
   const link = location.href.split(/[?#]/)[0] + "?" + q.toString();
   try { await navigator.clipboard.writeText(link); toast(t("copied")); }
@@ -745,7 +882,7 @@ $("#share").onclick = async () => {
 };
 function loadFromUrl() {
   const l = url.get("l");
-  if (l && /^[01]{3}$/.test(l)) ["lines", "compass", "map"].forEach((k, i) => {
+  if (l && /^[01]{3,4}$/.test(l)) ["lines", "compass", "map", "dust"].forEach((k, i) => {
     layers[k] = l[i] === "1";
     document.querySelector(`[data-layer="${k}"]`).classList.toggle("on", layers[k]);
   });
@@ -760,6 +897,7 @@ function loadFromUrl() {
     return null;
   }).filter(Boolean);
   preset = null;
+  if (url.get("f") === "1") setFree(true);
   return true;
 }
 
