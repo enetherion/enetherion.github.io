@@ -1,6 +1,7 @@
 // Fizik Oyun Alanı · "push" sunucu fonksiyonu (Supabase Edge Function)
 // Supabase panelinde Edge Functions > "push" olarak yayınlanır, JWT doğrulaması KAPALI.
 // - {"key": 1}  -> tarayıcıların abone olurken kullandığı herkese açık anahtarı döndürür
+// - {"test": 1} -> giriş yapmış kişinin kendi telefonlarına deneme bildirimi
 // - {"id": N}   -> N numaralı bildirim henüz gönderilmediyse sahibinin cihazlarına gönderir
 // Herkes çağırabilir ama yalnızca gerçek, henüz gönderilmemiş bildirimleri kendi sahiplerine yollar.
 // Gizli anahtarlar koda yazılmaz: VAPID anahtarı ilk çalışmada üretilip push_config tablosunda saklanır.
@@ -78,6 +79,8 @@ async function fcmAuth() {
   return { token: fcmTok, project: sa.project_id as string };
 }
 // "ok" | "gone" (uygulama silinmiş) | "fail"
+let why = "";
+const lastTest = new Map<string, number>();
 async function fcmSend(a: { token: string; project: string }, to: string, data: Record<string, string>) {
   const r = await fetch(`https://fcm.googleapis.com/v1/projects/${a.project}/messages:send`, {
     method: "POST",
@@ -88,6 +91,7 @@ async function fcmSend(a: { token: string; project: string }, to: string, data: 
   const t = await r.text();
   if (r.status === 404 || t.includes("UNREGISTERED")) return "gone";
   console.error("fcm", r.status, t.slice(0, 300));
+  why = "fcm " + r.status + " " + (t.match(/"(?:errorCode|status)": "([A-Z_]+)"/)?.[1] || "");
   return "fail";
 }
 
@@ -113,6 +117,32 @@ Deno.serve(async (req) => {
       });
       await r.body?.cancel();
       return json({ fcm: r.status });
+    }
+
+    // Deneme bildirimi: giriş yapmış kişi yalnızca KENDİ telefonlarına gönderebilir (5 saniyede bir)
+    if (body.test) {
+      const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
+      const { data: u } = await db.auth.getUser(jwt);
+      const uid = u?.user?.id;
+      if (!uid) return json({ error: "not signed in" }, 401);
+      if (Date.now() - (lastTest.get(uid) || 0) < 5000) return json({ sent: 0, why: "wait 5 s" });
+      lastTest.set(uid, Date.now());
+      const { data: own } = await db.from("app_push_tokens").select("token,lang").eq("user_id", uid);
+      if (!own?.length) return json({ sent: 0, why: "no phone" });
+      const a = await fcmAuth();
+      if (!a) return json({ sent: 0, why: "no key" });
+      let sent = 0;
+      why = "";
+      for (const p of own) {
+        const r = await fcmSend(a, p.token, {
+          title: "Enetherion",
+          message: p.lang === "en" ? "Instant notifications are working." : "Anında bildirimler çalışıyor.",
+          body: JSON.stringify({ yol: "/bildirimler", test: 1 }), channelId: "mesaj", color: "#9db6ff", tag: "test",
+        });
+        if (r === "ok") sent++;
+        else if (r === "gone") { await db.from("app_push_tokens").delete().eq("token", p.token); why ||= "gone"; }
+      }
+      return json({ sent, why });
     }
 
     const id = Number(body.id);
