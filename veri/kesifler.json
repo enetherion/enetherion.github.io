@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T07:32:37Z",
+"guncellendi": "2026-12-23T09:08:03Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,54 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-diagnostic-definitions-neurodevelopmental-disability-affect.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Do diagnostic definitions of neurodevelopmental disability affect children's access to services?",
+"link": "https://medicalxpress.com/news/2026-12-diagnostic-definitions-neurodevelopmental-disability-affect.html",
+"tarih": "2026-12-23T08:10:11Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-diabetes-drugs-foreskin-tightening.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Certain diabetes drugs may increase the risk of foreskin tightening",
+"link": "https://medicalxpress.com/news/2026-12-diabetes-drugs-foreskin-tightening.html",
+"tarih": "2026-12-23T08:10:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-prenatal-exposure-climate-disaster-linked.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Prenatal exposure to climate disaster linked to differences in children's stress hormones and anxiety",
+"link": "https://medicalxpress.com/news/2026-12-prenatal-exposure-climate-disaster-linked.html",
+"tarih": "2026-12-23T08:10:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-natural-disasters-pregnancy-affect-childhood.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Natural disasters during pregnancy can affect childhood stress",
+"link": "https://medicalxpress.com/news/2026-12-natural-disasters-pregnancy-affect-childhood.html",
+"tarih": "2026-12-23T08:10:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
 "kaynak": "physorg-earth",
@@ -3604,18 +3652,6 @@
 "alan": "fizik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-joy-world-physical-therapy.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Bringing more 'Joy to the World' through physical therapy",
-"link": "https://medicalxpress.com/news/2026-12-joy-world-physical-therapy.html",
-"tarih": "2026-12-22T15:40:05Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -3680,18 +3716,6 @@
 "alan": "kimya"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-people-sick-science-leisure-sickness.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Why do some people get sick as soon as they take time off? The science behind 'leisure sickness'",
-"link": "https://medicalxpress.com/news/2026-12-people-sick-science-leisure-sickness.html",
-"tarih": "2026-12-22T15:20:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-mountain-parrots-sun.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -3702,18 +3726,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-experimental-mrna-therapy-schizophrenia.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Experimental mRNA therapy for schizophrenia shows promise",
-"link": "https://medicalxpress.com/news/2026-12-experimental-mrna-therapy-schizophrenia.html",
-"tarih": "2026-12-22T15:20:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-white-cooler-summer.html",
@@ -3766,18 +3778,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "manyetizma",
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-tool-menopause-treatment.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Researchers develop new tool for menopause treatment recommendations",
-"link": "https://medicalxpress.com/news/2026-12-tool-menopause-treatment.html",
-"tarih": "2026-12-22T15:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.37226",
