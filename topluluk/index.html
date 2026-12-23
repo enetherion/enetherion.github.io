@@ -470,7 +470,7 @@ const I18N = {
     dm_push_b: "Turn on", dm_push_ok: "Notifications are on", dm_orig_gone: "Original message unavailable",
     dm_copy: "Copy text", dm_copied: "Copied", dm_report: "Report message", dm_delete: "Delete my message", dm_reported_note: "Message hidden (reported)",
     blk: "🚫 Block", unblk: "Unblock", blk_q: "Block @{u}? They won't be able to message you.", blk_done: "Blocked.", unblk_done: "Unblocked.", blk_info: "You blocked this person.",
-    n_message: "sent you a message",
+    n_message: "sent you a message", n_gmessage: "New message in", g_mute: "🔕 Mute", g_unmute: "🔔 Unmute", g_muted: "Muted. You won't get notifications from this group.", g_unmuted: "Notifications are on for this group.",
     founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
     n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
     a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
@@ -580,7 +580,7 @@ const I18N = {
     dm_push_b: "Aç", dm_push_ok: "Bildirimler açık", dm_orig_gone: "Asıl mesaj artık yok",
     dm_copy: "Metni kopyala", dm_copied: "Kopyalandı", dm_report: "Mesajı şikâyet et", dm_delete: "Mesajımı sil", dm_reported_note: "Mesaj gizlendi (şikâyet edildi)",
     blk: "🚫 Engelle", unblk: "Engeli kaldır", blk_q: "@{u} engellensin mi? Sana mesaj gönderemeyecek.", blk_done: "Engellendi.", unblk_done: "Engel kaldırıldı.", blk_info: "Bu kişiyi engelledin.",
-    n_message: "sana mesaj gönderdi",
+    n_message: "sana mesaj gönderdi", n_gmessage: "Yeni grup mesajı:", g_mute: "🔕 Sessize al", g_unmute: "🔔 Sesi aç", g_muted: "Sessize alındı. Bu gruptan bildirim gelmeyecek.", g_unmuted: "Bu grubun bildirimleri açık.",
     founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
     n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
     a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
@@ -690,13 +690,31 @@ const configured = SUPABASE_URL && SUPABASE_ANON_KEY;
 // bağlantı koparsa dakikada bir yoklanır.
 // ---------------------------------------------------------------------
 let unread = 0, dmUnread = 0, notifChan = null, notifTimer = null, chatHook = null, chatCleanup = null;
+let openGroup = 0; // ekranda açık olan grup sohbeti
+async function readGroup(gid) {
+  await sb.from("notifications").update({ read: true }).eq("group_id", gid).eq("read", false);
+  refreshUnread();
+}
+async function setMute(g, on) {
+  const { error } = on ? await sb.from("group_mutes").insert({ group_id: g.id })
+                       : await sb.from("group_mutes").delete().eq("group_id", g.id).eq("user_id", session.user.id);
+  if (error && error.code !== "23505") { toast(t("error")); return false; }
+  g.muted = on; toast(t(on ? "g_muted" : "g_unmuted")); return true;
+}
+function muteBtn(g, kisa) { // kısa: sohbet üst çubuğunda yalnızca durum simgesi
+  const b = el("button", "ghost"); b.type = "button";
+  const draw = () => { const ad = t(g.muted ? "g_unmute" : "g_mute"); b.textContent = kisa ? (g.muted ? "🔕" : "🔔") : ad; if (kisa) { b.title = ad.replace(/^\S+ /, ""); b.setAttribute("aria-label", b.title); } b.setAttribute("aria-pressed", String(!!g.muted)); };
+  b.onclick = async () => { b.disabled = true; await setMute(g, !g.muted); b.disabled = false; draw(); };
+  draw(); return b;
+}
 async function refreshUnread() {
   if (!session) { unread = 0; return paintBell(); }
-  const [{ count }, dmr] = await Promise.all([
+  const [{ count }, dmr, gr] = await Promise.all([
     sb.from("notifications").select("id", { count: "exact", head: true }).eq("read", false).neq("kind", "message"),
     sb.from("messages").select("id,conversations!inner(group_id)", { count: "exact", head: true }).is("read_at", null).neq("sender", session.user.id).is("conversations.group_id", null),
+    sb.from("notifications").select("id", { count: "exact", head: true }).eq("read", false).eq("kind", "message").not("group_id", "is", null),
   ]);
-  unread = count || 0; dmUnread = dmr.count || 0; paintBell();
+  unread = count || 0; dmUnread = (dmr.count || 0) + (gr.count || 0); paintBell();
 }
 function paintBell() {
   const b = $("#bell"); if (b) { const c = b.querySelector(".cnt"); c.textContent = unread > 99 ? "99+" : unread; c.hidden = !unread; }
@@ -715,13 +733,18 @@ function watchNotifs() {
     ping(); window._presT = setInterval(ping, 60000); document.addEventListener("visibilitychange", ping);
   }
   notifChan = sb.channel("bildirim-" + session.user.id)
-    .on("postgres_changes", { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${session.user.id}` }, (ev) => {
+    .on("postgres_changes", { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${session.user.id}` }, async (ev) => {
+      if (ev.eventType === "INSERT" && ev.new.group_id) {
+        if (openGroup === ev.new.group_id && document.visibilityState === "visible") return readGroup(openGroup);
+        const { data: g } = await sb.from("groups").select("name").eq("id", ev.new.group_id).maybeSingle();
+        if (g) toast("✉️ " + t("n_gmessage") + " " + g.name);
+      }
       refreshUnread();
       if (ev.eventType === "INSERT" && ev.new.kind !== "message" && !new URLSearchParams(location.search).get("bildirim")) toast("🔔 " + t("n_new"));
     })
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, (ev) => {
       if (chatHook && chatHook(ev.new)) return refreshUnread();
-      if (groupConvs.has(ev.new.conv_id)) return;
+      if (groupConvs.has(ev.new.conv_id)) { if (new URLSearchParams(location.search).get("mesajlar")) route(); return; }
       refreshUnread();
       if (ev.new.sender !== session.user.id) { const q = new URLSearchParams(location.search); if (!q.get("mesajlar")) toast("✉️ " + t("dm_new")); else route(); }
     })
@@ -1664,24 +1687,27 @@ async function renderInbox() {
   const M = $("#main"); M.replaceChildren(backTo({}, t("back_feed")));
   M.append(el("h2", null, t("dm_t")));
   if (!session || !me) { M.append(el("div", "empty", t("login_to"))); return; }
-  const [{ data: convs, error }, { data: unr }] = await Promise.all([
-    sb.from("conversations").select(`id,a,b,last_at,last_body,last_sender,pa:profiles!conversations_a_fkey(${PSEL}),pb:profiles!conversations_b_fkey(${PSEL})`)
-      .is("group_id", null).neq("last_body", "").order("last_at", { ascending: false }).limit(60),
-    sb.from("messages").select("conv_id").is("read_at", null).neq("sender", me.id).limit(1000),
+  const [{ data: convs, error }, { data: unr }, { data: gun }, { data: mut }] = await Promise.all([
+    sb.from("conversations").select(`id,a,b,last_at,last_body,last_sender,pa:profiles!conversations_a_fkey(${PSEL}),pb:profiles!conversations_b_fkey(${PSEL}),grp:groups!conversations_group_id_fkey(id,slug,name,emoji)`)
+      .neq("last_body", "").order("last_at", { ascending: false }).limit(60),
+    sb.from("messages").select("conv_id,conversations!inner(group_id)").is("read_at", null).neq("sender", me.id).is("conversations.group_id", null).limit(1000),
+    sb.from("notifications").select("group_id").eq("read", false).not("group_id", "is", null).limit(200),
+    sb.from("group_mutes").select("group_id").limit(500),
   ]);
+  const gNew = new Set((gun || []).map((x) => x.group_id)), gMute = new Set((mut || []).map((x) => x.group_id));
   if (error) { M.append(el("div", "empty", t("error"))); return; }
   if (!convs.length) { M.append(el("div", "empty", t("dm_none"))); return; }
   const cnt = new Map(); for (const u of unr || []) cnt.set(u.conv_id, (cnt.get(u.conv_id) || 0) + 1);
   const box = el("div", "card inbox"); box.style.padding = "0";
   for (const c of convs) {
-    const o = c.a === me.id ? c.pb : c.pa; if (!o) continue;
-    const n = cnt.get(c.id) || 0;
-    const a = el("a", n ? "new" : ""); a.href = link({ mesaj: o.username }); a.onclick = (e) => { e.preventDefault(); go({ mesaj: o.username }); };
+    const gr = c.grp, o = gr ? null : c.a === me.id ? c.pb : c.pa; if (!o && !gr) continue;
+    const n = gr ? gNew.has(gr.id) : cnt.get(c.id) || 0, to = gr ? { gsohbet: gr.slug } : { mesaj: o.username };
+    const a = el("a", n ? "new" : ""); a.href = link(to); a.onclick = (e) => { e.preventDefault(); go(to); };
     const w = el("div", "grow"); w.style.minWidth = "0";
-    const nm = el("div", "name", o.display_name); const bd = badge(o.id); if (bd) nm.append(bd);
-    const top = el("div", "row"); top.append(nm, el("span", "muted small", ago(c.last_at))); top.style.justifyContent = "space-between";
+    const nm = el("div", "name", gr ? gr.name : o.display_name); const bd = gr ? gMute.has(gr.id) && el("span", "muted small", " 🔕") : badge(o.id); if (bd) nm.append(bd);
+    const top = el("div", "row"); const zm = el("span", "muted small", ago(c.last_at)); zm.style.cssText = "white-space:nowrap;margin-left:8px"; top.append(nm, zm); top.style.justifyContent = "space-between";
     w.append(top, el("div", "last", (c.last_sender === me.id ? t("dm_you") : "") + c.last_body));
-    a.append(avNode(o), w); if (n) a.append(el("span", "dot"));
+    a.append(gr ? el("div", "gem", gr.emoji) : avNode(o), w); if (n) a.append(el("span", "dot"));
     box.append(a);
   }
   M.append(box);
@@ -1720,7 +1746,7 @@ async function renderChat(username, grp = null) {
   if (grp) {
     who.href = link({ g: grp.slug }); who.onclick = (e) => { e.preventDefault(); go({ g: grp.slug }); };
     who.append(el("div", "name", grp.name), el("div", "handle", `${grp.member_count} ${t("g_members")}`));
-    head.append(bk, el("div", "gem", grp.emoji), who);
+    head.append(bk, el("div", "gem", grp.emoji), who); if (grp.role) head.append(muteBtn(grp, true));
   } else {
     who.href = link({ u: o.username }); who.onclick = (e) => { e.preventDefault(); go({ u: o.username }); };
     const nm = el("div", "name", o.display_name); const bd = badge(o.id); if (bd) nm.append(bd);
@@ -1940,9 +1966,10 @@ async function renderChat(username, grp = null) {
     last.after(el("div", "seenline", t("dm_seen") + " · " + fmtT(m.read_at)));
   }
   async function markRead() {
-    if (!cid || grp) return;
+    if (!cid) return;
+    if (grp) return readGroup(grp.id);
     await sb.from("messages").update({ read_at: new Date().toISOString() }).eq("conv_id", cid).eq("sender", o.id).is("read_at", null);
-    await sb.from("notifications").update({ read: true }).eq("kind", "message").eq("actor_id", o.id).eq("read", false);
+    await sb.from("notifications").update({ read: true }).eq("kind", "message").eq("actor_id", o.id).is("group_id", null).eq("read", false);
     refreshUnread();
   }
   const MSEL = "id,sender,body,kind,data,created_at,read_at,hidden,reply_to";
@@ -1965,11 +1992,14 @@ async function renderChat(username, grp = null) {
     toBottom(); setTimeout(() => { toBottom(); list.classList.remove("noanim"); }, 400);
     markRead();
   }
+  openGroup = grp ? grp.id : 0;
+  const onVis = () => { if (grp && document.visibilityState === "visible") markRead(); };
+  document.addEventListener("visibilitychange", onVis);
   chatHook = (m) => {
     if (!cid || m.conv_id !== cid) return false;
     if (list.querySelector(`[data-id="${m.id}"]`)) return true;
     const stick = atBottom(); bubble(m); drawSeen(); if (stick || m.sender === me.id) toBottom(true);
-    if (m.sender !== me.id) markRead();
+    if (m.sender !== me.id && !grp) markRead(); // grupta okundu işareti bildirim gelince konur
     return true;
   };
   const vch = sb.channel("oylar-" + Date.now()).on("postgres_changes", { event: "*", schema: "public", table: "dm_votes" }, (ev) => {
@@ -2007,14 +2037,14 @@ async function renderChat(username, grp = null) {
     showPres(); presTimer = setInterval(showPres, 30000);
   }
   // Bildirimler kapalıysa sohbette küçük bir öneri
-  if (!grp && allowed && "Notification" in window && "PushManager" in window && Notification.permission === "default" && !localStorage.getItem("dm_push_gizle")) {
+  if (allowed && "Notification" in window && "PushManager" in window && Notification.permission === "default" && !localStorage.getItem("dm_push_gizle")) {
     const pb = el("div", "pushtip"); const tx = el("span", "grow", t("dm_push_t"));
     const on = el("button", "primary small", t("dm_push_b")); on.type = "button";
     const x = el("button", "ghost small", "✕"); x.type = "button"; x.onclick = () => { localStorage.setItem("dm_push_gizle", "1"); pb.remove(); };
     on.onclick = async () => { try { await enablePush(); toast(t("dm_push_ok")); } catch { toast(t("error")); } pb.remove(); };
     pb.append(tx, on, x); list.prepend(pb);
   }
-  chatCleanup = () => { sb.removeChannel(vch); sb.removeChannel(rch); clearInterval(presTimer); if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); } };
+  chatCleanup = () => { openGroup = 0; document.removeEventListener("visibilitychange", onVis); sb.removeChannel(vch); sb.removeChannel(rch); clearInterval(presTimer); if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); } };
 
   async function ensureConv() {
     if (cid) return cid;
@@ -2243,10 +2273,12 @@ async function loadGroup(slug) {
   if (!g) return null;
   g.role = null; g.requested = false;
   if (session) {
-    const [{ data: m }, { data: r }] = await Promise.all([
+    const [{ data: m }, { data: r }, { data: mu }] = await Promise.all([
       sb.from("group_members").select("role").eq("group_id", g.id).eq("user_id", session.user.id).maybeSingle(),
       sb.from("group_requests").select("user_id").eq("group_id", g.id).eq("user_id", session.user.id).maybeSingle(),
+      sb.from("group_mutes").select("group_id").eq("group_id", g.id).maybeSingle(),
     ]);
+    g.muted = !!mu;
     g.role = m ? m.role : null; g.requested = !!r;
   }
   return g;
@@ -2368,6 +2400,7 @@ async function renderGroup(slug, tab, invite) {
     };
     acts.append(ib);
   }
+  if (g.role) acts.append(muteBtn(g));
   if (g.role && g.role !== "owner") {
     const lb = el("button", "ghost", t("g_leave"));
     lb.onclick = async () => { if (!await ask(t("g_leave_q"))) return; const { error } = await sb.rpc("group_leave", { gid: g.id }); if (error) return toast(t("error")); await loadGroupConvs(); route(); };

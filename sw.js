@@ -2,7 +2,7 @@
 // 1) Uygulama olarak yüklenebilirlik ve çevrimdışı çalışma: simülasyonlar internetsiz de açılır.
 // 2) Anlık bildirimler.
 // Hesap, mesaj ve video verileri (Supabase, Backblaze) ASLA önbelleğe alınmaz.
-const SURUM = "v15-2026-12-23";
+const SURUM = "v16-2026-12-23";
 const ONBELLEK = "enetherion-" + SURUM;
 const SIMS = ["cift-sarkac", "yorunge", "dalgalar", "elektrik", "gaz", "optik", "kuantum", "gorelilik", "ruzgar", "devre", "manyetizma", "roket", "karadelik", "ses"];
 const ONCEDEN = ["/", "/cevrimdisi.html", "/manifest.webmanifest", "/favicon.svg", "/ikon-192.png", "/ikon-512.png",
@@ -63,6 +63,7 @@ self.addEventListener("push", (e) => {
     icon: "/ikon-192.png",
     badge: "/ikon-rozet.png",
     tag: d.tag || undefined,
+    renotify: !!d.tag, // aynı sohbetten yeni mesaj eskisinin yerine geçer ama yine haber verir
     data: { url: d.url || "/topluluk/" },
   }));
 });
