@@ -101,6 +101,20 @@ Deno.serve(async (req) => {
       return json({ key: appKey });
     }
 
+    // Kurulum denetimi: Firebase'e bağlanılabiliyor mu? Kimseye bildirim göndermez, yalnızca durum kodu döner
+    // (400 = giriş tamam, sahte adres reddedildi; 401/403 = anahtar ya da izin sorunu)
+    if (body.check) {
+      const a = await fcmAuth().catch(() => null);
+      if (!a) return json({ fcm: 0 });
+      const r = await fetch(`https://fcm.googleapis.com/v1/projects/${a.project}/messages:send`, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + a.token, "Content-Type": "application/json" },
+        body: JSON.stringify({ validate_only: true, message: { token: "deneme", data: { a: "1" } } }),
+      });
+      await r.body?.cancel();
+      return json({ fcm: r.status });
+    }
+
     const id = Number(body.id);
     if (!Number.isInteger(id) || id <= 0) return json({ error: "id" }, 400);
     // Bir bildirim yalnızca bir kez gönderilir
