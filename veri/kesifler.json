@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-23T19:59:54Z",
+"guncellendi": "2026-12-23T20:59:55Z",
 "kaynak_durumu": {
-"nasa": 10,
+"nasa": 0,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -70,6 +70,102 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-glp-linked-cardiovascular-adults-liver.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "GLP-1 use linked to lower cardiovascular risk among adults with liver disease",
+"link": "https://medicalxpress.com/news/2026-12-glp-linked-cardiovascular-adults-liver.html",
+"tarih": "2026-12-23T20:40:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-national-trial-free-mobile-app.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "National trial finds free mobile app improves teen recovery after spine surgery",
+"link": "https://medicalxpress.com/news/2026-12-national-trial-free-mobile-app.html",
+"tarih": "2026-12-23T20:40:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-body-drug-factory-vivo-cell.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Turning the body into its own drug factory: The rise of in vivo cell therapy",
+"link": "https://medicalxpress.com/news/2026-12-body-drug-factory-vivo-cell.html",
+"tarih": "2026-12-23T20:20:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-cancer-patients-tool-treatment-decisions.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "For cancer patients 65+, this tool may help treatment decisions",
+"link": "https://medicalxpress.com/news/2026-12-cancer-patients-tool-treatment-decisions.html",
+"tarih": "2026-12-23T20:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-cooling-captured-amines-ice-crystals.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Cooling locks CO₂ already captured by amines into ice-like crystals",
+"link": "https://phys.org/news/2026-12-cooling-captured-amines-ice-crystals.html",
+"tarih": "2026-12-23T20:00:10Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-cooling-captured-amines-ice-crystals.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Cooling locks CO₂ already captured by amines into ice-like crystals",
+"link": "https://phys.org/news/2026-12-cooling-captured-amines-ice-crystals.html",
+"tarih": "2026-12-23T20:00:10Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-molecular-sponge-heart-inflammation-cardiac.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "'Molecular sponge' can reduce heart inflammation and preserve cardiac function",
+"link": "https://medicalxpress.com/news/2026-12-molecular-sponge-heart-inflammation-cardiac.html",
+"tarih": "2026-12-23T20:00:08Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-covid-vaccines-effective.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "WHO says COVID vaccines still effective",
+"link": "https://medicalxpress.com/news/2026-12-covid-vaccines-effective.html",
+"tarih": "2026-12-23T20:00:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-pills-score-medication.html",
 "kaynak": "medxpress",
@@ -932,18 +1028,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-florida-chimpanzee-lifesaving-pacemaker.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Florida chimpanzee becomes the first to receive a lifesaving pacemaker",
-"link": "https://medicalxpress.com/news/2026-12-florida-chimpanzee-lifesaving-pacemaker.html",
-"tarih": "2026-12-23T12:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261222034052.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -966,66 +1050,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-strange-health-advice.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A guide to the (sometimes strange) health advice you may have seen in 2026",
-"link": "https://medicalxpress.com/news/2026-12-strange-health-advice.html",
-"tarih": "2026-12-23T09:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-diagnostic-definitions-neurodevelopmental-disability-affect.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Do diagnostic definitions of neurodevelopmental disability affect children's access to services?",
-"link": "https://medicalxpress.com/news/2026-12-diagnostic-definitions-neurodevelopmental-disability-affect.html",
-"tarih": "2026-12-23T08:10:11Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-diabetes-drugs-foreskin-tightening.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Certain diabetes drugs may increase the risk of foreskin tightening",
-"link": "https://medicalxpress.com/news/2026-12-diabetes-drugs-foreskin-tightening.html",
-"tarih": "2026-12-23T08:10:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-prenatal-exposure-climate-disaster-linked.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Prenatal exposure to climate disaster linked to differences in children's stress hormones and anxiety",
-"link": "https://medicalxpress.com/news/2026-12-prenatal-exposure-climate-disaster-linked.html",
-"tarih": "2026-12-23T08:10:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-natural-disasters-pregnancy-affect-childhood.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Natural disasters during pregnancy can affect childhood stress",
-"link": "https://medicalxpress.com/news/2026-12-natural-disasters-pregnancy-affect-childhood.html",
-"tarih": "2026-12-23T08:10:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
@@ -12116,18 +12140,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-salty-depths-ice-shelves-bit.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "The salty depths of ice shelves may creep a bit faster than we thought",
-"link": "https://phys.org/news/2026-12-salty-depths-ice-shelves-bit.html",
-"tarih": "2026-12-21T15:40:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "arxiv:2612.34972",
 "kaynak": "arxiv-earth",
 "kaynak_ad": "arXiv · Atmosphere & Geophysics",
@@ -13896,18 +13908,6 @@
 "tarih": "2026-12-18T22:40:01Z",
 "kredi": "Phys.org",
 "sim": "yorunge",
-"alan": "kimya"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-uv-laser-pulses-cobalt-cage.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "UV laser pulses open a cobalt cage and let water in",
-"link": "https://phys.org/news/2026-12-uv-laser-pulses-cobalt-cage.html",
-"tarih": "2026-12-18T22:20:02Z",
-"kredi": "Phys.org",
-"sim": "optik",
 "alan": "kimya"
 },
 {
