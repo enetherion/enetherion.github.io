@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T19:14:48Z",
+"guncellendi": "2026-12-23T19:59:54Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,42 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-pills-score-medication.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Beyond counting pills: New score could help target medication reviews",
+"link": "https://medicalxpress.com/news/2026-12-pills-score-medication.html",
+"tarih": "2026-12-23T19:40:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-melatonin.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Can't sleep? What to know before you reach for melatonin",
+"link": "https://medicalxpress.com/news/2026-12-melatonin.html",
+"tarih": "2026-12-23T19:40:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-dels-ninots-reveals-european-ecosystems.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Camp dels Ninots reveals how European ecosystems changed during a period of global warming 4.5 million years ago",
+"link": "https://phys.org/news/2026-12-dels-ninots-reveals-european-ecosystems.html",
+"tarih": "2026-12-23T19:20:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-molecular-lung-arteries-narrow-pulmonary.html",
 "kaynak": "medxpress",
@@ -714,6 +750,20 @@
 "alan": "biyoloji"
 },
 {
+"id": "plos-climate:https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0001135",
+"kaynak": "plos-climate",
+"kaynak_ad": "PLOS Climate",
+"tur": "makale",
+"baslik": "Identifying gaps and envisioning adaptation futures: Collaborative insights from Early Career Researchers",
+"link": "https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0001135",
+"tarih": "2026-12-23T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Ashley Eugley, Kieren Rudge, Ana Amorim-Maia +23",
+"ozet": "by Ashley Eugley, Kieren Rudge, Ana Amorim-Maia, Natalie Barnett, Estefania Arteaga, Fernanda Contreras Caballero, Chia-Wei Chang, Valeria Di Fant, Aminata Diallo, Dalila Gharbaoui, Kendrick Hardaway, Ben Christopher Howard, Avery Krovetz, Johanna Loeher, Rebecca McNaught, Esdras Obossou, Takahiro Oyama, Mia Cassidy…",
+"sim": null,
+"alan": "yer"
+},
+{
 "id": "physorg-bio:https://phys.org/news/2026-12-zealand-neighborhoods-hotter-planners-room.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -1084,18 +1134,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-life-years-population.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Life expectancy in 2025 hit 79.3 years for U.S. population",
-"link": "https://medicalxpress.com/news/2026-12-life-years-population.html",
-"tarih": "2026-12-23T00:40:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-nanoparticles-tumor-cells-cancer-immunotherapy.html",
@@ -2982,18 +3020,6 @@
 "ozet": "Autophagosomes form from seed membranes that expand through bulk-lipid transport via the bridge-like lipid transporter ATG2. The origins of the seed membranes and their relationship to the lipid transport machinery are poorly understood. Using proximity labeling and a variety of fluorescence microscopy techniques, we…",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-estrogen-cream-social-media.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Estrogen face cream is all over social media. Does it really work?",
-"link": "https://medicalxpress.com/news/2026-12-estrogen-cream-social-media.html",
-"tarih": "2026-12-22T23:20:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-metal-free-phosphor-blue-microsecond.html",
@@ -12142,18 +12168,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-antarctic-sea-ice-loss-reshapes.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Antarctic sea ice loss reshapes marine ecosystems as krill fishery shifts",
-"link": "https://phys.org/news/2026-12-antarctic-sea-ice-loss-reshapes.html",
-"tarih": "2026-12-21T15:00:08Z",
-"kredi": "Phys.org",
-"sim": "yorunge",
-"alan": "yer"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-routes-diamond-cubic-boron-nitride.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -14027,20 +14041,6 @@
 "ozet": "by Kombatende Sikombe, Aaloke Mody The Identifying Efficient Linkage Strategies for Men (IDEaL) trial shows that re-engaging men in HIV care may depend less on where antiretroviral therapy is delivered and more on how men seeking care are received. Starting with counselling, escalating support only when needed, and…",
 "sim": null,
 "alan": "tip"
-},
-{
-"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015017",
-"kaynak": "plos-comp",
-"kaynak_ad": "PLOS Computational Biology",
-"tur": "makale",
-"baslik": "Mechanistic modeling of cfDNA fragmentome dynamics reveals associations with progression under immunotherapy",
-"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015017",
-"tarih": "2026-12-18T14:00:00Z",
-"kredi": "PLOS (CC BY 4.0)",
-"yazar": "Linh Nguyen Phuong, Frederic Fina, Laurent Greillier +7",
-"ozet": "by Linh Nguyen Phuong, Frederic Fina, Laurent Greillier, Pascale Tomasini, Jean-Laurent Deville, Audrey Boutonnet, Frederic Ginot, Jean-Charles Garcia, Sebastien Salas, Sebastien Benzekry Background Plasma cell-free DNA (cfDNA) shows promise as a predictive cancer biomarker, but mechanisms governing cfDNA…",
-"sim": "gaz",
-"alan": "biyoloji"
 },
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261216074037.htm",
