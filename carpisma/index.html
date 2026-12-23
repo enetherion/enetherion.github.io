@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/carpisma.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collision Lab · Enetherion</title>
+<meta name="description" content="Crash two carts and see momentum survive while energy may not. İki arabayı çarpıştır; momentum korunurken enerjinin nereye gittiğini izle.">
+<meta property="og:title" content="Collision Lab · Çarpışma Laboratuvarı">
+<meta property="og:description" content="Crash two carts and see momentum survive while energy may not.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/carpisma.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let A, B, on, son, kiv = 0, carp = false, bek = 0;
+const cm = (S) => (S.v.m1 * A.v + S.v.m2 * B.v) / (S.v.m1 + S.v.m2), gen = (m) => 0.5 + 0.2 * Math.cbrt(m), EK = (S, a, b) => 0.5 * S.v.m1 * a * a + 0.5 * S.v.m2 * b * b;
+Deney({
+  id: "carpisma", h: 1 / 1000,
+  ayar: { m1: { ad: ["Altın arabanın kütlesi", "Gold cart mass"], min: 0.5, max: 10, adim: 0.5, d: 2, birim: "kg", bastan: true }, v1: { ad: ["Altın arabanın hızı", "Gold cart speed"], min: -4, max: 4, adim: 0.1, d: 2, birim: "m/s", bastan: true }, m2: { ad: ["Mavi arabanın kütlesi", "Blue cart mass"], min: 0.5, max: 10, adim: 0.5, d: 2, birim: "kg", bastan: true }, v2: { ad: ["Mavi arabanın hızı", "Blue cart speed"], min: -4, max: 4, adim: 0.1, d: 0, birim: "m/s", bastan: true }, e: { ad: ["Esneklik (0: yapışır, 1: tam sekme)", "Bounciness (0 sticks, 1 perfect)"], min: 0, max: 1, adim: 0.05, d: 1, bastan: true } },
+  hazir: [[["Eşit kütleler", "Equal masses"], {}], [["Ağır hafife", "Heavy hits light"], { m1: 8, m2: 1 }], [["Hafif ağıra", "Light hits heavy"], { m1: 1, m2: 8 }], [["Kafa kafaya", "Head on"], { v1: 2.5, v2: -2.5 }], [["Yapışan çarpışma", "They stick"], { e: 0 }], [["Kafa kafaya yapışma", "Head on, stick"], { v1: 3, v2: -3, e: 0 }]],
+  ipucu: ["Arabaları hızla başlat, çarpışmayı izle", "Set the carts moving and watch"],
+  olcum: [[["Momentum önce", "Momentum before"], (S) => S.f(on.p, 2) + " kg·m/s"], [["Momentum şimdi", "Momentum now"], (S) => S.f(S.v.m1 * A.v + S.v.m2 * B.v, 2) + " kg·m/s"], [["Enerji önce", "Energy before"], (S) => S.f(on.e, 2) + " J"], [["Enerji şimdi", "Energy now"], (S) => S.f(EK(S, A.v, B.v), 2) + " J"], [["Altın hız", "Gold speed"], (S) => S.f(A.v, 2) + " m/s"], [["Mavi hız", "Blue speed"], (S) => S.f(B.v, 2) + " m/s"]],
+  bilgi: [["Momentum, kütle çarpı hızdır. Dışarıdan bir itme olmadıkça iki arabanın toplam momentumu çarpışmadan önce ve sonra birebir aynıdır; arabalar yapışsa bile.", "Momentum is mass times velocity. With no outside push, the carts' total momentum is identical before and after the collision, even if they stick."], ["Hareket enerjisi ise yalnızca tam esnek çarpışmada korunur. Yapışan çarpışmada bir kısmı ısıya, sese ve ezilmeye gider. Kafa kafaya yapışmada hepsi gider, ama momentum zaten sıfırdı.", "Kinetic energy survives only in a perfectly elastic collision. When carts stick, some of it becomes heat, sound and damage."], ["Eşit kütlelerde tam esnek çarpışma ilginçtir: arabalar hızlarını değiş tokuş eder. Newton beşiği bu yüzden çalışır.", "With equal masses a perfect collision simply swaps the velocities. That is why Newton's cradle works."]],
+  kur(S) { A = { x: S.v.v1 >= 0 ? -2.1 : -0.75, v: S.v.v1 }; B = { x: S.v.v2 > 0 ? 0.6 : S.v.v2 < 0 ? 2.1 : 0.75, v: S.v.v2 }; on = { p: S.v.m1 * A.v + S.v.m2 * B.v, e: EK(S, A.v, B.v) }; carp = false; kiv = 0; bek = 0; },
+  adim(S, h) { A.x += A.v * h; B.x += B.v * h; kiv = Math.max(0, kiv - h * 2.5); const d = (gen(S.v.m1) + gen(S.v.m2)) / 2; if (B.x - A.x < d && A.v > B.v) { const M = S.v.m1 + S.v.m2, a = A.v, b = B.v, e = S.v.e; A.v = (S.v.m1 * a + S.v.m2 * b - S.v.m2 * e * (a - b)) / M; B.v = (S.v.m1 * a + S.v.m2 * b + S.v.m1 * e * (a - b)) / M; const f = d - (B.x - A.x); A.x -= f / 2; B.x += f / 2; kiv = 1; carp = true; } if (Math.abs(A.x) > 2.9 && Math.abs(B.x) > 2.9 || (bek += (Math.abs(A.x) > 3.4 || Math.abs(B.x) > 3.4) ? h : 0) > 2.5 || S.zaman > 14) S.bastan(); },
+  ciz(S, c) {
+    const b = S.bol(0.36), k = S.W / 5.6, X = (x) => S.W / 2 + x * k, zy = b.sahne.h * 0.66, kk = Math.max(k, 70);
+    // hava rayı
+    const rg = c.createLinearGradient(0, zy, 0, zy + 22); rg.addColorStop(0, "#c6cad0"); rg.addColorStop(0.25, "#7b8088"); rg.addColorStop(1, "#24272c"); c.fillStyle = rg; c.fillRect(0, zy, S.W, 20); for (let x = 8; x < S.W; x += 18) { c.fillStyle = "rgba(0,0,0,.45)"; c.beginPath(); c.arc(x, zy + 5, 1.3, 0, 7); c.fill(); } for (const x of [0.12, 0.88]) { c.fillStyle = "#1c1f23"; c.fillRect(S.W * x - 9, zy + 20, 18, b.sahne.h - zy - 20); }
+    const araba = (o, m, r1, r2, yon) => { const w = gen(m) * k, h = Math.min(b.sahne.h * 0.3, w * 0.62), x = X(o.x), y = zy - 5; const g = c.createLinearGradient(0, y - h, 0, y); g.addColorStop(0, r1); g.addColorStop(1, r2); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(x, zy + 1, w * 0.5, 4, 0, 0, 7); c.fill(); c.fillStyle = g; c.beginPath(); c.roundRect(x - w / 2 + 4, y - h, w - 8, h, 6); c.fill(); c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(x - w / 2 + 9, y - h + 1, w - 18, 1.4); c.fillStyle = "rgba(0,0,0,.2)"; c.fillRect(x - w / 2 + 4, y - h * 0.3, w - 8, 1); c.fillStyle = S.v.e < 0.05 ? "#5a5148" : "#d9dce0"; c.beginPath(); c.roundRect(x + yon * (w / 2 - 2) - 3, y - h * 0.68, 6, h * 0.4, 2); c.fill(); S.yaz(S.f(m, 1) + " kg", x, y - h / 2, { hiza: "orta", renk: "#14110a", kal: 700, boy: Math.max(11, Math.min(15, w * 0.2)), serbest: 1 }); if (Math.abs(o.v) > 0.01) S.ok(x, y - h - 16, x + o.v * kk * 0.28, y - h - 16, { renk: r1, kal: 3.4 }); S.yaz(S.f(o.v, 2) + " m/s", x, y - h - 36, { hiza: "orta", renk: r1, boy: 13, serbest: 1 }); };
+    araba(A, S.v.m1, "#f0c878", "#8f6220", 1); araba(B, S.v.m2, "#b9dde8", "#3e6b7b", -1);
+    if (kiv > 0) { c.save(); c.globalCompositeOperation = "lighter"; Cizim.glow(c, X((A.x + gen(S.v.m1) / 2 + B.x - gen(S.v.m2) / 2) / 2), zy - 30, 20 + 60 * (1 - kiv), "#ffdc96", 0.7 * kiv); c.restore(); }
+    // çubuklar: momentum ve enerji
+    const g = b.grafik, sat = (y, ad, p1, p2, mx, bir, isaret) => { const h = 15, x0 = g.x + (S.tel ? 60 : 92), w = S.W - x0 - (S.tel ? 98 : 110), o = isaret ? x0 + w / 2 : x0, u = isaret ? w / 2 / mx : w / mx; S.yaz(ad, 14, y, { boy: 11.5, renk: "#a9acb2" }); c.fillStyle = "rgba(255,255,255,.05)"; c.fillRect(x0, y - h / 2, w, h); let xp = o, xn = o; for (const [p, r] of [[p1, "#e9b45a"], [p2, "#9fd0df"]]) { c.fillStyle = r; if (p >= 0) { c.fillRect(xp, y - h / 2, p * u, h); xp += p * u; } else { c.fillRect(xn + p * u, y - h / 2, -p * u, h); xn += p * u; } } if (isaret) { c.fillStyle = "rgba(255,255,255,.4)"; c.fillRect(o, y - h / 2 - 3, 1, h + 6); const t = o + (p1 + p2) * u; c.fillStyle = "#fff"; c.fillRect(t - 1.2, y - h / 2 - 3, 2.4, h + 6); } S.yaz(S.f(p1 + p2, 1) + " " + bir, x0 + w + 8, y, { boy: 11.5, renk: "#ececea", serbest: 1 }); };
+    const pm = Math.max(1, (Math.abs(S.v.m1 * S.v.v1) + Math.abs(S.v.m2 * S.v.v2)) * 1.35, Math.abs(S.v.m1 * A.v), Math.abs(S.v.m2 * B.v)), em = Math.max(0.5, on.e * 1.05), ar = Math.min(30, g.h / 4.2); let y = g.y + 14;
+    sat(y, S.t(["p önce", "p before"]), S.v.m1 * S.v.v1, S.v.m2 * S.v.v2, pm, "kg·m/s", 1); sat(y += ar, S.t(["p şimdi", "p now"]), S.v.m1 * A.v, S.v.m2 * B.v, pm, "kg·m/s", 1); sat(y += ar * 1.25, S.t(["E önce", "E before"]), 0.5 * S.v.m1 * S.v.v1 ** 2, 0.5 * S.v.m2 * S.v.v2 ** 2, em, "J"); sat(y += ar, S.t(["E şimdi", "E now"]), 0.5 * S.v.m1 * A.v ** 2, 0.5 * S.v.m2 * B.v ** 2, em, "J");
+    if (carp && on.e - EK(S, A.v, B.v) > 0.01) S.yaz(S.t(["Isıya ve sese giden: ", "Lost to heat and sound: "]) + S.f(on.e - EK(S, A.v, B.v), 2) + " J", S.W / 2, 62, { hiza: "orta", renk: "#e5675a", kutu: 1, boy: 12.5 });
+  },
+  sina(S) { S.ayarla({ m1: 3, v1: 2, m2: 1, v2: -1, e: 1 }); const e0 = on.e, p0 = on.p; for (let i = 0; i < 4000 && !carp; i++) this.adim(S, 1 / 1000); const o = [["esnek: altın hızı", A.v, 0.5, 1e-9], ["esnek: mavi hızı", B.v, 3.5, 1e-9], ["enerji korunumu", EK(S, A.v, B.v) / e0, 1, 1e-9], ["momentum korunumu", (3 * A.v + B.v) / p0, 1, 1e-9]]; S.ayarla({ e: 0 }); for (let i = 0; i < 4000 && !carp; i++) this.adim(S, 1 / 1000); o.push(["yapışınca hızlar eşit", A.v, B.v, 1e-9]); return o; },
+});
+</script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

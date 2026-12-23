@@ -1,0 +1,15 @@
+/* Enetherion · ortak deney iskeleti (sosyal/deney.js). tema.css'ten ÖNCE yüklenir. */
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0a0b0d;color:#ececea}
+.app{display:flex;height:100vh;height:100dvh}.stage{flex:1;position:relative;min-width:0;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.panel{width:344px;flex:none;overflow-y:auto}.back{text-decoration:none}
+.buttons,.chips{display:flex;flex-wrap:wrap}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 8px}.row input{grid-column:1/-1;width:100%}
+.stats{display:grid;grid-template-columns:1fr 1fr}.stat:last-child:nth-child(odd){grid-column:1/-1}.stat .v{white-space:nowrap}
+.about p{margin:0 0 12px}.duzey{font-size:12.5px;color:#8d9096;margin:0 0 16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}.toast.show{opacity:1}
+.panel{position:relative}.panel #lang{position:absolute;top:14px;right:18px;margin:0;height:30px;padding:0 10px}
+@media(max-width:800px){html,body{height:auto}.app{flex-direction:column;height:auto}.stage{height:60vh;height:60svh;flex:none}.panel{width:100%}
+.hud{flex-direction:column;gap:3px}.hud>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+nav.sirada{display:grid;gap:8px}nav.sirada a{display:flex;gap:12px;align-items:center;color:#d5d6d8;text-decoration:none;font-size:14.5px}nav.sirada img{border-radius:5px;border:1px solid rgba(255,255,255,.1);object-fit:cover}nav.sirada a:hover{color:#fff}nav.sirada a:hover img{border-color:rgba(255,255,255,.3)}

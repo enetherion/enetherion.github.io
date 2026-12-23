@@ -2,11 +2,11 @@
 // 1) Uygulama olarak yüklenebilirlik ve çevrimdışı çalışma: simülasyonlar internetsiz de açılır.
 // 2) Anlık bildirimler.
 // Hesap, mesaj ve video verileri (Supabase, Backblaze) ASLA önbelleğe alınmaz.
-const SURUM = "v17-2026-12-23";
+const SURUM = "v18-2026-12-24";
 const ONBELLEK = "enetherion-" + SURUM;
-const SIMS = ["cift-sarkac", "yorunge", "dalgalar", "elektrik", "gaz", "optik", "kuantum", "gorelilik", "ruzgar", "devre", "manyetizma", "roket", "karadelik", "ses"];
+const SIMS = ["cift-sarkac","yorunge","dalgalar","elektrik","gaz","optik","kuantum","gorelilik","ruzgar","devre","manyetizma","roket","karadelik","ses","egik-atis","egik-duzlem","carpisma","newton-besigi","yay","serbest-dusus","ipte-dalga","fourier","maddenin-halleri","kaldirma-kuvveti","induksiyon","fotoelektrik","orbitaller","yari-omur","renk-karistirma","gokkusagi","ay-evreleri","mevsimler","periyodik-tablo","molekul-sekilleri","dogal-secilim","salgin","birim-cember","turev-integral","fraktal","galton","siralama","sinir-agi"];
 const ONCEDEN = ["/", "/cevrimdisi.html", "/manifest.webmanifest", "/favicon.svg", "/ikon-192.png", "/ikon-512.png",
-  "/sosyal/paylas.js", "/sosyal/cerez.js", "/sosyal/tanitim.js", "/sosyal/uygulama.js", "/sosyal/tema.css", "/sosyal/tema.js", "/sosyal/dunya.js", "/sosyal/cizim.js", ...SIMS.map((s) => `/${s}/`)];
+  "/sosyal/paylas.js", "/sosyal/cerez.js", "/sosyal/tanitim.js", "/sosyal/uygulama.js", "/sosyal/tema.css", "/sosyal/tema.js", "/sosyal/dunya.js", "/sosyal/cizim.js", "/sosyal/deney.js", "/sosyal/deney.css", "/sosyal/deneyler.js", ...SIMS.map((s) => `/${s}/`)];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {

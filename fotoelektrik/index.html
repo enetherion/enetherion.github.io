@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/fotoelektrik.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photoelectric Effect · Enetherion</title>
+<meta name="description" content="Is it colour or brightness that frees electrons? Einstein's Nobel experiment. Işığın rengi mi parlaklığı mı elektronu koparır? Einstein'ın Nobel deneyi.">
+<meta property="og:title" content="Photoelectric Effect · Fotoelektrik Olay">
+<meta property="og:description" content="Is it colour or brightness that frees electrons? Einstein's Nobel experiment.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/fotoelektrik.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const MET = { cs: [2.14, ["Sezyum", "Caesium"], "#d8bd74"], na: [2.36, ["Sodyum", "Sodium"], "#c9ccd2"], ca: [2.87, ["Kalsiyum", "Calcium"], "#b9b4a6"], zn: [4.33, ["Çinko", "Zinc"], "#8f9aa6"], cu: [4.65, ["Bakır", "Copper"], "#c07a48"] }, HC = 1239.842; let fo, el, akim = 0, son, sf = 0; const E = (S) => HC / S.v.dal, Km = (S) => E(S) - MET[S.v.met][0], pay = (S) => { const K = Km(S); return K <= 0 ? 0 : S.v.ger >= 0 ? 1 : Math.max(0, 1 + S.v.ger / K); };
+const isikR = (S) => (S.v.dal < 380 ? [150, 110, 255] : S.dalga(S.v.dal).map((x) => Math.max(40, x)));
+Deney({
+  id: "fotoelektrik", h: 1 / 240,
+  ayar: { dal: { ad: ["Işığın dalga boyu", "Wavelength of light"], min: 200, max: 750, adim: 5, d: 400, birim: "nm" }, par: { ad: ["Parlaklık", "Brightness"], min: 0, max: 100, adim: 1, d: 50, bicim: (x) => "%" + x }, met: { ad: ["Metal", "Metal"], d: "na", sec: { cs: MET.cs[1], na: MET.na[1], ca: MET.ca[1], zn: MET.zn[1], cu: MET.cu[1] } }, ger: { ad: ["Karşı gerilim", "Plate voltage"], min: -4, max: 2, adim: 0.05, d: 0, birim: "V" } },
+  hazir: [[["Mor ışık", "Violet light"], {}], [["Parlak kırmızı", "Bright red"], { dal: 680, par: 100 }], [["Sönük morötesi", "Dim ultraviolet"], { dal: 250, par: 12 }], [["Çinko ve morötesi", "Zinc and UV"], { met: "zn", dal: 230 }], [["Elektronları durdur", "Stop the electrons"], { dal: 350, ger: -1.2 }]],
+  ipucu: ["Önce rengi, sonra parlaklığı değiştir", "Change the colour first, then the brightness"],
+  olcum: [[["Bir fotonun enerjisi", "Energy of one photon"], (S) => S.f(E(S), 2) + " eV"], [["Koparmak için gereken", "Needed to escape"], (S) => S.f(MET[S.v.met][0], 2) + " eV"], [["Elektronun en çok enerjisi", "Max electron energy"], (S) => (Km(S) > 0 ? S.f(Km(S), 2) + " eV" : S.t(["kopmuyor", "none escape"]))], [["Akım", "Current"], (S) => S.f(akim, 2) + " µA"]],
+  bilgi: [["Kırmızı ışığı istediğin kadar parlat, sodyumdan tek elektron bile kopmaz. Sönük mor ışık ise hemen koparır. Çünkü ışık enerjisini küçük paketler (fotonlar) hâlinde verir ve bir paketin enerjisi yalnızca rengine bağlıdır.", "However bright, red light frees no electrons from sodium. Dim violet light does so at once. Light delivers energy in small packets (photons), and a packet's energy depends only on its colour."], ["Parlaklığı artırmak fotonların sayısını artırır: daha çok elektron kopar ama hiçbiri daha hızlı olmaz. Einstein bunu 1905'te açıkladı ve Nobel Ödülü'nü bu çalışmayla aldı.", "More brightness means more photons: more electrons, but none of them faster. Einstein explained this in 1905 and won his Nobel Prize for it."], ["Eksi gerilim elektronları geri iter. Akımın tam sıfırlandığı değer, en hızlı elektronun enerjisini verir. Alttaki doğrunun eğimi her metalde aynıdır: Planck sabiti.", "A negative voltage pushes electrons back. The value that just stops the current reveals the fastest electron's energy. The slope of the line below is the same for every metal: Planck's constant."]],
+  kur() { fo = []; el = []; sf = 0; }, degisti(S, k) { if (k === "met") el = []; },
+  adim(S, h) {
+    sf += h * S.v.par * 0.32; while (sf > 1) { sf--; const u = Math.random(); fo.push({ u, t: 0 }); } for (const f of fo) f.t += h * 1.5; const K = Km(S); for (const f of fo) if (f.t >= 1) { f.bit = 1; if (K > 0 && Math.random() < 0.6) el.push({ x: 0, y: f.u, k: K * Math.random(), a: (Math.random() - 0.5) * 0.5 }); } fo = fo.filter((f) => !f.bit);
+    for (const e of el) { const vv = Math.sqrt(Math.max(0, e.k + S.v.ger * e.x)); if (!e.geri && e.k + S.v.ger * e.x <= 0.0005) e.geri = 1; const hz = Math.max(0.04, vv * 0.62); e.x += (e.geri ? -hz : hz) * h; e.y += e.a * h * 0.3; } el = el.filter((e) => e.x < 1 && e.x > -0.01); akim += ((S.v.par / 100) * pay(S) * 2 * (Km(S) > 0 ? 1 : 0) - akim) * Math.min(1, h * 5);
+  },
+  ciz(S, c) {
+    const b = S.bol(0.36), h = b.sahne.h, y1 = h * 0.4, y2 = h * 0.86, x1 = S.W * (S.tel ? 0.2 : 0.24), x2 = S.W * 0.82, [r, g, bl] = isikR(S), rk = `${r},${g},${bl}`, uv = S.v.dal < 380, lx = S.W * (S.tel ? 0.56 : 0.5), ly = 64;
+    // cam tüp
+    const tg = c.createLinearGradient(0, y1 - 40, 0, y2 + 40); tg.addColorStop(0, "rgba(200,220,235,.16)"); tg.addColorStop(0.12, "rgba(200,220,235,.03)"); tg.addColorStop(0.9, "rgba(200,220,235,.03)"); tg.addColorStop(1, "rgba(200,220,235,.12)"); c.fillStyle = tg; c.strokeStyle = "rgba(210,225,235,.4)"; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x1 - 34, y1 - 34, x2 - x1 + 68, y2 - y1 + 58, 34); c.fill(); c.stroke();
+    // ışık demeti
+    if (S.v.par > 0) { const a = 0.06 + 0.34 * S.v.par / 100, dg = c.createLinearGradient(lx, ly, x1, (y1 + y2) / 2); dg.addColorStop(0, `rgba(${rk},${a * 1.3})`); dg.addColorStop(1, `rgba(${rk},${a * 0.7})`); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = dg; c.beginPath(); c.moveTo(lx - 22, ly + 6); c.lineTo(x1 + 8, y1); c.lineTo(x1 + 8, y2); c.lineTo(lx + 4, ly + 26); c.fill(); Cizim.glow(c, x1 + 8, (y1 + y2) / 2, 90, "#" + [r, g, bl].map((q) => q.toString(16).padStart(2, "0")).join(""), a); c.restore(); }
+    // fotonlar: dalga paketleri
+    for (const f of fo) { const tx = x1 + 8, ty = y1 + 8 + f.u * (y2 - y1 - 16), sx = lx - 10, sy = ly + 16, dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, px = sx + dx * f.t, py = sy + dy * f.t, lam = 3.5 + (S.v.dal - 200) / 80; c.strokeStyle = `rgb(${Math.min(255, r + 50)},${Math.min(255, g + 50)},${Math.min(255, bl + 50)})`; c.lineWidth = 1.7; c.beginPath(); for (let i = -14; i <= 14; i++) { const w = 5.5 * Math.exp(-(i * i) / 60) * Math.sin(i * 1.4 / lam * 5); const X = px + ux * i + -uy * w, Y = py + uy * i + ux * w; i > -14 ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); }
+    // lamba
+    c.save(); c.translate(lx, ly); c.rotate(Math.atan2((y1 + y2) / 2 - ly, x1 - lx)); const gg = c.createLinearGradient(0, -20, 0, 20); gg.addColorStop(0, "#62676f"); gg.addColorStop(0.4, "#3a3e45"); gg.addColorStop(1, "#17191c"); c.fillStyle = gg; c.beginPath(); c.roundRect(-46, -15, 50, 30, 6); c.moveTo(4, -15); c.lineTo(20, -21); c.lineTo(20, 21); c.lineTo(4, 15); c.fill(); c.fillStyle = `rgba(${rk},${0.25 + 0.75 * S.v.par / 100})`; c.fillRect(18, -20, 3, 40); c.restore();
+    // levhalar
+    const lev = (x, r1, sol) => { const q = c.createLinearGradient(x - 9, 0, x + 9, 0); q.addColorStop(0, Cizim.rgba(Cizim.hex(r1), 0.55)); q.addColorStop(0.45, r1); q.addColorStop(1, "#2a2c30"); c.fillStyle = q; c.beginPath(); c.roundRect(x - 8, y1 - 6, 16, y2 - y1 + 12, 3); c.fill(); c.fillStyle = "rgba(255,255,255,.3)"; c.fillRect(sol ? x + 6 : x - 8, y1 - 4, 1.5, y2 - y1 + 8); }; lev(x1, MET[S.v.met][2], 1); lev(x2, "#a9afb8", 0); S.yaz(S.t(MET[S.v.met][1]), x1, y2 + 38, { hiza: "orta", boy: 12 });
+    for (const e of el) { const X = x1 + 10 + e.x * (x2 - x1 - 20), Y = Math.max(y1, Math.min(y2, y1 + 8 + e.y * (y2 - y1 - 16))); Cizim.sphere(c, X, Y, 4, "#7fd0ff"); } if (Km(S) <= 0 && S.v.par > 0) S.yaz(S.t(["Fotonların enerjisi yetmiyor", "The photons are too weak"]), (x1 + x2) / 2 + 10, (y1 + y2) / 2, { hiza: "orta", boy: 13, kutu: 1, renk: "#e5675a" }); if (uv) S.yaz(S.t(["morötesi (gözle görünmez)", "ultraviolet (invisible)"]), lx + 34, ly - 2, { boy: 11, renk: "#b9a5ff" });
+    const f0 = MET[S.v.met][0] / 4.135668, pr = [[f0, 0], [1.55, 1.55 * 4.135668 - MET[S.v.met][0]]].map(([a, b2]) => [a * 1000, b2]); S.grafik(b.grafik, { x: [350, 1550], y: [0, 4.4], ad: S.t(["Elektronun en çok enerjisi (eV)", "Max electron energy (eV)"]), xAd: S.t(["ışığın frekansı (THz)", "light frequency (THz)"]), cizgi: [...Object.keys(MET).filter((m) => m !== S.v.met).map((m) => ({ p: [[MET[m][0] / 4.135668 * 1000, 0], [1550, 1.55 * 4.135668 - MET[m][0]]], renk: "rgba(255,255,255,.13)", kal: 1.2 })), { p: pr }], nokta: [{ x: 299792.458 / S.v.dal, y: Math.max(0, Km(S)), renk: Km(S) > 0 ? "#e9b45a" : "#e5675a" }] });
+  },
+  sina(S) { S.ayarla({ met: "na", dal: 400, ger: 0 }); const o = [["400 nm foton (eV)", E(S), 3.0996, 1e-4], ["sodyumda K = hf − W", Km(S), 0.7396, 2e-3]]; S.v.dal = 530; o.push(["530 nm sodyumu koparmaz", +(Km(S) < 0), 1, 0]); S.v.dal = 350; S.v.ger = -Km(S); o.push(["durdurma geriliminde akım 0", pay(S), 0, 1e-9]); return o; },
+});
+</script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

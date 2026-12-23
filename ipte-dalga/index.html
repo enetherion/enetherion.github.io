@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/ipte-dalga.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wave on a Rope · Enetherion</title>
+<meta name="description" content="Shake a rope and discover reflections and standing waves. İpin ucunu salla; dalganın yansımasını ve duran dalgayı keşfet.">
+<meta property="og:title" content="Wave on a Rope · İpte Dalga">
+<meta property="og:description" content="Shake a rope and discover reflections and standing waves.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/ipte-dalga.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const N = 400, Lm = 4; let u, up, el = 0, atma = -1, son, tepe = 0; const hz = (S) => Math.sqrt(S.v.ger / S.v.yog), dx = Lm / N;
+Deney({
+  id: "ipte-dalga", h: (S) => dx / hz(S),
+  ayar: { mod: { ad: ["Ucu nasıl oynatalım?", "How do we move the end?"], d: "atma", bastan: true, sec: { atma: ["Tek atma", "Single pulse"], salla: ["Sürekli salla", "Keep shaking"], el: ["Elimle", "By hand"] } }, uc: { ad: ["Karşı uç", "Far end"], d: "sabit", sec: { sabit: ["Sabit", "Fixed"], serbest: ["Serbest halka", "Free ring"], yok: ["Sonsuz ip", "Endless rope"] } }, fr: { ad: ["Sallama frekansı", "Shake frequency"], min: 0.25, max: 6, adim: 0.05, d: 2, birim: "Hz", goster: (v) => v.mod === "salla" }, ger: { ad: ["İpin gerginliği", "Rope tension"], min: 1, max: 40, adim: 1, d: 10, birim: "N" }, yog: { ad: ["İpin ağırlığı", "Rope weight"], min: 0.1, max: 2, adim: 0.05, d: 0.4, birim: "kg/m" }, son: { ad: ["Sönüm", "Damping"], min: 0, max: 1, adim: 0.02, d: 0.05 } },
+  hazir: [[["Atma, sabit uç", "Pulse, fixed end"], {}], [["Atma, serbest uç", "Pulse, free end"], { uc: "serbest" }], [["Duran dalga", "Standing wave"], { mod: "salla", fr: 2.5, son: 0.2 }], [["Yürüyen dalga", "Travelling wave"], { mod: "salla", uc: "yok", fr: 2, son: 0 }], [["Ağır ip", "Heavy rope"], { yog: 1.6 }]],
+  dugme: [[["Atma gönder", "Send pulse"], (S) => { S.v.mod = "atma"; atma = 0; }]], ipucu: ["Soldaki halkayı aşağı yukarı sürükle", "Drag the left ring up and down"],
+  olcum: [[["Dalga hızı", "Wave speed"], (S) => S.f(hz(S), 2) + " m/s"], [["Dalga boyu", "Wavelength"], (S) => (S.v.mod === "salla" ? S.f(hz(S) / S.v.fr, 2) + " m" : "–")], [["İpe sığan yarım dalga", "Half waves that fit"], (S) => (S.v.mod === "salla" ? S.f(Lm * 2 * S.v.fr / hz(S), 1) : "–")]],
+  bilgi: [["İpin her parçası yalnızca aşağı yukarı oynar; ilerleyen şey ipin kendisi değil, şeklidir. Hız yalnızca gerginliğe ve ipin ağırlığına bağlıdır, ne kadar hızlı salladığına değil.", "Each bit of rope only moves up and down; what travels is the shape, not the rope. The speed depends only on tension and weight, not on how fast you shake."], ["Sabit uca çarpan atma ters dönerek geri gelir; serbest uçta ise düz döner. Gitar telinde ve ışığın camdan yansımasında da aynı kural işler.", "A pulse hitting a fixed end comes back upside down; at a free end it returns upright. The same rule governs guitar strings and light reflecting from glass."], ["Sürekli sallarken frekansı yavaşça değiştir. Bazı değerlerde giden ve dönen dalga üst üste binip yerinde duran büyük bir şekil oluşturur: duran dalga.", "While shaking, change the frequency slowly. At certain values the outgoing and returning waves lock into a large, stationary pattern: a standing wave."]],
+  kur(S) { u = new Float64Array(N + 1); up = new Float64Array(N + 1); el = 0; atma = S.v.mod === "atma" ? 0 : -1; },
+  bas(S, p) { S.v.mod = "el"; this.surukle(S, p); }, surukle(S, p) { el = Math.max(-0.32, Math.min(0.32, (son.y - p.y) / son.k)); }, birak() { el = 0; },
+  adim(S, h) {
+    let s = 0; if (S.v.mod === "salla") s = 0.07 * Math.sin(2 * Math.PI * S.v.fr * S.zaman) * Math.min(1, S.zaman * S.v.fr); else if (S.v.mod === "atma" && atma >= 0) { const T = 0.55 / hz(S) * 2; atma += h; s = atma < T ? 0.24 * Math.sin(Math.PI * atma / T) ** 2 : 0; if (atma > T && S.v.son < 0.02 ? false : atma > 3.2 * 2 * Lm / hz(S)) atma = 0; } else if (S.v.mod === "el") s = u[0] + Math.max(-h * 6, Math.min(h * 6, el - u[0]));
+    const n = up, son1 = u[N - 1], sN = u[N], d = 1 - S.v.son * h; for (let i = 1; i < N; i++) n[i] = (u[i + 1] + u[i - 1] - up[i]) * d; n[0] = s; n[N] = S.v.uc === "sabit" ? 0 : S.v.uc === "serbest" ? (2 * son1 - up[N]) * d : son1; up = u; u = n;
+  },
+  ciz(S, c, dt) {
+    const x0 = 46, x1 = S.W - 40, y = S.H * 0.5, k = Math.min(S.H * 0.95, (x1 - x0) / Lm * 1.6); son = { y, k }; const X = (i) => x0 + (x1 - x0) * i / N, Y = (i) => y - u[i] * k; let mx = 0; for (const q of u) mx = Math.max(mx, Math.abs(q)); tepe = Math.max(mx, tepe * (1 - dt * 0.4)); const o = tepe * k > S.H * 0.4 ? S.H * 0.4 / (tepe * k) : 1; const YY = (i) => y - u[i] * k * o;
+    c.strokeStyle = "rgba(255,255,255,.10)"; c.setLineDash([3, 6]); c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); c.setLineDash([]); for (let m = 0; m <= Lm; m++) { const x = x0 + (x1 - x0) * m / Lm; c.fillStyle = "rgba(255,255,255,.14)"; c.fillRect(x, S.H - 44, 1, 8); S.yaz(m + (m ? "" : " m"), x, S.H - 24, { hiza: "orta", boy: 11, renk: "#8d9096" }); }
+    if (S.v.uc !== "yok") { const g = c.createLinearGradient(x1, 0, x1 + 20, 0); g.addColorStop(0, "#c3c8cf"); g.addColorStop(1, "#4a4f57"); c.fillStyle = g; if (S.v.uc === "sabit") { c.beginPath(); c.roundRect(x1, y - 46, 16, 92, 3); c.fill(); } else c.fillRect(x1 + 1, y - S.H * 0.36, 5, S.H * 0.72); }
+    c.lineJoin = "round"; for (const [w, r, dy] of [[9, "rgba(0,0,0,.35)", 5], [7, "#8a5a24", 0], [4.4, "#e9b45a", -0.6], [1.4, "rgba(255,240,205,.85)", -2]]) { c.strokeStyle = r; c.lineWidth = w; c.beginPath(); for (let i = 0; i <= N; i += 2) i ? c.lineTo(X(i), YY(i) + dy) : c.moveTo(X(i), YY(i) + dy); c.stroke(); }
+    for (let i = 40; i < N; i += 40) { Cizim.sphere(c, X(i), YY(i), 5, "#f1f0ec"); } c.strokeStyle = "#c3c8cf"; c.lineWidth = 4; c.beginPath(); c.arc(X(0) - 9, YY(0), 9, 0, 7); c.stroke(); if (S.v.uc === "serbest") { c.strokeStyle = "#e6e8eb"; c.beginPath(); c.arc(x1 + 3, YY(N), 8, 0, 7); c.stroke(); }
+  },
+  sina(S) { S.ayarla({ mod: "atma", uc: "sabit", ger: 10, yog: 0.4, son: 0 }); const T = 1.1 / 5, tt = T / 2 + 3 / 5; S.ilerle(tt); let en = 0, yer = 0; for (let i = 0; i <= N; i++) if (u[i] > en) { en = u[i]; yer = i * dx; } const o = [["atmanın yeri (m)", yer, 3, 0.01]]; S.ilerle(2 * 1 / 5); let mn = 0; for (const q of u) mn = Math.min(mn, q); o.push(["sabit uçtan ters döner", mn, -0.24, 0.02]); S.ayarla({ uc: "serbest" }); S.ilerle(tt + 0.4); let mp = 0; for (const q of u) mp = Math.max(mp, q); o.push(["serbest uçtan düz döner", mp, 0.24, 0.02]); return o; },
+});
+</script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

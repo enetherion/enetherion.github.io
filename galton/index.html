@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/galton.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galton Board · Enetherion</title>
+<meta name="description" content="Each ball bounces at random, yet together they draw the bell curve. Her bilye rastgele sapar, ama hepsi birlikte çan eğrisini çizer.">
+<meta property="og:title" content="Galton Board · Galton Tahtası">
+<meta property="og:description" content="Each ball bounces at random, yet together they draw the bell curve.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/galton.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let B, K, top_, sf = 0, mx = 1, son; const binom = (n, k, p) => { let l = 0; for (let i = 1; i <= k; i++) l += Math.log((n - k + i) / i); return Math.exp(l + k * Math.log(p) + (n - k) * Math.log(1 - p)); }; const at = (S) => { const y = []; let k = 0; for (let i = 0; i < S.v.sira; i++) { const r = Math.random() < S.v.p / 100 ? 1 : 0; k += r; y.push(r); } return { y, k }; };
+const ist = () => { let t = 0, s = 0; K.forEach((n, i) => { t += n * i; s += n * i * i; }); const o = top_ ? t / top_ : NaN; return { o, s: top_ ? Math.sqrt(Math.max(0, s / top_ - o * o)) : NaN }; };
+Deney({
+  id: "galton", h: 1 / 120,
+  ayar: { sira: { ad: ["Çivi sırası", "Rows of pins"], min: 4, max: 16, adim: 1, d: 12, bastan: true }, p: { ad: ["Sağa sapma olasılığı", "Chance to go right"], min: 10, max: 90, adim: 1, d: 50, bicim: (x) => "%" + x, bastan: true }, hz: { ad: ["Dökülme hızı", "Pouring speed"], min: 1, max: 60, adim: 1, d: 12, bicim: (x, S) => x + S.t([" bilye/s", " balls/s"]) } },
+  hazir: [[["Adil tahta", "Fair board"], {}], [["Sağa eğik", "Leaning right"], { p: 70 }], [["Az sıra", "Few rows"], { sira: 5 }], [["Bilye yağmuru", "Ball storm"], { hz: 60, sira: 16 }]],
+  dugme: [[["500 bilye ekle", "Add 500 balls"], (S) => { for (let i = 0; i < 500; i++) { K[at(S).k]++; top_++; } }]], ipucu: ["Her bilye her çivide yazı tura atar", "Each ball flips a coin at every pin"],
+  olcum: [[["Bilye", "Balls"], () => top_ + ""], [["Ortalama kutu", "Average bin"], (S) => S.f(ist().o, 2)], [["Beklenen ortalama", "Expected average"], (S) => S.f(S.v.sira * S.v.p / 100, 2)], [["Yayılma (standart sapma)", "Spread (std. deviation)"], (S) => S.f(ist().s, 2)], [["Beklenen yayılma", "Expected spread"], (S) => S.f(Math.sqrt(S.v.sira * S.v.p / 100 * (1 - S.v.p / 100)), 2)]],
+  bilgi: [["Tek bir bilyenin nereye düşeceğini kimse bilemez. Ama binlercesinin birlikte çizeceği şekli önceden biliriz: çan eğrisi.", "Nobody can say where one ball will land. Yet we know in advance the shape thousands will draw together: the bell curve."], ["Kenara varmak için hep aynı yöne sapmak gerekir; bunun tek bir yolu vardır. Ortaya ise yüzlerce farklı yoldan gelinir. Bu yüzden orta dolar.", "To reach the edge a ball must turn the same way every time: there is only one such path. The middle can be reached by hundreds of paths, so it fills up."], ["Boy uzunlukları, ölçüm hataları ve sınav notları da çok sayıda küçük rastgele etkinin toplamıdır; aynı eğri onlarda da görünür. Francis Galton bu tahtayı 1870'lerde yaptı.", "Heights, measurement errors and exam scores are also sums of many small random effects, and show the same curve. Francis Galton built this board in the 1870s."]],
+  kur(S) { B = []; K = new Array(S.v.sira + 1).fill(0); top_ = 0; sf = 0; mx = 1; },
+  adim(S, h) { sf += h * S.v.hz; while (sf >= 1) { sf--; if (B.length < 160) B.push({ ...at(S), t: -0.6 - Math.random() * 0.3, r: Math.random() }); } const v = 5.2; for (const b of B) { b.t += h * v; if (b.t >= S.v.sira + 1.4 && !b.bit) { b.bit = 1; K[b.k]++; top_++; } } B = B.filter((b) => !b.bit); },
+  ciz(S, c, dt) {
+    const n = S.v.sira, w = Math.min(S.W - 40, (S.H - 80) * 1.15), a = w / (n + 1), x0 = S.W / 2, yt = S.tel ? 88 : 70, hp = (S.H - yt - 10) * 0.52, d = hp / (n + 0.4), yb = S.H - 40, hk = yb - (yt + hp + 18), X = (k, s) => x0 + (k - s / 2) * a, Y = (s) => yt + s * d, rt = Math.min(a, d) * 0.2, rp = Math.min(a, d) * 0.13; const ph = c.createLinearGradient(0, yt - 40, 0, yb); ph.addColorStop(0, "#14161a"); ph.addColorStop(1, "#0b0c0e"); c.fillStyle = ph; c.beginPath(); c.roundRect(x0 - w / 2 - 12, yt - 42, w + 24, yb - yt + 50, 12); c.fill(); c.strokeStyle = "rgba(255,255,255,.10)"; c.lineWidth = 1; c.stroke();
+    c.strokeStyle = "#8b8f96"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(x0 - a * 1.4, yt - 38); c.lineTo(x0 - a * 0.34, yt - 16); c.moveTo(x0 + a * 1.4, yt - 38); c.lineTo(x0 + a * 0.34, yt - 16); c.stroke(); c.lineCap = "butt"; for (let s = 0; s < n; s++) for (let k = 0; k <= s; k++) Cizim.sphere(c, X(k, s), Y(s), rp, "#c4a15e", { metal: true });
+    // kutular: yükseklik bilye sayısıyla
+    const p = S.v.p / 100, tepe = Math.max(...K.map((_, k) => binom(n, k, p))), en = Math.max(8, Math.max(...K, top_ * tepe) * 1.08); mx += (en - mx) * Math.min(1, dt * 6); for (let k = 0; k <= n; k++) { const x = X(k, n), h = hk * K[k] / mx, g = c.createLinearGradient(x - a / 2, 0, x + a / 2, 0); g.addColorStop(0, "#f0c878"); g.addColorStop(0.35, "#e9b45a"); g.addColorStop(1, "#8a6224"); c.fillStyle = g; c.beginPath(); c.roundRect(x - a * 0.42, yb - h, a * 0.84, h, [Math.min(3, h), Math.min(3, h), 0, 0]); c.fill(); if (K[k] && a > 26) S.yaz(K[k] + "", x, yb - h - 10, { hiza: "orta", boy: 10.5, renk: "#c4c6ca" }); if (a > 18) S.yaz(k + "", x, yb + 14, { hiza: "orta", boy: 10.5, renk: "#8d9096" }); } c.fillStyle = "rgba(255,255,255,.16)"; for (let k = 0; k <= n + 1; k++) c.fillRect(x0 + (k - (n + 1) / 2) * a - 0.75, yb - hk, 1.5, hk);
+    if (top_ > 20) { c.strokeStyle = "#9fd0df"; c.lineWidth = 2; c.beginPath(); const P = []; for (let k = 0; k <= n; k++) P.push([X(k, n), yb - hk * top_ * binom(n, k, p) / mx]); c.moveTo(...P[0]); for (let i = 0; i < P.length - 1; i++) { const q0 = P[Math.max(0, i - 1)], q1 = P[i], q2 = P[i + 1], q3 = P[Math.min(P.length - 1, i + 2)]; c.bezierCurveTo(q1[0] + (q2[0] - q0[0]) / 6, q1[1] + (q2[1] - q0[1]) / 6, q2[0] - (q3[0] - q1[0]) / 6, q2[1] - (q3[1] - q1[1]) / 6, ...q2); } c.stroke(); }
+    for (const b of B) { let x, y; if (b.t < 0) { x = x0; y = Y(0) - rp - rt + b.t * d * 0.9; } else { const s = Math.min(n, Math.floor(b.t)), f = b.t - s; let k = 0; for (let i = 0; i < Math.min(s, n); i++) k += b.y[i]; if (s < n) { const x1 = X(k, s), x2 = X(k + b.y[s], s + 1); x = x1 + (x2 - x1) * f; y = Y(s) - rp - rt + d * (f * f * 1.55 - 0.55 * f); } else { x = X(b.k, n); y = Y(n) - rp - rt + (hk * (1 - K[b.k] / mx) + 18) * Math.min(1, (b.t - n) / 1.4) ** 2; } } Cizim.sphere(c, x, y, rt, "#dfe4ea", { metal: true }); }
+  },
+  sina(S) { S.ayarla({ sira: 12, p: 30 }); for (let i = 0; i < 200000; i++) { K[at(S).k]++; top_++; } const q = ist(); let t = 0; for (let k = 0; k <= 12; k++) t += binom(12, k, 0.3); return [["ortalama n·p", q.o, 3.6, 0.005], ["yayılma √(np(1−p))", q.s, Math.sqrt(2.52), 0.008], ["olasılıklar toplamı", t, 1, 1e-12]]; },
+});
+</script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

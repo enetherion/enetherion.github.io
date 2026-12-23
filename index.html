@@ -48,22 +48,36 @@
   .duo b { display:block; font-size:17px; font-weight:600; margin-bottom:4px; }
   .duo p { margin:0; color:var(--muted); font-size:14.5px; line-height:1.55; }
   .duo .go { margin-left:auto; color:var(--muted); align-self:center; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:10px; overflow:hidden; counter-reset:sim; }
-  a.card { display:flex; flex-direction:column; background:var(--bg) !important; border:0 !important; border-radius:0 !important; color:inherit; text-decoration:none; counter-increment:sim; position:relative; transition:background .15s; }
-  a.card:hover { background:#0f1114 !important; }
-  a.card::before { content:counter(sim, decimal-leading-zero); position:absolute; top:14px; left:16px; font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.08em; z-index:1; }
-  .thumb { height:170px; display:grid; place-items:center; background:radial-gradient(circle at 50% 55%, rgba(255,255,255,.035), transparent 60%), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0/24px 24px; border-bottom:1px solid var(--border); }
-  .thumb svg { filter:saturate(.75); opacity:.92; transition:opacity .2s, filter .2s; }
-  a.card:hover .thumb svg { filter:none; opacity:1; }
-  .card h2 { font-size:17px; font-weight:600; margin:18px 20px 6px; letter-spacing:-.01em; }
-  .card p { color:var(--muted); font-size:14px; margin:0 20px 18px; line-height:1.55; flex:1; }
-  .tag { display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin:0 20px 20px; }
+  .ara { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+  .ara .kutu { flex:1 1 280px; display:flex; align-items:center; gap:10px; height:44px; padding:0 14px; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--muted); }
+  .ara .kutu:focus-within { border-color:var(--accent); }
+  .ara input { flex:1; min-width:0; background:none !important; border:0 !important; outline:0; color:var(--text); font:inherit; font-size:16px; padding:0; }
+  .ara select { height:44px; padding:0 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--text); font:inherit; font-size:15px; }
+  .alan { flex:1 1 100%; display:flex; flex-wrap:wrap; gap:6px; }
+  .alan button { display:inline-flex; gap:7px; align-items:center; height:34px; padding:0 12px; border:1px solid var(--border); border-radius:6px; background:none; color:#b9bcc2; font:inherit; font-size:13.5px; cursor:pointer; white-space:nowrap; }
+  .alan button:hover { border-color:rgba(255,255,255,.2); color:var(--text); }
+  .alan button.on { border-color:rgba(233,180,90,.6); background:rgba(233,180,90,.1); color:var(--text); }
+  .alan button span { font-family:var(--mono); font-size:11px; color:var(--faint); }
+  #sims { scroll-margin-top:70px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:26px 18px; }
+  a.card { display:flex; flex-direction:column; background:none !important; border:0 !important; border-radius:0 !important; padding:0 !important; color:inherit; text-decoration:none; }
+  a.card[hidden] { display:none; }
+  .thumb { position:relative; aspect-ratio:16/10; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#07080a; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  a.card:hover .thumb { border-color:rgba(255,255,255,.24); } a.card:hover img { transform:scale(1.035); }
+  @media (prefers-reduced-motion:reduce) { .thumb img { transition:none; } a.card:hover img { transform:none; } }
+  .yeni { position:absolute; top:10px; left:10px; padding:3px 8px; border-radius:4px; background:rgba(10,11,13,.82); color:var(--accent); font-size:11.5px; font-weight:600; }
+  .card h3 { font-family:'Source Serif 4',Georgia,serif; font-size:19px; font-weight:600; margin:14px 0 5px; letter-spacing:-.01em; }
+  .card p { color:var(--muted); font-size:14px; margin:0 0 9px; line-height:1.5; }
+  .tag { font-size:12.5px; color:var(--faint); margin-top:auto; }
+  .yok { padding:48px 0; text-align:center; color:var(--muted); }
   @media (max-width:860px) {
     .nav { display:none; }
     .intro { grid-template-columns:1fr; padding:48px 0 36px; gap:32px; }
     .news { grid-template-columns:1fr; }
     .news a { border-right:0; margin-right:0; border-bottom:1px solid var(--border); padding:16px 0; min-height:0; }
     .duo { grid-template-columns:1fr; }
+    .alan { flex-wrap:nowrap; overflow-x:auto; margin:0 -18px; padding:0 18px; scrollbar-width:none; } .alan::-webkit-scrollbar { display:none; } .ara select { flex:1 1 100%; }
     .sec h2 { font-size:25px; }
     .sec { flex-direction:column; align-items:flex-start; gap:8px; }
     .sec a { font-size:13px; }
@@ -94,7 +108,7 @@
       <p class="sub" data-i18n="sub"></p>
       <div class="cta"><a class="primary" href="#sims" data-i18n="cta1"></a><a id="ctaT" href="topluluk/" data-i18n="cta2"></a></div>
     </div>
-    <div class="stats"><div><b>14</b><span data-i18n="st1"></span></div><div><b id="stN">—</b><span data-i18n="st2"></span></div><div><b data-i18n="st3v"></b><span data-i18n="st3"></span></div></div>
+    <div class="stats"><div><b id="nD"></b><span data-i18n="st1"></span></div><div><b id="stN">—</b><span data-i18n="st2"></span></div><div><b data-i18n="st3v"></b><span data-i18n="st3"></span></div></div>
   </section>
 
   <div class="sec"><div><div class="eyebrow" data-i18n="disc_e"></div><h2 data-i18n="disc_t"></h2></div><a id="disc" href="kesifler/"><span data-i18n="disc_go"></span></a></div>
@@ -106,257 +120,106 @@
   </div>
 
   <div class="sec" id="sims"><div><div class="eyebrow" data-i18n="sim_e"></div><h2 data-i18n="sim_t"></h2></div></div>
-  <div class="grid">
-    <a class="card" href="cift-sarkac/">
-      <div class="thumb">
-        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
-          <circle cx="60" cy="25" r="3" fill="#e6e9ef"/>
-          <path d="M60 25 L30 60 L55 98" stroke="#c9d1e3" stroke-width="2"/>
-          <path d="M60 25 L38 66 L80 90" stroke="#f472b6" stroke-width="2" opacity=".8"/>
-          <circle cx="30" cy="60" r="6" fill="#6ea8ff"/><circle cx="55" cy="98" r="6" fill="#6ea8ff"/>
-          <circle cx="38" cy="66" r="6" fill="#f472b6"/><circle cx="80" cy="90" r="6" fill="#f472b6"/>
-        </svg>
-      </div>
-      <h2 data-i18n="dp_t"></h2>
-      <p data-i18n="dp_d"></p>
-      <span class="tag" data-i18n="dp_tag"></span>
-    </a>
-    <a class="card" href="yorunge/">
-      <div class="thumb">
-        <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
-          <ellipse cx="70" cy="60" rx="30" ry="30" stroke="#5aa0ff" opacity=".5"/>
-          <ellipse cx="70" cy="60" rx="55" ry="50" stroke="#e0b48a" opacity=".5"/>
-          <circle cx="70" cy="60" r="9" fill="#ffd36b"/>
-          <circle cx="100" cy="60" r="4" fill="#5aa0ff"/>
-          <circle cx="33" cy="25" r="6" fill="#e0b48a"/>
-        </svg>
-      </div>
-      <h2 data-i18n="or_t"></h2>
-      <p data-i18n="or_d"></p>
-      <span class="tag" data-i18n="or_tag"></span>
-    </a>
-    <a class="card" href="dalgalar/">
-      <div class="thumb">
-        <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
-          <rect x="44" y="10" width="4" height="36" fill="#bec4d2"/>
-          <rect x="44" y="54" width="4" height="12" fill="#bec4d2"/>
-          <rect x="44" y="74" width="4" height="36" fill="#bec4d2"/>
-          <path d="M14 20v80M26 20v80M38 20v80" stroke="#ff9a3c" stroke-width="3" opacity=".7"/>
-          <path d="M58 50a10 10 0 0 1 0 0M60 38a22 22 0 0 1 0 24M66 30a34 34 0 0 1 0 40M72 22a46 46 0 0 1 0 56" stroke="#6ea8ff" stroke-width="2.5" opacity=".8"/>
-          <path d="M60 58a22 22 0 0 1 0 24M66 50a34 34 0 0 1 0 40" stroke="#ff9a3c" stroke-width="2.5" opacity=".6"/>
-          <path d="M124 14v92" stroke="#ffd36b" stroke-width="1" opacity=".5"/>
-          <path d="M124 20q6 8 0 14q10 10 0 26q12 16 0 26q6 8 0 14" stroke="#ffd36b" stroke-width="2"/>
-        </svg>
-      </div>
-      <h2 data-i18n="wv_t"></h2>
-      <p data-i18n="wv_d"></p>
-      <span class="tag" data-i18n="wv_tag"></span>
-    </a>
-    <a class="card" href="elektrik/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <path d="M48 60H102M50 52C70 30 80 30 100 52M50 68C70 90 80 90 100 68M47 47C65 5 85 5 103 47M47 73C65 115 85 115 103 73" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
-          <circle cx="40" cy="60" r="13" fill="#ff6b4a"/><text x="40" y="66" fill="#fff" font-size="18" font-weight="700" text-anchor="middle" font-family="system-ui">+</text>
-          <circle cx="110" cy="60" r="13" fill="#4f8cff"/><text x="110" y="66" fill="#fff" font-size="18" font-weight="700" text-anchor="middle" font-family="system-ui">−</text>
-        </svg>
-      </div>
-      <h2 data-i18n="el_t"></h2>
-      <p data-i18n="el_d"></p>
-      <span class="tag" data-i18n="el_tag"></span>
-    </a>
-    <a class="card" href="gaz/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <rect x="15" y="15" width="100" height="90" stroke="#3a4560" stroke-width="2"/>
-          <rect x="115" y="15" width="5" height="90" fill="#8b93a7"/><rect x="120" y="57" width="20" height="6" fill="#c3c9d6"/>
-          <circle cx="35" cy="35" r="4" fill="#4f8cff"/><circle cx="60" cy="28" r="4" fill="#ff6b4a"/><circle cx="90" cy="40" r="4" fill="#ffb84d"/>
-          <circle cx="45" cy="62" r="4" fill="#6ee7f9"/><circle cx="75" cy="70" r="4" fill="#ff6b4a"/><circle cx="100" cy="85" r="4" fill="#4f8cff"/>
-          <circle cx="30" cy="88" r="4" fill="#ffb84d"/><circle cx="60" cy="92" r="4" fill="#4f8cff"/><circle cx="95" cy="62" r="4" fill="#6ee7f9"/>
-          <path d="M75 70l9-6M60 28l-7 5M90 40l8 4" stroke="#fff" stroke-opacity=".5"/>
-        </svg>
-      </div>
-      <h2 data-i18n="gz_t"></h2>
-      <p data-i18n="gz_d"></p>
-      <span class="tag" data-i18n="gz_tag"></span>
-    </a>
-    <a class="card" href="optik/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <path d="M10 66L58 58" stroke="#fff" stroke-width="2.5"/>
-          <path d="M70 22L98 82H42Z" fill="rgba(120,200,255,.15)" stroke="#aae1ff" stroke-width="1.5"/>
-          <path d="M84 60L140 70" stroke="#ff3b3b" stroke-width="2"/><path d="M84 61L140 78" stroke="#ffb800" stroke-width="2"/>
-          <path d="M84 62L140 86" stroke="#4dff6a" stroke-width="2"/><path d="M84 63L140 94" stroke="#3b8cff" stroke-width="2"/>
-          <path d="M84 64L140 102" stroke="#a04dff" stroke-width="2"/>
-          <path d="M58 58L84 62" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-        </svg>
-      </div>
-      <h2 data-i18n="op_t"></h2>
-      <p data-i18n="op_d"></p>
-      <span class="tag" data-i18n="op_tag"></span>
-    </a>
-    <a class="card" href="kuantum/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <path d="M5 100H150" stroke="#3a4560"/>
-          <rect x="72" y="40" width="8" height="60" fill="rgba(160,170,190,.25)" stroke="#bec8dc"/>
-          <path d="M8 100C20 100 24 52 36 52S50 100 62 100" fill="rgba(110,168,255,.35)" stroke="#fff" stroke-width="1.5"/>
-          <path d="M84 100C92 100 96 84 104 84S114 100 122 100" fill="rgba(255,120,200,.35)" stroke="#fff" stroke-width="1.5"/>
-          <path d="M5 66H150" stroke="#ffd36b" stroke-dasharray="5 4"/>
-        </svg>
-      </div>
-      <h2 data-i18n="qt_t"></h2>
-      <p data-i18n="qt_d"></p>
-      <span class="tag" data-i18n="qt_tag"></span>
-    </a>
-    <a class="card" href="gorelilik/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <path d="M20 108L110 18M20 18L110 108" stroke="#ffd36b" stroke-opacity=".45" stroke-dasharray="4 4"/>
-          <path d="M40 112V8" stroke="#3b82f6" stroke-width="2"/>
-          <path d="M40 112L80 62L40 12" stroke="#c3c9d6" stroke-width="2"/>
-          <g fill="#3b82f6"><circle cx="40" cy="100" r="2.5"/><circle cx="40" cy="88" r="2.5"/><circle cx="40" cy="76" r="2.5"/><circle cx="40" cy="64" r="2.5"/><circle cx="40" cy="52" r="2.5"/><circle cx="40" cy="40" r="2.5"/><circle cx="40" cy="28" r="2.5"/></g>
-          <g fill="#c3c9d6"><circle cx="52" cy="97" r="2.5"/><circle cx="64" cy="82" r="2.5"/><circle cx="76" cy="67" r="2.5"/><circle cx="68" cy="47" r="2.5"/><circle cx="56" cy="32" r="2.5"/></g>
-          <path d="M100 60h36M128 54l8 6-8 6" stroke="#ff8a4a" stroke-width="2"/>
-        </svg>
-      </div>
-      <h2 data-i18n="rl_t"></h2>
-      <p data-i18n="rl_d"></p>
-      <span class="tag" data-i18n="rl_tag"></span>
-    </a>
-    <a class="card" href="ruzgar/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <circle cx="32" cy="60" r="11" fill="#c8ced9"/>
-          <ellipse cx="62" cy="48" rx="10" ry="7" fill="rgba(255,90,70,.75)"/><ellipse cx="86" cy="72" rx="11" ry="8" fill="rgba(60,140,255,.75)"/>
-          <ellipse cx="110" cy="47" rx="12" ry="8" fill="rgba(255,90,70,.6)"/><ellipse cx="134" cy="73" rx="12" ry="8" fill="rgba(60,140,255,.55)"/>
-          <path d="M4 40C30 40 40 34 62 42S96 70 112 50 140 44 150 46M4 80C30 80 40 86 62 78S96 52 112 70 140 76 150 74" stroke="#fff" stroke-opacity=".55"/>
-        </svg>
-      </div>
-      <h2 data-i18n="rz_t"></h2>
-      <p data-i18n="rz_d"></p>
-      <span class="tag" data-i18n="rz_tag"></span>
-    </a>
-    <a class="card" href="devre/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <circle cx="104" cy="40" r="26" fill="rgba(255,220,120,.25)"/>
-          <path d="M30 40H90M118 40H128V92H30V40" stroke="#c8a46a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="18" y="56" width="24" height="22" fill="#2a3346"/><rect x="18" y="56" width="24" height="10" fill="#ff6b4a"/>
-          <circle cx="104" cy="40" r="13" fill="#ffe48a" stroke="#dfe4ee" stroke-width="2"/>
-          <circle cx="50" cy="40" r="3" fill="#ffe08a"/><circle cx="128" cy="70" r="3" fill="#ffe08a"/><circle cx="80" cy="92" r="3" fill="#ffe08a"/>
-        </svg>
-      </div>
-      <h2 data-i18n="dv_t"></h2>
-      <p data-i18n="dv_d"></p>
-      <span class="tag" data-i18n="dv_tag"></span>
-    </a>
-    <a class="card" href="manyetizma/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <path d="M75 50C55 20 15 25 15 60S55 100 75 70M75 50C95 20 135 25 135 60S95 100 75 70M75 52C62 38 38 40 38 60S62 82 75 68M75 52C88 38 112 40 112 60S88 82 75 68" stroke="#fff" stroke-opacity=".45"/>
-          <rect x="45" y="52" width="30" height="16" fill="#4f8cff"/><rect x="75" y="52" width="30" height="16" fill="#ff5d5d"/>
-          <text x="60" y="64" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="system-ui">S</text><text x="90" y="64" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="system-ui">N</text>
-        </svg>
-      </div>
-      <h2 data-i18n="mg_t"></h2>
-      <p data-i18n="mg_d"></p>
-      <span class="tag" data-i18n="mg_tag"></span>
-    </a>
-    <a class="card" href="roket/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <ellipse cx="75" cy="60" rx="62" ry="40" stroke="#ffd278" stroke-opacity=".7" stroke-dasharray="4 4"/>
-          <circle cx="62" cy="60" r="22" fill="#2b62b0"/><path d="M50 52c6-6 14-4 16 2s-6 8-12 6M66 68c4-2 10 0 8 6" stroke="#5aa86e" stroke-width="5" stroke-linecap="round"/>
-          <path d="M131 46l8-4-3 8z" fill="#e6e9ef"/><path d="M126 50l-8 4" stroke="#ff9a3c" stroke-width="3"/>
-        </svg>
-      </div>
-      <h2 data-i18n="rk_t"></h2>
-      <p data-i18n="rk_d"></p>
-      <span class="tag" data-i18n="rk_tag"></span>
-    </a>
-    <a class="card" href="karadelik/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <circle cx="75" cy="60" r="34" stroke="#ffcf7a" stroke-width="4" opacity=".85"/>
-          <circle cx="75" cy="60" r="38" stroke="#ffcf7a" stroke-opacity=".25" stroke-width="6"/>
-          <circle cx="75" cy="60" r="20" fill="#000" stroke="#ffb35a" stroke-opacity=".6"/>
-          <circle cx="20" cy="22" r="1.5" fill="#fff"/><circle cx="130" cy="30" r="1.2" fill="#fff"/><circle cx="118" cy="100" r="1.5" fill="#fff"/><circle cx="28" cy="96" r="1.2" fill="#fff"/>
-        </svg>
-      </div>
-      <h2 data-i18n="bh_t"></h2>
-      <p data-i18n="bh_d"></p>
-      <span class="tag" data-i18n="bh_tag"></span>
-    </a>
-    <a class="card" href="ses/">
-      <div class="thumb">
-        <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
-          <rect x="10" y="44" width="6" height="22" fill="#5a4630"/><rect x="134" y="44" width="6" height="22" fill="#5a4630"/>
-          <path d="M13 55Q44 28 75 55T137 55" stroke="#f4e3b5" stroke-width="2.5"/>
-          <path d="M13 55Q44 82 75 55T137 55" stroke="#f4e3b5" stroke-opacity=".3" stroke-width="2"/>
-          <rect x="30" y="92" width="10" height="20" fill="#6ea8ff"/><rect x="46" y="100" width="10" height="12" fill="#6ec1ff"/><rect x="62" y="104" width="10" height="8" fill="#6ed6ff"/><rect x="78" y="107" width="10" height="5" fill="#6effe0"/>
-        </svg>
-      </div>
-      <h2 data-i18n="sn_t"></h2>
-      <p data-i18n="sn_d"></p>
-      <span class="tag" data-i18n="sn_tag"></span>
-    </a>
+  <div class="ara" id="ara">
+    <label class="kutu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false"></label>
+    <select id="duzey" data-i18n-aria="lv_a"></select>
+    <div class="alan" id="alan"></div>
   </div>
+  <!--LAB-->
+  <div class="grid">
+    <a class="card" data-id="mevsimler" href="mevsimler/"><div class="thumb"><img src="kapak/mevsimler.webp" alt="" width="640" height="400"><span class="yeni"></span></div><h3>Seasons</h3><p>Change the Earth's tilt and watch your city's day grow and shrink.</p><span class="tag">Astronomy</span></a>
+    <a class="card" data-id="orbitaller" href="orbitaller/"><div class="thumb"><img src="kapak/orbitaller.webp" alt="" width="640" height="400"><span class="yeni"></span></div><h3>Hydrogen Orbitals</h3><p>Rotate the electron cloud in 3D and slice it open.</p><span class="tag">Atoms and quantum</span></a>
+    <a class="card" data-id="newton-besigi" href="newton-besigi/"><div class="thumb"><img src="kapak/newton-besigi.webp" alt="" width="640" height="400"><span class="yeni"></span></div><h3>Newton's Cradle</h3><p>Release some balls and the same number swings out. Why?</p><span class="tag">Mechanics</span></a>
+    <a class="card" data-id="fraktal" href="fraktal/"><div class="thumb"><img src="kapak/fraktal.webp" alt="" width="640" height="400"><span class="yeni"></span></div><h3>Fractal Explorer</h3><p>Zoom into the Mandelbrot set, trillions of times.</p><span class="tag">Mathematics</span></a>
+    <a class="card" data-id="karadelik" href="karadelik/"><div class="thumb"><img src="kapak/karadelik.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Black Hole</h3><p>Watch a black hole bend starlight into an Einstein ring, and see which light rays escape or fall in.</p><span class="tag">Relativity</span></a>
+    <a class="card" data-id="gokkusagi" href="gokkusagi/"><div class="thumb"><img src="kapak/gokkusagi.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Rainbow</h3><p>How a rainbow is made inside a single raindrop.</p><span class="tag">Light</span></a>
+    <a class="card" data-id="periyodik-tablo" href="periyodik-tablo/"><div class="thumb"><img src="kapak/periyodik-tablo.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Periodic Table</h3><p>118 elements: change the temperature and see what melts and boils.</p><span class="tag">Chemistry</span></a>
+    <a class="card" data-id="sinir-agi" href="sinir-agi/"><div class="thumb"><img src="kapak/sinir-agi.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Neural Network Playground</h3><p>Add neurons and watch the network learn to separate two colours.</p><span class="tag">Computing and AI</span></a>
+    <a class="card" data-id="dogal-secilim" href="dogal-secilim/"><div class="thumb"><img src="kapak/dogal-secilim.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Natural Selection: Moths</h3><p>When the bark turns dark, how does the moth population change?</p><span class="tag">Biology</span></a>
+    <a class="card" data-id="induksiyon" href="induksiyon/"><div class="thumb"><img src="kapak/induksiyon.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Electromagnetic Induction</h3><p>Push a magnet through a coil and light a bulb with no battery.</p><span class="tag">Electricity and magnetism</span></a>
+    <a class="card" data-id="salgin" href="salgin/"><div class="thumb"><img src="kapak/salgin.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Epidemic</h3><p>How vaccines, distance and infectiousness bend the curve.</p><span class="tag">Biology</span></a>
+    <a class="card" data-id="ay-evreleri" href="ay-evreleri/"><div class="thumb"><img src="kapak/ay-evreleri.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Phases of the Moon</h3><p>Move the Moon around the Earth and see how it looks in the sky.</p><span class="tag">Astronomy</span></a>
+    <a class="card" data-id="egik-atis" href="egik-atis/"><div class="thumb"><img src="kapak/egik-atis.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Projectile Motion</h3><p>Fire the cannon, change angle and speed, and see how air drag cuts the path short.</p><span class="tag">Mechanics</span></a>
+    <a class="card" data-id="egik-duzlem" href="egik-duzlem/"><div class="thumb"><img src="kapak/egik-duzlem.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Ramp and Friction</h3><p>Tilt the ramp slowly and catch the moment the box lets go.</p><span class="tag">Mechanics</span></a>
+    <a class="card" data-id="carpisma" href="carpisma/"><div class="thumb"><img src="kapak/carpisma.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Collision Lab</h3><p>Crash two carts and see momentum survive while energy may not.</p><span class="tag">Mechanics</span></a>
+    <a class="card" data-id="yay" href="yay/"><div class="thumb"><img src="kapak/yay.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Spring and Resonance</h3><p>Pull the mass, tune the damping and find the frequency that makes it resonate.</p><span class="tag">Mechanics</span></a>
+    <a class="card" data-id="serbest-dusus" href="serbest-dusus/"><div class="thumb"><img src="kapak/serbest-dusus.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Free Fall</h3><p>Race a feather, paper and a bowling ball in air, in a vacuum and on the Moon.</p><span class="tag">Mechanics</span></a>
+    <a class="card" data-id="ipte-dalga" href="ipte-dalga/"><div class="thumb"><img src="kapak/ipte-dalga.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Wave on a Rope</h3><p>Shake a rope and discover reflections and standing waves.</p><span class="tag">Waves and sound</span></a>
+    <a class="card" data-id="fourier" href="fourier/"><div class="thumb"><img src="kapak/fourier.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Fourier: Sound Builder</h3><p>Stack pure tones into a clarinet, a violin or an organ, and hear it.</p><span class="tag">Waves and sound</span></a>
+    <a class="card" data-id="maddenin-halleri" href="maddenin-halleri/"><div class="thumb"><img src="kapak/maddenin-halleri.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>States of Matter</h3><p>Heat and cool the particles: melt the solid, boil the liquid.</p><span class="tag">Heat and fluids</span></a>
+    <a class="card" data-id="kaldirma-kuvveti" href="kaldirma-kuvveti/"><div class="thumb"><img src="kapak/kaldirma-kuvveti.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Buoyancy</h3><p>Drop wood, ice, iron and gold into water, oil and mercury.</p><span class="tag">Heat and fluids</span></a>
+    <a class="card" data-id="fotoelektrik" href="fotoelektrik/"><div class="thumb"><img src="kapak/fotoelektrik.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Photoelectric Effect</h3><p>Is it colour or brightness that frees electrons? Einstein's Nobel experiment.</p><span class="tag">Atoms and quantum</span></a>
+    <a class="card" data-id="yari-omur" href="yari-omur/"><div class="thumb"><img src="kapak/yari-omur.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Half-Life</h3><p>Nuclei decay at random, yet a smooth curve appears.</p><span class="tag">Atoms and quantum</span></a>
+    <a class="card" data-id="renk-karistirma" href="renk-karistirma/"><div class="thumb"><img src="kapak/renk-karistirma.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Colour Mixing</h3><p>Overlap lights, then try paint: why is the result different?</p><span class="tag">Light</span></a>
+    <a class="card" data-id="molekul-sekilleri" href="molekul-sekilleri/"><div class="thumb"><img src="kapak/molekul-sekilleri.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Molecule Shapes</h3><p>Electron pairs repel, and the molecule finds its own shape.</p><span class="tag">Chemistry</span></a>
+    <a class="card" data-id="birim-cember" href="birim-cember/"><div class="thumb"><img src="kapak/birim-cember.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Unit Circle</h3><p>Turn the point and let sine and cosine draw themselves.</p><span class="tag">Mathematics</span></a>
+    <a class="card" data-id="turev-integral" href="turev-integral/"><div class="thumb"><img src="kapak/turev-integral.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Derivative and Integral</h3><p>See slope and area on one curve and discover how they undo each other.</p><span class="tag">Mathematics</span></a>
+    <a class="card" data-id="galton" href="galton/"><div class="thumb"><img src="kapak/galton.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Galton Board</h3><p>Each ball bounces at random, yet together they draw the bell curve.</p><span class="tag">Mathematics</span></a>
+    <a class="card" data-id="siralama" href="siralama/"><div class="thumb"><img src="kapak/siralama.webp" alt="" width="640" height="400" loading="lazy"><span class="yeni"></span></div><h3>Sorting Race</h3><p>Race six sorting methods side by side.</p><span class="tag">Computing and AI</span></a>
+    <a class="card" data-id="cift-sarkac" href="cift-sarkac/"><div class="thumb"><img src="kapak/cift-sarkac.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Double Pendulum</h3><p>Two rods, one hinge — tiny differences grow into completely different futures.</p><span class="tag">Mechanics</span></a>
+    <a class="card" data-id="yorunge" href="yorunge/"><div class="thumb"><img src="kapak/yorunge.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Gravity Sandbox</h3><p>Build your own solar system, throw planets and watch orbits emerge from Newton's law.</p><span class="tag">Astronomy</span></a>
+    <a class="card" data-id="dalgalar" href="dalgalar/"><div class="thumb"><img src="kapak/dalgalar.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Wave Tank</h3><p>Drop stones, draw walls and recreate Young's famous double-slit experiment.</p><span class="tag">Waves and sound</span></a>
+    <a class="card" data-id="elektrik" href="elektrik/"><div class="thumb"><img src="kapak/elektrik.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Electric Field Lab</h3><p>Place charges, reveal the invisible field around them and fire particles through it.</p><span class="tag">Electricity and magnetism</span></a>
+    <a class="card" data-id="gaz" href="gaz/"><div class="thumb"><img src="kapak/gaz.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Gas Box</h3><p>Watch temperature and pressure emerge from hundreds of colliding molecules — and see why mixed gases never unmix.</p><span class="tag">Heat and fluids</span></a>
+    <a class="card" data-id="optik" href="optik/"><div class="thumb"><img src="kapak/optik.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Light Table</h3><p>Split white light into a rainbow, focus it with lenses, trap it in glass. Real ray tracing with Snell's law.</p><span class="tag">Light</span></a>
+    <a class="card" data-id="kuantum" href="kuantum/"><div class="thumb"><img src="kapak/kuantum.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Quantum Tunnel</h3><p>Solve the Schrödinger equation live and watch a particle pass through a wall it cannot climb.</p><span class="tag">Atoms and quantum</span></a>
+    <a class="card" data-id="gorelilik" href="gorelilik/"><div class="thumb"><img src="kapak/gorelilik.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Relativity</h3><p>Light clocks, the twin paradox and cosmic muons: see time slow down on a live spacetime diagram.</p><span class="tag">Relativity</span></a>
+    <a class="card" data-id="ruzgar" href="ruzgar/"><div class="thumb"><img src="kapak/ruzgar.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Wind Tunnel</h3><p>Real fluid dynamics: whirlpool streets behind cylinders, lift on wings, and any obstacle you draw.</p><span class="tag">Heat and fluids</span></a>
+    <a class="card" data-id="devre" href="devre/"><div class="thumb"><img src="kapak/devre.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Circuit Workshop</h3><p>Wire batteries, bulbs, switches and capacitors. Watch the current flow — and blow a bulb or two.</p><span class="tag">Electricity and magnetism</span></a>
+    <a class="card" data-id="manyetizma" href="manyetizma/"><div class="thumb"><img src="kapak/manyetizma.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Magnetism Lab</h3><p>Magnets, compasses and current-carrying wires: see the invisible field and send charged particles spiralling.</p><span class="tag">Electricity and magnetism</span></a>
+    <a class="card" data-id="roket" href="roket/"><div class="thumb"><img src="kapak/roket.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Rockets &amp; Orbits</h3><p>Fire Newton's cannon, fly the ISS orbit and head for the Moon, with real Earth and Moon numbers.</p><span class="tag">Astronomy</span></a>
+    <a class="card" data-id="ses" href="ses/"><div class="thumb"><img src="kapak/ses.webp" alt="" width="640" height="400" loading="lazy"></div><h3>Sound &amp; Strings</h3><p>Pluck a string and hear it. Watch its standing waves, see its harmonics and play notes.</p><span class="tag">Waves and sound</span></a>
+  </div>
+  <!--/LAB-->
+  <p class="yok" id="yok" hidden></p>
 </main>
+<script src="/sosyal/deneyler.js"></script>
 <script>
 const I18N = {
-  en: { title: "Open physics lab", sub: "Interactive simulations you can play with, change and share.",
-        dp_t: "Double Pendulum", dp_d: "Two rods, one hinge — tiny differences grow into completely different futures.", dp_tag: "Chaos · Mechanics",
-        or_t: "Gravity Sandbox", or_d: "Build your own solar system, throw planets and watch orbits emerge from Newton's law.", or_tag: "Gravity · Astronomy",
-        wv_t: "Wave Tank", wv_d: "Drop stones, draw walls and recreate Young's famous double-slit experiment.", wv_tag: "Waves · Light · Quantum",
-        el_t: "Electric Field Lab", el_d: "Place charges, reveal the invisible field around them and fire particles through it.", el_tag: "Electricity · Fields",
-        gz_t: "Gas Box", gz_d: "Watch temperature and pressure emerge from hundreds of colliding molecules — and see why mixed gases never unmix.", gz_tag: "Heat · Atoms · Entropy",
-        op_t: "Light Table", op_d: "Split white light into a rainbow, focus it with lenses, trap it in glass. Real ray tracing with Snell's law.", op_tag: "Optics · Light · Colour",
-        qt_t: "Quantum Tunnel", qt_d: "Solve the Schrödinger equation live and watch a particle pass through a wall it cannot climb.", qt_tag: "Quantum · Waves",
-        rl_t: "Relativity", rl_d: "Light clocks, the twin paradox and cosmic muons: see time slow down on a live spacetime diagram.", rl_tag: "Einstein · Space · Time",
-        rz_t: "Wind Tunnel", rz_d: "Real fluid dynamics: whirlpool streets behind cylinders, lift on wings, and any obstacle you draw.", rz_tag: "Fluids · Flight",
-        dv_t: "Circuit Workshop", dv_d: "Wire batteries, bulbs, switches and capacitors. Watch the current flow — and blow a bulb or two.", dv_tag: "Electricity · Circuits",
+  en: { title: "Open science lab", sub: "Interactive simulations you can play with, change and share.",
         disc_e: "Discoveries · updated hourly", disc_t: "Latest from the field", disc_go: "All news and papers →",
         vid_t: "Videos", vid_s: "Explainers, experiments and documentaries — reviewed science picks and community uploads.", comm_t: "Community", comm_s: "Share the setups you build, follow curious people, talk science in groups and messages.",
         n_sim: "Simulations", n_disc: "Discoveries", n_comm: "Community", n_vid: "Videos",
         eyebrow: "Enetherion · An open physics laboratory", h1a: "Don't just read physics.", h1b: "Run it.",
-        cta1: "Open the laboratory", cta2: "Join the community", st1: "Live simulations", st2: "Works in the archive", st3v: "$0", st3: "Fees or paywalls",
-        sim_e: "Laboratory", sim_t: "Simulations",
-        mg_t: "Magnetism Lab", mg_d: "Magnets, compasses and current-carrying wires: see the invisible field and send charged particles spiralling.", mg_tag: "Magnetism · Electricity",
-        rk_t: "Rockets & Orbits", rk_d: "Fire Newton's cannon, fly the ISS orbit and head for the Moon, with real Earth and Moon numbers.", rk_tag: "Space · Gravity",
-        bh_t: "Black Hole", bh_d: "Watch a black hole bend starlight into an Einstein ring, and see which light rays escape or fall in.", bh_tag: "Einstein · Astronomy",
-        sn_t: "Sound & Strings", sn_d: "Pluck a string and hear it. Watch its standing waves, see its harmonics and play notes.", sn_tag: "Sound · Waves · Music" },
-  tr: { title: "Açık fizik laboratuvarı", sub: "Oynayabileceğin, değiştirebileceğin ve paylaşabileceğin etkileşimli simülasyonlar.",
-        dp_t: "Çift Sarkaç", dp_d: "İki çubuk, bir menteşe — küçücük farklar bambaşka geleceklere dönüşür.", dp_tag: "Kaos · Mekanik",
-        or_t: "Kütleçekim Kum Havuzu", or_d: "Kendi güneş sistemini kur, gezegen fırlat ve yörüngelerin Newton yasasından doğuşunu izle.", or_tag: "Kütleçekim · Astronomi",
-        wv_t: "Dalga Tankı", wv_d: "Taş at, duvar çiz ve Young'ın ünlü çift yarık deneyini kendin yap.", wv_tag: "Dalgalar · Işık · Kuantum",
-        el_t: "Elektrik Alanı Laboratuvarı", el_d: "Yük yerleştir, etraflarındaki görünmez alanı ortaya çıkar ve içinden parçacık fırlat.", el_tag: "Elektrik · Alanlar",
-        gz_t: "Gaz Kutusu", gz_d: "Yüzlerce çarpışan molekülden sıcaklığın ve basıncın doğuşunu izle; karışan gazların neden asla ayrışmadığını gör.", gz_tag: "Isı · Atomlar · Entropi",
-        op_t: "Işık Masası", op_d: "Beyaz ışığı gökkuşağına ayır, merceklerle odakla, camın içine hapset. Snell yasasıyla gerçek ışın izleme.", op_tag: "Optik · Işık · Renk",
-        qt_t: "Kuantum Tüneli", qt_d: "Schrödinger denklemini canlı çöz; bir parçacığın tırmanamadığı duvarın içinden geçişini izle.", qt_tag: "Kuantum · Dalgalar",
-        rl_t: "Görelilik", rl_d: "Işık saati, ikizler paradoksu ve kozmik müonlar: canlı uzay-zaman diyagramında zamanın yavaşlayışını gör.", rl_tag: "Einstein · Uzay · Zaman",
-        rz_t: "Rüzgâr Tüneli", rz_d: "Gerçek akışkanlar dinamiği: silindir ardında girdap yolu, kanatta kaldırma kuvveti ve kendi çizdiğin engeller.", rz_tag: "Akışkanlar · Uçuş",
-        dv_t: "Devre Atölyesi", dv_d: "Pil, ampul, anahtar ve kondansatör bağla. Akımın akışını izle; bir iki ampul patlatmak serbest.", dv_tag: "Elektrik · Devreler",
+        cta1: "Open the laboratory", cta2: "Join the community", lv_a: "Level", q_p: "Search: gravity, rainbow, chemistry…", lv0: "All levels", lv1: "Ages 7+", lv2: "Ages 11+", lv3: "Ages 15+", al0: "All", none: "No experiment matches. Try another word.", st1: "Live experiments", st2: "Works in the archive", st3v: "$0", st3: "Fees or paywalls",
+        sim_e: "Laboratory", sim_t: "Experiments",
+      },
+  tr: { title: "Açık bilim laboratuvarı", sub: "Oynayabileceğin, değiştirebileceğin ve paylaşabileceğin etkileşimli simülasyonlar.",
         disc_e: "KEŞİFLER · SAATLİK GÜNCELLENİR", disc_t: "Bilim dünyasından son gelişmeler", disc_go: "Tüm haber ve makaleler →",
         vid_t: "Videolar", vid_s: "Anlatımlar, deneyler ve belgeseller: onaylı bilim seçkisi ve topluluk videoları.", comm_t: "Topluluk", comm_s: "Kurduğun deney düzeneklerini paylaş, meraklı insanları takip et, gruplarda ve mesajlarda bilim konuş.",
         n_sim: "Simülasyonlar", n_disc: "Keşifler", n_comm: "Topluluk", n_vid: "Videolar",
         eyebrow: "ENETHERION · AÇIK FİZİK LABORATUVARI", h1a: "Fiziği sadece okuma.", h1b: "Çalıştır.",
-        cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", st1: "Canlı simülasyon", st2: "Arşivdeki çalışma", st3v: "0 ₺", st3: "Ücret ve ödeme duvarı",
-        sim_e: "Laboratuvar", sim_t: "Simülasyonlar",
-        mg_t: "Manyetizma Laboratuvarı", mg_d: "Mıknatıs, pusula ve akım taşıyan teller: görünmez alanı gör, yüklü parçacıkları sarmal çizdir.", mg_tag: "Manyetizma · Elektrik",
-        rk_t: "Roket ve Yörünge", rk_d: "Newton'un topunu ateşle, ISS yörüngesinde uç ve Ay'a git. Dünya'nın ve Ay'ın gerçek sayılarıyla.", rk_tag: "Uzay · Kütleçekim",
-        bh_t: "Kara Delik", bh_d: "Kara deliğin yıldız ışığını Einstein halkasına büküşünü izle; hangi ışınların kaçıp hangilerinin düştüğünü gör.", bh_tag: "Einstein · Astronomi",
-        sn_t: "Ses ve Müzik", sn_d: "Teli çek ve sesini duy. Duran dalgalarını izle, harmoniklerini gör ve nota çal.", sn_tag: "Ses · Dalgalar · Müzik" }
+        cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", lv_a: "Düzey", q_p: "Ara: yerçekimi, gökkuşağı, kimya…", lv0: "Bütün düzeyler", lv1: "İlkokul ve üstü", lv2: "Ortaokul ve üstü", lv3: "Lise ve üstü", al0: "Tümü", none: "Uyan deney yok. Başka bir sözcük dene.", st1: "Canlı deney", st2: "Arşivdeki çalışma", st3v: "0 ₺", st3: "Ücret ve ödeme duvarı",
+        sim_e: "Laboratuvar", sim_t: "Deneyler",
+      }
 };
 let lang = new URLSearchParams(location.search).get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
 function apply() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = I18N[lang][el.dataset.i18n]));
   document.querySelector("#lang").textContent = lang === "en" ? "TR" : "EN";
-  document.querySelectorAll("a.card").forEach((a) => (a.href = a.getAttribute("href").split("?")[0] + "?lang=" + lang));
+  lab();
   document.title = "Enetherion · " + I18N[lang].title;
   for (const [id, u] of [["#disc", "kesifler/"], ["#nK", "kesifler/"], ["#comm", "topluluk/"], ["#nT", "topluluk/"], ["#ctaT", "topluluk/"], ["#vids", "videolar/"], ["#nV", "videolar/"]]) document.querySelector(id).href = u + "?lang=" + lang;
   document.querySelectorAll("[data-ic]").forEach((e) => { if (!e.firstChild && window.icon) e.append(window.icon(e.dataset.ic)); });
 }
+// Laboratuvar: arama (Türkçe harf duyarsız), alan ve düzey süzgeci. Kartların HTML'i araclar/deney-uret.mjs ile üretilir.
+const sade = (s) => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+const LAB = { al: "", kart: null };
+function lab() {
+  const D = window.DENEYLER, A = window.DENEY_ALAN, T = I18N[lang], n = lang === "tr" ? 0 : 1, q = document.querySelector("#q"), dz = document.querySelector("#duzey"), al = document.querySelector("#alan");
+  LAB.kart = LAB.kart || new Map([...document.querySelectorAll("a.card")].map((a) => [a.dataset.id, a])); document.querySelector("#nD").textContent = D.length;
+  for (const d of D) { const a = LAB.kart.get(d.id); if (!a) continue; a.href = d.id + "/?lang=" + lang; a.querySelector("h3").textContent = d.ad[n]; a.querySelector("p").textContent = d.oz[n]; a.querySelector(".tag").textContent = A[d.al][n] + " · " + T["lv" + d.du]; a.querySelector(".yeni")?.replaceChildren(lang === "tr" ? "Yeni" : "New"); }
+  q.placeholder = T.q_p; q.setAttribute("aria-label", T.q_p); const e = dz.value || "0"; dz.replaceChildren(...[0, 1, 2, 3].map((i) => new Option(T["lv" + i], i))); dz.value = e; dz.setAttribute("aria-label", T.lv_a);
+  al.replaceChildren(...["", ...Object.keys(A)].map((k) => { const b = document.createElement("button"), s = document.createElement("span"); b.type = "button"; b.className = k === LAB.al ? "on" : ""; b.setAttribute("aria-pressed", k === LAB.al); s.textContent = k ? D.filter((d) => d.al === k).length : D.length; b.append(k ? A[k][n] : T.al0, s); b.onclick = () => { LAB.al = k; lab(); }; return b; }));
+  suz();
+}
+function suz() {
+  const w = sade(document.querySelector("#q").value).split(/\s+/).filter(Boolean), lv = +document.querySelector("#duzey").value || 0; let n = 0;
+  for (const d of window.DENEYLER) { const a = LAB.kart.get(d.id); if (!a) continue; d.m = d.m || sade([...d.ad, ...d.oz, ...window.DENEY_ALAN[d.al], d.an || "", d.id].join(" ")); const v = (!LAB.al || d.al === LAB.al) && (!lv || d.du === lv) && w.every((x) => d.m.includes(x)); a.hidden = !v; n += v; }
+  const y = document.querySelector("#yok"); y.hidden = n > 0; y.textContent = I18N[lang].none;
+}
+document.querySelector("#q").oninput = suz; document.querySelector("#duzey").onchange = suz;
 fetch("veri/arsiv/dizin.json?v=" + Math.floor(Date.now() / 3600000)).then((r) => r.json()).then((d) => { document.querySelector("#stN").textContent = d.toplam.toLocaleString(lang); }).catch(() => {});
 // Keşifler şeridi: en yeni 3 haber başlığı (metin her zaman textContent ile)
 fetch("veri/kesifler.json?v=" + Math.floor(Date.now() / 600000)).then((r) => r.json()).then((d) => {

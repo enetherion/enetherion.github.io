@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/newton-besigi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Newton's Cradle · Enetherion</title>
+<meta name="description" content="Release some balls and the same number swings out. Why? Kaç bilye bırakırsan karşıdan o kadar bilye kalkar. Neden?">
+<meta property="og:title" content="Newton's Cradle · Newton Beşiği">
+<meta property="og:description" content="Release some balls and the same number swings out. Why?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/newton-besigi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let th, om, tut = -1, son, sesB, sonSes = 0; const Lm = 0.3, gg = 9.81;
+function tik(g) { if (!sesB || sesB.state !== "running") return; const n = sesB.currentTime, o = sesB.createOscillator(), k = sesB.createGain(); o.frequency.value = 3400 + Math.random() * 200; o.type = "triangle"; k.gain.setValueAtTime(Math.min(0.12, g * 0.1), n); k.gain.exponentialRampToValueAtTime(1e-4, n + 0.06); o.connect(k).connect(sesB.destination); o.start(n); o.stop(n + 0.07); }
+Deney({
+  id: "newton-besigi", h: 1 / 2000,
+  ayar: { kal: { ad: ["Kaldırılan bilye", "Balls lifted"], min: 1, max: 4, adim: 1, d: 1, bastan: true }, iki: { ad: ["İki yandan birden", "From both sides"], d: false, bastan: true }, e: { ad: ["Sekme oranı", "Bounciness"], min: 0.8, max: 1, adim: 0.005, d: 0.995, on: 3 }, ses: { ad: ["Tık sesi", "Click sound"], d: false } },
+  hazir: [[["Bir bilye", "One ball"], {}], [["İki bilye", "Two balls"], { kal: 2 }], [["Üç bilye", "Three balls"], { kal: 3 }], [["İki yandan", "Both sides"], { iki: true }], [["Kurşun gibi", "Like lead"], { e: 0.85 }]],
+  ipucu: ["Bilyeyi tutup kaldır, bırak", "Grab a ball, lift, let go"],
+  olcum: [[["Toplam enerji", "Total energy"], (S) => { let e = 0; for (let i = 0; i < 5; i++) e += 0.5 * (Lm * om[i]) ** 2 + gg * Lm * (1 - Math.cos(th[i])); return S.f(e * 50, 1) + " mJ"; }], [["Hareketli bilye", "Balls moving"], () => om.filter((w, i) => Math.abs(w) > 0.35 || Math.abs(th[i]) > 0.05).length]],
+  bilgi: [["Kaç bilye bırakırsan karşıdan o kadar bilye kalkar. Neden bir bilye iki kat hızla çıkmaz? Çünkü o zaman momentum tutar ama enerji iki katına çıkardı. İkisini birden koruyan tek yol, aynı sayıda bilyenin aynı hızla çıkmasıdır.", "Release any number of balls and the same number swings out. Why not one ball at double speed? Momentum would match but energy would double. Only the same number at the same speed conserves both."], ["Vuruş, bilyeden bilyeye sırayla aktarılır: her çarpışmada eşit kütleli iki bilye hızlarını değiş tokuş eder. Ortadakiler neredeyse hiç kıpırdamaz.", "The blow is passed from ball to ball: each collision between equal masses swaps their velocities, so the middle ones barely move."], ["Gerçek bilyeler her vuruşta biraz enerji kaybeder. Sekme oranını düşür: bir süre sonra beşi birlikte sallanmaya başlar.", "Real balls lose a little energy each time. Lower the bounciness and soon all five swing together."]],
+  kur(S) { th = [0, 0, 0, 0, 0]; om = [0, 0, 0, 0, 0]; for (let i = 0; i < S.v.kal; i++) th[i] = -0.62; if (S.v.iki) { for (let i = 0; i < 5; i++) th[i] = 0; const n = Math.min(2, S.v.kal); for (let i = 0; i < n; i++) { th[i] = -0.62; th[4 - i] = 0.62; } } },
+  bas(S, p) { if (!sesB) { try { sesB = new AudioContext(); } catch {} } sesB && sesB.resume(); let en = 1e9; for (let i = 0; i < 5; i++) { const q = son.b(i), d = Math.hypot(q[0] - p.x, q[1] - p.y); if (d < en) { en = d; tut = i; } } if (en > son.r * 2) tut = -1; },
+  surukle(S, p) { if (tut < 0) return; const a = Math.max(-1.1, Math.min(1.1, Math.atan2(p.x - son.ax(tut), p.y - son.ay))); th[tut] = a; om[tut] = 0; if (a < 0) for (let i = 0; i < tut; i++) { th[i] = Math.min(th[i], a); om[i] = 0; } else for (let i = tut + 1; i < 5; i++) { th[i] = Math.max(th[i], a); om[i] = 0; } }, birak() { tut = -1; },
+  adim(S, h) {
+    for (let i = 0; i < 5; i++) { const sabit = tut >= 0 && (th[tut] < 0 ? i <= tut : i >= tut); if (sabit) { om[i] = 0; continue; } om[i] -= (gg / Lm) * Math.sin(th[i]) * h; om[i] *= 1 - 0.012 * h; th[i] += om[i] * h; }
+    for (let n = 0; n < 10; n++) { let d = false; for (let j = 0; j < 4; j++) { const i = n & 1 ? 3 - j : j; if (th[i] >= th[i + 1] - 1e-9 && om[i] > om[i + 1] + 1e-7) { const a = om[i], b = om[i + 1], e = Math.abs(a - b) < 0.02 ? 0 : S.v.e; om[i] = (a + b - e * (a - b)) / 2; om[i + 1] = (a + b + e * (a - b)) / 2; if (S.v.ses && a - b > 0.25 && S.zaman - sonSes > 0.03) { sonSes = S.zaman; tik((a - b) / 5); } d = true; } } if (!d) break; }
+    for (let i = 0; i < 4; i++) if (th[i] > th[i + 1]) { const m = (th[i] + th[i + 1]) / 2; th[i] = m; th[i + 1] = m; }
+  },
+  ciz(S, c) {
+    const r = Math.min(S.W * 0.056, S.H * 0.07), iL = Math.min(S.H * 0.56, (S.W / 2 - r * 5.6) / 0.6), ay = Math.max(64, S.H * 0.42 - iL * 0.5), ax = (i) => S.W / 2 + (i - 2) * 2 * r; son = { r, ax, ay, b: (i) => [ax(i) + iL * Math.sin(th[i]), ay + iL * Math.cos(th[i])] };
+    const bg = c.createRadialGradient(S.W / 2, S.H * 0.4, 0, S.W / 2, S.H * 0.5, S.W * 0.7); bg.addColorStop(0, "#17191d"); bg.addColorStop(1, "#07080a"); c.fillStyle = bg; c.fillRect(0, 0, S.W, S.H);
+    const zy = ay + iL + r + 26, gw = r * 8.6; // ahşap taban ve yansıma
+    const tg = c.createLinearGradient(0, zy, 0, zy + 24); tg.addColorStop(0, "#6b4527"); tg.addColorStop(1, "#24140a"); c.fillStyle = "rgba(0,0,0,.5)"; c.beginPath(); c.ellipse(S.W / 2, zy + 28, gw * 1.05, 10, 0, 0, 7); c.fill(); c.fillStyle = tg; c.beginPath(); c.roundRect(S.W / 2 - gw, zy, gw * 2, 24, 5); c.fill(); c.fillStyle = "rgba(255,220,170,.25)"; c.fillRect(S.W / 2 - gw + 4, zy, gw * 2 - 8, 1.4);
+    Cizim.rod(c, S.W / 2 - gw * 0.86, ay - 6, S.W / 2 - gw * 0.86, zy, 6, "#b8bcc4"); Cizim.rod(c, S.W / 2 + gw * 0.86, ay - 6, S.W / 2 + gw * 0.86, zy, 6, "#b8bcc4"); Cizim.rod(c, S.W / 2 - gw * 0.88, ay - 6, S.W / 2 + gw * 0.88, ay - 6, 7, "#c9cdd3");
+    for (let i = 0; i < 5; i++) { const [x, y] = son.b(i); c.strokeStyle = "rgba(215,220,228,.55)"; c.lineWidth = 1; c.beginPath(); c.moveTo(ax(i) - r * 0.5, ay - 4); c.lineTo(x, y - r); c.lineTo(ax(i) + r * 0.5, ay - 4); c.stroke(); }
+    for (let i = 0; i < 5; i++) { const [x, y] = son.b(i); const yk = Math.max(0, zy - y - r); c.fillStyle = `rgba(0,0,0,${0.4 * Math.exp(-yk / 60)})`; c.beginPath(); c.ellipse(x, zy + 3, r * 0.8, 3, 0, 0, 7); c.fill(); Cizim.sphere(c, x, y, r, "#c4c9d1", { metal: true }); }
+  },
+  sina(S) { const cik = (n) => { S.ayarla({ kal: n, iki: false, e: 1 }); let mx = [0, 0, 0, 0, 0]; const T = 2 * Math.PI * Math.sqrt(Lm / gg) * (1 + 0.62 ** 2 / 16); S.ilerle(T / 2); return th.map((x) => x > 0.55 ? 1 : 0).join(""); }; const a = cik(1), b = cik(2), d = cik(3); return [["1 bilye → sağdan 1", +(a === "00001"), 1, 0], ["2 bilye → sağdan 2", +(b === "00011"), 1, 0], ["3 bilye → sağdan 3", +(d === "00111"), 1, 0]]; },
+});
+</script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

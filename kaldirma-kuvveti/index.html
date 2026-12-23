@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/kaldirma-kuvveti.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buoyancy · Enetherion</title>
+<meta name="description" content="Drop wood, ice, iron and gold into water, oil and mercury. Tahta, buz, demir ve altını suya, yağa ve cıvaya bırak.">
+<meta property="og:title" content="Buoyancy · Kaldırma Kuvveti">
+<meta property="og:description" content="Drop wood, ice, iron and gold into water, oil and mercury.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/kaldirma-kuvveti.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const SIV = { su: [1000, ["Su", "Water"], "70,140,190"], tuzlu: [1240, ["Ölü Deniz", "Dead Sea"], "80,160,170"], yag: [920, ["Zeytinyağı", "Olive oil"], "196,170,60"], civa: [13534, ["Cıva", "Mercury"], "176,182,192"] }, MAL = { mantar: [240, ["Mantar", "Cork"], "ahsap"], tahta: [650, ["Tahta", "Wood"], "ahsap"], buz: [917, ["Buz", "Ice"], "buz"], demir: [7870, ["Demir", "Iron"], "demir"], altin: [19300, ["Altın", "Gold"], "altin"] };
+const gg = 9.81, Aw = 0.12, H0 = 0.34, TH = 0.52; let y, v, son, tut = false, dal = [], hedef = 0; const ken = (S) => S.v.ken / 100, hac = (S) => ken(S) ** 3, kut = (S) => MAL[S.v.mal][0] * hac(S) * (1 - S.v.bos / 100);
+function su(S) { const a = ken(S); let s = H0; for (let i = 0; i < 12; i++) { const bat = Math.max(0, Math.min(1, (s - (y - a / 2)) / a)); s = H0 + bat * a ** 3 / Aw; } return { s, bat: Math.max(0, Math.min(1, (s - (y - a / 2)) / a)) }; }
+Deney({
+  id: "kaldirma-kuvveti", h: 1 / 1000,
+  ayar: { mal: { ad: ["Blok neyden?", "Block material"], d: "tahta", sec: { mantar: MAL.mantar[1], tahta: MAL.tahta[1], buz: MAL.buz[1], demir: MAL.demir[1], altin: MAL.altin[1] } }, siv: { ad: ["Kaptaki sıvı", "Liquid"], d: "su", sec: { su: SIV.su[1], tuzlu: SIV.tuzlu[1], yag: SIV.yag[1], civa: SIV.civa[1] } }, ken: { ad: ["Bloğun kenarı", "Block side"], min: 6, max: 16, adim: 0.5, d: 12, birim: "cm" }, bos: { ad: ["İçini boşalt", "Hollow it out"], min: 0, max: 95, adim: 1, d: 0, bicim: (x) => "%" + x } },
+  hazir: [[["Tahta", "Wood"], {}], [["Buz dağı", "Iceberg"], { mal: "buz", siv: "su" }], [["Demir batar", "Iron sinks"], { mal: "demir" }], [["Demir gemi", "Iron ship"], { mal: "demir", bos: 92 }], [["Cıvada demir", "Iron on mercury"], { mal: "demir", siv: "civa" }], [["Cıvada altın", "Gold in mercury"], { mal: "altin", siv: "civa" }]],
+  ipucu: ["Bloğu tut, kaldır, bırak", "Grab the block, lift it, drop it"],
+  olcum: [[["Ağırlık", "Weight"], (S) => S.f(kut(S) * gg, 1) + " N"], [["Kaldırma kuvveti", "Buoyant force"], (S) => S.f(SIV[S.v.siv][0] * hac(S) * su(S).bat * gg, 1) + " N"], [["Bloğun yoğunluğu", "Block density"], (S) => S.f(MAL[S.v.mal][0] * (1 - S.v.bos / 100), 0) + " kg/m³"], [["Sıvının yoğunluğu", "Liquid density"], (S) => S.f(SIV[S.v.siv][0], 0) + " kg/m³"], [["Batan kısım", "Part under water"], (S) => "%" + S.f(100 * su(S).bat, 0)], [["Yükselen sıvı", "Liquid rise"], (S) => S.f((su(S).s - H0) * 1000, 1) + " mm"]],
+  bilgi: [["Sıvı, içine giren cismi yukarı iter. Bu itme, cismin yerinden ettiği sıvının ağırlığına tam eşittir (Arşimet). Blok, yerinden ettiği sıvı kendi ağırlığına ulaşana kadar batar.", "A liquid pushes up on anything dipped in it. The push equals the weight of the liquid pushed aside (Archimedes). A block sinks until that weight matches its own."], ["Yüzüp yüzmeyeceğini yalnızca yoğunluk belirler: blok sıvıdan hafifse yüzer, ağırsa batar. Buzun yoğunluğu suyunkine çok yakındır; bu yüzden buz dağının onda dokuzu su altındadır.", "Density alone decides: lighter than the liquid floats, heavier sinks. Ice is almost as dense as water, so nine tenths of an iceberg hides below."], ["Demir batar, ama içi boş demir blok (gemi) yüzer; çünkü içindeki hava ortalama yoğunluğu düşürür. Cıva ise öyle yoğundur ki demir üstünde yüzer, altın yine batar.", "Iron sinks, but a hollow iron block (a ship) floats because the air inside lowers the average density. Mercury is so dense that iron floats on it, though gold still sinks."]],
+  kur(S) { y = TH + 0.02; v = 0; dal = []; tut = false; }, degisti(S, k) { if (k === "mal" || k === "siv") { y = TH + 0.02; v = 0; } },
+  bas(S, p) { const a = ken(S) * son.k; tut = Math.abs(p.x - son.x) < a / 2 + 16 && Math.abs(p.y - son.Y(y)) < a / 2 + 16; this.dy = tut ? p.y - son.Y(y) : 0; hedef = y; }, surukle(S, p) { if (tut) hedef = Math.max(ken(S) / 2, Math.min(TH + 0.08, (son.zy - (p.y - this.dy)) / son.k)); }, birak() { tut = false; },
+  adim(S, h) {
+    const a = ken(S), w = su(S), m = kut(S), ro = SIV[S.v.siv][0], onc = w.bat; if (tut) { const vv = Math.max(-1.2, Math.min(1.2, (hedef - y) * 25)); v += (vv - v) * Math.min(1, h * 60); } else { const F = -m * gg + ro * a ** 3 * w.bat * gg - 0.5 * ro * 1.05 * a * a * Math.abs(v) * v * Math.min(1, w.bat * 2) - ro * a * a * 0.35 * w.bat * v; v += F / (m + 0.5 * ro * a ** 3 * w.bat) * h; }
+    y += v * h; if (y < a / 2) { y = a / 2; if (v < 0) v = -0.15 * v; if (Math.abs(v) < 0.02) v = 0; } if ((onc < 0.02 && w.bat >= 0) && v < -0.4 && w.s > y - a / 2 && (!dal.length || S.zaman - dal[dal.length - 1].t > 0.4)) dal.push({ t: S.zaman, g: Math.min(0.02, -v * 0.012) }); if (dal.length > 3) dal.shift();
+  },
+  ciz(S, c) {
+    const a = ken(S), ww = 0.62, k = Math.min((S.W - (S.tel ? 40 : 160)) / ww, (S.H - 110) / (TH + 0.13)), zy = S.H - 50, x = S.W / 2, xl = x - ww * k / 2, xr = x + ww * k / 2, Y = (m) => zy - m * k; son = { k, zy, x, Y }; const w = su(S), [ro, , rn] = SIV[S.v.siv], civ = S.v.siv === "civa";
+    S.zemin(zy + 8, 0, S.W, { r1: "#1d1f23" }); const yz = (px) => { let d = 0; for (const q of dal) { const t = S.zaman - q.t, r = Math.abs(px - x) / k; d += q.g * Math.exp(-t * 1.6) * Math.cos(38 * (r - t * 0.9)) * Math.exp(-r * 2) * Math.min(1, t * 8); } return Y(w.s + d); };
+    const yol = () => { c.beginPath(); c.moveTo(xl, zy); for (let q = 0; q <= 80; q++) { const px = xl + (xr - xl) * q / 80; c.lineTo(px, yz(px)); } c.lineTo(xr, zy); c.closePath(); };
+    const blok = () => { S.blok(x, Y(y), a * k, a * k, 0, MAL[S.v.mal][2]); if (S.v.bos > 0) { const i = Math.cbrt(S.v.bos / 100) * a * k; c.fillStyle = "rgba(8,10,12,.82)"; c.beginPath(); c.roundRect(x - i / 2, Y(y) - i / 2, i, i, 3); c.fill(); } };
+    c.fillStyle = `rgb(${rn.split(",").map((q) => Math.round(q * (civ ? 0.5 : 0.16))).join()})`; yol(); c.fill(); blok(); const g = c.createLinearGradient(0, Y(w.s), 0, zy); if (civ) { g.addColorStop(0, "rgba(226,230,236,.97)"); g.addColorStop(0.08, "rgba(120,126,136,.97)"); g.addColorStop(1, "rgba(58,62,70,.98)"); } else { g.addColorStop(0, `rgba(${rn},.34)`); g.addColorStop(1, `rgba(${rn},.58)`); } c.fillStyle = g; yol(); c.fill();
+    if (civ) { c.save(); c.globalAlpha = 0.25; blok(); c.restore(); } c.strokeStyle = civ ? "#f4f6f8" : `rgba(${rn.split(",").map((q) => Math.min(255, +q + 70)).join()},.95)`; c.lineWidth = 2; c.beginPath(); for (let q = 0; q <= 80; q++) { const px = xl + (xr - xl) * q / 80; q ? c.lineTo(px, yz(px)) : c.moveTo(px, yz(px)); } c.stroke();
+    // cam kap ve cetvel
+    c.strokeStyle = "rgba(215,230,240,.6)"; c.lineWidth = 4; c.lineJoin = "round"; c.beginPath(); c.moveTo(xl - 3, Y(TH)); c.lineTo(xl - 3, zy + 5); c.lineTo(xr + 3, zy + 5); c.lineTo(xr + 3, Y(TH)); c.stroke(); c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(xl + 8, Y(TH) + 6, 5, (TH - 0.03) * k); c.setLineDash([4, 5]); c.strokeStyle = "rgba(233,180,90,.7)"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(xl, Y(H0)); c.lineTo(xl + 46, Y(H0)); c.stroke(); c.setLineDash([]); S.yaz(S.t(["ilk seviye", "start level"]), xl + 10, Y(H0) + 13, { boy: 10.5, renk: "#e9b45a", kutu: 2 });
+    const W = kut(S) * gg, B = ro * hac(S) * w.bat * gg, o = Math.min(110, S.H * 0.17) / Math.max(W, B, 1); S.ok(x - 14, Y(y), x - 14, Y(y) + W * o, { renk: "#f1f0ec", kal: 4 }); S.yaz(S.t(["ağırlık ", "weight "]) + S.f(W, 0) + " N", x - 26, Y(y) + W * o - 4, { hiza: "sag", boy: 12, renk: "#f1f0ec", kutu: 2 }); if (B > 0.05) { S.ok(x + 14, Y(y), x + 14, Y(y) - B * o, { renk: "#e9b45a", kal: 4 }); S.yaz(S.t(["kaldırma ", "buoyancy "]) + S.f(B, 0) + " N", x + 26, Y(y) - B * o + 4, { boy: 12, renk: "#e9b45a", kutu: 2 }); }
+  },
+  sina(S) { const o = []; for (const [m, s] of [["tahta", "su"], ["buz", "su"], ["demir", "civa"]]) { S.ayarla({ mal: m, siv: s, ken: 12, bos: 0 }); S.ilerle(25); o.push([m + "/" + s + " batan oran", su(S).bat, MAL[m][0] / SIV[s][0], 0.004]); } S.ayarla({ mal: "altin", siv: "civa" }); S.ilerle(6); o.push(["altın cıvada dibe iner", y, 0.06, 0.01]); return o; },
+});
+</script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

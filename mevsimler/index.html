@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/mevsimler.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seasons · Enetherion</title>
+<meta name="description" content="Change the Earth's tilt and watch your city's day grow and shrink. Dünya'nın eğikliğini değiştir; şehrinin gününün nasıl uzayıp kısaldığını gör.">
+<meta property="og:title" content="Seasons · Mevsimler">
+<meta property="og:description" content="Change the Earth's tilt and watch your city's day grow and shrink.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/mevsimler.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/dunya.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const DR = Math.PI / 180, SE = { istanbul: [41.0, ["İstanbul", "Istanbul"]], ekvator: [0, ["Ekvator (Quito)", "Equator (Quito)"]], oslo: [59.9, ["Oslo", "Oslo"]], sidney: [-33.9, ["Sidney", "Sydney"]], kutup: [78.2, ["Svalbard", "Svalbard"]] }; let G, H, rot = 0, son, tut = "", az = 0;
+const dek = (S, g) => Math.asin(Math.sin(S.v.eg * DR) * Math.sin((g - 80) / 365.25 * 2 * Math.PI)) / DR; // Güneş'in dik geldiği enlem
+const gunduz = (en, d) => { const x = -Math.tan(en * DR) * Math.tan(d * DR); return x >= 1 ? 0 : x <= -1 ? 24 : 2 * Math.acos(x) / DR / 15; }; const enl = (S) => SE[S.v.seh][0], yuks = (S) => Math.max(0, 90 - Math.abs(enl(S) - dek(S, S.v.gun)));
+const enerji = (en, d) => { const h = gunduz(en, d) * 7.5 * DR, a = en * DR, b = d * DR; return 1361 / Math.PI * (h * Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.sin(h)); };
+const TAR = { tr: ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] }, AYG = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365]; const tarih = (S, g) => { g = Math.max(0, Math.min(364, Math.floor(g))); let m = 0; while (AYG[m + 1] <= g) m++; return (g - AYG[m] + 1) + " " + TAR[S.dil()][m]; };
+const KOD = `uniform sampler2D tH; uniform int uVar; uniform mat3 uX; uniform vec3 uG; uniform vec3 uE1,uE2,uE3; uniform float uEn;
+void main(){ vec2 s=(P-uBoy*.5)/(uBoy.x*.5)*1.06; float d2=dot(s,s), px=uPx/(uBoy.x*.5)*1.06; vec3 v=vec3(s.x,-s.y,sqrt(max(0.,1.-d2))); float g=dot(v,uG);
+ if(d2>1.){ float h=exp(-(sqrt(d2)-1.)*42.); vec3 n=vec3(s.x,-s.y,0.)/sqrt(d2); float a=h*.55*smoothstep(-.35,.5,dot(n,uG))*smoothstep(1.06,1.,sqrt(d2)); renk=vec4(vec3(.42,.66,1.)*a,a); return; }
+ vec3 p=vec3(dot(v,uE1),dot(v,uE2),dot(v,uE3)); float lat=asin(clamp(p.z,-1.,1.)), lon=atan(p.y,p.x), la=lat/0.0174533;
+ float e=uVar==1?(textureLod(tH,vec2(lon/6.2831853+.5,.5-lat/3.14159265),0.).r*255.-128.)/12.+(fbm(p*38.,3)-.5)*.9:fbm(p*2.2,6)*4.-2.; float ka=smoothstep(-.08,.08,e), nem=fbm(p*5.+7.,5);
+ vec3 dz=mix(vec3(.018,.075,.17),vec3(.05,.22,.33),smoothstep(-2.2,0.,e)); float ku=smoothstep(12.,22.,abs(la))*smoothstep(38.,26.,abs(la))*smoothstep(.38,.62,nem+.12); vec3 kr=mix(vec3(.10,.20,.07),vec3(.17,.25,.10),nem); kr=mix(kr,vec3(.52,.40,.24),ku); kr=mix(kr,vec3(.25,.25,.17),smoothstep(50.,66.,abs(la)));
+ vec3 r=mix(dz,kr,ka); float bz=max(smoothstep(74.,79.,la+nem*6.),smoothstep(-63.,-68.,la+nem*5.)); r=mix(r,vec3(.86,.9,.94),bz); float bu=smoothstep(.52,.74,fbm(p*3.4+vec3(4.,1.,8.),6)); r=mix(r,vec3(.93),bu*.8);
+ float ay=smoothstep(-.10,.16,g); vec3 t=r*(max(g,0.)*1.75+.10)*ay+r*vec3(.018,.024,.04); float sp=pow(max(dot(reflect(-uG,v),vec3(0.,0.,1.)),0.),50.)*(1.-ka)*(1.-bu); t+=sp*.4*ay; float f=pow(1.-v.z,3.); t+=vec3(.3,.55,1.)*f*.6*smoothstep(-.2,.5,g);
+ float yk=1./max(.08,sqrt(max(0.,1.-p.z*p.z)))*0.+1.; float cz=smoothstep(px*2.4,px*.8,abs(lat-uEn)*yk); t=mix(t,vec3(1.,.74,.33),cz*(.55+.45*ay)); float ek=smoothstep(px*1.4,px*.4,abs(lat)); t=mix(t,vec3(1.),ek*.22); float te=smoothstep(px*1.6,px*.5,abs(g)); t=mix(t,vec3(1.),te*.18);
+ float al=smoothstep(1.,1.-px*2.,sqrt(d2)); renk=vec4(pow(t,vec3(.82))*al,al); }`;
+Deney({
+  id: "mevsimler", h: 1 / 60, zemin: "#050608",
+  ayar: { gun: { ad: ["Yılın günü", "Day of the year"], min: 0, max: 364, adim: 1, d: 171, bicim: (x, S) => tarih(S, x) }, seh: { ad: ["Şehir", "City"], d: "istanbul", sec: Object.fromEntries(Object.entries(SE).map(([k, v]) => [k, v[1]])) }, eg: { ad: ["Dünya'nın eğikliği", "Tilt of the Earth"], min: 0, max: 90, adim: 0.1, d: 23.4, birim: "°", on: 1 }, yil: { ad: ["Yılı oynat", "Play the year"], d: false } },
+  hazir: [[["21 Haziran", "21 June"], {}], [["21 Aralık", "21 December"], { gun: 354 }], [["Ekinoks", "Equinox"], { gun: 79 }], [["Gece yarısı güneşi", "Midnight Sun"], { seh: "kutup" }], [["Eğiklik olmasaydı", "With no tilt"], { eg: 0 }], [["Uranüs gibi yatık", "Tipped like Uranus"], { eg: 82 }]],
+  ipucu: ["Küçük Dünya'yı yörüngesinde sürükle", "Drag the small Earth around its orbit"],
+  olcum: [[["Gündüz süresi", "Length of day"], (S) => { const h = gunduz(enl(S), dek(S, S.v.gun)), m = Math.round(h * 60); return Math.floor(m / 60) + S.t([" sa ", " h "]) + (m % 60) + S.t([" dk", " min"]); }], [["Öğlen Güneş'in yüksekliği", "Noon Sun height"], (S) => S.f(yuks(S), 1) + "°"], [["Güneş'in dik geldiği enlem", "Sun overhead at"], (S) => S.f(dek(S, S.v.gun), 1) + "°"], [["Gelen enerji (atmosfer üstü)", "Energy (top of atmosphere)"], (S) => S.f(enerji(enl(S), dek(S, S.v.gun)), 0) + " W/m²"]],
+  bilgi: [["Yazın hava Dünya Güneş'e yaklaştığı için ısınmaz. Dünya Güneş'e en çok ocak başında yaklaşır! Asıl neden eksenin 23,4 derece eğik olmasıdır.", "Summer is not warm because we are closer to the Sun: Earth is closest in early January! The real reason is the 23.4-degree tilt of its axis."], ["Eksen hep aynı yöne bakar. Haziranda kuzey yarı Güneş'e doğru eğiktir: Güneş yüksekten vurur, gündüz uzar. Aralıkta tersi olur. Güney yarımkürede mevsimler bu yüzden zıttır.", "The axis always points the same way. In June the north leans towards the Sun, so the Sun climbs high and days are long. In December it is the reverse, and the south always has the opposite season."], ["Eğikliği sıfıra getir: her yerde her gün 12 saat gündüz olur ve mevsimler kaybolur. Gündüz süresinde havanın ışığı bükmesi (birkaç dakika) hesaba katılmadı.", "Set the tilt to zero and every place has 12-hour days all year: no seasons. The few extra minutes from the air bending light are left out."]],
+  kur() { G = G || Cizim.golge(KOD); if (!H && window.DUNYA) { const im = new Image(); im.onload = () => (H = { resim: im }); im.src = window.DUNYA; } }, degisti(S, k) { if (k === "gun") S.v.yil = false; },
+  bas(S, p) { tut = Math.hypot(p.x - son.x, (p.y - son.y) / 0.42) < son.R * 1.6 ? "yor" : ""; if (tut) this.surukle(S, p); }, surukle(S, p) { if (tut !== "yor") return; const a = Math.atan2(-(p.y - son.y) / 0.42, p.x - son.x); S.v.gun = Math.floor((((a / (2 * Math.PI) + 171 / 365.25 + 0.5) % 1) + 1) % 1 * 365) % 365; S.v.yil = false; }, birak() { tut = ""; },
+  adim(S, h) { rot += h * 0.35; if (S.v.yil) { this.g = ((this.g ?? S.v.gun) + h * 24) % 365; S.v.gun = Math.floor(this.g); } else this.g = S.v.gun; },
+  ciz(S, c) {
+    if (!S.gok || S.gok.w !== S.W || S.gok.h !== S.H) S.gok = Cizim.stars(S.W, S.H, { seed: 12, nebula: false }); c.drawImage(S.gok, 0, 0, S.W, S.H); const b = S.bol(0.3), h = b.sahne.h, dik = S.W < 640;
+    // Bakış: Güneş hep solda (−x), eksen yıl boyunca bakışa göre döner. d: yaz dönümünden bu yana açı
+    const u = (S.v.gun - 171.3) / 365.25 * 2 * Math.PI, ep = S.v.eg * DR, eks = [-Math.sin(ep) * Math.cos(u), Math.cos(ep), Math.sin(ep) * Math.sin(u)], gun = [-0.9998, 0, 0.02]; let e1 = [eks[1], -eks[0], 0], n = Math.hypot(...e1); if (n < 1e-6) { e1 = [1, 0, 0]; n = 1; } e1 = e1.map((q) => q / n); const e2 = [eks[1] * e1[2] - eks[2] * e1[1], eks[2] * e1[0] - eks[0] * e1[2], eks[0] * e1[1] - eks[1] * e1[0]], cr = Math.cos(rot), sr = Math.sin(rot), E1 = e1.map((q, i) => q * cr + e2[i] * sr), E2 = e2.map((q, i) => q * cr - e1[i] * sr);
+    const R = Math.min(h * 0.36, S.W * (dik ? 0.27 : 0.2)), x = S.W * (dik ? 0.34 : 0.33), y = 40 + (h - 40) * 0.5; c.save(); c.globalCompositeOperation = "lighter"; Cizim.glow(c, -R * 0.5, y, R * 2.1, "#ffd98a", 0.7); c.restore(); if (!dik) for (let i = -2; i <= 2; i++) S.ok(10, y + i * R * 0.42, x - R - 26, y + i * R * 0.42, { renk: "rgba(255,214,130,.5)", kal: 1.8 }); S.yaz(S.t(["Güneş ışığı", "Sunlight"]), 12, y - R * 1.12, { boy: 11.5, renk: "#f0d9a0" });
+    const cub = (s) => { c.strokeStyle = "#dfe3e8"; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x + s * eks[0] * R * 0.98, y - s * eks[1] * R * 0.98); c.lineTo(x + s * eks[0] * R * 1.22, y - s * eks[1] * R * 1.22); c.stroke(); }; if (eks[2] < 0) cub(1); else cub(-1); const w = R * 2 * 1.06; if (!G.ciz(c, x - w / 2, y - w / 2, w, w, { uG: gun, uE1: E1, uE2: E2, uE3: eks, uEn: enl(S) * DR, uVar: H ? 1 : 0 }, H ? { tH: H } : {}, Math.min(2, devicePixelRatio || 1))) Cizim.drawPlanet(c, x, y, R, "earth", { light: gun }); if (eks[2] < 0) cub(-1); else cub(1);
+    S.yaz(S.t(SE[S.v.seh][1]), x, y + R * 1.22 + 14, { hiza: "orta", renk: "#e9b45a", boy: 12.5 });
+    // yörünge
+    const ox = S.W * (dik ? 0.8 : 0.76), oy = y, oR = Math.min(h * 0.42, S.W * (dik ? 0.16 : 0.18)); son = { x: ox, y: oy, R: oR }; const yer = (g) => { const a = ((g - 171) / 365.25 + 0.5) * 2 * Math.PI; return [ox + oR * Math.cos(a), oy - oR * 0.42 * Math.sin(a), Math.sin(a)]; }; c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 1; c.beginPath(); c.ellipse(ox, oy, oR, oR * 0.42, 0, 0, 7); c.stroke(); const kr = Math.max(5, oR * 0.1), kucuk = (g, on) => { const [px, py] = yer(g), r = on ? kr * 1.25 : kr * 0.62; Cizim.drawPlanet(c, px, py, r, "earth", { light: [Math.round((ox - px) / oR * 20) / 20, Math.round((py - oy) / oR * 20) / 20, 0.25], tek: on ? "kucuk" : "" }); c.strokeStyle = on ? "#e9b45a" : "rgba(255,255,255,.4)"; c.lineWidth = 1.4; const a = S.v.eg * DR; c.beginPath(); c.moveTo(px - Math.sin(a) * -r * 1.7, py + Math.cos(a) * r * 1.7 * -1); c.lineTo(px + Math.sin(a) * -r * 1.7, py + Math.cos(a) * r * 1.7); c.stroke(); };
+    c.save(); c.globalCompositeOperation = "lighter"; Cizim.glow(c, ox, oy, oR * 0.55, "#ffcf7a", 0.6); c.restore(); Cizim.sun(c, ox, oy, oR * 0.13, "#ffb84a"); for (const [g, ad] of [[79, ["Mart", "March"]], [171, ["Haziran", "June"]], [265, ["Eylül", "Sept."]], [354, ["Aralık", "Dec."]]]) { kucuk(g, 0); const [px, py, s] = yer(g); if (!dik) S.yaz(S.t(ad), px, py + (s > 0.5 ? -28 : 30), { hiza: "orta", boy: 11, renk: "#a9acb2" }); } kucuk(S.v.gun, 1);
+    const p1 = [], p2 = []; for (let g = 0; g <= 365; g += 3) { p1.push([g, gunduz(enl(S), dek(S, g))]); } S.grafik(b.grafik, { x: [0, 365], y: [0, 24], yAdim: 6, xAdim: 30.42, xBicim: (q) => { const m = Math.round(q / 30.42); return m < 12 && (!dik || m % 2 === 0) ? TAR[S.dil()][m] : ""; }, ad: S.t(["Gündüz süresi (saat)", "Hours of daylight"]), cizgi: [{ p: [[0, 12], [365, 12]], renk: "rgba(255,255,255,.2)", kal: 1, kesik: [4, 4] }, { p: p1, dolgu: "rgba(233,180,90,.08)" }], nokta: [{ x: S.v.gun, y: gunduz(enl(S), dek(S, S.v.gun)), ad: tarih(S, S.v.gun) }] });
+  },
+  sina(S) { S.ayarla({ eg: 23.44, seh: "istanbul" }); const d = dek(S, 171.3); return [["21 Haziran deklinasyon", d, 23.44, 1e-3], ["İstanbul en uzun gün (sa)", gunduz(41, d), 2 * Math.acos(-Math.tan(41 * DR) * Math.tan(23.44 * DR)) / DR / 15, 1e-3], ["ekvatorda her gün 12 sa", gunduz(0, d), 12, 1e-9], ["Svalbard'da 24 sa", gunduz(78.2, d), 24, 0], ["ekinoksta ekvator enerjisi = S/π", enerji(0, 0), 1361 / Math.PI, 1e-9]]; },
+});
+</script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

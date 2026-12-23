@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/yay.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spring and Resonance · Enetherion</title>
+<meta name="description" content="Pull the mass, tune the damping and find the frequency that makes it resonate. Kütleyi çek bırak, sönümü ayarla, doğru frekansı bulup rezonansı yakala.">
+<meta property="og:title" content="Spring and Resonance · Yay ve Rezonans">
+<meta property="og:description" content="Pull the mass, tune the damping and find the frequency that makes it resonate.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/yay.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let x, v, iz, rez = null, tut = false, son; const w0 = (S) => Math.sqrt(S.v.k / S.v.m), gen = (S, w) => S.v.f / S.v.m / Math.hypot(w0(S) ** 2 - w * w, (S.v.b / S.v.m) * w);
+const iv = (S, x, v, t) => (-S.v.k * x - S.v.b * v + (S.v.sur ? S.v.f * Math.cos(2 * Math.PI * S.v.fr * t) : 0)) / S.v.m;
+Deney({
+  id: "yay", h: 1 / 600,
+  ayar: { m: { ad: ["Kütle", "Mass"], min: 0.2, max: 4, adim: 0.1, d: 1, birim: "kg" }, k: { ad: ["Yay sertliği", "Spring stiffness"], min: 5, max: 100, adim: 1, d: 25, birim: "N/m" }, b: { ad: ["Sönüm", "Damping"], min: 0, max: 12, adim: 0.05, d: 0, birim: "kg/s" }, sur: { ad: ["Dışarıdan salla", "Drive it"], d: false }, fr: { ad: ["Sallama frekansı", "Driving frequency"], min: 0.1, max: 3, adim: 0.01, d: 0.8, birim: "Hz", goster: (v) => v.sur }, f: { ad: ["Sallama kuvveti", "Driving force"], min: 0.2, max: 4, adim: 0.1, d: 1, birim: "N", goster: (v) => v.sur } },
+  hazir: [[["Serbest salınım", "Free swing"], {}], [["Yavaşça sönen", "Fading away"], { b: 0.5 }], [["Kritik sönüm", "Critical damping"], { b: 10 }], [["Rezonans", "Resonance"], { sur: true, b: 0.4, fr: 0.8, f: 0.8 }], [["Rezonanstan uzak", "Off resonance"], { sur: true, b: 0.4, fr: 1.6, f: 0.8 }]],
+  ipucu: ["Kütleyi çek ve bırak", "Pull the mass and let go"],
+  olcum: [[["Doğal periyot", "Natural period"], (S) => S.f(2 * Math.PI / w0(S), 2) + " s"], [["Doğal frekans", "Natural frequency"], (S) => S.f(w0(S) / 2 / Math.PI, 2) + " Hz"], [["Uzama", "Displacement"], (S) => S.f(x * 100, 1) + " cm"], [["Hız", "Speed"], (S) => S.f(v, 2) + " m/s"], [["Enerji", "Energy"], (S) => S.f(0.5 * S.v.m * v * v + 0.5 * S.v.k * x * x, 3) + " J"]],
+  bilgi: [["Yay ne kadar çekilirse o kadar güçlü geri çeker (Hooke yasası). Bu yüzden periyot, ne kadar çektiğine bağlı değildir; yalnızca kütleye ve yayın sertliğine bağlıdır. Farklı miktarlarda çekip dene.", "The further you stretch a spring, the harder it pulls back (Hooke's law). So the period does not depend on how far you pull, only on mass and stiffness. Try it."], ["Sönüm enerjiyi yavaşça alır. Kritik değerde kütle hiç salınmadan en hızlı biçimde durur; kapı kapatıcılar ve araba amortisörleri böyle ayarlanır.", "Damping drains energy. At the critical value the mass stops as fast as possible without swinging: door closers and car shock absorbers are tuned this way."], ["Dışarıdan doğal frekansla sallarsan her itiş bir öncekine eklenir ve salınım büyür: rezonans. Alttaki eğri, her frekansta varılacak son genliği gösterir.", "Drive it at its natural frequency and every push adds to the last: resonance. The curve shows the final amplitude at each driving frequency."]],
+  kur(S) { x = S.v.sur ? 0 : 0.12; v = 0; iz = []; }, degisti(S, k) { if (k === "sur") { iz = []; S.zaman = 0; } },
+  bas(S, p) { tut = Math.abs(p.y - son.y) < 70 && Math.abs(p.x - son.x) < 90; if (tut) this.surukle(S, p); }, surukle(S, p) { if (tut) { x = Math.max(-0.2, Math.min(0.24, (p.y - son.d) / son.k)); v = 0; } }, birak() { tut = false; },
+  adim(S, h) { if (!tut) { const t = S.zaman, a1 = iv(S, x, v, t), v2 = v + a1 * h / 2, a2 = iv(S, x + v * h / 2, v2, t + h / 2), v3 = v + a2 * h / 2, a3 = iv(S, x + v2 * h / 2, v3, t + h / 2), v4 = v + a3 * h, a4 = iv(S, x + v3 * h, v4, t + h); x += h / 6 * (v + 2 * v2 + 2 * v3 + v4); v += h / 6 * (a1 + 2 * a2 + 2 * a3 + a4); } if (!iz.length || S.zaman - iz[iz.length - 1][0] > 0.012) { iz.push([S.zaman, x]); if (iz.length > 900) iz.shift(); } },
+  ciz(S, c) {
+    const b = S.bol(0.44), h = b.sahne.h, cx = S.v.sur && !S.tel ? S.W * 0.5 : S.W / 2, ty = 58, d = ty + (h - ty) * 0.56, k = (h - ty) * 1.25, y = d + x * k, bo = 34 + 22 * Math.cbrt(S.v.m); son = { x: cx, y, d, k };
+    const ke = S.v.sur ? Math.cos(2 * Math.PI * S.v.fr * S.zaman) * 5 * Math.min(2, S.v.f) : 0; S.blok(cx, ty - 10 + ke, 150, 14, 0, "metal");
+    // yay: arkadan öne iki katman
+    const y1 = ty + ke, y2 = y - bo / 2, N = 11, R = 17, kal = 1.6 + S.v.k / 40; for (const on of [0, 1]) { c.strokeStyle = on ? "#d5d9df" : "#5d636c"; c.lineWidth = kal; c.lineCap = "round"; for (let i = 0; i < N; i++) { const a = y1 + 10 + (y2 - y1 - 20) * i / N, e = y1 + 10 + (y2 - y1 - 20) * (i + 1) / N; c.beginPath(); if (on) { c.moveTo(cx - R, a); c.bezierCurveTo(cx - R, (a + e) / 2 + 3, cx + R, (a + e) / 2 - 3 + (e - a) * 0.3, cx + R, (a + e) / 2 + (e - a) * 0.12); } else { c.moveTo(cx + R, (a + e) / 2 + (e - a) * 0.12); c.bezierCurveTo(cx + R, e - 3, cx - R, e - 6, cx - R, e); } c.stroke(); } } c.strokeStyle = "#aab0b8"; c.beginPath(); c.moveTo(cx, y1); c.lineTo(cx - R, y1 + 10); c.moveTo(cx - R, y2 - 10); c.lineTo(cx, y2); c.stroke(); c.lineCap = "butt";
+    S.blok(cx, y, bo, bo, 0, "metal"); S.yaz(S.f(S.v.m, 1) + " kg", cx, y, { hiza: "orta", renk: "#14161a", kal: 700, boy: 12 }); c.setLineDash([4, 5]); c.strokeStyle = "rgba(255,255,255,.25)"; c.beginPath(); c.moveTo(cx - 110, d); c.lineTo(cx + 110, d); c.stroke(); c.setLineDash([]); if (Math.abs(x) > 0.004) { const F = -S.v.k * x; S.ok(cx + bo / 2 + 18, y, cx + bo / 2 + 18, y + F * 14, { renk: "#e9b45a", ad: S.f(Math.abs(F), 1) + " N" }); }
+    const g = b.grafik, iki = S.v.sur, g1 = { ...g, w: iki ? (g.w - 60) * 0.55 : g.w }, t1 = Math.max(8, S.zaman), mx = Math.max(0.13, ...iz.map((i) => Math.abs(i[1]))) * 1.15; S.grafik(g1, { x: [t1 - 8, t1], y: [-mx * 100, mx * 100], ad: S.t(["Uzama (cm)", "Displacement (cm)"]), xAd: "s", cizgi: [{ p: iz.map((i) => [i[0], i[1] * 100]) }] });
+    if (iki) { const p = []; let en = 0; for (let f = 0.05; f <= 3; f += 0.015) { const G = gen(S, 2 * Math.PI * f) * 100; en = Math.max(en, G); p.push([f, G]); } en = Math.min(en, 60); S.grafik({ ...g, x: g1.x + g1.w + 52, w: g.w - g1.w - 52 }, { x: [0, 3], y: [0, en * 1.15], ad: S.t(["Son genlik (cm)", "Final amplitude (cm)"]), xAd: "Hz", cizgi: [{ p, renk: "#9fd0df", dolgu: "rgba(159,208,223,.08)" }], nokta: [{ x: S.v.fr, y: gen(S, 2 * Math.PI * S.v.fr) * 100 }] }); }
+  },
+  sina(S) { S.ayarla({ m: 2, k: 50, b: 0, sur: false }); let on = x, t0 = 0, n = 0, ilk = 0; for (let i = 0; i < 6000; i++) { on = x; S.zaman += 1 / 600; this.adim(S, 1 / 600); if (on > 0 && x <= 0) { const tt = S.zaman - (x / (x - on)) / 600; if (!n) ilk = tt; n++; t0 = tt; } } const o = [["periyot 2π√(m/k)", (t0 - ilk) / (n - 1), 2 * Math.PI / 5, 1e-4], ["enerji korunumu", (0.5 * 2 * v * v + 0.5 * 50 * x * x) / (0.5 * 50 * 0.0144), 1, 1e-4]]; S.ayarla({ m: 1, k: 25, b: 0.8, sur: true, fr: 0.7, f: 1 }); S.ilerle(40); let mx = 0; for (let i = 0; i < 1200; i++) { S.zaman += 1 / 600; this.adim(S, 1 / 600); mx = Math.max(mx, Math.abs(x)); } o.push(["zorlanmış genlik", mx, gen(S, 2 * Math.PI * 0.7), 2e-3]); return o; },
+});
+</script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

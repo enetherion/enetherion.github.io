@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/orbitaller.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hydrogen Orbitals · Enetherion</title>
+<meta name="description" content="Rotate the electron cloud in 3D and slice it open. Elektron bulutunu üç boyutta döndür, içini kesip bak.">
+<meta property="og:title" content="Hydrogen Orbitals · Hidrojen Orbitalleri">
+<meta property="og:description" content="Rotate the electron cloud in 3D and slice it open.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/orbitaller.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const KOD = `uniform mat3 uX; uniform vec3 u1,u2,u3; uniform float uM,uKes,uGuc; uniform int uL,uA; uniform sampler2D uRad;
+float rad(float r){ float x=r*511.; int i=int(x); if(i>=511) return 0.; return mix(texelFetch(uRad,ivec2(i,0),0).r,texelFetch(uRad,ivec2(i+1,0),0).r,x-float(i)); }
+float aci(vec3 q){ float x=q.x,y=q.y,z=q.z; int a=uA;
+ if(uL==0) return 1.; if(uL==1) return 1.7320508*(a==0?z:a>0?x:y);
+ if(uL==2){ if(a==0) return 1.1180340*(3.*z*z-1.); if(a==1) return 3.8729833*x*z; if(a==-1) return 3.8729833*y*z; if(a==2) return 1.9364917*(x*x-y*y); return 3.8729833*x*y; }
+ if(a==0) return 1.3228757*z*(5.*z*z-3.); if(a==1) return 1.6201852*x*(5.*z*z-1.); if(a==-1) return 1.6201852*y*(5.*z*z-1.); if(a==2) return 5.1234754*z*(x*x-y*y); if(a==-2) return 10.2469508*x*y*z; if(a==3) return 2.0916501*x*(x*x-3.*y*y); return 2.0916501*y*(3.*x*x-y*y); }
+void main(){ vec2 s=(P-uBoy*.5)/(min(uBoy.x,uBoy.y)*.5); float d2=dot(s,s); if(d2>1.){ renk=vec4(0.); return; }
+ float L=sqrt(1.-d2); const int K=110; float dt=2.*L/float(K), t=L-dt*hash1(vec3(P,1.)); vec3 top=vec3(0.); float gec=1.;
+ for(int i=0;i<K;i++,t-=dt){ vec3 g=vec3(s.x,-s.y,t), p=u1*g.x+u2*g.y+u3*g.z; if(uKes>.5 && p.x>0. && p.y<0.) continue; float r=length(p); if(r<1e-4) continue; float psi=rad(r)*aci(p/r), yog=psi*psi*uGuc; if(yog<1e-4) continue;
+  float a=1.-exp(-yog*dt); vec3 rn=psi>0.?mix(vec3(.93,.52,.16),vec3(1.,.93,.72),clamp(yog*.05,0.,1.)):mix(vec3(.16,.45,.72),vec3(.78,.95,1.),clamp(yog*.05,0.,1.)); top+=gec*a*rn; gec*=1.-a; if(gec<.01) break; }
+ float kn=smoothstep(1.,.72,d2); renk=vec4(top,1.-gec)*kn; }`;
+let G, R, sin = 1, az = 0.7, el = 0.35, tut = null, dok, eski = "", izR = []; const AD = "spdf", fak = (n) => (n < 2 ? 1 : n * fak(n - 1));
+const lag = (k, a, x) => { let l0 = 1, l1 = 1 + a - x; if (!k) return l0; for (let i = 1; i < k; i++) [l0, l1] = [l1, ((2 * i + 1 + a - x) * l1 - (i + a) * l0) / (i + 1)]; return l1; };
+const Rnl = (n, l, r) => { const x = 2 * r / n; return Math.sqrt((2 / n) ** 3 * fak(n - l - 1) / (2 * n * fak(n + l))) * Math.exp(-x / 2) * x ** l * lag(n - l - 1, 2 * l + 1, x); };
+const cev = (S) => ({ n: S.v.n, l: Math.min(S.v.l, S.v.n - 1), m: Math.max(-Math.min(S.v.l, S.v.n - 1), Math.min(Math.min(S.v.l, S.v.n - 1), S.v.m)) });
+function hazirla(S) { const { n, l, m } = cev(S); S.v.l = l; S.v.m = m; const k = `${n},${l}`; if (k === eski) return; eski = k; let t = 0; const dr = 0.01, uz = 4 * n * n + 20; const P = []; let tm = 0; for (let r = dr / 2; r < uz; r += dr) { const q = (Rnl(n, l, r) * r) ** 2; t += q * dr; P.push(t); tm = Math.max(tm, q); } sin = (P.findIndex((x) => x > 0.992) + 1) * dr * 1.12; const d = new Float32Array(512); let mx = 0; for (let i = 0; i < 512; i++) { d[i] = Rnl(n, l, sin * i / 511); } for (let i = 14; i < 512; i++) mx = Math.max(mx, Math.abs(d[i])); for (let i = 0; i < 512; i++) d[i] /= mx; dok = { data: d, w: 512, h: 1 }; izR = []; for (let i = 0; i <= 400; i++) { const r = sin * i / 400; izR.push([r, (Rnl(n, l, r) * r) ** 2]); } }
+Deney({
+  id: "orbitaller", zemin: "#050608",
+  ayar: { n: { ad: ["Kabuk (n)", "Shell (n)"], min: 1, max: 6, adim: 1, d: 3 }, l: { ad: ["Biçim (ℓ)", "Shape (ℓ)"], min: 0, max: 3, adim: 1, d: 2, bicim: (x) => x + " · " + AD[x] }, m: { ad: ["Yön (m)", "Direction (m)"], min: -3, max: 3, adim: 1, d: 0 }, kes: { ad: ["İçini kes", "Cut it open"], d: false }, don: { ad: ["Yavaşça döndür", "Slow rotation"], d: true } },
+  hazir: [[["3d", "3d"], {}], [["1s", "1s"], { n: 1, l: 0 }], [["2p", "2p"], { n: 2, l: 1 }], [["3s kesit", "3s, cut open"], { n: 3, l: 0, kes: true }], [["4p", "4p"], { n: 4, l: 1, m: 1 }], [["4f", "4f"], { n: 4, l: 3, m: 2 }], [["5d", "5d"], { n: 5, l: 2, m: 1, kes: true }]],
+  ipucu: ["Bulutu sürükleyerek döndür", "Drag to rotate the cloud"],
+  olcum: [[["Orbital", "Orbital"], (S) => S.v.n + AD[S.v.l]], [["Enerji", "Energy"], (S) => S.f(-13.6057 / S.v.n ** 2, 2) + " eV"], [["Çekirdeğe ort. uzaklık", "Mean distance"], (S) => S.f(0.5 * (3 * S.v.n ** 2 - S.v.l * (S.v.l + 1)) * 52.9, 0) + " pm"], [["Boş yüzey (düğüm)", "Nodes"], (S) => S.v.n - 1 + ""]],
+  bilgi: [["Elektron, çekirdeğin çevresinde bir gezegen gibi dönmez. Bu bulut, elektronu nerede bulma olasılığının yüksek olduğunu gösterir: parlak yer, olası yer.", "An electron does not orbit the nucleus like a planet. The cloud shows where you are likely to find it: brighter means more likely."], ["Üç sayı bulutu belirler: n büyüklüğünü ve enerjisini, ℓ biçimini, m ise yönünü. İki renk, dalganın artı ve eksi olduğu bölgelerdir. Aralarında elektronun hiç bulunmadığı yüzeyler vardır.", "Three numbers set the cloud: n its size and energy, ℓ its shape, m its direction. The two colours mark where the wave is positive or negative; between them lie surfaces where the electron is never found."], ["Şekiller elle çizilmedi; Schrödinger denkleminin hidrojen için kesin çözümü ekran kartında hesaplanıyor. Bulutlar, büyüklükleri farklı olsa da ekrana sığacak kadar yakınlaştırılır.", "Nothing is hand drawn: the exact solution of Schrödinger's equation for hydrogen is computed on your graphics chip. Every cloud is scaled to fit the screen."]],
+  kur(S) { G = G || Cizim.golge(KOD); hazirla(S); }, degisti(S) { hazirla(S); },
+  bas(S, p) { tut = p; }, surukle(S, p) { az -= (p.x - tut.x) * 0.008; el = Math.max(-1.5, Math.min(1.5, el + (p.y - tut.y) * 0.008)); tut = p; }, birak() { tut = null; },
+  ciz(S, c, dt) {
+    hazirla(S); if (S.v.don && !tut) az += dt * 0.25; const b = S.bol(0.26), h = b.sahne.h - 30, d = Math.min(S.W, h) - 8, x = (S.W - d) / 2, y = 34 + (h - d) / 2, ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+    if (!S.gok || S.gok.w !== S.W || S.gok.h !== S.H) S.gok = null; const bg = c.createRadialGradient(S.W / 2, y + d / 2, 0, S.W / 2, y + d / 2, d * 0.75); bg.addColorStop(0, "#12141a"); bg.addColorStop(1, "#050608"); c.fillStyle = bg; c.fillRect(0, 0, S.W, S.H);
+    // p = u1·gx + u2·gy + u3·gz : ekran → atom eksenleri (z yukarı)
+    const u1 = [-sa, ca, 0], u3 = [ce * ca, ce * sa, se], u2 = [-se * ca, -se * sa, ce]; const guc = [26, 26, 30, 34][S.v.l] * (S.v.l === 0 && S.v.n > 1 ? 6 : 1) * (S.v.n > 3 ? 1.5 : 1);
+    const ek = (v, ad, on) => { const px = u1[0] * v[0] + u1[1] * v[1] + u1[2] * v[2], py = u2[0] * v[0] + u2[1] * v[1] + u2[2] * v[2], R = d * 0.47; c.strokeStyle = "rgba(255,255,255,.17)"; c.lineWidth = 1; c.beginPath(); c.moveTo(x + d / 2 - px * R, y + d / 2 + py * R); c.lineTo(x + d / 2 + px * R, y + d / 2 - py * R); c.stroke(); S.yaz(ad, x + d / 2 + px * R * 1.03, y + d / 2 - py * R * 1.03, { hiza: "orta", boy: 11, renk: "#8d9096" }); }; ek([1, 0, 0], "x"); ek([0, 1, 0], "y"); ek([0, 0, 1], "z");
+    if (!G.ciz(c, x, y, d, d, { u1, u2, u3, uL: S.v.l, uA: S.v.m, uKes: S.v.kes ? 1 : 0, uGuc: guc }, { uRad: dok }, Math.min(devicePixelRatio || 1, S.tel ? 1.6 : 1.5))) S.yaz(S.t(["Bu cihaz üç boyutlu çizimi desteklemiyor", "This device cannot draw the 3D cloud"]), S.W / 2, y + d / 2, { hiza: "orta", kutu: 1 });
+    const uz = d * 0.2, br = S.adimSec(uz / d * 2 * sin * 52.9, 1), px = br / 52.9 / sin * d / 2; c.fillStyle = "#c4c6ca"; c.fillRect(16, b.sahne.h - 6, px, 2); S.yaz(S.f(br, 0) + " pm", 16, b.sahne.h - 17, { boy: 11 });
+    const m = Math.max(...izR.map((q) => q[1])); S.grafik(b.grafik, { x: [0, sin * 52.9], y: [0, m * 1.15], yYazi: false, ad: S.t(["Elektronu bulma olasılığı", "Chance of finding the electron"]), xAd: S.t(["çekirdeğe uzaklık (pm)", "distance from nucleus (pm)"]), cizgi: [{ p: izR.map((q) => [q[0] * 52.9, q[1]]), dolgu: "rgba(233,180,90,.10)" }] });
+  },
+  sina() { const o = []; for (const [n, l] of [[1, 0], [3, 2], [4, 1], [6, 3]]) { let t = 0, r1 = 0; for (let r = 0.0025; r < 200; r += 0.005) { const q = (Rnl(n, l, r) * r) ** 2 * 0.005; t += q; r1 += q * r; } o.push([n + AD[l] + " olasılık toplamı", t, 1, 1e-4], [n + AD[l] + " ortalama uzaklık (a₀)", r1, 0.5 * (3 * n * n - l * (l + 1)), 1e-4]); } return o; },
+});
+</script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>
