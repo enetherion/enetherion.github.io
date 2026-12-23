@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T15:10:01Z",
+"guncellendi": "2026-12-23T16:05:58Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -71,6 +71,115 @@
 },
 "ogeler": [
 {
+"id": "medxpress:https://medicalxpress.com/news/2026-12-plasma-biomarkers-mri-cognitive-decline.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Plasma biomarkers and MRI could help predict cognitive decline in Parkinson's disease",
+"link": "https://medicalxpress.com/news/2026-12-plasma-biomarkers-mri-cognitive-decline.html",
+"tarih": "2026-12-23T16:00:15Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-pancreatic-cancer-easier-drugs-block.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Pancreatic cancer could be easier to treat with drugs that block cellular recycling",
+"link": "https://medicalxpress.com/news/2026-12-pancreatic-cancer-easier-drugs-block.html",
+"tarih": "2026-12-23T16:00:10Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-oral-cancer-immune-neighborhood-precancers.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Oral cancer's immune 'neighborhood' may help find and treat precancers",
+"link": "https://medicalxpress.com/news/2026-12-oral-cancer-immune-neighborhood-precancers.html",
+"tarih": "2026-12-23T16:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-rapid-synaptic-plasticity-adult-brain.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "A rapid form of synaptic plasticity may explain how the adult brain can learn new information quickly",
+"link": "https://medicalxpress.com/news/2026-12-rapid-synaptic-plasticity-adult-brain.html",
+"tarih": "2026-12-23T16:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "nasa:https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "Christmas in Low Earth Orbit",
+"link": "https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/",
+"tarih": "2026-12-23T15:53:02Z",
+"kredi": "NASA",
+"ozet": "NASA astronaut Anil Menon posted this image to X on Dec. 17, 2026, with the caption ” It’s beginning to look a lot like Christmas in low Earth orbit….” International Space Station crews have marked Thanksgiving, Christmas, Hanukkah, the new year, birthdays, and national holidays as they circle the planet every 90…",
+"sim": "roket",
+"alan": "uzay"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-diet-social-heart-health.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Beyond diet and exercise: Why social connections matter for heart health",
+"link": "https://medicalxpress.com/news/2026-12-diet-social-heart-health.html",
+"tarih": "2026-12-23T15:40:10Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-young-people-social-media.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Young people and social media: Why they use it matters, not just for how long",
+"link": "https://medicalxpress.com/news/2026-12-young-people-social-media.html",
+"tarih": "2026-12-23T15:20:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-oceans-left-earth-mantle.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Tracing how vanished oceans left their mark in Earth's mantle",
+"link": "https://phys.org/news/2026-12-oceans-left-earth-mantle.html",
+"tarih": "2026-12-23T15:20:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "quanta:https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/",
+"kaynak": "quanta",
+"kaynak_ad": "Quanta Magazine",
+"tur": "haber",
+"baslik": "The Year Mathematics Changed Forever",
+"link": "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/",
+"tarih": "2026-12-23T15:18:59Z",
+"kredi": "Quanta Magazine",
+"sim": null,
+"alan": "teknoloji"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-ways-climate-affect-teeth-gums.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -111,7 +220,7 @@
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
 "tur": "haber",
-"baslik": "Festive mistletoe wins record for largest genome ever assembled",
+"baslik": "Let it grow, let it grow, let it grow: Mistletoe genome claims Guinness World Records title",
 "link": "https://phys.org/news/2026-12-festive-mistletoe-largest-genome.html",
 "tarih": "2026-12-23T14:45:30Z",
 "kredi": "Phys.org",
@@ -2423,6 +2532,19 @@
 "alan": "biyoloji"
 },
 {
+"id": "elife:https://elifesciences.org/articles/111167",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Probing the role of sequential sampling and integration in decisions about protracted, noiseless stimuli",
+"link": "https://elifesciences.org/articles/111167",
+"tarih": "2026-12-23T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "Perceptual decision behaviour is known to be well-captured by models based on sequential sampling and temporal integration, but doubts have been raised about the generality and identifiability of these operations. Here, we used neurally constrained modelling to probe their role and temporal extent in the uncertain…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-estrogen-cream-social-media.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -2870,18 +2992,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-liquid-biopsy-cancer-months-imaging.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Liquid biopsy predicts cancer progression months before imaging tests",
-"link": "https://medicalxpress.com/news/2026-12-liquid-biopsy-cancer-months-imaging.html",
-"tarih": "2026-12-22T20:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-simple-neural-ants-zigzag-monkeys.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -2904,18 +3014,6 @@
 "kredi": "Phys.org",
 "sim": "roket",
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-treatment-unsuitable-donor-livers-substance.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Targeted treatment of 'unsuitable' donor livers: Active substance improves organ function prior to transplantation",
-"link": "https://medicalxpress.com/news/2026-12-treatment-unsuitable-donor-livers-substance.html",
-"tarih": "2026-12-22T19:40:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
@@ -2966,18 +3064,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-human-genome-diagnostics.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A new human reference genome for diagnostics and research",
-"link": "https://medicalxpress.com/news/2026-12-human-genome-diagnostics.html",
-"tarih": "2026-12-22T19:20:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-disease-horses-seasons-scientists.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -2990,18 +3076,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-childhood-abuse-arthritis-canadian-adults.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Childhood abuse associated with arthritis in Canadian adults decades later",
-"link": "https://medicalxpress.com/news/2026-12-childhood-abuse-arthritis-canadian-adults.html",
-"tarih": "2026-12-22T19:00:05Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-magnetic-turtle-hatchlings-shifts.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -3012,18 +3086,6 @@
 "kredi": "Phys.org",
 "sim": "manyetizma",
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-immune-cells-volume-bacteria.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "How immune cells turn the volume down on harmful bacteria",
-"link": "https://medicalxpress.com/news/2026-12-immune-cells-volume-bacteria.html",
-"tarih": "2026-12-22T19:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.37751",
@@ -3468,18 +3530,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-bile-duct-cancer-clues-mutations.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Where bile duct cancer starts offers clues to which mutations drive its growth",
-"link": "https://medicalxpress.com/news/2026-12-bile-duct-cancer-clues-mutations.html",
-"tarih": "2026-12-22T18:40:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-global-sustainable-private-capital-climate.html",
@@ -12339,18 +12389,6 @@
 "alan": "beyin"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-high-yield-feedstock-crops-domestic.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Turning high-yield feedstock crops into domestic oil factories",
-"link": "https://phys.org/news/2026-12-high-yield-feedstock-crops-domestic.html",
-"tarih": "2026-12-21T12:00:05Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "arxiv:2612.34612",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -13347,19 +13385,6 @@
 "tarih": "2026-12-21T00:00:00Z",
 "kredi": "eLife (CC BY 4.0)",
 "ozet": "Adaptive learning requires interpreting prediction errors in light of environmental dynamics. However, environments may differ not only in when changes occur, but also in how they occur: some nonstationary processes drift gradually, whereas others change abruptly. This raises the question of whether humans can adapt…",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "elife:https://elifesciences.org/articles/107162",
-"kaynak": "elife",
-"kaynak_ad": "eLife",
-"tur": "makale",
-"baslik": "Neural representations supporting reuse of abstract structural knowledge in humans",
-"link": "https://elifesciences.org/articles/107162",
-"tarih": "2026-12-21T00:00:00Z",
-"kredi": "eLife (CC BY 4.0)",
-"ozet": "A human ability to adapt to the dynamics of novel environments relies on abstracting and generalizing from past experiences. Previous research has focused on generalization from isolated sequential processes, but how humans adapt to the complex dynamics governing much of everyday experience remains unclear. Here…",
 "sim": null,
 "alan": "biyoloji"
 },
