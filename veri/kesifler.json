@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T13:23:24Z",
+"guncellendi": "2026-12-23T15:10:01Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,174 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ways-climate-affect-teeth-gums.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "5 ways climate change could affect your teeth and gums",
+"link": "https://medicalxpress.com/news/2026-12-ways-climate-affect-teeth-gums.html",
+"tarih": "2026-12-23T15:00:11Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-artificial-hedges-bees-pollinate.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Artificial hedges can help bees pollinate flowers",
+"link": "https://phys.org/news/2026-12-artificial-hedges-bees-pollinate.html",
+"tarih": "2026-12-23T15:00:08Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-tides-dec-pacific-coast.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Near-record tides predicted for Dec. 23–26 on the U.S. Pacific Coast",
+"link": "https://phys.org/news/2026-12-tides-dec-pacific-coast.html",
+"tarih": "2026-12-23T15:00:06Z",
+"kredi": "Phys.org",
+"sim": "roket",
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-festive-mistletoe-largest-genome.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Festive mistletoe wins record for largest genome ever assembled",
+"link": "https://phys.org/news/2026-12-festive-mistletoe-largest-genome.html",
+"tarih": "2026-12-23T14:45:30Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-decoding-neuroscience-chronic-atopic-dermatitis.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Decoding the neuroscience of chronic itch in atopic dermatitis",
+"link": "https://medicalxpress.com/news/2026-12-decoding-neuroscience-chronic-atopic-dermatitis.html",
+"tarih": "2026-12-23T14:40:05Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-smart-combinations-farming-resilient-climate.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Smart plant combinations could make farming more resilient to climate change",
+"link": "https://phys.org/news/2026-12-smart-combinations-farming-resilient-climate.html",
+"tarih": "2026-12-23T14:40:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-male-birds-spy-neighbors.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Cheated male birds spy on their neighbors more often",
+"link": "https://phys.org/news/2026-12-male-birds-spy-neighbors.html",
+"tarih": "2026-12-23T14:20:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-doesnt-lonely.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Living alone doesn't mean being lonely",
+"link": "https://medicalxpress.com/news/2026-12-doesnt-lonely.html",
+"tarih": "2026-12-23T14:20:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-higher-physical-linked-deep-postmenopausal.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Higher physical activity linked to more deep sleep in postmenopausal women",
+"link": "https://medicalxpress.com/news/2026-12-higher-physical-linked-deep-postmenopausal.html",
+"tarih": "2026-12-23T14:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-reveals-estrogen-blood-vessel-growth.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Study reveals how estrogen supports blood vessel growth in pulmonary hypertension",
+"link": "https://medicalxpress.com/news/2026-12-reveals-estrogen-blood-vessel-growth.html",
+"tarih": "2026-12-23T14:00:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-combine-antibiotic-metals-track-drug.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Researchers combine an antibiotic with two metals that could help track the drug inside cells",
+"link": "https://phys.org/news/2026-12-combine-antibiotic-metals-track-drug.html",
+"tarih": "2026-12-23T14:00:04Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-zealand-neighborhoods-hotter-planners-room.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "New Zealand neighborhoods are getting hotter: Planners must make room for trees and wildlife",
+"link": "https://phys.org/news/2026-12-zealand-neighborhoods-hotter-planners-room.html",
+"tarih": "2026-12-23T13:40:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-zealand-neighborhoods-hotter-planners-room.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "New Zealand neighborhoods are getting hotter: Planners must make room for trees and wildlife",
+"link": "https://phys.org/news/2026-12-zealand-neighborhoods-hotter-planners-room.html",
+"tarih": "2026-12-23T13:40:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-childhood-adversity-linked-rheumatoid-arthritis.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Childhood adversity linked to rheumatoid arthritis in later life among 44,000 Canadians",
+"link": "https://medicalxpress.com/news/2026-12-childhood-adversity-linked-rheumatoid-arthritis.html",
+"tarih": "2026-12-23T13:40:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-canada-hidden-drought-winter-great.html",
 "kaynak": "physorg-earth",
@@ -3670,18 +3838,6 @@
 "alan": "kimya"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-blocking-amino-acid-breakdown-pancreatic.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Blocking amino acid breakdown in pancreatic cancer cell nuclei could help slow tumor growth",
-"link": "https://medicalxpress.com/news/2026-12-blocking-amino-acid-breakdown-pancreatic.html",
-"tarih": "2026-12-22T18:20:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.37644",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -3960,18 +4116,6 @@
 "alan": "kimya"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-pomeranian-gene-variant-natural-dog.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Pomeranian gene variant could provide the first natural dog model for an inherited human eye disease",
-"link": "https://medicalxpress.com/news/2026-12-pomeranian-gene-variant-natural-dog.html",
-"tarih": "2026-12-22T18:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.37596",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -4094,30 +4238,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-ways-people-dementia-comfortable-christmas.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Five ways to make people living with dementia comfortable at Christmas",
-"link": "https://medicalxpress.com/news/2026-12-ways-people-dementia-comfortable-christmas.html",
-"tarih": "2026-12-22T17:40:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-grocery-prescription-blood-pressure-early.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Could a grocery prescription help lower blood pressure? A pilot program shows early promise",
-"link": "https://medicalxpress.com/news/2026-12-grocery-prescription-blood-pressure-early.html",
-"tarih": "2026-12-22T17:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.37554",
@@ -4272,30 +4392,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "fizik"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-dishes-cancer-fatigue.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "What doing the dishes can mean to someone with cancer-related fatigue",
-"link": "https://medicalxpress.com/news/2026-12-dishes-cancer-fatigue.html",
-"tarih": "2026-12-22T17:20:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-brains.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "How our brains adapt to numbers",
-"link": "https://medicalxpress.com/news/2026-12-brains.html",
-"tarih": "2026-12-22T17:20:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-noctilucent-clouds-possibly.html",
@@ -8031,18 +8127,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-glass-capillary-mini-lab-biomarkers.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "A glass capillary as a mini lab: Detecting biomarkers without complex specialized equipment",
-"link": "https://phys.org/news/2026-12-glass-capillary-mini-lab-biomarkers.html",
-"tarih": "2026-12-22T00:00:02Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-glass-capillary-mini-lab-biomarkers.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -10467,30 +10551,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-california-mystery-fish-chorus-heard.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "California mystery fish chorus heard farther north during marine heat wave",
-"link": "https://phys.org/news/2026-12-california-mystery-fish-chorus-heard.html",
-"tarih": "2026-12-21T22:40:04Z",
-"kredi": "Phys.org",
-"sim": "dalgalar",
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-shark-immune-genes-tools.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Shark immune genes offer new tools for conservation research",
-"link": "https://phys.org/news/2026-12-shark-immune-genes-tools.html",
-"tarih": "2026-12-21T22:40:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "arxiv:2612.35958",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -10556,18 +10616,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
 "alan": "uzay"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-chicken-limb-cells-cartilage-soft.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Chicken limb cells sort themselves into cartilage and soft tissue",
-"link": "https://phys.org/news/2026-12-chicken-limb-cells-cartilage-soft.html",
-"tarih": "2026-12-21T22:00:10Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-crystals-owe-intricate-patterns-hidden.html",
@@ -12298,18 +12346,6 @@
 "baslik": "Turning high-yield feedstock crops into domestic oil factories",
 "link": "https://phys.org/news/2026-12-high-yield-feedstock-crops-domestic.html",
 "tarih": "2026-12-21T12:00:05Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-dna-track-contamination-leaky-septic.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "DNA could help track water contamination from leaky septic systems",
-"link": "https://phys.org/news/2026-12-dna-track-contamination-leaky-septic.html",
-"tarih": "2026-12-21T12:00:01Z",
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
