@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T04:17:43Z",
+"guncellendi": "2026-12-23T05:12:28Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -21,7 +21,7 @@
 "arxiv-quant": 15,
 "arxiv-gr": 15,
 "arxiv-matter": 0,
-"arxiv-particle": 0,
+"arxiv-particle": 15,
 "arxiv-phys": 15,
 "sd-health": 20,
 "sd-life": 20,
@@ -42,8 +42,8 @@
 "plos-comp": 20,
 "plos-climate": 20,
 "arxiv-ai": 15,
-"arxiv-math": 15,
-"arxiv-bio": 15,
+"arxiv-math": 0,
+"arxiv-bio": 0,
 "arxiv-earth": 12,
 "arxiv-mat": 12,
 "oa-tr": 6,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-room-temperature-surplus-sulfur-polymers.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Room-temperature process converts surplus sulfur into polymers without a catalyst",
+"link": "https://phys.org/news/2026-12-room-temperature-surplus-sulfur-polymers.html",
+"tarih": "2026-12-23T05:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-net-energy-greenhouse-concept-sustainable.html",
 "kaynak": "physorg-earth",
@@ -1499,6 +1511,48 @@
 "alan": "tip"
 },
 {
+"id": "arxiv:2612.37750",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Testing the classicality of spin at particle colliders",
+"link": "https://arxiv.org/abs/2612.37750",
+"yazar": "Ida Asljung, Radoslaw Grabarczyk",
+"tarih": "2026-12-22T18:59:37Z",
+"ozet": "We identify a nontrivial superset of classical local hidden-variable theories (LHVTs) of spin correlations between decaying particles. Using Spekkens' notion of measurement noncontextuality, we argue that requiring an LHVT of well-studied spin-J particles to be classical restricts every response function to be a…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37732",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "On the naturalness of gravitational waves from strong first-order phase transitions",
+"link": "https://arxiv.org/abs/2612.37732",
+"yazar": "Fabio Bernardo, Andrea Ianniccari, Antonio Junior Iovino +1",
+"tarih": "2026-12-22T18:56:59Z",
+"ozet": "Strong and slow first-order phase transitions in the early universe can produce a stochastic gravitational-wave background within reach of the Laser Interferometer Space Antenna (LISA). Applying a modified version of Wilson's naturalness criterion to the Abelian Higgs model, we find that naturalness is progressively…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37727",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Instanton-induced proton decay in flavour deconstruction models",
+"link": "https://arxiv.org/abs/2612.37727",
+"yazar": "Joe Davighi, Marko Pesut",
+"tarih": "2026-12-22T18:55:55Z",
+"ozet": "Flavour deconstruction seeks to explain the hierarchies in fermion masses and mixings by splitting the Standard Model gauge symmetry into different factors acting on the different families. This gauge structure immediately leads to enhanced instanton effects, because only one generation of fermions is needed to soak…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
 "id": "physorg-bio:https://phys.org/news/2026-12-scientists-protein-blood-stem-cells.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -1509,6 +1563,20 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
+},
+{
+"id": "arxiv:2612.37701",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Two-Loop Power Spectrum, One-Loop Bispectrum, and One-Loop Trispectrum of Galaxies in Redshift Space",
+"link": "https://arxiv.org/abs/2612.37701",
+"yazar": "Mikhail M. Ivanov, Oliver H. E. Philcox",
+"tarih": "2026-12-22T18:45:35Z",
+"ozet": "We present a joint computation of the two-loop power spectrum, one-loop bispectrum and one-loop trispectrum of galaxies in redshift space, within effective field theory. We pay particular attention to the consistent treatment of the dark matter sector and the breaking of degeneracies present in lower-order…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik",
+"alan": "fizik"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-ancestor-complex-modern-protist-cellular.html",
@@ -1547,6 +1615,20 @@
 "alan": "yer"
 },
 {
+"id": "arxiv:2612.37673",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Neural-Network Parametrisations of the $e^+e^- \\to$ Hadrons Cross-Sections for Data-Driven Evaluations of the Hadronic Vacuum Polarization",
+"link": "https://arxiv.org/abs/2612.37673",
+"yazar": "Andrés Pinto, Bogdan Malaescu",
+"tarih": "2026-12-22T18:35:56Z",
+"ozet": "Precise knowledge of the e^+e^- to Hadrons cross-sections, and especially the π^+π^- channel that dominates in the low-energy region, is required for data-driven evaluations of the Hadronic-Vacuum-Polarization (HVP) contribution to the muon anomalous magnetic moment. We present a Neural Network parametrisation for…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "manyetizma",
+"alan": "fizik"
+},
+{
 "id": "physorg-bio:https://phys.org/news/2026-12-synthetic-molecule-proteins-gene-friedreich.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -1571,6 +1653,20 @@
 "alan": "kimya"
 },
 {
+"id": "arxiv:2612.37658",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "How fast does an orbiting companion erode a dark matter spike? Depletion timescales and dynamical friction from $N$-body simulations",
+"link": "https://arxiv.org/abs/2612.37658",
+"yazar": "Francesca Scarcella, Bradley J. Kavanagh",
+"tarih": "2026-12-22T18:25:23Z",
+"ozet": "Dark matter (DM) around black holes can imprint promising environmental signatures in gravitational-wave (GW) signals. However, orbiting compact objects inject energy into this DM `spike' and deplete it substantially. In this work, we use Newtonian N-body simulations to measure the characteristic timescale for this…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "karadelik",
+"alan": "fizik"
+},
+{
 "id": "physorg-chem:https://phys.org/news/2026-12-chemists-ball-mill-amide-synthesis.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -1593,6 +1689,20 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "arxiv:2612.37615",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Hadronic ZZ production: a next-to-next-to-leading-order story",
+"link": "https://arxiv.org/abs/2612.37615",
+"yazar": "Luca Buonocore, Paolo Garbarino, Stefan Kallweit +2",
+"tarih": "2026-12-22T18:08:07Z",
+"ozet": "We present precise predictions for on-shell pp to ZZ production at high energies that include the full tower of next-to-next-to-leading-order (NNLO) corrections of QCD, electroweak (EW), and mixed QCD-EW origin. In the TeV regime, both QCD and EW corrections may become very large: EW corrections are strongly enhanced…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-ai-tool-filtering-false-brain.html",
@@ -1655,6 +1765,62 @@
 "alan": "tip"
 },
 {
+"id": "arxiv:2612.37540",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Beyond class labels: Rich generator supervision for collider foundation models",
+"link": "https://arxiv.org/abs/2612.37540",
+"yazar": "Zixun Kou, Qiang Li, Congqiao Li",
+"tarih": "2026-12-22T17:30:16Z",
+"ozet": "Accumulating evidence has established supervised pretraining as a powerful strategy for collider foundation models, yet generator-level information is typically exploited only through discrete class labels. We introduce Sophon++, an extension of the jet foundation model Sophon that combines classification with…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37528",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Black hole seeds from self-interacting dark matter I: Gravothermal evolution, the role of baryons and velocity-dependent cross sections",
+"link": "https://arxiv.org/abs/2612.37528",
+"yazar": "Roberto Caiozzo, Dominic Agius, Daniele Gaggero +1",
+"tarih": "2026-12-22T17:23:45Z",
+"ozet": "We revisit the gravothermal evolution of self-interacting dark matter (SIDM) halos from core formation to core collapse. We present a new numerical code that follows the process deep into the short-mean-free-path (SMFP) regime, and an analytical framework based on self-similar solutions, and show how the interplay…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "karadelik",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37527",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Review on advances in controlled nuclear fusion",
+"link": "https://arxiv.org/abs/2612.37527",
+"yazar": "Gabriel Cancho-Pérez, Gabriel Pérez-Callejo",
+"tarih": "2026-12-22T17:23:31Z",
+"ozet": "Nations and societies require increasingly more energy to sustain their development and welfare, making fusion energy the ultimate solution to this growing demand and offering an environmentally respectful alternative to non-renewable resources. Since the 1950s, interest in achieving controlled nuclear fusion has been…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37520",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "A Goal-Driven Agentic AI Framework for Autonomous Partial Wave Analysis",
+"link": "https://arxiv.org/abs/2612.37520",
+"yazar": "Benhou Xiang, Shuangshi Fang, Beijiang Liu",
+"tarih": "2026-12-22T17:20:34Z",
+"ozet": "Partial wave analysis (PWA) is an essential tool in the study of hadron spectroscopy, enabling determinations of the quantum numbers, masses, widths, and couplings of hadron states by fitting coherent amplitude models to data. With increasing data statistics and model complexity, PWA becomes time-consuming and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-dishes-cancer-fatigue.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -1691,6 +1857,48 @@
 "alan": "yer"
 },
 {
+"id": "arxiv:2612.37505",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Robust estimation of energy eigenvalues from the Hamiltonian",
+"link": "https://arxiv.org/abs/2612.37505",
+"yazar": "Martí Rovira, Assumpta Parreño, Robert J. Perry",
+"tarih": "2026-12-22T17:15:07Z",
+"ozet": "The computation of energy eigenvalues remains a non-trivial task for numerical methods like lattice field theory. One conventional approach to this task requires the estimation of two-point correlation functions using Monte Carlo techniques. These stochastic estimators commonly exhibit excited state contamination at…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37499",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Search for True Muonium and Precision Study of Muon $g\\!-\\!2$ at a Dedicated Electron--Positron Collider",
+"link": "https://arxiv.org/abs/2612.37499",
+"yazar": "Huai-Cong Hu, Heng Ma, Lian-Jie Wu +21",
+"tarih": "2026-12-22T17:12:47Z",
+"ozet": "True muonium and the muon anomalous magnetic moment are among the most promising topics in muon physics. We propose a dedicated e^+e^- collider to study both of them simultaneously at its two interaction points. Including initial-state radiation, beam energy spread, and angular divergence, we find that the visible…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "manyetizma",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37484",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Double box integrals with non-trivial geometries for Drell-Yan, Bhabha and Moller scattering",
+"link": "https://arxiv.org/abs/2612.37484",
+"yazar": "Iris Bree, Dmytro Melnichenko, Stefan Weinzierl",
+"tarih": "2026-12-22T17:01:43Z",
+"ozet": "We calculate the planar and the non-planar double box integrals, where three massive particles of equal mass m are exchanged between two massless particles. These integrals are relevant for Drell-Yan, Bhabha and Moller scattering. The challenges are the non-trivial geometries occurring in these integrals. The top…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
 "id": "physorg-bio:https://phys.org/news/2026-12-parasitic-space-aliens-real-grinches.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -1725,6 +1933,20 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "arxiv:2612.37467",
+"kaynak": "arxiv-particle",
+"kaynak_ad": "arXiv · Particles & Nuclei",
+"tur": "makale",
+"baslik": "Fast Machine Learning for Science: A Roadmap",
+"link": "https://arxiv.org/abs/2612.37467",
+"yazar": "Javier Duarte, Ryan Kastner, Thea Aarrestad +258",
+"tarih": "2026-12-22T16:52:31Z",
+"ozet": "The fast machine learning (ML) community has demonstrated that ML can operate within the real-time constraints of scientific experiments. This roadmap draws on 65 contributions to the 7th Fast Machine Learning for Science Conference and looks ahead 5-10 years. Over this period, the field is expanding beyond particle…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-cataracts-bladders-rashes-medical-conditions.html",
@@ -1968,6 +2190,20 @@
 "alan": "tip"
 },
 {
+"id": "arxiv:2612.37196",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Krylov complexity of confined strings: every band counts",
+"link": "https://arxiv.org/abs/2612.37196",
+"yazar": "Ajit Prasad Mahapatra, Abhishek Chowdhury",
+"tarih": "2026-12-22T14:41:48Z",
+"ozet": "The kinks of a confined string stay bound, yet the Krylov complexity of the string can grow without limit. Krylov complexity, the mean depth a state reaches along the chain of states generated by the Hamiltonian, has been proposed as a diagnostic of confinement. We determine what this complexity measures for strings…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.37180",
 "kaynak": "arxiv-mat",
 "kaynak_ad": "arXiv · Materials",
@@ -1996,6 +2232,20 @@
 "alan": "uzay"
 },
 {
+"id": "arxiv:2612.37163",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Solar Wind Magnetic Spectra Steepen with Interplanetary Discontinuity Abundance across Fluid and Kinetic Scales near Mercury's Orbit",
+"link": "https://arxiv.org/abs/2612.37163",
+"yazar": "Xinmin Li, Chuanfei Dong, Lina Z. Hadid +5",
+"tarih": "2026-12-22T14:27:54Z",
+"ozet": "Interplanetary discontinuities (IDs) are ubiquitous coherent structures in the solar wind that concentrate strong magnetic gradients and are closely associated with intermittency, reconnection, and plasma heating. Although individual IDs can affect magnetic fluctuations, how ID abundance and magnetic jump influence…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "yorunge",
+"alan": "uzay"
+},
+{
 "id": "arxiv:2612.37159",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -2007,6 +2257,20 @@
 "ozet": "We discuss the geometric formulation of a cylindrical fiber Bragg grating in terms of the exterior algebra. First we write Maxwell equations in the premetric form and express the material relations as G=Ystar_g F, where g is the optical metric and Y is the admittance. Then, by taking the affine connection of the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "optik",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37153",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Thermodynamic Precision Limits in Non-Abelian Quantum Transport",
+"link": "https://arxiv.org/abs/2612.37153",
+"yazar": "Hongzhen Chen",
+"tarih": "2026-12-22T14:23:28Z",
+"ozet": "Thermodynamic uncertainty relations reveal a fundamental trade-off between single-current precision and dissipation. Realistic nonequilibrium processes, however, sustain multiple coupled currents, whose simultaneous observation is essential to capture cross-correlations and total dissipation. In non-Abelian quantum…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
 "alan": "fizik"
 },
 {
@@ -2022,6 +2286,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.37148",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Observations of Asymmetric Electron-only Magnetic Reconnection in an Isolated Deformation of the Dawn-flank Magnetopause",
+"link": "https://arxiv.org/abs/2612.37148",
+"yazar": "Xinmin Li, Chuanfei Dong, Hiroshi Hasegawa +6",
+"tarih": "2026-12-22T14:20:30Z",
+"ozet": "Using measurements from the Magnetospheric Multiscale (MMS) spacecraft, we report electron-only reconnection at both boundaries of an isolated dawn-flank magnetopause deformation. The deformation occurs after a broader interval of Kelvin-Helmholtz (KH) wave activity under predominantly southward interplanetary…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "roket",
+"alan": "uzay"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-carbon-earth-ice-ages.html",
@@ -2092,6 +2370,20 @@
 "alan": "fizik"
 },
 {
+"id": "arxiv:2612.37131",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Linear Hamiltonian Theory and a Local Variational Principle for the Nonlinear Stability of Rotating Gaseous Stars",
+"link": "https://arxiv.org/abs/2612.37131",
+"yazar": "Yucong Wang",
+"tarih": "2026-12-22T14:12:13Z",
+"ozet": "We combine linear Hamiltonian theory with constrained energy minimization to establish a local variational principle for rotating stars governed by the Euler-Poisson system. At fixed density, we minimize rotational kinetic energy subject to a prescribed distribution of specific angular momentum. The second variation…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "cift-sarkac",
+"alan": "uzay"
+},
+{
 "id": "arxiv:2612.37130",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -2120,6 +2412,20 @@
 "alan": "uzay"
 },
 {
+"id": "arxiv:2612.37127",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Superconducting GHZ states beyond 100 qubits without post-selection",
+"link": "https://arxiv.org/abs/2612.37127",
+"yazar": "Paul Gauthier",
+"tarih": "2026-12-22T14:11:10Z",
+"ozet": "Greenberger-Horne-Zeilinger states of more than 60 superconducting qubits have been certified only on post-selected shots. We prepare and certify them on the 120-qubit processor ibm_phoenix with every shot kept. With readout mitigation, a 100-qubit state has fidelity 0.643(10), and states of up to 114 qubits exceed…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.37125",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -2146,6 +2452,34 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gaz",
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.37114",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Maximal prepare-and-measure randomness in every finite dimension",
+"link": "https://arxiv.org/abs/2612.37114",
+"yazar": "Carles Roch i Carceller, Rafael Chaves",
+"tarih": "2026-12-22T14:05:48Z",
+"ozet": "How much private randomness can a finite d-dimensional quantum system certify when neither the source nor the measurement device is characterized? If the devices share only classical resources, we certify the ultimate limit of 2log_2 d bits of private randomness per generation round in every finite dimension. An…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37109",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "A novel probe of axion dark energy with fast radio bursts",
+"link": "https://arxiv.org/abs/2612.37109",
+"yazar": "Ke-Jia Lu, Chang Feng, Zi-Gao Dai +1",
+"tarih": "2026-12-22T14:03:09Z",
+"ozet": "Dark energy (DE) remains a mystery in fundamental physics. Recent measurements of baryon acoustic oscillations (BAO) from optical surveys, combined with other cosmological observations, suggest that DE may be evolving in the late universe. A minimal model to realize such dynamics is to introduce a scalar field with an…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik",
+"alan": "uzay"
 },
 {
 "id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015034",
@@ -2232,6 +2566,90 @@
 "alan": "biyoloji"
 },
 {
+"id": "arxiv:2612.37092",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Hamiltonian-blind forecasting of quantum many-body observables with an in-context transformer propagator",
+"link": "https://arxiv.org/abs/2612.37092",
+"yazar": "Alessio Pecilli, Matteo Rosati",
+"tarih": "2026-12-22T13:56:28Z",
+"ozet": "Machine-learning forecasters of quantum many-body dynamics are usually trained and tested on a single Hamiltonian, and in that setting it was found that a linear map from past to future observables is as accurate as a transformer. We study a setting in which this simplicity is lost: the Hamiltonian, its couplings and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37081",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Detection of a Hot X-ray Halo around the Arches Star Cluster",
+"link": "https://arxiv.org/abs/2612.37081",
+"yazar": "Roman Krivonos, Alexey Vikhlinin, Andrei Bykov +4",
+"tarih": "2026-12-22T13:52:14Z",
+"ozet": "It has become possible to study the non-thermal emission from the Arches star cluster at the Galactic center after a significant reduction in the reflected emission from the nearby molecular cloud. Recently, evidence has been obtained for the presence of a hard component in the cluster spectrum that can presumably…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gaz",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.37078",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Order-Dependent LSF Widths and Detector-Interval Sensitivity in iSHELL Near-Infrared Spectra",
+"link": "https://arxiv.org/abs/2612.37078",
+"yazar": "Mohammed El Mufti",
+"tarih": "2026-12-22T13:51:22Z",
+"ozet": "The instrumental line spread function (LSF) is a central component of forward modeling for precision radial-velocity (RV) measurements. In this work, we examine the behavior of fitted LSF-width parameters in high-resolution near-infrared spectra obtained with the iSHELL spectrograph. We use 418 K-band spectra of the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.37077",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Decoded Quantum Interferometry Is the Dual of Encoded Hamiltonian Simulation",
+"link": "https://arxiv.org/abs/2612.37077",
+"yazar": "Zhong-Xia Shang, Daniel Stilck França",
+"tarih": "2026-12-22T13:50:52Z",
+"ozet": "Decoded quantum interferometry (DQI) is a recent breakthrough in quantum algorithms for structured optimization problems with potential superpolynomial speedup over known classical counterparts. Homomorphic polynomial transduction (HPT) generalizes DQI and explains it as a transduction from a source Hamiltonian H_A to…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37065",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Unitary Designs with Optimal Non-Clifford Resources and Depth",
+"link": "https://arxiv.org/abs/2612.37065",
+"yazar": "Guoding Liu",
+"tarih": "2026-12-22T13:45:54Z",
+"ozet": "The wide applications of random quantum circuits motivate efficient constructions of unitary designs. Since non-Clifford gates are costly in fault-tolerant quantum computing, minimizing magic cost is crucial. In this work, we break the widetildeΩ(nk) barrier of random t-doped Clifford circuits by designing a diagonal…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37059",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Characterizing Entanglement Reversibility in Arbitrary Finite Dimensions",
+"link": "https://arxiv.org/abs/2612.37059",
+"yazar": "Dong-Dong Dong, Xue-Ke Song, Liu Ye +1",
+"tarih": "2026-12-22T13:41:11Z",
+"ozet": "We prove that in arbitrary finite dimensions, reversibility forces entanglement cost to equal single-copy entanglement of formation. We classify reversible 2times d and 3times d states and those of rank le 2 or nullity le 9. Single-copy local operations and classical communication (LOCC) followed by concentration…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
 "id": "physorg-earth:https://phys.org/news/2026-12-experimental-high-tide-outlook-months.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -2268,6 +2686,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "kimya"
+},
+{
+"id": "arxiv:2612.37050",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Calibration and Characterization of PANOSETI Telescopes for Ultra-High-Energy Gamma-Ray Detection",
+"link": "https://arxiv.org/abs/2612.37050",
+"yazar": "Yuriy Popovych, Aaron Brown, Stephen Fegan +14",
+"tarih": "2026-12-22T13:37:51Z",
+"ozet": "Detecting ultra-high-energy (UHE) gamma rays requires instrumenting large effective areas, which motivates the deployment of arrays of compact, cost-effective imaging atmospheric Cherenkov telescopes (IACTs). The Panoramic Search for Extraterrestrial Intelligence (PANOSETI) implements this approach using small IACTs…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "ruzgar",
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.37047",
@@ -2326,6 +2758,20 @@
 "alan": "uzay"
 },
 {
+"id": "arxiv:2612.37036",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Braiding universality in the Haagerup center",
+"link": "https://arxiv.org/abs/2612.37036",
+"yazar": "Ulrich Thiel",
+"tarih": "2026-12-22T13:31:41Z",
+"ozet": "Let X be one of the six simple objects of smallest nontrivial dimension in the center of the Haagerup fusion category. We show that, for every n geq 4, the closure of the image of the braid group B_n in the product of the unitary groups of all multiplicity spaces of X^{otimes n} contains the product of their special…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.37034",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -2351,6 +2797,62 @@
 "ozet": "Based on the application requirements of spaceborne filament-based LIDAR, through full-link simulation design, the propagation of intense femtosecond laser beams from an Earth orbit of 400 km to the ground was achieved. By regulating parameters of the laser pulse, filaments were generated at different positions near…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "yorunge",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37021",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Overlapping twins: Mapping the stellar overlap and probing the kinematics of $h$ and $χ$ Persei",
+"link": "https://arxiv.org/abs/2612.37021",
+"yazar": "Yufei Cai, Qingshun Hu, Yu Dai +4",
+"tarih": "2026-12-22T13:22:35Z",
+"ozet": "The iconic binary cluster NGC~869 (h~Persei) and NGC~884 (χ~Persei) is an archetypal system in the Milky Way. Yet traditional membership schemes assign each star exclusively to one cluster, imposing artificial spatial boundaries that prevent the discovery of any shared stellar population and preclude a unified…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.36992",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Solar radio burst observations: first results from Uzbekistan CALLISTO",
+"link": "https://arxiv.org/abs/2612.36992",
+"yazar": "Diyorbek Pulatov, Zavkiddin Mirtoshev, Nandita Srivastava +3",
+"tarih": "2026-12-22T13:06:58Z",
+"ozet": "The Compound Astronomical Low-frequency Low-cost Instrument for Spectroscopy and Transportable Observatory (CALLISTO) spectrometer at Samarkand State University, Uzbekistan, was installed during the Committee on Space Research (COSPAR) Capacity Building Workshop in August 2024 and expands solar radio observations in…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.36988",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Quantum speed limit in thermal time and the price of resolvable records",
+"link": "https://arxiv.org/abs/2612.36988",
+"yazar": "Mariano Cadoni, Andrea P. Sanna, Matteo Tuveri",
+"tarih": "2026-12-22T13:05:59Z",
+"ozet": "For a system in equilibrium at temperature T, one unit of modular flow lasts the thermal time τ_β=hbar/k_BT. We show that in one thermal time a state can move, in Bures angle, by no more than the uncertainty ΔK of the modular Hamiltonian K, i.e., the fluctuation of the entropy operator in nats; the quantum Fisher…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.36987",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Entanglement Entropy Is Not All You Need: Asymptotic Conversion without Communication",
+"link": "https://arxiv.org/abs/2612.36987",
+"yazar": "Jingsong Ao, Aby Philip, Alexander Streltsov",
+"tarih": "2026-12-22T13:05:00Z",
+"ozet": "Entanglement entropy completely characterizes asymptotic pure-state transformations under local operations and classical communication. Without communication, we identify two additional spectral features: the varentropy and the closed additive group generated by differences in Schmidt surprisals. The optimal product…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
 "alan": "fizik"
 },
 {
@@ -2418,6 +2920,20 @@
 "alan": "fizik"
 },
 {
+"id": "arxiv:2612.36955",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Quantifying the Impact of Birefringence on Radio-Based In-Ice Neutrino Detectors",
+"link": "https://arxiv.org/abs/2612.36955",
+"yazar": "Nils Heyer, Christian Glaser",
+"tarih": "2026-12-22T12:53:30Z",
+"ozet": "Polar ice is the detector medium of choice for several current and future radio-based neutrino detectors. To understand and interpret the signals measured by their antennas, the glacial ice through which the radio waves propagate for several kilometers must be modeled with sufficient precision. Due to gravitational…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "dalgalar",
+"alan": "uzay"
+},
+{
 "id": "arxiv:2612.36954",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -2443,6 +2959,34 @@
 "ozet": "Player ratings are widely regarded as indicators of their intrinsic skill in competitive games. However, how strategic opponent selection, whereby players choose their opponents based on their ratings, influences the skill rating relationship remains poorly understood. We investigate the relationship between chess…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.36949",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Measurements of Ultra-high-energy Cosmic-ray Mass Composition Burdened by Systematic Uncertainties Coming from Air-shower Modelling",
+"link": "https://arxiv.org/abs/2612.36949",
+"yazar": "Jakub Vícha",
+"tarih": "2026-12-22T12:47:33Z",
+"ozet": "The interpretation of ultra-high-energy cosmic-ray measurements in terms of primary mass composition is limited by uncertainties in the modelling of hadronic interactions in extensive air showers coming from extrapolations well beyond the kinematic and energy regimes accessible at the Large Hadron Collider. These…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.36945",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Random-matrix theory of vortex stability in a chaotic Bose-Einstein condensate",
+"link": "https://arxiv.org/abs/2612.36945",
+"yazar": "Isidora Araya Day, C. W. J. Beenakker",
+"tarih": "2026-12-22T12:43:54Z",
+"ozet": "A vortex in a superfluid condensate can become dynamically unstable when the vortex-core precession mode couples to low-frequency phonon modes. The coupling is described by the bosonic Bogoliubov-de Gennes Hamiltonian {cal H}_{rm BdG}, which unlike its fermionic counterpart is non-Hermitian: {cal H}_{rm…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "ruzgar",
 "alan": "fizik"
 },
 {
@@ -2472,6 +3016,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "dalgalar",
 "alan": "uzay"
+},
+{
+"id": "arxiv:2612.36939",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Exponential Pontus-Mpemba acceleration from spin-selective Anderson localization",
+"link": "https://arxiv.org/abs/2612.36939",
+"yazar": "Yefeng Song, Junxiao Chen, Xiangyu Yang +3",
+"tarih": "2026-12-22T12:41:14Z",
+"ozet": "In a free-fermion chain with particle loss at one end, Anderson localization can make the relaxation time grow exponentially with chain length L. We show that localization also enables exponential Pontus-Mpemba acceleration. A global spin drive leaves the vacuum probability unchanged when both spin states experience…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.36932",
@@ -2514,6 +3072,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "yer"
+},
+{
+"id": "arxiv:2612.36910",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "A 3.96-Day Transiting Planet Candidate Around the Apparently Young M4 Dwarf TIC 375035131",
+"link": "https://arxiv.org/abs/2612.36910",
+"yazar": "Branislav Mateáš",
+"tarih": "2026-12-22T12:26:25Z",
+"ozet": "We report a transiting planet candidate around TIC 375035131, an active, rapidly rotating M4 dwarf at 92 pc. The star is 1.2 mag brighter than dwarfs of its colour. Weak sodium absorption suggests youth, undetected lithium mildly favours an age above ~20 Myr, and its motion is consistent with the 30-45 Myr Carina…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "yorunge",
+"alan": "uzay"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-explores-human-side-rewilding.html",
@@ -2566,6 +3138,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "kimya"
+},
+{
+"id": "arxiv:2612.36884",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Pushchino multibeams pulsar search. XII. Catalogue of rotating radio transients",
+"link": "https://arxiv.org/abs/2612.36884",
+"yazar": "S. A. Tyul'bashev, E. A. Brylyakova, M. A. Kitaeva +1",
+"tarih": "2026-12-22T12:06:57Z",
+"ozet": "A catalog has been compiled of 123 rotating radio transients (RRATs) detected in observations made with the Large Phased Array (LPA). Of these, 94 transients were discovered for the first time at LPA, and 24 transients were confirmed in observations with other radio telescopes. LPA search for pulses from 51 RRATs…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "uzay"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-bacteria-toxic-impact-naphthenic-acids.html",
@@ -2714,6 +3300,20 @@
 "alan": "uzay"
 },
 {
+"id": "arxiv:2612.36808",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Eclipse Does Not Hide What It Occults: Insights into X-ray reprocessing in eclipsing X-ray Binaries with XMM-Newton",
+"link": "https://arxiv.org/abs/2612.36808",
+"yazar": "Nafisa Aftab, Biswajit Paul, Peter Kretschmar",
+"tarih": "2026-12-22T11:19:25Z",
+"ozet": "X-ray reprocessing offers valuable insight into the environments of X-ray binaries, but direct emission from the compact star often obscures it. Eclipsing systems provide a unique advantage, as the eclipse blocks primary X-rays, isolating reprocessed emission. Using textit{XMM-Newton} EPIC pn data, we analyzed eclipse…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "uzay"
+},
+{
 "id": "arxiv:2612.36805",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -2728,6 +3328,62 @@
 "alan": "fizik"
 },
 {
+"id": "arxiv:2612.36800",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "How Precisely Must We Observe to Use Haze as an Atmospheric Diagnostic",
+"link": "https://arxiv.org/abs/2612.36800",
+"yazar": "Haixin Li, Chao He, Sai Wang +8",
+"tarih": "2026-12-22T11:12:11Z",
+"ozet": "Photochemical hazes are expected to be widespread in terrestrial exoplanet atmospheres and can strongly influence their observability.However the wavelength dependent optical behavior of such particles remains poorly mapped across terrestrial relevant atmospheric regimes limiting the interpretation of observed…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "yorunge",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.36793",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Identifying Pulsar Candidates from PLUIDs: Cross-matching 4FGL-DR4 with eRASS1 X-ray Sources",
+"link": "https://arxiv.org/abs/2612.36793",
+"yazar": "Vishal Yalavarti, Shantanu Desai",
+"tarih": "2026-12-22T11:07:42Z",
+"ozet": "Of the sim2600 unassociated sources in the Fourth Fermi-LAT Source Catalog Data Release 4 (4FGL-DR4), 1051 have been classified as Pulsar-Like Unidentified Sources (PLUIDs) based on their spectral curvature, low variability, and low-energy spectral peaks. We cross-match these PLUIDs against the eROSITA eRASS1 X-ray…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "optik",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.36779",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Anisotropic Fragmentation in OMC-1: A Tidal Origin of Converging Filamentary Networks",
+"link": "https://arxiv.org/abs/2612.36779",
+"yazar": "Yifei Ding, Guang-Xing Li, Mengke Zhao",
+"tarih": "2026-12-22T11:00:29Z",
+"ozet": "Hub-filament systems are ubiquitous in massive star-forming regions. To evaluate the effect of tidal forces on gas fragmentation in OMC-1, we reconstruct its 3D density structure, derive the tidal tensor (T_{ij}), and compare the classical and tidally modified Jeans scales. We find that the tidal environment is highly…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gaz",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.36776",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Bremsstrahlung Flashes from Captured Protons as a Probe of Compact Dark Stars",
+"link": "https://arxiv.org/abs/2612.36776",
+"yazar": "Sourav Gope, Tirtha Sankar Ray",
+"tarih": "2026-12-22T10:57:42Z",
+"ozet": "Dissipative, self-interacting dark matter can collapse into compact dark stars, containing an extremely hot stellar core. We study the diffuse X-ray and γ-ray emission from a cosmological population of dark stars, in which captured ambient protons are heated in the core and produce a bremsstrahlung flash. This…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "uzay"
+},
+{
 "id": "arxiv:2612.36763",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -2739,6 +3395,34 @@
 "ozet": "We derive Morawetz-energy estimates for solutions of the scalar wave equation in the domain of outer communication of Kerr spacetimes throughout the full subextremal range |a|<m, using physical space methods designed to be robust under perturbations of the Kerr metric. The proof rests on several new ideas. The main…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "dalgalar",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.36751",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Pulsars in Globular Clusters",
+"link": "https://arxiv.org/abs/2612.36751",
+"yazar": "Grzegorz Wiktorowicz, Debatri Chattopadhyay, Mirek Giersz +4",
+"tarih": "2026-12-22T10:44:45Z",
+"ozet": "Millisecond pulsars (MSPs) in globular clusters (GCs) trace both binary evolution and the dynamics of their host clusters. Modelling them requires following the spin and magnetic field of neutron stars (NSs) within a cluster-evolution code. We implement pulsar spin and magnetic-field evolution in the Monte Carlo code…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "manyetizma",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.36746",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "The Origin of High-Energy Neutrinos in Starburst Galaxies and non-jetted Active Galactic Nuclei",
+"link": "https://arxiv.org/abs/2612.36746",
+"yazar": "Enrico Peretti",
+"tarih": "2026-12-22T10:40:23Z",
+"ozet": "The origin of high-energy neutrinos is an unsolved puzzle. The lack of firm detections of individual sources suggests that they may be produced by a large population of relatively faint extragalactic emitters. Starburst galaxies and non-jetted active galactic nuclei are particularly promising candidates, combining…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik",
 "alan": "uzay"
 },
 {
@@ -4546,20 +5230,6 @@
 "alan": "uzay"
 },
 {
-"id": "arxiv:2612.36149",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Coronal Loop Heating by Outflow Jets of Magnetic Reconnection Near the Loops' Foot",
-"link": "https://arxiv.org/abs/2612.36149",
-"yazar": "Jinghang Su, Chen Xing, Xin Cheng +1",
-"tarih": "2026-12-22T02:33:54Z",
-"ozet": "Coronal loops constitute observable manifestations of magnetic flux systems in the solar corona. It has been proposed that they could be heated by magnetic reconnection occurring near their footpoints, yet the details of this process remain poorly understood. Here we investigated a coronal-loop heating event using…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "manyetizma",
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.36139",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -4738,20 +5408,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "arxiv:2612.36045",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Multi-Dimensional Weighted Agreement",
-"link": "https://arxiv.org/abs/2612.36045",
-"yazar": "Jonathan Serrano-Pérez, L. Enrique Sucar, Carlos del Burgo",
-"tarih": "2026-12-22T00:21:40Z",
-"ozet": "Crowdsourcing typically consists of sourcing annotations from a pool of non-experts. Although effective for large datasets, this approach must deal with inconsistent labeling. Agreement measures quantify the extent to which multiple annotators assign the same labels to the same items and are essential for assessing…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "uzay"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-titanium-catalyst-polyester-bottles-reusable.html",
@@ -6598,20 +7254,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "arxiv:2612.36022",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "FAUST - XXXIII. A novel method to derive N$_2$ abundance in cold molecular environments",
-"link": "https://arxiv.org/abs/2612.36022",
-"yazar": "G. Sabatini, C. Ceccarelli, L. Podio +16",
-"tarih": "2026-12-21T23:46:01Z",
-"ozet": "Molecular nitrogen is a crucial potential nitrogen reservoir in the molecular interstellar medium. Unfortunately, its abundance cannot be readily determined from rotational or infrared rovibrational line observations because the N_2 centrosymmetric homonuclear structure makes electric-dipole transitions forbidden…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gaz",
-"alan": "uzay"
-},
-{
 "id": "nasa:https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -6661,20 +7303,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "arxiv:2612.36003",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Constraining the Quasar Luminosity Function at \\(z\\sim5-6\\) with ML-assisted Selection in DESI DR1",
-"link": "https://arxiv.org/abs/2612.36003",
-"yazar": "Guangping Ye, Huanian Zhang, Qingwen Wu +2",
-"tarih": "2026-12-21T23:25:06Z",
-"ozet": "The quasar luminosity function (QLF) at zgtrsim5 provides key constraints on the demographics and growth of supermassive black holes in the early Universe, as well as their potential contribution to cosmic reionization. We present rest-frame ultraviolet (UV) QLF measurements in two redshift intervals, 5.0leq zleq5.4…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.35996",
@@ -7063,20 +7691,6 @@
 "alan": "yer"
 },
 {
-"id": "arxiv:2612.35854",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Sparse positive maps on qudits: higher positivity, exact decomposability boundaries,and PPT edge states",
-"link": "https://arxiv.org/abs/2612.35854",
-"yazar": "Davide Poderini, Fabio Benatti, Chiara Macchiavello +1",
-"tarih": "2026-12-21T21:06:25Z",
-"ozet": "Positive but not completely positive maps provide a dual description of bipartite entanglement, while indecomposable and atomic maps detect, respectively, PPT entanglement and its low Schmidt-number sector. We study two two-parameter families of maps on M_d, denoted by Φ_{a,b}^{(d)} and widetildeΦ_{a,b}^{(d)}…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "nasa:https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -7114,20 +7728,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "uzay"
-},
-{
-"id": "arxiv:2612.35833",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Two Inequivalent Dimensions of Quantum Steering: Maximal Separation and Interior Structure",
-"link": "https://arxiv.org/abs/2612.35833",
-"yazar": "Adam Rutkowski",
-"tarih": "2026-12-21T20:48:02Z",
-"ozet": "Two operational tasks assign different entanglement dimensions to steering: activating steering with a fixed measurement device, and reproducing a specified assemblage when the realization may be changed. For every local dimension d, we construct finite families of binary measurements attaining both extremal pairs…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.35821",
@@ -7234,20 +7834,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "arxiv:2612.35526",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Characterization and Compilation of Optical Loop-Based Time-Bin Interferometers",
-"link": "https://arxiv.org/abs/2612.35526",
-"yazar": "Frederik Rosendal Rytter, Jørgen Ellegaard Andersen",
-"tarih": "2026-12-21T18:59:57Z",
-"ozet": "Using Gaussian boson sampling to solve computational problems requires encoding problem instances in input states and interferometer settings. For loop-based time-bin interferometers we study which unitary transformations can be implemented to better understand the restrictions imposed by the optical architecture. For…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.35527",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -7318,20 +7904,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "arxiv:2612.35518",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Birth radius trends of giant planets reflect the Galactic metallicity gradient",
-"link": "https://arxiv.org/abs/2612.35518",
-"yazar": "Mika V. Kontiainen",
-"tarih": "2026-12-21T18:59:22Z",
-"ozet": "Recent studies suggest giant planet hosts formed in the inner Galactic disc before migrating outwards. Given the radial metallicity gradient, however, this could reflect either an intrinsic preference for metal-rich hosts or enhanced formation at higher inner disc surface densities, mimicking a planet-metallicity…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "yorunge",
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.35517",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -7360,34 +7932,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.35515",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Ultra-Large-Scale Primordial Non-Gaussianity from Gaia DR4 Galaxies, Quasars, and CMB Lensing",
-"link": "https://arxiv.org/abs/2612.35515",
-"yazar": "Ananya Mukherjee, Sayantan Bhattacharya",
-"tarih": "2026-12-21T18:59:17Z",
-"ozet": "The imprint of local primordial non-Gaussianity on galaxy and quasar clustering grows toward large scales, where foregrounds and variations in survey depth can mimic the signal. We cross-correlate 1.95 million optically selected Gaia DR4 galaxies and quasars in six redshift shells with the Planck PR4 cosmic microwave…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik",
-"alan": "uzay"
-},
-{
-"id": "arxiv:2612.35507",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "The First Detailed Source Reconstruction of a Strong Lens with Roman: A Structured Star-Forming System at $z=1.45$ behind ACT-CL J0330.9-5228",
-"link": "https://arxiv.org/abs/2612.35507",
-"yazar": "Huimin Qu, Andreas Faisst, Vihang Mehta +4",
-"tarih": "2026-12-21T18:58:04Z",
-"ozet": "We present a pixelated reconstruction of DES J0330-5228, a strongly lensed star-forming system at z=1.4547, using five-band imaging from the Nancy Grace Roman Space Telescope (Roman). Gravitational magnification by ACT-CL J0330.9-5228 allows us to probe the source on sub-kiloparsec scales. Our reconstruction reveals…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.35506",
 "kaynak": "arxiv-mat",
 "kaynak_ad": "arXiv · Materials",
@@ -7400,20 +7944,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "kimya"
-},
-{
-"id": "arxiv:2612.35505",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Cosmic isotropy and the dipole in the distribution of Quaia quasars",
-"link": "https://arxiv.org/abs/2612.35505",
-"yazar": "Abby E. Williams, Kate Storey-Fisher, David W. Hogg",
-"tarih": "2026-12-21T18:57:51Z",
-"ozet": "There is a reported discrepancy in amplitude between the dipoles measured in the cosmic microwave background and in the distribution of radio- and infrared-selected quasars. These dipoles should be consistent if the Universe is isotropic. In this work we investigate the dipole in the sky distribution of two all-sky…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.35502",
@@ -7456,34 +7986,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
 "alan": "matematik"
-},
-{
-"id": "arxiv:2612.35499",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Why the Milky Way-M31 orbit is nearly radial",
-"link": "https://arxiv.org/abs/2612.35499",
-"yazar": "Ewoud Wempe, Chervin F. P. Laporte",
-"tarih": "2026-12-21T18:56:00Z",
-"ozet": "We infer the tangential velocity v_{tan} of M31 relative to the Milky Way (MW) from field-level ΛCDM reconstructions of the Local Group (LG), constrained by the masses, positions and velocities of the two galaxies and by the velocities of isolated galaxies at 1-4 Mpc. The reconstructions favour a nearly radial orbit…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik",
-"alan": "uzay"
-},
-{
-"id": "arxiv:2612.35494",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "A Hubble-Scale Dark Force and the Apparent DESI Phantom Crossing",
-"link": "https://arxiv.org/abs/2612.35494",
-"yazar": "Zackaria Chacko, Can Kilic, Gustavo Marques-Tavares +2",
-"tarih": "2026-12-21T18:55:05Z",
-"ozet": "When a scalar field has a Yukawa interaction with dark matter in an expanding universe, the dark matter density acts as a source for the scalar, displacing it from its vacuum minimum. As the universe expands, the dilution of the dark matter density causes the scalar to evolve with time. The evolution of such a scalar…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.35493",
@@ -7542,34 +8044,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "arxiv:2612.35487",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Predicting the Power-Law Tail of Tunneling Decay from the Resonance Width",
-"link": "https://arxiv.org/abs/2612.35487",
-"yazar": "Tinglong Feng",
-"tarih": "2026-12-21T18:52:22Z",
-"ozet": "Faster exponential decay can leave a larger population at late times. We study ground-state tunneling from a flat half-line well. As the barrier rises at fixed shape and width, the inverse-cube tail coefficient scales as the squared linewidth with a universal prefactor set by the closed-well energy. AI-assisted proofs…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.35486",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Coherent out-of-light-cone excitations in a subwavelength atom array",
-"link": "https://arxiv.org/abs/2612.35486",
-"yazar": "Daniel Adler, David Gröters, Suchita Agrawal +6",
-"tarih": "2026-12-21T18:52:09Z",
-"ozet": "The spontaneous emission of an isolated atom is fixed by its coupling to vacuum, but nearby atoms can modify it collectively through interference. Ordered two-dimensional arrays with subwavelength spacing make these cooperative effects controllable, as their collective eigenmodes are spin waves that radiate only into…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "dalgalar",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.35484",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -7595,20 +8069,6 @@
 "ozet": "We present an algorithm for fully numerical next-to-leading order (NLO) calculations that combines the OpenLoops matrix-element generator with the Loop-Tree Duality (LTD) approach. For the first time, virtual and real corrections are combined into a single, locally finite integrand in a fully automated and…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.35481",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Super- to Subradiance - Catch and Release in a Programmable Atomic Array",
-"link": "https://arxiv.org/abs/2612.35481",
-"yazar": "Alec Douglas, Michal Szurek, Rui Jiang +6",
-"tarih": "2026-12-21T18:50:52Z",
-"ozet": "Independent atoms radiate isotropically at a fixed intrinsic rate. Making that emission faster, slower, or directional has long meant reshaping the surrounding electromagnetic environment with mirrors, cavities, or nanophotonic waveguides. Ordered subwavelength atomic arrays flip this paradigm: instead of using static…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
 "alan": "fizik"
 },
 {
@@ -7680,34 +8140,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "arxiv:2612.35474",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Quantum capacity of qubit channels in Gaussian-land",
-"link": "https://arxiv.org/abs/2612.35474",
-"yazar": "Rabsan Galib Ahmed, Sujeet Bhalerao, Sungjai Lee +4",
-"tarih": "2026-12-21T18:49:06Z",
-"ozet": "This paper is concerned with quantum capacity for qubit channels, focusing on whether the capacity is positive or zero. We provide a simple criterion for positive quantum capacity for many qubit channels which vastly extends the previously known region, narrows down the gap to the antidegradable region, and entirely…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.35472",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Real-time scheduling of probabilistic syndrome extraction in maximally-modular quantum networks",
-"link": "https://arxiv.org/abs/2612.35472",
-"yazar": "Surabhi Luthra, Tenzan Araki, Armands Strikis +2",
-"tarih": "2026-12-21T18:48:48Z",
-"ozet": "Maximally-modular quantum architectures, in which each module hosts a minimal number of physical qubits, are a promising route towards scalable fault-tolerant quantum computation, and naturally provide the non-local connectivity required by high-rate quantum low-density parity-check (qLDPC) codes. However…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.35469",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -7750,20 +8182,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "arxiv:2612.35463",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "A Luminous Common-Envelope Progenitor Candidate for the Type Ia-CSM SN 2026sqf",
-"link": "https://arxiv.org/abs/2612.35463",
-"yazar": "Aswin Suresh, Charles D. Kilpatrick, Wynn V. Jacobson-Galán +19",
-"tarih": "2026-12-21T18:46:28Z",
-"ozet": "We present an analysis of the candidate progenitor system of SN 2026sqf in NGC 3310 (dsim18,{rm Mpc}), the nearest Type Ia supernova (SN) interacting with circumstellar material (CSM) to date and the first with a directly detected candidate progenitor system. Pre-explosion James Webb Space Telescope imaging of NGC…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.35462",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -7776,20 +8194,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
 "alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.35461",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Hercules II, Pegasus VIII, and Achelous: Two Ultra-Faint Dwarf Galaxies and a Stellar Stream Revealed by Gaia DR4",
-"link": "https://arxiv.org/abs/2612.35461",
-"yazar": "Vedant Chandra, William Cerny, Rohan P. Naidu +8",
-"tarih": "2026-12-21T18:46:03Z",
-"ozet": "Satellite galaxies and stellar streams encode an archaeological record of the Milky Way's merger history and enable measurements of dark matter substructure around our Galaxy. We use astrometry and low-resolution spectroscopy from Gaia DR4 to identify luminous red giant stars in the distant halo, and search for…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.35458",
@@ -7890,20 +8294,6 @@
 "alan": "yer"
 },
 {
-"id": "arxiv:2612.35443",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Nancy Grace Roman Space Telescope: First Look at the Spectroscopic Data and Early Science Results from Commissioning",
-"link": "https://arxiv.org/abs/2612.35443",
-"yazar": "Bangzheng Sun, Yun Wang, Nikhil Padmanabhan +22",
-"tarih": "2026-12-21T18:41:07Z",
-"ozet": "We present a first look at slitless spectroscopy with the Wide Field Instrument grism of the Nancy Grace Roman Space Telescope, using commissioning observations in the galaxy cluster Abell~3128. We have used {sc Roman Disperser On Sky (RDOS),} our forward-modeling spectroscopic pipeline based on {sc Roman Disperser}…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.35441",
 "kaynak": "arxiv-mat",
 "kaynak_ad": "arXiv · Materials",
@@ -7987,20 +8377,6 @@
 "alan": "uzay"
 },
 {
-"id": "arxiv:2612.35432",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Approximate quantum Fourier transform with linear gate complexity",
-"link": "https://arxiv.org/abs/2612.35432",
-"yazar": "Antonio A. Mele, Jens Eisert, Lennart Bittel",
-"tarih": "2026-12-21T18:34:14Z",
-"ozet": "The quantum Fourier transform is a ubiquitous subroutine in quantum algorithms, yet the optimal gate complexity of approximating it has remained unknown. Here we give an adaptive circuit that approximates the n-qubit quantum Fourier transform to any fixed inverse-polynomial accuracy in diamond norm using Θ(n)…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.35427",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -8027,20 +8403,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "matematik"
-},
-{
-"id": "arxiv:2612.35422",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "An implementation of the Semi-RMHD equations in the PLUTO code",
-"link": "https://arxiv.org/abs/2612.35422",
-"yazar": "Saurabh Yeole, Dipanjan Mukherjee, Andrea Mignone +2",
-"tarih": "2026-12-21T18:30:06Z",
-"ozet": "We present an implementation of the semi-relativistic magnetohydrodynamic (Semi-RMHD) equations in the PLUTO code for simulating dynamics of plasmas with relativistic Alfvén speeds but non-relativistic bulk and sound speeds. We implement HLL and a novel HLLC Riemann solver for Semi-RMHD, and derive the HLLC…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.35419",
@@ -8099,20 +8461,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.35413",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Computational Complexity of Optimally Encoding a Qubit",
-"link": "https://arxiv.org/abs/2612.35413",
-"yazar": "Idris Delsol, Omar Fawzi, Akshay Ramachandran",
-"tarih": "2026-12-21T18:25:13Z",
-"ozet": "We consider the problem of optimally encoding a qubit for a given noise channel. We show that deciding if a quantum channel can perfectly preserve a qubit is NP-hard. Equivalently, determining if the quantum independence number of a quantum graph is at least 2 is NP-hard. In addition, we provide two hierarchies of…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.35409",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -8153,20 +8501,6 @@
 "alan": "yer"
 },
 {
-"id": "arxiv:2612.35401",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Multipartite entanglement under relativistic mode decomposition",
-"link": "https://arxiv.org/abs/2612.35401",
-"yazar": "Byoungjoon Ahn, Jaydeep Kumar Basak, Keun-Young Kim +2",
-"tarih": "2026-12-21T18:18:28Z",
-"ozet": "We investigate multipartite entanglement distributed among modes of a free Dirac field as seen by multiple relatively accelerated parties. Specifically, we explore three relativistic settings: uniformly accelerated observers in flat spacetime, static observers outside a Schwarzschild black hole, and quantum fields in…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.35400",
 "kaynak": "arxiv-mat",
 "kaynak_ad": "arXiv · Materials",
@@ -8192,20 +8526,6 @@
 "ozet": "We investigate the cosmological evolution of a shift-symmetric cubic Galileon in power-law f(T) gravity, focusing on the non-tracker branch characterized by a nonvanishing conserved scalar charge. In the cubic-dominated metric limit, the Galileon fraction reaches a primordial maximum at a_c=2a_{rm eq}/3, independently…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "uzay"
-},
-{
-"id": "arxiv:2612.35392",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "EFTs in de Sitter: Limits on Locality and a Path towards Positivity",
-"link": "https://arxiv.org/abs/2612.35392",
-"yazar": "Mariana Carrillo Gonzalez, Claudia de Rham, Sadra Jazayeri +1",
-"tarih": "2026-12-21T18:15:32Z",
-"ozet": "The physical requirements of unitarity and causality place powerful constraints on the space of consistent quantum effective field theories (EFTs). The direct extension of one such class of constraints, positivity bounds, from Minkowski to de Sitter space is challenged by the different notions of decoupling and…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
 "alan": "uzay"
 },
 {
@@ -8237,20 +8557,6 @@
 "alan": "uzay"
 },
 {
-"id": "arxiv:2612.35384",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Scaling the Resource-Centric, Task-based (ReCeTa) Framework for Quantum Network Control",
-"link": "https://arxiv.org/abs/2612.35384",
-"yazar": "Alexander Pirker, Belen Munoz, Igor Kadota +4",
-"tarih": "2026-12-21T18:12:10Z",
-"ozet": "Layered network architectures are a powerful abstraction to organize the functionalities of classical networks. With the advent of quantum networks, researchers and engineers applied such a hierarchical approach to the quantum realm. However, the service provided by quantum networks may require an alternative…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.35383",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -8277,20 +8583,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "matematik"
-},
-{
-"id": "arxiv:2612.35380",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "The Cost of Local Readout in Amplitude-Encoded Quantum Simulations",
-"link": "https://arxiv.org/abs/2612.35380",
-"yazar": "Tomáš Bezděk, Tobias Köppl, Barbara Wohlmuth",
-"tarih": "2026-12-21T18:10:49Z",
-"ozet": "Amplitude encoding enables compact representations of high-dimensional discrete solutions and is therefore widely used in quantum algorithms for partial differential equations (PDEs). However, extracting quantities of interest without reconstructing the complete solution remains a central challenge, as readout costs…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.35370",
@@ -8321,20 +8613,6 @@
 "alan": "matematik"
 },
 {
-"id": "arxiv:2612.35361",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "JWST COMPASS: NIRSpec/G395H Observations of super-Earth HD 15337 b",
-"link": "https://arxiv.org/abs/2612.35361",
-"yazar": "Anna Gagnebin, Natasha E. Batalha, Tyler A. Gordon +14",
-"tarih": "2026-12-21T17:59:47Z",
-"ozet": "We present a 2.87-5.14 μm JWST NIRSpec/G395H transmission spectrum of the 1.77 R_{oplus}, 6.5 M_{oplus}, Teq = 1006 K super-Earth HD 15337 b (also known as TOI-402.01). This planet is located in a multiplanet system around a bright (V = 9) K1 star. Using the reduction pipelines ExoTiC-JEDI and Eureka!, we extract a…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "yorunge",
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.35359",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -8347,20 +8625,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "matematik"
-},
-{
-"id": "arxiv:2612.35347",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "A reanalysis of DESI Data Release 1 power spectra",
-"link": "https://arxiv.org/abs/2612.35347",
-"yazar": "Francesco Verdiani, Pierre Zhang, Emanuele Castorina",
-"tarih": "2026-12-21T17:55:12Z",
-"ozet": "In light of the recent discrepancies between measurements from the Dark Energy Spectroscopic Instrument (DESI) and Cosmic Microwave Background data from the Planck satellite within the standard ΛCDM model, we reanalyse the galaxy power spectra from DESI first data release (DR1), looking for clues as to which part of…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.35333",
@@ -8447,20 +8711,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.35316",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Evidence for a Hierarchy of Gravitational Deficits in Milky Way Dwarf Spheroidals",
-"link": "https://arxiv.org/abs/2612.35316",
-"yazar": "Zhicheng He, Huiyuan Wang, Enci Wang +1",
-"tarih": "2026-12-21T17:41:43Z",
-"ozet": "The most massive satellite halos in collisionless cold dark matter (CDM) simulations are systematically denser than inferred from stellar kinematics of Milky Way dwarf spheroidal galaxies, giving rise to the too-big-to-fail problem. Whether this discrepancy follows a universal relation with baryonic structure remains…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.35303",
 "kaynak": "arxiv-particle",
 "kaynak_ad": "arXiv · Particles & Nuclei",
@@ -8501,34 +8751,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "ruzgar",
 "alan": "yer"
-},
-{
-"id": "arxiv:2612.35285",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Gaussian Process Emulator for Extragalactic Submillimeter Line Emission",
-"link": "https://arxiv.org/abs/2612.35285",
-"yazar": "Patrick C. Breysse, Anthony R. Pullen, Rachel S. Somerville +1",
-"tarih": "2026-12-21T17:26:25Z",
-"ozet": "Line emission from gas in the interstellar medium of galaxies can be used as a luminous tracer of large scale structure, and will be heavily utilized in the upcoming generation of large astronomical surveys and Line Intensity Mapping experiments. However, interpreting these results requires modeling both the physical…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gaz",
-"alan": "uzay"
-},
-{
-"id": "arxiv:2612.35283",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "xAct_bench: Testing AI for theoretical cosmology and gravitational wave physics",
-"link": "https://arxiv.org/abs/2612.35283",
-"yazar": "Johannes Noller, Darpan Dhingra, Neel Shah +2",
-"tarih": "2026-12-21T17:24:46Z",
-"ozet": "We present xAct_bench, a benchmark that measures how capable current large language models (LLMs) are at research-level calculations in theoretical cosmology and gravitational wave physics. The benchmark contains 20 tasks - manually written, solved and checked - and we assess how well 21 LLMs (e.g. Astra 6.3, Fable…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.35282",
@@ -8601,48 +8823,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.35263",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Di-Higgs production from gluon fusion in the SMEFT at dimension-8",
-"link": "https://arxiv.org/abs/2612.35263",
-"yazar": "Ilaria Brivio, Ramona Gröber, Ken Mimasu +1",
-"tarih": "2026-12-21T17:19:41Z",
-"ozet": "We present the one-loop calculation of di-Higgs production from gluon fusion in the Standard Model Effective Field Theory up to dimension-8, assuming a weakly-coupled UV completion. The result of the calculation of the di-Higgs form factors is complemented by a comprehensive discussion of the m_t, m_h, G_F input…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.35254",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Intermediate $π^0,η, η'$-mesons in $D^+ \\to π^+ \\ell^+ \\ell^-$ decays",
-"link": "https://arxiv.org/abs/2612.35254",
-"yazar": "Anshika Bansal, Alexander Khodjamirian, Thomas Mannel",
-"tarih": "2026-12-21T17:16:15Z",
-"ozet": "In this paper, we update our Standard Model predictions [1] for the D^+ to π^+ ell^+ell^- decay, obtaining and including the contributions from the intermediate pseudoscalar (π^0, η and η') mesons for both electron and muon final states. We use the recently improved predictions for the leptonic widths of π^0, η, η'…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "elektrik",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.35250",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Differential cross-section measurements of the low mass Drell--Yan process in $pp$ collisions at $\\sqrt{s} = 13$ TeV using the ATLAS detector at the LHC",
-"link": "https://arxiv.org/abs/2612.35250",
-"yazar": "ATLAS Collaboration",
-"tarih": "2026-12-21T17:15:33Z",
-"ozet": "The process pp rightarrow Z/γ^{*} rightarrow μ^+μ^- is measured for events with muon pseudorapidity |η^μ| 4.5 GeV in proton--proton collisions at sqrt{s}=13 TeV using the ATLAS detector at the LHC and an integrated luminosity of 1.29 fb^{-1} collected in 2015. The results are reported for dimuon rapidity |y|<2.4 and…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.35249",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -8654,20 +8834,6 @@
 "ozet": "Transition prediction from linear modal or non-modal growth of disturbances relies on N-factors and optimal energy growth, respectively. In compressible flow, Chu's energy norm is justified by the cancellation of pressure work rather than derived, and has no established kinetic counterpart. Once thermochemical…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.35245",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Probing coannihilating scalar dark matter with semi-visible Higgs decays",
-"link": "https://arxiv.org/abs/2612.35245",
-"yazar": "Arnab Roy, German Valencia",
-"tarih": "2026-12-21T17:14:32Z",
-"ozet": "We study semi-visible Higgs decays, Htoell^+ell^-+rm E{!!!/}_T, as a probe of a dark sector with two complex scalars in which the heavier state decays into the lighter, stable one and a pair of leptons. Working in an effective field theory with operators up to dimension six and a mathbb{Z}_2 symmetry, the decay rate…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
 "alan": "fizik"
 },
 {
@@ -8835,20 +9001,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "arxiv:2612.31365",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Neutrino Mass Ordering Without Prior Hypothesis Testing",
-"link": "https://arxiv.org/abs/2612.31365",
-"yazar": "Jinjing Li, Jianglai Liu",
-"tarih": "2026-12-21T16:39:47Z",
-"ozet": "Neutrino oscillation experiments sensitive to the \"atmospheric neutrino mass splitting\" effectively probe different combinations of |Δm^2_{31}| and |Δm^2_{32}|. Combining global measurements of these parameters enables a direct determination of the neutrino mass ordering (MO), where |Δm^2_{31}| > |Δm^2_{32}| indicates…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "ruzgar",
-"alan": "fizik"
 },
 {
 "id": "nasa:https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
@@ -9405,20 +9557,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.34752",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "ALP-photon coupling constraints from three-year LHAASO observations of Mrk 421",
-"link": "https://arxiv.org/abs/2612.34752",
-"yazar": "Yugen Lin, Lin-Qing Gao, Jun-Guang Guo +1",
-"tarih": "2026-12-21T13:22:19Z",
-"ozet": "Axion-like particles (ALPs) may mix with photons in astrophysical magnetic fields, imprinting spectral distortions on the very-high-energy (VHE) gamma-rays of blazars. The nearby BL Lac object Markarian 421 (Mrk 421; z=0.031) is a prime target for such a search. In this work, we constrain the ALP-photon coupling using…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "manyetizma",
-"alan": "fizik"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-saturn-moon-titan-icy-clouds.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -9527,20 +9665,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "arxiv:2612.34694",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Galactic-center counterpart of galaxy-cluster $\\sim70$ GeV WIMP annihilation lines",
-"link": "https://arxiv.org/abs/2612.34694",
-"yazar": "Uri Keshet",
-"tarih": "2026-12-21T12:49:37Z",
-"ozet": "Self- and cross-annihilation lines consistent with 69.7^{+0.4}_{-1.0} and 74.5^{+1.1}_{-0.6} GeV weakly interacting massive particles (WIMPs) were reported as three {γγ,γZ,γh} triads in distant Fermi-LAT galaxy clusters (4.0σ trial-corrected), forming a nonad containing the 43.2 GeV line reported in three nearby…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "uzay"
-},
-{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261215225744.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -9551,20 +9675,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
-},
-{
-"id": "arxiv:2612.34687",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Annual modulation to discriminate velocity-dependent interactions in sub-GeV dark matter direct detection",
-"link": "https://arxiv.org/abs/2612.34687",
-"yazar": "David Alonso-González, David Cerdeño",
-"tarih": "2026-12-21T12:46:42Z",
-"ozet": "The annual modulation of the event rate is one of the most distinctive signatures of particle dark matter (DM) in direct detection. Since the time-dependent component is only a small fraction of the total rate, for heavy WIMP searches the signal is limited by the gradual increase in exposure of future detectors. In…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.34676",
@@ -9605,20 +9715,6 @@
 "alan": "beyin"
 },
 {
-"id": "arxiv:2612.34662",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Global analysis of neutrino oscillations and mass ordering in the light of JUNO",
-"link": "https://arxiv.org/abs/2612.34662",
-"yazar": "Francesco Capozzi, Eligio Lisi, Francesco Marcone +1",
-"tarih": "2026-12-21T12:28:55Z",
-"ozet": "We present a global analysis of solar, atmospheric, accelerator and reactor neutrino oscillation data, including new results released in 2026. We assume the standard three-neutrino (3ν) framework, parametrized by three mixing angles (θ_{12},θ_{13},,θ_{23}), a Dirac phase δ, and two squared mass differences, δm^2>0 and…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "ruzgar",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.34657",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -9657,20 +9753,6 @@
 "alan": "beyin"
 },
 {
-"id": "arxiv:2612.34644",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Extracting partial-wave interference from angular asymmetries in $B^\\pm\\to K^\\pm K^+K^-$",
-"link": "https://arxiv.org/abs/2612.34644",
-"yazar": "Yi-Fan Zhao, Jing-Juan Qi, Bang-Ming Gu +2",
-"tarih": "2026-12-21T12:20:52Z",
-"ozet": "Sizable localized CP violation has been observed in charmless three-body B decays. However, integration over the full helicity-angle range eliminates interference between distinct partial waves owing to their orthogonality. To retain and disentangle these interference contributions, we construct angular asymmetry…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "dalgalar",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.34626",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -9683,20 +9765,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
 "alan": "uzay"
-},
-{
-"id": "arxiv:2612.34620",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Thickness-dependent recoil-ion transport and collection from α-emitting thin films: Geant4-based simulation and modelling framework with experimental validation",
-"link": "https://arxiv.org/abs/2612.34620",
-"yazar": "Lauren E. Reed, Christoph E. Düllmann, Dennis Renisch +2",
-"tarih": "2026-12-21T12:04:55Z",
-"ozet": "Thin α-emitting recoil-ion sources provide access to rare and short-lived nuclides produced as daughter recoil ions during radioactive decay. Recoil collection efficiency is the fraction of daughter recoil ions that escape the source layer, reach the collection assembly, and are retained within it. Understanding…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "elektrik",
-"alan": "fizik"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-high-yield-feedstock-crops-domestic.html",
@@ -9735,34 +9803,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "biyoloji"
-},
-{
-"id": "arxiv:2612.34610",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Nonlinear Evolution of Cosmological Collider Signals in the Parity-Odd Matter Trispectrum",
-"link": "https://arxiv.org/abs/2612.34610",
-"yazar": "Philipp Fritsch, Sha Azyzy, Drew Jamieson +2",
-"tarih": "2026-12-21T11:58:40Z",
-"ozet": "Parity violation in the primordial Universe opens a unique window into new physics during inflation. For scalar perturbations, the 4-point correlation function, or the trispectrum, is the lowest-order correlation function capable of probing parity violation. We investigate the nonlinear gravitational evolution of the…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "cift-sarkac",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.34599",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "Proton Parton Densities from Deep Inelastic Scattering only - from the current to the ultimate picture",
-"link": "https://arxiv.org/abs/2612.34599",
-"yazar": "Stephen Maple, Paul Newman, Katarzyna Wichmann",
-"tarih": "2026-12-21T11:49:45Z",
-"ozet": "The HERAPDF2.0 parton distribution functions (PDFs) represent the current state of the art in determinations of the longitudinal structure of the proton using data from Deep Inelastic Scattering (DIS) experiments alone. Their precision is at the few percent level at intermediate Bjorken x, but deteriorates quickly for…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.34596",
@@ -9805,20 +9845,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "uzay"
-},
-{
-"id": "arxiv:2612.34511",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
-"tur": "makale",
-"baslik": "tapir 4.0: Increasing Efficiency for Increasing Precision",
-"link": "https://arxiv.org/abs/2612.34511",
-"yazar": "Marvin Gerlach, Florian Herren, Martin Lang",
-"tarih": "2026-12-21T10:55:33Z",
-"ozet": "The current and future collider programmes will provide unprecedented amounts of high-precision experimental data which, for a meaningful interpretation in terms of fundamental models, needs to be confronted with equally accurate theory predictions. Thus, theorists will have to push existing calculations to higher…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.34505",
