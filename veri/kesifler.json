@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T06:07:55Z",
+"guncellendi": "2026-12-23T07:32:37Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -44,7 +44,7 @@
 "arxiv-ai": 15,
 "arxiv-math": 15,
 "arxiv-bio": 15,
-"arxiv-earth": 0,
+"arxiv-earth": 12,
 "arxiv-mat": 12,
 "oa-tr": 6,
 "oa-asia": 6,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "El Niño–linked drought robbing Mozambican farmers of livelihoods",
+"link": "https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
+"tarih": "2026-12-23T07:20:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-dead-peru-mudslide-linked-el.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "At least 31 dead in new Peru mudslide linked to El Niño",
+"link": "https://phys.org/news/2026-12-dead-peru-mudslide-linked-el.html",
+"tarih": "2026-12-23T06:50:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
 "kaynak": "nasa",
@@ -1552,8 +1576,8 @@
 },
 {
 "id": "arxiv:2612.37747",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
 "tur": "makale",
 "baslik": "The Non-Abelian Quantum Geometry of the Intrinsic Spin Hall Effect",
 "link": "https://arxiv.org/abs/2612.37747",
@@ -1562,7 +1586,7 @@
 "ozet": "Even though the spin Hall effect is an established means of generating spin currents, the conventional definition of spin current is not conserved. More recent formulations of a conserved spin current show gauge-dependence, are formulated for Abelian cases or applied under a set of narrow assumptions. Here we derive a…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
-"alan": "fizik"
+"alan": "kimya"
 },
 {
 "id": "arxiv:2612.37745",
@@ -1841,6 +1865,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "matematik"
+},
+{
+"id": "arxiv:2612.37703",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
+"tur": "makale",
+"baslik": "Economised open path integrals for nuclear momentum distributions",
+"link": "https://arxiv.org/abs/2612.37703",
+"yazar": "Hengtai Zheng, David Manolopoulos, Michele Ceriotti",
+"tarih": "2026-12-22T18:48:01Z",
+"ozet": "We extend the economised path integral approach to the calculation of quantum momentum distributions using open paths. The internal normal-mode frequencies of the open path are determined by jointly fitting its harmonic mean-square radius of gyration and end-to-end variance over the range of physical frequencies of…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "kimya"
 },
 {
 "id": "arxiv:2612.37701",
@@ -2473,6 +2511,20 @@
 "alan": "uzay"
 },
 {
+"id": "arxiv:2612.37625",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "A Multidimensional Kinetic-Continuum Framework for Sessile-Droplet Evaporation with Interfacial Temperature Discontinuity",
+"link": "https://arxiv.org/abs/2612.37625",
+"yazar": "Aneeq Raheem, Osman Akdag, Yigit Akkus +1",
+"tarih": "2026-12-22T18:11:24Z",
+"ozet": "Despite extensive experimental and theoretical investigations, the sign and magnitude of the temperature discontinuity across evaporating liquid--vapor interfaces remain controversial, with both positive and negative temperature jumps reported in the literature. Conventional evaporation models typically determine the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.37624",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -2527,6 +2579,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.37614",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
+"tur": "makale",
+"baslik": "Multimodal Autonomous Exploration of the Time-Temperature Parameter Space for Thin-Film Solid-State Metal Dealloying",
+"link": "https://arxiv.org/abs/2612.37614",
+"yazar": "Cheng-Chu Chung, Ruipeng Li, Siyu Wu +12",
+"tarih": "2026-12-22T18:07:03Z",
+"ozet": "Thin-film solid-state metal dealloying (SSMD) produces nanostructures through selective diffusion, but the processing conditions that govern their formation remain difficult to identify experimentally. Here, a multimodal workflow was developed in which autonomous experiments with in-situ grazing-incidence small- and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "kimya"
 },
 {
 "id": "arxiv:2612.37609",
@@ -2679,6 +2745,20 @@
 "alan": "matematik"
 },
 {
+"id": "arxiv:2612.37576",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
+"tur": "makale",
+"baslik": "Ferroelectric hysteresis measurements: the good, the bad, the ugly",
+"link": "https://arxiv.org/abs/2612.37576",
+"yazar": "Donald M. Evans, Julian B. Walker, Philipp Fahler-Münzer +3",
+"tarih": "2026-12-22T17:47:06Z",
+"ozet": "Ferroelectric materials have been studied for over a century and now form the active elements in a broad range of sensors, actuators and electronic devices. A large and vibrant community continues to explore ferroelectricity in new materials and for new applications, and this depends on identifying ferroelectricity…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "devre",
+"alan": "kimya"
+},
+{
 "id": "arxiv:2612.37573",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -2811,6 +2891,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.37530",
+"kaynak": "arxiv-earth",
+"kaynak_ad": "arXiv · Atmosphere & Geophysics",
+"tur": "makale",
+"baslik": "CarboSAMY: An automated deep-learning workflow for characterizing carbonaceous particles in transmission electron microscopy images",
+"link": "https://arxiv.org/abs/2612.37530",
+"yazar": "Ethan T. Xiong, Nishan Sapkota, James Tordiff +2",
+"tarih": "2026-12-22T17:24:00Z",
+"ozet": "Transmission electron microscopy (TEM) images provide direct information on nanoparticle morphology, but quantitative analysis remains labor-intensive, with image segmentation being particularly challenging for heterogeneous particles and complex grid backgrounds. Carbonaceous particles, displaying complex…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "elektrik",
+"alan": "yer"
 },
 {
 "id": "arxiv:2612.37528",
@@ -2947,6 +3041,34 @@
 "alan": "fizik"
 },
 {
+"id": "arxiv:2612.37498",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
+"tur": "makale",
+"baslik": "Shape Matters: Effects of Molecular Weight Distribution on Phase Selection in Disperse Diblock Copolymers",
+"link": "https://arxiv.org/abs/2612.37498",
+"yazar": "Chi To Lai, Desiree Ayesha Harrison, An-Chang Shi",
+"tarih": "2026-12-22T17:11:50Z",
+"ozet": "The dispersity index measures the breadth of a molecular weight distribution (MWD), but distributions of similar breadth can differ markedly in their shapes. We use self-consistent field theory to examine how the shape of the A-block length distribution affects the relative stability of spherical packing phases in AB…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik",
+"alan": "kimya"
+},
+{
+"id": "arxiv:2612.37495",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Gauge-invariant hydrodynamic theory of premixed flames beyond the Markstein approximation",
+"link": "https://arxiv.org/abs/2612.37495",
+"yazar": "Prabakaran Rajamanickam",
+"tarih": "2026-12-22T17:10:01Z",
+"ozet": "Hydrodynamic theories of premixed flames replace the flame by a moving surface. Where this surface is placed within the flame is arbitrary, and the Markstein number depends on the choice, but the surrounding flow must not. We take this requirement, gauge invariance, as the basis for extending the theory beyond the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.37484",
 "kaynak": "arxiv-particle",
 "kaynak_ad": "arXiv · Particles & Nuclei",
@@ -3025,6 +3147,20 @@
 "alan": "fizik"
 },
 {
+"id": "arxiv:2612.37475",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
+"tur": "makale",
+"baslik": "Handedness-odd photoinjection from coherent phonon rotation in BaTiO$_3$",
+"link": "https://arxiv.org/abs/2612.37475",
+"yazar": "C. Pereyra Huelmo, Marc E. Segovia, Ricardo Faccio +1",
+"tarih": "2026-12-22T16:56:08Z",
+"ozet": "Imagine the same ions traversing their orbits forward and then backward: both motions visit the same atomic configurations. We show from first principles that, in ferroelectric BaTiO_3, the photocurrent generated by linearly polarized light nevertheless tells the two motions apart. The difference arises from…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "yorunge",
+"alan": "kimya"
+},
+{
 "id": "arxiv:2612.37474",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -3037,6 +3173,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gaz",
 "alan": "uzay"
+},
+{
+"id": "arxiv:2612.37469",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Broadband Mid-Infrared Silicon 3-dB Directional Coupler with FAQUAD Mode Evolution and Compact Euler Access Bends",
+"link": "https://arxiv.org/abs/2612.37469",
+"yazar": "A. Al Ateqi, H. Zafar, M. F. Pereira",
+"tarih": "2026-12-22T16:53:52Z",
+"ozet": "Compact broadband mid-infrared splitters require control of the coupling section and its access structures. We propose a silicon 3-dB directional coupler for the 3.0--3.5~μm window on a 500~nm silicon-on-insulator platform, combining fast quasi-adiabatic (FAQUAD) mode evolution with Euler access S-bends of 10~μm…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.37467",
@@ -3093,6 +3243,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "uzay"
+},
+{
+"id": "arxiv:2612.37450",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "From confined active rotors to vortex tripoles, self-rotating droplets with edge currents, and gyromers",
+"link": "https://arxiv.org/abs/2612.37450",
+"yazar": "Biswajit Maji, Rahul Pandit",
+"tarih": "2026-12-22T16:45:29Z",
+"ozet": "Soft confinement, in which a deformable droplet confines one fluid inside another, is important in many physical and biological settings, especially for active fluids. We develop a minimal model for confined active rotors and show that it yields intriguing and experimentally verifiable predictions, namely…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "ruzgar",
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.37442",
@@ -3228,6 +3392,20 @@
 "ozet": "Electron spin states confined in semiconductor quantum dots constitute a promising physical platform for the realization of a scalable, universal quantum computing architecture. In such devices, readout is typically achieved by Pauli-blockade spin-to-charge conversion in a double quantum dot (DQD) and subsequent…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37401",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Measurement of elastohydrodynamic adhesion in normal lubrication",
+"link": "https://arxiv.org/abs/2612.37401",
+"yazar": "Shijie Cao, Abdelhamid Maali, Zaicheng Zhang",
+"tarih": "2026-12-22T16:20:33Z",
+"ozet": "We present an experimental study of elastohydrodynamic adhesion between a rigid sphere and a soft substrate immersed in a viscous liquid. Using colloidal-probe atomic force microscopy, we measure the hydrodynamic force on the sphere as it approaches and withdraws from three polydimethylsiloxane samples. Pressure in…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
 "alan": "fizik"
 },
 {
@@ -3398,6 +3576,34 @@
 "alan": "uzay"
 },
 {
+"id": "arxiv:2612.37350",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Acoustic perturbation equations with a variable-density operator for single-source analysis of combustion noise",
+"link": "https://arxiv.org/abs/2612.37350",
+"yazar": "Borja Pedro-Beltran, Zin Shahin, Sohel Herff +3",
+"tarih": "2026-12-22T15:55:42Z",
+"ozet": "The acoustic perturbation equations (APE) can be used to analyze the contribution of the individual sources of a flame to the radiated noise. We show that the left-hand side of the APE-4 formulation biases this analysis. Across a flame front, the APE-4 operator enforces continuity of the mass flux and the ratio of the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "ses",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.37340",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
+"tur": "makale",
+"baslik": "Boundary Conditions as Architectural Priors for Data-Efficient Neural Surrogate Modeling of Metasurface Near Fields",
+"link": "https://arxiv.org/abs/2612.37340",
+"yazar": "Giulio Mastrototaro, Annabella la Grasta, Massimo de Vittorio +2",
+"tarih": "2026-12-22T15:51:19Z",
+"ozet": "Metasurface design requires accurate electromagnetic near-field predictions, but performing full-wave simulations is costly across large parameter spaces. Convolutional neural networks (CNNs) offer fast surrogates, yet conventional zero padding extends intermediate feature maps in ways that may conflict with…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "dalgalar",
+"alan": "fizik"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-joy-world-physical-therapy.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -3447,8 +3653,8 @@
 },
 {
 "id": "arxiv:2612.37301",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
 "tur": "makale",
 "baslik": "Reusing Stochastic Models: Path Experts, Their Interaction, and Competing Instantons",
 "link": "https://arxiv.org/abs/2612.37301",
@@ -3457,7 +3663,21 @@
 "ozet": "Many stochastic systems come with several models of the same random dynamics, each built for a different purpose: a reduced model of one part of a molecular complex, a camera that resolves one part of a flow, a controller for a power grid. We ask whether such emph{path experts} can be reused, without rebuilding them…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gaz",
-"alan": "fizik"
+"alan": "kimya"
+},
+{
+"id": "arxiv:2612.37287",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
+"tur": "makale",
+"baslik": "Model-Free Stability Rules in Intermetallics from Simple Geometrical Packing",
+"link": "https://arxiv.org/abs/2612.37287",
+"yazar": "Ye Wen, Daniel Schwalbe-Koda",
+"tarih": "2026-12-22T15:27:17Z",
+"ozet": "Data-driven searches have proposed millions of stable inorganic crystals, but rarely derive new physical principles to explain trends among proposed structures and properties. Here, we show that a single geometric descriptor, the hard-sphere packing factor, can efficiently propose stable intermetallic compounds…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "kimya"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-people-sick-science-leisure-sickness.html",
@@ -3534,6 +3754,20 @@
 "alan": "yer"
 },
 {
+"id": "arxiv:2612.37230",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
+"tur": "makale",
+"baslik": "Competing Double-Q Orders in a Frustrated Tetragonal Antiferromagnet EuGa$_2$Al$_2$",
+"link": "https://arxiv.org/abs/2612.37230",
+"yazar": "Victor Ukleev, Oleg I. Utesov, Kevin Allen +8",
+"tarih": "2026-12-22T15:00:54Z",
+"ozet": "Complex noncollinear magnetic textures offer promising opportunities for next-generation spintronics, where stabilization and control of distinct magnetic states are essential. Here, small-angle neutron scattering and theoretical calculations are combined to investigate the centrosymmetric tetragonal antiferromagnet…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "manyetizma",
+"alan": "kimya"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-tool-menopause-treatment.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -3544,6 +3778,20 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "arxiv:2612.37226",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
+"tur": "makale",
+"baslik": "Single-particle energy renormalization limits coupled-cluster theory for metals",
+"link": "https://arxiv.org/abs/2612.37226",
+"yazar": "Meng-Fu Chen, Joonho Lee",
+"tarih": "2026-12-22T14:58:24Z",
+"ozet": "Ring summation and renormalizing single-particle energies are two ways to avoid the infrared divergence of finite-order perturbation theory in metals, both of which are present in coupled-cluster theory with single and double excitations (CCSD). We show that combining renormalized single-particle energies with ring…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "kimya"
 },
 {
 "id": "arxiv:2612.37204",
@@ -9619,20 +9867,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.35300",
-"kaynak": "arxiv-mat",
-"kaynak_ad": "arXiv · Materials",
-"tur": "makale",
-"baslik": "Mixed quantum-classical simulations of charge and energy transfer in a singlet fission-active donor-acceptor complex using anharmonic vibronic coupling models",
-"link": "https://arxiv.org/abs/2612.35300",
-"yazar": "Karin S. Thalmann, Johan E. Runeson, Pedro B. Coto +1",
-"tarih": "2026-12-21T17:33:28Z",
-"ozet": "Singlet fission is a photophysical process converting an excited singlet state to two triplet states that could be utilized to enhance the efficiency of solar cells beyond the Shockley-Queisser limit. In our previous work [J. Chem. Theory Comput. 22, 2129 (2026)], we analyzed singlet fission as well as charge and…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "kimya"
-},
-{
 "id": "arxiv:2612.35289",
 "kaynak": "arxiv-earth",
 "kaynak_ad": "arXiv · Atmosphere & Geophysics",
@@ -9759,34 +9993,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.35225",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Heat-driven capillarity beyond phase coexistence",
-"link": "https://arxiv.org/abs/2612.35225",
-"yazar": "Bonan Xu, Huiyuan Tian, Chihyung Wen",
-"tarih": "2026-12-21T17:03:07Z",
-"ozet": "Above its critical pressure, a pure fluid supports steep density gradients without liquid-vapour coexistence. We show that a single-phase density layer can resist stretching and drive finite relative deformation even as its tension tends to zero. In a nonlocal mean-field model, isotropic attraction gives planar layers…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.35223",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Rapid state expansion of a levitated nanoparticle in an optical bottle beam",
-"link": "https://arxiv.org/abs/2612.35223",
-"yazar": "Thomas Dinter, Lorenzo Dania, Lukas Novotny +1",
-"tarih": "2026-12-21T17:02:21Z",
-"ozet": "Levitated optomechanics investigates the quantum motion of solid-state objects in levitation. We levitate a dielectric nanoparticle in a single-beam optical trap (motional frequency 47 kHz) that can be switched to an inverted-potential configuration (inverted frequency 70 kHz) on a nanosecond timescale. The inverted…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.35206",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -9843,20 +10049,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.35177",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Pump modeling of a thin-disk Yb$^{3+}$:YAG active element with a beveled side surface: absence of parasitic lasing",
-"link": "https://arxiv.org/abs/2612.35177",
-"yazar": "I. R. Khairulin, M. R. Volkov, E. A. Perevezentsev +2",
-"tarih": "2026-12-21T16:43:19Z",
-"ozet": "A theoretical model is proposed for describing the pumping of a thin-disk Yb^{3+}:YAG active element with a beveled side surface taking into account the generation of amplified spontaneous emission. A condition of the absence of parasitic lasing is derived, which relates the geometric dimensions of the active element…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-air-quality-offices-affect-employees.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -9905,34 +10097,6 @@
 "ozet": "Holiday week weather: Strong winter storm to bring arctic blast, travel troubles A car drives along a road during a winter storm on January 21, 2025, in Tallahassee, Florida (Image credit: M. Rodriguez/Getty Images) December 22, 2026 Weather this week will likely bring major holiday hassles to many Americans trying to…",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "arxiv:2612.35094",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Stable windowless liquid sheets for spectroscopy of highly viscous aqueous solutions",
-"link": "https://arxiv.org/abs/2612.35094",
-"yazar": "Kilian Scheffter, Julian Kirchner, Jonathan Will +4",
-"tarih": "2026-12-21T16:06:19Z",
-"ozet": "Field-resolved spectroscopy of aqueous solutions is challenging due to strong water absorption and optical artifacts introduced by conventional window-based sample cells, particularly when investigating highly concentrated and viscous samples. Here, we present a stable, windowless liquid-sheet platform for…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.35066",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "In silico-trained lensless multi-core fiber endoscopy for label-free subcellular imaging",
-"link": "https://arxiv.org/abs/2612.35066",
-"yazar": "Tijue Wang, Jakob Dremel, Sven Richter +8",
-"tarih": "2026-12-21T15:53:18Z",
-"ozet": "Label-free lensless fiber endoscopy offers minimally invasive imaging of deep tissue using endogenous contrast, but achieving high resolution intraoperatively remains challenging. The lack of a tractable, high-fidelity forward model of multi-core fiber (MCF) image formation ties learning-based reconstruction to…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.35057",
@@ -9985,20 +10149,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "arxiv:2612.35026",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Theory and simulation of polychromatic laser guide star return flux",
-"link": "https://arxiv.org/abs/2612.35026",
-"yazar": "Dominik Lentrodt, Martin Enderlein, Manuel Brekenfeld +3",
-"tarih": "2026-12-21T15:32:40Z",
-"ozet": "Polychromatic laser guide stars (pLGSs) promise a self-contained, on-axis measurement of the atmospheric tip/tilt, which conventional sodium laser guide stars cannot provide. Their feasibility hinges on the achievable return flux, in particular in the ultraviolet. Here, we develop a general and modular theoretical…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "ruzgar",
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.34972",
@@ -10321,20 +10471,6 @@
 "kredi": "Phys.org",
 "sim": "roket",
 "alan": "kimya"
-},
-{
-"id": "arxiv:2612.34745",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Fermi liquid theory of intraband high harmonic generation",
-"link": "https://arxiv.org/abs/2612.34745",
-"yazar": "Lewis Ross, Javier Rivera Dean, Philipp Stammer +1",
-"tarih": "2026-12-21T13:16:38Z",
-"ozet": "In this work we model the electron dynamics which produce high harmonic generation (HHG) in solids using the well established theories of Fermi gases and Fermi liquids within the tight binding model on the square lattice. This enables us to form a quasi-analytical theory of HHG in square lattice solids whose electron…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gaz",
-"alan": "fizik"
 },
 {
 "id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261218015837.htm",
