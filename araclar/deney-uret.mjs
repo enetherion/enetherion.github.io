@@ -32,6 +32,7 @@ ${dunya ? '<script src="/sosyal/dunya.js"></script>\n' : ''}<script src="/sosyal
 <script src="/sosyal/deney.js"></script>
 <script>
 ${kod}</script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>
@@ -46,4 +47,5 @@ degis('index.html', /<!--LAB-->[\s\S]*<!--\/LAB-->/, '<!--LAB-->\n  <div class="
 degis('sosyal/tema.js', /const SIMS = \[[^\]]*\];/, `const SIMS = ${ids};`);
 degis('sw.js', /const SIMS = \[[^\]]*\];/, `const SIMS = ${ids};`);
 degis('cevrimdisi.html', /const S=\[\[[\s\S]*?\]\];/, 'const S=' + JSON.stringify(D.map((d) => [d.id, ...d.ad])) + ';');
+degis('sosyal/video-bilgi.js', /export const SIMLER = \[\[[\s\S]*?\]\];/, 'export const SIMLER = ' + JSON.stringify(D.map((d) => [d.id, ...d.ad])) + ';');
 console.log(n, 'sayfa üretildi;', D.length, 'deney listelendi');

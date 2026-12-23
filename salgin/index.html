@@ -45,6 +45,7 @@ Deney({
   sina(S) { const kos = (o) => { S.ayarla({ bul: 45, sur: 8, asi: 0, ev: 0, ...o }); for (let i = 0; i < 60 * 150 && say("i"); i++) { S.zaman += 1 / 60; this.adim(S, 1 / 60); } return top_ / NK; }; const a = kos({}), v = kos({ asi: 85 }), e = kos({ ev: 85 }); const t = say("s") + say("i") + say("r") + say("a"); return [["önlemsiz çoğu hastalanır (>%60)", +(a > 0.6), 1, 0], ["%85 aşıda salgın söner (<%6)", +(v < 0.06), 1, 0], ["evde kalınca azalır", +(e < a * 0.6), 1, 0], ["kişi sayısı korunur", t, NK, 0]]; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

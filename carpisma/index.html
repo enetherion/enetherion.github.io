@@ -49,6 +49,7 @@ Deney({
   sina(S) { S.ayarla({ m1: 3, v1: 2, m2: 1, v2: -1, e: 1 }); const e0 = on.e, p0 = on.p; for (let i = 0; i < 4000 && !carp; i++) this.adim(S, 1 / 1000); const o = [["esnek: altın hızı", A.v, 0.5, 1e-9], ["esnek: mavi hızı", B.v, 3.5, 1e-9], ["enerji korunumu", EK(S, A.v, B.v) / e0, 1, 1e-9], ["momentum korunumu", (3 * A.v + B.v) / p0, 1, 1e-9]]; S.ayarla({ e: 0 }); for (let i = 0; i < 4000 && !carp; i++) this.adim(S, 1 / 1000); o.push(["yapışınca hızlar eşit", A.v, B.v, 1e-9]); return o; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

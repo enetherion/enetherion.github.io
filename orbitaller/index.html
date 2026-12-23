@@ -60,6 +60,7 @@ Deney({
   sina() { const o = []; for (const [n, l] of [[1, 0], [3, 2], [4, 1], [6, 3]]) { let t = 0, r1 = 0; for (let r = 0.0025; r < 200; r += 0.005) { const q = (Rnl(n, l, r) * r) ** 2 * 0.005; t += q; r1 += q * r; } o.push([n + AD[l] + " olasılık toplamı", t, 1, 1e-4], [n + AD[l] + " ortalama uzaklık (a₀)", r1, 0.5 * (3 * n * n - l * (l + 1)), 1e-4]); } return o; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

@@ -46,6 +46,7 @@ Deney({
   sina(S) { S.ayarla({ mod: "atma", uc: "sabit", ger: 10, yog: 0.4, son: 0 }); const T = 1.1 / 5, tt = T / 2 + 3 / 5; S.ilerle(tt); let en = 0, yer = 0; for (let i = 0; i <= N; i++) if (u[i] > en) { en = u[i]; yer = i * dx; } const o = [["atmanın yeri (m)", yer, 3, 0.01]]; S.ilerle(2 * 1 / 5); let mn = 0; for (const q of u) mn = Math.min(mn, q); o.push(["sabit uçtan ters döner", mn, -0.24, 0.02]); S.ayarla({ uc: "serbest" }); S.ilerle(tt + 0.4); let mp = 0; for (const q of u) mp = Math.max(mp, q); o.push(["serbest uçtan düz döner", mp, 0.24, 0.02]); return o; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

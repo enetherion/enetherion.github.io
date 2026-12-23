@@ -75,6 +75,7 @@ Deney({
   sina(S) { S.ayarla({ hiz: 30, aci: 40, yuk: 0, hava: false, yer: "dunya" }); const a = tam(S, 0); const o = [["menzil v²sin2θ/g", a.x, 900 * Math.sin(80 * Math.PI / 180) / 9.81, 1e-3], ["tepe v²sin²θ/2g", a.tepe, (30 * Math.sin(40 * Math.PI / 180)) ** 2 / 19.62, 1e-3]]; const b = { x: 0, y: 1e4, vx: 0, vy: 0, t: 0, tepe: 0, ucus: true }; S.ayarla({ hava: true, top: "pinpon" }); for (let i = 0; i < 4800; i++) ad(b, kat(S), 9.81, 1 / 240); o.push(["pinpon limit hızı (m/s)", -b.vy, Math.sqrt(9.81 / kat(S)), 1e-3]); return o; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

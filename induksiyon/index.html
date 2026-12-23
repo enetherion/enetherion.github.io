@@ -47,6 +47,7 @@ Deney({
   sina(S) { S.ayarla({ har: "oto", hiz: 0.5, sar: 800, guc: 1.5 }); let top_ = 0, mx = 0; for (let i = 0; i < 1200; i++) { S.zaman += 1 / 1200; this.adim(S, 1 / 1200); top_ += emf / 1200; mx = Math.max(mx, Math.abs(emf)); } let a = 0; for (let i = 0; i < 20000; i++) { const t = i / 20000, zz = -0.13 * Math.cos(Math.PI * t), vv = 0.13 * Math.PI * Math.sin(Math.PI * t), e = 1e-6; a = Math.max(a, Math.abs((aki(S, zz + e) - aki(S, zz - e)) / (2 * e) * vv)); } const f1 = MU * 1.5 / (2 * RB) * 800; return [["bir geçişte toplam ∫V dt = 0", top_, 0, 2e-6], ["tepe gerilim dΦ/dz·v", mx, a, 2e-3], ["merkez akısı ≤ dipol akısı", +(aki(S, 0) < f1 && aki(S, 0) > 0.6 * f1), 1, 0]]; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

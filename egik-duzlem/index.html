@@ -50,6 +50,7 @@ Deney({
   sina(S) { S.ayarla({ aci: 0, yuz: "ahsap" }); egiliyor = true; for (let i = 0; i < 480 * 12 && !yakalanan; i++) { S.zaman += 1 / 480; this.adim(S, 1 / 480); } const o = [["kayma açısı atan(μ)", yakalanan, Math.atan(0.45) * 180 / Math.PI, 0.002]]; S.ayarla({ aci: 30, yuz: "ahsap" }); v = 1e-5; S.ilerle(0.5); o.push(["0,5 s sonra hız", v, gg * (0.5 - 0.3 * Math.cos(Math.PI / 6)) * 0.5, 0.005]); return o; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

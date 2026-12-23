@@ -63,6 +63,7 @@ Deney({
   sina(S) { S.ayarla({ eg: 23.44, seh: "istanbul" }); const d = dek(S, 171.3); return [["21 Haziran deklinasyon", d, 23.44, 1e-3], ["İstanbul en uzun gün (sa)", gunduz(41, d), 2 * Math.acos(-Math.tan(41 * DR) * Math.tan(23.44 * DR)) / DR / 15, 1e-3], ["ekvatorda her gün 12 sa", gunduz(0, d), 12, 1e-9], ["Svalbard'da 24 sa", gunduz(78.2, d), 24, 0], ["ekinoksta ekvator enerjisi = S/π", enerji(0, 0), 1361 / Math.PI, 1e-9]]; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

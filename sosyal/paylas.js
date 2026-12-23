@@ -1,9 +1,9 @@
 // "Toplulukta paylaş" düğmesi: her simülasyon sayfasına eklenir.
 // Simülasyonun kendi "Paylaş" düğmesinin ürettiği bağlantıyı ve sahnenin ekran görüntüsünü alır,
 // tarayıcının oturum belleğine koyar ve topluluk sayfasını açar (orada gönderiye eklenir).
-(function () {
+window.paylasKur = function () {
   const shareBtn = document.getElementById("share");
-  if (!shareBtn) return;
+  if (!shareBtn || document.getElementById("communityShare")) return;
   const sim = location.pathname.split("/").filter(Boolean).pop();
   const tr = () => (document.documentElement.lang || "en").startsWith("tr");
 
@@ -74,4 +74,5 @@
     catch { sessionStorage.setItem("paylasim", JSON.stringify({ sim, url, img: null })); }
     location.href = "../topluluk/?yeni=1&lang=" + (tr() ? "tr" : "en");
   };
-})();
+};
+window.paylasKur();

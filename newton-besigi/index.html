@@ -51,6 +51,7 @@ Deney({
   sina(S) { const cik = (n) => { S.ayarla({ kal: n, iki: false, e: 1 }); let mx = [0, 0, 0, 0, 0]; const T = 2 * Math.PI * Math.sqrt(Lm / gg) * (1 + 0.62 ** 2 / 16); S.ilerle(T / 2); return th.map((x) => x > 0.55 ? 1 : 0).join(""); }; const a = cik(1), b = cik(2), d = cik(3); return [["1 bilye → sağdan 1", +(a === "00001"), 1, 0], ["2 bilye → sağdan 2", +(b === "00011"), 1, 0], ["3 bilye → sağdan 3", +(d === "00111"), 1, 0]]; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

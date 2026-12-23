@@ -53,6 +53,7 @@ Deney({
   sina(S) { S.ayarla({ sic: 0.45, yer: 0.03 }); const e = () => sic() * N + pot, e0 = e(); for (let i = 0; i < 4000; i++) adim(S, 0.005, false); const o = [["enerji korunumu (ısı kaynağı kapalı)", (e() - e0) / N, 0, 0.004]]; let t = 0; for (let i = 0; i < 31000; i++) { adim(S, 0.005, true); if (i >= 1000) t += sic() / 30000; } o.push(["ölçülen sıcaklık = ayar", t, 0.45, 0.02]); S.ayarla({ sic: 0.2 }); S.ilerle(20); let d = duzen(); o.push(["katıda düzen ψ₆", d.psi, 0.93, 0.08]); S.ayarla({ sic: 0.5 }); S.ilerle(30); d = duzen(); o.push(["sıvıda düzen düşük (<0,62)", +(d.psi * d.bagli < 0.62), 1, 0]); return o; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>

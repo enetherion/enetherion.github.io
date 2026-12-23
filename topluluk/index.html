@@ -137,7 +137,10 @@
   .stkb { display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 4px; }
   .stkb span { font-size:34px; } .stkb small { font-size:11px; color:var(--muted); text-align:center; }
   .simgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; }
-  .simb { text-align:left; padding:10px; }
+  .simb { display:flex; align-items:center; justify-content:flex-start; gap:10px; text-align:left; padding:7px; min-width:0; }
+  .simb span { min-width:0; font-size:13.5px; line-height:1.3; overflow-wrap:anywhere; hyphens:auto; }
+  .simb[hidden] { display:none; } .simb img { width:56px; height:35px; object-fit:cover; border-radius:4px; flex:none; }
+  .simara { width:100%; margin-bottom:8px; }
   .gifgrid { columns:3 120px; column-gap:6px; margin-top:8px; }
   .gifb { display:block; width:100%; padding:0; margin:0 0 6px; border:0; background:#000; border-radius:8px; overflow:hidden; break-inside:avoid; }
   .gifb img { display:block; width:100%; height:auto; }
@@ -364,6 +367,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/deneyler.js"></script>
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
 
@@ -616,7 +620,10 @@ function go(q) { history.pushState(null, "", link(q)); route(); }
 window.spaGo = (q) => { delete q.lang; go(q); scrollTo(0, 0); };
 window.addEventListener("popstate", () => route());
 // Yalnızca bu sitenin simülasyon yolları kabul edilir
-const SIMS = Object.keys(I18N.en.sims);
+// Deney adları tek listeden gelir: sosyal/deneyler.js
+for (const [l, i] of [["tr", 0], ["en", 1]]) I18N[l].sims = Object.fromEntries(window.DENEYLER.map((d) => [d.id, d.ad[i]]));
+const SIMS = window.DENEYLER.map((d) => d.id);
+const sade = (s) => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
 const safeSimUrl = (u) => (typeof u === "string" && /^\/[a-z-]+\/(\?[^<>"'\s]*)?$/.test(u) && SIMS.includes(u.split("/")[1]) ? ".." + u : null);
 
 let sb = null, session = null, me = null;     // me: kendi profilim
@@ -2126,8 +2133,11 @@ async function renderChat(username, grp = null) {
       tray.append(g);
     } else if (mode === "sim") {
       const g = el("div", "simgrid");
-      for (const s of SIMS) {
-        const b = el("button", "simb"); b.type = "button"; b.textContent = "🧪 " + (t("sims")[s] || s);
+      const ara = el("input", "simara"); ara.type = "search"; ara.placeholder = lang === "tr" ? "Deney ara…" : "Search experiments…"; ara.setAttribute("aria-label", ara.placeholder);
+      ara.oninput = () => { const w = sade(ara.value).split(/\s+/).filter(Boolean); for (const b of g.children) b.hidden = !w.every((x) => b.dataset.ara.includes(x)); };
+      tray.append(ara);
+      for (const { id: s, ad, oz, an } of window.DENEYLER) {
+        const b = el("button", "simb"); b.type = "button"; b.dataset.ara = sade([...ad, ...oz, an].join(" ")); const im = el("img"); im.src = `/kapak/${s}.webp`; im.alt = ""; im.loading = "lazy"; b.append(im, el("span", null, t("sims")[s]));
         b.onclick = async () => { if (await sendMsg("sim", { sim: s }, ta.value.trim())) { ta.value = ""; grow(); closeTray(); } }; g.append(b);
       }
       tray.append(g);

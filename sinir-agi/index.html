@@ -48,6 +48,7 @@ Deney({
   sina(S) { S.ayarla({ veri: "halka", kat: 2, nor: 4 }); const k = kat(S), ix = [0, 1, 2, 3, 4, 5, 6, 7], { D } = egim(k, ix); let e = 0; W.forEach((w, l) => { for (let i = 0; i < w.length; i += 3) { const o = w[i]; w[i] = o + 1e-5; const a = egim(k, ix).L; w[i] = o - 1e-5; const b = egim(k, ix).L; w[i] = o; e = Math.max(e, Math.abs((a - b) / 2e-5 - D[l][i])); } }); const kos = (o, n) => { S.ayarla({ hiz: 0.015, ...o }); for (let i = 0; i < n; i++) egit(S); return basari(S); }; return [["geri yayılım = sayısal türev", e, 0, 1e-7], ["halka öğrenildi (≥%95)", +(kos({ kat: 1, nor: 5 }, 2500) >= 0.95), 1, 0], ["dama öğrenildi (≥%93)", +(kos({ veri: "xor", kat: 1, nor: 6 }, 3000) >= 0.93), 1, 0], ["gizli katmansız halkayı ayıramaz (<%75)", +(kos({ veri: "halka", kat: 0 }, 1500) < 0.75), 1, 0], ["sarmal öğrenildi (≥%90)", +(kos({ veri: "sarmal", kat: 3, nor: 10 }, 9000) >= 0.9), 1, 0]]; },
 });
 </script>
+<script src="/sosyal/paylas.js"></script>
 <script src="/sosyal/uygulama.js"></script>
 <script src="/sosyal/tema.js"></script>
 </body>
