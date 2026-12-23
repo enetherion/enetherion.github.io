@@ -1,11 +1,11 @@
 {
-"guncellendi": "2026-12-23T17:59:58Z",
+"guncellendi": "2026-12-23T19:14:48Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
-"hubble": 0,
+"hubble": 10,
 "noirlab": 10,
 "esa": 15,
 "aps": 20,
@@ -70,6 +70,138 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-molecular-lung-arteries-narrow-pulmonary.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Molecular switch helps explain how lung arteries narrow in a form of pulmonary hypertension",
+"link": "https://medicalxpress.com/news/2026-12-molecular-lung-arteries-narrow-pulmonary.html",
+"tarih": "2026-12-23T19:00:06Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-atrial-fibrillation-men.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Exercise does not cause atrial fibrillation in men, study shows",
+"link": "https://medicalxpress.com/news/2026-12-atrial-fibrillation-men.html",
+"tarih": "2026-12-23T19:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-simpler-route-polymers-mechanical.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "A simpler route to polymers that change color under mechanical force",
+"link": "https://phys.org/news/2026-12-simpler-route-polymers-mechanical.html",
+"tarih": "2026-12-23T18:40:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-skin-immune-stem-cell-transplantation.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "How the skin's immune system finds its balance after stem cell transplantation",
+"link": "https://medicalxpress.com/news/2026-12-skin-immune-stem-cell-transplantation.html",
+"tarih": "2026-12-23T18:20:10Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-tough-hydrogels-mimic-hagfish-slime.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Tough, self-healing hydrogels that mimic hagfish slime could help limit flood damage",
+"link": "https://phys.org/news/2026-12-tough-hydrogels-mimic-hagfish-slime.html",
+"tarih": "2026-12-23T18:20:08Z",
+"kredi": "Phys.org",
+"sim": "optik",
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-gene-knockout-lab-grown-heart.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "A single-gene knockout makes lab-grown heart cells less vulnerable to T cell attack",
+"link": "https://medicalxpress.com/news/2026-12-gene-knockout-lab-grown-heart.html",
+"tarih": "2026-12-23T18:20:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-fluorescent-marker-reveals-early-inflammation.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Fluorescent marker reveals an early step in inflammation inside living cells",
+"link": "https://medicalxpress.com/news/2026-12-fluorescent-marker-reveals-early-inflammation.html",
+"tarih": "2026-12-23T18:00:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-uncovering-routine-sonication-preferentially-fragments.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Uncovering how routine sonication preferentially fragments disordered proteins in proteomics",
+"link": "https://phys.org/news/2026-12-uncovering-routine-sonication-preferentially-fragments.html",
+"tarih": "2026-12-23T18:00:06Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "biyoloji"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-uncovering-routine-sonication-preferentially-fragments.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Uncovering how routine sonication preferentially fragments disordered proteins in proteomics",
+"link": "https://phys.org/news/2026-12-uncovering-routine-sonication-preferentially-fragments.html",
+"tarih": "2026-12-23T18:00:06Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-exploring-epigenetic-mechanisms-htlv-inflammation.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Exploring the epigenetic mechanisms behind HTLV-1-associated inflammation",
+"link": "https://medicalxpress.com/news/2026-12-exploring-epigenetic-mechanisms-htlv-inflammation.html",
+"tarih": "2026-12-23T18:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-trawling-complex-consequences-carbon.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Trawling has complex consequences for the carbon cycle",
+"link": "https://phys.org/news/2026-12-trawling-complex-consequences-carbon.html",
+"tarih": "2026-12-23T18:00:02Z",
+"kredi": "Phys.org",
+"sim": "ruzgar",
+"alan": "yer"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-neighborhood-landscape-brain-health.html",
 "kaynak": "medxpress",
@@ -552,6 +684,34 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "kimya"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015033",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Sequence-based predictability of non-canonical RNA interactions is highly motif-specific",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015033",
+"tarih": "2026-12-23T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Paulina Hladki, Marta Szachniuk",
+"ozet": "by Paulina Hladki, Marta Szachniuk RNA tertiary architecture is stabilized by both canonical and non-canonical base pairs, yet the degree to which non-canonical interaction patterns are directly encoded in primary sequences remains poorly understood. In this study, we developed a pairwise deep learning framework, the…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015032",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Dynamic routing on a static structure: Neuromodulatory gating of cortical wave propagation",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015032",
+"tarih": "2026-12-23T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Rishikesan Maran, James M. Shine, Ben D. Fulcher +1",
+"ozet": "by Rishikesan Maran, James M. Shine, Ben D. Fulcher, Eli J. Müller Stimulus-evoked cortical responses range from tightly localized activations to spatially extended traveling waves, yet the mechanisms through which these distinct regimes are flexibly recruited remain unclear. Based on neuroanatomical and neuroimaging…",
+"sim": "dalgalar",
+"alan": "biyoloji"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-zealand-neighborhoods-hotter-planners-room.html",
@@ -2836,18 +2996,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-noninvasive-liver-screening-colonoscopy-feasible.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Noninvasive liver assessment at time of screening colonoscopy is feasible, effective",
-"link": "https://medicalxpress.com/news/2026-12-noninvasive-liver-screening-colonoscopy-feasible.html",
-"tarih": "2026-12-22T23:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-metal-free-phosphor-blue-microsecond.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -2883,30 +3031,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-doctor-er-urgent.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A doctor's take: A guide for choosing the ER vs. urgent care",
-"link": "https://medicalxpress.com/news/2026-12-doctor-er-urgent.html",
-"tarih": "2026-12-22T22:20:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-scientists-molecular-natural-defense-alzheimer.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Scientists find the molecular switch behind a natural defense against Alzheimer's disease",
-"link": "https://medicalxpress.com/news/2026-12-scientists-molecular-natural-defense-alzheimer.html",
-"tarih": "2026-12-22T22:20:04Z",
-"kredi": "Medical Xpress",
-"sim": "gaz",
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-sensor-technology-ai-human-animal.html",
@@ -2945,18 +3069,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-tool-doctors-personalize-treatment.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Researchers develop AI tool to help doctors personalize treatment plans",
-"link": "https://medicalxpress.com/news/2026-12-ai-tool-doctors-personalize-treatment.html",
-"tarih": "2026-12-22T22:00:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-phase-century-energy-efficient.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -2967,18 +3079,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-qa-adults-partner-gun-threats.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Q&A: 1 in 10 adults face partner gun threats; holidays add risk",
-"link": "https://medicalxpress.com/news/2026-12-qa-adults-partner-gun-threats.html",
-"tarih": "2026-12-22T22:00:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "nasa:https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
@@ -3004,18 +3104,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-qa-social-factors-genetic-heart.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Q&A: How social factors influence genetic risk predictions for heart disease",
-"link": "https://medicalxpress.com/news/2026-12-qa-social-factors-genetic-heart.html",
-"tarih": "2026-12-22T21:40:09Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-events-year-advance.html",
@@ -6285,18 +6373,6 @@
 "baslik": "New guide explores the human side of rewilding",
 "link": "https://phys.org/news/2026-12-explores-human-side-rewilding.html",
 "tarih": "2026-12-22T12:23:54Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-dna-reveals-wealth-tiny-animals.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "DNA reveals a wealth of tiny animals in Antarctic seabed sediments",
-"link": "https://phys.org/news/2026-12-dna-reveals-wealth-tiny-animals.html",
-"tarih": "2026-12-22T12:20:06Z",
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
@@ -12104,18 +12180,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-city-kumasi-urban-maize-fields.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "City waste may explain why Kumasi's urban maize fields are richer in phosphorus",
-"link": "https://phys.org/news/2026-12-city-kumasi-urban-maize-fields.html",
-"tarih": "2026-12-21T14:10:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004165",
 "kaynak": "plos-bio",
 "kaynak_ad": "PLOS Biology",
@@ -13979,20 +14043,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014453",
-"kaynak": "plos-comp",
-"kaynak_ad": "PLOS Computational Biology",
-"tur": "makale",
-"baslik": "Validation of a multiscale Hill-type actuator against comprehensive benchmarks of motor unit and muscle force measurements",
-"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014453",
-"tarih": "2026-12-18T14:00:00Z",
-"kredi": "PLOS (CC BY 4.0)",
-"yazar": "Andrea Sgarzi, Arnault H. Caillet, Matthew Millard +7",
-"ozet": "by Andrea Sgarzi, Arnault H. Caillet, Matthew Millard, Sven Weidner, Nicos Haralabidis, Théo Meranger, Bart Bolsterlee, Dario Farina, Nigel H. Lovell, Luca Modenese Computational Hill-type muscle models are widely used to simulate muscle force production because of their efficiency and physiological interpretability.…",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261216074037.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -14323,19 +14373,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
-},
-{
-"id": "elife:https://elifesciences.org/articles/112525",
-"kaynak": "elife",
-"kaynak_ad": "eLife",
-"tur": "makale",
-"baslik": "Limitations of pupil diameter as a proxy for modes of locus coeruleus activity",
-"link": "https://elifesciences.org/articles/112525",
-"tarih": "2026-12-18T00:00:00Z",
-"kredi": "eLife (CC BY 4.0)",
-"ozet": "The locus coeruleus-norepinephrine (LC-NE) system plays multiple roles in higher brain function that are thought to depend on its mode of activation, which reflects relationships between baseline and evoked activation levels. These relationships are evident in both single-unit LC activity and proposed physiological…",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261214215242.htm",
