@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-23T20:59:55Z",
+"guncellendi": "2026-12-23T21:56:43Z",
 "kaynak_durumu": {
-"nasa": 0,
+"nasa": 10,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -70,6 +70,90 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-sonographic-enthesitis-score-diagnosis-psoriatic.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Novel sonographic enthesitis score can support diagnosis of psoriatic arthritis",
+"link": "https://medicalxpress.com/news/2026-12-sonographic-enthesitis-score-diagnosis-psoriatic.html",
+"tarih": "2026-12-23T21:40:05Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-protein-buildup-neurodegenerative-diseases.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "One protein's buildup is associated with three neurodegenerative diseases",
+"link": "https://medicalxpress.com/news/2026-12-protein-buildup-neurodegenerative-diseases.html",
+"tarih": "2026-12-23T21:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-zebra-finches-brain-clock-songs.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Zebra finches use the same brain clock to remember songs and sing them",
+"link": "https://phys.org/news/2026-12-zebra-finches-brain-clock-songs.html",
+"tarih": "2026-12-23T21:20:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-astrocytes-stars-brain-metastases.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Astrocytes—rising stars in the fight against brain metastases",
+"link": "https://medicalxpress.com/news/2026-12-astrocytes-stars-brain-metastases.html",
+"tarih": "2026-12-23T21:20:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-friendly-amber.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "'Bat-friendly' amber lighting may not be so bat-friendly after all",
+"link": "https://phys.org/news/2026-12-friendly-amber.html",
+"tarih": "2026-12-23T21:00:08Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-doesnt-lung-cancer-mutations-tumors.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Smoking doesn't just cause lung cancer—it shapes which mutations help tumors grow",
+"link": "https://medicalxpress.com/news/2026-12-doesnt-lung-cancer-mutations-tumors.html",
+"tarih": "2026-12-23T21:00:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-higher-inflammation-marker-faster-cognitive.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Higher levels of inflammation marker associated with faster cognitive decline",
+"link": "https://medicalxpress.com/news/2026-12-higher-inflammation-marker-faster-cognitive.html",
+"tarih": "2026-12-23T21:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-glp-linked-cardiovascular-adults-liver.html",
 "kaynak": "medxpress",
@@ -908,30 +992,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-cardiac-anatomy-success-mitral-valve.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Cardiac anatomy could influence the success of mitral valve replacement",
-"link": "https://medicalxpress.com/news/2026-12-cardiac-anatomy-success-mitral-valve.html",
-"tarih": "2026-12-23T13:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-qa-tiktok-misinformation-children-melatonin.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Q&A: A wake-up call on TikTok misinformation about children's melatonin use",
-"link": "https://medicalxpress.com/news/2026-12-qa-tiktok-misinformation-children-melatonin.html",
-"tarih": "2026-12-23T13:10:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-modular-giant-braided-molecular-architectures.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -944,30 +1004,6 @@
 "alan": "kimya"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-gut-enzyme-leakage-aging-affects.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Gut enzyme leakage may help explain how aging affects organs",
-"link": "https://medicalxpress.com/news/2026-12-gut-enzyme-leakage-aging-affects.html",
-"tarih": "2026-12-23T13:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-health.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "AI is already part of your health care, often without you knowing",
-"link": "https://medicalxpress.com/news/2026-12-ai-health.html",
-"tarih": "2026-12-23T12:40:05Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261212075410.htm",
 "kaynak": "sd-life",
 "kaynak_ad": "ScienceDaily · Plants & Animals",
@@ -978,18 +1014,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-global-gap-healthy-aging-widens.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Global gap in healthy aging widens to 35 years, new study finds",
-"link": "https://medicalxpress.com/news/2026-12-global-gap-healthy-aging-widens.html",
-"tarih": "2026-12-23T12:20:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
@@ -1050,6 +1074,32 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s164",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "Climbing a Molecule’s Vibrational Ladder",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s164",
+"tarih": "2026-12-23T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "The tip of a scanning tunneling microscope drives molecules into highly excited vibrational states with the prospect of controlling chemical reactions at the nanoscale. [Physics 19, s164] Published Wed Dec 23, 2026",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.s168",
+"kaynak": "aps",
+"kaynak_ad": "APS Physics",
+"tur": "haber",
+"baslik": "A Faster Way to Model the Gravitational-Wave Background",
+"link": "http://link.aps.org/doi/10.1103/Physics.19.s168",
+"tarih": "2026-12-23T10:00:00Z",
+"kredi": "APS Physics",
+"ozet": "A new analysis method could dramatically speed up the hunt for the sources that produce the low-frequency background of gravitational waves. [Physics 19, s168] Published Wed Dec 23, 2026",
+"sim": "gorelilik",
+"alan": "fizik"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
@@ -6210,18 +6260,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-hotter-cooler-temperatures-trees-leaf.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Hotter and cooler temperatures determine when trees leaf and bloom",
-"link": "https://phys.org/news/2026-12-hotter-cooler-temperatures-trees-leaf.html",
-"tarih": "2026-12-22T13:00:08Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-hotter-cooler-temperatures-trees-leaf.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -6414,18 +6452,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "yorunge",
 "alan": "uzay"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-explores-human-side-rewilding.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "New guide explores the human side of rewilding",
-"link": "https://phys.org/news/2026-12-explores-human-side-rewilding.html",
-"tarih": "2026-12-22T12:23:54Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "arxiv:2612.36897",
@@ -16606,32 +16632,6 @@
 "kredi": "ALMA (ESO/NAOJ/NRAO)",
 "ozet": "The lumpy, glowing patch at the center of this picture is the surface of Mira A, a red giant star about 330 light-years away in the constellation Cetus. Captured by the Atacama Large Millimeter/submillimeter Array (ALMA), the image also shows a giant loop of material ejected far away from the star. But what caused…",
 "sim": null,
-"alan": "uzay"
-},
-{
-"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.157",
-"kaynak": "aps",
-"kaynak_ad": "APS Physics",
-"tur": "haber",
-"baslik": "Symmetry Guides the Search for Magnetic Order",
-"link": "http://link.aps.org/doi/10.1103/Physics.19.157",
-"tarih": "2026-11-23T10:00:00Z",
-"kredi": "APS Physics",
-"ozet": "New symmetry-based computational approaches could make it easier to identify magnetic materials for spintronic devices and other technologies. [Physics 19, 157] Published Mon Nov 23, 2026",
-"sim": "manyetizma",
-"alan": "fizik"
-},
-{
-"id": "aps:http://link.aps.org/doi/10.1103/Physics.19.162",
-"kaynak": "aps",
-"kaynak_ad": "APS Physics",
-"tur": "haber",
-"baslik": "A Paradox That Still Puzzles Physicists",
-"link": "http://link.aps.org/doi/10.1103/Physics.19.162",
-"tarih": "2026-11-23T10:00:00Z",
-"kredi": "APS Physics",
-"ozet": "A survey of leading researchers finds broad agreement that information escapes from black holes—but little consensus on how, or whether the paradox is solved. [Physics 19, 162] Published Mon Nov 23, 2026",
-"sim": "karadelik",
 "alan": "uzay"
 },
 {
