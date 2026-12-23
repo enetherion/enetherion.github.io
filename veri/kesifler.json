@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T22:56:56Z",
+"guncellendi": "2026-12-23T23:53:43Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,55 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-family-doctor-trenches.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Looking for a family doctor? Here are some tips from the trenches",
+"link": "https://medicalxpress.com/news/2026-12-family-doctor-trenches.html",
+"tarih": "2026-12-23T23:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-added-farm-fields-atmosphere-source.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Rock added to farm fields can remove CO₂ from atmosphere without becoming a source",
+"link": "https://phys.org/news/2026-12-added-farm-fields-atmosphere-source.html",
+"tarih": "2026-12-23T23:20:02Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "yer"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-tiger-stripes-turing-theory-gel.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "How the tiger got its stripes: Putting Turing's theory to the test in a gel",
+"link": "https://phys.org/news/2026-12-tiger-stripes-turing-theory-gel.html",
+"tarih": "2026-12-23T23:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "nasa:https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
+"link": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
+"tarih": "2026-12-23T22:42:08Z",
+"kredi": "NASA",
+"ozet": "Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada Earth planning date: Monday, Dec. 21, 2026 I have the privilege of composing our last blog of the year as we plan our 14 sols of holiday activities, and what a year it has been for Curiosity and the science and engineering teams.…",
+"sim": "yorunge",
+"alan": "uzay"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-bobwhite-male-quail-individual-namesake.html",
 "kaynak": "physorg-bio",
@@ -888,18 +937,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-decoding-neuroscience-chronic-atopic-dermatitis.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Decoding the neuroscience of chronic itch in atopic dermatitis",
-"link": "https://medicalxpress.com/news/2026-12-decoding-neuroscience-chronic-atopic-dermatitis.html",
-"tarih": "2026-12-23T14:40:05Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-smart-combinations-farming-resilient-climate.html",
@@ -11754,18 +11791,6 @@
 "alan": "matematik"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-amazon-deforestation-locally-larger-areas.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Amazon deforestation can mean more rain locally but less across larger areas",
-"link": "https://phys.org/news/2026-12-amazon-deforestation-locally-larger-areas.html",
-"tarih": "2026-12-21T18:20:10Z",
-"kredi": "Phys.org",
-"sim": "ruzgar",
-"alan": "yer"
-},
-{
 "id": "arxiv:2612.35400",
 "kaynak": "arxiv-mat",
 "kaynak_ad": "arXiv · Materials",
@@ -13923,18 +13948,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-auroras-ice-pathway-life-chemical.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "From auroras to ice: A possible pathway toward life's chemical beginnings",
-"link": "https://phys.org/news/2026-12-auroras-ice-pathway-life-chemical.html",
-"tarih": "2026-12-18T22:40:01Z",
-"kredi": "Phys.org",
-"sim": "yorunge",
-"alan": "kimya"
 },
 {
 "id": "nasa:https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
