@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T16:05:58Z",
+"guncellendi": "2026-12-23T17:11:32Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -20,8 +20,8 @@
 "arxiv-astro": 25,
 "arxiv-quant": 15,
 "arxiv-gr": 15,
-"arxiv-matter": 15,
-"arxiv-particle": 15,
+"arxiv-matter": 0,
+"arxiv-particle": 0,
 "arxiv-phys": 15,
 "sd-health": 20,
 "sd-life": 20,
@@ -70,6 +70,139 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-skin-mites-awaken-immune-cells.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Skin mites awaken immune cells that help cancer drugs fight tumors",
+"link": "https://medicalxpress.com/news/2026-12-skin-mites-awaken-immune-cells.html",
+"tarih": "2026-12-23T17:00:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-secreted-protein-biomarkers-enable-early.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Secreted protein biomarkers enable early, noninvasive monitoring of dopaminergic differentiation",
+"link": "https://medicalxpress.com/news/2026-12-secreted-protein-biomarkers-enable-early.html",
+"tarih": "2026-12-23T17:00:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-ai-lymphoma-dogs.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "AI shows promise in diagnosing lymphoma in dogs",
+"link": "https://phys.org/news/2026-12-ai-lymphoma-dogs.html",
+"tarih": "2026-12-23T17:00:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-iv-huntington-therapy-early-benefit.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "IV Huntington's therapy shows early signs of benefit in first human trial",
+"link": "https://medicalxpress.com/news/2026-12-iv-huntington-therapy-early-benefit.html",
+"tarih": "2026-12-23T16:40:11Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-african-alcohol-sachet-sustain-reductions.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "African alcohol sachet bans failed to sustain reductions in availability",
+"link": "https://medicalxpress.com/news/2026-12-african-alcohol-sachet-sustain-reductions.html",
+"tarih": "2026-12-23T16:40:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-drought-tolerant-variants-amazonian-cacao.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Drought-tolerant variants discovered in Amazonian cacao trees",
+"link": "https://phys.org/news/2026-12-drought-tolerant-variants-amazonian-cacao.html",
+"tarih": "2026-12-23T16:40:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-chip-reveal-rare-cancers-differ.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Chip models reveal how two rare cancers differ in growing blood vessels",
+"link": "https://medicalxpress.com/news/2026-12-chip-reveal-rare-cancers-differ.html",
+"tarih": "2026-12-23T16:20:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-insight-fungal-tolerance-crop-disease.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "New insight into fungal tolerance points to better crop disease control",
+"link": "https://phys.org/news/2026-12-insight-fungal-tolerance-crop-disease.html",
+"tarih": "2026-12-23T16:20:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-eco-friendly-responsive-dyes-hair.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Eco-friendly light-responsive dyes change hair color within minutes",
+"link": "https://phys.org/news/2026-12-eco-friendly-responsive-dyes-hair.html",
+"tarih": "2026-12-23T16:20:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-opioid-persists-months-major-surgery.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Opioid prescribing persists months after major surgery for 1 in 8 patients in England",
+"link": "https://medicalxpress.com/news/2026-12-opioid-persists-months-major-surgery.html",
+"tarih": "2026-12-23T16:20:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "nasa:https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+"link": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+"tarih": "2026-12-23T16:02:41Z",
+"kredi": "NASA",
+"ozet": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover has operated for 5,112 Martian days, or sols (a Martian day is 24 hours, 39 minutes), which is one more…",
+"sim": "yorunge",
+"alan": "uzay"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-plasma-biomarkers-mri-cognitive-decline.html",
 "kaynak": "medxpress",
@@ -2545,6 +2678,19 @@
 "alan": "biyoloji"
 },
 {
+"id": "elife:https://elifesciences.org/articles/107316",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "ATG2A interacts with RAB1A and ARFGAP1 positive membranes during autophagosome biogenesis",
+"link": "https://elifesciences.org/articles/107316",
+"tarih": "2026-12-23T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "Autophagosomes form from seed membranes that expand through bulk-lipid transport via the bridge-like lipid transporter ATG2. The origins of the seed membranes and their relationship to the lipid transport machinery are poorly understood. Using proximity labeling and a variety of fluorescence microscopy techniques, we…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-estrogen-cream-social-media.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -2823,30 +2969,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-blood-markers-pulmonary-hypertension.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Blood markers point to a new way to assess pulmonary hypertension risk",
-"link": "https://medicalxpress.com/news/2026-12-blood-markers-pulmonary-hypertension.html",
-"tarih": "2026-12-22T21:00:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-student-outreach-food-insecure-students.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Student-led outreach helps food-insecure students use campus food aid",
-"link": "https://medicalxpress.com/news/2026-12-student-outreach-food-insecure-students.html",
-"tarih": "2026-12-22T21:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-cat-purring-math.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -2859,18 +2981,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-period-tracking-apps-women-health.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "What period-tracking apps offer women's health and where they fall short",
-"link": "https://medicalxpress.com/news/2026-12-period-tracking-apps-women-health.html",
-"tarih": "2026-12-22T20:40:10Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-centuries-unverified-scientists-nautiluses-pearls.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -2881,18 +2991,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-cancer-cell-lines-reveals-weak.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Map of more than 1,000 cancer cell lines reveals weak spots shared across organs",
-"link": "https://medicalxpress.com/news/2026-12-cancer-cell-lines-reveals-weak.html",
-"tarih": "2026-12-22T20:40:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-story-germ-warfare-rabbits-australia.html",
@@ -2966,30 +3064,6 @@
 "kredi": "Phys.org",
 "sim": "roket",
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-cytokine-pulse-genes-human-regulatory.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A single cytokine pulse can switch on genes in human regulatory T cells",
-"link": "https://medicalxpress.com/news/2026-12-cytokine-pulse-genes-human-regulatory.html",
-"tarih": "2026-12-22T20:20:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-ho-triggered-nanoswitch-high-atherosclerotic.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Researchers develop an H₂O₂- and light-triggered nanoswitch to target high-risk atherosclerotic plaques",
-"link": "https://medicalxpress.com/news/2026-12-ho-triggered-nanoswitch-high-atherosclerotic.html",
-"tarih": "2026-12-22T20:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-simple-neural-ants-zigzag-monkeys.html",
@@ -3103,8 +3177,8 @@
 },
 {
 "id": "arxiv:2612.37750",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
 "tur": "makale",
 "baslik": "Testing the classicality of spin at particle colliders",
 "link": "https://arxiv.org/abs/2612.37750",
@@ -3131,8 +3205,8 @@
 },
 {
 "id": "arxiv:2612.37745",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
 "tur": "makale",
 "baslik": "Learning to Control Topological Correlations in Superconducting Neural Fields",
 "link": "https://arxiv.org/abs/2612.37745",
@@ -3243,8 +3317,8 @@
 },
 {
 "id": "arxiv:2612.37732",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
 "tur": "makale",
 "baslik": "On the naturalness of gravitational waves from strong first-order phase transitions",
 "link": "https://arxiv.org/abs/2612.37732",
@@ -3253,7 +3327,7 @@
 "ozet": "Strong and slow first-order phase transitions in the early universe can produce a stochastic gravitational-wave background within reach of the Laser Interferometer Space Antenna (LISA). Applying a modified version of Wilson's naturalness criterion to the Abelian Higgs model, we find that naturalness is progressively…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "fizik"
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.37731",
@@ -3423,8 +3497,8 @@
 },
 {
 "id": "arxiv:2612.37701",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "Two-Loop Power Spectrum, One-Loop Bispectrum, and One-Loop Trispectrum of Galaxies in Redshift Space",
 "link": "https://arxiv.org/abs/2612.37701",
@@ -3433,7 +3507,7 @@
 "ozet": "We present a joint computation of the two-loop power spectrum, one-loop bispectrum and one-loop trispectrum of galaxies in redshift space, within effective field theory. We pay particular attention to the consistent treatment of the dark matter sector and the breaking of degeneracies present in lower-order…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "optik",
-"alan": "fizik"
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.37697",
@@ -3765,8 +3839,8 @@
 },
 {
 "id": "arxiv:2612.37658",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "How fast does an orbiting companion erode a dark matter spike? Depletion timescales and dynamical friction from $N$-body simulations",
 "link": "https://arxiv.org/abs/2612.37658",
@@ -3775,7 +3849,7 @@
 "ozet": "Dark matter (DM) around black holes can imprint promising environmental signatures in gravitational-wave (GW) signals. However, orbiting compact objects inject energy into this DM `spike' and deplete it substantially. In this work, we use Newtonian N-body simulations to measure the characteristic timescale for this…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik",
-"alan": "fizik"
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.37655",
@@ -4195,8 +4269,8 @@
 },
 {
 "id": "arxiv:2612.37588",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
 "tur": "makale",
 "baslik": "Digital quantum simulation of thermal relaxation asymmetries and a quantum Otto engine on IBM quantum processors",
 "link": "https://arxiv.org/abs/2612.37588",
@@ -4389,8 +4463,8 @@
 },
 {
 "id": "arxiv:2612.37528",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
 "tur": "makale",
 "baslik": "Black hole seeds from self-interacting dark matter I: Gravothermal evolution, the role of baryons and velocity-dependent cross sections",
 "link": "https://arxiv.org/abs/2612.37528",
@@ -4399,7 +4473,7 @@
 "ozet": "We revisit the gravothermal evolution of self-interacting dark matter (SIDM) halos from core formation to core collapse. We present a new numerical code that follows the process deep into the short-mean-free-path (SMFP) regime, and an analytical framework based on self-similar solutions, and show how the interplay…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik",
-"alan": "fizik"
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.37527",
@@ -4623,8 +4697,8 @@
 },
 {
 "id": "arxiv:2612.37467",
-"kaynak": "arxiv-particle",
-"kaynak_ad": "arXiv · Particles & Nuclei",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
 "tur": "makale",
 "baslik": "Fast Machine Learning for Science: A Roadmap",
 "link": "https://arxiv.org/abs/2612.37467",
@@ -4633,7 +4707,7 @@
 "ozet": "The fast machine learning (ML) community has demonstrated that ML can operate within the real-time constraints of scientific experiments. This roadmap draws on 65 contributions to the 7th Fast Machine Learning for Science Conference and looks ahead 5-10 years. Over this period, the field is expanding beyond particle…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "fizik"
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.37466",
@@ -6617,20 +6691,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "arxiv:2612.36627",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Orbital Alignment of Cold Jupiters from Hipparcos-Gaia DR4 Astrometry",
-"link": "https://arxiv.org/abs/2612.36627",
-"yazar": "Jingwen Zhang, William Thompson, Marvin Morgan +3",
-"tarih": "2026-12-22T09:29:13Z",
-"ozet": "The mutual inclinations between giant planets encode the dynamical histories of planetary systems. We present a uniform analysis of 70 systems within 100 pc that host confirmed giant planets (M_p>0.3,M_J, a>0.5 au) by combining radial velocities, Hipparcos astrometry, and Gaia DR4 epoch astrometry. The host stars are…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "yorunge",
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.36623",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -7189,20 +7249,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.36506",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Thermal Diffusivity at a Radio Pulsar's Surface",
-"link": "https://arxiv.org/abs/2612.36506",
-"yazar": "Tong Zhao, Shunshun Cao, Kejia Lee +1",
-"tarih": "2026-12-22T08:07:19Z",
-"ozet": "Thermal diffusivity is crucial for understanding the nature of dense matter in neutron stars. With a novel method to combine the radio and X-ray observations of a mode-switch pulsar, PSR B0943+10, we obtain the area, temperature and the cooling time scale of a small patch heated by the magnetospheric current inside…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "manyetizma",
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.36497",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -7229,20 +7275,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "optik",
 "alan": "kimya"
-},
-{
-"id": "arxiv:2612.36493",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Prolonged Gamma-Ray Activity and Very High Energy Emission from a Low-Luminosity HSP Blazar Coincident with IceCube-230724A",
-"link": "https://arxiv.org/abs/2612.36493",
-"yazar": "Xiong Jiang, Neng-Hui Liao, Haoyi Huang +5",
-"tarih": "2026-12-22T07:54:59Z",
-"ozet": "We investigate the possible association between IceCube-230724A and the relatively low-luminosity, high-synchrotron-peaked (HSP) BL Lac object 3HSP J021216.9-022155 (z=0.169), located within the updated 50% localization region of this Gold neutrino alert in the preliminary IceCat-2 release. Monte Carlo simulations…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.36487",
@@ -7495,20 +7527,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.36442",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Topological control of entanglement handedness via bound states in the continuum",
-"link": "https://arxiv.org/abs/2612.36442",
-"yazar": "Hamdi Barkaoui, Qinghai Song",
-"tarih": "2026-12-22T07:24:03Z",
-"ozet": "We show theoretically that a polarization vortex in momentum space can control the handedness of an entangled state shared by two distant quantum emitters. In a C_4-symmetric photonic crystal, the topological charge of a bound state in the continuum (BIC) constrains the azimuthal phase of its coupling to a circularly…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.36441",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -7521,18 +7539,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "devre",
 "alan": "fizik"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-mykonos-celebrates-legacy-petros-pelican.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Mykonos celebrates the enduring legacy of Petros the Pelican, its most famous resident",
-"link": "https://phys.org/news/2026-12-mykonos-celebrates-legacy-petros-pelican.html",
-"tarih": "2026-12-22T07:21:59Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "arxiv:2612.36435",
@@ -7588,20 +7594,6 @@
 "ozet": "A cryogenic noise tunneling microscope intended for local measurement of the shot noise of tunneling current with nanometer spatial resolution is presented. The instrument integrates scanning tunneling microscopy and spectroscopy, capacitance-based non-contact positioning, and radio-frequency noise measurement. We…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.36400",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Photonic Simulation of Dirac Fermion Doubling",
-"link": "https://arxiv.org/abs/2612.36400",
-"yazar": "Stefano Longhi",
-"tarih": "2026-12-22T06:46:28Z",
-"ozet": "Fermion doubling is the appearance of additional, low-energy Dirac particles when a Dirac equation is discretized on a lattice; these unphysical copies occur at different points of the Brillouin zone and represent a fundamental issue in lattice field theory. Here we propose an experimentally accessible photonic…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
 "alan": "fizik"
 },
 {
@@ -8033,20 +8025,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "arxiv:2612.36114",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Joint Continuous-Discrete Variable Code for Correcting Oscillator and Qubit Errors",
-"link": "https://arxiv.org/abs/2612.36114",
-"yazar": "Jia-Wen Yu, Yexiong Zeng, Ke-Xiong Yan +3",
-"tarih": "2026-12-22T01:52:36Z",
-"ozet": "Hybrid continuous-discrete variable architectures can combine the large Hilbert space of an oscillator with the controllability of qubits, but protecting both components against their native errors remains challenging. Here, we introduce a joint bosonic-qubit code that encodes one logical qubit in a…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.36083",
 "kaynak": "arxiv-particle",
 "kaynak_ad": "arXiv · Particles & Nuclei",
@@ -8117,18 +8095,6 @@
 "alan": "fizik"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-tissue-culture-method-trees-wood.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "New tissue culture method sheds light on how trees make wood",
-"link": "https://phys.org/news/2026-12-tissue-culture-method-trees-wood.html",
-"tarih": "2026-12-22T00:40:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-titanium-catalyst-polyester-bottles-reusable.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -8163,18 +8129,6 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "kimya"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-oman-wild-olives-reveal-valuable.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Oman's wild olives reveal valuable genetic resources beyond the Mediterranean",
-"link": "https://phys.org/news/2026-12-oman-wild-olives-reveal-valuable.html",
-"tarih": "2026-12-22T00:00:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-glass-capillary-mini-lab-biomarkers.html",
@@ -11529,20 +11483,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.35398",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Emergent early dark energy in teleparallel Galileon cosmology: From radiation domination to cosmic acceleration",
-"link": "https://arxiv.org/abs/2612.35398",
-"yazar": "Khireddine nouicer",
-"tarih": "2026-12-21T18:16:28Z",
-"ozet": "We investigate the cosmological evolution of a shift-symmetric cubic Galileon in power-law f(T) gravity, focusing on the non-tracker branch characterized by a nonvanishing conserved scalar charge. In the cubic-dominated metric limit, the Galileon fraction reaches a primordial maximum at a_c=2a_{rm eq}/3, independently…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.35388",
 "kaynak": "arxiv-particle",
 "kaynak_ad": "arXiv · Particles & Nuclei",
@@ -11555,20 +11495,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
 "alan": "fizik"
-},
-{
-"id": "arxiv:2612.35386",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Gravitational Radiation from Extreme-Mass-Ratio Encounters to All Orders in Velocity",
-"link": "https://arxiv.org/abs/2612.35386",
-"yazar": "Sara Maggio, Julio Parra-Martinez, Davide Usseglio",
-"tarih": "2026-12-21T18:12:36Z",
-"ozet": "We present the first analytic self-force calculation of a gravitational waveform with full velocity dependence. For a compact object scattering off a Schwarzschild black hole, we compute the quadrupolar waveform in retarded time at first order in the mass ratio. Our expansion in Newton's constant G at fixed incoming…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.35383",
@@ -13389,6 +13315,19 @@
 "alan": "biyoloji"
 },
 {
+"id": "elife:https://elifesciences.org/articles/107162",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Neural representations supporting reuse of abstract structural knowledge in humans",
+"link": "https://elifesciences.org/articles/107162",
+"tarih": "2026-12-21T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "A human ability to adapt to the dynamics of novel environments relies on abstracting and generalizing from past experiences. Previous research has focused on generalization from isolated sequential processes, but how humans adapt to the complex dynamics governing much of everyday experience remains unclear. Here…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261219011221.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -13863,6 +13802,76 @@
 "alan": "matematik"
 },
 {
+"id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004156",
+"kaynak": "plos-bio",
+"kaynak_ad": "PLOS Biology",
+"tur": "makale",
+"baslik": "Auditory cortex activity and connectivity are spatially and spectrally organized in selective auditory attention",
+"link": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004156",
+"tarih": "2026-12-18T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Yuesheng Ma, Gavin Mischler, Catherine Schevon +4",
+"ozet": "by Yuesheng Ma, Gavin Mischler, Catherine Schevon, Guy M. McKhann, Stephan Bickel, Ashesh D. Mehta, Nima Mesgarani Following one speaker in a crowded room depends on selective auditory attention, an ability that is often impaired in hearing loss. Attention is known to modulate both slow cortical rhythms and…",
+"sim": "optik",
+"alan": "biyoloji"
+},
+{
+"id": "plos-med:https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1005314",
+"kaynak": "plos-med",
+"kaynak_ad": "PLOS Medicine",
+"tur": "makale",
+"baslik": "The effects of physical activity calorie equivalent labelling on hot beverage vending machine transactions in consumers: A stepped-wedge cluster randomised trial",
+"link": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1005314",
+"tarih": "2026-12-18T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Amanda J. Daley, Henrietta Graham, Yixin Wang +5",
+"ozet": "by Amanda J. Daley, Henrietta Graham, Yixin Wang, Sara N. Bleich, Susan A. Jebb, Christina Roberto, James Martin, Karla Hemming Background Interventions to reduce overconsumption of energy are a key strategy to decrease obesity rates. Nutrition labels in out-of-home settings may be one way to achieve this. Evidence…",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "plos-med:https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1005294",
+"kaynak": "plos-med",
+"kaynak_ad": "PLOS Medicine",
+"tur": "makale",
+"baslik": "Re-engaging men in HIV care: Lessons from the IDEaL trial",
+"link": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1005294",
+"tarih": "2026-12-18T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Kombatende Sikombe, Aaloke Mody",
+"ozet": "by Kombatende Sikombe, Aaloke Mody The Identifying Efficient Linkage Strategies for Men (IDEaL) trial shows that re-engaging men in HIV care may depend less on where antiretroviral therapy is delivered and more on how men seeking care are received. Starting with counselling, escalating support only when needed, and…",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015017",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Mechanistic modeling of cfDNA fragmentome dynamics reveals associations with progression under immunotherapy",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015017",
+"tarih": "2026-12-18T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Linh Nguyen Phuong, Frederic Fina, Laurent Greillier +7",
+"ozet": "by Linh Nguyen Phuong, Frederic Fina, Laurent Greillier, Pascale Tomasini, Jean-Laurent Deville, Audrey Boutonnet, Frederic Ginot, Jean-Charles Garcia, Sebastien Salas, Sebastien Benzekry Background Plasma cell-free DNA (cfDNA) shows promise as a predictive cancer biomarker, but mechanisms governing cfDNA…",
+"sim": "gaz",
+"alan": "biyoloji"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014453",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Validation of a multiscale Hill-type actuator against comprehensive benchmarks of motor unit and muscle force measurements",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014453",
+"tarih": "2026-12-18T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Andrea Sgarzi, Arnault H. Caillet, Matthew Millard +7",
+"ozet": "by Andrea Sgarzi, Arnault H. Caillet, Matthew Millard, Sven Weidner, Nicos Haralabidis, Théo Meranger, Bart Bolsterlee, Dario Farina, Nigel H. Lovell, Luca Modenese Computational Hill-type muscle models are widely used to simulate muscle force production because of their efficiency and physiological interpretability.…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261216074037.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -14193,6 +14202,19 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "elife:https://elifesciences.org/articles/112525",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Limitations of pupil diameter as a proxy for modes of locus coeruleus activity",
+"link": "https://elifesciences.org/articles/112525",
+"tarih": "2026-12-18T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "The locus coeruleus-norepinephrine (LC-NE) system plays multiple roles in higher brain function that are thought to depend on its mode of activation, which reflects relationships between baseline and evoked activation levels. These relationships are evident in both single-unit LC activity and proposed physiological…",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261214215242.htm",
