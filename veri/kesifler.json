@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T21:56:43Z",
+"guncellendi": "2026-12-23T22:56:56Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,78 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-bobwhite-male-quail-individual-namesake.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "'Bobwhite!' Male quail put an individual twist on their namesake call",
+"link": "https://phys.org/news/2026-12-bobwhite-male-quail-individual-namesake.html",
+"tarih": "2026-12-23T22:40:03Z",
+"kredi": "Phys.org",
+"sim": "ses",
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-pediatric-gastroparesis-negatively-impacts-quality.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Pediatric gastroparesis negatively impacts quality of life",
+"link": "https://medicalxpress.com/news/2026-12-pediatric-gastroparesis-negatively-impacts-quality.html",
+"tarih": "2026-12-23T22:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-experimental-vaccine-stomach-cancer.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Experimental vaccine shows promise in protecting against stomach cancer",
+"link": "https://medicalxpress.com/news/2026-12-experimental-vaccine-stomach-cancer.html",
+"tarih": "2026-12-23T22:20:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-satellite-images-arctic-river-patterns.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Satellite images illustrate Arctic river patterns amid melting sea ice",
+"link": "https://phys.org/news/2026-12-satellite-images-arctic-river-patterns.html",
+"tarih": "2026-12-23T22:20:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-atomic-scale-images-brain-receptor.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Atomic-scale images map a brain receptor that could guide the search for addiction treatments",
+"link": "https://medicalxpress.com/news/2026-12-atomic-scale-images-brain-receptor.html",
+"tarih": "2026-12-23T22:00:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-childhood-appendectomy-linked-higher-subsequent.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Childhood appendectomy linked to higher risk for subsequent inflammatory bowel disease",
+"link": "https://medicalxpress.com/news/2026-12-childhood-appendectomy-linked-higher-subsequent.html",
+"tarih": "2026-12-23T22:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-sonographic-enthesitis-score-diagnosis-psoriatic.html",
 "kaynak": "medxpress",
@@ -854,42 +926,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-doesnt-lonely.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Living alone doesn't mean being lonely",
-"link": "https://medicalxpress.com/news/2026-12-doesnt-lonely.html",
-"tarih": "2026-12-23T14:20:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-higher-physical-linked-deep-postmenopausal.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Higher physical activity linked to more deep sleep in postmenopausal women",
-"link": "https://medicalxpress.com/news/2026-12-higher-physical-linked-deep-postmenopausal.html",
-"tarih": "2026-12-23T14:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-reveals-estrogen-blood-vessel-growth.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Study reveals how estrogen supports blood vessel growth in pulmonary hypertension",
-"link": "https://medicalxpress.com/news/2026-12-reveals-estrogen-blood-vessel-growth.html",
-"tarih": "2026-12-23T14:00:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-combine-antibiotic-metals-track-drug.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -966,18 +1002,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-childhood-adversity-linked-rheumatoid-arthritis.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Childhood adversity linked to rheumatoid arthritis in later life among 44,000 Canadians",
-"link": "https://medicalxpress.com/news/2026-12-childhood-adversity-linked-rheumatoid-arthritis.html",
-"tarih": "2026-12-23T13:40:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-canada-hidden-drought-winter-great.html",
@@ -6038,18 +6062,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-evolution-biggest-problem.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Evolution does not always solve the biggest problem first",
-"link": "https://phys.org/news/2026-12-evolution-biggest-problem.html",
-"tarih": "2026-12-22T13:40:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "arxiv:2612.37058",
@@ -12074,18 +12086,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-air-quality-offices-affect-employees.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Study finds air quality in offices may affect employees' mood",
-"link": "https://phys.org/news/2026-12-air-quality-offices-affect-employees.html",
-"tarih": "2026-12-21T16:40:07Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "nasa:https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
