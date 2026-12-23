@@ -5,7 +5,7 @@
   const S = {
     tr: [
       ["👋", "Hoş geldin!", "Burası bilimi oynayarak öğrenebileceğin ücretsiz bir platform. Çocuklar, öğrenciler, yetişkinler… merak eden herkes için."],
-      ["🧪", "Simülasyonlar", "Sarkaçlar, gezegenler, ışık, kuantum, kara delikler… 14 simülasyonu sürükle, değiştir, dene. Bozmak serbest! Beğendiğin düzeni “Toplulukta paylaş” ile başkalarına göster."],
+      ["🧪", "Simülasyonlar", "Sarkaçlar, gezegenler, ışık, kuantum, kara delikler… 42 deneyi sürükle, değiştir, dene. Bozmak serbest! Beğendiğin düzeni “Toplulukta paylaş” ile başkalarına göster."],
       ["🔭", "Keşifler", "NASA, ESA ve dünyanın dört bir yanındaki kaynaklardan bilim haberleri ve yeni makaleler, her saat güncellenir. Arama çubuğuyla istediğin konuyu bul."],
       ["👥", "Topluluk", "Paylaş, beğen, yorum yap, meraklı insanları takip et, mesajlaş ve gruplara katıl ya da kendi grubunu kur. Topluluk 13 yaş ve üzeri içindir; Google ya da e-postanla giriş yaparsın."],
       ["🎬", "Videolar", "“Bilim” bölümünde yalnızca onaylı bilim videoları, “Genel”de topluluğun diğer videoları var. Kendi videonu da yükleyebilirsin; büyük videolar otomatik sıkıştırılır."],
@@ -13,7 +13,7 @@
     ],
     en: [
       ["👋", "Welcome!", "This is a free platform where you learn science by playing. For kids, students, adults… anyone who is curious."],
-      ["🧪", "Simulations", "Pendulums, planets, light, quantum, black holes… drag, change and experiment with 14 simulations. Breaking things is allowed! Show a setup you like to others with “Share to community”."],
+      ["🧪", "Simulations", "Pendulums, planets, light, quantum, black holes… drag, change and experiment with 42 experiments. Breaking things is allowed! Show a setup you like to others with “Share to community”."],
       ["🔭", "Discoveries", "Science news and new papers from NASA, ESA and sources all over the world, updated every hour. Use the search bar to find any topic."],
       ["👥", "Community", "Post, like, comment, follow curious people, send messages, and join groups or start your own. The community is for ages 13+; sign in with Google or your email."],
       ["🎬", "Videos", "“Science” has approved science videos only, “General” has everything else from the community. You can upload your own; big videos are compressed automatically."],
