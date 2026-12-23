@@ -45,13 +45,61 @@ async function server() {
   return appServer;
 }
 
+// --- Android uygulaması: Firebase Cloud Messaging (HTTP v1)
+// Gizli anahtar yalnızca Supabase Secrets'ta durur: FIREBASE_SERVICE_ACCOUNT (hizmet hesabı JSON'u)
+const b64u = (x: string | Uint8Array) => {
+  const u = typeof x === "string" ? new TextEncoder().encode(x) : x;
+  let s = "";
+  for (const c of u) s += String.fromCharCode(c);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+let fcmTok = "", fcmExp = 0;
+async function fcmAuth() {
+  const raw = Deno.env.get("FIREBASE_SERVICE_ACCOUNT");
+  if (!raw) return null;
+  const sa = JSON.parse(raw), now = Math.floor(Date.now() / 1000);
+  if (now > fcmExp - 120) {
+    const der = Uint8Array.from(atob(sa.private_key.replace(/-----[^-]+-----|\s/g, "")), (c) => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+    const claim = b64u(JSON.stringify({ alg: "RS256", typ: "JWT" })) + "." + b64u(JSON.stringify({
+      iss: sa.client_email, scope: "https://www.googleapis.com/auth/firebase.messaging",
+      aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600,
+    }));
+    const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(claim)));
+    const r = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: claim + "." + b64u(sig) }),
+    });
+    const d = await r.json();
+    if (!d.access_token) throw new Error("fcm auth " + r.status);
+    fcmTok = d.access_token;
+    fcmExp = now + (d.expires_in || 3600);
+  }
+  return { token: fcmTok, project: sa.project_id as string };
+}
+// "ok" | "gone" (uygulama silinmiş) | "fail"
+async function fcmSend(a: { token: string; project: string }, to: string, data: Record<string, string>) {
+  const r = await fetch(`https://fcm.googleapis.com/v1/projects/${a.project}/messages:send`, {
+    method: "POST",
+    headers: { Authorization: "Bearer " + a.token, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: { token: to, data, android: { priority: "HIGH", ttl: "86400s" } } }),
+  });
+  if (r.ok) return "ok";
+  const t = await r.text();
+  if (r.status === 404 || t.includes("UNREGISTERED")) return "gone";
+  console.error("fcm", r.status, t.slice(0, 300));
+  return "fail";
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
   try {
     const body = await req.json().catch(() => ({}));
-    const srv = await server();
-    if (body.key) return json({ key: appKey });
+    if (body.key) {
+      await server();
+      return json({ key: appKey });
+    }
 
     const id = Number(body.id);
     if (!Number.isInteger(id) || id <= 0) return json({ error: "id" }, 400);
@@ -61,9 +109,10 @@ Deno.serve(async (req) => {
     const n = rows?.[0];
     if (!n) return json({ sent: 0, skipped: true });
 
-    const [{ data: actor }, { data: subs }] = await Promise.all([
+    const [{ data: actor }, { data: subs }, { data: apps }] = await Promise.all([
       db.from("profiles").select("username,display_name").eq("id", n.actor_id).single(),
       db.from("push_subscriptions").select("id,endpoint,p256dh,auth,lang").eq("user_id", n.user_id),
+      db.from("app_push_tokens").select("token,lang").eq("user_id", n.user_id),
     ]);
     let snippet = "";
     if (n.kind === "comment" && n.comment_id) {
@@ -72,7 +121,32 @@ Deno.serve(async (req) => {
     }
 
     let sent = 0, gone = 0, failed = 0;
-    for (const s of subs || []) {
+    if (apps?.length) {
+      try {
+        const a = await fcmAuth();
+        const name = actor?.username || "";
+        const yol = n.kind === "message" ? "/sohbet/" + name : n.post_id ? "/gonderi/" + n.post_id : "/bildirimler";
+        for (const p of a ? apps : []) {
+          const text = TEXT[p.lang === "en" ? "en" : "tr"][n.kind] || "";
+          const r = await fcmSend(a!, p.token, {
+            title: actor?.display_name || "Enetherion",
+            message: text.charAt(0).toLocaleUpperCase(p.lang === "en" ? "en" : "tr") + text.slice(1) + (snippet ? ": “" + snippet + "”" : ""),
+            body: JSON.stringify({ yol }), channelId: "mesaj", color: "#9db6ff",
+            tag: n.kind === "message" ? "m" + n.actor_id : "n" + n.id,
+          });
+          if (r === "ok") sent++;
+          else if (r === "gone") {
+            await db.from("app_push_tokens").delete().eq("token", p.token);
+            gone++;
+          } else failed++;
+        }
+      } catch (e) {
+        failed++;
+        console.error("fcm failed", String(e));
+      }
+    }
+    const srv = subs?.length ? await server() : null;
+    for (const s of srv ? subs! : []) {
       const lang = s.lang === "en" ? "en" : "tr";
       const L = TEXT[lang];
       const who = actor ? `${actor.display_name} (@${actor.username})` : "?";
@@ -81,7 +155,7 @@ Deno.serve(async (req) => {
       const url = `${SITE}/topluluk/?${n.kind === "message" ? "mesaj=" + u : n.post_id ? "p=" + n.post_id : "u=" + u}&lang=${lang}`;
       const payload = JSON.stringify({ title: L.title, body: `${who} ${L[n.kind]}${snippet ? ": “" + snippet + "”" : ""}`, url, tag: n.kind === "message" ? "m" + n.actor_id : "n" + n.id });
       try {
-        const sub = srv.subscribe({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } });
+        const sub = srv!.subscribe({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } });
         // deno-lint-ignore no-explicit-any
         await sub.pushTextMessage(payload, { ttl: 86400, urgency: webpush.Urgency.High } as any);
         sent++;
