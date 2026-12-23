@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-23T10:07:12Z",
+"guncellendi": "2026-12-23T13:23:24Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,138 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-canada-hidden-drought-winter-great.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Canada's hidden snow drought: Is winter disappearing in the Great White North?",
+"link": "https://phys.org/news/2026-12-canada-hidden-drought-winter-great.html",
+"tarih": "2026-12-23T13:20:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-cardiac-anatomy-success-mitral-valve.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Cardiac anatomy could influence the success of mitral valve replacement",
+"link": "https://medicalxpress.com/news/2026-12-cardiac-anatomy-success-mitral-valve.html",
+"tarih": "2026-12-23T13:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-qa-tiktok-misinformation-children-melatonin.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Q&A: A wake-up call on TikTok misinformation about children's melatonin use",
+"link": "https://medicalxpress.com/news/2026-12-qa-tiktok-misinformation-children-melatonin.html",
+"tarih": "2026-12-23T13:10:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-modular-giant-braided-molecular-architectures.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Modular self-assembly of giant braided molecular architectures from torus links",
+"link": "https://phys.org/news/2026-12-modular-giant-braided-molecular-architectures.html",
+"tarih": "2026-12-23T13:00:05Z",
+"kredi": "Phys.org",
+"sim": "kuantum",
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-gut-enzyme-leakage-aging-affects.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Gut enzyme leakage may help explain how aging affects organs",
+"link": "https://medicalxpress.com/news/2026-12-gut-enzyme-leakage-aging-affects.html",
+"tarih": "2026-12-23T13:00:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-health.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "AI is already part of your health care, often without you knowing",
+"link": "https://medicalxpress.com/news/2026-12-ai-health.html",
+"tarih": "2026-12-23T12:40:05Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-global-gap-healthy-aging-widens.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Global gap in healthy aging widens to 35 years, new study finds",
+"link": "https://medicalxpress.com/news/2026-12-global-gap-healthy-aging-widens.html",
+"tarih": "2026-12-23T12:20:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Pakistan's expanding urban sprawl threatens sea turtle nests",
+"link": "https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
+"tarih": "2026-12-23T12:00:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Pakistan's expanding urban sprawl threatens sea turtle nests",
+"link": "https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
+"tarih": "2026-12-23T12:00:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-fish-biologists-tiny-endangered-species.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Fish responders: How biologists saved a tiny endangered species after the Palisades Fire",
+"link": "https://phys.org/news/2026-12-fish-biologists-tiny-endangered-species.html",
+"tarih": "2026-12-23T12:00:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-florida-chimpanzee-lifesaving-pacemaker.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Florida chimpanzee becomes the first to receive a lifesaving pacemaker",
+"link": "https://medicalxpress.com/news/2026-12-florida-chimpanzee-lifesaving-pacemaker.html",
+"tarih": "2026-12-23T12:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-histone-shift-minutes-genes.html",
 "kaynak": "physorg-bio",
@@ -2108,6 +2240,19 @@
 "yer": "Photonics Research",
 "sim": "optik",
 "alan": "teknoloji"
+},
+{
+"id": "elife:https://elifesciences.org/articles/109113",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "How Occam’s razor guides human decision-making",
+"link": "https://elifesciences.org/articles/109113",
+"tarih": "2026-12-23T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "Occam’s razor is the principle that, all else being equal, simpler explanations should be preferred over more complex ones. This principle is thought to guide human decision-making, but the nature of this guidance is not known. Here, we used preregistered behavioral experiments to show that people tend to prefer the…",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-estrogen-cream-social-media.html",
@@ -4261,18 +4406,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-diagnosis-developmental-routes-brain-reveal.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "One diagnosis, two developmental routes: Brain charts reveal hidden diversity in ADHD",
-"link": "https://medicalxpress.com/news/2026-12-diagnosis-developmental-routes-brain-reveal.html",
-"tarih": "2026-12-22T17:00:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.37480",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -4285,18 +4418,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-cdc-measles-response-short-specifics.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "CDC releases a measles-response plan, but it's short on specifics",
-"link": "https://medicalxpress.com/news/2026-12-cdc-measles-response-short-specifics.html",
-"tarih": "2026-12-22T16:59:59Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.37476",
@@ -4439,18 +4560,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-cataracts-bladders-rashes-medical-conditions.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Cataracts, bladders and rashes: The medical conditions named after Christmas trees",
-"link": "https://medicalxpress.com/news/2026-12-cataracts-bladders-rashes-medical-conditions.html",
-"tarih": "2026-12-22T16:40:06Z",
-"kredi": "Medical Xpress",
-"sim": "optik",
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-reveals-synonymous-mutations-thermal-oysters.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -4575,30 +4684,6 @@
 "alan": "fizik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-hepatitis-evades-immune-decoy-shield.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "How hepatitis C evades the immune system with a decoy, shield and now a 'viral dial'",
-"link": "https://medicalxpress.com/news/2026-12-hepatitis-evades-immune-decoy-shield.html",
-"tarih": "2026-12-22T16:20:07Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-explore-mirna-therapy-ischemic-recovery.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Researchers explore exercise, miRNA therapy for ischemic stroke recovery",
-"link": "https://medicalxpress.com/news/2026-12-explore-mirna-therapy-ischemic-recovery.html",
-"tarih": "2026-12-22T16:20:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-seismic-story-thousands-earthquakes-shook.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -4665,18 +4750,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "uzay"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-chronic-stress-greater-physical-toll.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Chronic stress takes greater physical toll on women of color with familial cancer risk, study finds",
-"link": "https://medicalxpress.com/news/2026-12-chronic-stress-greater-physical-toll.html",
-"tarih": "2026-12-22T16:00:11Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-simulations-drones-typhoons.html",
@@ -10590,18 +10663,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-protein-driven-response-bolster-crop.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Protein-driven heat response in plants could bolster crop production",
-"link": "https://phys.org/news/2026-12-protein-driven-response-bolster-crop.html",
-"tarih": "2026-12-21T21:20:03Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "arxiv:2612.35868",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -10612,18 +10673,6 @@
 "tarih": "2026-12-21T21:18:32Z",
 "ozet": "Identifying ligand--receptor interactions that drive pathogenic cell states can reveal targets for therapeutic intervention. Yet linking intercellular signals to downstream transcriptional programs remains challenging: it requires both single-cell spatial resolution and transcriptome-wide coverage from scRNA-seq and…",
 "kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-biochar-standout-lab-wetland-methane.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Biochar is a surprise standout in lab tests to cut wetland methane emissions",
-"link": "https://phys.org/news/2026-12-biochar-standout-lab-wetland-methane.html",
-"tarih": "2026-12-21T21:10:02Z",
-"kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
 },
@@ -13277,25 +13326,6 @@
 "ozet": "A human ability to adapt to the dynamics of novel environments relies on abstracting and generalizing from past experiences. Previous research has focused on generalization from isolated sequential processes, but how humans adapt to the complex dynamics governing much of everyday experience remains unclear. Here…",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "openalex:W4393240785",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "Microwave assisted synthesis of oxadiazole based bioactive analogs supported by In Vitro, in silico and DFT studies",
-"link": "https://doi.org/10.1038/s41598-026-83318-4",
-"yazar": "Shahid Rasool, Aziz ur Rehman, Farooq Aziz +5",
-"tarih": "2026-12-21T00:00:00Z",
-"ozet": "Piperonylic acid ( 1 ) was the starting compound to synthesize hydrazone derivatives of 1,3,4-oxadiazole. Compound 1 was converted into corresponding ester, 2 , and hydrazide, 3 to synthesize 1,3,4-oxadiazole, 4 . The compound 4 was further subjected to synthesize ethyl ester, 5 , and corresponding hydrazide, 6 .…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"PK",
-"SA"
-],
-"yer": "Scientific Reports",
-"sim": "gaz",
-"alan": "kimya"
 },
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261219011221.htm",
