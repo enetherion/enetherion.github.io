@@ -67,7 +67,7 @@ dialog h2 { font-family:var(--serif); font-weight:560; font-size:21px !important
 
 /* ---------- rozetler */
 .badge { background:transparent !important; color:var(--accent) !important; border:1px solid rgba(233,180,90,.45); font-family:var(--mono); font-size:9.5px !important; font-weight:600 !important; letter-spacing:.06em; text-transform:uppercase; border-radius:3px !important; padding:1px 5px !important; }
-.lock, .open, .status { font-family:var(--mono); font-size:10.5px !important; letter-spacing:.05em; text-transform:uppercase; background:transparent !important; border:1px solid currentColor; border-radius:3px !important; font-weight:600 !important; }
+.lock, .open:not(.row), .status { font-family:var(--mono); font-size:10.5px !important; letter-spacing:.05em; text-transform:uppercase; background:transparent !important; border:1px solid currentColor; border-radius:3px !important; font-weight:600 !important; }
 .lock { color:var(--accent) !important; } .open { color:var(--green) !important; }
 .thumb .sci { background:rgba(10,11,13,.78) !important; color:var(--green) !important; border:1px solid rgba(111,191,143,.5); font-family:var(--mono); border-radius:3px !important; backdrop-filter:blur(4px); }
 .thumb .dur { font-family:var(--mono); font-size:11px !important; font-weight:500 !important; background:rgba(10,11,13,.82) !important; border-radius:3px !important; }

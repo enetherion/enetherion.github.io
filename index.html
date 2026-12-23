@@ -319,7 +319,7 @@ const I18N = {
         vid_t: "Videos", vid_s: "Explainers, experiments and documentaries — reviewed science picks and community uploads.", comm_t: "Community", comm_s: "Share the setups you build, follow curious people, talk science in groups and messages.",
         n_sim: "Simulations", n_disc: "Discoveries", n_comm: "Community", n_vid: "Videos",
         eyebrow: "Enetherion · An open physics laboratory", h1a: "Don't just read physics.", h1b: "Run it.",
-        cta1: "Open the laboratory", cta2: "Join the community", st1: "Live simulations", st2: "News & papers today", st3v: "$0", st3: "Fees or paywalls",
+        cta1: "Open the laboratory", cta2: "Join the community", st1: "Live simulations", st2: "Works in the archive", st3v: "$0", st3: "Fees or paywalls",
         sim_e: "Laboratory", sim_t: "Simulations",
         mg_t: "Magnetism Lab", mg_d: "Magnets, compasses and current-carrying wires: see the invisible field and send charged particles spiralling.", mg_tag: "Magnetism · Electricity",
         rk_t: "Rockets & Orbits", rk_d: "Fire Newton's cannon, fly the ISS orbit and head for the Moon, with real Earth and Moon numbers.", rk_tag: "Space · Gravity",
@@ -340,7 +340,7 @@ const I18N = {
         vid_t: "Videolar", vid_s: "Anlatımlar, deneyler ve belgeseller: onaylı bilim seçkisi ve topluluk videoları.", comm_t: "Topluluk", comm_s: "Kurduğun deney düzeneklerini paylaş, meraklı insanları takip et, gruplarda ve mesajlarda bilim konuş.",
         n_sim: "Simülasyonlar", n_disc: "Keşifler", n_comm: "Topluluk", n_vid: "Videolar",
         eyebrow: "ENETHERION · AÇIK FİZİK LABORATUVARI", h1a: "Fiziği sadece okuma.", h1b: "Çalıştır.",
-        cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", st1: "Canlı simülasyon", st2: "Bugünkü haber ve makale", st3v: "0 ₺", st3: "Ücret ve ödeme duvarı",
+        cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", st1: "Canlı simülasyon", st2: "Arşivdeki çalışma", st3v: "0 ₺", st3: "Ücret ve ödeme duvarı",
         sim_e: "Laboratuvar", sim_t: "Simülasyonlar",
         mg_t: "Manyetizma Laboratuvarı", mg_d: "Mıknatıs, pusula ve akım taşıyan teller: görünmez alanı gör, yüklü parçacıkları sarmal çizdir.", mg_tag: "Manyetizma · Elektrik",
         rk_t: "Roket ve Yörünge", rk_d: "Newton'un topunu ateşle, ISS yörüngesinde uç ve Ay'a git. Dünya'nın ve Ay'ın gerçek sayılarıyla.", rk_tag: "Uzay · Kütleçekim",
@@ -357,13 +357,11 @@ function apply() {
   for (const [id, u] of [["#disc", "kesifler/"], ["#nK", "kesifler/"], ["#comm", "topluluk/"], ["#nT", "topluluk/"], ["#ctaT", "topluluk/"], ["#vids", "videolar/"], ["#nV", "videolar/"]]) document.querySelector(id).href = u + "?lang=" + lang;
   document.querySelectorAll("[data-ic]").forEach((e) => { if (!e.firstChild && window.icon) e.append(window.icon(e.dataset.ic)); });
 }
+fetch("veri/arsiv/dizin.json?v=" + Math.floor(Date.now() / 3600000)).then((r) => r.json()).then((d) => { document.querySelector("#stN").textContent = d.toplam.toLocaleString(lang); }).catch(() => {});
 // Keşifler şeridi: en yeni 3 haber başlığı (metin her zaman textContent ile)
 fetch("veri/kesifler.json?v=" + Math.floor(Date.now() / 600000)).then((r) => r.json()).then((d) => {
   const box = document.querySelector("#discList");
   const seen = new Set(), pick = [];
-  const day = Date.now() - 864e5; let today = 0;
-  for (const o of d.ogeler) { const ts = Date.parse(o.tarih || o.yayin || o.zaman || ""); if (ts > day) today++; }
-  document.querySelector("#stN").textContent = today || d.ogeler.length;
   for (const o of d.ogeler) if (o.tur === "haber" && !seen.has(o.kaynak) && pick.length < 3) { seen.add(o.kaynak); pick.push(o); }
   for (const o of pick) {
     const a = document.createElement("a"), sp = document.createElement("span"), h = document.createElement("span");

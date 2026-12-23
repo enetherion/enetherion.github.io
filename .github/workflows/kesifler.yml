@@ -34,4 +34,4 @@ jobs:
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
           git add veri/kesifler.json
           git commit -m "Keşifler: otomatik güncelleme"
-          git push
+          git pull -q --rebase && git push

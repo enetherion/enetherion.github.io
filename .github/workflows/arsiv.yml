@@ -1,0 +1,35 @@
+# Büyük arşivi her gün büyütür (veri/arsiv/): kaldığı yerden devam eder, hedefe ulaşınca yalnızca son dönemi tazeler.
+name: Arşivi büyüt
+
+on:
+  schedule:
+    - cron: "43 2 * * *"     # her gün 02:43 (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arsiv
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Yeni çalışmaları topla
+        run: python -I araclar/arsiv_topla.py 400 50
+      - name: Değiştiyse kaydet
+        run: |
+          git add veri/arsiv
+          if git diff --cached --quiet; then echo "Yeni bir şey yok."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Arşiv: otomatik büyüme"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
