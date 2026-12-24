@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T19:08:43Z",
+"guncellendi": "2026-12-24T19:57:57Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-fda-authorizes-screen-urine-xylazine.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "FDA authorizes 2 tests to screen urine for xylazine",
+"link": "https://medicalxpress.com/news/2026-12-fda-authorizes-screen-urine-xylazine.html",
+"tarih": "2026-12-24T19:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-custom-protein-scaffolds-crystal-growth.html",
 "kaynak": "physorg-chem",
@@ -2879,18 +2891,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-molecular-lung-arteries-narrow-pulmonary.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Molecular switch helps explain how lung arteries narrow in a form of pulmonary hypertension",
-"link": "https://medicalxpress.com/news/2026-12-molecular-lung-arteries-narrow-pulmonary.html",
-"tarih": "2026-12-23T19:00:06Z",
-"kredi": "Medical Xpress",
-"sim": "gaz",
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.39769",
