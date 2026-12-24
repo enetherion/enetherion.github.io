@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T17:57:44Z",
+"guncellendi": "2026-12-24T19:08:43Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,66 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-custom-protein-scaffolds-crystal-growth.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Custom protein scaffolds guide crystal growth with atomic precision",
+"link": "https://phys.org/news/2026-12-custom-protein-scaffolds-crystal-growth.html",
+"tarih": "2026-12-24T19:00:05Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-nerve-implant-triggers-urination-rats.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Nerve implant triggers urination in rats with spinal cord injuries",
+"link": "https://medicalxpress.com/news/2026-12-nerve-implant-triggers-urination-rats.html",
+"tarih": "2026-12-24T19:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-chatbots-abandon-safe-medical.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "AI chatbots abandon safe medical advice when facing patient resistance",
+"link": "https://medicalxpress.com/news/2026-12-ai-chatbots-abandon-safe-medical.html",
+"tarih": "2026-12-24T19:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-mental-health.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "How to take care of your mental health",
+"link": "https://medicalxpress.com/news/2026-12-mental-health.html",
+"tarih": "2026-12-24T18:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-parasite-rewrites-protein-production.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "How a parasite rewrites the rules of protein production",
+"link": "https://phys.org/news/2026-12-parasite-rewrites-protein-production.html",
+"tarih": "2026-12-24T18:00:02Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "biyoloji"
+},
 {
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261221073211.htm",
 "kaynak": "sd-earth",
@@ -2833,18 +2893,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-atrial-fibrillation-men.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Exercise does not cause atrial fibrillation in men, study shows",
-"link": "https://medicalxpress.com/news/2026-12-atrial-fibrillation-men.html",
-"tarih": "2026-12-23T19:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39769",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -3627,18 +3675,6 @@
 "alan": "matematik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-skin-immune-stem-cell-transplantation.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "How the skin's immune system finds its balance after stem cell transplantation",
-"link": "https://medicalxpress.com/news/2026-12-skin-immune-stem-cell-transplantation.html",
-"tarih": "2026-12-23T18:20:10Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-tough-hydrogels-mimic-hagfish-slime.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -3663,18 +3699,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "devre",
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-gene-knockout-lab-grown-heart.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A single-gene knockout makes lab-grown heart cells less vulnerable to T cell attack",
-"link": "https://medicalxpress.com/news/2026-12-gene-knockout-lab-grown-heart.html",
-"tarih": "2026-12-23T18:20:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.39665",
@@ -10646,18 +10670,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-magnetic-turtle-hatchlings-shifts.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "The magnetic navigation of turtle hatchlings shifts over time, study finds",
-"link": "https://phys.org/news/2026-12-magnetic-turtle-hatchlings-shifts.html",
-"tarih": "2026-12-22T19:00:03Z",
-"kredi": "Phys.org",
-"sim": "manyetizma",
-"alan": "biyoloji"
-},
-{
 "id": "arxiv:2612.37750",
 "kaynak": "arxiv-particle",
 "kaynak_ad": "arXiv · Particles & Nuclei",
@@ -13734,18 +13746,6 @@
 "kredi": "ScienceDaily",
 "sim": "ruzgar",
 "alan": "yer"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-catalysts-precise-rethinking-asymmetric-chemical.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Two catalysts, one precise transformation: Rethinking asymmetric chemical synthesis",
-"link": "https://phys.org/news/2026-12-catalysts-precise-rethinking-asymmetric-chemical.html",
-"tarih": "2026-12-21T10:00:17Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "kimya"
 },
 {
 "id": "aps:http://link.aps.org/doi/10.1103/Physics.19.178",
