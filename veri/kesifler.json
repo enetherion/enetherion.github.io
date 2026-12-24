@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T15:06:14Z",
+"guncellendi": "2026-12-24T16:04:48Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,54 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-window-human-brain-personalized-treatments.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "New window into the human brain could unlock personalized treatments for depression",
+"link": "https://medicalxpress.com/news/2026-12-window-human-brain-personalized-treatments.html",
+"tarih": "2026-12-24T16:00:08Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-bacteria-defenses-viruses-potential-hurdle.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Bacteria can share defenses against viruses, a potential hurdle for phage therapy",
+"link": "https://phys.org/news/2026-12-bacteria-defenses-viruses-potential-hurdle.html",
+"tarih": "2026-12-24T16:00:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-mosquitoes-dont-humans-reveal-smaller.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Mosquitoes that don't bite humans reveal a smaller hearing gap between males and females",
+"link": "https://phys.org/news/2026-12-mosquitoes-dont-humans-reveal-smaller.html",
+"tarih": "2026-12-24T16:00:04Z",
+"kredi": "Phys.org",
+"sim": "ses",
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-mouse-reveals-immune-adverse-events.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Mouse model reveals systemic immune-related adverse events of radioimmunotherapy",
+"link": "https://medicalxpress.com/news/2026-12-mouse-reveals-immune-adverse-events.html",
+"tarih": "2026-12-24T16:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
 "kaynak": "medxpress",
@@ -4084,30 +4132,6 @@
 "ozet": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, MoonFall, is part of Phase 1 of Moon…",
 "sim": "roket",
 "alan": "uzay"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-skin-mites-awaken-immune-cells.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Skin mites awaken immune cells that help cancer drugs fight tumors",
-"link": "https://medicalxpress.com/news/2026-12-skin-mites-awaken-immune-cells.html",
-"tarih": "2026-12-23T17:00:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-secreted-protein-biomarkers-enable-early.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Secreted protein biomarkers enable early, noninvasive monitoring of dopaminergic differentiation",
-"link": "https://medicalxpress.com/news/2026-12-secreted-protein-biomarkers-enable-early.html",
-"tarih": "2026-12-23T17:00:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-ai-lymphoma-dogs.html",
@@ -10806,18 +10830,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-ancestor-complex-modern-protist-cellular.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "How did the ancestor of all complex organisms feed? A modern protist sheds light on our cellular 'great-grandfather'",
-"link": "https://phys.org/news/2026-12-ancestor-complex-modern-protist-cellular.html",
-"tarih": "2026-12-22T18:40:05Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-global-sustainable-private-capital-climate.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -10926,18 +10938,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "teknoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-synthetic-molecule-proteins-gene-friedreich.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Synthetic molecule recruits proteins to help restore gene expression in Friedreich's ataxia",
-"link": "https://phys.org/news/2026-12-synthetic-molecule-proteins-gene-friedreich.html",
-"tarih": "2026-12-22T18:30:01Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-synthetic-molecule-proteins-gene-friedreich.html",
