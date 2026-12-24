@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T09:10:06Z",
+"guncellendi": "2026-12-24T10:07:21Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,44 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-plastic-food-ingredients.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "An unlikely transformation: Turning plastic waste into food ingredients",
+"link": "https://phys.org/news/2026-12-plastic-food-ingredients.html",
+"tarih": "2026-12-24T10:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-plastic-food-ingredients.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "An unlikely transformation: Turning plastic waste into food ingredients",
+"link": "https://phys.org/news/2026-12-plastic-food-ingredients.html",
+"tarih": "2026-12-24T10:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "hubble:https://esahubble.org/news/heic2615/",
+"kaynak": "hubble",
+"kaynak_ad": "ESA/Hubble",
+"tur": "haber",
+"baslik": "Hubble spots host star stripping planet’s atmosphere",
+"link": "https://esahubble.org/news/heic2615/",
+"tarih": "2026-12-24T10:00:00Z",
+"kredi": "ESA/Hubble (CC BY 4.0)",
+"ozet": "Young planets outside our Solar System, called exoplanets, can be subjected to severe stresses under the influence of their host star, particularly if they are in close orbits. The active star’s powerful winds and strong radiation can strip the planet’s atmosphere, blowing it away into space. Astronomers using the…",
+"gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2615a.jpg",
+"sim": "yorunge",
+"alan": "uzay"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-arizona-host-rapid-response-sterile.html",
 "kaynak": "physorg-bio",
@@ -11578,18 +11616,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-year-dna-evolutionary-history-mammal.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "300,000-year-old DNA expands evolutionary history of four mammal lineages",
-"link": "https://phys.org/news/2026-12-year-dna-evolutionary-history-mammal.html",
-"tarih": "2026-12-22T16:00:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "arxiv:2612.37355",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -13308,18 +13334,6 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "kimya"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-air-pollution-linked-faster-biological.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Air pollution linked to faster biological aging in women",
-"link": "https://phys.org/news/2026-12-air-pollution-linked-faster-biological.html",
-"tarih": "2026-12-21T19:00:09Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-semiconductors-deform.html",
