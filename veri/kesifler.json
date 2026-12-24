@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T10:07:21Z",
+"guncellendi": "2026-12-24T11:10:20Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -71,6 +71,30 @@
 },
 "ogeler": [
 {
+"id": "physorg-chem:https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Manufactured sponge traps microplastics and uses sunlight to clean them for recycling",
+"link": "https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
+"tarih": "2026-12-24T11:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Manufactured sponge traps microplastics and uses sunlight to clean them for recycling",
+"link": "https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
+"tarih": "2026-12-24T11:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
 "id": "physorg-bio:https://phys.org/news/2026-12-plastic-food-ingredients.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -105,6 +129,19 @@
 "kredi": "ESA/Hubble (CC BY 4.0)",
 "ozet": "Young planets outside our Solar System, called exoplanets, can be subjected to severe stresses under the influence of their host star, particularly if they are in close orbits. The active star’s powerful winds and strong radiation can strip the planet’s atmosphere, blowing it away into space. Astronomers using the…",
 "gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2615a.jpg",
+"sim": "yorunge",
+"alan": "uzay"
+},
+{
+"id": "nasa:https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+"link": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+"tarih": "2026-12-24T10:00:00Z",
+"kredi": "NASA",
+"ozet": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
 "sim": "yorunge",
 "alan": "uzay"
 },
@@ -13312,18 +13349,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-exploring-methane-kyoto-forests.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Exploring the way methane sinks in Kyoto forests",
-"link": "https://phys.org/news/2026-12-exploring-methane-kyoto-forests.html",
-"tarih": "2026-12-21T19:40:06Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-rna-enzyme-reverse-skew.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13978,18 +14003,6 @@
 "kredi": "ScienceDaily",
 "sim": "yorunge",
 "alan": "yer"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-chemistry-strategy-access-hard-chiral.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "New chemistry strategy opens access to hard-to-make chiral 3D molecules for drug discovery",
-"link": "https://phys.org/news/2026-12-chemistry-strategy-access-hard-chiral.html",
-"tarih": "2026-12-19T13:00:06Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "kimya"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
