@@ -21,7 +21,7 @@ from email.utils import parsedate_to_datetime
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, "veri", "kesifler.json")
-UA = "PhysicsPlaygroundFeed/1.0 (+https://enetherion.github.io)"
+UA = "PhysicsPlaygroundFeed/1.0 (+https://enetherion.com)"
 TUT = 1400         # dosyada tutulacak en fazla kayıt (tüm bilim alanları)
 OZET_UZUNLUK = 320
 KAYNAK_BASI = 20   # bir haber kaynağından en fazla kayıt

@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 YER = os.path.join(KOK, "veri", "arsiv")
-UA = "EnetherionArchive/1.0 (+https://enetherion.github.io)"
+UA = "EnetherionArchive/1.0 (+https://enetherion.com)"
 SAYFA = 200
 HEDEF = 400_000          # bu sayıya ulaşınca büyüme durur (site boyutu sınırda kalsın)
 TAZELE_GUN = 30

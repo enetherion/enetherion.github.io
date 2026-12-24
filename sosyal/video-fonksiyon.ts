@@ -13,7 +13,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { AwsClient } from "npm:aws4fetch@1.0.20";
 
-const SITE = "https://enetherion.github.io";
+const SITE = "https://enetherion.com";
 const MAX = 200 * 1024 * 1024;           // video başına 200 MB
 const MAX_DUR = 900.5;                    // 15 dakika
 const PER_DAY = 5;                        // kişi başı günlük yükleme
@@ -147,7 +147,7 @@ Deno.serve(async (req) => {
     if (!bucket) return fail("bucket: " + (lj.message || "bulunamadı"), 502);
     const ub = await fetch(`${api.apiUrl}/b2api/v3/b2_update_bucket`, { method: "POST", headers: { Authorization: a.authorizationToken },
       body: JSON.stringify({ accountId, bucketId: bucket.bucketId, corsRules: [{
-        corsRuleName: "siteYukleme", allowedOrigins: [SITE, "http://localhost:8080"],
+        corsRuleName: "siteYukleme", allowedOrigins: [SITE, "https://enetherion.github.io", "http://localhost:8080"],
         allowedOperations: ["s3_put", "s3_get", "s3_head"], allowedHeaders: ["*"], exposeHeaders: ["ETag"], maxAgeSeconds: 3600 }],
       // Silinen dosyaların eski sürümleri 1 gün sonra gerçekten silinsin (yer kaplamasın)
       lifecycleRules: [{ fileNamePrefix: "", daysFromHidingToDeleting: 1, daysFromUploadingToHiding: null }] }) });

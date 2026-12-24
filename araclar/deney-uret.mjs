@@ -18,7 +18,7 @@ for (const d of globalThis.DENEYLER.filter((x) => x.yeni)) {
 <meta property="og:title" content="${kacis(d.ad[1])} · ${kacis(d.ad[0])}">
 <meta property="og:description" content="${kacis(d.oz[1])}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://enetherion.github.io/kapak/${d.id}.webp">
+<meta property="og:image" content="https://enetherion.com/kapak/${d.id}.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
