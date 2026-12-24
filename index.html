@@ -112,7 +112,7 @@
       <div class="eyebrow" data-i18n="eyebrow"></div>
       <h1><span data-i18n="h1a"></span> <em data-i18n="h1b"></em></h1>
       <p class="sub" data-i18n="sub"></p>
-      <div class="cta"><a class="primary" href="#sims" data-i18n="cta1"></a><a id="ctaT" href="topluluk/" data-i18n="cta2"></a></div>
+      <div class="cta"><a class="primary" href="#sims" data-i18n="cta1"></a><a id="ctaG" href="#" data-i18n="cta3"></a></div>
     </div>
     <div class="stats"><div><b id="nD"></b><span data-i18n="st1"></span></div><div><b id="stN">—</b><span data-i18n="st2"></span></div><div><b data-i18n="st3v"></b><span data-i18n="st3"></span></div></div>
   </section>
@@ -215,6 +215,7 @@
   <p class="yok" id="yok" hidden></p>
 </main>
 <script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/gunun.js"></script>
 <script>
 const I18N = {
   en: { title: "Open science lab", sub: "Interactive simulations you can play with, change and share.",
@@ -224,7 +225,7 @@ const I18N = {
         app_1: "Open this page on your Android phone and tap the download button.", app_2: "When the download ends, open the file Enetherion.apk.", app_3: "Android asks for permission because the app does not come from Google Play. Allow your browser to install this app, then go back.", app_4: "Tap Install. New versions will be on this page too.",
         n_sim: "Simulations", n_disc: "Discoveries", n_comm: "Community", n_vid: "Videos",
         eyebrow: "Enetherion · An open physics laboratory", h1a: "Don't just read physics.", h1b: "Run it.",
-        cta1: "Open the laboratory", cta2: "Join the community", lv_a: "Level", q_p: "Search: gravity, rainbow, chemistry…", lv0: "All levels", lv1: "Ages 7+", lv2: "Ages 11+", lv3: "Ages 15+", al0: "All", none: "No experiment matches. Try another word.", st1: "Live experiments", st2: "Works in the archive", st3v: "$0", st3: "Fees or paywalls",
+        cta1: "Open the laboratory", cta2: "Join the community", cta3: "Today's experiment", lv_a: "Level", q_p: "Search: gravity, rainbow, chemistry…", lv0: "All levels", lv1: "Ages 7+", lv2: "Ages 11+", lv3: "Ages 15+", al0: "All", none: "No experiment matches. Try another word.", st1: "Live experiments", st2: "Works in the archive", st3v: "$0", st3: "Fees or paywalls",
         sim_e: "Laboratory", sim_t: "Experiments",
       },
   tr: { title: "Açık bilim laboratuvarı", sub: "Oynayabileceğin, değiştirebileceğin ve paylaşabileceğin etkileşimli simülasyonlar.",
@@ -234,7 +235,7 @@ const I18N = {
         app_1: "Bu sayfayı Android telefonunda aç ve indirme düğmesine dokun.", app_2: "İndirme bitince Enetherion.apk dosyasını aç.", app_3: "Uygulama Google Play'den gelmediği için Android izin ister. Tarayıcına bu uygulamayı yükleme izni ver, sonra geri dön.", app_4: "Yükle'ye dokun. Yeni sürümleri de bu sayfadan indirirsin.",
         n_sim: "Simülasyonlar", n_disc: "Keşifler", n_comm: "Topluluk", n_vid: "Videolar",
         eyebrow: "ENETHERION · AÇIK FİZİK LABORATUVARI", h1a: "Fiziği sadece okuma.", h1b: "Çalıştır.",
-        cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", lv_a: "Düzey", q_p: "Ara: yerçekimi, gökkuşağı, kimya…", lv0: "Bütün düzeyler", lv1: "İlkokul ve üstü", lv2: "Ortaokul ve üstü", lv3: "Lise ve üstü", al0: "Tümü", none: "Uyan deney yok. Başka bir sözcük dene.", st1: "Canlı deney", st2: "Arşivdeki çalışma", st3v: "0 ₺", st3: "Ücret ve ödeme duvarı",
+        cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", cta3: "Günün deneyi", lv_a: "Düzey", q_p: "Ara: yerçekimi, gökkuşağı, kimya…", lv0: "Bütün düzeyler", lv1: "İlkokul ve üstü", lv2: "Ortaokul ve üstü", lv3: "Lise ve üstü", al0: "Tümü", none: "Uyan deney yok. Başka bir sözcük dene.", st1: "Canlı deney", st2: "Arşivdeki çalışma", st3v: "0 ₺", st3: "Ücret ve ödeme duvarı",
         sim_e: "Laboratuvar", sim_t: "Deneyler",
       }
 };
@@ -245,7 +246,7 @@ function apply() {
   document.querySelector("#lang").textContent = lang === "en" ? "TR" : "EN";
   lab();
   document.title = "Enetherion · " + I18N[lang].title;
-  for (const [id, u] of [["#disc", "kesifler/"], ["#nK", "kesifler/"], ["#comm", "topluluk/"], ["#nT", "topluluk/"], ["#ctaT", "topluluk/"], ["#vids", "videolar/"], ["#nV", "videolar/"]]) document.querySelector(id).href = u + "?lang=" + lang;
+  for (const [id, u] of [["#disc", "kesifler/"], ["#nK", "kesifler/"], ["#comm", "topluluk/"], ["#nT", "topluluk/"], ["#vids", "videolar/"], ["#nV", "videolar/"]]) document.querySelector(id).href = u + "?lang=" + lang;
   document.querySelectorAll("[data-ic]").forEach((e) => { if (!e.firstChild && window.icon) e.append(window.icon(e.dataset.ic)); });
 }
 // Laboratuvar: arama (Türkçe harf duyarsız), alan ve düzey süzgeci. Kartların HTML'i araclar/deney-uret.mjs ile üretilir.
@@ -277,6 +278,7 @@ fetch("veri/kesifler.json?v=" + Math.floor(Date.now() / 600000)).then((r) => r.j
     a.append(sp, h); box.appendChild(a);
   }
 }).catch(() => {});
+document.querySelector("#ctaG").onclick = (e) => { e.currentTarget.href = gununDeneyi().id + "/?lang=" + lang; };
 document.querySelector("#help").onclick = () => window.openTour && window.openTour();
 document.querySelector("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; apply(); };
 apply();

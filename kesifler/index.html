@@ -34,6 +34,7 @@
   .search svg { flex: none; opacity: .7; }
   .search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); font-size: 17px; padding: 11px 0; }
   .search button { border-radius: 10px; }
+  .search button[hidden] { display:none !important; }
   .tabs { display: flex; gap: 6px; margin: 10px 0 4px; flex-wrap: wrap; }
   .tabs button { font-size: 14px; padding: 7px 13px; }
   .tabs .n { color: var(--muted); font-size: 12px; margin-left: 4px; }
@@ -95,6 +96,15 @@
 <style>
   main { max-width:1080px; padding:40px 24px 72px; }
   header h1 { font-family:var(--serif) !important; font-size:clamp(34px,5vw,52px) !important; font-weight:520 !important; letter-spacing:-.02em; margin:14px 0 12px !important; line-height:1.05; }
+  #filtAc { display:none; }
+  @media (max-width:700px) {
+    main header { position:relative !important; display:block !important; } header #lang { position:absolute; right:0; top:0; }
+    header h1 { margin:10px 0 6px !important; } .sub { font-size:15px !important; line-height:1.5 !important; padding-bottom:0; }
+    #filtAc { display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:6px 0; background:none !important; border:0 !important; color:var(--muted); font-size:13px; }
+    #filtAc::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
+    #filtAc[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg); }
+    #filtAc[aria-expanded=false] ~ #srcChips, #filtAc[aria-expanded=false] ~ #simChips { display:none; }
+  }
   header { background:transparent !important; border:0 !important; backdrop-filter:none !important; position:static !important; }
   .sub { max-width:720px; font-size:16px !important; line-height:1.6 !important; padding-bottom:8px; }
   .searchwrap { background:linear-gradient(var(--bg) 86%, rgba(10,11,13,0)) !important; }
@@ -142,12 +152,13 @@
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8d9096" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input type="search" id="q" autocomplete="off" data-i18n-ph="search">
-      <button id="clear" hidden>✕</button>
+      <button id="clear" aria-label="✕" hidden>✕</button>
     </div>
     <div class="tabs" id="tabs"></div>
   </div>
 
   <div class="chips" id="alanChips"></div>
+  <button id="filtAc" type="button" aria-expanded="false" data-i18n="filt"></button>
   <div class="chips" id="srcChips"></div>
   <div class="chips" id="simChips"></div>
   <div class="meta" id="meta"></div>
@@ -170,6 +181,7 @@
   <div class="note" id="note"></div>
 </main>
 
+<script>filtAc.onclick = () => filtAc.setAttribute("aria-expanded", String(filtAc.getAttribute("aria-expanded") !== "true"));</script>
 <script src="arsiv.js"></script>
 <script>
 // =====================================================================
@@ -178,7 +190,7 @@
 const I18N = {
   en: {
     back: "← All simulations", title: "Discoveries",
-    sub: "News from space agencies, observatories and physics labs on five continents, brand-new research papers from every region, an archive of the most cited works in every branch of science, and a search across 250 million more. All in one place.",
+    sub: "News from the world's observatories and laboratories, new papers, and a search across 250 million works.", filt: "Source and topic",
     search: "Search news, papers and classics… (e.g. black hole, Mars, superconductor)",
     t_all: "All", t_news: "🔭 News", t_papers: "📄 New papers", t_archive: "🏛️ Archive", ar_all: "All subfields", ar_time: "All periods", ar_until: "Until", ar_since: "since", ar_abs: "Abstract", ar_noabs: "No abstract is available for this work.", ar_hint: "{n} works in {d} branches of science, most cited first", t_classic: "📜 Classics",
     more: "Show more", all: "All sources", allTopics: "All topics", updated: "Updated", items: "results", none: "Nothing found here.",
@@ -194,7 +206,7 @@ const I18N = {
   },
   tr: {
     back: "← Tüm simülasyonlar", title: "Keşifler",
-    sub: "Beş kıtadaki uzay ajanslarından, gözlemevlerinden ve fizik laboratuvarlarından haberler, dünyanın her bölgesinden yeni makaleler, bilimin her dalından en çok atıf alan çalışmaların arşivi ve 250 milyon çalışmada arama. Hepsi tek yerde.",
+    sub: "Dünyanın gözlemevlerinden ve laboratuvarlarından haberler, yeni makaleler ve 250 milyon çalışmada arama.", filt: "Kaynak ve konu",
     search: "Haber, makale ve klasiklerde ara… (ör. black hole, Mars, superconductor)",
     t_all: "Tümü", t_news: "🔭 Haberler", t_papers: "📄 Yeni makaleler", t_archive: "🏛️ Arşiv", ar_all: "Tüm dallar", ar_time: "Tüm dönemler", ar_until: "Önce", ar_since: "sonrası", ar_abs: "Özeti göster", ar_noabs: "Bu çalışmanın açık bir özeti yok.", ar_hint: "{d} bilim dalından {n} çalışma, en çok atıf alan önce", t_classic: "📜 Klasikler",
     more: "Daha fazla göster", all: "Tüm kaynaklar", allTopics: "Tüm konular", updated: "Güncellendi", items: "sonuç", none: "Burada bir şey bulunamadı.",
@@ -562,7 +574,7 @@ function render() {
   if (query.trim().length >= 3 && list.length < 3) { if (W.nextElementSibling !== $("#meta")) $("#meta").before(W); }
   else if ($("#more").nextElementSibling !== W) $("#more").after(W);
   $("#meta").textContent = `${list.length} ${t("items")}` + (data ? ` · ${t("updated")}: ${ago(data.guncellendi)}` : "");
-  $("#clear").hidden = !query;
+  $("#clear").hidden = !query; $("#clear").setAttribute("aria-label", lang === "tr" ? "Aramayı temizle" : "Clear search");
 }
 
 // =====================================================================

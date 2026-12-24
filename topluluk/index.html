@@ -46,9 +46,10 @@
   .tabs { display:flex; gap:6px; margin:14px 0 10px; flex-wrap:wrap; }
   .startc:empty { display:none; }
   .stbar { height:6px; background:var(--panel2); border-radius:4px; overflow:hidden; margin:10px 0; } .stbar span { display:block; height:100%; background:var(--accent); }
-  .stlist { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px; }
-  .stitem { display:flex; gap:8px; align-items:center; text-align:left; padding:8px 10px; border-radius:9px; }
-  .stitem.ok { opacity:.55; text-decoration:line-through; } .stitem.ok:disabled { cursor:default; }
+  .stbar { height:2px; }
+  .stlist button { display:flex; width:100%; justify-content:space-between; align-items:center; text-align:left; min-height:42px; padding:0; border:0 !important; border-top:1px solid var(--line, var(--border)) !important; border-radius:0 !important; background:none !important; font-weight:500; }
+  .stlist button:first-child { border-top:0 !important; }
+  .stlist button::after { content:""; width:7px; height:7px; border:solid var(--muted); border-width:1.5px 1.5px 0 0; transform:rotate(45deg); margin-right:4px; }
   .gcard { display:flex; gap:12px; align-items:center; padding:12px; text-decoration:none; color:inherit; border-bottom:1px solid var(--border); }
   .gcard:last-child { border-bottom:0; } .gcard:hover { background:var(--panel2); }
   .gem { width:46px; height:46px; flex:none; border-radius:12px; background:var(--panel2); display:grid; place-items:center; font-size:26px; }
@@ -218,10 +219,25 @@
   .popt.on { outline:2px solid var(--accent); }
   .pfill { position:absolute; inset:0 auto 0 0; background:rgba(110,160,255,.25); transition:width .3s; }
   .plab, .pn { position:relative; } .pn { font-size:12px; color:var(--muted); white-space:nowrap; }
-  .beta { margin-top:12px; background:rgba(255,190,60,.08); border:1px solid rgba(255,190,60,.45); color:#ffd36b; border-radius:12px; padding:10px 14px; font-size:14px; }
-  .beta summary { cursor:pointer; line-height:1.45; }
-  .beta summary span { color:var(--text); }
-  .beta ul { margin:8px 0 2px 18px; padding:0; color:var(--text); line-height:1.5; }
+  .betaw { padding-bottom:0; }
+  .beta { font-size:13px; border-bottom:1px solid var(--line, var(--border)); }
+  .beta summary { cursor:pointer; line-height:1.45; padding:10px 0; color:var(--muted); }
+  .beta summary b { font-weight:500; color:var(--text); }
+  .beta[open] { padding-bottom:12px; }
+  .gd { display:grid; grid-template-columns:200px 1fr; gap:18px; padding:0; overflow:hidden; align-items:stretch; }
+  .gd > a { display:block; background:#000; }
+  .gd img { display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:16/10; }
+  .gd .in { padding:16px 16px 16px 0; min-width:0; }
+  .gd .ey, .gk .ey { font:500 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+  .gd h3 { margin:6px 0 4px; font:560 21px/1.2 var(--serif); letter-spacing:-.01em; }
+  .gd p { margin:0 0 12px; color:var(--muted); font-size:14.5px; line-height:1.5; }
+  .gd .bt { display:flex; gap:8px; flex-wrap:wrap; }
+  .gd .bt a { display:inline-flex; align-items:center; min-height:36px; padding:0 16px; border-radius:6px; background:var(--ink); color:#0a0b0d; font-weight:600; font-size:14px; text-decoration:none; }
+  @media (max-width:560px) { .gd { grid-template-columns:1fr; gap:0; } .gd .in { padding:14px 16px 16px; } .gd img { aspect-ratio:2/1; } }
+  .gk { margin:28px 0 0; } .gk a.h { display:block; padding:12px 0; border-top:1px solid var(--line, var(--border)); color:var(--text); text-decoration:none; font:500 16.5px/1.35 var(--serif); }
+  .gk a.h small { display:block; margin-bottom:3px; font:400 11px var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .gk .ey { display:block; margin-bottom:10px; } .gk a.all { display:inline-block; margin-top:4px; padding:8px 0; color:var(--accent); font-size:14px; text-decoration:none; }
+  .beta ul { margin:0 0 2px 18px; padding:0; color:var(--text); line-height:1.5; }
   .beta li { margin:3px 0; }
   #dProfile { max-height:92vh; overflow-y:auto; }
   #dProfile .picrow .av.big { margin:0; }
@@ -301,9 +317,9 @@
   </div>
 </header>
 
-<div class="wrap"><details class="beta" id="beta">
+<div class="wrap betaw"><details class="beta" id="beta">
   <summary><b data-i18n="beta_t"></b> <span data-i18n="beta_s"></span></summary>
-  <ul><li data-i18n="beta_1"></li><li data-i18n="beta_2"></li><li data-i18n="beta_3"></li><li data-i18n="beta_4"></li><li data-i18n="beta_5"></li></ul>
+  <ul><li data-i18n="beta_0"></li><li data-i18n="beta_1"></li><li data-i18n="beta_2"></li><li data-i18n="beta_3"></li><li data-i18n="beta_4"></li><li data-i18n="beta_5"></li></ul>
 </details></div>
 <main class="wrap" id="main"></main>
 
@@ -372,6 +388,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/gunun.js"></script>
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
 
@@ -423,9 +440,9 @@ const I18N = {
     rq_ph: "Write your request…", rq_note: "Don't include passwords or sensitive information. Your reply will appear on this page.", rq_send: "Send", rq_short2: "Please write a bit more.",
     rq_sent: "Request sent.", rq_mine: "My requests", rq_done: "answered", rq_open_s: "waiting", rq_admin: "Data requests", rq_answer: "Answer", rq_reanswer: "Edit answer",
     p_install: "How to add it to the Home Screen",
-    st_t: "🚀 Getting started", st_hide: "Hide", st_done_all: "All done — welcome to the community! 🎉",
+    st_t: "Getting started", st_hide: "Hide", st_done_all: "All done. Welcome to the community.",
     st_photo: "Add a profile photo", st_post: "Share your first post", st_follow: "Follow someone", st_group: "Join or start a group",
-    st_push: "Turn on notifications", st_sim: "Try a simulation and share it", st_tour: "❓ Site tour",
+    st_push: "Turn on notifications", st_sim: "Try a simulation and share it", st_tour: "Site tour",
     t_explore: "🌍 Explore", t_following: "👥 Following", t_top: "🔥 Popular",
     compose_ph: "What did you discover? Share an experiment, a question or an idea…", post: "Post", attached: "Attached simulation", remove: "Remove",
     compose_hint: "Tip: open any simulation and press “Share to community” to attach your setup.",
@@ -438,7 +455,7 @@ const I18N = {
     r_spam: "Spam or advertising", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence or threats", r_misinfo: "Dangerous misinformation", r_child: "A child may be at risk", r_other: "Something else",
     delete_acc: "Delete my account", delete_acc_q: "This permanently deletes your profile, posts, comments and images. Type DELETE to confirm.", deleted: "Your account has been deleted.",
     hidden: "Hidden after reports",
-    add_media: "📷 Photo / video", m_proc: "Preparing…", m_up: "Uploading…", m_max4: "You can add up to 4 photos.", m_vid1: "A video is shared on its own.",
+    add_media: "Photo / video", m_proc: "Preparing…", m_up: "Uploading…", m_max4: "You can add up to 4 photos.", m_vid1: "A video is shared on its own.",
     m_vbig: "Video is too large (max 25 MB). Try a shorter clip.", m_vlong: "Video is too long (max 90 seconds).", m_vbad: "This video format can't be played here. Try MP4 (H.264).",
     m_ibad: "This image couldn't be read. Try JPG or PNG.", m_simone: "Remove the attached simulation to add photos or videos.", m_rule: "Only share photos and videos you took yourself or have the right to share. No nudity, violence or other people's private info.",
     p_t: "📲 Push notifications", p_off: "Get notified on this device even when the site is closed.", p_on: "✅ Push notifications are on for this device.", p_enable: "Turn on", p_disable: "Turn off",
@@ -453,7 +470,8 @@ const I18N = {
     del_reason: "Reason for deleting", del_note: "Details (optional)", del_type: "Type {w} to confirm",
     dr_spam: "Spam or advertising", dr_abuse: "Harassment or hate", dr_nsfw: "Inappropriate content", dr_fake: "Fake account / impersonation", dr_child: "Under 15", dr_test: "Test account", dr_other: "Other",
     a_history: "Moderation log", h_delete: "deleted", h_ban: "banned", h_unban: "unbanned", joined: "Joined",
-    beta_t: "⚠️ Under development — please don't share personal data yet!", beta_s: "The community is in testing. Use it at your own risk; we are not responsible for any loss or harm. (tap for details)",
+    beta_t: "In testing.", beta_s: "Don't share personal information.", beta_0: "The community is in testing. Use it at your own risk; we are not responsible for any loss or harm.",
+    gd_e: "Today's experiment", gd_go: "Try it", gd_yaz: "What did you find?", gd_ph: "What did you find in {n}?", gk_t: "Worth talking about", gk_go: "All discoveries",
     beta_1: "Don't post your real address, phone number, school, ID, passwords or photos that reveal personal details.",
     beta_2: "Posts, photos, videos and accounts may be reset, changed or deleted without notice while we test.",
     beta_3: "Features can break, show errors or behave unexpectedly; there is no guarantee of uptime or data backup.",
@@ -533,9 +551,9 @@ const I18N = {
     rq_ph: "Talebini yaz…", rq_note: "Şifre ya da hassas bilgi yazma. Yanıtımız bu sayfada görünecek.", rq_send: "Gönder", rq_short2: "Biraz daha ayrıntı yaz.",
     rq_sent: "Talep gönderildi.", rq_mine: "Taleplerim", rq_done: "yanıtlandı", rq_open_s: "bekliyor", rq_admin: "Veri talepleri", rq_answer: "Yanıtla", rq_reanswer: "Yanıtı düzenle",
     p_install: "Ana ekrana nasıl eklenir?",
-    st_t: "🚀 Başlangıç", st_hide: "Gizle", st_done_all: "Hepsi tamam — topluluğa hoş geldin! 🎉",
+    st_t: "Başlangıç", st_hide: "Gizle", st_done_all: "Hepsi tamam. Topluluğa hoş geldin.",
     st_photo: "Profil fotoğrafı ekle", st_post: "İlk gönderini paylaş", st_follow: "Birini takip et", st_group: "Bir gruba katıl ya da grup kur",
-    st_push: "Bildirimleri aç", st_sim: "Bir simülasyon dene ve paylaş", st_tour: "❓ Site tanıtımı",
+    st_push: "Bildirimleri aç", st_sim: "Bir simülasyon dene ve paylaş", st_tour: "Site tanıtımı",
     t_explore: "🌍 Keşfet", t_following: "👥 Takip", t_top: "🔥 Popüler",
     compose_ph: "Ne keşfettin? Bir deney, bir soru ya da bir fikir paylaş…", post: "Paylaş", attached: "Eklenen simülasyon", remove: "Kaldır",
     compose_hint: "İpucu: Herhangi bir simülasyonu aç ve “Toplulukta paylaş”a bas; kurduğun düzen buraya eklenir.",
@@ -548,7 +566,7 @@ const I18N = {
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret söylemi", r_sexual: "Cinsel içerik", r_violence: "Şiddet ya da tehdit", r_misinfo: "Tehlikeli yanlış bilgi", r_child: "Bir çocuk tehlikede olabilir", r_other: "Başka bir şey",
     delete_acc: "Hesabımı sil", delete_acc_q: "Bu işlem profilini, gönderilerini, yorumlarını ve görsellerini kalıcı olarak siler. Onaylamak için SİL yaz.", deleted: "Hesabın silindi.",
     hidden: "Şikâyetler sonrası gizlendi",
-    add_media: "📷 Fotoğraf / video", m_proc: "Hazırlanıyor…", m_up: "Yükleniyor…", m_max4: "En fazla 4 fotoğraf ekleyebilirsin.", m_vid1: "Video tek başına paylaşılır.",
+    add_media: "Fotoğraf / video", m_proc: "Hazırlanıyor…", m_up: "Yükleniyor…", m_max4: "En fazla 4 fotoğraf ekleyebilirsin.", m_vid1: "Video tek başına paylaşılır.",
     m_vbig: "Video çok büyük (en fazla 25 MB). Daha kısa bir video dene.", m_vlong: "Video çok uzun (en fazla 90 saniye).", m_vbad: "Bu video biçimi burada oynatılamıyor. MP4 (H.264) dene.",
     m_ibad: "Bu fotoğraf okunamadı. JPG ya da PNG dene.", m_simone: "Fotoğraf ya da video eklemek için önce eklenen simülasyonu kaldır.", m_rule: "Yalnızca kendi çektiğin ya da paylaşma hakkın olan fotoğraf ve videoları paylaş. Çıplaklık, şiddet ve başkalarının kişisel bilgileri yasaktır.",
     p_t: "📲 Anlık bildirimler", p_off: "Site kapalıyken de bu cihaza bildirim gelsin.", p_on: "✅ Bu cihazda anlık bildirimler açık.", p_enable: "Aç", p_disable: "Kapat",
@@ -563,7 +581,8 @@ const I18N = {
     del_reason: "Silme sebebi", del_note: "Ayrıntı (isteğe bağlı)", del_type: "Onaylamak için {w} yaz",
     dr_spam: "Spam veya reklam", dr_abuse: "Taciz veya nefret söylemi", dr_nsfw: "Uygunsuz içerik", dr_fake: "Sahte hesap / taklit", dr_child: "15 yaşından küçük", dr_test: "Test hesabı", dr_other: "Diğer",
     a_history: "Yönetim kaydı", h_delete: "sildi", h_ban: "engelledi", h_unban: "engeli kaldırdı", joined: "Katılım",
-    beta_t: "⚠️ Geliştirme aşamasında — şimdilik kişisel verilerini paylaşma!", beta_s: "Topluluk test aşamasında. Kullanım riski sana aittir; oluşabilecek kayıp ya da zararlardan sorumlu değiliz. (ayrıntılar için dokun)",
+    beta_t: "Deneme aşamasında.", beta_s: "Kişisel bilgilerini paylaşma.", beta_0: "Topluluk test aşamasında. Kullanım riski sana aittir; oluşabilecek kayıp ya da zararlardan sorumlu değiliz.",
+    gd_e: "Günün deneyi", gd_go: "Dene", gd_yaz: "Ne buldun?", gd_ph: "{n} deneyinde ne buldun?", gk_t: "Konuşmaya değer", gk_go: "Bütün keşifler",
     beta_1: "Gerçek adresini, telefon numaranı, okulunu, kimlik bilgilerini, şifrelerini ya da kişisel bilgi içeren fotoğrafları paylaşma.",
     beta_2: "Test süresince gönderiler, fotoğraflar, videolar ve hesaplar haber verilmeden sıfırlanabilir, değiştirilebilir ya da silinebilir.",
     beta_3: "Özellikler bozulabilir, hata verebilir ya da beklenmedik davranabilir; kesintisiz çalışma ya da veri yedeği garantisi yoktur.",
@@ -1065,7 +1084,7 @@ function postCard(p, { detail = false, gmod = false } = {}) {
   head.append(av, who);
   // menü
   if (session) {
-    const m = el("div", "menu"); const mb = el("button", "ghost", "⋯"); m.append(mb);
+    const m = el("div", "menu"); const mb = el("button", "ghost", "⋯"); mb.setAttribute("aria-label", lang === "tr" ? "Seçenekler" : "Options"); m.append(mb);
     mb.onclick = (e) => {
       e.stopPropagation();
       document.querySelectorAll(".pop").forEach((x) => x.remove());
@@ -1199,7 +1218,7 @@ function composer(groupId = null) {
     if (!att) { attBox.append(el("p", "muted small", t("compose_hint"))); return; }
     const a = el("div", "sim");
     if (att.img) { const im = el("img"); im.src = att.img; a.append(im); }
-    const bar = el("div", "bar"); bar.append(el("span", null, "🧪 " + t("attached") + ": " + (I18N[lang].sims[att.sim] || att.sim)));
+    const bar = el("div", "bar"); bar.append(el("span", null, t("attached") + ": " + (I18N[lang].sims[att.sim] || att.sim)));
     const rm = el("button", "ghost", t("remove")); rm.onclick = () => { att = null; sessionStorage.removeItem("paylasim"); showAtt(); };
     bar.append(rm); a.append(bar); attBox.append(a);
   }
@@ -1340,20 +1359,45 @@ function startCard() {
     top.append(hide); c.append(top);
     const bar = el("div", "stbar"); const fill = el("span"); fill.style.width = Math.round((done * 100) / steps.length) + "%"; bar.append(fill); c.append(bar);
     if (done === steps.length) { c.append(el("p", "muted small", t("st_done_all"))); return; }
+    // Yalnız sıradaki üç adım: liste ekranı kaplamasın
     const list = el("div", "stlist");
-    for (const [ic, txt, ok, fn] of steps) {
-      const b = el("button", "stitem" + (ok ? " ok" : "")); b.type = "button";
-      b.append(el("span", null, ok ? "✅" : ic), el("span", null, txt)); if (!ok) b.onclick = fn; else b.disabled = true;
-      list.append(b);
-    }
-    const tour = el("button", "stitem"); tour.type = "button"; tour.append(el("span", null, ""), el("span", null, t("st_tour")));
-    tour.onclick = () => window.openTour && window.openTour();
-    list.append(tour); c.append(list);
+    for (const [, txt, , fn] of steps.filter((x) => !x[2]).slice(0, 3)) { const b = el("button", null, txt); b.type = "button"; b.onclick = fn; list.append(b); }
+    c.append(list);
   })();
   return c;
 }
+// Günün deneyi: akış sakin olsa da her gün konuşacak yeni bir şey olsun
+function gununKarti() {
+  const d = gununDeneyi(), k = lang === "tr" ? 0 : 1, yol = "/" + d.id + "/?lang=" + lang;
+  const c = el("div", "card gd"), res = el("a"), im = el("img"); res.href = yol; res.tabIndex = -1; res.setAttribute("aria-hidden", "true"); im.src = "/kapak/" + d.id + ".webp"; im.alt = ""; res.append(im);
+  const git = el("a", null, t("gd_go")); git.href = yol;
+  const yaz = el("button", null, t("gd_yaz")); yaz.type = "button";
+  yaz.onclick = () => {
+    if (!session || !me) return needLogin();
+    sessionStorage.setItem("paylasim", JSON.stringify({ sim: d.id, url: "/" + d.id + "/", img: null }));
+    const y = composer(); $("#main .composer").replaceWith(y);
+    const ta = y.querySelector("textarea"); ta.placeholder = t("gd_ph").replace("{n}", () => d.ad[k]); ta.scrollIntoView({ block: "center" }); ta.focus();
+  };
+  const i = el("div", "in"), b = el("div", "bt"); b.append(git, yaz);
+  i.append(el("div", "ey", t("gd_e")), el("h3", null, d.ad[k]), el("p", null, d.oz[k]), b); c.append(res, i);
+  return c;
+}
+// Akış kısaysa altına en yeni üç haber
+async function gundem() {
+  const s = el("section", "gk");
+  try {
+    const d = await (await fetch("/veri/kesifler.json?v=" + Math.floor(Date.now() / 600000))).json(), var_ = new Set();
+    s.append(el("span", "ey", t("gk_t")));
+    for (const o of d.ogeler) {
+      if (o.tur !== "haber" || var_.has(o.kaynak) || !/^https?:\/\//.test(o.link || "")) continue; var_.add(o.kaynak);
+      const a = el("a", "h"); a.href = o.link; a.target = "_blank"; a.rel = "noopener"; a.append(el("small", null, o.kaynak_ad), document.createTextNode(o.baslik)); s.append(a); if (var_.size === 3) break;
+    }
+    if (!var_.size) return null;
+    const h = el("a", "all", t("gk_go")); h.href = "../kesifler/?lang=" + lang; s.append(h); return s;
+  } catch { return null; }
+}
 async function renderFeed() {
-  const M = $("#main"); M.replaceChildren(startCard(), composer());
+  const M = $("#main"); M.replaceChildren(gununKarti(), startCard(), composer());
   const tabs = el("div", "tabs");
   for (const k of ["explore", "following", "top"]) {
     const b = el("button", feedTab === k ? "on" : "", t("t_" + k));
@@ -1389,7 +1433,8 @@ async function renderFeed() {
   }
   more.onclick = page;
   await page();
-  M.append(el("p", "note", t("note")));
+  const not = el("p", "note", t("note")); M.append(not);
+  if (more.hidden && feedTab === "explore" && list.children.length < 12) { const g = await gundem(); if (g && not.isConnected) not.before(g); }
 }
 
 // =====================================================================

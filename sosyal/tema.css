@@ -100,9 +100,7 @@ dialog h2 { font-family:var(--serif); font-weight:560; font-size:21px !important
 .bub.me { background:#26303d !important; }
 .bub.me .tm { color:#9aa6b6 !important; }
 .notif.unread { border-left:2px solid var(--accent) !important; background:var(--panel2) !important; }
-.beta { background:transparent !important; border:1px solid rgba(233,180,90,.35) !important; color:var(--text) !important; border-radius:8px !important; }
-.beta summary { color:var(--accent); }
-.stbar span, .bar span { background:var(--accent) !important; }
+.stbar span, .bar:not(.sim .bar) span { background:var(--accent) !important; }
 .pcard .cover { background:linear-gradient(180deg,#15181d,#0f1114) !important; background-size:cover !important; background-position:center !important; }
 .pcard .av.big { border-color:var(--panel) !important; }
 .gem { border-radius:8px !important; background:var(--panel3) !important; border:1px solid var(--line); }
@@ -125,7 +123,7 @@ dialog h2 { font-family:var(--serif); font-weight:560; font-size:21px !important
 
 /* ---------- videolar */
 .hero { border-radius:10px !important; }
-.hero .tag { font-family:var(--mono); font-size:11px !important; letter-spacing:.12em !important; color:var(--accent) !important; font-weight:500 !important; }
+.hero .tag { display:flex !important; align-items:center; gap:6px; font-family:var(--mono); font-size:11px !important; letter-spacing:.12em !important; color:var(--accent) !important; font-weight:500 !important; }
 .hero h3 { font-family:var(--serif); font-weight:560 !important; letter-spacing:-.02em; }
 .hero .hbtn { background:var(--ink) !important; border-radius:6px !important; font-weight:600 !important; }
 .rail h2, main > h2 { font-family:var(--sans); font-size:16px !important; font-weight:600; letter-spacing:-.01em; }
@@ -218,3 +216,4 @@ main > header .brandmark { margin-bottom: 14px; }
   .pmobil .toast { bottom:calc(var(--panel,0px) + 74px) !important; }
 }
 @media (max-width:800px) and (prefers-reduced-motion:reduce) { .pmobil .app > .panel, .pmobil .tutamac { transition:none !important; } }
+.composer textarea { padding:8px 10px !important; }

@@ -55,14 +55,14 @@
   .shelf .thumb { aspect-ratio:9/16; }
   .shelf .t { font-size:14px; }
   /* Raflar (Netflix/YouTube tarzı) */
-  .hero { position:relative; border-radius:18px; overflow:hidden; background:#0b1020; aspect-ratio:21/9; max-height:420px; width:100%; margin:0 0 22px; display:block; text-decoration:none; color:inherit; }
-  @media (max-width:700px) { .hero { aspect-ratio:4/3; } }
-  .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .hero .ph { position:absolute; inset:0; display:grid; place-items:center; font-size:64px; }
-  .hero .shade { position:absolute; inset:0; background:linear-gradient(0deg, rgba(5,7,13,.98) 0%, rgba(5,7,13,.95) 42%, rgba(5,7,13,0) 72%); }
-  .hero .hin { position:absolute; left:0; right:0; bottom:0; padding:18px 20px; }
+  /* Kapakların üstünde zaten yazı var: başlık görselin yanında (telefonda altında) durur */
+  .hero { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); overflow:hidden; background:var(--panel); border:1px solid var(--line); width:100%; margin:0 0 28px; text-decoration:none; color:inherit; }
+  .hero img, .hero .ph { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#000; }
+  .hero .ph { display:grid; place-items:center; font-size:64px; }
+  .hero .hin { padding:24px; align-self:center; min-width:0; }
+  @media (max-width:700px) { .hero { grid-template-columns:1fr; } .hero .hin { padding:14px 16px 16px; } }
   .hero .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--gold); margin-bottom:6px; }
-  .hero h3 { margin:0 0 6px; font-size:clamp(20px,3.4vw,34px); line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .hero h3 { margin:0 0 6px; font-size:clamp(20px,3.4vw,34px); line-height:1.15; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   .hero .hbtn { display:inline-flex; gap:6px; align-items:center; margin-top:10px; background:#fff; color:#05070d; font-weight:700; border-radius:10px; padding:9px 18px; }
   .rail { margin:0 0 22px; position:relative; }
   .rail h2 { margin:0 0 10px; display:flex; align-items:baseline; gap:10px; }
@@ -403,7 +403,7 @@ async function renderRails(M) {
     const hin = el("div", "hin"); hin.append(el("div", "tag", "★ " + t("featured")), el("h3", null, featured.title));
     const pr = featured.profiles || {};
     hin.append(el("div", "muted small", `${pr.display_name || "?"} · ${fmtNum(featured.views)} ${t("views")} · ${fmtDur(featured.duration)}`), el("span", "hbtn", t("watch_now")));
-    a.append(el("div", "shade"), hin); M.append(a);
+    a.append(hin); M.append(a);
   }
   for (const [title, vids, opts] of rows) { const r = rail(title, vids, opts); if (r) M.append(r); }
 }
