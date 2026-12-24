@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/isik-hizinda.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Near Light Speed · Enetherion</title>
+<meta name="description" content="Fly to the stars and see why your clock runs slow and the sky crowds ahead. Geminle yıldızlara git; saatin neden yavaşladığını ve göğün neden büzüldüğünü gör.">
+<meta property="og:title" content="Near Light Speed · Işık Hızına Yakın Yolculuk">
+<meta property="og:description" content="Fly to the stars and see why your clock runs slow and the sky crowds ahead.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/isik-hizinda.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const HED = { proxima: [4.25, ["Proxima", "Proxima"], ["en yakın yıldız", "the nearest star"]], trappist: [40.7, ["TRAPPIST-1", "TRAPPIST-1"], ["yedi gezegenli yıldız", "a star with seven planets"]], merkez: [26700, ["Samanyolu'nun merkezi", "Centre of the Milky Way"], ["", ""]], andromeda: [2.5e6, ["Andromeda", "Andromeda"], ["komşu gökada", "the next galaxy"]] };
+let Y = [], u = 0, sonv = 0; const be = (S) => Math.tanh(S.v.fi), ga = (S) => Math.cosh(S.v.fi), dop = (S, c) => ga(S) * (1 + be(S) * c), sapma = (S, c) => (c + be(S)) / (1 + be(S) * c);
+const yuzde = (S) => { const b = be(S) * 100, e = 100 - b; return S.f(b, e > 1 ? 1 : Math.min(9, 2 - Math.floor(Math.log10(e)))); };
+const sicR = (T) => { T = Math.max(1000, Math.min(40000, T)) / 100; const r = T <= 66 ? 255 : 329.7 * (T - 60) ** -0.1332, g = T <= 66 ? 99.47 * Math.log(T) - 161.1 : 288.1 * (T - 60) ** -0.0755, b = T >= 66 ? 255 : T <= 19 ? 0 : 138.5 * Math.log(T - 10) - 305; return [r, g, b].map((x) => Math.max(0, Math.min(255, x))); };
+const TR = [], ISI = new Float32Array(5200 * 8); const tr = (T) => { const i = Math.max(0, Math.min(95, Math.round((Math.log(Math.max(900, T)) - 6.8) / 3.9 * 95))); return TR[i] || (TR[i] = sicR(Math.exp(6.8 + i / 95 * 3.9)).map((v) => v / 255)); };
+const yil = (S, y) => (y >= 1e6 ? S.f(y / 1e6, 2) + S.t([" milyon yıl", " million years"]) : y >= 100 ? S.f(y, 0) + S.t([" yıl", " years"]) : y >= 1 ? S.f(y, 1) + S.t([" yıl", " years"]) : y * 365.25 >= 1 ? S.f(y * 365.25, 0) + S.t([" gün", " days"]) : S.f(y * 8766, 1) + S.t([" saat", " hours"]));
+Deney({
+  id: "isik-hizinda", h: 1 / 120, zemin: "#020305",
+  ayar: { fi: { ad: ["Geminin hızı", "Ship speed"], min: 0, max: 14, adim: 0.02, d: 1.2, bicim: (x, S) => (S.dil() === "tr" ? "ışığın %" + yuzde({ f: S.f, v: { fi: x } }) + " kadarı" : yuzde({ f: S.f, v: { fi: x } }) + "% of light") }, hed: { ad: ["Nereye?", "Where to?"], d: "proxima", bastan: true, sec: { proxima: HED.proxima[1], trappist: HED.trappist[1], merkez: HED.merkez[1], andromeda: HED.andromeda[1] } }, renk: { ad: ["Renk kaymasını göster", "Show colour shift"], d: true } },
+  hazir: [[["Işığın %83'ü", "83% of light speed"], {}], [["Duruyoruz", "Standing still"], { fi: 0 }], [["Işığın %99'u", "99%"], { fi: 2.65, hed: "trappist" }], [["Galaksinin merkezi, bir ömürde", "Galactic centre in a lifetime"], { fi: 7, hed: "merkez" }], [["Andromeda'ya", "To Andromeda"], { fi: 12, hed: "andromeda" }]],
+  dugme: [[["Yola çık", "Launch"], () => { u = 0; }]], ipucu: ["Hızı artır: yıldızlar öne toplanır", "Go faster: the stars crowd ahead"],
+  olcum: [[["Gemideki saat", "Clock on the ship"], (S) => (be(S) > 1e-6 ? yil(S, u * HED[S.v.hed][0] / be(S) / ga(S)) : "–")], [["Dünya'daki saat", "Clock on Earth"], (S) => (be(S) > 1e-6 ? yil(S, u * HED[S.v.hed][0] / be(S)) : "–")], [["Zamanın yavaşlaması (γ)", "Time slows by (γ)"], (S) => S.f(ga(S), ga(S) < 100 ? 2 : 0) + "×"], [["Gemiden ölçülen yol", "Distance seen on board"], (S) => { const d = HED[S.v.hed][0] / ga(S); return S.f(d, d < 10 ? 2 : 0) + S.t([" ışık yılı", " ly"]); }]],
+  bilgi: [["Işığın hızını kimse geçemez ama ona yaklaşabilir. Yaklaştıkça gemideki saat, Dünya'daki saate göre yavaşlar. Yolcu bunu hissetmez; döndüğünde herkesin daha çok yaşlandığını görür.", "Nothing can beat the speed of light, but you can get close. The closer you get, the slower the ship's clock runs compared with Earth. The traveller feels nothing, yet on return finds everyone else has aged more."], ["Yolcuya göre ise yavaşlayan bir şey yoktur; gidilecek yol kısalmıştır. İki bakış da doğrudur ve aynı sonuca varır: yolcu, kendi ömrü içinde çok uzağa gidebilir.", "To the traveller nothing slows down; the road ahead has shrunk instead. Both views are right and agree on the result: within one lifetime you could travel very far."], ["Hızlandıkça yıldızlar öne toplanır, öndekiler maviye arkadakiler kırmızıya kayar. Bu görüntü görelilik formülleriyle hesaplanır. Hızlanma ve yavaşlama süresi burada sayılmaz; böyle bir gemi bugün yapılamıyor, çünkü gereken enerji çok büyük.", "As you speed up, stars crowd forward; those ahead shift to blue and those behind to red. This view is computed with the formulas of relativity. Time to speed up and slow down is not counted, and no such ship can be built today because the energy needed is enormous."]],
+  kur() { u = 0; if (!Y.length) { let s = 9; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 5200; i++) Y.push({ c: r() * 2 - 1, a: r() * 6.2832, m: r() ** 4, T: 2800 + 9000 * r() ** 2.4 }); } },
+  adim(S, h) { if (be(S) > 1e-6) u = Math.min(1, u + h / 14); },
+  ciz(S, c) {
+    const alt = S.tel ? 138 : 158, H = S.H - alt, cx = S.W / 2, cy = H * 0.52, F = Math.max(S.W, H) * 0.42, b = be(S), g = ga(S); const zg = c.createRadialGradient(cx, cy, 0, cx, cy, S.W * 0.6); zg.addColorStop(0, `rgba(90,130,210,${0.05 + 0.10 * Math.min(1, b)})`); zg.addColorStop(1, "rgba(10,12,20,0)"); c.fillStyle = zg; c.fillRect(0, 0, S.W, H); c.save(); c.beginPath(); c.rect(0, 0, S.W, H); c.clip(); c.globalCompositeOperation = "lighter"; let n = 0;
+    for (const y of Y) { const q = sapma(S, y.c); if (q < 0.12) continue; const r = F * 2 * Math.sqrt((1 - q) / (1 + q)), x = cx + r * Math.cos(y.a), yy = cy + r * Math.sin(y.a); if (x < -9 || x > S.W + 9 || yy < -9 || yy > H + 9) continue; const D = dop(S, y.c), gu = Math.min(3.2, D ** 0.8), bo = Math.min(2.6, (0.45 + 1.5 * y.m) * (0.75 + 0.35 * gu)), al = Math.min(1, (0.22 + 0.8 * y.m) * gu * 0.75); const q3 = tr(S.v.renk ? y.T * D : y.T), j = n++ * 8, p = al * 0.75; ISI[j] = ISI[j + 2] = x; ISI[j + 1] = ISI[j + 3] = yy; ISI[j + 4] = q3[0] * p; ISI[j + 5] = q3[1] * p; ISI[j + 6] = q3[2] * p; ISI[j + 7] = bo * 1.15; } if (!Cizim.isik(c, S.W, S.H, ISI, n, { pozlama: 2.2 })) for (let j = 0; j < n * 8; j += 8) { c.fillStyle = `rgb(${ISI[j + 4] * 255 | 0},${ISI[j + 5] * 255 | 0},${ISI[j + 6] * 255 | 0})`; c.fillRect(ISI[j], ISI[j + 1], ISI[j + 7], ISI[j + 7]); }
+    c.restore(); // pencere çerçevesi
+    const vg = c.createRadialGradient(cx, cy, Math.min(S.W, H) * 0.42, cx, cy, Math.hypot(S.W, H) * 0.56); vg.addColorStop(0, "rgba(4,5,8,0)"); vg.addColorStop(1, "rgba(4,5,8,.9)"); c.fillStyle = vg; c.fillRect(0, 0, S.W, H); c.strokeStyle = "rgba(170,182,198,.20)"; c.lineWidth = S.tel ? 5 : 9; for (const [x1, x2] of [[0.2, 0.1], [0.8, 0.9]]) { c.beginPath(); c.moveTo(S.W * x1, -10); c.lineTo(S.W * x2, H + 6); c.stroke(); } const kg = c.createLinearGradient(0, H - 8, 0, S.H); kg.addColorStop(0, "#2a2f37"); kg.addColorStop(0.06, "#15181d"); kg.addColorStop(1, "#0b0c0f"); c.fillStyle = kg; c.fillRect(0, H, S.W, alt); c.fillStyle = "rgba(233,180,90,.55)"; c.fillRect(0, H, S.W, 1);
+    c.strokeStyle = "rgba(233,180,90,.55)"; c.lineWidth = 1.2; c.beginPath(); c.arc(cx, cy, 13, 0, 7); c.moveTo(cx - 22, cy); c.lineTo(cx - 8, cy); c.moveTo(cx + 8, cy); c.lineTo(cx + 22, cy); c.stroke();
+    const [d, ad] = HED[S.v.hed], x0 = S.tel ? 18 : 40, w = S.W - x0 * 2, sat = (y, L, bas, t, re) => { S.yaz(bas, x0, y, { boy: S.tel ? 10.5 : 12, renk: "#a9acb2" }); S.yaz(t, x0 + w, y, { hiza: "sag", boy: S.tel ? 10.5 : 12.5, renk: re, kal: 600 }); const by = y + 20, l = Math.max(10, L * (w - 24)); c.strokeStyle = "rgba(255,255,255,.16)"; c.lineWidth = 2; c.beginPath(); c.moveTo(x0 + 8, by); c.lineTo(x0 + 8 + l, by); c.stroke(); c.strokeStyle = re; c.beginPath(); c.moveTo(x0 + 8, by); c.lineTo(x0 + 8 + l * u, by); c.stroke(); Cizim.sphere(c, x0 + 8, by, 6, "#5b9bd5"); Cizim.sphere(c, x0 + 8 + l, by, 6, "#ffd98a", { glow: 0.9 }); const gx = x0 + 8 + l * u; return [gx, by]; };
+    const T = b > 1e-6 ? d / b : 0, a1 = sat(H + (S.tel ? 22 : 28), 1, S.t(["Dünya'dan bakınca", "Seen from Earth"]), b > 1e-6 ? yil(S, u * T) : S.t(["duruyor", "not moving"]), "#9fd0df"), a2 = sat(H + (S.tel ? 78 : 92), 1 / g, S.t(["Gemiden bakınca", "Seen from the ship"]), b > 1e-6 ? yil(S, u * T / g) : "–", "#e9b45a"); const gemi = (x, y, kis) => { c.save(); c.translate(x, y); c.scale(kis, 1); c.fillStyle = "#e8eaee"; c.beginPath(); c.moveTo(15, 0); c.quadraticCurveTo(6, -6, -10, -5); c.lineTo(-10, 5); c.quadraticCurveTo(6, 6, 15, 0); c.fill(); c.fillStyle = "#e5675a"; c.fillRect(-13, -4, 4, 8); c.restore(); }; gemi(a1[0], a1[1], Math.max(0.16, 1 / g)); gemi(a2[0], a2[1], 1);
+    S.yaz(S.t(ad) + " · " + S.f(d, d < 100 ? 1 : 0) + S.t([" ışık yılı", " ly"]), x0 + w, H + alt - (S.tel ? 8 : 12), { hiza: "sag", boy: S.tel ? 10 : 11.5, renk: "#8d9096" }); if (u >= 1) S.yaz(S.t(["Vardın", "You have arrived"]), cx, H - 26, { hiza: "orta", boy: 16, renk: "#e9b45a", kal: 600, kutu: 2 });
+  },
+  sina(S) { const o = []; S.ayarla({ fi: Math.atanh(0.8) }); o.push(["0,8c için γ", ga(S), 5 / 3, 1e-9], ["0,8c önden Doppler", dop(S, 1), 3, 1e-9], ["yandaki yıldız cos θ′ = β", sapma(S, 0), 0.8, 1e-9]); let n = 0; for (const y of Y) if (sapma(S, y.c) > 0) n++; o.push(["öndeki yarıya düşen yıldız oranı (1+β)/2", n / Y.length, 0.9, 0.015]); S.ayarla({ fi: Math.asinh(26700 / 24) }); o.push(["merkeze 24 yılda varmak için γ", ga(S), 1112.5, 0.001]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

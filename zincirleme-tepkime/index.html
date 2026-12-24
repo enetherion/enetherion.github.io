@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/zincirleme-tepkime.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chain Reaction · Enetherion</title>
+<meta name="description" content="One neutron, then two, then thousands. Hold the reaction steady with control rods. Bir nötron, sonra iki, sonra binlerce: tepkimeyi kontrol çubuklarıyla dengede tut.">
+<meta property="og:title" content="Chain Reaction · Zincirleme Tepkime">
+<meta property="og:description" content="One neutron, then two, then thousands. Hold the reaction steady with control rods.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/zincirleme-tepkime.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+// U-235 oranı e, kontrol çubuğu derinliği c; üretkenlik k formülü yerine nötronlar gerçekten yürütülür
+const GW = 1.7, GH = 1; let N = [], AT = [], PR = [], iz = [], fis = 0, enr = 0, sont = 0, sf = 0, pen = [], son, tut = false, kO = 1, dog = 0, olu = 0, kap = 0;
+const cub = (S) => [0.2, 0.42, 0.64, 0.86].map((x) => ({ x: x * GW, h: S.v.cub / 100 * GH }));
+function not(x, y, S) { const a = Math.random() * 6.2832; N.push({ x, y, vx: Math.cos(a) * 0.55, vy: Math.sin(a) * 0.55, t: 0, yol: 0 }); dog++; }
+function bol(a, S) { a.d = 2; a.z = 0; fis++; enr += 200; const q = Math.random() * 3.1416; for (const s of [1, -1]) PR.push({ x: a.x, y: a.y, vx: Math.cos(q) * s * 0.2, vy: Math.sin(q) * s * 0.2, t: 0 }); const n = Math.random() < 0.43 ? 3 : 2; for (let i = 0; i < n; i++) not(a.x, a.y, S); }
+Deney({
+  id: "zincirleme-tepkime", h: 1 / 120,
+  ayar: { zen: { ad: ["Yakıttaki U-235 oranı", "U-235 in the fuel"], min: 1, max: 90, adim: 1, d: 25, bicim: (x) => "%" + x, bastan: true }, cub: { ad: ["Kontrol çubukları içeride", "Control rods inserted"], min: 0, max: 100, adim: 1, d: 55, bicim: (x) => "%" + x }, yan: { ad: ["Çubukları otomatik ayarla", "Hold it steady for me"], d: false }, taz: { ad: ["Yakıt tazelensin", "Keep refuelling"], d: true } },
+  hazir: [[["Kendin dengele", "Balance it yourself"], {}], [["Dengeli reaktör", "Steady reactor"], { yan: true }], [["Çubuklar içeride", "Rods all the way in"], { cub: 100 }], [["Kontrolsüz", "Out of control"], { zen: 60, cub: 0, taz: false }], [["Doğal uranyum gibi", "Like natural uranium"], { zen: 1, cub: 0 }]],
+  dugme: [[["Nötron yolla", "Fire a neutron"], (S) => { for (let i = 0; i < 4; i++) { N.push({ x: 0.02, y: GH * (0.3 + 0.13 * i), vx: 0.55, vy: (Math.random() - 0.5) * 0.1, t: 0 }); } }]], ipucu: ["Çubukları yukarı aşağı sürükle", "Drag the control rods up and down"],
+  olcum: [[["Serbest nötron", "Free neutrons"], () => N.length + ""], [["Bir bölünmenin yol açtığı", "Each fission causes"], (S) => (fis > 3 ? S.f(kO, 2) + " " + S.t(["yeni bölünme", "more"]) : "–")], [["Bölünen çekirdek", "Nuclei split"], (S) => S.f(fis, 0)], [["Durum", "State"], (S) => S.t(N.length === 0 ? ["sönük", "out"] : kO > 1.06 ? ["büyüyor", "growing"] : kO < 0.94 ? ["sönüyor", "dying down"] : ["dengede", "steady"])], [["Açığa çıkan enerji", "Energy released"], (S) => S.us(enr * 1.602e-13, 1) + " J"]],
+  bilgi: [["Yavaş bir nötron, uranyum-235 çekirdeğine girince çekirdek ikiye bölünür, büyük bir enerji ve iki üç yeni nötron çıkar. O nötronlar da başka çekirdekleri böler: zincirleme tepkime.", "When a slow neutron enters a uranium-235 nucleus, it splits in two, releasing a lot of energy and two or three new neutrons. Those split other nuclei: a chain reaction."], ["Her bölünme ortalama tam bir yeni bölünmeye yol açarsa tepkime dengededir; santraller böyle çalışır. Birden fazlaysa hızla büyür, azsa söner. Kontrol çubukları fazla nötronları yutarak bu sayıyı ayarlar.", "If each fission causes exactly one more on average, the reaction is steady; that is how power plants run. Above one it grows fast, below one it dies. Control rods absorb spare neutrons to set that number."], ["Bu küçültülmüş bir modeldir: nötronlar suda zaten yavaşlamış sayılır, uranyum oranları gerçek santralle birebir uymaz. Gerçek santralde yakıtın yüzde 3 ile 5'i U-235'tir. Hiçbir ayar gerçek bir düzeneğin tarifi değildir.", "This is a scaled-down model: neutrons are assumed to be already slowed by water, and the uranium percentages do not match a real plant one to one. Real fuel has 3 to 5 percent U-235. No setting here describes a real device."]],
+  kur(S) { N = []; PR = []; iz = []; pen = []; fis = 0; enr = 0; sf = 0; sont = 0; kO = 1; dog = 0; olu = 0; AT = []; const nx = 23, ny = 13; let s = 77; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = (i + 0.5 + (j % 2 ? 0.25 : -0.25)) / nx * GW, y = (j + 0.5) / ny * GH; if (cub(S).some((q) => Math.abs(q.x - x) < 0.034)) continue; AT.push({ x, y, d: r() * 100 < S.v.zen ? 1 : 0, z: 0 }); } for (let i = 0; i < 6; i++) not(GW * (0.3 + 0.08 * i), GH / 2, S); },
+  bas(S, p) { tut = p.y > 40; this.d0 = p.y; this.c0 = S.v.cub; }, surukle(S, p) { if (tut) { S.v.cub = Math.round(Math.max(0, Math.min(100, this.c0 + (p.y - this.d0) / (GH * son.k) * 100))); S.v.yan = false; } }, birak() { tut = false; },
+  adim(S, h) {
+    const C = cub(S); if (S.v.yan) { const he = 45, n = N.length, tr = n - (this.on ?? n); this.on = (this.on ?? n) + (n - (this.on ?? n)) * h * 3; S.v.cub = Math.max(0, Math.min(100, S.v.cub + (Math.max(-1, Math.min(1, (n - he) / 40)) * 22 + tr * 5) * h)); if (n < 2) not(GW / 2, GH / 2, S); }
+    const yeni = N; N = []; for (const n of yeni) { n.x += n.vx * h; n.y += n.vy * h; n.t += h; if (n.x < 0 || n.x > GW || n.y < 0 || n.y > GH) { olu++; continue; } if (C.some((q) => Math.abs(q.x - n.x) < 0.019 && n.y < q.h) && Math.random() < h * 40) { olu++; kap++; continue; } let v = false; if (n.t > 0.06) for (const a of AT) if (a.d < 2) { const dx = a.x - n.x, dy = a.y - n.y; if (dx * dx + dy * dy < 0.00042) { if (n.a === a) break; n.a = a; if (a.d === 1) { if (Math.random() < 0.85) { olu++; bol(a, S); v = true; } } else if (Math.random() < 0.06) { olu++; a.p = 1; v = true; } else { const q = Math.random() * 6.2832; n.vx = Math.cos(q) * 0.55; n.vy = Math.sin(q) * 0.55; } break; } } if (!v && N.length < 700) N.push(n); }
+    for (const a of AT) { if (a.p > 0) a.p -= h * 2; if (a.d === 2) { a.z += h; if (S.v.taz && a.z > 1.4) { a.d = 1; a.z = 0; } } } for (const p of PR) { p.t += h; p.x += p.vx * h * Math.exp(-p.t * 7); p.y += p.vy * h * Math.exp(-p.t * 7); } PR = PR.filter((p) => p.t < 1);
+    if (S.zaman - sont > 0.1) { sont = S.zaman; iz.push([S.zaman, N.length]); if (iz.length > 400) iz.shift(); pen.push([dog, olu, fis]); if (pen.length > 26) pen.shift(); const a = pen[0], d = olu - a[1], f = fis - a[2]; if (d > 4) kO += ((dog - a[0]) / d - kO) * 0.35; }
+  },
+  ciz(S, c) {
+    const b = S.bol(0.26), H = b.sahne.h, k = Math.min((S.W - 40) / GW, (H - 78) / GH), x0 = (S.W - GW * k) / 2, y0 = 62 + (H - 70 - GH * k) / 2, X = (x) => x0 + x * k, Y = (y) => y0 + y * k; son = { k }; const g = c.createRadialGradient(S.W / 2, y0 + GH * k / 2, 0, S.W / 2, y0 + GH * k / 2, GW * k * 0.7), pw = Math.min(1, N.length / 130); g.addColorStop(0, `rgb(${Cizim.mix([14, 34, 50], [40, 150, 220], pw).map(Math.round).join()})`); g.addColorStop(1, "#07131c"); c.fillStyle = "#0a0b0d"; c.fillRect(0, 0, S.W, S.H); c.fillStyle = g; c.beginPath(); c.roundRect(X(0) - 6, Y(0) - 6, GW * k + 12, GH * k + 12, 10); c.fill(); c.strokeStyle = "rgba(200,214,226,.35)"; c.lineWidth = 3; c.stroke();
+    const r = Math.max(2.8, k * 0.013); for (const a of AT) if (a.d < 2) { Cizim.sphere(c, X(a.x), Y(a.y), r * (a.d ? 1.1 : 0.9), a.d ? "#7fc26a" : a.p > 0 ? "#b9a15c" : "#5b6b63"); } else if (a.z < 0.35) { c.save(); c.globalCompositeOperation = "lighter"; Cizim.glow(c, X(a.x), Y(a.y), r * (5 + a.z * 22), "#ffd070", 0.95 * (1 - a.z / 0.35)); c.restore(); } for (const p of PR) { c.globalAlpha = 1 - p.t; Cizim.sphere(c, X(p.x), Y(p.y), r * 0.75, "#d9785f"); c.globalAlpha = 1; }
+    c.lineCap = "round"; for (const n of N) { c.strokeStyle = "rgba(200,232,248,.4)"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(X(n.x - n.vx * 0.05), Y(n.y - n.vy * 0.05)); c.lineTo(X(n.x), Y(n.y)); c.stroke(); c.fillStyle = "#f2fbff"; c.beginPath(); c.arc(X(n.x), Y(n.y), Math.max(1.8, r * 0.48), 0, 7); c.fill(); }
+    for (const q of cub(S)) { const w = 0.034 * k, y1 = Y(q.h), gg = c.createLinearGradient(X(q.x) - w / 2, 0, X(q.x) + w / 2, 0); gg.addColorStop(0, "#4a4f57"); gg.addColorStop(0.35, "#c3c8cf"); gg.addColorStop(1, "#3a3e45"); c.fillStyle = gg; c.beginPath(); c.roundRect(X(q.x) - w / 2, Y(0) - 26, w, y1 - Y(0) + 26, 3); c.fill(); c.fillStyle = "#e9b45a"; c.fillRect(X(q.x) - w / 2, y1 - 4, w, 4); }
+    const t1 = iz.length ? iz[iz.length - 1][0] : 0, t0 = Math.max(0, t1 - 24), I = iz.filter((q) => q[0] >= t0); S.grafik(b.grafik, { x: [t0, t0 + 24], y: [0, Math.max(60, ...I.map((q) => q[1])) * 1.25], ad: S.t(["Serbest nötron sayısı", "Free neutrons"]), xAd: "s", cizgi: [{ p: I, dolgu: "rgba(233,180,90,.14)" }] });
+  },
+  sina(S) { const o = [], kos = (a, t) => { S.ayarla({ yan: false, taz: true, zen: 25, cub: 55, ...a }); for (let i = 0; i < t * 120; i++) { S.zaman += 1 / 120; this.adim(S, 1 / 120); } }; kos({ cub: 100 }, 25); o.push(["çubuklar içeride söner", N.length, 0, 6]); const s = N.length; kos({ zen: 60, cub: 0 }, 2.5); o.push(["çubuksuz, zengin yakıt büyür (6 → >40)", +(N.length > 40), 1, 0]); o.push(["bölünme başına 200 MeV", enr / fis, 200, 1e-9]); kos({ zen: 1, cub: 0 }, 20); o.push(["%1 yakıt kendini sürdüremez", N.length, 0, 6]); kos({ yan: true }, 40); let m = 0; for (let i = 0; i < 2400; i++) { S.zaman += 1 / 120; this.adim(S, 1 / 120); m += N.length / 2400; } o.push(["otomatik ayarda 45 dolayında", m, 45, 0.4]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

@@ -26,7 +26,8 @@
 
     // ---------- sayı ve yazı
     S.t = t; S.dil = () => L;
-    S.f = (x, d = 2) => (Number.isFinite(x) ? x.toLocaleString(L === "tr" ? "tr-TR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−") : "–");
+    const BIC = {}; // sayı biçimleyici pahalıdır: dil ve basamak başına bir kez kurulur
+    S.f = (x, d = 2) => (Number.isFinite(x) ? (BIC[L + d] = BIC[L + d] || new Intl.NumberFormat(L === "tr" ? "tr-TR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d })).format(x).replace("-", "−") : "–");
     S.us = (x, d = 2) => { if (!x) return "0"; const e = Math.floor(Math.log10(Math.abs(x))); return S.f(x / 10 ** e, d) + "×10" + String(e).split("").map((h) => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"[h === "-" ? 0 : +h + 1]).join(""); };
     S.yaz = (s, x, y, o = {}) => {
       c.save(); c.font = `${o.kal || 500} ${o.boy || 12}px ${o.font || YAZI}`; c.textBaseline = "middle"; const w = c.measureText(s).width, h = (o.boy || 12) + 8;
@@ -128,7 +129,7 @@
     if (T.teker) cv.addEventListener("wheel", (e) => { e.preventDefault(); T.teker(S, yer(e), e.deltaY); }, { passive: false });
 
     // ---------- döngü (sabit adım: sonuç ekran hızına bağlı değildir)
-    function boy() { const d = Math.min(3, devicePixelRatio || 1), r = stage.getBoundingClientRect(); S.W = r.width; S.H = r.height; S.dpr = d; S.tel = S.W < 560; cv.width = Math.round(S.W * d); cv.height = Math.round(S.H * d); c.setTransform(d, 0, 0, d, 0, 0); T.boy && T.boy(S); }
+    function boy() { const d0 = Math.min(3, devicePixelRatio || 1), d = Math.max(Math.min(1, d0), d0 * (window.Cizim ? Cizim.kalite : 1)), r = stage.getBoundingClientRect(); S.W = r.width; S.H = r.height; S.dpr = d; S.tel = S.W < 560; cv.width = Math.round(S.W * d); cv.height = Math.round(S.H * d); c.setTransform(d, 0, 0, d, 0, 0); T.boy && T.boy(S); }
     const adimBoy = () => (typeof T.h === "function" ? T.h(S) : T.h || 1 / 240);
     S.ilerle = (sure) => { const h = adimBoy(), n = Math.round(sure / h); for (let i = 0; i < n; i++) { S.zaman += h; T.adim(S, h); } };
     let son = 0, sonO = 0;
@@ -139,7 +140,7 @@
       if (an - sonO > 110) { sonO = an; olc(); } requestAnimationFrame(kare);
     }
     for (const k in A) if (q.has(k)) { const a = A[k], x = q.get(k); if (a.sec) { if (x in a.sec) S.v[k] = x; } else if (typeof a.d === "boolean") S.v[k] = x === "1"; else if (Number.isFinite(+x)) S.v[k] = Math.max(a.min, Math.min(a.max, +x)); }
-    window.D = S; boy(); new ResizeObserver(boy).observe(stage); S.bastan(); if (T.hazir && !Object.keys(A).some((k) => q.has(k))) hazirAd = T.hazir[0][1] && !Object.keys(T.hazir[0][1]).length ? 0 : null; kurPanel(); requestAnimationFrame(kare);
+    window.D = S; boy(); new ResizeObserver(boy).observe(stage); addEventListener("kalite", boy); S.bastan(); if (T.hazir && !Object.keys(A).some((k) => q.has(k))) hazirAd = T.hazir[0][1] && !Object.keys(T.hazir[0][1]).length ? 0 : null; kurPanel(); requestAnimationFrame(kare);
     return S;
   };
 })();

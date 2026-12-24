@@ -56,7 +56,7 @@
   }
 
   // Simülasyon sayfası: başlığın üstüne "LABORATUVAR · 07 / 14"
-  const SIMS = ["cift-sarkac","yorunge","dalgalar","elektrik","gaz","optik","kuantum","gorelilik","ruzgar","devre","manyetizma","roket","karadelik","ses","egik-atis","egik-duzlem","carpisma","newton-besigi","yay","serbest-dusus","ipte-dalga","fourier","maddenin-halleri","kaldirma-kuvveti","induksiyon","fotoelektrik","orbitaller","yari-omur","renk-karistirma","gokkusagi","ay-evreleri","mevsimler","periyodik-tablo","molekul-sekilleri","dogal-secilim","salgin","birim-cember","turev-integral","fraktal","galton","siralama","sinir-agi"];
+  const SIMS = ["cift-sarkac","yorunge","dalgalar","elektrik","gaz","optik","kuantum","gorelilik","ruzgar","devre","manyetizma","roket","karadelik","ses","egik-atis","egik-duzlem","carpisma","newton-besigi","yay","serbest-dusus","ipte-dalga","fourier","maddenin-halleri","kaldirma-kuvveti","induksiyon","fotoelektrik","orbitaller","yari-omur","renk-karistirma","gokkusagi","ay-evreleri","mevsimler","periyodik-tablo","molekul-sekilleri","dogal-secilim","salgin","birim-cember","turev-integral","fraktal","galton","siralama","sinir-agi","kaykay-parki","cam-kirma","isi-iletimi","isitma-egrisi","venturi","elektrik-motoru","statik-balon","alternatif-akim","goz","tek-tek-yarik","zincirleme-tepkime","isik-hizinda","bukulen-uzay","tutulma","gunes-sistemi","yildiz-yasami","atom-kurucu","ph-olcegi","denklestirme","kalitim","kalp","hucre","su-dongusu","sera-etkisi","levhalar","kopru","ruzgar-turbini","ivmeolcer","ses-tayfi","telefonla-g"];
   function simNo() {
     const i = SIMS.indexOf(location.pathname.split("/")[1]); const h = document.querySelector(".app > .panel h1");
     if (i < 0 || !h || h.previousElementSibling?.classList.contains("simno")) return;

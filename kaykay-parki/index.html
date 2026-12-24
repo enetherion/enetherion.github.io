@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/kaykay-parki.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skate Park · Enetherion</title>
+<meta name="description" content="Draw your own track and watch height turn into speed and back. Pisti kendin çiz; yükseklik hıza, hız yüksekliğe nasıl dönüşüyor izle.">
+<meta property="og:title" content="Skate Park · Kaykay Parkı">
+<meta property="og:description" content="Draw your own track and watch height turn into speed and back.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/kaykay-parki.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const N = 9, XM = 12, HH = XM / (N - 1), GEZ = { dunya: [9.81, ["Dünya", "Earth"]], ay: [1.62, ["Ay", "Moon"]], mars: [3.71, ["Mars", "Mars"]], jupiter: [24.79, ["Jüpiter", "Jupiter"]] };
+const YOL = { vadi: [5, 3.1, 1.5, 0.55, 0.3, 0.55, 1.5, 3.1, 5], w: [5, 2.2, 0.4, 1.5, 2.6, 1.5, 0.4, 2.2, 5], tepe: [4.2, 2, 0.4, 2, 5.4, 2, 0.4, 2, 4.2], yarim: [5, 1.1, 0.3, 0.3, 0.3, 0.3, 0.3, 1.1, 5], inis: [5.4, 4.2, 2.4, 1.4, 1.9, 1, 0.4, 0.4, 0.4] };
+let P = YOL.vadi.slice(), M = [], x = 0.4, w = 0, isi = 0, iz = [], tut = -1, son, ts = 0, dal = 0; const g = (S) => GEZ[S.v.gez][0];
+function coz() { const a = new Array(N).fill(0), d = new Array(N).fill(0); for (let i = 1; i < N - 1; i++) { const r = 6 * (P[i - 1] - 2 * P[i] + P[i + 1]) / HH ** 2, m = 4 - a[i - 1]; a[i] = 1 / m; d[i] = (r - d[i - 1]) / m; } M = new Array(N).fill(0); for (let i = N - 2; i > 0; i--) M[i] = d[i] - a[i] * M[i + 1]; }
+function yol(q) { const i = Math.max(0, Math.min(N - 2, Math.floor(q / HH))), u = q / HH - i, A = 1 - u; return [A * P[i] + u * P[i + 1] + ((A ** 3 - A) * M[i] + (u ** 3 - u) * M[i + 1]) * HH ** 2 / 6, (P[i + 1] - P[i]) / HH + ((3 * u * u - 1) * M[i + 1] - (3 * A * A - 1) * M[i]) * HH / 6, A * M[i] + u * M[i + 1]]; }
+function turev(S, q, v) { const [, e, k] = yol(q), s = Math.sqrt(1 + e * e), n = (g(S) + k * (v / s) ** 2) / s, f = S.v.sur * Math.abs(n) * Math.sign(v); return [v / s, -g(S) * e / s - f, Math.abs(f * v)]; }
+Deney({
+  id: "kaykay-parki", h: 1 / 600,
+  ayar: { gez: { ad: ["Nerede?", "Where?"], d: "dunya", sec: { dunya: GEZ.dunya[1], ay: GEZ.ay[1], mars: GEZ.mars[1], jupiter: GEZ.jupiter[1] } }, sur: { ad: ["Sürtünme", "Friction"], min: 0, max: 0.2, adim: 0.005, d: 0, on: 3 }, kut: { ad: ["Kaykaycının kütlesi", "Skater's mass"], min: 20, max: 100, adim: 1, d: 60, birim: "kg" }, yol: { ad: ["Pist", "Track"], d: "vadi", bastan: true, sec: { vadi: ["Vadi", "Valley"], w: ["Çift vadi", "Double valley"], tepe: ["Yüksek tepe", "High hill"], yarim: ["Yarım boru", "Half pipe"], inis: ["İniş", "Downhill"] } } },
+  hazir: [[["Sürtünmesiz vadi", "Frictionless valley"], {}], [["Sürtünme ısıtır", "Friction makes heat"], { sur: 0.04 }], [["Tepeyi aşamaz", "Hill too high"], { yol: "tepe" }], [["Çift vadi", "Double valley"], { yol: "w" }], [["Ay'da kaykay", "Skating on the Moon"], { gez: "ay", yol: "yarim" }]],
+  dugme: [[["Yukarıdan bırak", "Drop from the top"], (S) => { x = 0.4; w = 0; isi = 0; iz = []; ts = S.zaman; }]], ipucu: ["Altın noktaları sürükle, pisti çiz · kaykaycıyı taşı", "Drag the gold dots to shape the track · move the skater"],
+  olcum: [[["Hız", "Speed"], (S) => S.f(Math.abs(w) * 3.6, 1) + " km/sa".replace("sa", S.dil() === "tr" ? "sa" : "h")], [["Yükseklik", "Height"], (S) => S.f(yol(x)[0], 2) + " m"], [["Hareket enerjisi", "Kinetic energy"], (S) => S.f(S.v.kut * w * w / 2, 0) + " J"], [["Konum enerjisi", "Potential energy"], (S) => S.f(S.v.kut * g(S) * yol(x)[0], 0) + " J"], [["Isıya dönüşen", "Turned into heat"], (S) => S.f(S.v.kut * isi, 0) + " J"], [["Toplam", "Total"], (S) => S.f(S.v.kut * (w * w / 2 + g(S) * yol(x)[0] + isi), 0) + " J"]],
+  bilgi: [["Kaykaycı yukarıdayken enerjisi yüksekliğinde saklıdır. İnerken yükseklik azalır, hız artar: konum enerjisi hareket enerjisine dönüşür. Çıkarken tersi olur.", "High up, the skater's energy is stored in height. Going down, height falls and speed rises: potential energy turns into kinetic energy. Going up, the reverse happens."], ["Sürtünme yoksa toplam hiç değişmez; bu yüzden kaykaycı başladığı yükseklikten daha yukarı çıkamaz. Yüksek tepeyi aşmak için ya daha yukarıdan başlamalı ya da tepeyi alçaltmalısın.", "Without friction the total never changes, so the skater can never climb higher than the start. To clear the high hill, start higher or lower the hill."], ["Sürtünme enerjiyi yok etmez, tekerleklerde ve pistte ısıya çevirir. Kütleyi değiştir: enerji değişir ama hız değişmez. Bu modelde tekerlekler pistten ayrılmaz.", "Friction does not destroy energy; it turns it into heat in the wheels and track. Change the mass: the energy changes but the speed does not. In this model the wheels never leave the track."]],
+  kur(S) { P = YOL[S.v.yol].slice(); coz(); x = 0.4; w = 0; isi = 0; iz = []; ts = 0; tut = -1; },
+  bas(S, p) { tut = -1; const [y] = yol(x); if (Math.hypot(p.x - son.X(x), p.y - son.Y(y) + 22) < 34) { tut = 99; return; } let en = 30; for (let i = 0; i < N; i++) { const d = Math.hypot(p.x - son.X(i * HH), p.y - son.Y(P[i])); if (d < en) { en = d; tut = i; } } },
+  surukle(S, p) { if (tut === 99) { x = Math.max(0.05, Math.min(XM - 0.05, son.x(p.x))); w = 0; isi = 0; iz = []; ts = S.zaman; } else if (tut >= 0) { P[tut] = Math.max(0.15, Math.min(5.8, son.y(p.y))); coz(); } }, birak() { tut = -1; },
+  adim(S, h) {
+    if (tut === 99) return; const a = turev(S, x, w), b = turev(S, x + a[0] * h / 2, w + a[1] * h / 2), c = turev(S, x + b[0] * h / 2, w + b[1] * h / 2), d = turev(S, x + c[0] * h, w + c[1] * h), w0 = w;
+    x += h * (a[0] + 2 * b[0] + 2 * c[0] + d[0]) / 6; w += h * (a[1] + 2 * b[1] + 2 * c[1] + d[1]) / 6; isi += h * (a[2] + 2 * b[2] + 2 * c[2] + d[2]) / 6; if (x < 0) { x = -x; w = -w; } if (x > XM) { x = 2 * XM - x; w = -w; }
+    const e = yol(x)[1]; if (S.v.sur && Math.sign(w) !== Math.sign(w0) && Math.abs(e) < S.v.sur) w = 0; if (S.v.sur && w === 0 && Math.abs(e) <= S.v.sur) w = 0;
+    if (S.zaman - ts - (iz.length ? iz[iz.length - 1][0] : -1) > 0.04) { iz.push([S.zaman - ts, w * w / 2, g(S) * yol(x)[0], isi]); if (iz.length > 700) iz.shift(); }
+  },
+  ciz(S, c) {
+    const b = S.bol(0.3), k = { x: S.tel ? 12 : 40, y: 44, w: S.W - (S.tel ? 24 : 80), h: b.sahne.h - 58 }, o = S.olcek(k, 0, XM, 0, 6.6, { esit: !S.tel, alt: true }); son = o; const zy = o.Y(0) + 8;
+    const gk = c.createLinearGradient(0, 0, 0, zy); gk.addColorStop(0, "#0a0f1a"); gk.addColorStop(1, "#1a2230"); c.fillStyle = gk; c.fillRect(0, 0, S.W, zy); c.fillStyle = "rgba(255,255,255,.035)"; for (let i = 0; i < 16; i++) { const h = (30 + 60 * Cizim.noise3(i * 1.7, 2, 3)) * (S.H / 700); c.fillRect(i * S.W / 16, zy - h * 1.5, S.W / 16 - 3, h * 1.5); }
+    S.zemin(zy, 0, S.W, { r1: "#20242a" }); const pist = (alt) => { c.beginPath(); for (let i = 0; i <= 160; i++) { const q = XM * i / 160; i ? c.lineTo(o.X(q), o.Y(yol(q)[0])) : c.moveTo(o.X(q), o.Y(yol(q)[0])); } if (alt) { c.lineTo(o.X(XM), zy); c.lineTo(o.X(0), zy); c.closePath(); } };
+    const pg = c.createLinearGradient(0, o.Y(6), 0, zy); pg.addColorStop(0, "#59606b"); pg.addColorStop(1, "#24282f"); c.fillStyle = pg; pist(1); c.fill(); c.save(); pist(1); c.clip(); c.strokeStyle = "rgba(0,0,0,.28)"; c.lineWidth = 1; for (let q = 0; q <= XM; q += 0.75) { c.beginPath(); c.moveTo(o.X(q), 0); c.lineTo(o.X(q), zy); c.stroke(); } c.restore(); c.lineJoin = "round"; c.strokeStyle = "#0c0e11"; c.lineWidth = 7; pist(); c.stroke(); c.strokeStyle = "#cdd3db"; c.lineWidth = 3; pist(); c.stroke();
+    if (S.v.sur) { c.save(); c.globalAlpha = Math.min(0.85, isi * 0.02); c.strokeStyle = "#e5675a"; c.lineWidth = 3; pist(); c.stroke(); c.restore(); }
+    const yb = (iz.length ? iz[0][1] + iz[0][2] + iz[0][3] : g(S) * yol(x)[0]) / g(S); if (yb < 6.5) { c.setLineDash([5, 6]); c.strokeStyle = "rgba(233,180,90,.5)"; c.lineWidth = 1; c.beginPath(); c.moveTo(o.X(0), o.Y(yb)); c.lineTo(o.X(XM), o.Y(yb)); c.stroke(); c.setLineDash([]); S.yaz(S.t(["en çok bu yüksekliğe çıkabilir", "can climb no higher than this"]), o.X(XM * 0.5), o.Y(yb) - 11, { hiza: "orta", boy: 11, renk: "#d9b77c", kutu: 2 }); }
+    for (let i = 0; i < N; i++) { Cizim.sphere(c, o.X(i * HH), o.Y(P[i]), tut === i ? 9 : 7, "#e9b45a", { metal: true }); }
+    // kaykaycı: ağırlık arttıkça çömelir
+    const [y, e, kv] = yol(x), a = Math.atan2(-e * o.ky, o.k), nn = Math.max(0.4, Math.min(2.4, (g(S) + kv * w * w / (1 + e * e)) / g(S) / Math.sqrt(1 + e * e))), B = Math.max(0.62, Math.min(1.05, S.H / 760)) * (S.tel ? 0.86 : 1.1), y0 = -Math.sign(w || 1), diz = 30 - 6 * nn; c.save(); c.translate(o.X(x), o.Y(y) - 2); c.rotate(a); c.scale(B * -y0, B); c.lineCap = "round"; c.lineJoin = "round";
+    Cizim.sphere(c, -13, -4, 4, "#d9dce2"); Cizim.sphere(c, 13, -4, 4, "#d9dce2"); c.strokeStyle = "#e9b45a"; c.lineWidth = 4; c.beginPath(); c.moveTo(-23, -13); c.quadraticCurveTo(-19, -9, -14, -9); c.lineTo(14, -9); c.quadraticCurveTo(19, -9, 23, -13); c.stroke();
+    const kl = -14 - diz; c.strokeStyle = "#33465f"; c.lineWidth = 7; c.beginPath(); c.moveTo(-11, -13); c.lineTo(-13, -13 - diz * 0.55); c.lineTo(-2, kl); c.lineTo(11, -13 - diz * 0.62); c.lineTo(11, -13); c.stroke(); c.strokeStyle = "#9fd0df"; c.lineWidth = 11; c.beginPath(); c.moveTo(-2, kl - 3); c.lineTo(-5, kl - 22); c.stroke(); c.strokeStyle = "#d8a883"; c.lineWidth = 4.5; c.beginPath(); c.moveTo(-5, kl - 23); c.lineTo(-20, kl - 17); c.lineTo(-29, kl - 24); c.moveTo(-5, kl - 23); c.lineTo(8, kl - 15); c.lineTo(20, kl - 21); c.stroke(); Cizim.sphere(c, -6, kl - 36, 8, "#d8a883"); c.fillStyle = "#e5675a"; c.beginPath(); c.arc(-6, kl - 38, 9.2, Math.PI, 0); c.closePath(); c.fill(); c.restore();
+    const t1 = iz.length ? iz[iz.length - 1][0] : 0, t0 = Math.max(0, t1 - 14), m = S.v.kut, I = iz.filter((q) => q[0] >= t0), eb = m * g(S) * Math.max(6, yb) * 1.05; S.grafik(b.grafik, { x: [t0, t0 + 14], y: [0, eb * (S.tel ? 1.55 : 1.35)], ad: S.t(["Enerji (J)", "Energy (J)"]), xAd: "s", cizgi: [{ p: I.map((q) => [q[0], m * (q[1] + q[2] + q[3])]), renk: "rgba(255,255,255,.65)", kal: 1.5, ad: S.t(["toplam", "total"]) }, { p: I.map((q) => [q[0], m * q[1]]), renk: "#e9b45a", ad: S.t(["hareket", "kinetic"]) }, { p: I.map((q) => [q[0], m * q[2]]), renk: "#9fd0df", ad: S.t(["konum", "potential"]) }, ...(isi > 0 ? [{ p: I.map((q) => [q[0], m * q[3]]), renk: "#e5675a", ad: S.t(["ısı", "heat"]) }] : [])] });
+  },
+  sina(S) { const E = () => w * w / 2 + g(S) * yol(x)[0] + isi, o = []; S.ayarla({ gez: "dunya", sur: 0, yol: "vadi" }); const e0 = E(); let vm = 0, ym = 9; for (let i = 0; i < 600 * 20; i++) { this.adim(S, 1 / 600); vm = Math.max(vm, Math.abs(w)); ym = Math.min(ym, yol(x)[0]); } o.push(["20 s sonra enerji", E() / e0, 1, 1e-5], ["dipte hız √(2g·Δh)", vm, Math.sqrt(2 * (e0 - g(S) * ym)), 2e-3]); S.ayarla({ sur: 0.05 }); const e1 = E(); for (let i = 0; i < 600 * 90; i++) this.adim(S, 1 / 600); o.push(["sürtünmeyle toplam aynı", E() / e1, 1, 1e-3], ["sonunda durur", +(Math.abs(w) < 0.02), 1, 0]); S.ayarla({ sur: 0, yol: "tepe" }); let xm = 0; for (let i = 0; i < 600 * 20; i++) { this.adim(S, 1 / 600); xm = Math.max(xm, x); } o.push(["yüksek tepeyi aşamaz", +(xm < 6), 1, 0]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

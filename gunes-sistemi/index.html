@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/gunes-sistemi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar System to True Scale · Enetherion</title>
+<meta name="description" content="If the Sun were an orange, where would Earth be? Travel alongside light. Güneş bir portakal olsaydı Dünya nerede olurdu? Işıkla birlikte yola çık.">
+<meta property="og:title" content="Solar System to True Scale · Güneş Sistemi, Gerçek Ölçekte">
+<meta property="og:description" content="If the Sun were an orange, where would Earth be? Travel alongside light.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/gunes-sistemi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/dunya.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+// yarıçap km, uzaklık milyon km, tür, eksen eğikliği
+const GZ = [["Güneş", "Sun", 696000, 0, "sun"], ["Merkür", "Mercury", 2440, 57.9, "rock"], ["Venüs", "Venus", 6052, 108.2, "venus"], ["Dünya", "Earth", 6371, 149.6, "earth"], ["Mars", "Mars", 3390, 227.9, "mars"], ["Jüpiter", "Jupiter", 69911, 778.5, "jupiter"], ["Satürn", "Saturn", 58232, 1432, "saturn"], ["Uranüs", "Uranus", 25362, 2867, "ice"], ["Neptün", "Neptune", 24622, 4515, "#3d63c8"]], CI = 0.299792; let x = 0, son, tut = null, kayX = 0, git = null; // x: milyon km, c: milyon km/s
+const cis = (S) => S.v.cap, olc = (S) => cis(S) / 2 / 696000, uz = (S, m) => (m >= 1000 ? S.f(m / 1000, m < 1e4 ? 1 : 0) + " km" : m >= 1 ? S.f(m, m < 10 ? 1 : 0) + " m" : m >= 0.01 ? S.f(m * 100, 1) + " cm" : S.f(m * 1000, 2) + " mm");
+const enYak = () => GZ.reduce((a, g, i) => (Math.abs(g[3] - x) < Math.abs(GZ[a][3] - x) ? i : a), 0), halka = (c, X, Y, r, on) => { c.save(); c.translate(X, Y); c.rotate(-0.12); for (const [q, w, a] of [[1.35, 0.16, 0.35], [1.62, 0.3, 0.75], [2.1, 0.22, 0.55]]) { c.strokeStyle = `rgba(222,200,158,${a})`; c.lineWidth = r * w; c.beginPath(); c.ellipse(0, 0, r * q, r * q * 0.3, 0, on ? 0 : Math.PI, on ? Math.PI : 6.2832); c.stroke(); } c.restore(); };
+const sure = (S, s) => (s < 60 ? S.f(s, 0) + " s" : s < 3600 ? S.f(Math.floor(s / 60), 0) + S.t([" dk ", " min "]) + S.f(Math.floor(s % 60), 0) + " s" : S.f(Math.floor(s / 3600), 0) + S.t([" sa ", " h "]) + S.f(Math.floor(s % 3600 / 60), 0) + S.t([" dk", " min"]));
+Deney({
+  id: "gunes-sistemi", h: 1 / 120, zemin: "#040508",
+  ayar: { mod: { ad: ["Ne görelim?", "What to show?"], d: "boy", sec: { boy: ["Boyları yan yana", "Sizes side by side"], yol: ["Aradaki boşluk", "The space between"] } }, kat: { ad: ["Işığın kaç katı hızla?", "Times the speed of light"], min: 0, max: 3, adim: 0.05, d: 1.7, goster: (v) => v.mod === "yol", bicim: (x, S) => S.f(10 ** x, 10 ** x < 10 ? 1 : 0) + "×" }, gor: { ad: ["Ekrana sığan genişlik", "Width of the view"], min: 0, max: 3.6, adim: 0.02, d: 1.3, goster: (v) => v.mod === "yol", bicim: (x, S) => S.f(10 ** x, 10 ** x < 10 ? 1 : 0) + S.t([" milyon km", " million km"]) }, cap: { ad: ["Güneş bu boyda olsaydı", "If the Sun were this size"], min: 0.01, max: 1.5, adim: 0.01, d: 0.08, bicim: (x, S) => S.f(x * 100, 0) + " cm" } },
+  hazir: [[["Gezegenler yan yana", "Planets in a row"], {}], [["Işıkla yola çık", "Travel with light"], { mod: "yol" }], [["Gerçek ışık hızı", "Real light speed"], { mod: "yol", kat: 0, gor: 0.7 }], [["Güneş bir top olsa", "Sun as a beach ball"], { cap: 0.4 }], [["Uzaktan bak", "Zoom out"], { mod: "yol", gor: 3, kat: 2.6 }]],
+  dugme: [[["Sıradaki gezegene git", "Go to next planet"], (S) => { S.v.mod = "yol"; let i = GZ.findIndex((g) => g[3] > x + 0.5); if (i < 0) i = 0; git = GZ[i][3]; if (S.v.gor > 1.6 || S.v.gor < 0.2) S.v.gor = i > 4 || i === 0 ? 0.7 : 0; }], [["Güneş'e dön", "Back to the Sun"], () => { x = 0; git = null; kayX = 0; }]], ipucu: ["Yana sürükle", "Drag sideways"],
+  olcum: [[["Güneş'ten uzaklık", "Distance from the Sun"], (S) => (S.v.mod === "boy" ? "–" : S.f(x, x < 100 ? 1 : 0) + S.t([" milyon km", " M km"]))], [["Işık bu yolu alır", "Light takes"], (S) => (S.v.mod === "boy" ? "–" : sure(S, x / CI))], [["Modelde Dünya'nın boyu", "Earth in the model"], (S) => uz(S, 12742 * olc(S))], [["Modelde Dünya'nın yeri", "Earth's place"], (S) => uz(S, 149.6e6 * olc(S))], [["Modelde Neptün'ün yeri", "Neptune's place"], (S) => uz(S, 4515e6 * olc(S))], [["En yakın yıldızın yeri", "Nearest star"], (S) => uz(S, 4.0175e13 * olc(S))]],
+  bilgi: [["Kitaplardaki Güneş Sistemi çizimleri yanıltır: gezegenler dev, araları dar görünür. Gerçekte neredeyse her yer boşluktur. Burada boylar ve uzaklıklar aynı ölçektedir.", "Pictures in books mislead: planets look huge and close together. In reality almost everything is empty space. Here sizes and distances use the same scale."], ["Güneş bir portakal kadar olsaydı Dünya, 9 metre ötede bir toplu iğne başı kadar olurdu. Neptün çeyrek kilometre uzakta kalırdı, en yakın yıldız ise iki bin kilometreden fazla.", "If the Sun were an orange, Earth would be a pinhead 9 metres away. Neptune would sit a quarter of a kilometre off, and the nearest star over two thousand kilometres away."], ["Işık Dünya'ya 8 dakika 19 saniyede, Neptün'e 4 saatten uzun sürede varır. Gezegenler gerçekte tek sıra durmaz; burada ortalama uzaklıkları bir çizgiye dizilmiştir. Çok küçük kalan gezegenler halkayla işaretlenir.", "Light reaches Earth in 8 minutes 19 seconds and Neptune in over 4 hours. Planets never really line up; here their average distances are laid along one line. Planets too small to see are marked with a ring."]],
+  kur() { x = 0; git = null; kayX = 0; }, degisti(S, k) { if (k === "mod") { x = 0; kayX = 0; git = null; } },
+  bas(S, p) { tut = { x: p.x, k: kayX, m: x }; git = null; }, surukle(S, p) { if (!tut) return; const d = p.x - tut.x; if (S.v.mod === "boy") kayX = Math.max(-(son.top - S.W), Math.min(0, tut.k + d)); else x = Math.max(0, Math.min(4700, tut.m - d / S.W * 10 ** S.v.gor)); }, birak() { tut = null; },
+  adim(S, h) { if (tut || S.v.mod !== "yol") return; if (git != null) { const d = git - x; x += d * Math.min(1, h * 2.6); if (Math.abs(d) < 10 ** S.v.gor * 0.002) { x = git; git = null; S.durdu = false; this.bek = S.zaman + 3; } } else if (!(S.zaman < (this.bek || 0))) x = Math.min(4700, x + CI * 10 ** S.v.kat * h); },
+  ciz(S, c) {
+    if (!S.gok || S.gok.w !== S.W || S.gok.h !== S.H) S.gok = Cizim.stars(S.W, S.H, { seed: 31, nebula: false }); c.drawImage(S.gok, 0, 0, S.W, S.H); const cy = S.H * 0.44;
+    if (S.v.mod === "boy") {
+      const k = S.H * 0.2 / 69911, bos = S.tel ? 26 : 42, yer = []; let u = S.W * 0.16 + bos * 1.6; for (const g of GZ.slice(1)) { const r = g[2] * k, w = Math.max(r * (g[4] === "saturn" ? 2.25 : 1), S.tel ? 22 : 26); u += w; yer.push([g, u, r]); u += w + bos * 0.55; } son = { top: Math.max(S.W, u + 10) }; kayX = Math.max(-(son.top - S.W), kayX); c.save(); c.translate(kayX, 0); const Rs = 696000 * k; { const sx = S.W * 0.16 - Rs, sg = c.createRadialGradient(sx, cy, Rs, sx, cy, Rs * 1.07); sg.addColorStop(0, "rgba(255,170,80,.5)"); sg.addColorStop(0.25, "rgba(255,140,60,.14)"); sg.addColorStop(1, "rgba(255,120,40,0)"); c.fillStyle = sg; c.beginPath(); c.arc(sx, cy, Rs * 1.07, 0, 7); c.fill(); Cizim.drawPlanet(c, sx, cy, Rs, "sun", { color: "#ffb45a", seed: 1 }); } yer.forEach(([g, X, r], i) => { if (X + r * 2.4 + kayX < 0 || X - r * 2.4 + kayX > S.W) return; if (g[4] === "saturn") halka(c, X, cy, r, 0); Cizim.drawPlanet(c, X, cy, r, g[4], { light: [-0.9, -0.1, 0.45], seed: i }); if (g[4] === "saturn") halka(c, X, cy, r, 1); const alt = i % 2 && r < 30 ? 22 : 0; S.W += 1e4; S.yaz(S.t([g[0], g[1]]), X, cy + Math.max(r, 12) + 22 + alt, { hiza: "orta", boy: 12, renk: "#e4e6ea", serbest: 1 }); if (!S.tel || r > 30) S.yaz(S.f(g[2] / 6371, 2) + "×", X, cy + Math.max(r, 12) + 39 + alt, { hiza: "orta", boy: 10.5, renk: "#8d9096", serbest: 1 }); S.W -= 1e4; }); c.restore(); S.yaz(S.t(["Soldaki parlak kenar Güneş'tir; ekrana sığmaz", "The bright edge on the left is the Sun; it does not fit"]), S.W / 2, S.H - 28, { hiza: "orta", boy: S.tel ? 10.5 : 12.5, renk: "#e9b45a", kutu: 2 }); return;
+    }
+    const G = 10 ** S.v.gor, k = S.W / G, X = (m) => S.W / 2 + (m - x) * k; son = { top: S.W }; const ad = S.adimSec(G, S.tel ? 3 : 6); c.strokeStyle = "rgba(255,255,255,.22)"; c.lineWidth = 1; c.beginPath(); c.moveTo(Math.max(0, X(0)), cy); c.lineTo(S.W, cy); c.stroke(); for (let m = Math.max(0, Math.floor((x - G / 2) / ad) * ad); m <= x + G / 2; m += ad) { c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(X(m), cy - 4, 1, 8); S.yaz(S.f(m, ad < 1 ? 1 : 0), X(m), cy + 18, { hiza: "orta", boy: 10, renk: "#6f737a" }); }
+    let bosta = true; for (const [i, g] of GZ.entries()) { const px = X(g[3]), r = g[2] / 1e6 * k; if (px + r * 6 < 0 || px - r * 6 > S.W) continue; bosta = false; if (r >= 1.5) { if (i === 0) Cizim.sun(c, px, cy, r, "#ffd27a", 0); else { if (g[4] === "saturn") halka(c, px, cy, r, 0); Cizim.drawPlanet(c, px, cy, r, g[4], { light: [-0.9, -0.1, 0.45] }); if (g[4] === "saturn") halka(c, px, cy, r, 1); } } else { c.fillStyle = "#fff"; c.beginPath(); c.arc(px, cy, Math.max(0.6, r), 0, 7); c.fill(); } if (r < 9) { c.strokeStyle = "#e9b45a"; c.lineWidth = 1.4; c.beginPath(); c.arc(px, cy, 15, 0, 7); c.stroke(); } const uy = Math.min(S.H * 0.3, Math.max(r, 15)) + 24; S.yaz(S.t([g[0], g[1]]), px, cy - uy, { hiza: "orta", boy: 14, renk: "#e9b45a", kal: 600 }); }
+    if (!tut && git == null) { const l = c.createLinearGradient(S.W / 2 - S.W * 0.3, 0, S.W / 2, 0); l.addColorStop(0, "rgba(255,240,190,0)"); l.addColorStop(1, "rgba(255,246,214,.9)"); c.fillStyle = l; c.fillRect(Math.max(X(0), S.W * 0.2), cy - 1, S.W / 2 - Math.max(X(0), S.W * 0.2), 2); } c.save(); c.globalCompositeOperation = "lighter"; Cizim.glow(c, S.W / 2, cy, 18, "#fff2c4", 0.8); c.restore(); if (bosta) { const n = GZ.find((g) => g[3] > x); if (n) S.yaz(S.t([n[0], n[1]]) + S.t(["'e daha ", " is "]).replace("'e", { "Merkür": "'e", "Venüs": "'e", "Dünya": "'ya", "Mars": "'a", "Jüpiter": "'e", "Satürn": "'e", "Uranüs": "'e", "Neptün": "'e" }[n[0]]) + S.f(n[3] - x, 0) + S.t([" milyon km boşluk", " million km of nothing away"]), S.W / 2, cy + S.H * 0.2, { hiza: "orta", boy: S.tel ? 12 : 15, renk: "#c4c6ca" }); }
+    // alt şerit: bütün sistem
+    const y = S.H - 46, x0 = 24, w = S.W - 48; c.strokeStyle = "rgba(255,255,255,.2)"; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 + w, y); c.stroke(); for (const [i, g] of GZ.entries()) { const q = x0 + g[3] / 4700 * w; c.fillStyle = i ? "#9fd0df" : "#ffd27a"; c.beginPath(); c.arc(q, y, i ? 2.5 : 4, 0, 7); c.fill(); if (i > 4 || (!S.tel && i === 0)) S.yaz(S.t([g[0], g[1]]), q, y + 17, { hiza: "orta", boy: 10.5, renk: "#8d9096" }); } const q = x0 + x / 4700 * w; c.fillStyle = "#e9b45a"; c.beginPath(); c.moveTo(q, y - 5); c.lineTo(q - 5, y - 14); c.lineTo(q + 5, y - 14); c.fill();
+  },
+  sina(S) { const o = []; S.ayarla({ mod: "yol", kat: 0, gor: 1, cap: 0.08 }); S.ilerle(499); o.push(["ışık 499 s'de Dünya'ya varır (milyon km)", x, 149.6, 0.002]); o.push(["8 cm Güneş: Dünya kaç metrede", 149.6e6 * olc(S), 8.598, 0.001], ["8 cm Güneş: Dünya'nın çapı (mm)", 12742 * olc(S) * 1000, 0.7323, 0.001], ["en yakın yıldız (km)", 4.0175e13 * olc(S) / 1000, 2309, 0.002]); x = 0; return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

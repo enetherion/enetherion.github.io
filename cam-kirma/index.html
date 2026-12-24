@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/cam-kirma.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shatter a Glass with Sound · Enetherion</title>
+<meta name="description" content="Find the glass's own note, turn up the sound and let resonance break it. Kadehin kendi notasını bul, sesi aç ve rezonansla parçala.">
+<meta property="og:title" content="Shatter a Glass with Sound · Sesle Kadeh Kır">
+<meta property="og:description" content="Find the glass's own note, turn up the sound and let resonance break it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/cam-kirma.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const Q = 550, KIR = 1.15; let a = [0, 0], fz = 0, kir = null, osc = null, kz = null, ac = null, tara = 0, son, iz = [];
+const f0 = (S) => 680 / Math.sqrt(1 + 1.15 * (S.v.su / 100) ** 4), as = (S) => S.v.vur ? 0 : 0.62 * 10 ** ((S.v.db - 100) / 20), gam = (S) => Math.PI * f0(S) / Q, tep = (S, f) => as(S) / Math.hypot(1, 2 * Math.PI * (f - f0(S)) / gam(S)), gen = () => Math.hypot(a[0], a[1]);
+function ses(S) { if (!S.v.ses) { if (kz) kz.gain.setTargetAtTime(0, ac.currentTime, 0.04); return; } if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); osc = ac.createOscillator(); kz = ac.createGain(); kz.gain.value = 0; osc.connect(kz).connect(ac.destination); osc.start(); } ac.resume(); osc.frequency.setTargetAtTime(S.v.f, ac.currentTime, 0.02); kz.gain.setTargetAtTime(kir || S.durdu ? 0 : 0.02 + 0.1 * (S.v.db - 70) / 50, ac.currentTime, 0.04); }
+function sangir(S) { if (!ac || !S.v.ses) return; const n = ac.sampleRate * 0.9, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let k = 0; k < 26; k++) { const s = Math.random() ** 2 * 0.5 * ac.sampleRate, f = 2200 + Math.random() * 6500, g = Math.random(); for (let i = s | 0; i < n; i++) { const t = (i - s) / ac.sampleRate; if (t > 0.25) break; d[i] += g * 0.12 * Math.sin(6.283 * f * t) * Math.exp(-t * 28); } } const q = ac.createBufferSource(); q.buffer = b; q.connect(ac.destination); q.start(); }
+// kadehin yan profili: u 0 (dip) → 1 (ağız), yarıçap oranı
+const prof = (u) => 0.98 * Math.sqrt(Math.max(0, 1 - (1 - Math.min(1, u * 1.25)) ** 2.3)) * (1 - 0.17 * Math.max(0, u - 0.45) ** 1.4 / 0.43);
+Deney({
+  id: "cam-kirma", h: 1 / 2000,
+  ayar: { f: { ad: ["Sesin frekansı", "Sound frequency"], min: 480, max: 760, adim: 0.5, d: 640, birim: "Hz", on: 1 }, db: { ad: ["Ses şiddeti", "Loudness"], min: 70, max: 120, adim: 1, d: 104, birim: "dB" }, su: { ad: ["Kadehteki su", "Water in the glass"], min: 0, max: 90, adim: 5, d: 0, bicim: (x) => "%" + x }, ses: { ad: ["Sesi duy", "Hear it"], d: false } },
+  hazir: [[["Yanlış frekans", "Wrong frequency"], {}], [["Çok yakın", "Very close"], { f: 677.5, db: 108 }], [["Tam rezonans", "Right on resonance"], { f: 680, db: 108 }], [["Rezonans ama kısık", "Resonance, too quiet"], { f: 680, db: 96 }], [["Suyla dene", "Try with water"], { f: 680, db: 110, su: 80 }]],
+  dugme: [[["Frekansı yavaşça tara", "Sweep the frequency"], (S) => { if (kir) { kir = null; a = [0, 0]; } tara = tara ? 0 : 1; if (tara) S.v.f = 610; }], [["Yeni kadeh", "New glass"], () => { kir = null; a = [0, 0]; }]], ipucu: ["Frekansı kadehin kendi sesine getir", "Tune the sound to the glass's own note"],
+  olcum: [[["Kadehin kendi sesi", "The glass's own note"], (S) => S.f(f0(S), 1) + " Hz"], [["Ağız kenarının salınımı", "Rim swing"], (S) => (kir ? "–" : S.f(gen(), 3) + " mm")], [["Kırılma sınırı", "Breaks at"], (S) => S.f(KIR, 2) + " mm"], [["Kırmak için en az", "Loudness needed"], (S) => { const d = 100 + 20 * Math.log10(KIR * Math.hypot(1, 2 * Math.PI * (S.v.f - f0(S)) / gam(S)) / 0.62); return S.f(d, 0) + " dB"; }]],
+  bilgi: [["Kadehe parmağınla vurunca hep aynı notayı verir; bu onun kendi frekansıdır. Hoparlör tam bu notayı çalarsa her itiş bir öncekine eklenir ve titreşim büyür: rezonans.", "Tap a glass and it always sings the same note: its natural frequency. If the speaker plays exactly that note, every push adds to the last one and the vibration grows. That is resonance."], ["Birkaç hertz yanlış olsan bile itişler birbirini götürür ve kadehe bir şey olmaz. Doğru notada ise ağız kenarı milimetrenin üzerinde esner, cam buna dayanamaz ve çatlar.", "Miss by a few hertz and the pushes cancel out. On the right note the rim bends by more than a millimetre, and the glass cannot take it."], ["Su eklersen titreşen kütle artar, kadehin notası kalınlaşır. Şekil değişikliği burada büyütülerek ve yavaşlatılarak gösterilir. Değerler ince bir kristal kadeh için yaklaşıktır; 100 desibelin üstü kulağa zararlıdır, evde deneme.", "Add water and more mass has to move, so the note drops. The bending is shown enlarged and slowed down. Values are approximate for a thin crystal glass. Sound above 100 dB damages hearing, so do not try this at home."]],
+  kur(S) { a = [0, 0]; kir = null; tara = 0; fz = 0; ses(S); }, degisti(S, k) { if (k === "f") tara = 0; ses(S); },
+  adim(S, h) {
+    if (kir) { for (const p of kir) { p.vy += 9.81 * h * 0.5; p.x += p.vx * h * 0.5; p.y += p.vy * h * 0.5; p.a += p.w * h * 0.5; if (p.y > 0.177 && p.vy > 0) { p.y = 0.177; p.vy *= -0.25; p.vx *= 0.55; p.w *= 0.4; if (Math.abs(p.vy) < 0.08) { p.vy = 0; p.vx = 0; p.w = 0; } } } return; }
+    if (tara) { S.v.f = Math.min(760, S.v.f + h * 9); if (S.v.f >= 760) tara = 0; } const g = gam(S), d = 2 * Math.PI * (f0(S) - S.v.f), e = Math.exp(-g * h), C = Math.cos(d * h), s = Math.sin(d * h), n = g * g + d * d, ks = [as(S) * g * g / n, as(S) * g * d / n], x = a[0] - ks[0], y = a[1] - ks[1]; a = [ks[0] + e * (x * C - y * s), ks[1] + e * (x * s + y * C)]; fz += h * 9;
+    if (gen() > KIR) { tara = 0; kir = []; for (let i = 0; i < 54; i++) { const u = Math.random(), q = Math.random() * 6.283, r = 0.037 * prof(u), n = 3 + (Math.random() * 2 | 0); kir.push({ x: r * Math.cos(q), y: -0.085 * u + 0.055, vx: Math.cos(q) * (0.25 + Math.random() * 0.7), vy: -0.2 - Math.random() * 0.9, a: q, w: (Math.random() - 0.5) * 24, s: [...Array(n)].map((_, k) => [Math.cos(k / n * 6.283 + Math.random() * 0.8) * (0.004 + Math.random() * 0.007), Math.sin(k / n * 6.283 + Math.random() * 0.8) * (0.004 + Math.random() * 0.007)]) }); } sangir(S); ses(S); }
+  },
+  ciz(S, c, dt) {
+    if (S.v.ses && ac) ses(S); const b = S.bol(0.3), H = b.sahne.h, mx = S.W * (S.tel ? 0.58 : 0.52), zy = H - 16, k = Math.min((H - 80) / 0.27, S.W * (S.tel ? 0.44 : 0.28) / 0.1), dn = (kir ? 0 : gen()) * 9 / 1000 * Math.cos(fz * 2.2), R = 0.037; son = { k };
+    const ar = c.createRadialGradient(mx, H * 0.42, 0, mx, H * 0.42, H * 0.9); ar.addColorStop(0, "#1b1f27"); ar.addColorStop(1, "#08090b"); c.fillStyle = ar; c.fillRect(0, 0, S.W, H + 14); S.zemin(zy, 0, S.W, { r1: "#2b2723", r2: "#0b0a0a", h: b.grafik.y - zy - 12 });
+    // hoparlör ve ses dalgaları
+    const hx = S.tel ? 34 : S.W * 0.2, hy = zy - 0.15 * k, hr = Math.min(0.045 * k, S.tel ? 30 : 60), ti = Math.sin(fz * 2.2) * Math.min(4, 10 ** ((S.v.db - 100) / 24) * 2.2); const kg = c.createLinearGradient(hx - hr * 1.3, 0, hx + hr * 1.3, 0); kg.addColorStop(0, "#3a3029"); kg.addColorStop(1, "#1d1815"); c.fillStyle = kg; c.beginPath(); c.roundRect(hx - hr * 1.25, hy - hr * 1.9, hr * 2.5, zy - hy + hr * 1.9, 8); c.fill(); c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1; c.stroke(); for (const [yy, rr] of [[hy, hr], [hy - hr * 1.38, hr * 0.32]]) { const q = c.createRadialGradient(hx + ti * 0.4, yy, 1, hx, yy, rr); q.addColorStop(0, "#5d636d"); q.addColorStop(0.32, "#2b2f36"); q.addColorStop(0.36, "#15181c"); q.addColorStop(0.9, "#2a2e35"); q.addColorStop(1, "#0a0b0d"); c.fillStyle = q; c.beginPath(); c.arc(hx + ti * 0.4, yy, rr, 0, 7); c.fill(); }
+    if (!kir) { c.save(); c.beginPath(); c.rect(hx + hr * 1.3, 0, S.W, zy); c.clip(); const L = Math.max(26, 34 * 640 / S.v.f), sd = Math.max(0.05, (S.v.db - 62) / 60); for (let i = 0; i < 14; i++) { const r = ((fz * 2.2 / 6.283 + i) % 14) * L + hr * 1.2; c.strokeStyle = `rgba(233,180,90,${0.34 * sd * Math.max(0, 1 - r / (mx - hx + 60))})`; c.lineWidth = 2; c.beginPath(); c.arc(hx, hy, r, -0.6, 0.6); c.stroke(); } c.restore(); }
+    // kadeh (önden)
+    const yb = zy - 0.105 * k, bh = 0.092 * k; c.lineWidth = 2; const cam = (al) => `rgba(205,226,240,${al})`; c.fillStyle = cam(0.16); c.strokeStyle = cam(0.55); c.beginPath(); c.ellipse(mx, zy - 3, 0.032 * k, 0.006 * k, 0, 0, 7); c.fill(); c.stroke(); const sg = c.createLinearGradient(mx - 4, 0, mx + 4, 0); sg.addColorStop(0, cam(0.6)); sg.addColorStop(0.45, cam(0.12)); sg.addColorStop(1, cam(0.5)); c.strokeStyle = sg; c.lineWidth = Math.max(4, 0.0055 * k); c.beginPath(); c.moveTo(mx, zy - 4); c.lineTo(mx, yb + 2); c.stroke();
+    if (!kir) {
+      const gn = (u) => (R * prof(u) + dn * u ** 1.5) * k, yan = (a0, a1, isr) => { for (let i = 0; i <= 40; i++) { const u = a0 + (a1 - a0) * i / 40; c.lineTo(mx + isr * gn(u), yb - bh * u); } }; if (S.v.su) { const us = S.v.su / 100; c.beginPath(); yan(0, us, -1); yan(us, 0, 1); c.closePath(); const wg = c.createLinearGradient(mx - R * k, 0, mx + R * k, 0); wg.addColorStop(0, "rgba(70,130,175,.55)"); wg.addColorStop(0.5, "rgba(110,175,215,.34)"); wg.addColorStop(1, "rgba(60,115,160,.55)"); c.fillStyle = wg; c.fill(); c.strokeStyle = "rgba(190,226,244,.7)"; c.lineWidth = 1.4; c.beginPath(); c.ellipse(mx, yb - bh * us, gn(us), gn(us) * 0.13, 0, 0, 7); c.stroke(); }
+      c.beginPath(); yan(0, 1, -1); yan(1, 0, 1); c.closePath(); const cg = c.createLinearGradient(mx - R * k, 0, mx + R * k, 0); cg.addColorStop(0, cam(0.34)); cg.addColorStop(0.16, cam(0.06)); cg.addColorStop(0.7, cam(0.03)); cg.addColorStop(1, cam(0.28)); c.fillStyle = cg; c.fill(); c.strokeStyle = cam(0.75); c.lineWidth = 1.8; c.beginPath(); yan(0, 1, -1); c.stroke(); c.beginPath(); yan(0, 1, 1); c.stroke(); c.beginPath(); c.ellipse(mx, yb - bh, gn(1), gn(1) * 0.13, 0, 0, 7); c.stroke(); c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); for (let i = 0; i <= 14; i++) { const u = 0.4 + 0.42 * i / 14; c.lineTo(mx - gn(u) * 0.78, yb - bh * u); } c.stroke();
+    } else for (const p of kir) { c.save(); c.translate(mx + p.x * k, yb - 0.055 * k + p.y * k - 0.04 * k + 0.02 * k); c.rotate(p.a); c.fillStyle = cam(0.3); c.strokeStyle = cam(0.8); c.lineWidth = 1; c.beginPath(); for (const q of p.s) c.lineTo(q[0] * k, q[1] * k); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+    // ağzın üstten görünüşü
+    const r2 = Math.min(S.tel ? 34 : 62, H * 0.15), ux = S.W - r2 - (S.tel ? 26 : 60), uy = 62 + r2; c.fillStyle = "rgba(10,11,13,.7)"; c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1; c.beginPath(); c.roundRect(ux - r2 - 20, uy - r2 - 18, r2 * 2 + 40, r2 * 2 + 50, 8); c.fill(); c.stroke(); S.yaz(S.t(["üstten", "from above"]), ux, uy + r2 + 18, { hiza: "orta", boy: 11, renk: "#a9acb2" }); c.setLineDash([3, 4]); c.strokeStyle = "rgba(255,255,255,.25)"; c.beginPath(); c.arc(ux, uy, r2, 0, 7); c.stroke(); c.setLineDash([]); if (!kir) { c.strokeStyle = gen() > KIR * 0.7 ? "#e5675a" : "#dcecf5"; c.lineWidth = 2.4; c.beginPath(); for (let i = 0; i <= 72; i++) { const q = i / 72 * 6.283, r = r2 * (1 + dn / R * Math.cos(2 * q)); c.lineTo(ux + r * Math.cos(q), uy + r * Math.sin(q)); } c.stroke(); } else S.yaz(S.t(["kırıldı", "broken"]), ux, uy, { hiza: "orta", renk: "#e5675a", boy: 13 });
+    // tepki eğrisi
+    const p = [], F0 = f0(S), fa = Math.min(480, F0 - 30); for (let i = 0; i <= 700; i++) p.push([480 + 280 * i / 700, tep(S, 480 + 280 * i / 700)]); p.push([F0, tep(S, F0)]); p.sort((u, v) => u[0] - v[0]); S.grafik(b.grafik, { x: [480, 760], y: [0, Math.max(1.6, Math.min(4, tep(S, F0) * 1.1))], ad: S.t(["Titreşimin varacağı büyüklük (mm)", "How far the rim would swing (mm)"]), xAd: "Hz", cizgi: [{ p, renk: "#9fd0df", dolgu: "rgba(159,208,223,.08)" }, { p: [[480, KIR], [760, KIR]], renk: "#e5675a", kal: 1.4, kesik: [6, 5] }], nokta: [{ x: S.v.f, y: kir ? KIR : gen() }], dusey: [{ x: S.v.f, renk: "rgba(233,180,90,.5)" }] }); S.yaz(S.t(["kırılma", "breaks"]), b.grafik.x + b.grafik.w - 6, b.grafik.y + b.grafik.h * (1 - KIR / Math.max(1.6, Math.min(4, tep(S, F0) * 1.1))) - 8, { hiza: "sag", boy: 10.5, renk: "#e5675a" });
+  },
+  sina(S) { const o = [], kos = (f, db, t, su = 0) => { S.ayarla({ f, db, su, ses: false }); for (let i = 0; i < t * 2000 && !kir; i++) this.adim(S, 1 / 2000); }; kos(680, 90, 6); const A = gen(); o.push(["rezonansta genlik (90 dB)", A, 0.62 * 10 ** -0.5, 1e-3]); kos(680 + 680 / Q / 2, 90, 6); o.push(["yarı güç genişliği f/Q", gen() / A, Math.SQRT1_2, 2e-3]); kos(680, 108, 6); o.push(["680 Hz 108 dB kırar", +!!kir, 1, 0]); kos(676, 108, 6); o.push(["4 Hz yanlışta kırılmaz", +!kir, 1, 0]); kos(680, 96, 6); o.push(["96 dB kırmaz", +!kir, 1, 0]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

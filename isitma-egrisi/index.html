@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/isitma-egrisi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From Ice to Steam · Enetherion</title>
+<meta name="description" content="The heater never stops, yet the temperature waits twice. Why? Isıtıcı hiç durmuyor ama sıcaklık iki kez bekliyor. Neden?">
+<meta property="og:title" content="From Ice to Steam · Buzdan Buhara">
+<meta property="og:description" content="The heater never stops, yet the temperature waits twice. Why?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.github.io/kapak/isitma-egrisi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const CB = 2.09, CS = 4.18, CBH = 2.0, LE = 334, YER = { deniz: [100, 2257, ["Deniz kıyısı", "Sea level"]], agri: [83, 2300, ["Ağrı Dağı", "Mount Ararat"]], everest: [71, 2330, ["Everest", "Everest"]], duduklu: [120, 2202, ["Düdüklü tencere", "Pressure cooker"]] }, T0 = -20;
+let E = 0, kab = [], buh = [], yon = 1, son, tut = false; // E: kütle başına verilen ısı, kJ/kg
+const sinir = (S) => { const [tk, lb] = YER[S.v.yer], a = CB * -T0, b = a + LE, d = b + CS * tk, e = d + lb; return [a, b, d, e, e + CBH * 30]; };
+function hal(S, q = E) { const [a, b, d, e] = sinir(S), tk = YER[S.v.yer][0]; if (q < a) return { T: T0 + q / CB, b: 1, s: 0, g: 0, n: 0 }; if (q < b) return { T: 0, b: 1 - (q - a) / LE, s: (q - a) / LE, g: 0, n: 1 }; if (q < d) return { T: (q - b) / CS, b: 0, s: 1, g: 0, n: 2 }; if (q < e) { const x = (q - d) / (e - d); return { T: tk, b: 0, s: 1 - x, g: x, n: 3 }; } return { T: tk + (q - e) / CBH, b: 0, s: 0, g: 1, n: 4 }; }
+const NE = [["Buz ısınıyor", "Ice warming"], ["Buz eriyor", "Ice melting"], ["Su ısınıyor", "Water warming"], ["Su kaynıyor", "Water boiling"], ["Buhar ısınıyor", "Steam warming"]], NG = [["Buz soğuyor", "Ice cooling"], ["Su donuyor", "Water freezing"], ["Su soğuyor", "Water cooling"], ["Buhar yoğuşuyor", "Steam condensing"], ["Buhar soğuyor", "Steam cooling"]];
+Deney({
+  id: "isitma-egrisi", h: 1 / 120, carpan: (S) => S.v.hz,
+  ayar: { yer: { ad: ["Nerede kaynatıyorsun?", "Where are you boiling it?"], d: "deniz", bastan: true, sec: { deniz: YER.deniz[2], agri: YER.agri[2], everest: YER.everest[2], duduklu: YER.duduklu[2] } }, kut: { ad: ["Buzun kütlesi", "Mass of ice"], min: 50, max: 1000, adim: 10, d: 200, birim: "g" }, guc: { ad: ["Isıtıcının gücü", "Heater power"], min: 100, max: 3000, adim: 50, d: 1000, birim: "W" }, hz: { ad: ["Zaman hızı", "Time speed"], min: 1, max: 60, adim: 1, d: 20, birim: "×" } },
+  hazir: [[["Buzdan buhara", "Ice to steam"], {}], [["Everest'te çay", "Tea on Everest"], { yer: "everest" }], [["Düdüklü tencere", "Pressure cooker"], { yer: "duduklu" }], [["Bir litre su", "One litre"], { kut: 1000, guc: 2000, hz: 60 }]],
+  dugme: [[["Isıt", "Heat"], () => { yon = 1; }], [["Soğut", "Cool"], () => { yon = -1; }]], ipucu: ["Grafikte noktayı sürükle, istediğin ana git", "Drag the dot on the graph to jump to any moment"],
+  olcum: [[["Şu an", "Right now"], (S) => S.t((yon > 0 ? NE : NG)[hal(S).n])], [["Sıcaklık", "Temperature"], (S) => S.f(hal(S).T, 1) + " °C"], [["Verilen ısı", "Heat supplied"], (S) => S.f(E * S.v.kut / 1000, 0) + " kJ"], [["Kaynama noktası", "Boiling point"], (S) => YER[S.v.yer][0] + " °C"], [["Buz · su · buhar", "Ice · water · steam"], (S) => { const q = hal(S), m = S.v.kut; return [q.b, q.s, q.g].map((x) => S.f(x * m, 0)).join(" · ") + " g"; }], [["Buz erisin diye geçen süre", "Time spent melting"], (S) => S.f(LE * S.v.kut / S.v.guc / 60, 1) + " " + S.t(["dk", "min"])]],
+  bilgi: [["Isıtıcı hep aynı güçle çalışıyor, ama sıcaklık iki yerde duruyor. Buz erirken verilen ısı sıcaklığı artırmaya değil, buzdaki tanecik bağlarını koparmaya gider. Sıcaklık 0 derecede bekler.", "The heater never changes, yet the temperature stops rising twice. While ice melts, the heat goes into breaking the bonds between particles, not into raising the temperature. It waits at 0 °C."], ["Kaynama daha uzun sürer: 1 gram suyu buhara çevirmek, 1 gram buzu eritmekten yaklaşık yedi kat fazla ısı ister. Buhar yanığının tehlikeli olması da bundandır; buhar yoğuşurken bu ısıyı geri verir.", "Boiling takes longer: turning 1 gram of water into steam needs about seven times more heat than melting 1 gram of ice. That is why steam burns are dangerous; condensing steam gives all that heat back."], ["Yükseklerde hava basıncı düşüktür, su daha düşük sıcaklıkta kaynar. Everest'te 71 derecede kaynayan suyla yemek pişmez. Düdüklü tencere tersini yapar. Buhar burada küçük gösterilir; gerçekte sudan yaklaşık 1700 kat fazla yer kaplar.", "High up, air pressure is lower and water boils cooler. At 71 °C on Everest, food barely cooks. A pressure cooker does the opposite. Steam is drawn small here; it really takes up about 1,700 times more space than water."]],
+  kur() { E = 0; kab = []; buh = []; yon = 1; }, bas(S, p) { tut = p.y > son.gy - 14; this.surukle(S, p); }, surukle(S, p) { if (tut) E = Math.max(0, Math.min(sinir(S)[4], son.G.x(p.x) * 1000 / S.v.kut)); }, birak() { tut = false; },
+  adim(S, h) { if (!tut) E = Math.max(0, Math.min(sinir(S)[4], E + yon * S.v.guc / S.v.kut * h)); },
+  ciz(S, c, dt) {
+    const b = S.bol(0.36), q = hal(S), sn = sinir(S), H = b.sahne.h, kw = Math.min(S.W * (S.tel ? 0.46 : 0.3), H * 0.62), zx = S.W * (S.tel ? 0.42 : 0.46), x0 = zx - kw / 2, zy = H - (S.tel ? 46 : 30), y1 = S.tel ? 82 : 66, tam = zy - y1; if (!S.durdu) { /* baloncuk */ }
+    const ar = c.createRadialGradient(zx, zy, 0, zx, zy, H); ar.addColorStop(0, "#1c1b1c"); ar.addColorStop(1, "#08090b"); c.fillStyle = ar; c.fillRect(0, 0, S.W, H + 6); // ısıtıcı
+    const kz = yon > 0 && !S.durdu ? Math.min(1, S.v.guc / 1500) : 0; c.fillStyle = "#1b1d21"; c.beginPath(); c.roundRect(x0 - 22, zy + 4, kw + 44, 20, 6); c.fill(); if (kz) { c.save(); c.globalCompositeOperation = "lighter"; Cizim.glow(c, zx, zy + 8, kw * 0.75, "#ff6a2a", 0.32 * kz); c.restore(); } c.strokeStyle = kz ? `rgb(${255},${Math.round(80 + 90 * kz)},${Math.round(40 + 40 * kz)})` : yon < 0 ? "#7fc4e8" : "#4a4e55"; c.lineWidth = 4; c.beginPath(); for (let i = 0; i <= 60; i++) c.lineTo(x0 - 8 + (kw + 16) * i / 60, zy + 12 + 3 * Math.sin(i * 0.9)); c.stroke();
+    const suH = tam * 0.36 * q.s, buzV = q.b, ys = zy - suH, pist = Math.max(y1 + 8, zy - tam * (0.42 + 0.06 * (q.b + q.s)) - tam * 0.42 * q.g);
+    if (suH > 1) { const g = c.createLinearGradient(0, ys, 0, zy); g.addColorStop(0, "rgba(88,158,206,.62)"); g.addColorStop(1, "rgba(38,92,142,.8)"); c.fillStyle = g; c.beginPath(); c.moveTo(x0, zy); for (let i = 0; i <= 30; i++) { const px = i / 30; c.lineTo(x0 + kw * px, ys + (q.n === 3 ? 3.2 : 0.7) * Math.sin(px * 17 + S.zaman * 0.35 * (q.n === 3 ? 5 : 1)) * (S.durdu ? 0.8 : 1)); } c.lineTo(x0 + kw, zy); c.fill(); c.strokeStyle = "rgba(200,232,248,.75)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0, ys); c.lineTo(x0 + kw, ys); c.stroke(); }
+    if (buzV > 0.005) { const nb = 6, a = kw * 0.3 * Math.cbrt(buzV); for (let i = 0; i < nb; i++) { const st = i % 3, kt = Math.floor(i / 3), px = zx + (st - 1) * kw * 0.315, ta = zy - a / 2 - kt * a * 1.03, yu = ys + a * 0.38 - kt * a * 0.5, by = q.s > 0.04 ? Math.min(ta, yu) : ta; S.blok(px, by, a, a, (i * 1.7 % 1 - 0.5) * 0.24 * (1 - buzV + 0.12), "buz"); } }
+    // kaynama kabarcıkları ve buhar tanecikleri
+    if (!S.durdu && yon > 0 && (q.n === 3 || (q.n === 2 && q.T > YER[S.v.yer][0] * 0.82)) && kab.length < 70 && Math.random() < (q.n === 3 ? 0.9 : 0.25)) kab.push({ x: x0 + 8 + Math.random() * (kw - 16), y: zy - 3, r: 1.2, u: Math.random() * 6 }); for (const k of kab) { if (!S.durdu) { k.y -= (40 + k.r * 22) * dt; k.r += dt * (q.n === 3 ? 6 : 1.2); k.u += dt * 6; } c.strokeStyle = "rgba(225,242,252,.8)"; c.fillStyle = "rgba(225,242,252,.16)"; c.lineWidth = 1.2; c.beginPath(); c.arc(k.x + Math.sin(k.u) * 2, k.y, k.r, 0, 7); c.fill(); c.stroke(); } kab = kab.filter((k) => k.y > ys + 2 && q.s > 0);
+    const nb = Math.round(90 * q.g); while (buh.length < nb) buh.push({ x: Math.random(), y: Math.random(), a: Math.random() * 6.28 }); buh.length = nb; const bt = pist + 12, bh = Math.max(4, ys - bt); for (const p of buh) { if (!S.durdu) { p.x += Math.cos(p.a) * dt * 0.7; p.y += Math.sin(p.a) * dt * 0.7; if (p.x < 0 || p.x > 1) { p.a = Math.PI - p.a; p.x = Math.max(0, Math.min(1, p.x)); } if (p.y < 0 || p.y > 1) { p.a = -p.a; p.y = Math.max(0, Math.min(1, p.y)); } } Cizim.sphere(c, x0 + 5 + p.x * (kw - 10), bt + p.y * bh, 2.6, "#cfe6f2"); }
+    // cam silindir ve piston
+    const cg = c.createLinearGradient(x0, 0, x0 + kw, 0); cg.addColorStop(0, "rgba(220,235,245,.22)"); cg.addColorStop(0.12, "rgba(220,235,245,.03)"); cg.addColorStop(0.86, "rgba(220,235,245,.02)"); cg.addColorStop(1, "rgba(220,235,245,.18)"); c.fillStyle = cg; c.fillRect(x0, y1 - 6, kw, zy - y1 + 6); c.strokeStyle = "rgba(215,230,240,.6)"; c.lineWidth = 3; c.lineJoin = "round"; c.beginPath(); c.moveTo(x0 - 1, y1 - 6); c.lineTo(x0 - 1, zy + 2); c.lineTo(x0 + kw + 1, zy + 2); c.lineTo(x0 + kw + 1, y1 - 6); c.stroke(); S.blok(zx, pist + 5, kw - 5, 12, 0, "metal"); Cizim.rod(c, zx, pist - 1, zx, Math.max(4, pist - tam * 0.3), 7);
+    // termometre
+    const tx = x0 + kw + (S.tel ? 40 : 74), ty = y1 + 4, th = zy - ty - 14, TT = (t) => ty + th * (1 - (t + 25) / 185); c.fillStyle = "rgba(230,238,244,.10)"; c.strokeStyle = "rgba(230,238,244,.45)"; c.lineWidth = 1.4; c.beginPath(); c.roundRect(tx - 6, ty - 6, 12, th + 10, 6); c.fill(); c.stroke(); c.fillStyle = "#e5675a"; c.beginPath(); c.roundRect(tx - 2.5, TT(q.T), 5, ty + th - TT(q.T) + 6, 2); c.fill(); Cizim.sphere(c, tx, ty + th + 8, 10, "#e5675a"); for (let t = -20; t <= 150; t += 10) { const uz = t % 50 === 0; c.fillStyle = "rgba(255,255,255,.4)"; c.fillRect(tx + 9, TT(t), uz ? 9 : 5, 1); if (uz) S.yaz(t + "°", tx + 22, TT(t), { boy: 10.5, renk: "#8d9096" }); } S.yaz(S.f(q.T, 1) + " °C", tx, ty - 18, { hiza: "orta", boy: 13, renk: "#f1f0ec" });
+    S.yaz(S.t((yon > 0 ? NE : NG)[q.n]), S.tel ? 14 : 24, H - 8, { boy: S.tel ? 13 : 15, renk: "#e9b45a", kal: 600 });
+    const m = S.v.kut / 1000, tum = sn[4], pp = [[0, T0], [sn[0], 0], [sn[1], 0], [sn[2], YER[S.v.yer][0]], [sn[3], YER[S.v.yer][0]], [tum, YER[S.v.yer][0] + 30 * 1]].map(([x, y]) => [x * m, y]); pp[5][1] = hal(S, tum).T; const gec = pp.filter((p) => p[0] < E * m); gec.push([E * m, q.T]); const G = S.grafik(b.grafik, { x: [0, tum * m], y: [-30, 165], ad: S.t(["Sıcaklık (°C)", "Temperature (°C)"]), xAd: S.t(["verilen ısı (kJ)", "heat supplied (kJ)"]), cizgi: [{ p: pp, renk: "rgba(255,255,255,.22)", kal: 1.6 }, { p: gec, renk: "#e9b45a", kal: 2.8 }], nokta: [{ x: E * m, y: q.T }] }); son = { G, gy: b.grafik.y };
+    if (!S.tel) for (const [i, ad] of [[1, ["erime", "melting"]], [3, ["kaynama", "boiling"]]]) S.yaz(S.t(ad), G.X((pp[i][0] + pp[i + 1][0]) / 2), G.Y(pp[i][1]) + 14, { hiza: "orta", boy: 11, renk: "#a9acb2" });
+  },
+  sina(S) { S.ayarla({ yer: "deniz", kut: 100, guc: 1000 }); yon = 1; const an = []; let on = 0; for (let i = 0; i < 120 * 400 && an.length < 4; i++) { this.adim(S, 1 / 120); const n = hal(S).n; if (n !== on) { an.push(i / 120); on = n; } } return [["buzun erimeye başlaması (s)", an[0], 4.18, 0.01], ["erime süresi (s)", an[1] - an[0], 33.4, 0.003], ["0→100 °C ısınma (s)", an[2] - an[1], 41.8, 0.003], ["kaynama süresi (s)", an[3] - an[2], 225.7, 0.002]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

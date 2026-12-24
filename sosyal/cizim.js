@@ -112,7 +112,7 @@ uniform vec2 uBoy; out vec2 P; void main(){ vec2 a=vec2((gl_VertexID<<1)&2,gl_Ve
       ciz(ctx, x, y, w, h, uni = {}, dok = {}, oran) {
         if (!glAl()) return false;
         if (nesil !== glNesil) { try { prg = derle(kod); } catch (e) { console.warn("gölgelendirici:", e.message); glYok = true; gl = null; return false; } nesil = glNesil; }
-        oran = oran || Math.min(devicePixelRatio || 1, 2);
+        oran = Math.max(0.3, (oran || Math.min(devicePixelRatio || 1, 2)) * window.Cizim.kalite);
         const gw = Math.max(1, Math.round(w * oran)), gh = Math.max(1, Math.round(h * oran));
         if (GLC.width < gw || GLC.height < gh) { GLC.width = Math.max(GLC.width, gw); GLC.height = Math.max(GLC.height, gh); }
         gl.viewport(0, GLC.height - gh, gw, gh); gl.useProgram(prg.p); gl.disable(gl.BLEND);
@@ -127,7 +127,7 @@ uniform vec2 uBoy; out vec2 P; void main(){ vec2 a=vec2((gl_VertexID<<1)&2,gl_Ve
             case gl.FLOAT_VEC2: gl.uniform2fv(o.yer, v); break; case gl.FLOAT_VEC3: gl.uniform3fv(o.yer, v); break; case gl.FLOAT_VEC4: gl.uniform4fv(o.yer, v); break;
           }
         }
-        gl.enable(gl.SCISSOR_TEST); gl.scissor(0, GLC.height - gh, gw, gh); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.enable(gl.SCISSOR_TEST); gl.scissor(0, GLC.height - gh - 2, gw + 2, gh + 2); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
         if (gl.isContextLost()) { gl = null; return false; }
         ctx.drawImage(GLC, 0, 0, gw, gh, x, y, w, h); return true;
@@ -394,5 +394,7 @@ void main(){
     return true;
   }
 
-  window.Cizim = { golge, isik, noise3, fbm, sphere, sphereSprite, planet, drawPlanet, stars, glow, sun, rod, hex, mix, rgba };
+  // ---------- otomatik kalite: kare hızı 28'in altında kalırsa çözünürlüğü basamak basamak düşürür (zayıf telefonlar)
+  { let on = 0, n = 0, top = 0, bas = performance.now(); const K = [1, 0.7, 0.5, 0.35]; let i = 0; const say = (an) => { const d = an - on; on = an; if (!document.hidden && an - bas > 1200 && d > 0 && d < 3000) { top += d; n++; if (n >= 24 || top > 2500) { if (n > 1 && top / n > 36 && i < K.length - 1) { window.Cizim.kalite = K[++i]; bas = an - 700; dispatchEvent(new Event("kalite")); } n = top = 0; } } if (i < K.length - 1) requestAnimationFrame(say); }; requestAnimationFrame(say); document.addEventListener("visibilitychange", () => { n = top = 0; bas = performance.now(); }); }
+  window.Cizim = { kalite: 1, golge, isik, noise3, fbm, sphere, sphereSprite, planet, drawPlanet, stars, glow, sun, rod, hex, mix, rgba };
 })();
