@@ -4,7 +4,7 @@
 window.paylasKur = function () {
   const shareBtn = document.getElementById("share");
   if (!shareBtn || document.getElementById("communityShare")) return;
-  const sim = location.pathname.split("/").filter(Boolean).pop();
+  const sim = location.pathname.split("/").filter((x) => x && x !== "index.html").pop();
   const tr = () => (document.documentElement.lang || "en").startsWith("tr");
 
   const btn = document.createElement("button");
@@ -66,10 +66,11 @@ window.paylasKur = function () {
     return url.length < 520000 ? url : out.toDataURL("image/jpeg", 0.6);
   }
 
+  // Uygulama da aynı ekranı ve ayarları buradan alır
+  window.paylasAl = async () => { const url = await captureLink(); let img = null; try { img = snapshot(); } catch (e) { /* görselsiz devam */ } return { sim, url, img }; };
   btn.onclick = async () => {
     btn.disabled = true;
-    const url = await captureLink();
-    const img = snapshot();
+    const { url, img } = await window.paylasAl();
     try { sessionStorage.setItem("paylasim", JSON.stringify({ sim, url, img })); }
     catch { sessionStorage.setItem("paylasim", JSON.stringify({ sim, url, img: null })); }
     location.href = "../topluluk/?yeni=1&lang=" + (tr() ? "tr" : "en");

@@ -1,4 +1,4 @@
-// Enetherion · "yedek" sunucu fonksiyonu (Supabase Edge Function), JWT doğrulaması KAPALI; kimliği kendisi denetler.
+// Enetherion · "yedek" sunucu fonksiyonu (Supabase Edge Function), JWT doğrulaması AÇIK; kimliği ayrıca kendisi de denetler.
 // Yedek e-postayla giriş yapan kişi buraya kendi oturumuyla gelir; o adres bir hesaba bağlıysa
 // asıl hesap için tek kullanımlık giriş anahtarı döner. İstemci bunu verifyOtp({ token_hash, type: "magiclink" }) ile kullanır.
 import { createClient } from "npm:@supabase/supabase-js@2";
