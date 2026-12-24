@@ -55,7 +55,7 @@
   }
   async function kapaklar(ids) {
     const { data } = await o.sb().functions.invoke("video", { body: { a: "urls", ids, full: [] } }).catch(() => ({})); const r = {};
-    for (const [k, v] of Object.entries((data && data.urls) || {})) if (/^https:\/\/[a-z0-9.-]+\.backblazeb2\.com\/[^\s"'<>]+$/.test(v.t || "")) r[k] = v.t; return r;
+    for (const [k, v] of Object.entries((data && data.urls) || {})) if (/^https:\/\/[a-z0-9.-]+\.(backblazeb2\.com|r2\.cloudflarestorage\.com)\/[^\s"'<>]+$/.test(v.t || "")) r[k] = v.t; return r;
   }
   function kart(c, dur) {
     const a = el(dur ? "div" : "a", "bagk"); if (!dur) baglan(a, c); a.append(el("span", "bagb"));

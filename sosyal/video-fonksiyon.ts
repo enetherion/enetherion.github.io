@@ -1,15 +1,17 @@
 // Fizik Oyun Alanı · "video" sunucu fonksiyonu (Supabase Edge Function)
-// Videolar Backblaze B2'ye tarayıcıdan DOĞRUDAN yüklenir; bu fonksiyon yalnızca kısa ömürlü,
+// Videolar depoya (Cloudflare R2; taşınana kadar Backblaze B2) tarayıcıdan DOĞRUDAN yüklenir; bu fonksiyon yalnızca kısa ömürlü,
 // imzalı yükleme bağlantısı verir ve yükleme bitince denetleyip veritabanına kaydeder.
-// B2 anahtarı tarayıcıya hiç gitmez. Gerekli gizli değerler (Edge Functions > Secrets):
-//   B2_KEY_ID, B2_APP_KEY, B2_BUCKET (ör. fizik-videolar), B2_ENDPOINT (ör. s3.eu-central-003.backblazeb2.com)
+// Depo anahtarı tarayıcıya hiç gitmez. Gerekli gizli değerler (Edge Functions > Secrets):
+//   R2_KEY_ID, R2_SECRET, R2_BUCKET, R2_ENDPOINT (HESAP.r2.cloudflarestorage.com)
+//   B2_KEY_ID, B2_APP_KEY, B2_BUCKET, B2_ENDPOINT (eski depo; taşıma bitince kaldırılır)
+//   DEPO: "r2" yazılınca bütün okuma ve yazma R2'ye geçer; silinirse B2'ye döner
 // İşlemler (POST, giriş gerekir):
 //   {"a":"sign","size":N,"type":"video/mp4","thumb":true}  -> imzalı yükleme bağlantıları
 //   {"a":"finish","key":..,"thumb":..,"title":..,"description":..,"science":bool,"w":..,"h":..,"dur":..,"group_id"?:..}
 //   (finish ayrıca: visibility, comments_on, category, level, lang, tags[], sources[{ad,url}], sim, synthetic, license)
 //   {"a":"thumb","id":N} -> yeni kapak için imzalı bağlantı; {"a":"thumbset","id":N,"thumb":..} -> kapağı değiştirir
 //   {"a":"delete","id":N}            -> sahibi ya da yönetici siler (dosyalar dahil)
-//   {"a":"setup"}                    -> yalnızca yönetici: depoya tarayıcıdan yükleme izni (CORS) verir
+//   {"a":"tasi"}                     -> yalnızca yönetici: B2'deki dosyaları R2'ye kopyalar (silmez), kalanı bildirir
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { AwsClient } from "npm:aws4fetch@1.0.20";
 
@@ -17,14 +19,18 @@ const SITE = "https://enetherion.com";
 const MAX = 200 * 1024 * 1024;           // video başına 200 MB
 const MAX_DUR = 900.5;                    // 15 dakika
 const PER_DAY = 5;                        // kişi başı günlük yükleme
-const TOTAL_CAP = 9.5 * 1024 ** 3;        // ücretsiz 10 GB'ı aşmamak için toplam sınır
+const TOTAL_CAP = 9 * 1000 ** 3;         // ücretsiz 10 GB'ı aşmamak için toplam sınır (R2'de aşım ücretlidir)
 const TYPES: Record<string, string> = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
 
 const env = (k: string) => Deno.env.get(k) || "";
-const BUCKET = env("B2_BUCKET"), ENDPOINT = env("B2_ENDPOINT").replace(/^https?:\/\//, "").replace(/\/$/, "");
-const REGION = (ENDPOINT.match(/^s3\.([a-z0-9-]+)\.backblazeb2\.com$/) || [])[1] || "";
-const BASE = `https://${BUCKET}.${ENDPOINT}`;
-const aws = new AwsClient({ accessKeyId: env("B2_KEY_ID"), secretAccessKey: env("B2_APP_KEY"), service: "s3", region: REGION });
+const host = (k: string) => env(k).replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+type Depo = { base: string; aws: AwsClient };
+function depo(ad: "R2" | "B2"): Depo | null {
+  const e = host(ad + "_ENDPOINT"), b = env(ad + "_BUCKET"), id = env(ad + "_KEY_ID"), sec = env(ad === "R2" ? "R2_SECRET" : "B2_APP_KEY");
+  const region = ad === "R2" ? (/^[0-9a-f]{32}(\.[a-z]+)?\.r2\.cloudflarestorage\.com$/.test(e) ? "auto" : "") : (e.match(/^s3\.([a-z0-9-]+)\.backblazeb2\.com$/) || [])[1] || "";
+  return region && b && id && sec ? { base: `https://${b}.${e}`, aws: new AwsClient({ accessKeyId: id, secretAccessKey: sec, service: "s3", region }) } : null;
+}
+const R2 = depo("R2"), B2 = depo("B2"), D = (env("DEPO") === "r2" ? R2 : B2) as Depo;
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -34,24 +40,45 @@ const cors = {
 const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 const fail = (m: string, s = 400) => json({ error: m }, s);
 const rid = () => Date.now().toString(36) + crypto.getRandomValues(new Uint32Array(2)).reduce((a, n) => a + n.toString(36), "");
-const objUrl = (key: string) => `${BASE}/${key.split("/").map(encodeURIComponent).join("/")}`;
+const objUrl = (key: string, d = D) => `${d.base}/${key.split("/").map(encodeURIComponent).join("/")}`;
 
 async function presign(key: string, type: string) {
   const u = new URL(objUrl(key)); u.searchParams.set("X-Amz-Expires", "3600");
-  const r = await aws.sign(new Request(u, { method: "PUT", headers: { "Content-Type": type } }), { aws: { signQuery: true } });
+  const r = await D.aws.sign(new Request(u, { method: "PUT", headers: { "Content-Type": type } }), { aws: { signQuery: true } });
   return r.url;
 }
 // Gizli depo: izleme için kısa ömürlü imzalı okuma bağlantısı
 async function presignGet(key: string, secs = 86400) {
   const u = new URL(objUrl(key)); u.searchParams.set("X-Amz-Expires", String(secs));
-  const r = await aws.sign(new Request(u, { method: "GET" }), { aws: { signQuery: true } });
+  const r = await D.aws.sign(new Request(u, { method: "GET" }), { aws: { signQuery: true } });
   return r.url;
 }
-async function head(key: string) {
-  const r = await aws.fetch(objUrl(key), { method: "HEAD" });
+async function head(key: string, d = D) {
+  const r = await d.aws.fetch(objUrl(key, d), { method: "HEAD" });
   return r.ok ? Number(r.headers.get("content-length") || 0) : -1;
 }
-async function del(key: string) { try { await aws.fetch(objUrl(key), { method: "DELETE" }); } catch { /* yok say */ } }
+async function del(key: string) { try { await D.aws.fetch(objUrl(key), { method: "DELETE" }); } catch { /* yok say */ } }
+
+// B2'deki bir dosyayı R2'ye kopyalar. Büyük dosya parça parça gider; bellek dolmaz. Boyut tutmazsa hata verir
+const PARCA = 16 * 1024 * 1024;
+async function kopyala(key: string, a: Depo, z: Depo) {
+  const n = await head(key, a); if (n <= 0) throw new Error("kaynak okunamadı"); if (await head(key, z) === n) return 0;
+  const tip = key.endsWith(".webp") ? "image/webp" : Object.keys(TYPES).find((t) => key.endsWith("." + TYPES[t])) || "application/octet-stream";
+  const oku = async (i: number, j: number) => { const r = await a.aws.fetch(objUrl(key, a), { headers: { Range: `bytes=${i}-${j}` } }); if (r.status !== 206) throw new Error("okuma " + r.status); const b = await r.arrayBuffer(); if (b.byteLength !== j - i + 1) throw new Error("eksik okuma"); return b; };
+  const istek = async (u: string, o: RequestInit) => { const r = await z.aws.fetch(u, o); if (!r.ok) throw new Error("yazma " + r.status); return r; };
+  const u = objUrl(key, z);
+  if (n <= PARCA) await istek(u, { method: "PUT", headers: { "Content-Type": tip }, body: await oku(0, n - 1) });
+  else {
+    const id = ((await (await istek(u + "?uploads", { method: "POST", headers: { "Content-Type": tip } })).text()).match(/<UploadId>([^<]+)</) || [])[1]; if (!id) throw new Error("parçalı yükleme açılmadı");
+    const q = "uploadId=" + encodeURIComponent(id);
+    try {
+      let x = "";
+      for (let i = 0, p = 1; i < n; i += PARCA, p++) { const r = await istek(`${u}?partNumber=${p}&${q}`, { method: "PUT", body: await oku(i, Math.min(n, i + PARCA) - 1) }); x += `<Part><PartNumber>${p}</PartNumber><ETag>${r.headers.get("etag")}</ETag></Part>`; await r.body?.cancel(); }
+      const c = await (await istek(`${u}?${q}`, { method: "POST", body: `<CompleteMultipartUpload>${x}</CompleteMultipartUpload>` })).text(); if (c.includes("<Error>")) throw new Error("birleştirme");
+    } catch (e) { await z.aws.fetch(`${u}?${q}`, { method: "DELETE" }).catch(() => {}); throw e; }
+  }
+  if (await head(key, z) !== n) throw new Error("boyut tutmadı"); return n;
+}
 
 // Ayrıntılar: tanınmayan değerler varsayılana düşer, asıl denetim veritabanındadır
 const pick1 = (v: unknown, ok: string, def: string) => (ok.split(" ").includes(String(v)) ? String(v) : def);
@@ -71,7 +98,7 @@ function extras(b: Record<string, unknown>) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return fail("method", 405);
-  if (!BUCKET || !REGION || !env("B2_KEY_ID") || !env("B2_APP_KEY")) return fail("nokey", 503);
+  if (!D) return fail("nokey", 503);
 
   let b: Record<string, unknown> = {};
   try { b = await req.json(); } catch { /* boş */ }
@@ -133,27 +160,14 @@ Deno.serve(async (req) => {
   if (!prof) return fail("profile", 403);
   const isAdmin = !!adm;
 
-  if (b.a === "setup") {
+  if (b.a === "tasi") {
     if (!isAdmin) return fail("forbidden", 403);
-    // B2 yerel API ile depoya CORS kuralı: yalnızca bu siteden yükleme ve okuma
-    const auth = await fetch("https://api.backblazeb2.com/b2api/v3/b2_authorize_account", {
-      headers: { Authorization: "Basic " + btoa(env("B2_KEY_ID") + ":" + env("B2_APP_KEY")) } });
-    const a = await auth.json();
-    if (!auth.ok) return fail("b2auth: " + (a.message || auth.status), 502);
-    const api = a.apiInfo?.storageApi; const accountId = a.accountId;
-    const lb = await fetch(`${api.apiUrl}/b2api/v3/b2_list_buckets`, { method: "POST", headers: { Authorization: a.authorizationToken },
-      body: JSON.stringify({ accountId, bucketName: BUCKET }) });
-    const lj = await lb.json(); const bucket = lj.buckets?.[0];
-    if (!bucket) return fail("bucket: " + (lj.message || "bulunamadı"), 502);
-    const ub = await fetch(`${api.apiUrl}/b2api/v3/b2_update_bucket`, { method: "POST", headers: { Authorization: a.authorizationToken },
-      body: JSON.stringify({ accountId, bucketId: bucket.bucketId, corsRules: [{
-        corsRuleName: "siteYukleme", allowedOrigins: [SITE, "https://enetherion.github.io", "http://localhost:8080"],
-        allowedOperations: ["s3_put", "s3_get", "s3_head"], allowedHeaders: ["*"], exposeHeaders: ["ETag"], maxAgeSeconds: 3600 }],
-      // Silinen dosyaların eski sürümleri 1 gün sonra gerçekten silinsin (yer kaplamasın)
-      lifecycleRules: [{ fileNamePrefix: "", daysFromHidingToDeleting: 1, daysFromUploadingToHiding: null }] }) });
-    const uj = await ub.json();
-    if (!ub.ok) return fail("cors: " + (uj.message || ub.status), 502);
-    return json({ ok: true, bucketType: bucket.bucketType });
+    if (!R2 || !B2) return fail("nokey", 503);
+    const { data: rows, error } = await db.from("videos").select("id,video_key,thumb_key").order("id"); if (error) return fail("db", 500);
+    const ler = (rows || []).flatMap((r) => [r.video_key, r.thumb_key]).filter(Boolean) as string[], bas = Date.now(), hata: string[] = []; let tamam = 0, yeni = 0, bayt = 0;
+    // Süre sınırına takılmadan durur; yeniden çağrılınca kaldığı yerden sürer
+    for (const k of ler) { if (Date.now() - bas > 60e3) break; try { const n = await kopyala(k, B2, R2); tamam++; if (n) { yeni++; bayt += n; } } catch (e) { hata.push(k.slice(-16) + ": " + (e as Error).message); if (hata.length > 4) break; } }
+    return json({ toplam: ler.length, tamam, yeni, bayt, hata });
   }
 
   if (b.a === "sign") {

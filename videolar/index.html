@@ -228,7 +228,7 @@ function ago(d) {
   if (s < 86400) return Math.floor(s / 3600) + " " + t("ago_h"); if (s < 2592000) return Math.floor(s / 86400) + " " + t("ago_d");
   if (s < 31536000) return Math.floor(s / 2592000) + " " + t("ago_mo"); return Math.floor(s / 31536000) + " " + t("ago_y");
 }
-const B2URL = /^https:\/\/[a-z0-9.-]+\.backblazeb2\.com\/[A-Za-z0-9\/_.%-]+$/;
+const B2URL = /^https:\/\/[a-z0-9.-]+\.(backblazeb2\.com|r2\.cloudflarestorage\.com)\/[A-Za-z0-9\/_.%-]+$/;
 const APATH = /^[0-9a-f-]{36}\/[pb]_[a-z0-9]{6,24}\.webp$/;
 function avNode(pr, tag = "div") {
   const n = el(tag, "av");
@@ -247,7 +247,7 @@ async function signUrls(ids, full = []) {
   }
 }
 const thumbOf = (v) => (SIGNED[v.id] || {}).t || null;
-const SIGN_RE = /^https:\/\/[a-z0-9.-]+\.backblazeb2\.com\/[^\s"'<>]+$/;
+const SIGN_RE = /^https:\/\/[a-z0-9.-]+\.(backblazeb2\.com|r2\.cloudflarestorage\.com)\/[^\s"'<>]+$/;
 const link = (q) => "?" + new URLSearchParams({ ...q, lang }).toString();
 function go(q) { history.pushState(null, "", link(q)); route(); scrollTo(0, 0); }
 window.spaGo = (q) => { delete q.lang; go(q); };
