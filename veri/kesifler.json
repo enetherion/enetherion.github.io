@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T12:00:20Z",
+"guncellendi": "2026-12-24T13:23:22Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,90 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-gift-volunteering-ways.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "The gift of volunteering goes two ways",
+"link": "https://medicalxpress.com/news/2026-12-gift-volunteering-ways.html",
+"tarih": "2026-12-24T13:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-affects-mood-energy-architecture-brain.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Building design affects our mood and energy—what architecture can learn from brain science",
+"link": "https://medicalxpress.com/news/2026-12-affects-mood-energy-architecture-brain.html",
+"tarih": "2026-12-24T13:00:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-gut-bacteria-linked-cognitive-function.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Gut bacteria linked to cognitive function in Okinawa's older adults",
+"link": "https://medicalxpress.com/news/2026-12-gut-bacteria-linked-cognitive-function.html",
+"tarih": "2026-12-24T12:40:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-gallium-oxide-detector-energy-resolution.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Gallium oxide detector achieves improved energy resolution",
+"link": "https://phys.org/news/2026-12-gallium-oxide-detector-energy-resolution.html",
+"tarih": "2026-12-24T12:40:01Z",
+"kredi": "Phys.org",
+"sim": "optik",
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-higher-triglyceride-glucose-index-linked.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Higher triglyceride-glucose index linked to depression, anxiety in patients with lupus",
+"link": "https://medicalxpress.com/news/2026-12-higher-triglyceride-glucose-index-linked.html",
+"tarih": "2026-12-24T12:20:04Z",
+"kredi": "Medical Xpress",
+"sim": "optik",
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-annealing-method-enables-loss-scaling.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "New annealing method enables low-loss scaling of perovskite solar modules",
+"link": "https://phys.org/news/2026-12-annealing-method-enables-loss-scaling.html",
+"tarih": "2026-12-24T12:20:02Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-qa-dry-january.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Q&A: What happens when you stop drinking for Dry January?",
+"link": "https://medicalxpress.com/news/2026-12-qa-dry-january.html",
+"tarih": "2026-12-24T12:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
 "kaynak": "physorg-chem",
@@ -4503,30 +4587,6 @@
 "alan": "fizik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-oral-cancer-immune-neighborhood-precancers.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Oral cancer's immune 'neighborhood' may help find and treat precancers",
-"link": "https://medicalxpress.com/news/2026-12-oral-cancer-immune-neighborhood-precancers.html",
-"tarih": "2026-12-23T16:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-rapid-synaptic-plasticity-adult-brain.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A rapid form of synaptic plasticity may explain how the adult brain can learn new information quickly",
-"link": "https://medicalxpress.com/news/2026-12-rapid-synaptic-plasticity-adult-brain.html",
-"tarih": "2026-12-23T16:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39403",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -4638,18 +4698,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-diet-social-heart-health.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Beyond diet and exercise: Why social connections matter for heart health",
-"link": "https://medicalxpress.com/news/2026-12-diet-social-heart-health.html",
-"tarih": "2026-12-23T15:40:10Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39358",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -4718,18 +4766,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-young-people-social-media.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Young people and social media: Why they use it matters, not just for how long",
-"link": "https://medicalxpress.com/news/2026-12-young-people-social-media.html",
-"tarih": "2026-12-23T15:20:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-oceans-left-earth-mantle.html",
@@ -4894,18 +4930,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "matematik"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-ways-climate-affect-teeth-gums.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "5 ways climate change could affect your teeth and gums",
-"link": "https://medicalxpress.com/news/2026-12-ways-climate-affect-teeth-gums.html",
-"tarih": "2026-12-23T15:00:11Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-artificial-hedges-bees-pollinate.html",
@@ -13847,18 +13871,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-chem:https://phys.org/news/2026-12-short-polymer-chains-semiconductors.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Removing short polymer chains helps organic semiconductors perform more consistently",
-"link": "https://phys.org/news/2026-12-short-polymer-chains-semiconductors.html",
-"tarih": "2026-12-19T16:00:01Z",
-"kredi": "Phys.org",
-"sim": "devre",
-"alan": "kimya"
-},
-{
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261213035457.htm",
 "kaynak": "sd-earth",
 "kaynak_ad": "ScienceDaily · Earth & Climate",
@@ -13952,18 +13964,6 @@
 "tarih": "2026-12-19T14:11:11Z",
 "kredi": "ScienceDaily",
 "sim": "kuantum",
-"alan": "kimya"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-accidental-discovery-flu-airborne.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Accidental discovery leads to a flu test that uses an airborne signal",
-"link": "https://phys.org/news/2026-12-accidental-discovery-flu-airborne.html",
-"tarih": "2026-12-19T14:00:01Z",
-"kredi": "Phys.org",
-"sim": null,
 "alan": "kimya"
 },
 {
