@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T15:06:14Z",
+"guncellendi": "2026-12-24T17:05:14Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,114 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-molecular-sensor-similar-gas-molecules.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Molecular shape helps sensor tell similar gas molecules apart",
+"link": "https://phys.org/news/2026-12-molecular-sensor-similar-gas-molecules.html",
+"tarih": "2026-12-24T17:00:08Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-brain-cell-obesity-drugs-nausea.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Brain cell map points to obesity drugs with fewer nausea-related side effects",
+"link": "https://medicalxpress.com/news/2026-12-brain-cell-obesity-drugs-nausea.html",
+"tarih": "2026-12-24T17:00:06Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-qa-oral-cancer-vaccines.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Q&A: The challenge of developing oral cancer vaccines",
+"link": "https://medicalxpress.com/news/2026-12-qa-oral-cancer-vaccines.html",
+"tarih": "2026-12-24T17:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-screens-storage-scenarios-faster-full.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Model screens CO₂ storage scenarios faster than full-physics simulations",
+"link": "https://phys.org/news/2026-12-screens-storage-scenarios-faster-full.html",
+"tarih": "2026-12-24T16:20:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-hells-hard-cancer-cells-dna.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "HELLS is hard to miss as it helps cancer cells repair DNA damage",
+"link": "https://medicalxpress.com/news/2026-12-hells-hard-cancer-cells-dna.html",
+"tarih": "2026-12-24T16:20:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-window-human-brain-personalized-treatments.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "New window into the human brain could unlock personalized treatments for depression",
+"link": "https://medicalxpress.com/news/2026-12-window-human-brain-personalized-treatments.html",
+"tarih": "2026-12-24T16:00:08Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-bacteria-defenses-viruses-potential-hurdle.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Bacteria can share defenses against viruses, a potential hurdle for phage therapy",
+"link": "https://phys.org/news/2026-12-bacteria-defenses-viruses-potential-hurdle.html",
+"tarih": "2026-12-24T16:00:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-mosquitoes-dont-humans-reveal-smaller.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Mosquitoes that don't bite humans reveal a smaller hearing gap between males and females",
+"link": "https://phys.org/news/2026-12-mosquitoes-dont-humans-reveal-smaller.html",
+"tarih": "2026-12-24T16:00:04Z",
+"kredi": "Phys.org",
+"sim": "ses",
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-mouse-reveals-immune-adverse-events.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Mouse model reveals systemic immune-related adverse events of radioimmunotherapy",
+"link": "https://medicalxpress.com/news/2026-12-mouse-reveals-immune-adverse-events.html",
+"tarih": "2026-12-24T16:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
 "kaynak": "medxpress",
@@ -3767,18 +3875,6 @@
 "alan": "uzay"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-neighborhood-landscape-brain-health.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "The right neighborhood landscape may protect your brain health",
-"link": "https://medicalxpress.com/news/2026-12-neighborhood-landscape-brain-health.html",
-"tarih": "2026-12-23T17:40:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39580",
 "kaynak": "arxiv-quant",
 "kaynak_ad": "arXiv · Quantum",
@@ -3887,30 +3983,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-enabling-heart-amplifying-rna.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Enabling heart repair with self-amplifying RNA",
-"link": "https://medicalxpress.com/news/2026-12-enabling-heart-amplifying-rna.html",
-"tarih": "2026-12-23T17:20:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-cities-proactive-rats.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Cities should be more proactive when dealing with rats",
-"link": "https://medicalxpress.com/news/2026-12-cities-proactive-rats.html",
-"tarih": "2026-12-23T17:20:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-dual-atom-electrode-enables-stable.html",
@@ -4084,30 +4156,6 @@
 "ozet": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, MoonFall, is part of Phase 1 of Moon…",
 "sim": "roket",
 "alan": "uzay"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-skin-mites-awaken-immune-cells.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Skin mites awaken immune cells that help cancer drugs fight tumors",
-"link": "https://medicalxpress.com/news/2026-12-skin-mites-awaken-immune-cells.html",
-"tarih": "2026-12-23T17:00:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-secreted-protein-biomarkers-enable-early.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Secreted protein biomarkers enable early, noninvasive monitoring of dopaminergic differentiation",
-"link": "https://medicalxpress.com/news/2026-12-secreted-protein-biomarkers-enable-early.html",
-"tarih": "2026-12-23T17:00:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-ai-lymphoma-dogs.html",
@@ -10806,18 +10854,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-ancestor-complex-modern-protist-cellular.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "How did the ancestor of all complex organisms feed? A modern protist sheds light on our cellular 'great-grandfather'",
-"link": "https://phys.org/news/2026-12-ancestor-complex-modern-protist-cellular.html",
-"tarih": "2026-12-22T18:40:05Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-global-sustainable-private-capital-climate.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -10926,18 +10962,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "teknoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-synthetic-molecule-proteins-gene-friedreich.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Synthetic molecule recruits proteins to help restore gene expression in Friedreich's ataxia",
-"link": "https://phys.org/news/2026-12-synthetic-molecule-proteins-gene-friedreich.html",
-"tarih": "2026-12-22T18:30:01Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-synthetic-molecule-proteins-gene-friedreich.html",
@@ -13295,18 +13319,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-crystals-owe-intricate-patterns-hidden.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Snow crystals owe some of their intricate patterns to structures hidden beneath smooth surfaces",
-"link": "https://phys.org/news/2026-12-crystals-owe-intricate-patterns-hidden.html",
-"tarih": "2026-12-21T22:00:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-hours-ai-term-electrolyzers.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13773,18 +13785,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-uncovers-hidden-chemicals.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "New research uncovers hidden steps in breaking down 'forever chemicals'",
-"link": "https://phys.org/news/2026-12-uncovers-hidden-chemicals.html",
-"tarih": "2026-12-20T13:00:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "kimya"
 },
 {
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261218015830.htm",
