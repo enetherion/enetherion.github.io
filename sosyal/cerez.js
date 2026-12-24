@@ -4,9 +4,9 @@
   const L = () => (document.documentElement.lang || "").startsWith("tr") ? "tr" : "en";
   const T = {
     tr: { msg: "Bu site yalnızca çalışması için gereken yerel depolamayı kullanır (oturum, dil). Reklam ya da izleme çerezi yok.", more: "Gizlilik", ok: "Tamam",
-          privacy: "Gizlilik ve KVKK", terms: "Kullanım Şartları", req: "Veri talebi / iletişim" },
+          privacy: "Gizlilik ve KVKK", terms: "Kullanım Şartları", req: "Veri talebi / iletişim", app: "Android uygulaması" },
     en: { msg: "This site only uses the local storage it needs to work (session, language). No advertising or tracking cookies.", more: "Privacy", ok: "OK",
-          privacy: "Privacy", terms: "Terms of Use", req: "Data request / contact" },
+          privacy: "Privacy", terms: "Terms of Use", req: "Data request / contact", app: "Android app" },
   };
   const css = document.createElement("style");
   css.textContent = `.cz{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:620px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
@@ -19,8 +19,8 @@
     // Alt bilgi bağlantıları (sayfa isterse: <div data-legal></div>)
     for (const box of document.querySelectorAll("[data-legal]")) {
       box.className = "lgl"; box.replaceChildren();
-      for (const [href, txt] of [["sosyal/gizlilik.html", t.privacy], ["sosyal/kosullar.html", t.terms], ["topluluk/?talep=1", t.req]]) {
-        const a = document.createElement("a"); a.href = root + href + (href.includes("?") ? "&" : "?") + "lang=" + l; a.textContent = txt; box.append(a);
+      for (const [href, txt] of [["sosyal/gizlilik.html", t.privacy], ["sosyal/kosullar.html", t.terms], ["topluluk/?talep=1", t.req], ["?uygulama=1", t.app]]) {
+        const a = document.createElement("a"); a.href = href[0] === "?" ? root + "?lang=" + l + "#uygulama" : root + href + (href.includes("?") ? "&" : "?") + "lang=" + l; a.textContent = txt; box.append(a);
       }
     }
     let bar = document.querySelector(".cz");

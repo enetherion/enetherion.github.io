@@ -1,11 +1,11 @@
 // Enetherion · service worker
-// 1) Uygulama olarak yüklenebilirlik ve çevrimdışı çalışma: simülasyonlar internetsiz de açılır.
+// 1) Çevrim dışı çalışma: simülasyonlar internetsiz de açılır.
 // 2) Anlık bildirimler.
 // Hesap, mesaj ve video verileri (Supabase, Backblaze) ASLA önbelleğe alınmaz.
-const SURUM = "v31-2026-12-24";
+const SURUM = "v32-2026-12-24";
 const ONBELLEK = "enetherion-" + SURUM;
 const SIMS = ["cift-sarkac","yorunge","dalgalar","elektrik","gaz","optik","kuantum","gorelilik","ruzgar","devre","manyetizma","roket","karadelik","ses","egik-atis","egik-duzlem","carpisma","newton-besigi","yay","serbest-dusus","ipte-dalga","fourier","maddenin-halleri","kaldirma-kuvveti","induksiyon","fotoelektrik","orbitaller","yari-omur","renk-karistirma","gokkusagi","ay-evreleri","mevsimler","periyodik-tablo","molekul-sekilleri","dogal-secilim","salgin","birim-cember","turev-integral","fraktal","galton","siralama","sinir-agi","kaykay-parki","cam-kirma","isi-iletimi","isitma-egrisi","venturi","elektrik-motoru","statik-balon","alternatif-akim","goz","tek-tek-yarik","zincirleme-tepkime","isik-hizinda","bukulen-uzay","tutulma","gunes-sistemi","yildiz-yasami","atom-kurucu","ph-olcegi","denklestirme","kalitim","kalp","hucre","su-dongusu","sera-etkisi","levhalar","kopru","ruzgar-turbini","ivmeolcer","ses-tayfi","telefonla-g"];
-const ONCEDEN = ["/", "/cevrimdisi.html", "/manifest.webmanifest", "/favicon.svg", "/ikon-192.png", "/ikon-512.png",
+const ONCEDEN = ["/", "/cevrimdisi.html", "/favicon.svg", "/ikon-192.png", "/ikon-512.png",
   "/sosyal/paylas.js", "/sosyal/cerez.js", "/sosyal/tanitim.js", "/sosyal/gunun.js", "/sosyal/uygulama.js", "/sosyal/tema.css", "/sosyal/tema.js", "/sosyal/dunya.js", "/sosyal/cizim.js", "/sosyal/deney.js", "/sosyal/deney.css", "/sosyal/deneyler.js", ...SIMS.map((s) => `/${s}/`)];
 
 self.addEventListener("install", (e) => {
@@ -33,7 +33,7 @@ self.addEventListener("fetch", (e) => {
   if (!KENDI(u) && !CDN(u)) return; // Supabase, Backblaze, KLIPY vb.: doğrudan ağ
   if (KENDI(u) && u.pathname.startsWith("/veri/")) return; // haber verisi hep taze (sayfa kendisi yönetir)
   if (req.mode === "navigate") {
-    // Sayfalar: önce ağ (her zaman güncel), ağ yoksa önbellek, o da yoksa çevrimdışı sayfası
+    // Sayfalar: önce ağ (her zaman güncel), ağ yoksa önbellek, o da yoksa çevrim dışı sayfası
     e.respondWith((async () => {
       try {
         const r = await fetch(req);

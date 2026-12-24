@@ -7,9 +7,7 @@
 <meta name="description" content="Share the experiments you build in Enetherion, follow other curious minds and discuss science.">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/ikon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   :root { --bg:#05070d; --panel:#111726; --panel2:#161e30; --text:#e6e9ef; --muted:#8b93a7; --accent:#6ea8ff; --border:#222b3d; --red:#ff6b7a; --green:#5fd39a; }
   * { box-sizing: border-box; }
@@ -439,7 +437,6 @@ const I18N = {
     rq_access: "Access: what data do you hold about me?", rq_correct: "Correction", rq_delete: "Deletion", rq_object: "Objection to processing", rq_other: "Other / contact",
     rq_ph: "Write your request…", rq_note: "Don't include passwords or sensitive information. Your reply will appear on this page.", rq_send: "Send", rq_short2: "Please write a bit more.",
     rq_sent: "Request sent.", rq_mine: "My requests", rq_done: "answered", rq_open_s: "waiting", rq_admin: "Data requests", rq_answer: "Answer", rq_reanswer: "Edit answer",
-    p_install: "How to add it to the Home Screen",
     st_t: "Getting started", st_hide: "Hide", st_done_all: "All done. Welcome to the community.",
     st_photo: "Add a profile photo", st_post: "Share your first post", st_follow: "Follow someone", st_group: "Join or start a group",
     st_push: "Turn on notifications", st_sim: "Try a simulation and share it", st_tour: "Site tour",
@@ -460,7 +457,7 @@ const I18N = {
     m_ibad: "This image couldn't be read. Try JPG or PNG.", m_simone: "Remove the attached simulation to add photos or videos.", m_rule: "Only share photos and videos you took yourself or have the right to share. No nudity, violence or other people's private info.",
     p_t: "📲 Push notifications", p_off: "Get notified on this device even when the site is closed.", p_on: "✅ Push notifications are on for this device.", p_enable: "Turn on", p_disable: "Turn off",
     p_denied: "Notifications are blocked for this site in your browser settings. Allow them there, then try again.", p_unsup: "This browser doesn't support push notifications.",
-    p_ios: "On iPhone/iPad: tap Share → “Add to Home Screen”, open the app from your home screen, then turn notifications on here.", p_err: "Couldn't turn on notifications. Please try again.",
+    p_ios: "Notifications don't work on iPhone and iPad yet. You can see your new notifications on this page.", p_err: "Couldn't turn on notifications. Please try again.",
     s_ph: "Search people by name or @username…", s_t: "Search people", s_none: "No one found with that name.", s_hint: "Type at least 2 characters.",
     ok: "OK",
     copy_manual: "Copy the link:",
@@ -550,7 +547,6 @@ const I18N = {
     rq_access: "Bilgi: hakkımda hangi veriler var?", rq_correct: "Düzeltme", rq_delete: "Silme", rq_object: "İşlemeye itiraz", rq_other: "Diğer / iletişim",
     rq_ph: "Talebini yaz…", rq_note: "Şifre ya da hassas bilgi yazma. Yanıtımız bu sayfada görünecek.", rq_send: "Gönder", rq_short2: "Biraz daha ayrıntı yaz.",
     rq_sent: "Talep gönderildi.", rq_mine: "Taleplerim", rq_done: "yanıtlandı", rq_open_s: "bekliyor", rq_admin: "Veri talepleri", rq_answer: "Yanıtla", rq_reanswer: "Yanıtı düzenle",
-    p_install: "Ana ekrana nasıl eklenir?",
     st_t: "Başlangıç", st_hide: "Gizle", st_done_all: "Hepsi tamam. Topluluğa hoş geldin.",
     st_photo: "Profil fotoğrafı ekle", st_post: "İlk gönderini paylaş", st_follow: "Birini takip et", st_group: "Bir gruba katıl ya da grup kur",
     st_push: "Bildirimleri aç", st_sim: "Bir simülasyon dene ve paylaş", st_tour: "Site tanıtımı",
@@ -571,7 +567,7 @@ const I18N = {
     m_ibad: "Bu fotoğraf okunamadı. JPG ya da PNG dene.", m_simone: "Fotoğraf ya da video eklemek için önce eklenen simülasyonu kaldır.", m_rule: "Yalnızca kendi çektiğin ya da paylaşma hakkın olan fotoğraf ve videoları paylaş. Çıplaklık, şiddet ve başkalarının kişisel bilgileri yasaktır.",
     p_t: "📲 Anlık bildirimler", p_off: "Site kapalıyken de bu cihaza bildirim gelsin.", p_on: "✅ Bu cihazda anlık bildirimler açık.", p_enable: "Aç", p_disable: "Kapat",
     p_denied: "Bu site için bildirimler tarayıcı ayarlarında engellenmiş. Oradan izin verip tekrar dene.", p_unsup: "Bu tarayıcı anlık bildirimleri desteklemiyor.",
-    p_ios: "iPhone/iPad'de: Paylaş → “Ana Ekrana Ekle”ye bas, uygulamayı ana ekrandan aç, sonra bildirimleri buradan aç.", p_err: "Bildirimler açılamadı. Lütfen tekrar dene.",
+    p_ios: "iPhone ve iPad'de anlık bildirim henüz yok. Yeni bildirimlerini bu sayfada görebilirsin.", p_err: "Bildirimler açılamadı. Lütfen tekrar dene.",
     s_ph: "Kişi ara: ad ya da @kullanıcıadı…", s_t: "Kişi ara", s_none: "Bu adla kimse bulunamadı.", s_hint: "En az 2 harf yaz.",
     ok: "Tamam",
     copy_manual: "Bağlantıyı kopyala:",
@@ -1630,7 +1626,6 @@ async function pushCard() {
     btns.replaceChildren();
     if (!pushSupported()) {
       msg.textContent = isIOS && !standalone ? t("p_ios") : t("p_unsup");
-      if (isIOS && !standalone && window.installApp) { const ib = el("button", "primary", "📲 " + t("p_install")); ib.onclick = () => window.installApp(); btns.append(ib); }
       return;
     }
     if (Notification.permission === "denied") { msg.textContent = t("p_denied"); return; }

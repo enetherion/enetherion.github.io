@@ -1,7 +1,7 @@
-// Uygulama (PWA) katmanı — her sayfada yüklenir.
+// Telefon davranışı — her sayfada yüklenir.
 // 1) Service worker kaydı  2) Uygulama hissi: sayfa yana kaymaz, sayfa yakınlaştırılmaz, dokunma vurgusu yok
 // 3) Telefonda alt menü  4) Parmakla yakınlaştırılabilen fotoğraf/GIF görüntüleyici (window.openZoom)
-// 5) "Uygulamayı yükle" düğmesi ve iPhone için ana ekrana ekleme talimatı
+// 5) Site uygulama olarak kurulmaz; uygulama yalnızca Android paketidir
 (() => {
   if ("serviceWorker" in navigator && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));
   const html = document.documentElement;
@@ -34,24 +34,14 @@
   .anav .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:16px;height:16px;border-radius:8px;background:#ff5d6c;color:#fff;font-size:10px;line-height:16px;text-align:center;padding:0 4px}
   body.hasnav{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   body.hasnav .cz{bottom:calc(72px + env(safe-area-inset-bottom))}
-  body.hasnav .inst{bottom:calc(76px + env(safe-area-inset-bottom))}
   body.hasnav .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
-  body.chatopen .anav,body.chatopen .inst,body.zoomopen .anav{display:none}
+  body.chatopen .anav,body.zoomopen .anav{display:none}
   body.chatopen.hasnav{padding-bottom:0}
   /* yakınlaştırılabilir görüntüleyici */
   .zv{position:fixed;inset:0;z-index:10050;background:#000;touch-action:none;overflow:hidden;opacity:0;transition:opacity .15s}
   .zv.in{opacity:1}
   .zv img{position:absolute;left:50%;top:50%;max-width:100vw;max-height:100vh;max-height:100dvh;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;pointer-events:none}
-  .zv .zx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(30,36,52,.85);color:#fff;font-size:20px;cursor:pointer;z-index:2}
-  /* yükle düğmesi ve iPhone talimatı */
-  .inst{position:fixed;right:14px;bottom:14px;z-index:9998;display:flex;gap:6px;align-items:center;background:#6ea8ff;color:#071020;border:0;border-radius:999px;
-    padding:10px 16px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
-  .inst .x{margin-left:4px;opacity:.6;font-weight:400}
-  .iosd{position:fixed;inset:0;z-index:10001;background:rgba(3,5,10,.78);display:grid;place-items:end center;padding:16px}
-  .iosd .c{width:min(440px,100%);background:#121826;border:1px solid #2d3a5c;border-radius:18px;padding:20px;color:#e6e9ef;font:15px/1.55 system-ui,-apple-system,sans-serif;margin-bottom:env(safe-area-inset-bottom)}
-  .iosd h3{margin:0 0 6px}.iosd ol{padding-left:22px;margin:10px 0}.iosd p{color:#8b93a7;margin:6px 0}
-  .iosd button{background:#6ea8ff;color:#071020;border:0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:15px;cursor:pointer;width:100%;margin-top:8px}
-  html.app .inst{display:none}`;
+  .zv .zx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(30,36,52,.85);color:#fff;font-size:20px;cursor:pointer;z-index:2}`;
   document.head.append(css);
   // iOS Safari sayfa yakınlaştırmasını user-scalable=no ile kapatmaz; jestleri burada engelliyoruz
   for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, (e) => { if (!e.target.closest || !e.target.closest(".zv")) e.preventDefault(); }, { passive: false });
@@ -183,57 +173,9 @@
     d.textContent = n > 99 ? "99+" : n;
   };
 
-  // ---------------------------------------------------------------- 5) yükleme
-  if (standalone) return;
-  const T = {
-    tr: { install: "📲 Uygulamayı yükle", ios_t: "Ana ekrana ekle", ok: "Anladım", later: "Şimdi değil",
-          ios: ["Safari'de alttaki Paylaş düğmesine dokun (□↑).", "Listeden “Ana Ekrana Ekle”yi seç.", "“Web Uygulaması olarak aç” seçeneği varsa açık olsun, sonra “Ekle”ye dokun.", "Artık uygulamayı ana ekrandaki simgeden aç."],
-          ios_other: "iPhone ve iPad'de uygulama yalnızca Safari'den eklenebilir. Bu sayfayı Safari'de aç.",
-          perks: "Uygulama gibi tam ekran açılır, simülasyonlar internetsiz de çalışır, bildirim alabilirsin." },
-    en: { install: "📲 Install the app", ios_t: "Add to Home Screen", ok: "Got it", later: "Not now",
-          ios: ["In Safari, tap the Share button (□↑) at the bottom.", "Choose “Add to Home Screen”.", "If you see “Open as Web App”, keep it on, then tap “Add”.", "From now on, open it from the icon on your home screen."],
-          ios_other: "On iPhone and iPad the app can only be added from Safari. Open this page in Safari.",
-          perks: "Opens full screen like an app, simulations work offline, and you can get notifications." },
-  };
-  const ua = navigator.userAgent;
-  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const isSafari = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-  let deferred = null;
-  const recentlyDismissed = Date.now() - (+localStorage.getItem("yukle_gizle") || 0) < 14 * 864e5;
-  const autoShow = navPages;
-  function iosHelp() {
-    const t = T[L()];
-    const o = document.createElement("div"); o.className = "iosd";
-    const c = document.createElement("div"); c.className = "c";
-    const h = document.createElement("h3"); h.textContent = "📲 " + t.ios_t;
-    const p = document.createElement("p"); p.textContent = t.perks;
-    c.append(h, p);
-    if (isSafari) { const ol = document.createElement("ol"); for (const s of t.ios) { const li = document.createElement("li"); li.textContent = s; ol.append(li); } c.append(ol); }
-    else { const q = document.createElement("p"); q.textContent = t.ios_other; q.style.color = "#ffd36b"; c.append(q); }
-    const b = document.createElement("button"); b.textContent = t.ok; b.onclick = () => o.remove(); c.append(b);
-    o.onclick = (e) => { if (e.target === o) o.remove(); };
-    o.append(c); document.body.append(o);
-  }
-  async function install() {
-    if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; if (r && r.outcome === "accepted" && btn) btn.remove(); }
-    else if (isIOS) iosHelp();
-  }
-  window.installApp = install;
-  window.canInstallApp = () => !!deferred || isIOS;
-  let btn = null;
-  function showButton() {
-    if (btn || !autoShow || recentlyDismissed) return;
-    btn = document.createElement("button"); btn.className = "inst";
-    const lab = document.createElement("span"); lab.textContent = T[L()].install;
-    const x = document.createElement("span"); x.className = "x"; x.textContent = "✕"; x.title = T[L()].later;
-    x.onclick = (e) => { e.stopPropagation(); localStorage.setItem("yukle_gizle", String(Date.now())); btn.remove(); };
-    btn.append(lab, x); btn.onclick = install;
-    document.body.append(btn);
-    new MutationObserver(() => { lab.textContent = T[L()].install; x.title = T[L()].later; }).observe(html, { attributes: true, attributeFilter: ["lang"] });
-  }
-  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; showButton(); window.dispatchEvent(new Event("uygulama-yuklenebilir")); });
-  addEventListener("appinstalled", () => { deferred = null; if (btn) btn.remove(); });
-  if (isIOS) addEventListener("load", () => setTimeout(showButton, 1500));
+  // ---------------------------------------------------------------- 5) site uygulama olarak kurulmaz
+  // Uygulama yalnızca Android paketidir (ana sayfa #uygulama). Tarayıcının "siteyi yükle" önerisini göstermeyiz.
+  addEventListener("beforeinstallprompt", (e) => e.preventDefault());
 })();
 
 // ---------------------------------------------------------------- 6) Galeri / kamera izni

@@ -21,7 +21,6 @@ for (const d of globalThis.DENEYLER.filter((x) => x.yeni)) {
 <meta property="og:image" content="https://enetherion.com/kapak/${d.id}.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
@@ -39,7 +38,7 @@ ${kod}</script>
 </html>
 `); n++;
 }
-// Listenin geçtiği öteki dosyalar: ana sayfa kartları, sayfa numarası, çevrimdışı önbellek
+// Listenin geçtiği öteki dosyalar: ana sayfa kartları, sayfa numarası, çevrim dışı önbellek
 const D = globalThis.DENEYLER, A = globalThis.DENEY_ALAN, ids = JSON.stringify(D.map((d) => d.id));
 const degis = (f, a, b) => { const h = fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n'); if (!a.test(h)) throw new Error(f + ': yer bulunamadı'); fs.writeFileSync(f, h.replace(a, () => b)); };
 const sira = [...D].sort((a, b) => (a.vi || 99) - (b.vi || 99) || (b.yeni || 0) - (a.yeni || 0));
