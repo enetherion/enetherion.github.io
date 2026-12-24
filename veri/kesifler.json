@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T19:57:57Z",
+"guncellendi": "2026-12-24T20:58:29Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-workout-breast-richer-molecules-newborn.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "A workout could make breast milk richer in molecules that support newborn metabolism",
+"link": "https://medicalxpress.com/news/2026-12-workout-breast-richer-molecules-newborn.html",
+"tarih": "2026-12-24T20:20:03Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-fda-authorizes-screen-urine-xylazine.html",
 "kaynak": "medxpress",
@@ -2864,18 +2876,6 @@
 "baslik": "Beyond counting pills: New score could help target medication reviews",
 "link": "https://medicalxpress.com/news/2026-12-pills-score-medication.html",
 "tarih": "2026-12-23T19:40:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-melatonin.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Can't sleep? What to know before you reach for melatonin",
-"link": "https://medicalxpress.com/news/2026-12-melatonin.html",
-"tarih": "2026-12-23T19:40:03Z",
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
