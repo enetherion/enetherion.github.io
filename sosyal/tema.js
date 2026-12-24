@@ -75,5 +75,24 @@
     a.addEventListener("click", () => { a.href = "/?lang=" + (document.documentElement.lang || "tr"); });
     back.before(a); back.classList.add("back-hidden");
   }
-  if (document.body) { start(); simNo(); brand(); } else addEventListener('DOMContentLoaded', () => { start(); simNo(); brand(); });
+  // Telefonda deney ekranı: çizim hep görünür, ayarlar alttan açılıp kapanan bir panelde durur (tutamaç dokunulur ya da sürüklenir)
+  function panelKur() {
+    const app = document.querySelector(".app"), p = app && app.querySelector(":scope > .panel"), kucuk = matchMedia("(max-width:800px)"); if (!p) return;
+    const tr = () => (document.documentElement.lang || "").startsWith("tr"), kok = document.documentElement, ORAN = [0, 0.46, 0.86]; let k = 1; try { if (localStorage.getItem("deney_panel") === "0") k = 0; } catch {}
+    const cub = document.createElement("div"), ac = document.createElement("button"), yazi = document.createElement("span"), dug = document.createElement("div"); cub.className = "tutamac"; ac.type = "button"; ac.className = "tutac"; dug.className = "tutdug"; p.id = p.id || "deneyPanel"; ac.setAttribute("aria-controls", p.id);
+    ac.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>'; ac.append(yazi); cub.append(ac, dug); app.append(cub);
+    const boy = () => app.getBoundingClientRect().height, sahne = () => { kok.style.setProperty("--sahne", Math.round(boy() * Math.min(ORAN[k], ORAN[1])) + "px"); dispatchEvent(new Event("resize")); };
+    let bek = 0; const git = (n, ilk) => { const kapali = k === 0; k = n; clearTimeout(bek); kok.style.setProperty("--panel", Math.round(boy() * ORAN[k]) + "px"); app.classList.toggle("pkapali", !k); app.classList.toggle("ptam", k === 2); ac.setAttribute("aria-expanded", String(!!k)); if (!ilk) try { localStorage.setItem("deney_panel", k ? "1" : "0"); } catch {} if (ilk || !k) sahne(); else if (kapali) bek = setTimeout(sahne, 230); else sahne(); };
+    // Çubukta deneyin en çok kullanılan iki düğmesi de durur; panel kapalıyken de oynatıp durdurabilirsin
+    const esle = () => { if (!kucuk.matches) return; const y = tr() ? "Ayarlar" : "Settings"; if (yazi.textContent !== y) yazi.textContent = y;
+      const hep = [...p.querySelectorAll(".buttons button")].filter((b) => !["lang", "share"].includes(b.id) && !/toplulu/i.test(b.textContent) && !/community/i.test(b.textContent) && !b.hidden && b.style.display !== "none"), oyn = hep.find((b) => b.id === "play"), sec = [hep.find((b) => b !== oyn && b.classList.contains("primary")) || hep.find((b) => b !== oyn), oyn].filter(Boolean);
+      while (dug.children.length > sec.length) dug.lastChild.remove(); sec.forEach((b, i) => { let d = dug.children[i]; if (!d) { d = document.createElement("button"); d.type = "button"; dug.append(d); } d.onclick = () => { b.click(); esle(); }; if (d.textContent !== b.textContent) d.textContent = b.textContent; d.disabled = b.disabled; }); };
+    let bas = null; ac.addEventListener("pointerdown", (e) => { bas = { y: e.clientY, h: boy() * ORAN[k], o: false }; ac.setPointerCapture(e.pointerId); });
+    ac.addEventListener("pointermove", (e) => { if (!bas) return; const d = bas.y - e.clientY; if (!bas.o && Math.abs(d) < 8) return; bas.o = true; app.classList.add("psuruk"); app.classList.remove("pkapali"); bas.s = Math.max(0, Math.min(boy() * ORAN[2], bas.h + d)); kok.style.setProperty("--panel", bas.s + "px"); });
+    const birak = () => { if (!bas) return; const b = bas; bas = null; app.classList.remove("psuruk"); if (!b.o) return; ac.dataset.s = "1"; setTimeout(() => delete ac.dataset.s, 60); const o = b.s / boy(), yon = b.s - b.h; let n = ORAN.reduce((e, x, i) => (Math.abs(x - o) < Math.abs(ORAN[e] - o) ? i : e), 0); if (n === k && Math.abs(yon) > 40) n = Math.max(0, Math.min(2, k + Math.sign(yon))); git(n); };
+    ac.addEventListener("pointerup", birak); ac.addEventListener("pointercancel", birak); ac.addEventListener("click", () => { if (!ac.dataset.s) git(k ? 0 : 1); });
+    let gen = 0; const duzen = () => { const g = innerWidth + "x" + innerHeight; if (g === gen) return; gen = g; if (kucuk.matches) { kok.classList.add("pmobil"); git(k, true); } else if (kok.classList.contains("pmobil")) { kok.classList.remove("pmobil"); dispatchEvent(new Event("resize")); } };
+    addEventListener("resize", duzen); esle(); duzen(); setInterval(esle, 400);
+  }
+  if (document.body) { start(); simNo(); brand(); panelKur(); } else addEventListener('DOMContentLoaded', () => { start(); simNo(); brand(); panelKur(); });
 })();

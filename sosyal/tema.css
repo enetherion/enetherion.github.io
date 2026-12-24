@@ -199,3 +199,22 @@ main > header .brandmark { margin-bottom: 14px; }
 
 /* Hazır sahneler şimdilik kapalı (ileride abonelikle). Açmak için bu satırı sil. */
 .hazir { display: none !important; }
+
+/* Telefonda deney: çizim üstte sabit, ayarlar alttan açılır kapanır (tema.js · panelKur) */
+.tutamac { display:none; }
+@media (max-width:800px) {
+  html.pmobil, html.pmobil body { height:100% !important; overflow:hidden !important; overscroll-behavior:none; }
+  .pmobil .app { --cub:calc(58px + env(safe-area-inset-bottom)); display:block !important; position:relative; height:100vh !important; height:100dvh !important; overflow:hidden; }
+  .pmobil .app > .stage { position:absolute !important; inset:0 0 auto; height:calc(100% - var(--cub) - var(--sahne,0px)) !important; }
+  .pmobil .app > .panel { position:absolute !important; left:0; right:0; bottom:0; height:var(--panel); padding-top:14px !important; padding-bottom:calc(28px + env(safe-area-inset-bottom)) !important; overflow-y:auto; overscroll-behavior:contain; border-top:0 !important; transition:height .22s ease-out, transform .22s ease-out; z-index:5; }
+  .pmobil .pkapali > .panel { height:46%; transform:translateY(100%); visibility:hidden; transition:transform .2s, visibility 0s .2s; }
+  .pmobil .tutamac { display:flex; align-items:center; gap:8px; position:absolute; left:0; right:0; bottom:var(--panel); height:58px; padding:0 12px 0 4px; background:#0d0f12; border-top:1px solid var(--line2); border-radius:14px 14px 0 0; z-index:6; transition:bottom .22s ease-out; }
+  .pmobil .pkapali > .tutamac { height:var(--cub); padding-bottom:env(safe-area-inset-bottom); }
+  .pmobil .psuruk > .panel, .pmobil .psuruk > .tutamac { transition:none; }
+  .tutamac::before { content:""; position:absolute; top:6px; left:50%; width:36px; height:4px; margin-left:-18px; border-radius:2px; background:rgba(255,255,255,.22); pointer-events:none; }
+  .app .tutac { flex:1; justify-content:flex-start !important; min-width:0; height:100%; display:flex; align-items:center; gap:8px; background:none !important; border:0 !important; padding:6px 12px 0 !important; color:var(--text); font-size:15px; font-weight:600; touch-action:none; cursor:grab; }
+  .tutac svg { flex:none; color:var(--accent); transition:transform .2s; transform:rotate(180deg); } .pkapali .tutac svg { transform:none; }
+  .tutdug { display:flex; gap:6px; min-width:0; padding-top:6px; } .app .tutdug button { min-height:40px; max-width:132px; padding:0 13px !important; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pmobil .toast { bottom:calc(var(--panel,0px) + 74px) !important; }
+}
+@media (max-width:800px) and (prefers-reduced-motion:reduce) { .pmobil .app > .panel, .pmobil .tutamac { transition:none !important; } }
