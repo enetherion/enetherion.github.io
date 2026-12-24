@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T17:05:14Z",
+"guncellendi": "2026-12-24T17:57:44Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,54 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261221073211.htm",
+"kaynak": "sd-earth",
+"kaynak_ad": "ScienceDaily · Earth & Climate",
+"tur": "haber",
+"baslik": "UNESCO warns that a Mediterranean tsunami is inevitable",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221073211.htm",
+"tarih": "2026-12-24T17:40:53Z",
+"kredi": "ScienceDaily",
+"sim": "dalgalar",
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-mammals-vertical-pupils-species-explanations.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Why do some mammals have vertical pupils? A study of over 700 species challenges old explanations",
+"link": "https://phys.org/news/2026-12-mammals-vertical-pupils-species-explanations.html",
+"tarih": "2026-12-24T17:40:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-mitochondrial-protein-rogue-rna-unwanted.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "A mitochondrial protein prevents rogue RNA from setting off an unwanted immune response",
+"link": "https://medicalxpress.com/news/2026-12-mitochondrial-protein-rogue-rna-unwanted.html",
+"tarih": "2026-12-24T17:40:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-synapse-reveals-hidden-architecture-brain.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Synapse map reveals the hidden architecture of the brain's signaling stations",
+"link": "https://medicalxpress.com/news/2026-12-synapse-reveals-hidden-architecture-brain.html",
+"tarih": "2026-12-24T17:20:04Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-molecular-sensor-similar-gas-molecules.html",
 "kaynak": "physorg-chem",
@@ -213,6 +261,18 @@
 "kredi": "Phys.org",
 "sim": "gorelilik",
 "alan": "biyoloji"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261220024136.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Eating more fiber helps lower blood pressure, and we may finally know why",
+"link": "https://www.sciencedaily.com/releases/2026/12/261220024136.htm",
+"tarih": "2026-12-24T14:22:59Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-experts-proactive-action-aging-levees.html",
@@ -395,6 +455,30 @@
 "alan": "tip"
 },
 {
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261223070758.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "Just 5 minutes with AI changed nearly 1 in 3 people’s minds",
+"link": "https://www.sciencedaily.com/releases/2026/12/261223070758.htm",
+"tarih": "2026-12-24T11:11:57Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
+},
+{
+"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261223070758.htm",
+"kaynak": "sd-tech",
+"kaynak_ad": "ScienceDaily · Computers & Math",
+"tur": "haber",
+"baslik": "Just 5 minutes with AI changed nearly 1 in 3 people’s minds",
+"link": "https://www.sciencedaily.com/releases/2026/12/261223070758.htm",
+"tarih": "2026-12-24T11:11:57Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "teknoloji"
+},
+{
 "id": "physorg-chem:https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -417,6 +501,30 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261222065115.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Scientists discover a surprisingly human trait in baboons",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222065115.htm",
+"tarih": "2026-12-24T10:24:55Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261222065115.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "Scientists discover a surprisingly human trait in baboons",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222065115.htm",
+"tarih": "2026-12-24T10:24:55Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-plastic-food-ingredients.html",
@@ -470,6 +578,30 @@
 "alan": "uzay"
 },
 {
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261211205707.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Tiny laser-powered whirlpools could revolutionize how we see cells",
+"link": "https://www.sciencedaily.com/releases/2026/12/261211205707.htm",
+"tarih": "2026-12-24T08:13:03Z",
+"kredi": "ScienceDaily",
+"sim": "optik",
+"alan": "biyoloji"
+},
+{
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261211205707.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "Tiny laser-powered whirlpools could revolutionize how we see cells",
+"link": "https://www.sciencedaily.com/releases/2026/12/261211205707.htm",
+"tarih": "2026-12-24T08:13:03Z",
+"kredi": "ScienceDaily",
+"sim": "optik",
+"alan": "kimya"
+},
+{
 "id": "physorg-bio:https://phys.org/news/2026-12-arizona-host-rapid-response-sterile.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -480,6 +612,30 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218221310.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Stanford scientists discover a surprising way to reverse memory loss through the gut",
+"link": "https://www.sciencedaily.com/releases/2026/12/261218221310.htm",
+"tarih": "2026-12-24T05:33:48Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261218221310.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "Stanford scientists discover a surprising way to reverse memory loss through the gut",
+"link": "https://www.sciencedaily.com/releases/2026/12/261218221310.htm",
+"tarih": "2026-12-24T05:33:48Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
@@ -3689,18 +3845,6 @@
 "alan": "uzay"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-fluorescent-marker-reveals-early-inflammation.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Fluorescent marker reveals an early step in inflammation inside living cells",
-"link": "https://medicalxpress.com/news/2026-12-fluorescent-marker-reveals-early-inflammation.html",
-"tarih": "2026-12-23T18:00:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-uncovering-routine-sonication-preferentially-fragments.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -3723,18 +3867,6 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-exploring-epigenetic-mechanisms-htlv-inflammation.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Exploring the epigenetic mechanisms behind HTLV-1-associated inflammation",
-"link": "https://medicalxpress.com/news/2026-12-exploring-epigenetic-mechanisms-htlv-inflammation.html",
-"tarih": "2026-12-23T18:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-trawling-complex-consequences-carbon.html",
@@ -10772,18 +10904,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "teknoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-scientists-protein-blood-stem-cells.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Scientists identify a protein that keeps blood stem cells' neighbors healthy",
-"link": "https://phys.org/news/2026-12-scientists-protein-blood-stem-cells.html",
-"tarih": "2026-12-22T18:50:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "arxiv:2612.37703",
