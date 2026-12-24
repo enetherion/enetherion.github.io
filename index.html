@@ -48,6 +48,12 @@
   .duo b { display:block; font-size:17px; font-weight:600; margin-bottom:4px; }
   .duo p { margin:0; color:var(--muted); font-size:14.5px; line-height:1.55; }
   .duo .go { margin-left:auto; color:var(--muted); align-self:center; }
+  .app { margin-top:16px; padding:26px 22px; border:1px solid var(--border); border-radius:10px; background:var(--card); display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:32px; align-items:start; scroll-margin-top:80px; }
+  .app h2 { font-family:var(--serif); font-weight:520; font-size:26px; letter-spacing:-.02em; margin:6px 0 8px; }
+  .app p { margin:0 0 18px; color:var(--muted); font-size:14.5px; line-height:1.6; }
+  .app .not { margin:12px 0 0; font-size:13px; color:var(--muted); }
+  .app ol { margin:0; padding:0 0 0 22px; color:#c3c6cb; font-size:14.5px; line-height:1.6; }
+  .app li { padding-left:4px; margin-bottom:10px; } .app li::marker { color:var(--accent); }
   .ara { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
   .ara .kutu { flex:1 1 280px; display:flex; align-items:center; gap:10px; height:44px; padding:0 14px; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--muted); }
   .ara .kutu:focus-within { border-color:var(--accent); }
@@ -76,7 +82,7 @@
     .intro { grid-template-columns:1fr; padding:48px 0 36px; gap:32px; }
     .news { grid-template-columns:1fr; }
     .news a { border-right:0; margin-right:0; border-bottom:1px solid var(--border); padding:16px 0; min-height:0; }
-    .duo { grid-template-columns:1fr; }
+    .duo, .app { grid-template-columns:1fr; } .app { gap:22px; }
     .alan { flex-wrap:nowrap; overflow-x:auto; margin:0 -18px; padding:0 18px; scrollbar-width:none; } .alan::-webkit-scrollbar { display:none; } .ara select { flex:1 1 100%; }
     .sec h2 { font-size:25px; }
     .sec { flex-direction:column; align-items:flex-start; gap:8px; }
@@ -119,6 +125,11 @@
     <a id="vids" href="videolar/"><span class="ico" data-ic="clapper"></span><span><b data-i18n="vid_t"></b><p data-i18n="vid_s"></p></span></a>
   </div>
 
+  <section class="app" id="uygulama">
+    <div><div class="eyebrow" data-i18n="app_e"></div><h2 data-i18n="app_t"></h2><p data-i18n="app_s"></p>
+      <div class="cta"><a class="primary" id="apk" href="https://github.com/enetherion/enetherion.github.io/releases/latest/download/Enetherion.apk" data-i18n="app_go"></a></div><p class="not" data-i18n="app_n"></p></div>
+    <ol><li data-i18n="app_1"></li><li data-i18n="app_2"></li><li data-i18n="app_3"></li><li data-i18n="app_4"></li></ol>
+  </section>
   <div class="sec" id="sims"><div><div class="eyebrow" data-i18n="sim_e"></div><h2 data-i18n="sim_t"></h2></div></div>
   <div class="ara" id="ara">
     <label class="kutu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false"></label>
@@ -209,6 +220,8 @@ const I18N = {
   en: { title: "Open science lab", sub: "Interactive simulations you can play with, change and share.",
         disc_e: "Discoveries · updated hourly", disc_t: "Latest from the field", disc_go: "All news and papers →",
         vid_t: "Videos", vid_s: "Explainers, experiments and documentaries — reviewed science picks and community uploads.", comm_t: "Community", comm_s: "Share the setups you build, follow curious people, talk science in groups and messages.",
+        app_e: "Android app", app_t: "Put the laboratory in your pocket", app_s: "All 72 experiments are inside the app, so they open without internet too. News, community and messages are there as well.", app_go: "Download for Android", app_n: "Version 0.6.0 · 61 MB · Android 7 or newer · free. Not available for iPhone yet; the website works there.",
+        app_1: "Open this page on your Android phone and tap the download button.", app_2: "When the download ends, open the file Enetherion.apk.", app_3: "Android asks for permission because the app does not come from Google Play. Allow your browser to install this app, then go back.", app_4: "Tap Install. New versions will be on this page too.",
         n_sim: "Simulations", n_disc: "Discoveries", n_comm: "Community", n_vid: "Videos",
         eyebrow: "Enetherion · An open physics laboratory", h1a: "Don't just read physics.", h1b: "Run it.",
         cta1: "Open the laboratory", cta2: "Join the community", lv_a: "Level", q_p: "Search: gravity, rainbow, chemistry…", lv0: "All levels", lv1: "Ages 7+", lv2: "Ages 11+", lv3: "Ages 15+", al0: "All", none: "No experiment matches. Try another word.", st1: "Live experiments", st2: "Works in the archive", st3v: "$0", st3: "Fees or paywalls",
@@ -217,6 +230,8 @@ const I18N = {
   tr: { title: "Açık bilim laboratuvarı", sub: "Oynayabileceğin, değiştirebileceğin ve paylaşabileceğin etkileşimli simülasyonlar.",
         disc_e: "KEŞİFLER · SAATLİK GÜNCELLENİR", disc_t: "Bilim dünyasından son gelişmeler", disc_go: "Tüm haber ve makaleler →",
         vid_t: "Videolar", vid_s: "Anlatımlar, deneyler ve belgeseller: onaylı bilim seçkisi ve topluluk videoları.", comm_t: "Topluluk", comm_s: "Kurduğun deney düzeneklerini paylaş, meraklı insanları takip et, gruplarda ve mesajlarda bilim konuş.",
+        app_e: "ANDROID UYGULAMASI", app_t: "Laboratuvar cebinde dursun", app_s: "72 deneyin hepsi uygulamanın içinde, internet olmadan da açılır. Haberler, topluluk ve mesajlar da orada.", app_go: "Android için indir", app_n: "Sürüm 0.6.0 · 61 MB · Android 7 ve üstü · ücretsiz. iPhone uygulaması henüz yok; orada site çalışıyor.",
+        app_1: "Bu sayfayı Android telefonunda aç ve indirme düğmesine dokun.", app_2: "İndirme bitince Enetherion.apk dosyasını aç.", app_3: "Uygulama Google Play'den gelmediği için Android izin ister. Tarayıcına bu uygulamayı yükleme izni ver, sonra geri dön.", app_4: "Yükle'ye dokun. Yeni sürümleri de bu sayfadan indirirsin.",
         n_sim: "Simülasyonlar", n_disc: "Keşifler", n_comm: "Topluluk", n_vid: "Videolar",
         eyebrow: "ENETHERION · AÇIK FİZİK LABORATUVARI", h1a: "Fiziği sadece okuma.", h1b: "Çalıştır.",
         cta1: "Laboratuvara gir", cta2: "Topluluğa katıl", lv_a: "Düzey", q_p: "Ara: yerçekimi, gökkuşağı, kimya…", lv0: "Bütün düzeyler", lv1: "İlkokul ve üstü", lv2: "Ortaokul ve üstü", lv3: "Lise ve üstü", al0: "Tümü", none: "Uyan deney yok. Başka bir sözcük dene.", st1: "Canlı deney", st2: "Arşivdeki çalışma", st3v: "0 ₺", st3: "Ücret ve ödeme duvarı",
