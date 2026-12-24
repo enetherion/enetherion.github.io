@@ -76,7 +76,7 @@ export async function akisAc(o) {
     if (!o.me) return o.toast(T.giris); if (k.mes) return; k.mes = true; const e = k.begendi, d = (n) => { k.begendi = !k.begendi; k.v.like_count += n; begenCiz(k); }; d(e ? -1 : 1);
     const r = e ? await o.sb.from("video_likes").delete().eq("video_id", k.v.id).eq("user_id", o.me.id) : await o.sb.from("video_likes").insert({ video_id: k.v.id, user_id: o.me.id }); k.mes = false; if (r.error && r.error.code !== "23505") { d(e ? 1 : -1); o.toast(T.hata); }
   }
-  async function paylas(v) { const url = `${location.origin}${location.pathname}?akis=${v.id}`; if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ title: v.title, url }); } catch {} return; } try { await navigator.clipboard.writeText(url); o.toast(T.kopya); } catch { o.toast(url); } }
+  const paylas = (v) => window.BAG.paylas("/videolar/?akis=" + v.id, v.title);
   function yorumlar(k) {
     const eski = kok.querySelector(".aksay"); if (eski) { eski.remove(); return; } const v = k.v, p = el("div", "aksay"), h = el("div", "aksayu"), l = el("div", "akyl"); const hb = el("b", null, T.yorum); h.append(hb, el("span", "grow"), dug("akd", "x", T.kapat, () => p.remove())); p.append(h, l); p.onclick = (e) => e.stopPropagation();
     if (!v.comments_on) l.append(el("p", "muted", T.kap));

@@ -152,6 +152,8 @@
   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="ghost" id="askNo"></button><button class="primary" id="askYes"></button></div></dialog>
 <div class="toast" id="toast"></div>
 
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/baglanti.js"></script>
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
 import { ayrintiFormu, kunye, metin, STIL } from "./ayrinti.js";
@@ -166,7 +168,7 @@ const I18N = {
     sci: "🔬 Bilim", gen: "🎬 Genel", sci_info: "Yalnızca onaylı bilim videoları: deneyler, belgeseller, anlatımlar.", gen_info: "Topluluğun tüm diğer videoları.",
     home: "🏠 Ana sayfa", feed: "📱 Akış", r_cont: "▶️ İzlemeye devam et", r_pop: "🔥 Şu an popüler", r_top: "🏆 En çok izlenen 10", r_new: "🆕 Yeni eklenenler", r_sci: "🔬 Bilim seçkisi", r_short: "📱 Dikey ve kısa", r_quick: "⚡ 2 dakikadan kısa", r_liked: "❤️ En çok beğenilen", r_talk: "💬 En çok konuşulan", r_from: "📺 {n} kanalından", r_all: "Tümü", featured: "ÖNE ÇIKAN", watch_now: "▶ İzle",
     vertical: "📱 Dikey videolar", horizontal: "Videolar", none: "Henüz video yok. İlk videoyu sen yükle!", nores: "Sonuç bulunamadı.",
-    views: "izlenme", like: "👍 Beğen", liked: "👍 Beğendin", share: "🔗 Bağlantı", copied: "Bağlantı kopyalandı", report: "⚑ Şikâyet et", del: "🗑 Sil",
+    views: "izlenme", like: "👍 Beğen", liked: "👍 Beğendin", share: "🔗 Paylaş", copied: "Bağlantı kopyalandı", report: "⚑ Şikâyet et", del: "🗑 Sil",
     more: "Devamını göster", less: "Daha az", comments: "Yorum", cph: "Yorum yaz…", send: "Gönder", login_to: "Yorum yapmak ve beğenmek için giriş yap.",
     st_ok: "✔ Bilim onaylı", st_wait: "⏳ Bilim onayı bekliyor", st_no: "Bilim bölümüne alınmadı", up_next: "Sıradaki videolar",
     u_title: "Video yükle", u_pick: "Video seç ya da buraya sürükle", u_rules: "MP4, WebM ya da MOV · en fazla 15 dakika · yatay ya da dikey · büyük videolar yüklemeden önce otomatik sıkıştırılır",
@@ -191,7 +193,7 @@ const I18N = {
     sci: "🔬 Science", gen: "🎬 General", sci_info: "Approved science videos only: experiments, documentaries, explainers.", gen_info: "Everything else from the community.",
     home: "🏠 Home", feed: "📱 Feed", r_cont: "▶️ Continue watching", r_pop: "🔥 Trending now", r_top: "🏆 Top 10 most watched", r_new: "🆕 Recently added", r_sci: "🔬 Science picks", r_short: "📱 Vertical & short", r_quick: "⚡ Under 2 minutes", r_liked: "❤️ Most liked", r_talk: "💬 Most discussed", r_from: "📺 From {n}", r_all: "See all", featured: "FEATURED", watch_now: "▶ Watch",
     vertical: "📱 Vertical videos", horizontal: "Videos", none: "No videos yet. Be the first to upload!", nores: "No results.",
-    views: "views", like: "👍 Like", liked: "👍 Liked", share: "🔗 Link", copied: "Link copied", report: "⚑ Report", del: "🗑 Delete",
+    views: "views", like: "👍 Like", liked: "👍 Liked", share: "🔗 Share", copied: "Link copied", report: "⚑ Report", del: "🗑 Delete",
     more: "Show more", less: "Show less", comments: "Comments", cph: "Add a comment…", send: "Send", login_to: "Sign in to comment and like.",
     st_ok: "✔ Science approved", st_wait: "⏳ Waiting for science review", st_no: "Not added to Science", up_next: "Up next",
     u_title: "Upload a video", u_pick: "Choose a video or drop it here", u_rules: "MP4, WebM or MOV · up to 15 minutes · horizontal or vertical · large videos are compressed automatically before upload",
@@ -261,6 +263,7 @@ function dlg(msg, input) {
 }
 
 let sb, session = null, me = null, isAdmin = false, admins = new Set();
+BAG.kur({ sb: () => sb, me: () => me, lang: () => lang, toast: (m) => toast(m) });
 const VSEL = "id,user_id,group_id,title,description,sci_status,video_url,thumb_url,w,h,duration,views,like_count,comment_count,hidden,created_at,visibility,comments_on,category,level,lang,tags,sources,sim,synthetic,license,profiles!videos_user_id_fkey(username,display_name,avatar,photo)";
 
 function header() {
@@ -470,7 +473,7 @@ async function renderWatch(id) {
     liked = !liked; v.like_count += liked ? 1 : -1; lb.className = "pill" + (liked ? " on" : ""); lb.textContent = (liked ? t("liked") : t("like")) + " " + fmtNum(v.like_count);
   };
   const sh = el("button", "pill", t("share"));
-  sh.onclick = async () => { const u = location.origin + location.pathname + "?v=" + v.id; try { await navigator.clipboard.writeText(u); toast(t("copied")); } catch { dlg(u); } };
+  sh.onclick = () => BAG.paylas("/videolar/?v=" + v.id, v.title);
   row.append(lb, sh);
   if (me && me.id !== v.user_id) { const rp = el("button", "pill ghost", t("report")); rp.onclick = () => openReport(v.id); row.append(rp); }
   if (me && me.id === v.user_id) { const e = el("button", "pill", metin(lang, "edit")); e.onclick = () => go({ duzenle: v.id }); row.append(e); }
@@ -516,7 +519,7 @@ async function renderWatch(id) {
       const r = el("div", "cmt"); const p = c.profiles || {}; r.append(avNode(p));
       const w = el("div", "grow"); const top = el("div", "small"); const nm = el("b", null, p.display_name || "?"); if (admins.has(c.user_id)) nm.append(el("span", "badge", lang === "tr" ? "Kurucu" : "Founder"));
       top.append(nm, el("span", "muted", " · " + ago(c.created_at)));
-      w.append(top, el("div", "b", c.body));
+      const cb = el("div", "b"), ck = BAG.yaz(cb, c.body); w.append(top, cb); if (ck) w.append(ck);
       if (me && (me.id === c.user_id || me.id === v.user_id || isAdmin)) {
         const x = el("button", "ghost small", "🗑"); x.onclick = async () => { if (!await dlg(t("del_q").replace(/video/i, "yorum"))) return; await sb.from("video_comments").delete().eq("id", c.id); loadComments(); };
         w.append(x);

@@ -224,6 +224,7 @@
   .yp > * + * { margin-top:10px; } .yp h3 { margin-bottom:0; } .yp input { width:100%; } .yp .row input { flex:1; width:auto; min-width:0; }
   .ypr { border-top:1px solid var(--line, var(--border)); padding-top:10px; } .ypr span { overflow-wrap:anywhere; }
   .ypk { font:500 40px/1.2 var(--mono); letter-spacing:.06em; color:var(--text); user-select:all; }
+  .bagek > button { margin-top:6px; }
   .gd { display:grid; grid-template-columns:200px 1fr; gap:18px; padding:0; overflow:hidden; align-items:stretch; }
   .gd > a { display:block; background:#000; }
   .gd img { display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:16/10; }
@@ -390,6 +391,7 @@
 
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/gunun.js"></script>
+<script src="/sosyal/baglanti.js"></script>
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
 
@@ -453,7 +455,7 @@ const I18N = {
     t_explore: "🌍 Explore", t_following: "👥 Following", t_top: "🔥 Popular",
     compose_ph: "What did you discover? Share an experiment, a question or an idea…", post: "Post", attached: "Attached simulation", remove: "Remove",
     compose_hint: "Tip: open any simulation and press “Share to community” to attach your setup.",
-    open_sim: "Open this setup →", like: "Like", comment: "Comment", share: "Copy link", copied: "Link copied",
+    open_sim: "Open this setup →", like: "Like", comment: "Comment", share: "Share", copied: "Link copied",
     delete: "Delete", report: "Report", del_q: "Delete this post?", more: "Show more", nothing: "Nothing here yet.",
     nothing_follow: "Follow people to see their posts here.", login_to: "Sign in to post, like and comment.",
     comments: "Comments", comment_ph: "Write a comment…", send: "Send", follow: "Follow", following: "Following",
@@ -462,7 +464,7 @@ const I18N = {
     r_spam: "Spam or advertising", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence or threats", r_misinfo: "Dangerous misinformation", r_child: "A child may be at risk", r_other: "Something else",
     delete_acc: "Delete my account", delete_acc_q: "This permanently deletes your profile, posts, comments and images. Type DELETE to confirm.", deleted: "Your account has been deleted.",
     hidden: "Hidden after reports",
-    add_media: "Photo / video", m_proc: "Preparing…", m_up: "Uploading…", m_max4: "You can add up to 4 photos.", m_vid1: "A video is shared on its own.",
+    bag_b: "Add a link", bag_uzun: "The text and link are too long together (500 characters at most).", add_media: "Photo / video", m_proc: "Preparing…", m_up: "Uploading…", m_max4: "You can add up to 4 photos.", m_vid1: "A video is shared on its own.",
     m_vbig: "Video is too large (max 25 MB). Try a shorter clip.", m_vlong: "Video is too long (max 90 seconds).", m_vbad: "This video format can't be played here. Try MP4 (H.264).",
     m_ibad: "This image couldn't be read. Try JPG or PNG.", m_simone: "Remove the attached simulation to add photos or videos.", m_rule: "Only share photos and videos you took yourself or have the right to share. No nudity, violence or other people's private info.",
     p_t: "📲 Push notifications", p_off: "Get notified on this device even when the site is closed.", p_on: "✅ Push notifications are on for this device.", p_enable: "Turn on", p_disable: "Turn off",
@@ -570,7 +572,7 @@ const I18N = {
     t_explore: "🌍 Keşfet", t_following: "👥 Takip", t_top: "🔥 Popüler",
     compose_ph: "Ne keşfettin? Bir deney, bir soru ya da bir fikir paylaş…", post: "Paylaş", attached: "Eklenen simülasyon", remove: "Kaldır",
     compose_hint: "İpucu: Herhangi bir simülasyonu aç ve “Toplulukta paylaş”a bas; kurduğun düzen buraya eklenir.",
-    open_sim: "Bu düzeni aç →", like: "Beğen", comment: "Yorum", share: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı",
+    open_sim: "Bu düzeni aç →", like: "Beğen", comment: "Yorum", share: "Paylaş", copied: "Bağlantı kopyalandı",
     delete: "Sil", report: "Şikâyet et", del_q: "Bu gönderi silinsin mi?", more: "Daha fazla göster", nothing: "Burada henüz bir şey yok.",
     nothing_follow: "Gönderilerini burada görmek için insanları takip et.", login_to: "Paylaşmak, beğenmek ve yorum yapmak için giriş yap.",
     comments: "Yorumlar", comment_ph: "Bir yorum yaz…", send: "Gönder", follow: "Takip et", following: "Takip ediliyor",
@@ -579,7 +581,7 @@ const I18N = {
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret söylemi", r_sexual: "Cinsel içerik", r_violence: "Şiddet ya da tehdit", r_misinfo: "Tehlikeli yanlış bilgi", r_child: "Bir çocuk tehlikede olabilir", r_other: "Başka bir şey",
     delete_acc: "Hesabımı sil", delete_acc_q: "Bu işlem profilini, gönderilerini, yorumlarını ve görsellerini kalıcı olarak siler. Onaylamak için SİL yaz.", deleted: "Hesabın silindi.",
     hidden: "Şikâyetler sonrası gizlendi",
-    add_media: "Fotoğraf / video", m_proc: "Hazırlanıyor…", m_up: "Yükleniyor…", m_max4: "En fazla 4 fotoğraf ekleyebilirsin.", m_vid1: "Video tek başına paylaşılır.",
+    bag_b: "Bağlantı ekle", bag_uzun: "Yazı ve bağlantı birlikte çok uzun (en çok 500 karakter).", add_media: "Fotoğraf / video", m_proc: "Hazırlanıyor…", m_up: "Yükleniyor…", m_max4: "En fazla 4 fotoğraf ekleyebilirsin.", m_vid1: "Video tek başına paylaşılır.",
     m_vbig: "Video çok büyük (en fazla 25 MB). Daha kısa bir video dene.", m_vlong: "Video çok uzun (en fazla 90 saniye).", m_vbad: "Bu video biçimi burada oynatılamıyor. MP4 (H.264) dene.",
     m_ibad: "Bu fotoğraf okunamadı. JPG ya da PNG dene.", m_simone: "Fotoğraf ya da video eklemek için önce eklenen simülasyonu kaldır.", m_rule: "Yalnızca kendi çektiğin ya da paylaşma hakkın olan fotoğraf ve videoları paylaş. Çıplaklık, şiddet ve başkalarının kişisel bilgileri yasaktır.",
     p_t: "📲 Anlık bildirimler", p_off: "Site kapalıyken de bu cihaza bildirim gelsin.", p_on: "✅ Bu cihazda anlık bildirimler açık.", p_enable: "Aç", p_disable: "Kapat",
@@ -664,6 +666,7 @@ const safeSimUrl = (u) => (typeof u === "string" && /^\/[a-z-]+\/(\?[^<>"'\s]*)?
 
 let sb = null, session = null, me = null;     // me: kendi profilim
 let yeniIstemci = null; // createClient, yüklenince
+BAG.kur({ sb: () => sb, me: () => me, lang: () => lang, toast: (m) => toast(m) });
 let admins = new Set();                       // yönetici kullanıcı kimlikleri (rozet için)
 const isAdmin = () => !!(me && admins.has(me.id));
 async function loadAdmins() { const { data } = await sb.from("admins").select("user_id"); admins = new Set((data || []).map((r) => r.user_id)); }
@@ -1128,7 +1131,7 @@ function postCard(p, { detail = false, gmod = false } = {}) {
   }
   c.append(head);
   if (p.hidden) c.append(el("p", "err", t("hidden")));
-  if (p.body) c.append(el("p", "body", p.body));
+  if (p.body) { const bd = el("p", "body"), bk = BAG.yaz(bd, p.body); c.append(bd); if (bk) c.append(bk); }
   const md = renderMedia(p); if (md) c.append(md);
   // simülasyon eki
   const su = safeSimUrl(p.sim_url);
@@ -1155,7 +1158,7 @@ function postCard(p, { detail = false, gmod = false } = {}) {
   const cb = el("button", "ghost", `💬 ${p.comment_count || ""}`); cb.title = t("comment");
   cb.onclick = () => go({ p: p.id });
   const sh = el("button", "ghost", "🔗"); sh.title = t("share");
-  sh.onclick = async () => { const u = location.origin + location.pathname + "?p=" + p.id; try { await navigator.clipboard.writeText(u); toast(t("copied")); } catch { await askText(t("copy_manual"), u); } };
+  sh.onclick = () => BAG.paylas("/topluluk/?p=" + p.id);
   acts.append(lb, cb, el("span", "sp"), sh);
   c.append(acts);
   return c;
@@ -1231,6 +1234,11 @@ function composer(groupId = null) {
   function showAtt() {
     attBox.replaceChildren();
     if (!att) { attBox.append(el("p", "muted small", t("compose_hint"))); return; }
+    if (att.link) {
+      const c = BAG.coz(att.link), w = el("div", "bagek"), x = el("button", "ghost", t("remove")); x.type = "button";
+      x.onclick = () => { att = null; sessionStorage.removeItem("paylasim"); showAtt(); ta.oninput(); };
+      if (c) w.append(BAG.kart(c, true)); else w.append(el("p", "bagl", att.link)); w.append(x); attBox.append(w); return;
+    }
     const a = el("div", "sim");
     if (att.img || SIMS.includes(att.sim)) a.append(simGorsel(att.sim, att.img));
     const bar = el("div", "bar"); bar.append(el("span", null, t("attached") + ": " + (I18N[lang].sims[att.sim] || att.sim)));
@@ -1247,6 +1255,8 @@ function composer(groupId = null) {
   const picksBox = el("div", "picks");
   const ruleP = el("p", "muted small", t("m_rule")); ruleP.hidden = true;
   const fileIn = el("input"); fileIn.type = "file"; fileIn.accept = "image/*,video/*"; fileIn.multiple = true; fileIn.hidden = true;
+  const lnk = el("button", "ghost", t("bag_b")); lnk.type = "button";
+  lnk.onclick = () => BAG.sec((u) => { att = { link: u }; sessionStorage.setItem("paylasim", JSON.stringify(att)); showAtt(); ta.oninput(); });
   const mb = el("button", "ghost", t("add_media"));
   const upd = () => { pb.disabled = !(ta.value.trim() || picks.length || att); };
   function showPicks() {
@@ -1279,8 +1289,9 @@ function composer(groupId = null) {
     mb.disabled = false; mb.textContent = t("add_media"); showPicks(); upd();
   };
   c.append(picksBox, ruleP, fileIn);
-  ta.oninput = () => { cnt.textContent = `${ta.value.length}/500`; upd(); };
-  upd();
+  // Eklenen bağlantı da 500 karakterin içinden gider
+  ta.oninput = () => { ta.maxLength = 500 - (att && att.link ? att.link.length + 1 : 0); cnt.textContent = `${ta.value.length}/${ta.maxLength}`; upd(); };
+  ta.oninput();
   pb.onclick = async () => {
     pb.disabled = true; errp.hidden = true;
     const uid = session.user.id, uploaded = [];
@@ -1319,7 +1330,8 @@ function composer(groupId = null) {
           }
         }
       }
-      const row = { user_id: uid, body: ta.value.trim() };
+      const row = { user_id: uid, body: (ta.value.trim() + (att && att.link ? "\n" + att.link : "")).trim() };
+      if (row.body.length > 500) throw Object.assign(new Error(t("bag_uzun")), { code: "P0001" });
       if (groupId) row.group_id = groupId;
       if (att && SIMS.includes(att.sim)) { row.sim = att.sim; if (/^\/[a-z-]+\/(\?[^<>"'\s]*)?$/.test(att.url || "")) row.sim_url = att.url; }
       if (image_path) row.image_path = image_path;
@@ -1336,7 +1348,8 @@ function composer(groupId = null) {
       errp.hidden = false; pb.disabled = false; pb.textContent = t("post");
     }
   };
-  foot.append(mb, cnt, sp, pb); c.append(foot, errp);
+  foot.append(mb, lnk, cnt, sp, pb); c.append(foot, errp);
+  if (att) setTimeout(() => { if (c.isConnected) c.scrollIntoView({ block: "center" }); }, 400);   // paylaşılan şeyle gelindi: yazı kutusu görünsün
   if (params.get("yeni")) setTimeout(() => ta.focus(), 50);
   return c;
 }
@@ -1496,7 +1509,7 @@ async function renderPost(id) {
           r.append(hb, db, bb);
         }
       }
-      d.append(r, el("p", "body", c.body)); list.append(d);
+      const cb = el("p", "body"), ck = BAG.yaz(cb, c.body); d.append(r, cb); if (ck) d.append(ck); list.append(d);
     }
   }
   await load();
@@ -1789,7 +1802,7 @@ async function renderInbox() {
     const w = el("div", "grow"); w.style.minWidth = "0";
     const nm = el("div", "name", gr ? gr.name : o.display_name); const bd = gr ? gMute.has(gr.id) && el("span", "muted small", " 🔕") : badge(o.id); if (bd) nm.append(bd);
     const top = el("div", "row"); const zm = el("span", "muted small", ago(c.last_at)); zm.style.cssText = "white-space:nowrap;margin-left:8px"; top.append(nm, zm); top.style.justifyContent = "space-between";
-    w.append(top, el("div", "last", (c.last_sender === me.id ? t("dm_you") : "") + c.last_body));
+    w.append(top, el("div", "last", (c.last_sender === me.id ? t("dm_you") : "") + BAG.ozet(c.last_body)));
     a.append(gr ? el("div", "gem", gr.emoji) : avNode(o), w); if (n) a.append(el("span", "dot"));
     if (!gr) a.append(chatDelBtn(o, () => c.id, () => { a.remove(); if (!box.children.length) renderInbox(); }));
     box.append(a);
@@ -1898,7 +1911,7 @@ async function renderChat(username, grp = null) {
   const atBottom = () => list.scrollHeight - list.scrollTop - list.clientHeight < 120;
   const toBottom = (smooth) => { list.scrollTo({ top: list.scrollHeight, behavior: smooth ? "smooth" : "auto" }); };
   list.addEventListener("scroll", () => { stickBottom = atBottom(); }, { passive: true });
-  const preview = (m) => m.body ? m.body.slice(0, 90) : m.kind === "image" ? "📷 " + t("dm_photo") : m.kind === "video" ? "🎬 " + t("dm_video")
+  const preview = (m) => m.body ? BAG.ozet(m.body).slice(0, 90) : m.kind === "image" ? "📷 " + t("dm_photo") : m.kind === "video" ? "🎬 " + t("dm_video")
     : m.kind === "gif" ? "GIF" : m.kind === "sticker" ? (STICKERS[(m.data || {}).id] || "") : m.kind === "poll" ? "📊 " + ((m.data || {}).q || "") : m.kind === "sim" ? "🧪 " + (t("sims")[(m.data || {}).sim] || "") : "";
   async function nameOf(uid) { if (uid === me.id) return lang === "tr" ? "Sen" : "You"; if (!grp) return o.display_name; const pr = await person(uid); return pr ? pr.display_name : "…"; }
   function setReply(m) {
@@ -1974,7 +1987,7 @@ async function renderChat(username, grp = null) {
       frag.append(pollBox(m));
     }
     if (m.body) {
-      const tx = el("div", "txt", m.body); frag.append(tx);
+      const tx = el("div", "txt"), bk = BAG.yaz(tx, m.body); frag.append(tx); if (bk) frag.append(bk);
       if (m.body.length > 700 || m.body.split("\n").length > 14) {
         tx.classList.add("clamp"); const more = el("button", "more", t("dm_more")); more.type = "button";
         more.onclick = () => { tx.classList.remove("clamp"); more.remove(); }; frag.append(more);
@@ -2198,6 +2211,7 @@ async function renderChat(username, grp = null) {
         ["😺", t("dm_a_stk"), () => openTray("stk")],
         ["🧪", t("dm_a_sim"), () => openTray("sim")],
         ["📊", t("dm_a_poll"), () => openTray("poll")],
+        ["🔗", t("bag_b"), () => { closeTray(); BAG.sec((u) => sendMsg("text", null, u)); }],
       ];
       const g = el("div", "amenu");
       for (const [ic, lb, fn] of opts) { const b = el("button", "aopt"); b.type = "button"; b.append(el("span", "ai", ic), el("span", null, lb)); b.onclick = fn; g.append(b); }
@@ -2488,6 +2502,7 @@ async function renderGroup(slug, tab, invite) {
     };
     acts.append(ib);
   }
+  if (!g.hidden) { const pb = el("button", null, t("share")); pb.onclick = () => BAG.paylas("/topluluk/?g=" + g.slug, g.name); acts.append(pb); }
   if (g.role) acts.append(muteBtn(g));
   if (g.role && g.role !== "owner") {
     const lb = el("button", "ghost", t("g_leave"));
