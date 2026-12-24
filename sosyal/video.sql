@@ -17,7 +17,7 @@ create table if not exists public.videos (
   thumb_key     text,
   w             int not null check (w between 16 and 8192),
   h             int not null check (h between 16 and 8192),
-  duration      int not null check (duration between 1 and 601),
+  duration      int not null check (duration between 1 and 901),
   size_bytes    bigint not null check (size_bytes between 1 and 209715200),
   views         bigint not null default 0,
   like_count    int not null default 0,

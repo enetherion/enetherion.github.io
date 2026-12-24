@@ -15,7 +15,7 @@ import { AwsClient } from "npm:aws4fetch@1.0.20";
 
 const SITE = "https://enetherion.github.io";
 const MAX = 200 * 1024 * 1024;           // video başına 200 MB
-const MAX_DUR = 600.5;                    // 10 dakika
+const MAX_DUR = 900.5;                    // 15 dakika
 const PER_DAY = 5;                        // kişi başı günlük yükleme
 const TOTAL_CAP = 9.5 * 1024 ** 3;        // ücretsiz 10 GB'ı aşmamak için toplam sınır
 const TYPES: Record<string, string> = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
