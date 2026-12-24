@@ -103,7 +103,7 @@ revoke all on function public.send_privacy_request(text, text), public.admin_ans
 grant execute on function public.send_privacy_request(text, text), public.admin_answer_request(bigint, text) to authenticated;
 
 -- ---------------------------------------------------------------------
--- 3) VERİLERİMİ İNDİR
+-- 3) VERİLERİMİ İNDİR (yedek_eposta tablosu için önce yedek-eposta.sql çalışmış olmalı)
 -- ---------------------------------------------------------------------
 create or replace function public.export_my_data() returns jsonb
 language plpgsql stable security definer set search_path = public, auth as $$
@@ -113,6 +113,7 @@ begin
   select jsonb_build_object(
     'olusturma_zamani', now(),
     'hesap', (select jsonb_build_object('email', email, 'kayit', created_at, 'son_giris', last_sign_in_at) from auth.users where id = me),
+    'yedek_epostalar', coalesce((select jsonb_agg(jsonb_build_object('email', y.email, 'onay', y.onay)) from yedek_eposta y where y.user_id = me and y.onay is not null), '[]'),
     'profil', (select to_jsonb(p) from profiles p where id = me),
     'onaylar', coalesce((select jsonb_agg(to_jsonb(c) order by c.created_at) from consent_log c where user_id = me), '[]'),
     'gonderiler', coalesce((select jsonb_agg(to_jsonb(p) order by p.created_at) from posts p where user_id = me), '[]'),

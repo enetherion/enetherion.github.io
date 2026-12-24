@@ -2,7 +2,7 @@
 // 1) Çevrim dışı çalışma: simülasyonlar internetsiz de açılır.
 // 2) Anlık bildirimler.
 // Hesap, mesaj ve video verileri (Supabase, Backblaze) ASLA önbelleğe alınmaz.
-const SURUM = "v32-2026-12-24";
+const SURUM = "v33-2026-12-24";
 const ONBELLEK = "enetherion-" + SURUM;
 const SIMS = ["cift-sarkac","yorunge","dalgalar","elektrik","gaz","optik","kuantum","gorelilik","ruzgar","devre","manyetizma","roket","karadelik","ses","egik-atis","egik-duzlem","carpisma","newton-besigi","yay","serbest-dusus","ipte-dalga","fourier","maddenin-halleri","kaldirma-kuvveti","induksiyon","fotoelektrik","orbitaller","yari-omur","renk-karistirma","gokkusagi","ay-evreleri","mevsimler","periyodik-tablo","molekul-sekilleri","dogal-secilim","salgin","birim-cember","turev-integral","fraktal","galton","siralama","sinir-agi","kaykay-parki","cam-kirma","isi-iletimi","isitma-egrisi","venturi","elektrik-motoru","statik-balon","alternatif-akim","goz","tek-tek-yarik","zincirleme-tepkime","isik-hizinda","bukulen-uzay","tutulma","gunes-sistemi","yildiz-yasami","atom-kurucu","ph-olcegi","denklestirme","kalitim","kalp","hucre","su-dongusu","sera-etkisi","levhalar","kopru","ruzgar-turbini","ivmeolcer","ses-tayfi","telefonla-g"];
 const ONCEDEN = ["/", "/cevrimdisi.html", "/favicon.svg", "/ikon-192.png", "/ikon-512.png",

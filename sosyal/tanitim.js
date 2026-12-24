@@ -6,13 +6,13 @@
       ["flask", "Deneyler", "72 deneyin hepsi elle oynanır: sürükle, değiştir, bozmaktan çekinme. Giriş yapman gerekmez, internet olmadan da çalışır."],
       ["telescope", "Keşifler", "Uzay ajanslarından, gözlemevlerinden ve laboratuvarlardan bilim haberleri ile yeni makaleler. Her saat yenilenir, arama çubuğuyla konu bulursun."],
       ["users", "Topluluk ve videolar", "Bulduğun şeyi paylaş, sor, başkalarını takip et, grup kur, video yükle. 15 yaş ve üzeri içindir; Google ya da e-posta ile girilir."],
-      ["shield", "Güvenliğin", "Adres, okul ve telefon gibi bilgilerini paylaşma. Rahatsız eden olursa şikâyet et ya da engelle. Verilerini profilindeki “Verilerim” bölümünden indirebilir, hesabını silebilirsin."],
+      ["shield", "Güvenliğin", "Adres, okul ve telefon gibi bilgilerini paylaşma. Rahatsız eden olursa şikâyet et ya da engelle. Verilerini profilindeki “Hesap ve verilerim” bölümünden indirebilir, hesabını silebilirsin."],
     ],
     en: [
       ["flask", "Experiments", "All 72 experiments are hands-on: drag, change, don't be afraid to break them. No sign-in needed, and they work offline."],
       ["telescope", "Discoveries", "Science news and new papers from space agencies, observatories and laboratories. Updated every hour, with a search bar for any topic."],
       ["users", "Community and videos", "Share what you find, ask, follow others, start a group, upload a video. For ages 15 and over; sign in with Google or email."],
-      ["shield", "Your safety", "Don't share details such as your address, school or phone number. Report or block anyone who bothers you. You can download your data or delete your account under “My data” on your profile."],
+      ["shield", "Your safety", "Don't share details such as your address, school or phone number. Report or block anyone who bothers you. You can download your data or delete your account under “Account and data” on your profile."],
     ],
   };
   const B = { tr: { next: "İleri", back: "Geri", skip: "Kapat", start: "Başla" }, en: { next: "Next", back: "Back", skip: "Close", start: "Start" } };

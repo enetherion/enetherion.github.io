@@ -222,6 +222,9 @@
   .beta summary { cursor:pointer; line-height:1.45; padding:10px 0; color:var(--muted); }
   .beta summary b { font-weight:500; color:var(--text); }
   .beta[open] { padding-bottom:12px; }
+  .yp > * + * { margin-top:10px; } .yp h3 { margin-bottom:0; } .yp input { width:100%; } .yp .row input { flex:1; width:auto; min-width:0; }
+  .ypr { border-top:1px solid var(--line, var(--border)); padding-top:10px; } .ypr span { overflow-wrap:anywhere; }
+  .ypk { font:500 40px/1.2 var(--mono); letter-spacing:.06em; color:var(--text); user-select:all; }
   .gd { display:grid; grid-template-columns:200px 1fr; gap:18px; padding:0; overflow:hidden; align-items:stretch; }
   .gd > a { display:block; background:#000; }
   .gd img { display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:16/10; }
@@ -330,6 +333,7 @@
     <input type="email" id="lEmail" autocomplete="email" data-i18n-ph="email">
     <button class="primary" id="lSend" data-i18n="send_link"></button>
     <p class="muted small" data-i18n="link_hint"></p>
+    <p class="muted small" data-i18n="lost_mail"></p>
     <p class="err" id="lErr" hidden></p>
     <p class="ok" id="lOk" hidden></p>
     <button class="ghost" onclick="this.closest('dialog').close()" data-i18n="cancel"></button>
@@ -423,7 +427,14 @@ const I18N = {
     c_title: "Terms and privacy", c_first: "Before you continue, please confirm the following. You can read the full texts through the links.",
     c_changed: "Our Terms of Use and Privacy Policy have been updated (messages, groups, videos, data download and account deletion). Please read and confirm them to continue.",
     c_accept: "I agree, continue", c_delete: "I don't agree: download my data or delete my account", c_thanks: "Thanks, saved.",
-    my_t: "My data", my_data_b: "🔐 My data", my_intro: "Your rights under GDPR and KVKK: download your data, see your consents, send a request or delete your account.",
+    yp_t: "Backup email", yp_d: "If you lose access to your main email, sign in with your backup email and you'll land in this same account. You can add up to 2.", yp_ph: "Your second email address", yp_g: "Confirm with Google", yp_m: "Email a link",
+    yp_remove: "Remove", yp_remove_q: "Remove {e}? You will no longer be able to sign in with it. Your other devices will be signed out.", yp_removed: "Backup email removed.", yp_unknown: "If you see an address you don't recognise, remove it.",
+    yp_sent: "We sent a link to {e}. Open it and type the 6-digit code it shows here.", yp_code: "6-digit code", yp_ok: "Confirm", yp_done: "{e} is now linked to your account.",
+    yp_page: "Confirm your backup email", yp_page_d: "Type this code on the screen where @{u} is signed in. It works for 30 minutes.", yp_page_w: "If you didn't ask for this, close this page. Nobody can link your address without the code.",
+    ype_ayni: "This is already your main email.", ype_gecersiz: "Enter a valid email address.", ype_zaten: "This address is already linked.", ype_cok: "Too many attempts. Try again later.", ype_dolu: "You can add up to 2 backup emails.",
+    ype_baska: "This address belongs to another account, so it can't be linked.", ype_yok: "The request has expired, or you signed in with a different address. Start again.", ype_yanlis: "That code isn't right.",
+    mail_off: "We couldn't send an email to this address. If it's a Google account, use the Google button.", lost_mail: "Can't reach your main email? Sign in with your backup email.",
+    my_t: "Account and data", my_data_b: "🔐 Account and data", my_intro: "Your rights under GDPR and KVKK: download your data, see your consents, send a request or delete your account.",
     my_dl: "Download my data", my_dl_d: "One JSON file with your profile, posts, comments, likes, follows, sent messages, groups, videos and consents.", my_dl_b: "Download (.json)",
     my_consents: "My consents", my_noconsent: "No consent recorded yet.", my_read: "Read the {terms} and the {privacy}.",
     ck_terms: "Terms of Use", ck_privacy: "Privacy Policy", ck_transfer: "Transfer abroad (explicit consent)", ck_age13: "Age statement", ck_account_deleted: "Account deleted",
@@ -533,7 +544,14 @@ const I18N = {
     c_title: "Şartlar ve gizlilik", c_first: "Devam etmeden önce lütfen aşağıdakileri onayla. Metinlerin tamamını bağlantılardan okuyabilirsin.",
     c_changed: "Kullanım Şartları ve Gizlilik Politikası güncellendi (mesajlar, gruplar, videolar, veri indirme ve hesap silme). Devam etmek için okuyup onaylaman gerekiyor.",
     c_accept: "Onaylıyorum, devam et", c_delete: "Onaylamıyorum: verilerimi indir ya da hesabımı sil", c_thanks: "Teşekkürler, kaydedildi.",
-    my_t: "Verilerim", my_data_b: "🔐 Verilerim", my_intro: "KVKK ve GDPR kapsamındaki hakların: verilerini indir, onaylarını gör, talep gönder ya da hesabını sil.",
+    yp_t: "Yedek e-posta", yp_d: "Asıl e-postana ulaşamazsan yedek e-postanla girersin; yine bu hesaba gelirsin. En çok 2 adres ekleyebilirsin.", yp_ph: "İkinci e-posta adresin", yp_g: "Google ile onayla", yp_m: "Bağlantı gönder",
+    yp_remove: "Kaldır", yp_remove_q: "{e} kaldırılsın mı? Bu adresle artık giremezsin. Diğer cihazlarındaki oturumlar da kapanır.", yp_removed: "Yedek e-posta kaldırıldı.", yp_unknown: "Tanımadığın bir adres görürsen kaldır.",
+    yp_sent: "{e} adresine bağlantı gönderdik. Bağlantıyı aç, orada göreceğin 6 haneli kodu buraya yaz.", yp_code: "6 haneli kod", yp_ok: "Onayla", yp_done: "{e} artık hesabına bağlı.",
+    yp_page: "Yedek e-postanı onayla", yp_page_d: "Bu kodu @{u} hesabının açık olduğu ekrana yaz. Kod 30 dakika geçerli.", yp_page_w: "Bunu sen istemediysen sayfayı kapat. Kod olmadan kimse adresini hesabına bağlayamaz.",
+    ype_ayni: "Bu zaten asıl e-postan.", ype_gecersiz: "Geçerli bir e-posta adresi yaz.", ype_zaten: "Bu adres zaten bağlı.", ype_cok: "Çok fazla deneme. Biraz sonra tekrar dene.", ype_dolu: "En çok 2 yedek e-posta ekleyebilirsin.",
+    ype_baska: "Bu adresin kendi hesabı var, o yüzden bağlanamaz.", ype_yok: "İsteğin süresi dolmuş ya da farklı bir adresle girdin. Baştan başla.", ype_yanlis: "Kod doğru değil.",
+    mail_off: "Bu adrese e-posta gönderemedik. Google hesabıysa Google düğmesini kullan.", lost_mail: "Asıl e-postana ulaşamıyorsan yedek e-postanla gir.",
+    my_t: "Hesap ve verilerim", my_data_b: "🔐 Hesap ve verilerim", my_intro: "KVKK ve GDPR kapsamındaki hakların: verilerini indir, onaylarını gör, talep gönder ya da hesabını sil.",
     my_dl: "Verilerimi indir", my_dl_d: "Profilin, gönderilerin, yorumların, beğenilerin, takiplerin, gönderdiğin mesajlar, grupların, videoların ve onaylarınla tek bir JSON dosyası.", my_dl_b: "İndir (.json)",
     my_consents: "Onaylarım", my_noconsent: "Henüz kayıtlı onay yok.", my_read: "{terms} ve {privacy} metnini oku.",
     ck_terms: "Kullanım Şartları", ck_privacy: "Gizlilik Politikası", ck_transfer: "Yurt dışı aktarım (açık rıza)", ck_age13: "Yaş beyanı", ck_account_deleted: "Hesap silindi",
@@ -646,6 +664,7 @@ const sade = (s) => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-
 const safeSimUrl = (u) => (typeof u === "string" && /^\/[a-z-]+\/(\?[^<>"'\s]*)?$/.test(u) && SIMS.includes(u.split("/")[1]) ? ".." + u : null);
 
 let sb = null, session = null, me = null;     // me: kendi profilim
+let yeniIstemci = null; // createClient, yüklenince
 let admins = new Set();                       // yönetici kullanıcı kimlikleri (rozet için)
 const isAdmin = () => !!(me && admins.has(me.id));
 async function loadAdmins() { const { data } = await sb.from("admins").select("user_id"); admins = new Set((data || []).map((r) => r.user_id)); }
@@ -833,6 +852,7 @@ $("#gBtn").onclick = async () => {
   const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo() } });
   if (error) { $("#lErr").textContent = error.message; $("#lErr").hidden = false; }
 };
+const mailHata = (e) => t(/rate|security purposes|too many/i.test(e.message || "") || e.status === 429 ? "ype_cok" : "mail_off");
 $("#lSend").onclick = async () => {
   const email = $("#lEmail").value.trim();
   $("#lErr").hidden = $("#lOk").hidden = true;
@@ -840,7 +860,7 @@ $("#lSend").onclick = async () => {
   $("#lSend").disabled = true;
   const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
   $("#lSend").disabled = false;
-  if (error) { $("#lErr").textContent = error.message; $("#lErr").hidden = false; }
+  if (error) { $("#lErr").textContent = mailHata(error); $("#lErr").hidden = false; }
   else { $("#lOk").textContent = t("link_sent"); $("#lOk").hidden = false; }
 };
 
@@ -2666,11 +2686,94 @@ async function deleteMyAccount(confirmName, status) {
   if (error) throw new Error(error.code === "P0001" ? error.message : t("error"));
   await sb.auth.signOut();
 }
+// =====================================================================
+// YEDEK E-POSTA (kurallar: sosyal/yedek-eposta.sql, geçiş: sosyal/yedek-fonksiyon.ts)
+// =====================================================================
+// Asıl oturuma dokunmayan geçici istemci
+const geciciIstemci = () => yeniIstemci(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, flowType: "implicit", storageKey: "yedek-gecici" } });
+const yedekHata = (k) => t(["ayni", "gecersiz", "zaten", "cok", "dolu", "baska", "yok", "yanlis"].includes(k) ? "ype_" + k : "error");
+function yedekKarti() {
+  const c = el("div", "card yp");
+  const ciz = async () => {
+    const { data, error } = await sb.rpc("yedek_liste");
+    c.replaceChildren(el("h3", null, t("yp_t")), el("p", "muted small", t("yp_d")));
+    if (error) { c.append(el("p", "err small", t("error"))); return; }
+    const err = el("p", "err small"); err.setAttribute("role", "alert"); err.hidden = true; const hata = (m) => { err.textContent = m; err.hidden = !m; };
+    for (const y of data.filter((x) => x.onayli)) {
+      const r = el("div", "row ypr"), b = el("button", "ghost", t("yp_remove"));
+      b.onclick = async () => {
+        if (!await ask(t("yp_remove_q").replace("{e}", () => y.email))) return;
+        b.disabled = true; const { error } = await sb.rpc("yedek_kaldir", { p_id: y.id }); if (error) { b.disabled = false; return hata(t("error")); }
+        try { await sb.auth.signOut({ scope: "others" }); } catch {} toast(t("yp_removed")); ciz();
+      };
+      r.append(el("span", "grow", y.email), b); c.append(r);
+    }
+    const bekleyen = data.filter((x) => !x.onayli).pop();
+    if (data.some((x) => x.onayli)) c.append(el("p", "muted small", t("yp_unknown")));
+    if (data.filter((x) => x.onayli).length >= 2) { c.append(err); return; }
+    const inp = el("input"); inp.type = "email"; inp.autocomplete = "off"; inp.maxLength = 254; inp.placeholder = inp.ariaLabel = t("yp_ph");
+    const g = el("button", "primary", t("yp_g")), m = el("button", null, t("yp_m")), acts = el("div", "acts"); acts.append(g, m);
+    const iste = async (google) => {
+      hata(""); const e = inp.value.trim().toLowerCase(); g.disabled = m.disabled = true;
+      const { data: id, error } = await sb.rpc("yedek_ekle", { p_email: e });
+      if (error) { g.disabled = m.disabled = false; return hata(yedekHata(error.message)); }
+      const gec = geciciIstemci(), don = location.origin + location.pathname + "?lang=" + lang + "&yedek=" + id;
+      const r = google ? await gec.auth.signInWithOAuth({ provider: "google", options: { redirectTo: don, queryParams: { login_hint: e, prompt: "select_account" } } })
+        : await gec.auth.signInWithOtp({ email: e, options: { emailRedirectTo: don } });
+      if (r.error) { await sb.rpc("yedek_kaldir", { p_id: id }); g.disabled = m.disabled = false; return hata(google ? t("error") : mailHata(r.error)); }
+      if (!google) ciz();
+    };
+    g.onclick = () => iste(true); m.onclick = () => iste(false);
+    c.append(inp, acts);
+    if (bekleyen) {
+      const k = el("input"); k.inputMode = "numeric"; k.maxLength = 7; k.autocomplete = "one-time-code"; k.placeholder = k.ariaLabel = t("yp_code");
+      const o = el("button", "primary", t("yp_ok")), row = el("div", "row"); row.append(k, o);
+      o.onclick = async () => {
+        hata(""); o.disabled = true; const { data: s, error } = await sb.rpc("yedek_onayla", { p_id: bekleyen.id, p_kod: k.value }); o.disabled = false;
+        if (error || s !== "ok") return hata(error ? t("error") : yedekHata(s));
+        toast(t("yp_done").replace("{e}", () => bekleyen.email)); ciz();
+      };
+      c.append(el("p", "small", t("yp_sent").replace("{e}", () => bekleyen.email)), row);
+    }
+    c.append(err);
+  };
+  ciz(); return c;
+}
+// Yedek adresin sahibi onay bağlantısıyla geldi: bu tarayıcıda hesap açıksa hemen bağla, değilse kodu göster
+async function yedekOnaySayfasi(o) {
+  let r = null;
+  if (o.jeton) {
+    const gec = geciciIstemci(); const { error } = await gec.auth.setSession(o.jeton);
+    if (!error) { r = (await gec.rpc("yedek_kod", { p_id: o.id })).data; }
+    gec.auth.signOut({ scope: "local" }).catch(() => {});
+  }
+  const kod = r && r.kod;
+  if (kod && session) {
+    const { data: s } = await sb.rpc("yedek_onayla", { p_id: o.id, p_kod: kod });
+    if (s === "ok") { toast(t("yp_t") + " ✓"); return go({ verilerim: 1 }); }
+  }
+  const M = $("#main"), c = el("div", "card yp"); M.replaceChildren(c); c.append(el("h2", null, t("yp_page")));
+  if (!kod) { c.append(el("p", null, yedekHata((r && r.hata) || "yok"))); const b = el("button", null, t(session ? "my_t" : "back_feed")); b.onclick = () => go(session ? { verilerim: 1 } : {}); c.append(b); return; }
+  c.append(el("p", "ypk", kod.slice(0, 3) + " " + kod.slice(3)), el("p", null, t("yp_page_d").replace("{u}", () => r.ad)), el("p", "muted small", t("yp_page_w")));
+}
+// Yedek adresle girildiyse asıl hesaba geç. true: geçildi
+async function yedekGecis() {
+  try {
+    const { data } = await sb.rpc("yedek_miyim"); if (!data) return false;
+    const { data: { session: s } } = await sb.auth.getSession();
+    const r = await (await fetch(SUPABASE_URL + "/functions/v1/yedek", { method: "POST", headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + s.access_token } })).json();
+    if (!r.anahtar) return false;
+    const { data: v, error } = await sb.auth.verifyOtp({ token_hash: r.anahtar, type: "magiclink" });
+    if (error || !v.session) return false;
+    session = v.session; await loadMe(); return !!me;
+  } catch { return false; }
+}
 async function renderMyData() {
   const M = $("#main"); M.replaceChildren(backTo(me ? { u: me.username } : {}, me ? "← " + t("my_profile") : t("back_feed")));
   M.append(el("h2", null, "🔐 " + t("my_t")));
   if (!session) { M.append(el("div", "empty", t("login_to"))); return; }
   M.append(el("p", "muted", t("my_intro")));
+  if (me) M.append(yedekKarti());
   // İndir
   const c1 = el("div", "card"); c1.append(el("h3", null, "⬇️ " + t("my_dl")), el("p", "muted small", t("my_dl_d")));
   const dl = el("button", "primary", t("my_dl_b"));
@@ -2792,22 +2895,32 @@ async function route() {
 renderHeader();
 if (!configured) route();
 else {
-  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  // Yedek e-posta onayı: gelen oturum anahtarını asıl istemci görmeden adresten al
+  let yedekOnay = null;
+  { const q = new URLSearchParams(location.search), id = q.get("yedek");
+    if (/^[0-9a-f-]{36}$/.test(id || "")) {
+      const h = new URLSearchParams(location.hash.slice(1)); q.delete("yedek");
+      yedekOnay = { id, jeton: h.get("access_token") ? { access_token: h.get("access_token"), refresh_token: h.get("refresh_token") || "" } : null };
+      history.replaceState(null, "", location.pathname + "?" + q);
+    } }
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"); yeniIstemci = createClient;
   sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" } });
   await loadAdmins();
   const { data } = await sb.auth.getSession();
   session = data.session;
   await loadMe();
+  if (session && !me) await yedekGecis();
   renderHeader();
   if (session && !me) openProfile(false);
   await loadGroupConvs();
-  route();
+  if (yedekOnay) await yedekOnaySayfasi(yedekOnay); else route();
   maybeConsent();
   watchNotifs();
   sb.auth.onAuthStateChange(async (ev, s) => {
     if (ev === "INITIAL_SESSION" || ev === "TOKEN_REFRESHED") return;
     session = s; await loadMe(); await loadGroupConvs(); renderHeader(); watchNotifs();
-    if (session && !me) openProfile(false);
+    // supabase olayının içinde yeni giriş yapılamaz: geçişi olay bittikten sonra dene
+    if (session && !me) setTimeout(async () => { if (session && !me && !await yedekGecis() && session && !me) openProfile(false); }, 0);
     if ($("#dLogin").open) $("#dLogin").close();
     route();
     maybeConsent();
