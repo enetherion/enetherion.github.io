@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T13:23:22Z",
+"guncellendi": "2026-12-24T15:06:14Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,138 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Genetic risk for depression consistently linked to heart and metabolic disease",
+"link": "https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
+"tarih": "2026-12-24T15:00:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-fruit-flies-explore-enzymes.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Using fruit flies to explore how enzymes may regulate sleep",
+"link": "https://medicalxpress.com/news/2026-12-fruit-flies-explore-enzymes.html",
+"tarih": "2026-12-24T15:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-human-brain-plasticity-maturation-unique.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "What makes human brain plasticity and maturation unique?",
+"link": "https://phys.org/news/2026-12-human-brain-plasticity-maturation-unique.html",
+"tarih": "2026-12-24T14:40:01Z",
+"kredi": "Phys.org",
+"sim": "gorelilik",
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-experts-proactive-action-aging-levees.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Experts call for proactive action on aging levees",
+"link": "https://phys.org/news/2026-12-experts-proactive-action-aging-levees.html",
+"tarih": "2026-12-24T14:20:08Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "X-rays capture first atomic snapshot of key methane-making enzyme in its active state",
+"link": "https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html",
+"tarih": "2026-12-24T14:20:05Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "biyoloji"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "X-rays capture first atomic snapshot of key methane-making enzyme in its active state",
+"link": "https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html",
+"tarih": "2026-12-24T14:20:05Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-heard-app-dj-vu.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Heard this one before? New app predicts déjà vu",
+"link": "https://medicalxpress.com/news/2026-12-heard-app-dj-vu.html",
+"tarih": "2026-12-24T14:20:03Z",
+"kredi": "Medical Xpress",
+"sim": "roket",
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-pupil-size-lapses-older-adults.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Pupil size can help predict listening lapses in older adults",
+"link": "https://medicalxpress.com/news/2026-12-pupil-size-lapses-older-adults.html",
+"tarih": "2026-12-24T14:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-australians-poo-saliva-dna.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Too many Australians may be avoiding their 'poo test'—a new saliva DNA test could change that",
+"link": "https://medicalxpress.com/news/2026-12-australians-poo-saliva-dna.html",
+"tarih": "2026-12-24T14:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-multicomponent-workplace-physical.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Development of a low-cost, multicomponent workplace program to promote physical activity",
+"link": "https://medicalxpress.com/news/2026-12-multicomponent-workplace-physical.html",
+"tarih": "2026-12-24T13:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-age-predictor-success-guinea-baboons.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Age beats rank as a predictor of mating success in Guinea baboons",
+"link": "https://phys.org/news/2026-12-age-predictor-success-guinea-baboons.html",
+"tarih": "2026-12-24T13:30:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-gift-volunteering-ways.html",
 "kaynak": "medxpress",
@@ -4074,30 +4206,6 @@
 "alan": "uzay"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-iv-huntington-therapy-early-benefit.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "IV Huntington's therapy shows early signs of benefit in first human trial",
-"link": "https://medicalxpress.com/news/2026-12-iv-huntington-therapy-early-benefit.html",
-"tarih": "2026-12-23T16:40:11Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-african-alcohol-sachet-sustain-reductions.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "African alcohol sachet bans failed to sustain reductions in availability",
-"link": "https://medicalxpress.com/news/2026-12-african-alcohol-sachet-sustain-reductions.html",
-"tarih": "2026-12-23T16:40:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-drought-tolerant-variants-amazonian-cacao.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -4222,18 +4330,6 @@
 "alan": "fizik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-chip-reveal-rare-cancers-differ.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Chip models reveal how two rare cancers differ in growing blood vessels",
-"link": "https://medicalxpress.com/news/2026-12-chip-reveal-rare-cancers-differ.html",
-"tarih": "2026-12-23T16:20:08Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39446",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -4270,18 +4366,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-opioid-persists-months-major-surgery.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Opioid prescribing persists months after major surgery for 1 in 8 patients in England",
-"link": "https://medicalxpress.com/news/2026-12-opioid-persists-months-major-surgery.html",
-"tarih": "2026-12-23T16:20:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.39445",
@@ -4547,30 +4631,6 @@
 "ozet": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover has operated for 5,112 Martian days, or sols (a Martian day is 24 hours, 39 minutes), which is one more…",
 "sim": "yorunge",
 "alan": "uzay"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-plasma-biomarkers-mri-cognitive-decline.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Plasma biomarkers and MRI could help predict cognitive decline in Parkinson's disease",
-"link": "https://medicalxpress.com/news/2026-12-plasma-biomarkers-mri-cognitive-decline.html",
-"tarih": "2026-12-23T16:00:15Z",
-"kredi": "Medical Xpress",
-"sim": "gaz",
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-pancreatic-cancer-easier-drugs-block.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Pancreatic cancer could be easier to treat with drugs that block cellular recycling",
-"link": "https://medicalxpress.com/news/2026-12-pancreatic-cancer-easier-drugs-block.html",
-"tarih": "2026-12-23T16:00:10Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.39404",
@@ -11224,18 +11284,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-scientists-ordinary-gut-bacteria-longevity.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Scientists turn ordinary gut bacteria into longevity boosters for fruit flies",
-"link": "https://phys.org/news/2026-12-scientists-ordinary-gut-bacteria-longevity.html",
-"tarih": "2026-12-22T17:40:10Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "arxiv:2612.37554",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -11402,18 +11450,6 @@
 "alan": "fizik"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-parasitic-space-aliens-real-grinches.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Why parasitic space aliens could be the real Grinches",
-"link": "https://phys.org/news/2026-12-parasitic-space-aliens-real-grinches.html",
-"tarih": "2026-12-22T17:00:08Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "arxiv:2612.37480",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -11523,18 +11559,6 @@
 "ozet": "Long read isoform sequencing promises to open doors to find new transcript structures with a complete account of exon usage. However, technical challenges in read alignment, transcript annotation, and data comparison currently obscure the complex relationships between emerging data and true genetic variability. To…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-reveals-synonymous-mutations-thermal-oysters.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Study reveals how synonymous mutations shape thermal adaptation in oysters",
-"link": "https://phys.org/news/2026-12-reveals-synonymous-mutations-thermal-oysters.html",
-"tarih": "2026-12-22T16:40:01Z",
-"kredi": "Phys.org",
-"sim": "gaz",
 "alan": "biyoloji"
 },
 {
@@ -13308,18 +13332,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-biochar-standout-lab-wetland-methane.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Biochar is a surprise standout in lab tests to cut wetland methane emissions",
-"link": "https://phys.org/news/2026-12-biochar-standout-lab-wetland-methane.html",
-"tarih": "2026-12-21T21:10:02Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "nasa:https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -13857,18 +13869,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-ways-complex-proteins.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Researchers develop new ways to understand binding in complex proteins",
-"link": "https://phys.org/news/2026-12-ways-complex-proteins.html",
-"tarih": "2026-12-20T00:30:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "kimya"
 },
 {
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261213035457.htm",
