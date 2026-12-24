@@ -157,15 +157,16 @@
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
 import { ayrintiFormu, kunye, metin, STIL } from "./ayrinti.js";
+import { akisAc, akisKapat, AKSTIL } from "./akis.js";
 import { KAT, GOR, ad as bilgiAd } from "../sosyal/video-bilgi.js";
-{ const st = document.createElement("style"); st.textContent = STIL; document.head.append(st); }
+{ const st = document.createElement("style"); st.textContent = STIL + AKSTIL; document.head.append(st); }
 
 const I18N = {
   tr: {
     back: "← Simülasyonlar", title: "Videolar", search: "Videolarda ara…", upload: "＋ Video yükle", login: "Giriş yap", community: "Topluluk",
     g_back: "Gruba dön", g_priv: "Bu grup gizli. Videolarını yalnızca üyeler izleyebilir.", g_notmember: "Buraya yalnızca grup üyeleri yükleyebilir.", g_upto: "Yüklenecek grup:",
     sci: "🔬 Bilim", gen: "🎬 Genel", sci_info: "Yalnızca onaylı bilim videoları: deneyler, belgeseller, anlatımlar.", gen_info: "Topluluğun tüm diğer videoları.",
-    home: "🏠 Ana sayfa", r_cont: "▶️ İzlemeye devam et", r_pop: "🔥 Şu an popüler", r_top: "🏆 En çok izlenen 10", r_new: "🆕 Yeni eklenenler", r_sci: "🔬 Bilim seçkisi", r_short: "📱 Dikey ve kısa", r_quick: "⚡ 2 dakikadan kısa", r_liked: "❤️ En çok beğenilen", r_talk: "💬 En çok konuşulan", r_from: "📺 {n} kanalından", r_all: "Tümü", featured: "ÖNE ÇIKAN", watch_now: "▶ İzle",
+    home: "🏠 Ana sayfa", feed: "📱 Akış", r_cont: "▶️ İzlemeye devam et", r_pop: "🔥 Şu an popüler", r_top: "🏆 En çok izlenen 10", r_new: "🆕 Yeni eklenenler", r_sci: "🔬 Bilim seçkisi", r_short: "📱 Dikey ve kısa", r_quick: "⚡ 2 dakikadan kısa", r_liked: "❤️ En çok beğenilen", r_talk: "💬 En çok konuşulan", r_from: "📺 {n} kanalından", r_all: "Tümü", featured: "ÖNE ÇIKAN", watch_now: "▶ İzle",
     vertical: "📱 Dikey videolar", horizontal: "Videolar", none: "Henüz video yok. İlk videoyu sen yükle!", nores: "Sonuç bulunamadı.",
     views: "izlenme", like: "👍 Beğen", liked: "👍 Beğendin", share: "🔗 Bağlantı", copied: "Bağlantı kopyalandı", report: "⚑ Şikâyet et", del: "🗑 Sil",
     more: "Devamını göster", less: "Daha az", comments: "Yorum", cph: "Yorum yaz…", send: "Gönder", login_to: "Yorum yapmak ve beğenmek için giriş yap.",
@@ -190,7 +191,7 @@ const I18N = {
     back: "← Simulations", title: "Videos", search: "Search videos…", upload: "＋ Upload video", login: "Sign in", community: "Community",
     g_back: "Back to group", g_priv: "This group is private. Only members can watch its videos.", g_notmember: "Only group members can upload here.", g_upto: "Uploading to group:",
     sci: "🔬 Science", gen: "🎬 General", sci_info: "Approved science videos only: experiments, documentaries, explainers.", gen_info: "Everything else from the community.",
-    home: "🏠 Home", r_cont: "▶️ Continue watching", r_pop: "🔥 Trending now", r_top: "🏆 Top 10 most watched", r_new: "🆕 Recently added", r_sci: "🔬 Science picks", r_short: "📱 Vertical & short", r_quick: "⚡ Under 2 minutes", r_liked: "❤️ Most liked", r_talk: "💬 Most discussed", r_from: "📺 From {n}", r_all: "See all", featured: "FEATURED", watch_now: "▶ Watch",
+    home: "🏠 Home", feed: "📱 Feed", r_cont: "▶️ Continue watching", r_pop: "🔥 Trending now", r_top: "🏆 Top 10 most watched", r_new: "🆕 Recently added", r_sci: "🔬 Science picks", r_short: "📱 Vertical & short", r_quick: "⚡ Under 2 minutes", r_liked: "❤️ Most liked", r_talk: "💬 Most discussed", r_from: "📺 From {n}", r_all: "See all", featured: "FEATURED", watch_now: "▶ Watch",
     vertical: "📱 Vertical videos", horizontal: "Videos", none: "No videos yet. Be the first to upload!", nores: "No results.",
     views: "views", like: "👍 Like", liked: "👍 Liked", share: "🔗 Link", copied: "Link copied", report: "⚑ Report", del: "🗑 Delete",
     more: "Show more", less: "Show less", comments: "Comments", cph: "Add a comment…", send: "Send", login_to: "Sign in to comment and like.",
@@ -282,7 +283,8 @@ function header() {
 }
 
 function card(v, opts = {}) {
-  const a = el("a", "card"); a.href = link({ v: v.id }); a.onclick = (e) => { e.preventDefault(); go({ v: v.id }); };
+  const hedef = opts.akis && v.h > v.w && !v.group_id && v.visibility === "public" ? { akis: v.id } : { v: v.id }; // dikey videolar akışta açılır
+  const a = el("a", "card"); a.href = link(hedef); a.onclick = (e) => { e.preventDefault(); go(hedef); };
   const th = el("div", "thumb");
   const tu = thumbOf(v);
   if (tu && SIGN_RE.test(tu)) { const im = el("img"); im.loading = "lazy"; im.alt = ""; im.src = tu; th.append(im); }
@@ -302,15 +304,15 @@ async function listInto(M, vids, emptyText) {
   await signUrls(vids.map((v) => v.id));
   const vert = vids.filter((v) => v.h > v.w), horiz = vids.filter((v) => v.h <= v.w);
   if (!vids.length) { M.append(el("div", "empty", emptyText)); return; }
-  if (vert.length) { M.append(el("h2", null, t("vertical"))); const s = el("div", "shelf"); for (const v of vert) s.append(card(v, { noAv: true })); M.append(s); }
+  if (vert.length) { M.append(el("h2", null, t("vertical"))); const s = el("div", "shelf"); for (const v of vert) s.append(card(v, { noAv: true, akis: true })); M.append(s); }
   if (horiz.length) { if (vert.length) M.append(el("h2", null, t("horizontal"))); const g = el("div", "grid"); for (const v of horiz) g.append(card(v)); M.append(g); }
 }
 
 async function renderHome(sec, q, f = {}) {
   const M = $("#main"); M.replaceChildren();
   const tabs = el("div", "tabs");
-  for (const [k, lb] of [["ana", t("home")], ["bilim", t("sci")], ["genel", t("gen")]]) {
-    const b = el("button", "tab" + (sec === k ? " on" : ""), lb); b.onclick = () => go(k === "ana" ? {} : { b: k }); tabs.append(b);
+  for (const [k, lb] of [["ana", t("home")], ["akis", t("feed")], ["bilim", t("sci")], ["genel", t("gen")]]) {
+    const b = el("button", "tab" + (sec === k ? " on" : ""), lb); b.onclick = () => go(k === "ana" ? {} : k === "akis" ? { akis: 1 } : { b: k }); tabs.append(b);
   }
   M.append(tabs);
   const kl = el("div", "katl"); const kb = (lb, on, q2) => { const b = el("button", on ? "on" : "", lb); b.onclick = () => go(q2); kl.append(b); };
@@ -344,7 +346,7 @@ function rail(title, vids, opts = {}) {
   if (opts.more) { const m = el("a", "small", t("r_all") + " →"); m.href = link(opts.more); m.onclick = (e) => { e.preventDefault(); go(opts.more); }; const sm = el("small"); sm.append(m); h.append(sm); }
   const tr = el("div", "track" + (opts.cls ? " " + opts.cls : ""));
   vids.forEach((v, i) => {
-    const c = card(v, { badge: true });
+    const c = card(v, { badge: true, akis: opts.cls === "tall" });
     if (opts.rank) { const w = el("div", "rank"); w.append(el("span", "no", String(i + 1)), c); tr.append(w); }
     else tr.append(c);
     if (opts.hist) { const hh = opts.hist.get(v.id); if (hh && hh.d) { const pg = el("div", "prog"); const bar = el("i"); bar.style.width = Math.min(100, 100 * hh.p / hh.d) + "%"; pg.append(bar); c.querySelector(".thumb").append(pg); } }
@@ -375,7 +377,7 @@ async function renderRails(M) {
   const cont = hist.map((h) => byId.get(h.id)).filter(Boolean);
   if (cont.length) rows.push([t("r_cont"), take(cont), { hist: histMap }]);
   rows.push([t("r_pop"), take(sortBy(horiz, hot).filter((v) => v !== featured)), {}]);
-  if (vert.length) rows.push([t("r_short"), take(sortBy(vert, hot)), { cls: "tall" }]);
+  if (vert.length) rows.push([t("r_short"), take(sortBy(vert, hot)), { cls: "tall", more: { akis: 1 } }]);
   if (all.length >= 6) rows.push([t("r_top"), take(sortBy(all, (v) => v.views), 10), { rank: true, cls: "top" }]);
   rows.push([t("r_new"), take(horiz), {}]);
   const sci = all.filter((v) => v.sci_status === "approved");
@@ -780,7 +782,8 @@ let qT; $("#q").oninput = () => { clearTimeout(qT); qT = setTimeout(() => { cons
 
 function route() {
   const q = new URLSearchParams(location.search);
-  document.title = t("title") + " · Enetherion";
+  document.title = t("title") + " · Enetherion"; akisKapat();
+  if (q.get("akis")) return akisAc({ sb, me, isAdmin, admins, lang, VSEL, imzala: signUrls, bag: (id) => { const s = SIGNED[id] || {}; return { v: SIGN_RE.test(s.v || "") ? s.v : null, t: SIGN_RE.test(s.t || "") ? s.t : null }; }, avNode, fmtNum, ago, go, toast, sikayet: openReport, ilk: +q.get("akis") > 1 ? +q.get("akis") : 0 });
   if (q.get("v")) return renderWatch(+q.get("v"));
   if (q.get("duzenle")) return renderEdit(+q.get("duzenle"));
   if (q.get("yukle")) return renderUpload(q.get("grup"));

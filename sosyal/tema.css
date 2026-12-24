@@ -196,3 +196,6 @@ dialog h2 { font-family:var(--serif); font-weight:560; font-size:21px !important
 .brandmark:hover { color: var(--accent, #e9b45a) !important; }
 header .back.back-hidden { display: none !important; }
 main > header .brandmark { margin-bottom: 14px; }
+
+/* Hazır sahneler şimdilik kapalı (ileride abonelikle). Açmak için bu satırı sil. */
+.hazir { display: none !important; }
