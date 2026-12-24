@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T09:10:06Z",
+"guncellendi": "2026-12-24T12:00:20Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,81 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Manufactured sponge traps microplastics and uses sunlight to clean them for recycling",
+"link": "https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
+"tarih": "2026-12-24T11:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Manufactured sponge traps microplastics and uses sunlight to clean them for recycling",
+"link": "https://phys.org/news/2026-12-sponge-microplastics-sunlight-recycling.html",
+"tarih": "2026-12-24T11:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-plastic-food-ingredients.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "An unlikely transformation: Turning plastic waste into food ingredients",
+"link": "https://phys.org/news/2026-12-plastic-food-ingredients.html",
+"tarih": "2026-12-24T10:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-plastic-food-ingredients.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "An unlikely transformation: Turning plastic waste into food ingredients",
+"link": "https://phys.org/news/2026-12-plastic-food-ingredients.html",
+"tarih": "2026-12-24T10:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "hubble:https://esahubble.org/news/heic2615/",
+"kaynak": "hubble",
+"kaynak_ad": "ESA/Hubble",
+"tur": "haber",
+"baslik": "Hubble spots host star stripping planet’s atmosphere",
+"link": "https://esahubble.org/news/heic2615/",
+"tarih": "2026-12-24T10:00:00Z",
+"kredi": "ESA/Hubble (CC BY 4.0)",
+"ozet": "Young planets outside our Solar System, called exoplanets, can be subjected to severe stresses under the influence of their host star, particularly if they are in close orbits. The active star’s powerful winds and strong radiation can strip the planet’s atmosphere, blowing it away into space. Astronomers using the…",
+"gorsel": "https://cdn.esahubble.org/archives/images/screen/heic2615a.jpg",
+"sim": "yorunge",
+"alan": "uzay"
+},
+{
+"id": "nasa:https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+"link": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+"tarih": "2026-12-24T10:00:00Z",
+"kredi": "NASA",
+"ozet": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+"sim": "yorunge",
+"alan": "uzay"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-arizona-host-rapid-response-sterile.html",
 "kaynak": "physorg-bio",
@@ -1902,6 +1977,31 @@
 "yer": "Photonics Research",
 "sim": "gaz",
 "alan": "teknoloji"
+},
+{
+"id": "elife:https://elifesciences.org/articles/113476",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "The Digital Botanical Gardens Initiative",
+"link": "https://elifesciences.org/articles/113476",
+"tarih": "2026-12-24T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "The Digital Botanical Gardens Initiative introduces a global, open-science framework for digitizing plant chemodiversity and related metadata in living botanical collections using high-throughput mass spectrometry-based metabolomics. Datasets generated from nearly 7,500 samples collected across five botanical gardens…",
+"sim": "optik",
+"alan": "biyoloji"
+},
+{
+"id": "elife:https://elifesciences.org/articles/114123",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Correction: Meisosomes, folded membrane microdomains between the apical extracellular matrix and epidermis",
+"link": "https://elifesciences.org/articles/114123",
+"tarih": "2026-12-24T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-family-doctor-trenches.html",
@@ -11578,18 +11678,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-year-dna-evolutionary-history-mammal.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "300,000-year-old DNA expands evolutionary history of four mammal lineages",
-"link": "https://phys.org/news/2026-12-year-dna-evolutionary-history-mammal.html",
-"tarih": "2026-12-22T16:00:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "arxiv:2612.37355",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -13097,45 +13185,6 @@
 "alan": "beyin"
 },
 {
-"id": "openalex:W7253011294",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "No good life for all? Recursive insufficiency or how success renews inadequacy",
-"link": "https://doi.org/10.1108/k-11-2026-3177",
-"yazar": "Augusto Sales, Bettina Maisch",
-"tarih": "2026-12-22T00:00:00Z",
-"ozet": "Purpose This article examines how successful self-improvement can renew experiences of personal inadequacy. It asks when ideals of the good life become continuing evaluative demands despite improvements in the conditions being assessed. Design/methodology/approach The conceptual analysis develops a conditional…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"BR",
-"DE",
-"LT",
-"US"
-],
-"yer": "Kybernetes",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7253014965",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "What Corey Keyes did for me: a personal appreciation",
-"link": "https://doi.org/10.1108/mhsi-12-2026-0514",
-"yazar": "Denise Hartley",
-"tarih": "2026-12-22T00:00:00Z",
-"ozet": "Purpose This paper aims to examine the influence of Corey Keyes’ work on my lived experience of complex trauma, mental illness, addiction and long-term recovery. It explores how Keyes’ dual-continuum model of mental health challenged deficit-based understandings of psychological distress and provided a framework…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"GB"
-],
-"yer": "Mental Health and Social Inclusion",
-"sim": null,
-"alan": "beyin"
-},
-{
 "id": "nasa:https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -13286,18 +13335,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-exploring-methane-kyoto-forests.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Exploring the way methane sinks in Kyoto forests",
-"link": "https://phys.org/news/2026-12-exploring-methane-kyoto-forests.html",
-"tarih": "2026-12-21T19:40:06Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-rna-enzyme-reverse-skew.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13308,18 +13345,6 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "kimya"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-air-pollution-linked-faster-biological.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Air pollution linked to faster biological aging in women",
-"link": "https://phys.org/news/2026-12-air-pollution-linked-faster-biological.html",
-"tarih": "2026-12-21T19:00:09Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-semiconductors-deform.html",
@@ -13964,18 +13989,6 @@
 "kredi": "ScienceDaily",
 "sim": "yorunge",
 "alan": "yer"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-chemistry-strategy-access-hard-chiral.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "New chemistry strategy opens access to hard-to-make chiral 3D molecules for drug discovery",
-"link": "https://phys.org/news/2026-12-chemistry-strategy-access-hard-chiral.html",
-"tarih": "2026-12-19T13:00:06Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "kimya"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
