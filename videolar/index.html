@@ -691,7 +691,7 @@ const fmtSize = (b) => (b >= 1024 ** 3 ? (b / 1024 ** 3).toFixed(1) + " GB" : Ma
 function planFor(w, h) {
   const short = Math.min(w, h), sc = short > 1080 ? 1080 / short : 1;
   const ow = Math.round((w * sc) / 2) * 2, oh = Math.round((h * sc) / 2) * 2;
-  const br = Math.max(700000, Math.min(6000000, Math.round(ow * oh * 2.4)));
+  const br = Math.max(700000, Math.min(3500000, Math.round(ow * oh * 1.7)));
   const ps = Math.min(ow, oh);
   return { w: ow, h: oh, scaled: sc < 1, br, label: (ps >= 1000 ? "1080p" : ps >= 700 ? "720p" : ps >= 460 ? "480p" : ps + "p") };
 }
