@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-24T11:10:20Z",
+"guncellendi": "2026-12-24T12:00:20Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -1977,6 +1977,31 @@
 "yer": "Photonics Research",
 "sim": "gaz",
 "alan": "teknoloji"
+},
+{
+"id": "elife:https://elifesciences.org/articles/113476",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "The Digital Botanical Gardens Initiative",
+"link": "https://elifesciences.org/articles/113476",
+"tarih": "2026-12-24T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "The Digital Botanical Gardens Initiative introduces a global, open-science framework for digitizing plant chemodiversity and related metadata in living botanical collections using high-throughput mass spectrometry-based metabolomics. Datasets generated from nearly 7,500 samples collected across five botanical gardens…",
+"sim": "optik",
+"alan": "biyoloji"
+},
+{
+"id": "elife:https://elifesciences.org/articles/114123",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Correction: Meisosomes, folded membrane microdomains between the apical extracellular matrix and epidermis",
+"link": "https://elifesciences.org/articles/114123",
+"tarih": "2026-12-24T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-family-doctor-trenches.html",
@@ -13156,45 +13181,6 @@
 "US"
 ],
 "yer": "Acta Psychologica",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7253011294",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "No good life for all? Recursive insufficiency or how success renews inadequacy",
-"link": "https://doi.org/10.1108/k-11-2026-3177",
-"yazar": "Augusto Sales, Bettina Maisch",
-"tarih": "2026-12-22T00:00:00Z",
-"ozet": "Purpose This article examines how successful self-improvement can renew experiences of personal inadequacy. It asks when ideals of the good life become continuing evaluative demands despite improvements in the conditions being assessed. Design/methodology/approach The conceptual analysis develops a conditional…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"BR",
-"DE",
-"LT",
-"US"
-],
-"yer": "Kybernetes",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7253014965",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "What Corey Keyes did for me: a personal appreciation",
-"link": "https://doi.org/10.1108/mhsi-12-2026-0514",
-"yazar": "Denise Hartley",
-"tarih": "2026-12-22T00:00:00Z",
-"ozet": "Purpose This paper aims to examine the influence of Corey Keyes’ work on my lived experience of complex trauma, mental illness, addiction and long-term recovery. It explores how Keyes’ dual-continuum model of mental health challenged deficit-based understandings of psychological distress and provided a framework…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"GB"
-],
-"yer": "Mental Health and Social Inclusion",
 "sim": null,
 "alan": "beyin"
 },
