@@ -112,6 +112,10 @@
   .chatfull { position:fixed; inset:0; z-index:40; background:var(--bg); display:flex; flex-direction:column; height:100dvh; }
   .chead { display:flex; align-items:center; gap:10px; padding:8px max(12px, calc((100% - 860px) / 2)); border-bottom:1px solid var(--border); background:var(--panel); }
   .chead .ghost { font-size:20px; padding:4px 10px; }
+  .csil { flex:none; display:grid; place-items:center; width:40px; height:40px; padding:0 !important; background:none; border:0; color:var(--muted); border-radius:10px; }
+  .csil:hover, .csil:focus-visible { color:var(--red, #ef6f6c); }
+  .csil[hidden] { display:none; }
+  .csil svg { width:18px; height:18px; }
   .chatfull .chat { flex:1; min-height:0; max-height:none; overflow-y:auto; padding:14px max(12px, calc((100% - 860px) / 2)); }
   .dmsafe { align-self:center; text-align:center; max-width:560px; margin:4px 0 10px; }
   .chatfull .chatbar { padding:8px max(10px, calc((100% - 860px) / 2)); border-top:1px solid var(--border); background:var(--panel); align-items:flex-end; }
@@ -464,7 +468,7 @@ const I18N = {
     stk_dna: "It's in my genes", stk_teleskop: "Observing", stk_mikroskop: "Let's zoom in", stk_miknatis: "Attraction", stk_simsek: "Shocked!",
     stk_dunya: "Hello World", stk_alkis: "Bravo!", stk_kalp: "With love", stk_dusunce: "Hmm, theory…", stk_kahkaha: "Quantum laugh",
     stk_vay: "Mind blown", stk_tamam: "Got it", stk_uyku: "Entropy rising", stk_yildiz: "You're a star",
-    dm: "Messages", dm_t: "✉️ Messages", dm_none: "No messages yet. Open someone's profile and tap “Message” to start a chat.", dm_btn: "✉️ Message",
+    dm: "Messages", dm_t: "✉️ Messages", dm_none: "No messages yet. Open someone's profile and tap “Message” to start a chat.", dm_btn: "✉️ Message", dm_clear: "Delete chat", dm_clear_ask: "Delete your chat with {n}? The messages disappear for you and cannot be brought back. The other person still sees them.", dm_cleared: "Chat deleted",
     dm_ph: "Write a message…", dm_send: "Send", dm_you: "You: ", dm_cant: "You can't message this person.", dm_new: "New message",
     dm_policy: "Who can send you the first message?", dm_p_everyone: "Everyone", dm_p_following: "Only people I follow (recommended)", dm_p_nobody: "No one",
     dm_safety: "🔒 Only you and this person can read this chat. Never share passwords, your address or phone number. If something feels wrong, report it or block the person.",
@@ -574,7 +578,7 @@ const I18N = {
     stk_dna: "Genlerimde var", stk_teleskop: "Gözlemdeyim", stk_mikroskop: "Yakından bakalım", stk_miknatis: "Çekim var", stk_simsek: "Şok!",
     stk_dunya: "Merhaba Dünya", stk_alkis: "Bravo!", stk_kalp: "Sevgiyle", stk_dusunce: "Hmm, teori…", stk_kahkaha: "Kuantum kahkaha",
     stk_vay: "Beyin yandı", stk_tamam: "Tamamdır", stk_uyku: "Entropi arttı", stk_yildiz: "Yıldızsın",
-    dm: "Mesajlar", dm_t: "✉️ Mesajlar", dm_none: "Henüz mesaj yok. Birinin profilini açıp “Mesaj”a basarak sohbet başlatabilirsin.", dm_btn: "✉️ Mesaj",
+    dm: "Mesajlar", dm_t: "✉️ Mesajlar", dm_none: "Henüz mesaj yok. Birinin profilini açıp “Mesaj”a basarak sohbet başlatabilirsin.", dm_btn: "✉️ Mesaj", dm_clear: "Sohbeti sil", dm_clear_ask: "{n} ile sohbetin silinsin mi? Mesajlar senden silinir ve geri getirilemez. Karşı taraf görmeye devam eder.", dm_cleared: "Sohbet silindi",
     dm_ph: "Bir mesaj yaz…", dm_send: "Gönder", dm_you: "Sen: ", dm_cant: "Bu kişiye mesaj gönderemezsin.", dm_new: "Yeni mesaj",
     dm_policy: "Sana ilk mesajı kimler atabilir?", dm_p_everyone: "Herkes", dm_p_following: "Yalnızca takip ettiklerim (önerilen)", dm_p_nobody: "Hiç kimse",
     dm_safety: "🔒 Bu sohbeti yalnızca sen ve bu kişi okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters gelirse şikâyet et ya da kişiyi engelle.",
@@ -713,6 +717,19 @@ function muteBtn(g, kisa) { // kısa: sohbet üst çubuğunda yalnızca durum si
   const draw = () => { const ad = t(g.muted ? "g_unmute" : "g_mute"); b.textContent = kisa ? (g.muted ? "🔕" : "🔔") : ad; if (kisa) { b.title = ad.replace(/^\S+ /, ""); b.setAttribute("aria-label", b.title); } b.setAttribute("aria-pressed", String(!!g.muted)); };
   b.onclick = async () => { b.disabled = true; await setMute(g, !g.muted); b.disabled = false; draw(); };
   draw(); return b;
+}
+// Sohbeti yalnızca kendin için sil (kurallar: sosyal/sohbet-sil.sql)
+function chatDelBtn(o, getId, done) {
+  const b = el("button", "csil"); b.type = "button"; b.title = t("dm_clear"); b.setAttribute("aria-label", t("dm_clear"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+  b.onclick = async (e) => {
+    e.preventDefault(); e.stopPropagation(); const id = getId(); if (!id) return;
+    if (!await ask(t("dm_clear_ask").replace("{n}", () => o.display_name))) return;
+    b.disabled = true; const { error } = await sb.rpc("clear_conversation", { conv: id }); b.disabled = false;
+    if (error) return toast(t("error"));
+    toast(t("dm_cleared")); refreshUnread(); done();
+  };
+  return b;
 }
 async function refreshUnread() {
   if (!session) { unread = 0; return paintBell(); }
@@ -1715,6 +1732,7 @@ async function renderInbox() {
     const top = el("div", "row"); const zm = el("span", "muted small", ago(c.last_at)); zm.style.cssText = "white-space:nowrap;margin-left:8px"; top.append(nm, zm); top.style.justifyContent = "space-between";
     w.append(top, el("div", "last", (c.last_sender === me.id ? t("dm_you") : "") + c.last_body));
     a.append(gr ? el("div", "gem", gr.emoji) : avNode(o), w); if (n) a.append(el("span", "dot"));
+    if (!gr) a.append(chatDelBtn(o, () => c.id, () => { a.remove(); if (!box.children.length) renderInbox(); }));
     box.append(a);
   }
   M.append(box);
@@ -1760,6 +1778,7 @@ async function renderChat(username, grp = null) {
     const sub = el("div", "handle chsub", "@" + o.username);
     who.append(nm, sub);
     head.append(bk, avNode(o), who);
+    var delBtn = chatDelBtn(o, () => cid, () => go({ mesajlar: 1 })); delBtn.hidden = true; head.append(delBtn);
     var presenceEl = sub;
   }
   wrap.append(head);
@@ -1795,7 +1814,7 @@ async function renderChat(username, grp = null) {
   } else {
     const lo = me.id < o.id ? me.id : o.id, hi = me.id < o.id ? o.id : me.id;
     const { data: conv } = await sb.from("conversations").select("id").eq("a", lo).eq("b", hi).maybeSingle();
-    cid = conv ? conv.id : null;
+    cid = conv ? conv.id : null; delBtn.hidden = !cid;
     ({ data: allowed } = await sb.rpc("can_message", { target: o.id }));
     if (!allowed) { bar.hidden = true; errp.textContent = t("dm_cant"); errp.hidden = false; }
   }
@@ -2057,7 +2076,7 @@ async function renderChat(username, grp = null) {
     if (cid) return cid;
     if (grp) throw Object.assign(new Error(t("g_chat_join")), { local: true });
     const { data, error } = await sb.rpc("start_conversation", { target: o.id }); if (error) throw error;
-    cid = data; return cid;
+    cid = data; delBtn.hidden = false; return cid;
   }
   async function sendMsg(kind, data, body) {
     errp.hidden = true; send.disabled = true;
