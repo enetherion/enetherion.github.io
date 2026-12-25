@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"Packet width":"Largura do pacote"});

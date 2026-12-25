@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"Coil":"ملف","capacitor":"مكثف","coil":"ملف","total":"الكلية"});

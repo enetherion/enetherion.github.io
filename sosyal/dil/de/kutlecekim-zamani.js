@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"White dwarf":"Weißer Zwerg","Neutron star":"Neutronenstern"});

@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"Turned into heat":"Virou calor"});

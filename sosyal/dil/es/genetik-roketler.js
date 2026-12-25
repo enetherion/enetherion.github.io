@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"Mutation":"Mutación","No mutation":"Sin mutación","Generation":"Generación","generation":"generación"});

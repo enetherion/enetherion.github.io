@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"Olive oil":"Azeite","Reynolds number":"Número de Reynolds"});

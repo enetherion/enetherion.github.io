@@ -160,7 +160,7 @@
 <link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Videos","alternateName":"Videolar","description":"Experiments, documentaries and explainers: science picks and community videos.","url":"https://enetherion.com/videolar/","inLanguage":["tr","en","es","pt","de","fr","ar"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
 <script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=1"></script>
+<script src="/sosyal/dil.js?v=2"></script>
 <!--/META-->
 </head>
 <body>
@@ -183,6 +183,7 @@
 
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/baglanti.js"></script>
+<script src="/sosyal/yorum.js"></script>
 <script src="/sosyal/menu.js"></script>
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
@@ -546,32 +547,34 @@ async function renderWatch(id) {
   left.append(kunye(v, lang, go, (s) => { vid.currentTime = s; vid.play().catch(() => {}); pl.scrollIntoView({ block: "center", behavior: "smooth" }); }));
   // Yorumlar
   const ch2 = el("h2", null, `${v.comment_count} ${t("comments")}`); left.append(ch2);
+  const acikYanit = new Set(); let cevap = null;
   if (!v.comments_on) left.append(el("p", "muted small", metin(lang, "com_off")));
   else if (me) {
     const f = el("form", "row"); const ta = el("textarea"); ta.placeholder = t("cph"); ta.maxLength = 1000; ta.style.minHeight = "44px"; ta.rows = 1;
-    const sb2 = el("button", "primary", t("send")); f.append(ta, sb2); left.append(f);
+    const sb2 = el("button", "primary", t("send")); f.append(ta, sb2); left.append(f); cevap = YORUM.cevap(f, ta, lang);
     f.onsubmit = async (e) => {
       e.preventDefault(); const body = ta.value.trim(); if (!body) return; sb2.disabled = true;
-      const { error } = await sb.from("video_comments").insert({ video_id: v.id, user_id: me.id, body }); sb2.disabled = false;
+      const hdf = cevap.hedef, satir = { video_id: v.id, user_id: me.id, body }; if (hdf) satir.reply_to = hdf.id;
+      const { error } = await sb.from("video_comments").insert(satir); sb2.disabled = false;
       if (error) return toast(error.code === "P0001" ? error.message.split(" / ")[lang === "tr" ? 0 : 1] || error.message : t("error"));
-      ta.value = ""; loadComments();
+      if (hdf) acikYanit.add(hdf.parent_id || hdf.id); ta.value = ""; cevap.sil(); loadComments();
     };
   } else left.append(el("p", "muted small", t("login_to")));
   const cl = el("div"); left.append(cl);
   async function loadComments() {
-    const { data } = await sb.from("video_comments").select("id,user_id,body,created_at,profiles!video_comments_user_id_fkey(username,display_name,avatar,photo)")
+    const { data } = await sb.from("video_comments").select("id,user_id,parent_id,reply_to,body,created_at,profiles!video_comments_user_id_fkey(username,display_name,avatar,photo)")
       .eq("video_id", v.id).order("created_at", { ascending: false }).limit(200);
     cl.replaceChildren(); ch2.textContent = `${(data || []).length} ${t("comments")}`;
-    for (const c of data || []) {
+    YORUM.liste(cl, data || [], (c, silSoru) => {
       const r = el("div", "cmt"); const p = c.profiles || {}; r.append(avNode(p));
       const w = el("div", "grow"); const top = el("div", "small"); const nm = el("b", null, p.display_name || "?"); if (admins.has(c.user_id)) nm.append(el("span", "badge", lang === "tr" ? "Kurucu" : "Founder"));
       top.append(nm, el("span", "muted", " · " + ago(c.created_at)));
       const cb = el("div", "b"), ck = BAG.yaz(cb, c.body); w.append(top, cb); if (ck) w.append(ck);
       if (me && (me.id === c.user_id || me.id === v.user_id || isAdmin)) {
-        const x = menuDugme(() => [{ ad: t("del"), ic: "trash", kirmizi: true, is: async () => { if (!await dlg(t("com_del_q"))) return; await sb.from("video_comments").delete().eq("id", c.id); loadComments(); } }]);
+        const x = menuDugme(() => [{ ad: t("del"), ic: "trash", kirmizi: true, is: async () => { if (!await dlg(silSoru || t("com_del_q"))) return; await sb.from("video_comments").delete().eq("id", c.id); loadComments(); } }]);
         r.append(w, x);
-      } else r.append(w); cl.append(r);
-    }
+      } else r.append(w); return { kok: r, yazi: cb, ic: w };
+    }, { lang, acik: acikYanit, yanitla: (c) => cevap ? cevap.sec(c) : v.comments_on ? toast(t("login_to")) : toast(metin(lang, "com_off")) });
   }
   loadComments();
   wrap.append(left, side); M.append(wrap);

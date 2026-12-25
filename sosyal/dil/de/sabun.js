@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"Soap":"Seife","Soapy water":"Seifenwasser"});

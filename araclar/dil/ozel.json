@@ -1,0 +1,81 @@
+{
+ "serbest-dusus": {
+  "Drop": [
+   "Soltar",
+   "Soltar",
+   "Fallen lassen",
+   "Lâcher",
+   "أسقط"
+  ]
+ },
+ "goz": {
+  "normal": [
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "طبيعية"
+  ],
+  "behind": [
+   "detrás",
+   "atrás",
+   "dahinter",
+   "derrière",
+   "خلفها"
+  ]
+ },
+ "kuantum-halkasi": {
+  "Square": [
+   "Cuadrado",
+   "Quadrado",
+   "Quadrat",
+   "Carré",
+   "مربع"
+  ]
+ },
+ "salgin": {
+  "Peak": [
+   "Pico",
+   "Pico",
+   "Höhepunkt",
+   "Pic",
+   "الذروة"
+  ]
+ },
+ "kimyasal-denge": {
+  "On ice": [
+   "En hielo",
+   "No gelo",
+   "Im Eisbad",
+   "Dans la glace",
+   "في الثلج"
+  ]
+ },
+ "telefonla-g": {
+  "String length": [
+   "Longitud del hilo",
+   "Comprimento do fio",
+   "Fadenlänge",
+   "Longueur du fil",
+   "طول الخيط"
+  ]
+ },
+ "isitma-egrisi": {
+  "Heat": [
+   "Calentar",
+   "Aquecer",
+   "Erwärmen",
+   "Chauffer",
+   "سخّن"
+  ]
+ },
+ "mevsimler": {
+  "min": [
+   "min",
+   "min",
+   "Min.",
+   "min",
+   "min"
+  ]
+ }
+}

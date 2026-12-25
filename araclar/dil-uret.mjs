@@ -3,10 +3,12 @@
 // Kullanım: node araclar/dil-uret.mjs
 import fs from 'node:fs';
 const K = JSON.parse(fs.readFileSync('araclar/dil/metinler.json', 'utf8')); let eksik = 0;
+// Aynı İngilizce sözcük başka deneyde başka anlama geliyorsa: {deney: {İngilizce: [es, pt, de, fr, ar]}}
+const OZEL = JSON.parse(fs.readFileSync('araclar/dil/ozel.json', 'utf8')), DILLER = ['es', 'pt', 'de', 'fr', 'ar'];
 for (const d of ['es', 'pt', 'de', 'fr', 'ar']) {
   const f = `araclar/dil/${d}.json`; if (!fs.existsSync(f)) continue;
   const S = JSON.parse(fs.readFileSync(f, 'utf8')), yer = `sosyal/dil/${d}`; fs.rmSync(yer, { recursive: true, force: true }); fs.mkdirSync(yer, { recursive: true });
-  const yaz = (ad, l) => { const o = {}; for (const s of l) { if (S[s]) o[s] = S[s]; else eksik++; } fs.writeFileSync(`${yer}/${ad}.js`, 'window.DIL_EKLE(' + JSON.stringify(o) + ');\n'); };
+  const yaz = (ad, l) => { const o = {}; for (const s of l) { if (S[s]) o[s] = S[s]; else eksik++; } for (const [s, c] of Object.entries(OZEL[ad] || {})) o[s] = c[DILLER.indexOf(d)]; fs.writeFileSync(`${yer}/${ad}.js`, 'window.DIL_EKLE(' + JSON.stringify(o) + ');\n'); };
   yaz('ortak', K.ortak); for (const [id, l] of Object.entries(K.deney)) yaz(id, l);
 }
 // Beş dilde de eksiksiz olan deneyler dil.js'e yazılır; ötekiler İngilizce kalır

@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"Helium":"Helium","Off resonance":"Neben der Resonanz"});

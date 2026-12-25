@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"Suns":"Sonnen","not yet":"noch nicht"});

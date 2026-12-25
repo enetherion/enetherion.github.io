@@ -21,8 +21,8 @@ const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 const TEXT: Record<string, Record<string, string>> = {
-  tr: { title: "Enetherion", like: "gönderini beğendi", comment: "gönderine yorum yaptı", follow: "seni takip etmeye başladı", message: "sana mesaj gönderdi", friend_req: "sana arkadaşlık isteği gönderdi", friend_ok: "arkadaşlık isteğini kabul etti", group: "gruba mesaj yazdı" },
-  en: { title: "Enetherion", like: "liked your post", comment: "commented on your post", follow: "started following you", message: "sent you a message", friend_req: "sent you a friend request", friend_ok: "accepted your friend request", group: "sent a message to the group" },
+  tr: { title: "Enetherion", like: "gönderini beğendi", comment: "gönderine yorum yaptı", reply: "yorumuna yanıt verdi", follow: "seni takip etmeye başladı", message: "sana mesaj gönderdi", friend_req: "sana arkadaşlık isteği gönderdi", friend_ok: "arkadaşlık isteğini kabul etti", group: "gruba mesaj yazdı" },
+  en: { title: "Enetherion", like: "liked your post", comment: "commented on your post", reply: "replied to your comment", follow: "started following you", message: "sent you a message", friend_req: "sent you a friend request", friend_ok: "accepted your friend request", group: "sent a message to the group" },
 };
 
 let appServer: webpush.ApplicationServer | null = null;
@@ -149,22 +149,25 @@ Deno.serve(async (req) => {
     if (!Number.isInteger(id) || id <= 0) return json({ error: "id" }, 400);
     // Bir bildirim yalnızca bir kez gönderilir
     const { data: rows } = await db.from("notifications").update({ pushed: true })
-      .eq("id", id).eq("pushed", false).select("id,user_id,actor_id,kind,post_id,comment_id,group_id");
+      .eq("id", id).eq("pushed", false).select("id,user_id,actor_id,kind,post_id,comment_id,video_id,video_comment_id,group_id");
     const n = rows?.[0];
     if (!n) return json({ sent: 0, skipped: true });
 
-    const [{ data: actor }, { data: subs }, { data: apps }, { data: grp }] = await Promise.all([
+    const [{ data: actor }, { data: subs }, { data: apps }, { data: ses }, { data: grp }] = await Promise.all([
       db.from("profiles").select("username,display_name").eq("id", n.actor_id).single(),
       db.from("push_subscriptions").select("id,endpoint,p256dh,auth,lang").eq("user_id", n.user_id),
-      db.from("app_push_tokens").select("token,lang").eq("user_id", n.user_id),
+      db.from("app_push_tokens").select("token,lang,sessiz").eq("user_id", n.user_id),
+      db.rpc("push_sesli", { p_id: n.id }),
       n.group_id ? db.from("groups").select("id,slug,name,emoji").eq("id", n.group_id).maybeSingle() : { data: null },
     ]);
     // Grup mesajı: başlıkta grubun adı, metinde yazan kişi. Mesajın içeriği yine gösterilmez.
     const ne = grp ? "group" : n.kind;
     const tag = grp ? "g" + grp.id : n.kind === "message" ? "m" + n.actor_id : "n" + n.id;
+    // Aynı konu bir kez öter, sonrakiler sessiz gelir (kural: bildirim-ses.sql). Kural okunamazsa ses çıkar.
+    const sessiz = ses === false;
     let snippet = "";
-    if (n.kind === "comment" && n.comment_id) {
-      const { data: c } = await db.from("comments").select("body").eq("id", n.comment_id).single();
+    if (n.comment_id || n.video_comment_id) {
+      const { data: c } = await db.from(n.comment_id ? "comments" : "video_comments").select("body").eq("id", n.comment_id || n.video_comment_id).maybeSingle();
       snippet = (c?.body || "").slice(0, 120);
     }
 
@@ -173,13 +176,14 @@ Deno.serve(async (req) => {
       try {
         const a = await fcmAuth();
         const name = actor?.username || "";
-        const yol = grp ? `/sohbet/${grp.slug}?g=${grp.id}&gad=${encodeURIComponent(grp.name)}&gem=${encodeURIComponent(grp.emoji)}` : n.kind === "message" ? "/sohbet/" + name : n.post_id ? "/gonderi/" + n.post_id : "/bildirimler";
+        const yol = grp ? `/sohbet/${grp.slug}?g=${grp.id}&gad=${encodeURIComponent(grp.name)}&gem=${encodeURIComponent(grp.emoji)}` : n.kind === "message" ? "/sohbet/" + name : n.video_id ? "/bildirimler?v=" + n.video_id : n.post_id ? "/gonderi/" + n.post_id : "/bildirimler";
         for (const p of a ? apps : []) {
+          if (sessiz && !p.sessiz && n.kind === "message") continue;
           const text = TEXT[p.lang === "en" ? "en" : "tr"][ne] || "";
           const r = await fcmSend(a!, p.token, {
             title: grp?.name || actor?.display_name || "Enetherion",
             message: grp ? `${actor?.display_name || "?"} ${text}` : text.charAt(0).toLocaleUpperCase(p.lang === "en" ? "en" : "tr") + text.slice(1) + (snippet ? ": “" + snippet + "”" : ""),
-            body: JSON.stringify({ yol }), channelId: "mesaj", color: "#9db6ff",
+            body: JSON.stringify({ yol }), channelId: sessiz && p.sessiz ? "sessiz" : "mesaj", color: "#9db6ff",
             tag,
           });
           if (r === "ok") sent++;
@@ -200,8 +204,8 @@ Deno.serve(async (req) => {
       const who = actor ? `${actor.display_name} (@${actor.username})` : "?";
       const u = encodeURIComponent(actor?.username || "");
       // Mesaj içeriği kilit ekranında gösterilmez; yalnızca kimden geldiği yazar
-      const url = `${SITE}/topluluk/?${grp ? "gsohbet=" + grp.slug : n.kind === "message" ? "mesaj=" + u : n.post_id ? "p=" + n.post_id : n.kind === "friend_req" ? "arkadaslar=istek" : "u=" + u}&lang=${lang}`;
-      const payload = JSON.stringify({ title: grp?.name || L.title, body: `${who} ${L[ne]}${snippet ? ": “" + snippet + "”" : ""}`, url, tag });
+      const url = n.video_id ? `${SITE}/videolar/?v=${n.video_id}&lang=${lang}` : `${SITE}/topluluk/?${grp ? "gsohbet=" + grp.slug : n.kind === "message" ? "mesaj=" + u : n.post_id ? "p=" + n.post_id : n.kind === "friend_req" ? "arkadaslar=istek" : "u=" + u}&lang=${lang}`;
+      const payload = JSON.stringify({ title: grp?.name || L.title, body: `${who} ${L[ne]}${snippet ? ": “" + snippet + "”" : ""}`, url, tag, sessiz });
       try {
         const sub = srv!.subscribe({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } });
         // deno-lint-ignore no-explicit-any

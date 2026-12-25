@@ -323,7 +323,7 @@
 <link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Community","alternateName":"Topluluk","description":"Share the experiments you build, follow curious people and talk science in groups.","url":"https://enetherion.com/topluluk/","inLanguage":["tr","en","es","pt","de","fr","ar"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
 <script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=1"></script>
+<script src="/sosyal/dil.js?v=2"></script>
 <!--/META-->
 </head>
 <body>
@@ -409,6 +409,7 @@
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/gunun.js"></script>
 <script src="/sosyal/baglanti.js"></script>
+<script src="/sosyal/yorum.js"></script>
 <script src="/sosyal/menu.js"></script>
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
@@ -525,7 +526,7 @@ const I18N = {
     dm_copy: "Copy text", dm_copied: "Copied", ed: "Edit", ed_mark: "edited", ed_p: "Edit post", ed_m: "Edit message", dm_older: "Load older messages", bad_word: "This text contains offensive language.", bl_t: "Blocked people", bl_d: "You don't see the posts and comments of people you block, and they can't message, comment on or follow you.", bl_none: "You haven't blocked anyone.", h_t: "Errors (last 30 days)", h_none: "No errors reported.", fy_t: "Photo and video backup", fy_ok: "Backed up", fy_wait: "Waiting for backup", fy_last: "Last run", fy_check: "Copies compared with originals", fy_restore: "Restore trial", fy_good: "passed", fy_bad: "failed", fy_none: "not run yet", dm_report: "Report message", dm_delete: "Delete my message", dm_reported_note: "Message hidden (reported)",
     blk: "Block", unblk: "Unblock", blk_q: "Block @{u}? You won't see each other's updates: their posts disappear for you, and they can't message, comment on or follow you.", blk_done: "Blocked.", unblk_done: "Unblocked.", pm_share: "Share profile", pm_copy: "Copy link", pm_copied: "Link copied", pm_report: "Report this person", pm_opts: "Options", fl_followers: "Followers", fl_following: "Following", fl_none1: "No followers yet.", fl_none2: "Not following anyone yet.", a_profile: "Profile", blk_info: "You blocked this person.",
     n_message: "sent you a message", n_gmessage: "New message in", g_mute: "🔕 Mute", g_unmute: "🔔 Unmute", g_muted: "Muted. You won't get notifications from this group.", g_unmuted: "Notifications are on for this group.",
-    founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
+    founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_reply: "replied to your comment", dm_typing: "typing…", dm_typing1: "{u} is typing…", dm_typing2: "Several people are typing…", n_follow: "started following you",
     n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "Ban from site", a_unban: "🛡 Unban user",
     a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
     a_del_user_q: "Permanently delete @{u}'s account and everything they posted? Type DELETE to confirm.", a_done: "Done.",
@@ -643,7 +644,7 @@ const I18N = {
     dm_copy: "Metni kopyala", dm_copied: "Kopyalandı", ed: "Düzenle", ed_mark: "düzenlendi", ed_p: "Gönderiyi düzenle", ed_m: "Mesajı düzenle", dm_older: "Daha eski mesajlar", bad_word: "Bu yazıda uygunsuz bir söz var.", bl_t: "Engellediğim kişiler", bl_d: "Engellediğin kişilerin gönderi ve yorumlarını görmezsin; onlar da sana mesaj ve yorum yazamaz, seni takip edemez.", bl_none: "Kimseyi engellemedin.", h_t: "Hatalar (son 30 gün)", h_none: "Bildirilen hata yok.", fy_t: "Fotoğraf ve video yedeği", fy_ok: "Yedeklenen", fy_wait: "Yedek bekleyen", fy_last: "Son çalışma", fy_check: "Kopyaların aslıyla karşılaştırılması", fy_restore: "Geri getirme denemesi", fy_good: "başarılı", fy_bad: "başarısız", fy_none: "henüz yapılmadı", dm_report: "Mesajı şikâyet et", dm_delete: "Mesajımı sil", dm_reported_note: "Mesaj gizlendi (şikâyet edildi)",
     blk: "Engelle", unblk: "Engeli kaldır", blk_q: "@{u} engellensin mi? Gönderilerini ve yorumlarını görmezsin; o da sana mesaj ve yorum yazamaz, seni takip edemez.", blk_done: "Engellendi.", unblk_done: "Engel kaldırıldı.", pm_share: "Profili paylaş", pm_copy: "Bağlantıyı kopyala", pm_copied: "Bağlantı kopyalandı", pm_report: "Kişiyi şikâyet et", pm_opts: "Seçenekler", fl_followers: "Takipçiler", fl_following: "Takip edilenler", fl_none1: "Henüz takipçisi yok.", fl_none2: "Henüz kimseyi takip etmiyor.", a_profile: "Profil", blk_info: "Bu kişiyi engelledin.",
     n_message: "sana mesaj gönderdi", n_gmessage: "Yeni grup mesajı:", g_mute: "🔕 Sessize al", g_unmute: "🔔 Sesi aç", g_muted: "Sessize alındı. Bu gruptan bildirim gelmeyecek.", g_unmuted: "Bu grubun bildirimleri açık.",
-    founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
+    founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_reply: "yorumuna yanıt verdi", dm_typing: "yazıyor…", dm_typing1: "{u} yazıyor…", dm_typing2: "Birkaç kişi yazıyor…", n_follow: "seni takip etmeye başladı",
     n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "Siteden engelle", a_unban: "🛡 Engeli kaldır",
     a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
     a_del_user_q: "@{u} hesabı ve paylaştığı her şey kalıcı olarak silinsin mi? Onaylamak için SİL yaz.", a_done: "Tamam.",
@@ -1486,11 +1487,12 @@ async function renderPost(id) {
   M.append(postCard(p, { detail: true }));
   const box = el("div", "card"); box.append(el("h3", null, t("comments")));
   const list = el("div"); box.append(list);
+  const acikYanit = new Set(); let cevap = null;
   async function load() {
+    const { data } = await sb.from("comments").select("id,user_id,parent_id,reply_to,body,created_at,hidden,profiles!comments_user_id_fkey(username,display_name,avatar,photo)").eq("post_id", id).order("created_at").limit(200);
     list.replaceChildren();
-    const { data } = await sb.from("comments").select("id,user_id,body,created_at,hidden,profiles!comments_user_id_fkey(username,display_name,avatar,photo)").eq("post_id", id).order("created_at").limit(200);
     if (!data || !data.length) list.append(el("div", "muted small", t("nothing")));
-    for (const c of data || []) {
+    YORUM.liste(list, data || [], (c, silSoru) => {
       const d = el("div", "comment"); const r = el("div", "row");
       const av = avNode(c.profiles, "av sm", "a"); av.href = link({ u: c.profiles?.username });
       const w = el("div", "grow"); const nm = el("a", "name", c.profiles?.display_name || "?"); nm.href = av.href;
@@ -1500,7 +1502,7 @@ async function renderPost(id) {
       r.append(av, w);
       if (session) {
         const own = c.user_id === session.user.id;
-        const sil = async () => { if (!await ask(t("com_del_q"), t("delete"))) return; await sb.from("comments").delete().eq("id", c.id); load(); };
+        const sil = async () => { if (!await ask(silSoru || t("com_del_q"), t("delete"))) return; await sb.from("comments").delete().eq("id", c.id); load(); };
         r.append(menuDugme(() => [
           ...(own ? [] : [{ ad: t("report"), ic: "flag", is: () => openReport({ comment_id: c.id }) }]),
           ...(isAdmin() && !own ? [{ ad: c.hidden ? t("a_show") : t("a_hide"), ic: "eye", is: async () => { if (await adminHide("comment", c.id, !c.hidden)) load(); } },
@@ -1508,8 +1510,8 @@ async function renderPost(id) {
           ...(own || isAdmin() ? [{ ad: t("delete"), ic: "trash", kirmizi: true, is: sil }] : []),
         ], t("pm_opts")));
       }
-      const cb = el("p", "body"), ck = BAG.yaz(cb, c.body); d.append(r, cb); if (ck) d.append(ck); list.append(d);
-    }
+      const cb = el("p", "body"), ck = BAG.yaz(cb, c.body); d.append(r, cb); if (ck) d.append(ck); return { kok: d, yazi: cb, ic: d };
+    }, { lang, acik: acikYanit, yanitla: (c) => cevap ? cevap.sec(c) : needLogin() });
   }
   await load();
   if (session && me) {
@@ -1519,13 +1521,15 @@ async function renderPost(id) {
     s.onclick = async () => {
       const body = inp.value.trim(); if (!body) return;
       s.disabled = true;
-      const { error } = await sb.from("comments").insert({ post_id: id, user_id: session.user.id, body });
+      const hdf = cevap.hedef, satir = { post_id: id, user_id: session.user.id, body }; if (hdf) satir.reply_to = hdf.id;
+      const { error } = await sb.from("comments").insert(satir);
       s.disabled = false;
       if (error) return toast(hataYaz(error));
-      inp.value = ""; load();
+      if (hdf) acikYanit.add(hdf.parent_id || hdf.id);
+      inp.value = ""; cevap.sil(); load();
     };
     inp.onkeydown = (e) => { if (e.key === "Enter") s.click(); };
-    f.append(inp, s); box.append(f);
+    f.append(inp, s); box.append(f); cevap = YORUM.cevap(f, inp, lang);
   } else {
     const b = el("button", "primary", t("login")); b.style.marginTop = "10px"; b.onclick = needLogin; box.append(b);
   }
@@ -1788,7 +1792,7 @@ async function renderNotifs() {
   const clr = el("button", "ghost small", t("n_clear")); head.append(clr); M.append(head);
   M.append(await pushCard());
   const { data, error } = await sb.from("notifications")
-    .select("id,kind,post_id,read,created_at,actor:profiles!notifications_actor_id_fkey(username,display_name,avatar,photo),post:posts!notifications_post_id_fkey(body),comment:comments!notifications_comment_id_fkey(body)")
+    .select("id,kind,post_id,video_id,read,created_at,vyorum:video_comments!notifications_video_comment_id_fkey(body),actor:profiles!notifications_actor_id_fkey(username,display_name,avatar,photo),post:posts!notifications_post_id_fkey(body),comment:comments!notifications_comment_id_fkey(body)")
     .neq("kind", "message").order("created_at", { ascending: false }).limit(100);
   if (error) { M.append(el("div", "empty", t("error"))); return; }
   clr.hidden = !data.length;
@@ -1801,11 +1805,11 @@ async function renderNotifs() {
     const w = el("div", "grow"); const what = el("div", "what");
     const nm = el("b", null, a.display_name); what.append(nm, document.createTextNode(" @" + a.username + " " + t("n_" + n.kind)));
     w.append(what);
-    const snip = n.kind === "comment" ? n.comment?.body : n.post?.body;
+    const snip = n.kind === "comment" || n.kind === "reply" ? (n.comment || n.vyorum)?.body : n.post?.body;
     if (snip) w.append(el("div", "snip", "“" + snip + "”"));
     w.append(el("div", "muted small", ago(n.created_at)));
     r.append(w);
-    r.onclick = () => n.post_id ? go({ p: n.post_id }) : n.kind === "friend_req" ? go({ arkadaslar: "istek" }) : go({ u: a.username });
+    r.onclick = () => n.video_id ? location.assign(`/videolar/?v=${n.video_id}&lang=${lang}`) : n.post_id ? go({ p: n.post_id }) : n.kind === "friend_req" ? go({ arkadaslar: "istek" }) : go({ u: a.username });
     M.append(r);
   }
   // Sayfa açılınca hepsi okundu sayılır (vurgu bu ziyarette kalır)
@@ -1988,7 +1992,7 @@ async function renderChat(username, grp = null) {
   const who = el("a", "grow"); who.style.cssText = "text-decoration:none;color:inherit;min-width:0";
   if (grp) {
     who.href = link({ g: grp.slug }); who.onclick = (e) => { e.preventDefault(); go({ g: grp.slug }); };
-    who.append(el("div", "name", grp.name), el("div", "handle", `${grp.member_count} ${t("g_members")}`));
+    var uyeEl = el("div", "handle", `${grp.member_count} ${t("g_members")}`); who.append(el("div", "name", grp.name), uyeEl);
     head.append(bk, el("div", "gem", grp.emoji), who); if (grp.role) head.append(muteBtn(grp, true));
   } else {
     who.href = link({ u: o.username }); who.onclick = (e) => { e.preventDefault(); go({ u: o.username }); };
@@ -2269,6 +2273,7 @@ async function renderChat(username, grp = null) {
   document.addEventListener("visibilitychange", onVis);
   chatHook = (m) => {
     if (!cid || m.conv_id !== cid) return false;
+    yzBitti(m.sender);
     if (list.querySelector(`[data-id="${m.id}"]`)) return true;
     const stick = atBottom(); bubble(m); drawSeen(); if (stick || m.sender === me.id) toBottom(true);
     if (m.sender !== me.id && !grp) markRead(); // grupta okundu işareti bildirim gelince konur
@@ -2296,10 +2301,39 @@ async function renderChat(username, grp = null) {
     drawSeen();
   });
   rch.subscribe();
+  // "yazıyor…": kaydedilmez, yalnızca bu sohbeti açık tutanlara anlık gider. Çevrim içi durumunu gizleyen göndermez, görmez.
+  const yazanlar = new Map(); let ych = null, yzHazir = false, yzSon = 0, yzKapali = false, durumYaz = null;
+  const yzCiz = async () => {
+    const k = [...yazanlar.keys()], kutu = grp ? uyeEl : presenceEl; kutu.classList.toggle("yaziyor", !!k.length);
+    if (!k.length) { if (grp) kutu.textContent = `${grp.member_count} ${t("g_members")}`; else if (durumYaz) durumYaz(); return; }
+    if (!grp) { kutu.textContent = t("dm_typing"); return; }
+    const p = k.length === 1 ? await person(k[0]) : null; if (!yazanlar.size) return;
+    kutu.textContent = p ? t("dm_typing1").replace("{u}", () => p.display_name) : t("dm_typing2");
+  };
+  const yzBitti = (u) => { if (!yazanlar.has(u)) return; clearTimeout(yazanlar.get(u)); yazanlar.delete(u); yzCiz(); };
+  async function yzAc() {
+    if (ych || yzKapali || !cid || !allowed || me.show_online === false) return;
+    const k = ych = sb.channel("yaz:" + cid, { config: { private: true, broadcast: { self: false } } });
+    k.on("broadcast", { event: "y" }, ({ payload: p }) => {
+      const u = p && p.u; if (!u || u === me.id || (!grp && u !== o.id)) return;
+      if (p.d) return yzBitti(u);
+      if (!yazanlar.has(u) && yazanlar.size > 20) return;
+      clearTimeout(yazanlar.get(u)); yazanlar.set(u, setTimeout(() => yzBitti(u), 6000)); yzCiz();
+    });
+    try { await sb.realtime.setAuth(); } catch {}
+    if (!yzKapali) k.subscribe((s) => { yzHazir = s === "SUBSCRIBED"; });
+  }
+  const yzGonder = (dur) => {
+    if (!yzHazir || (dur ? !yzSon : Date.now() - yzSon < 2500)) return;
+    yzSon = dur ? 0 : Date.now(); ych.send({ type: "broadcast", event: "y", payload: dur ? { u: me.id, d: 1 } : { u: me.id } });
+  };
+  ta.addEventListener("input", () => { yzAc(); yzGonder(!ta.value.trim()); });
+  ta.addEventListener("blur", () => yzGonder(true));
+  yzAc();
   let presTimer = null;
   if (!grp) {
     const showPres = async () => {
-      const { data: ls, error } = await sb.rpc("chat_presence", { target: o.id });
+      const { data: ls, error } = await sb.rpc("chat_presence", { target: o.id }); if (yazanlar.size) return;
       if (error || !ls) { presenceEl.textContent = "@" + o.username; presenceEl.classList.remove("on"); return; }
       const ago = Date.now() - new Date(ls).getTime();
       if (ago < 2.5 * 60000) { presenceEl.textContent = t("dm_online"); presenceEl.classList.add("on"); return; }
@@ -2308,7 +2342,7 @@ async function renderChat(username, grp = null) {
       const day = d.toDateString() === today.toDateString() ? t("dm_today") : d.toDateString() === y.toDateString() ? t("dm_yest") : fmtD(ls);
       presenceEl.textContent = `${t("dm_seen_at")}: ${day} ${fmtT(ls)}`;
     };
-    showPres(); presTimer = setInterval(showPres, 30000);
+    durumYaz = showPres; showPres(); presTimer = setInterval(showPres, 30000);
   }
   // Bildirimler kapalıysa sohbette küçük bir öneri
   if (allowed && "Notification" in window && "PushManager" in window && Notification.permission === "default" && !localStorage.getItem("dm_push_gizle")) {
@@ -2318,7 +2352,7 @@ async function renderChat(username, grp = null) {
     on.onclick = async () => { try { await enablePush(); toast(t("dm_push_ok")); } catch { toast(t("error")); } pb.remove(); };
     pb.append(tx, on, x); list.prepend(pb);
   }
-  chatCleanup = () => { openGroup = 0; document.removeEventListener("visibilitychange", onVis); sb.removeChannel(vch); sb.removeChannel(rch); clearInterval(presTimer); if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); } };
+  chatCleanup = () => { openGroup = 0; document.removeEventListener("visibilitychange", onVis); sb.removeChannel(vch); sb.removeChannel(rch); yzGonder(true); yzKapali = true; for (const z of yazanlar.values()) clearTimeout(z); yazanlar.clear(); if (ych) sb.removeChannel(ych); clearInterval(presTimer); if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); } };
 
   async function ensureConv() {
     if (cid) return cid;

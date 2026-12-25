@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"electron gun":"canon à électrons","screen":"écran"});

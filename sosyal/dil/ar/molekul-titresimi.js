@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"Nitrogen":"نيتروجين","CO₂":"CO₂"});

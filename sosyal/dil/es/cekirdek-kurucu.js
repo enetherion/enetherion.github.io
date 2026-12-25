@@ -1,1 +1,1 @@
-window.DIL_EKLE({});
+window.DIL_EKLE({"stable":"estable","Protons":"Protones","Neutrons":"Neutrones"});

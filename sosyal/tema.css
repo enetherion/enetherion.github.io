@@ -221,7 +221,7 @@ main > header .brandmark { margin-bottom: 14px; }
   .tutamac::before { content:""; position:absolute; top:6px; left:50%; width:36px; height:4px; margin-left:-18px; border-radius:2px; background:rgba(255,255,255,.22); pointer-events:none; }
   .app .tutac { flex:1; justify-content:flex-start !important; min-width:0; height:100%; display:flex; align-items:center; gap:8px; background:none !important; border:0 !important; padding:6px 12px 0 !important; color:var(--text); font-size:15px; font-weight:600; touch-action:none; cursor:grab; }
   .tutac svg { flex:none; color:var(--accent); transition:transform .2s; transform:rotate(180deg); } .pkapali .tutac svg { transform:none; }
-  .tutdug { display:flex; gap:6px; min-width:0; padding-top:6px; } .app .tutdug button { min-height:40px; max-width:132px; padding:0 13px !important; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tutdug { display:flex; gap:6px; min-width:0; padding-top:6px; } .app .tutdug button { min-height:40px; max-width:132px; padding:0 13px !important; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } html:is([lang=es],[lang=pt],[lang=de],[lang=fr]) .app .tutdug button { display:block; line-height:1.2; padding:4px 11px !important; font-size:12.5px; white-space:normal; }
   .pmobil .toast { bottom:calc(var(--panel,0px) + 74px) !important; }
 }
 @media (max-width:800px) and (prefers-reduced-motion:reduce) { .pmobil .app > .panel, .pmobil .tutamac { transition:none !important; } }
@@ -278,3 +278,13 @@ h1 > .ic:first-child, h2 > .ic:first-child, h3 > .ic:first-child { margin-right:
 .yolb { margin:14px 0 16px; padding:12px 14px; border:1px solid var(--line); border-left:2px solid var(--accent); border-radius:8px; background:var(--panel); }
 .yolb a { text-decoration:none; } .yolb .ybas { color:var(--muted); font-size:12.5px; } .yolb p { margin:5px 0 9px; color:var(--text); font-size:14.5px; line-height:1.45; }
 .yolb .yson { color:var(--accent); font-size:14px; font-weight:600; display:inline-block; padding:4px 0; } .yolb a:hover { text-decoration:underline; text-underline-offset:4px; }
+/* Yorum yanıtları */
+.yralt { margin-inline-start:20px; padding-inline-start:14px; border-inline-start:1px solid var(--line2); }
+.yralt .comment:first-child { border-top:0; }
+button.yrdug { display:inline-flex; align-items:center; min-height:32px; height:auto; padding:4px 0 !important; margin:0; background:none !important; border:0 !important; color:var(--muted) !important; font:500 13px/1.4 var(--sans); cursor:pointer; }
+button.yrdug:hover { color:var(--text) !important; }
+.yrkim { color:var(--accent); font-weight:500; direction:ltr; unicode-bidi:isolate; }
+.yrbar { display:flex; align-items:center; gap:7px; margin-top:12px; font-size:13px; color:var(--muted); } .yrbar[hidden] { display:none; }
+.yrbar .yrdug { margin-inline-start:auto; min-width:36px; justify-content:center; }
+.aksay .yrbar { margin:0; padding:6px 14px 0; }
+.chsub.yaziyor, .handle.yaziyor { color:var(--accent) !important; }

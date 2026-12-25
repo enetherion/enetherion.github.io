@@ -13,7 +13,7 @@
   else if (!url && !kayitli && YENI.includes(tarayici)) { let k = null; try { k = localStorage.getItem("lang"); } catch {} if (k !== "tr" && k !== "en") D = tarayici; }
   window.DIL = D;
   // Metinleri beş dile tam çevrilmiş deneyler (araclar/dil-uret.mjs yazar). Ötekiler yarım çevrilmesin diye İngilizce açılır.
-  const HAZIR = [], bu = location.pathname.split("/").filter(Boolean)[0] || "";
+  const HAZIR = ["cift-sarkac","yorunge","dalgalar","elektrik","gaz","optik","kuantum","gorelilik","ruzgar","devre","manyetizma","roket","karadelik","ses","egik-atis","egik-duzlem","carpisma","newton-besigi","yay","serbest-dusus","ipte-dalga","fourier","maddenin-halleri","kaldirma-kuvveti","induksiyon","fotoelektrik","orbitaller","yari-omur","renk-karistirma","gokkusagi","ay-evreleri","mevsimler","molekul-sekilleri","dogal-secilim","salgin","turev-integral","fraktal","galton","siralama","sinir-agi","kaykay-parki","cam-kirma","isi-iletimi","isitma-egrisi","venturi","elektrik-motoru","statik-balon","alternatif-akim","goz","tek-tek-yarik","zincirleme-tepkime","isik-hizinda","bukulen-uzay","tutulma","gunes-sistemi","yildiz-yasami","atom-kurucu","ph-olcegi","denklestirme","kalitim","kalp","hucre","su-dongusu","sera-etkisi","levhalar","kopru","ruzgar-turbini","ivmeolcer","ses-tayfi"], bu = location.pathname.split("/").filter(Boolean)[0] || "";
   const eksikDeney = D && document.currentScript && document.currentScript.hasAttribute("data-deney") && !HAZIR.includes(bu);
 
   const yasal = location.pathname.startsWith("/sosyal/");
@@ -59,7 +59,8 @@
 .dilmenu button:hover,.dilmenu button:focus-visible{background:rgba(255,255,255,.07)}.dilmenu button[aria-checked=true]{color:#e9b45a}
 html[dir=rtl] canvas{direction:ltr}
 html[dir=rtl]{--mono:var(--sans);--serif:var(--sans)}html[dir=rtl] :not(.brandmark,.logo,.brand){letter-spacing:0!important}html[dir=rtl] :is(em,i){font-style:normal}
-html[dir=rtl] :where(h1,h2,h3,h4,p,li,.name,.handle,.body,.t,.h){unicode-bidi:plaintext;text-align:right}html[dir=rtl] .handle{direction:ltr;text-align:right}`;
+html[dir=rtl] :where(h1,h2,h3,h4,p,li,.name,.handle,.body,.t,.h){unicode-bidi:plaintext;text-align:right}html[dir=rtl] .handle{direction:ltr;text-align:right}
+html[dir=rtl] :is(output,.stat .v,.facts b,label.row b,label.row span:last-child){unicode-bidi:plaintext;text-align:right}`;
   document.head.append(stil);
   new MutationObserver(etiket).observe(html, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["lang"] });
   if (!D) return;
@@ -116,10 +117,13 @@ html[dir=rtl] :where(h1,h2,h3,h4,p,li,.name,.handle,.body,.t,.h){unicode-bidi:pl
     if (typeof s !== "string" || s.length < 2 || s.length > 4000 || cikti.has(s) || !/[A-Za-z]{2}/.test(s)) return s;
     let r = onbellek.get(s); if (r !== undefined) return r;
     r = parca(s); if (r === s && window.DIL_KAYIT) window.DIL_KAYIT(s);
+    if (D === "ar" && r !== s && /[\u0600-\u06ff]/.test(r)) r = r.replace(/(^|[^\w.,])([−+-]?\d[\d.,]*\s?[A-Za-zµΩ°%][A-Za-zµΩ°²³⁻¹·\/%]*)/g, "$1\u2066$2\u2069"); // sayı ve birim soldan sağa kalsın
     if (onbellek.size > 6000) onbellek.clear(); onbellek.set(s, r); if (r !== s) cikti.add(r); if (cikti.size > 40000) cikti.clear();
     return r;
   };
   // Canvas yazıları
+  if (D === "ar") { const y = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font"); // eş aralıklı yazı Arapça harfleri koparır
+    Object.defineProperty(CanvasRenderingContext2D.prototype, "font", { configurable: true, get() { return y.get.call(this); }, set(v) { y.set.call(this, String(v).replace(/(\d(?:px|em|rem)(?:\/[\d.]+)?)\s+.*mono.*$/i, "$1 'Inter Variable', system-ui, sans-serif")); } }); }
   for (const ad of ["fillText", "strokeText", "measureText"]) { const f = CanvasRenderingContext2D.prototype[ad]; CanvasRenderingContext2D.prototype[ad] = function (s, ...a) { return f.call(this, cevir(s), ...a); }; }
   // Sayfa metinleri. Kullanıcı içeriği (.keep, data-keep) çevrilmez.
   const OZ = ["placeholder", "title", "aria-label", "alt", "data-ad", "data-tip"], ATLA = "script,style,textarea,noscript,.keep,[data-keep],[contenteditable=true]";
@@ -143,7 +147,7 @@ html[dir=rtl] :where(h1,h2,h3,h4,p,li,.name,.handle,.body,.t,.h){unicode-bidi:pl
   }).observe(html, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...OZ, "lang"] });
   for (const ad of ["alert", "confirm", "prompt"]) { const f = window[ad]; window[ad] = (s, ...a) => f.call(window, cevir(s), ...a); }
   // Sözlük: ortak + bulunduğumuz deneyin kendi metinleri (sayfa çizilmeden önce yüklenir)
-  const v = "?v=" + (window.DIL_SURUM = "1"), y = location.pathname.split("/").filter(Boolean)[0] || "";
+  const v = "?v=" + (window.DIL_SURUM = "2"), y = location.pathname.split("/").filter(Boolean)[0] || "";
   document.write(`<script src="/sosyal/dil/${D}/ortak.js${v}"><\/script>`);
   if (document.currentScript && document.currentScript.hasAttribute("data-deney")) document.write(`<script src="/sosyal/dil/${D}/${encodeURIComponent(y)}.js${v}"><\/script>`);
 })();
