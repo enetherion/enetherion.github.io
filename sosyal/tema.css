@@ -1,8 +1,17 @@
 /* Enetherion · "Gözlemevi" tasarım sistemi. Kurallar: ~/.claude/skills/enetherion-tasarim/SKILL.md
    Her sayfada kendi <style>'ından SONRA yüklenir; sayfa stillerini ortak dile çeker. */
-@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5/index.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css");
+
+/* Yazı tipleri: Inter, Source Serif 4, JetBrains Mono (SIL Open Font License 1.1) */
+@font-face { font-family:"Inter Variable"; font-style:normal; font-display:swap; font-weight:100 900; src:url(/sosyal/yazi/inter.woff2) format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Inter Variable"; font-style:normal; font-display:swap; font-weight:100 900; src:url(/sosyal/yazi/inter-tr.woff2) format("woff2"); unicode-range:U+0100-0130,U+0132-0151,U+0154-017F; }
+@font-face { font-family:"Source Serif 4 Variable"; font-style:normal; font-display:swap; font-weight:200 900; src:url(/sosyal/yazi/serif.woff2) format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Source Serif 4 Variable"; font-style:normal; font-display:swap; font-weight:200 900; src:url(/sosyal/yazi/serif-tr.woff2) format("woff2"); unicode-range:U+0100-0130,U+0132-0151,U+0154-017F; }
+@font-face { font-family:"Source Serif 4 Variable"; font-style:italic; font-display:swap; font-weight:200 900; src:url(/sosyal/yazi/serif-i.woff2) format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Source Serif 4 Variable"; font-style:italic; font-display:swap; font-weight:200 900; src:url(/sosyal/yazi/serif-i-tr.woff2) format("woff2"); unicode-range:U+0100-0130,U+0132-0151,U+0154-017F; }
+@font-face { font-family:"JetBrains Mono Variable"; font-style:normal; font-display:swap; font-weight:100 800; src:url(/sosyal/yazi/mono.woff2) format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"JetBrains Mono Variable"; font-style:normal; font-display:swap; font-weight:100 800; src:url(/sosyal/yazi/mono-tr.woff2) format("woff2"); unicode-range:U+0100-0130,U+0132-0151,U+0154-017F; }
+/* Yazı tipi inene kadar aynı yeri kaplayan yedekler: metin inince kaymasın */
+@font-face { font-family:"Inter Yedek"; src:local("Roboto"),local("Arial"),local("Helvetica Neue"); size-adjust:107%; ascent-override:90.5%; descent-override:22.6%; line-gap-override:0%; }
 
 :root {
   --bg:#0a0b0d; --card:#111316; --panel:#111316; --panel2:#171a1f; --panel3:#1d2127;
@@ -10,7 +19,7 @@
   --text:#ececea; --muted:#8d9096; --faint:#5d6168;
   --accent:#e9b45a; --accent-soft:rgba(233,180,90,.12); --ink:#f1f0ec;
   --red:#e5675a; --green:#6fbf8f; --gold:#e9b45a;
-  --sans:"Inter Variable",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:"Inter Variable","Inter Yedek",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --serif:"Source Serif 4 Variable","Source Serif 4",Georgia,"Times New Roman",serif;
   --mono:"JetBrains Mono Variable","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -240,7 +249,7 @@ button.mn-d[aria-expanded=true] { color:var(--text); background:rgba(255,255,255
 dialog.onay { width:min(360px, calc(100vw - 32px)); padding:22px 20px 18px; border-radius:14px !important; animation:mnAc .15s var(--ease); }
 dialog.onay h2 { margin:0; font-size:19px !important; line-height:1.3; overflow-wrap:anywhere; }
 dialog.onay p { margin:8px 0 0; color:#9a9da4; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
-dialog.onay input { width:100%; margin-top:14px; padding:10px 12px; }
+dialog.onay input, dialog.onay textarea { width:100%; margin-top:14px; padding:10px 12px; }
 .onay-d { display:flex; gap:8px; margin-top:20px; }
 .onay-d button { flex:1; min-height:42px; border-radius:9px; }
 button.tehlike { color:#ef7a78 !important; border-color:rgba(239,122,120,.38); font-weight:600; }
@@ -250,3 +259,8 @@ select { appearance:none; -webkit-appearance:none; background:#0d0f12 url("data:
 .app select { padding-right:32px !important; }
 @media (prefers-reduced-motion:reduce) { .mn, dialog.onay { animation:none; } }
 h1 > .ic:first-child, h2 > .ic:first-child, h3 > .ic:first-child { margin-right:8px; } a.back > .ic:first-child { margin-right:6px; }
+
+/* ---------- öğrenme yolu şeridi (deney sayfası) */
+.yolb { margin:14px 0 16px; padding:12px 14px; border:1px solid var(--line); border-left:2px solid var(--accent); border-radius:8px; background:var(--panel); }
+.yolb a { text-decoration:none; } .yolb .ybas { color:var(--muted); font-size:12.5px; } .yolb p { margin:5px 0 9px; color:var(--text); font-size:14.5px; line-height:1.45; }
+.yolb .yson { color:var(--accent); font-size:14px; font-weight:600; display:inline-block; padding:4px 0; } .yolb a:hover { text-decoration:underline; text-underline-offset:4px; }

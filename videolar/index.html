@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Videolar · Enetherion</title>
-<meta name="description" content="Bilim videoları ve topluluk videoları: deneyler, belgeseller, anlatımlar. Yatay ve dikey videolar.">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -32,7 +31,7 @@
   .grow { flex:1; min-width:0; }
   .row { display:flex; align-items:center; gap:8px; }
   .muted { color:var(--muted); } .small { font-size:13px; }
-  main { max-width:1280px; margin:0 auto; padding:14px; }
+  main { max-width:1280px; margin:0 auto; padding:14px; min-height:100vh; }
   .tabs { display:flex; gap:8px; margin:4px 0 16px; flex-wrap:wrap; }
   .tab { padding:9px 16px; border-radius:999px; font-weight:600; }
   .tab.on { background:var(--accent); color:#071020; border-color:var(--accent); }
@@ -132,8 +131,29 @@
 </style>
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/tema.css">
+<!--META-->
+<meta name="description" content="Experiments, documentaries and explainers: science picks and community videos. Deneyler, belgeseller ve anlatımlar: bilim seçkisi ve topluluk videoları.">
+<link rel="alternate" hreflang="tr" href="https://enetherion.com/videolar/?lang=tr">
+<link rel="alternate" hreflang="en" href="https://enetherion.com/videolar/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://enetherion.com/videolar/">
+<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/videolar/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
+<meta property="og:site_name" content="Enetherion">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enetherion.com/videolar/">
+<meta property="og:title" content="Videos · Videolar">
+<meta property="og:description" content="Experiments, documentaries and explainers: science picks and community videos.">
+<meta property="og:image" content="https://enetherion.com/kapak/paylas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Videos","alternateName":"Videolar","description":"Experiments, documentaries and explainers: science picks and community videos.","url":"https://enetherion.com/videolar/","inLanguage":["tr","en"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
+<script src="/sosyal/hata.js" defer></script>
+<!--/META-->
 </head>
 <body>
+<!--NOS--><noscript><h1>Videolar · Videos</h1><p>Deneyler, belgeseller ve anlatımlar: bilim seçkisi ve topluluk videoları.</p><p>Experiments, documentaries and explainers: science picks and community videos.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <header><div class="hbar">
   <a class="back" href="../" id="lBack"></a>
   <h1><a href="./"><span id="lTitle"></span></a></h1>
@@ -494,7 +514,7 @@ async function renderWatch(id) {
     f.onsubmit = async (e) => {
       e.preventDefault(); const body = ta.value.trim(); if (!body) return; sb2.disabled = true;
       const { error } = await sb.from("video_comments").insert({ video_id: v.id, user_id: me.id, body }); sb2.disabled = false;
-      if (error) return toast(error.code === "P0001" ? error.message : t("error"));
+      if (error) return toast(error.code === "P0001" ? error.message.split(" / ")[lang === "tr" ? 0 : 1] || error.message : t("error"));
       ta.value = ""; loadComments();
     };
   } else left.append(el("p", "muted small", t("login_to")));

@@ -71,15 +71,33 @@
   .back { display: inline-block; color: var(--muted); font-size: 13px; text-decoration: none; margin-bottom: 10px; }
   .back:hover { color: var(--accent); }
 </style>
-<meta name="description" content="Light Table: split white light into a rainbow, focus it with lenses and trap it in glass. Real ray tracing in your browser.">
-<meta property="og:description" content="Light Table: split white light into a rainbow, focus it with lenses and trap it in glass. Real ray tracing in your browser.">
-<meta property="og:type" content="website">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/tema.css">
+<!--META-->
+<meta name="description" content="Split white light into a rainbow, focus it with lenses, trap it in glass. Real ray tracing with Snell's law. Beyaz ışığı gökkuşağına ayır, merceklerle odakla, camın içine hapset. Snell yasasıyla gerçek ışın izleme.">
+<link rel="alternate" hreflang="tr" href="https://enetherion.com/optik/?lang=tr">
+<link rel="alternate" hreflang="en" href="https://enetherion.com/optik/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://enetherion.com/optik/">
+<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/optik/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
+<meta property="og:site_name" content="Enetherion">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enetherion.com/optik/">
+<meta property="og:title" content="Light Table · Işık Masası">
+<meta property="og:description" content="Split white light into a rainbow, focus it with lenses, trap it in glass. Real ray tracing with Snell's law.">
+<meta property="og:image" content="https://enetherion.com/kapak/optik.webp">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Light Table","alternateName":"Işık Masası","description":"Split white light into a rainbow, focus it with lenses, trap it in glass. Real ray tracing with Snell's law.","url":"https://enetherion.com/optik/","image":"https://enetherion.com/kapak/optik.webp","inLanguage":["tr","en"],"learningResourceType":"Interactive simulation","educationalLevel":"Middle school","about":"Light","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
+<script src="/sosyal/hata.js" defer></script>
+<!--/META-->
 </head>
 <body>
+<!--NOS--><noscript><h1>Işık Masası · Light Table</h1><p>Beyaz ışığı gökkuşağına ayır, merceklerle odakla, camın içine hapset. Snell yasasıyla gerçek ışın izleme.</p><p>Split white light into a rainbow, focus it with lenses, trap it in glass. Real ray tracing with Snell's law.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <div class="app">
   <div class="stage" id="stage">
     <canvas id="main"></canvas>
@@ -626,7 +644,7 @@ function renderSelBox() {
   let html = `<div class="name">${t("o_" + o.type)}</div>`;
   if (o.R !== undefined && ["convex", "concave", "cmirror"].includes(o.type)) {
     html += `<label class="row"><span>${t("radius")}</span><output id="selROut"></output>
-      <input id="selR" type="range" min="${Math.ceil(o.h / 2 + 2)}" max="700" step="1" value="${o.R}"></label>
+      <input id="selR" aria-label="R" type="range" min="${Math.ceil(o.h / 2 + 2)}" max="700" step="1" value="${o.R}"></label>
       <div class="muted" id="selF"></div>`;
   }
   if (TYPES[o.type].kind === "source") {

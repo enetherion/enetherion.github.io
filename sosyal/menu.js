@@ -49,15 +49,15 @@
   // Sağ tık / uzun basma ile aynı menü
   window.menuBasili = (e, ac) => e.addEventListener("contextmenu", (o) => { if (o.target.closest(".bub a, img, video, input, textarea")) return; o.preventDefault(); ac({ x: o.clientX, y: o.clientY }); });
   // Onay: true/false. deger verilirse yazı ister: metin/null. İlk soru cümlesi başlık, kalanı açıklama olur.
-  window.onayla = (msg, { evet, kirmizi, deger = null } = {}) => new Promise((bitti) => {
+  window.onayla = (msg, { evet, kirmizi, deger = null, enCok } = {}) => new Promise((bitti) => {
     const d = el("dialog", "onay"), f = el("form"), k = /^([^?]*\?)\s+([\s\S]+)$/.exec(msg), tr = TR(); let inp = null, son = deger === null ? false : null;
     const h = el("h2", null, k ? k[1] : msg); h.id = "onayB"; d.setAttribute("aria-labelledby", "onayB"); f.append(h); if (k) f.append(el("p", null, k[2]));
-    if (deger !== null) { inp = el("input"); inp.value = deger; inp.setAttribute("aria-labelledby", "onayB"); f.append(inp); }
+    if (deger !== null) { inp = el(enCok ? "textarea" : "input"); if (enCok) { inp.maxLength = enCok; inp.rows = 5; } inp.value = deger; inp.setAttribute("aria-labelledby", "onayB"); f.append(inp); }
     const s = el("div", "onay-d"), no = el("button", null, tr ? "Vazgeç" : "Cancel"), ye = el("button", kirmizi ? "tehlike" : "primary", yalin(evet || (tr ? "Tamam" : "OK"))); no.type = "button"; ye.type = "submit";
     s.append(no, ye); f.append(s); d.append(f); document.body.append(d);
     no.onclick = () => d.close(); d.onclick = (e) => { if (e.target === d) d.close(); };
     f.onsubmit = (e) => { e.preventDefault(); son = inp ? inp.value : true; d.close(); };
     d.onclose = () => { d.remove(); bitti(son); };
-    d.showModal(); (inp || (kirmizi ? no : ye)).focus(); if (inp) inp.select();
+    d.showModal(); (inp || (kirmizi ? no : ye)).focus(); if (inp && !enCok) inp.select();
   });
 })();

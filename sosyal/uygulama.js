@@ -257,4 +257,19 @@
       btn(c, "no", "", t.no, close);
     });
   };
+
+  // ---------------------------------------------------------------- 6) öğrenme yolu: açılan deney işaretlenir (yalnızca bu cihazda), ?yol= ile gelindiyse soru ve sıradaki adım görünür
+  const dl = () => ((document.documentElement.lang || "").startsWith("tr") ? "tr" : "en");
+  const deneyId = location.pathname.split("/")[1], yolId = new URLSearchParams(location.search).get("yol");
+  if (document.querySelector(".app > .panel") || document.querySelector('script[src="/sosyal/deney.js"]')) {
+    try { const g = JSON.parse(localStorage.getItem("gezilen") || "[]"); if (!g.includes(deneyId)) localStorage.setItem("gezilen", JSON.stringify([...g, deneyId])); } catch {}
+    if (yolId) { const s = document.createElement("script"); s.src = "/sosyal/yollar.js"; s.onload = () => {
+      const y = window.YOLLAR.find((x) => x.id === yolId), k = y ? y.adim.findIndex((a) => a[0] === deneyId) : -1, h = document.querySelector(".app > .panel h1"); if (k < 0 || !h) return;
+      const n = document.createElement("nav"); n.className = "yolb"; (h.parentElement.querySelector(".tagline") || h).after(n);
+      const ciz = () => { const tr = dl() === "tr", i = tr ? 0 : 1, b = document.createElement("a"), p = document.createElement("p"), a = document.createElement("a"), s = y.adim[k + 1];
+        b.className = "ybas"; b.href = "/yollar/?yol=" + y.id + "&lang=" + dl(); b.textContent = y.ad[i] + " · " + (k + 1) + " / " + y.adim.length; p.textContent = y.adim[k][i + 1];
+        a.className = "yson"; a.href = s ? "/" + s[0] + "/?lang=" + dl() + "&yol=" + y.id : b.href; a.textContent = s ? (tr ? "Sonraki deney" : "Next experiment") : (tr ? "Yolu bitirdin, listeye dön" : "Path finished, back to the list"); n.replaceChildren(b, p, a); };
+      ciz(); new MutationObserver(ciz).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }; document.head.append(s); }
+  }
 })();

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning paths · Enetherion</title>
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<style>
+  * { box-sizing:border-box; } body { margin:0; }
+  main { max-width:920px; margin:0 auto; padding:26px 24px 90px; min-height:100vh; }
+  .ust { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:34px; }
+  .ust a { color:var(--muted); text-decoration:none; font-size:14.5px; padding:6px 0; } .ust a:hover { color:var(--text); }
+  h1 { font-size:clamp(32px,5vw,46px); line-height:1.08; margin:8px 0 12px; }
+  .sub { color:var(--muted); font-size:16px; line-height:1.6; margin:0 0 34px; max-width:600px; }
+  .yl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .yl a { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--card); color:var(--text); text-decoration:none; }
+  .yl a:hover { border-color:rgba(255,255,255,.2); }
+  .kp { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; } .kp img { width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; display:block; background:#07080a; }
+  .in { padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; } .in h2 { font-family:var(--serif); font-size:22px; font-weight:560; margin:0 0 6px; } .in p { margin:0 0 14px; color:var(--muted); font-size:14.5px; line-height:1.5; }
+  .bil { margin-top:auto; font-size:13px; color:#a3a6ac; display:flex; justify-content:space-between; gap:10px; }
+  .cub { height:3px; background:var(--line); border-radius:2px; margin-top:10px; overflow:hidden; } .cub i { display:block; height:100%; background:var(--accent); }
+  ol { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  ol a { display:grid; grid-template-columns:34px 132px minmax(0,1fr); gap:16px; align-items:center; padding:16px 0; border-bottom:1px solid var(--line); color:var(--text); text-decoration:none; }
+  ol a:hover b { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
+  ol img { width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:7px; border:1px solid var(--line); background:#07080a; display:block; }
+  .no { font-family:var(--mono); font-size:13px; color:#a3a6ac; } .no .ic { width:18px; height:18px; color:var(--accent); }
+  ol b { font-family:var(--serif); font-size:19px; font-weight:600; display:block; } ol span.s { display:block; margin-top:4px; color:var(--muted); font-size:14.5px; line-height:1.5; }
+  .bas { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 30px; } .bas a { display:inline-flex; align-items:center; min-height:38px; padding:0 16px; border-radius:6px; text-decoration:none; }
+  .cih { color:#8d9096; font-size:13px; margin:26px 0 0; }
+  @media (max-width:640px) { main { padding:18px 18px 90px; } .yl { grid-template-columns:1fr; } ol a { grid-template-columns:22px 96px minmax(0,1fr); gap:12px; } ol b { font-size:17px; } }
+</style>
+<link rel="stylesheet" href="/sosyal/tema.css">
+<!--META-->
+<meta name="description" content="Eight learning paths from easy to hard: motion, light, electricity, the sky, sound, matter, life and quantum. Kolaydan zora sıralı sekiz öğrenme yolu: hareket, ışık, elektrik, gökyüzü, ses, madde, canlılık ve kuantum.">
+<link rel="alternate" hreflang="tr" href="https://enetherion.com/yollar/?lang=tr">
+<link rel="alternate" hreflang="en" href="https://enetherion.com/yollar/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://enetherion.com/yollar/">
+<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/yollar/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
+<meta property="og:site_name" content="Enetherion">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enetherion.com/yollar/">
+<meta property="og:title" content="Learning paths · Öğrenme yolları">
+<meta property="og:description" content="Eight learning paths from easy to hard: motion, light, electricity, the sky, sound, matter, life and quantum.">
+<meta property="og:image" content="https://enetherion.com/kapak/paylas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Learning paths","alternateName":"Öğrenme yolları","description":"Eight learning paths from easy to hard: motion, light, electricity, the sky, sound, matter, life and quantum.","url":"https://enetherion.com/yollar/","inLanguage":["tr","en"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
+<script src="/sosyal/hata.js" defer></script>
+<!--/META-->
+</head>
+<body>
+<!--NOS--><noscript><h1>Öğrenme yolları · Learning paths</h1><p>Kolaydan zora sıralı sekiz öğrenme yolu: hareket, ışık, elektrik, gökyüzü, ses, madde, canlılık ve kuantum.</p><p>Eight learning paths from easy to hard: motion, light, electricity, the sky, sound, matter, life and quantum.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
+<main id="kok"></main>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/yollar.js"></script>
+<script src="/sosyal/tema.js"></script>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search), M = document.querySelector("#kok"), D = new Map(DENEYLER.map((d) => [d.id, d]));
+  let lang = q.get("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
+  const T = { tr: { geri: "Ana sayfa", hep: "Bütün yollar", t: "Öğrenme yolları", s: "Nereden başlayacağını bilmiyorsan bir yol seç. Deneyler kolaydan zora sıralı; her birinde cevabını kendin bulacağın bir soru var.", n: "deney", du: ["", "İlkokul ve üstü", "Ortaokul ve üstü", "Lise ve üstü"], bas: "Başla", sur: "Kaldığın yerden sürdür", bas2: "Baştan başla", cih: "Açtığın deneyler yalnızca bu cihazda işaretlenir.", ac: "açıldı" },
+    en: { geri: "Home", hep: "All paths", t: "Learning paths", s: "Not sure where to begin? Pick a path. The experiments go from easy to hard, and each one has a question you answer yourself.", n: "experiments", du: ["", "Ages 7+", "Ages 11+", "Ages 15+"], bas: "Start", sur: "Continue where you left off", bas2: "Start again", cih: "The experiments you open are marked on this device only.", ac: "opened" } };
+  let gez = []; try { gez = JSON.parse(localStorage.getItem("gezilen") || "[]"); } catch {}
+  const el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const k in a) k === "class" ? (e.className = a[k]) : e.setAttribute(k, a[k]); e.append(...c); return e; };
+  function ciz() {
+    const i = lang === "tr" ? 0 : 1, u = T[lang], y = YOLLAR.find((x) => x.id === q.get("yol")); document.documentElement.lang = lang;
+    const dil = el("button", { class: "ghost", type: "button" }, lang === "tr" ? "EN" : "TR"); dil.setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçeye geç");
+    dil.onclick = () => { lang = lang === "tr" ? "en" : "tr"; q.set("lang", lang); history.replaceState(null, "", "?" + q); ciz(); };
+    M.replaceChildren(el("div", { class: "ust" }, el("a", { href: y ? "./?lang=" + lang : "../?lang=" + lang }, "← " + (y ? u.hep : u.geri)), dil));
+    if (!y) {
+      document.title = u.t + " · Enetherion"; const L = el("div", { class: "yl" });
+      for (const y of YOLLAR) { const n = y.adim.filter((a) => gez.includes(a[0])).length, c = el("i"); c.style.width = (n / y.adim.length) * 100 + "%";
+        L.append(el("a", { href: "?yol=" + y.id + "&lang=" + lang }, el("div", { class: "kp" }, ...y.adim.slice(0, 3).map((a) => el("img", { src: "/kapak/" + a[0] + ".webp", alt: "", width: 320, height: 200 }))),
+          el("div", { class: "in" }, el("h2", {}, y.ad[i]), el("p", {}, y.oz[i]), el("div", { class: "bil" }, el("span", {}, y.adim.length + " " + u.n + " · " + u.du[y.du]), n ? el("span", {}, n + " / " + y.adim.length) : ""), el("div", { class: "cub" }, c)))); }
+      M.append(el("h1", {}, u.t), el("p", { class: "sub" }, u.s), L, el("p", { class: "cih" }, u.cih)); return;
+    }
+    document.title = y.ad[i] + " · Enetherion"; const git = (id) => "/" + id + "/?lang=" + lang + "&yol=" + y.id, s = y.adim.find((a) => !gez.includes(a[0])), ol = el("ol");
+    y.adim.forEach((a, k) => { const d = D.get(a[0]), g = gez.includes(a[0]), no = el("span", { class: "no" }, g && window.icon ? window.icon("check") : String(k + 1)); if (g) no.setAttribute("aria-label", u.ac);
+      ol.append(el("li", {}, el("a", { href: git(a[0]) }, no, el("img", { src: "/kapak/" + a[0] + ".webp", alt: "", width: 264, height: 165 }), el("span", {}, el("b", {}, d.ad[i]), el("span", { class: "s" }, a[i + 1]))))); });
+    M.append(el("h1", {}, y.ad[i]), el("p", { class: "sub" }, y.oz[i]), el("div", { class: "bas" }, el("a", { class: "primary", href: git((s || y.adim[0])[0]) }, !s ? u.bas2 : s === y.adim[0] ? u.bas : u.sur)), ol, el("p", { class: "cih" }, u.cih));
+  }
+  ciz();
+})();
+</script>
+<div data-legal></div>
+<script src="../sosyal/cerez.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+</body>
+</html>

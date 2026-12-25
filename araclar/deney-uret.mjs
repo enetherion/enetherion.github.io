@@ -48,3 +48,4 @@ degis('sw.js', /const SIMS = \[[^\]]*\];/, `const SIMS = ${ids};`);
 degis('cevrimdisi.html', /const S=\[\[[\s\S]*?\]\];/, 'const S=' + JSON.stringify(D.map((d) => [d.id, ...d.ad])) + ';');
 degis('sosyal/video-bilgi.js', /export const SIMLER = \[\[[\s\S]*?\]\];/, 'export const SIMLER = ' + JSON.stringify(D.map((d) => [d.id, ...d.ad])) + ';');
 console.log(n, 'sayfa üretildi;', D.length, 'deney listelendi');
+await import('./meta.mjs');

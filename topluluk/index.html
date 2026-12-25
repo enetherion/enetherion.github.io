@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Topluluk · Enetherion</title>
-<meta name="description" content="Share the experiments you build in Enetherion, follow other curious minds and discuss science.">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
@@ -288,8 +287,29 @@
   .rep { border-left:2px solid var(--accent); }
 </style>
 <link rel="stylesheet" href="/sosyal/tema.css">
+<!--META-->
+<meta name="description" content="Share the experiments you build, follow curious people and talk science in groups. Kurduğun deneyleri paylaş, meraklı insanları takip et, gruplarda bilim konuş.">
+<link rel="alternate" hreflang="tr" href="https://enetherion.com/topluluk/?lang=tr">
+<link rel="alternate" hreflang="en" href="https://enetherion.com/topluluk/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://enetherion.com/topluluk/">
+<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/topluluk/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
+<meta property="og:site_name" content="Enetherion">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enetherion.com/topluluk/">
+<meta property="og:title" content="Community · Topluluk">
+<meta property="og:description" content="Share the experiments you build, follow curious people and talk science in groups.">
+<meta property="og:image" content="https://enetherion.com/kapak/paylas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Community","alternateName":"Topluluk","description":"Share the experiments you build, follow curious people and talk science in groups.","url":"https://enetherion.com/topluluk/","inLanguage":["tr","en"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
+<script src="/sosyal/hata.js" defer></script>
+<!--/META-->
 </head>
 <body>
+<!--NOS--><noscript><h1>Topluluk · Community</h1><p>Kurduğun deneyleri paylaş, meraklı insanları takip et, gruplarda bilim konuş.</p><p>Share the experiments you build, follow curious people and talk science in groups.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <header>
   <div class="wrap">
     <a class="back" id="back" href="../" data-i18n="back"></a>
@@ -475,8 +495,8 @@ const I18N = {
     dm_reply: "Reply", dm_react: "React", dm_online: "online", dm_seen_at: "last seen", dm_seen: "Seen", dm_sent: "Sent",
     dm_today: "today", dm_yest: "yesterday", dm_photo: "Photo", dm_video: "Video", dm_typing_off: "", dm_push_t: "Get message notifications on this device",
     dm_push_b: "Turn on", dm_push_ok: "Notifications are on", dm_orig_gone: "Original message unavailable",
-    dm_copy: "Copy text", dm_copied: "Copied", dm_report: "Report message", dm_delete: "Delete my message", dm_reported_note: "Message hidden (reported)",
-    blk: "Block", unblk: "Unblock", blk_q: "Block @{u}? They won't be able to message you.", blk_done: "Blocked.", unblk_done: "Unblocked.", pm_share: "Share profile", pm_copy: "Copy link", pm_copied: "Link copied", pm_report: "Report this person", pm_opts: "Options", fl_followers: "Followers", fl_following: "Following", fl_none1: "No followers yet.", fl_none2: "Not following anyone yet.", a_profile: "Profile", blk_info: "You blocked this person.",
+    dm_copy: "Copy text", dm_copied: "Copied", ed: "Edit", ed_mark: "edited", ed_p: "Edit post", ed_m: "Edit message", dm_older: "Load older messages", bad_word: "This text contains offensive language.", bl_t: "Blocked people", bl_d: "You don't see the posts and comments of people you block, and they can't message, comment on or follow you.", bl_none: "You haven't blocked anyone.", h_t: "Errors (last 30 days)", h_none: "No errors reported.", dm_report: "Report message", dm_delete: "Delete my message", dm_reported_note: "Message hidden (reported)",
+    blk: "Block", unblk: "Unblock", blk_q: "Block @{u}? You won't see each other's updates: their posts disappear for you, and they can't message, comment on or follow you.", blk_done: "Blocked.", unblk_done: "Unblocked.", pm_share: "Share profile", pm_copy: "Copy link", pm_copied: "Link copied", pm_report: "Report this person", pm_opts: "Options", fl_followers: "Followers", fl_following: "Following", fl_none1: "No followers yet.", fl_none2: "Not following anyone yet.", a_profile: "Profile", blk_info: "You blocked this person.",
     n_message: "sent you a message", n_gmessage: "New message in", g_mute: "🔕 Mute", g_unmute: "🔔 Unmute", g_muted: "Muted. You won't get notifications from this group.", g_unmuted: "Notifications are on for this group.",
     founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
     n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "Ban from site", a_unban: "🛡 Unban user",
@@ -586,8 +606,8 @@ const I18N = {
     dm_reply: "Yanıtla", dm_react: "Tepki ver", dm_online: "çevrim içi", dm_seen_at: "son görülme", dm_seen: "Görüldü", dm_sent: "Gönderildi",
     dm_today: "bugün", dm_yest: "dün", dm_photo: "Fotoğraf", dm_video: "Video", dm_typing_off: "", dm_push_t: "Bu cihazda mesaj bildirimi al",
     dm_push_b: "Aç", dm_push_ok: "Bildirimler açık", dm_orig_gone: "Asıl mesaj artık yok",
-    dm_copy: "Metni kopyala", dm_copied: "Kopyalandı", dm_report: "Mesajı şikâyet et", dm_delete: "Mesajımı sil", dm_reported_note: "Mesaj gizlendi (şikâyet edildi)",
-    blk: "Engelle", unblk: "Engeli kaldır", blk_q: "@{u} engellensin mi? Sana mesaj gönderemeyecek.", blk_done: "Engellendi.", unblk_done: "Engel kaldırıldı.", pm_share: "Profili paylaş", pm_copy: "Bağlantıyı kopyala", pm_copied: "Bağlantı kopyalandı", pm_report: "Kişiyi şikâyet et", pm_opts: "Seçenekler", fl_followers: "Takipçiler", fl_following: "Takip edilenler", fl_none1: "Henüz takipçisi yok.", fl_none2: "Henüz kimseyi takip etmiyor.", a_profile: "Profil", blk_info: "Bu kişiyi engelledin.",
+    dm_copy: "Metni kopyala", dm_copied: "Kopyalandı", ed: "Düzenle", ed_mark: "düzenlendi", ed_p: "Gönderiyi düzenle", ed_m: "Mesajı düzenle", dm_older: "Daha eski mesajlar", bad_word: "Bu yazıda uygunsuz bir söz var.", bl_t: "Engellediğim kişiler", bl_d: "Engellediğin kişilerin gönderi ve yorumlarını görmezsin; onlar da sana mesaj ve yorum yazamaz, seni takip edemez.", bl_none: "Kimseyi engellemedin.", h_t: "Hatalar (son 30 gün)", h_none: "Bildirilen hata yok.", dm_report: "Mesajı şikâyet et", dm_delete: "Mesajımı sil", dm_reported_note: "Mesaj gizlendi (şikâyet edildi)",
+    blk: "Engelle", unblk: "Engeli kaldır", blk_q: "@{u} engellensin mi? Gönderilerini ve yorumlarını görmezsin; o da sana mesaj ve yorum yazamaz, seni takip edemez.", blk_done: "Engellendi.", unblk_done: "Engel kaldırıldı.", pm_share: "Profili paylaş", pm_copy: "Bağlantıyı kopyala", pm_copied: "Bağlantı kopyalandı", pm_report: "Kişiyi şikâyet et", pm_opts: "Seçenekler", fl_followers: "Takipçiler", fl_following: "Takip edilenler", fl_none1: "Henüz takipçisi yok.", fl_none2: "Henüz kimseyi takip etmiyor.", a_profile: "Profil", blk_info: "Bu kişiyi engelledin.",
     n_message: "sana mesaj gönderdi", n_gmessage: "Yeni grup mesajı:", g_mute: "🔕 Sessize al", g_unmute: "🔔 Sesi aç", g_muted: "Sessize alındı. Bu gruptan bildirim gelmeyecek.", g_unmuted: "Bu grubun bildirimleri açık.",
     founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
     n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "Siteden engelle", a_unban: "🛡 Engeli kaldır",
@@ -642,6 +662,8 @@ async function adminHide(kind, id, hide) { const { error } = await sb.rpc("admin
 // Site içi onay / yazı pencereleri (tarayıcının kendi pencereleri bazı yerlerde engellenebiliyor)
 const ask = (msg, evet, kirmizi = true) => onayla(msg, { evet, kirmizi });
 const askText = (msg, val = "", evet) => onayla(msg, { evet, deger: val });
+const askLong = (msg, val, enCok) => onayla(msg, { evet: t("save"), deger: val, enCok });
+const hataYaz = (e) => (/uygunsuz/.test(e?.message || "") ? t("bad_word") : e?.code === "P0001" || /sınır|limit/i.test(e?.message || "") ? e.message : t("error"));
 async function adminBan(uid, uname, ban) {
   let why = "";
   if (ban) { if (!await ask(t("a_ban_q").replace("{u}", uname), t("blk"))) return false; why = await askText(t("a_ban_why")) || ""; }
@@ -937,7 +959,7 @@ async function saveProfile(edit) {
   $("#pSave").disabled = false;
   if (error) { if (fresh.length) sb.storage.from("avatars").remove(fresh); }
   else { const gone = [oldPhoto, oldCover].filter((x) => x && x !== pf.photo && x !== pf.cover); if (gone.length) sb.storage.from("avatars").remove(gone); }
-  if (error) return err(error.code === "23505" ? t("e_taken") : error.code === "P0001" ? (/Din|Religious/.test(error.message || "") ? t("religious") : t("reserved")) : t("error"));
+  if (error) return err(error.code === "23505" ? t("e_taken") : error.code === "P0001" ? (/uygunsuz/.test(error.message || "") ? t("bad_word") : /Din|Religious/.test(error.message || "") ? t("religious") : t("reserved")) : t("error"));
   if (!edit) await sb.rpc("accept_terms", { ver: TERMS_VERSION, age13: true, transfer: true });
   $("#dProfile").close();
   await loadMe(); renderHeader(); route();
@@ -966,6 +988,7 @@ function avNode(pr, cls = "av", tag = "div") {
   const n = el(tag, cls);
   if (pr && pr.photo && APATH.test(pr.photo)) { const im = el("img"); im.src = avatarUrl(pr.photo); im.alt = ""; im.loading = "lazy"; n.append(im); }
   else n.textContent = (pr && pr.avatar) || "🔭";
+  if (tag === "a" && pr) n.setAttribute("aria-label", "@" + pr.username);
   return n;
 }
 function safeUrl(u) { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch { return null; } }
@@ -1026,14 +1049,25 @@ function postCard(p, { detail = false, gmod = false } = {}) {
   const nm = el("a", "name", prof.display_name || "?"); nm.href = av.href; nm.onclick = av.onclick;
   const bd = badge(p.user_id);
   who.append(nm); if (bd) who.append(bd);
-  who.append(el("div", "handle", `@${prof.username} · ${ago(p.created_at)}`));
+  who.append(el("div", "handle", `@${prof.username} · ${ago(p.created_at)}${p.edited_at ? " · " + t("ed_mark") : ""}`));
   head.append(av, who);
   // menü
   if (session) {
     const m = menuDugme(() => {
       const own = p.user_id === session.user.id, L = [{ ad: t("pm_copy"), ic: "link", is: async () => { const u = location.origin + "/topluluk/?p=" + p.id; try { await navigator.clipboard.writeText(u); toast(t("pm_copied")); } catch { await askText(t("copy_manual"), u); } } }];
       const sil = async () => { if (!await ask(t("del_q"), t("delete"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); if (own || isAdmin()) removePostFiles(p); detail ? go({}) : c.remove(); };
+      if (own && !p.hidden) L.push({ ad: t("ed"), ic: "pencil", is: async () => {
+        const y = await askLong(t("ed_p"), p.body || "", 500); if (y == null || y.trim() === (p.body || "").trim()) return;
+        if (!y.trim() && !(p.media || []).length && !p.image_path && !p.sim) return toast(t("error"));
+        const { data, error } = await sb.rpc("gonderi_duzenle", { p_id: p.id, p_body: y.trim() }); if (error) return toast(hataYaz(error));
+        p.body = y.trim(); p.edited_at = data; c.replaceWith(postCard(p, { detail }));
+      } });
       if (!own) L.push({ ad: t("report"), ic: "flag", is: () => openReport({ post_id: p.id }) });
+      if (!own && me) L.push({ ad: t("blk"), ic: "ban", kirmizi: true, is: async () => {
+        if (!await ask(t("blk_q").replace("{u}", prof.username), t("blk"))) return;
+        const { error } = await sb.from("user_blocks").insert({ blocker: me.id, blocked: p.user_id }); if (error && error.code !== "23505") return toast(t("error"));
+        toast(t("blk_done")); detail ? go({}) : route();
+      } });
       if (!own && isAdmin()) L.push({ ad: p.hidden ? t("a_show") : t("a_hide"), ic: "eye", is: async () => { if (await adminHide("post", p.id, !p.hidden)) { p.hidden = !p.hidden; c.replaceWith(postCard(p, { detail })); } } },
         { ad: t("a_ban"), ic: "ban", kirmizi: true, is: async () => { if (await adminBan(p.user_id, prof.username, true)) c.remove(); } });
       if (own || gmod || isAdmin()) L.push({ ad: t("delete"), ic: "trash", kirmizi: true, is: sil });
@@ -1256,7 +1290,7 @@ function composer(groupId = null) {
     } catch (e) {
       if (uploaded.length) sb.storage.from("media").remove(uploaded);
       const msg = (e && e.message) || "";
-      errp.textContent = (e && e.code === "P0001") || /sınır|limit/i.test(msg) ? msg : /size|large|exceed/i.test(msg) ? t("m_vbig") : t("error");
+      errp.textContent = /uygunsuz/.test(msg) ? t("bad_word") : (e && e.code === "P0001") || /sınır|limit/i.test(msg) ? msg : /size|large|exceed/i.test(msg) ? t("m_vbig") : t("error");
       errp.hidden = false; pb.disabled = false; pb.textContent = t("post");
     }
   };
@@ -1269,7 +1303,7 @@ function composer(groupId = null) {
 // =====================================================================
 // AKIŞ
 // =====================================================================
-const SEL = "id,user_id,body,sim,sim_url,image_path,media,like_count,comment_count,hidden,created_at,profiles!posts_user_id_fkey(username,display_name,avatar,photo)";
+const SEL = "id,user_id,body,sim,sim_url,image_path,media,like_count,comment_count,hidden,created_at,edited_at,profiles!posts_user_id_fkey(username,display_name,avatar,photo)";
 let feedTab = "explore";
 // Yeni kullanıcı için başlangıç rehberi (tamamlananlar işaretlenir, gizlenebilir)
 function startCard() {
@@ -1425,7 +1459,7 @@ async function renderPost(id) {
       s.disabled = true;
       const { error } = await sb.from("comments").insert({ post_id: id, user_id: session.user.id, body });
       s.disabled = false;
-      if (error) return toast(/sınır|limit/i.test(error.message) ? error.message : t("error"));
+      if (error) return toast(hataYaz(error));
       inp.value = ""; load();
     };
     inp.onkeydown = (e) => { if (e.key === "Enter") s.click(); };
@@ -1662,7 +1696,12 @@ async function renderAdmin() {
   const M = $("#main"); M.replaceChildren();
   { const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); }; const tb = el("div", "tabs"); tb.append(bk); M.append(tb); }
   if (!isAdmin()) { M.append(el("div", "empty", t("not_found"))); return; }
-  M.append(el("h2", null, t("a_reports")));
+  const hk = el("details", "card"); hk.append(el("summary", null, t("h_t"))); hk.ontoggle = async () => {
+    if (!hk.open || hk.dataset.ok) return; hk.dataset.ok = "1"; const { data } = await sb.rpc("admin_hatalar"); const L = Array.isArray(data) ? data : [];
+    if (!L.length) hk.append(el("p", "muted small", t("h_none")));
+    for (const h of L) hk.append(el("p", "small", `${h.kez}× · ${h.yer} ${h.surum} · ${h.sayfa} · ${ago(h.son)}`), el("p", "muted small", h.mesaj));
+  };
+  M.append(hk, el("h2", null, t("a_reports")));
   const { data: reps, error } = await sb.rpc("admin_reports");
   if (error) { M.append(el("div", "empty", t("error"))); return; }
   if (!reps.length) M.append(el("div", "empty", t("a_none")));
@@ -1933,8 +1972,10 @@ async function renderChat(username, grp = null) {
     }
     return frag;
   }
+  let hedef = list; // balonun ekleneceği yer (eski mesajlar ve düzenleme için geçici kutu)
+  function yenile(m) { const e = list.querySelector(`[data-id="${m.id}"]`); if (!e) return; const son = lastDay, k = document.createDocumentFragment(); lastDay = fmtD(m.created_at); hedef = k; bubble(m); hedef = list; lastDay = son; e.replaceWith(k); }
   function bubble(m) {
-    const day = fmtD(m.created_at); if (day !== lastDay) { list.append(el("div", "daysep", day)); lastDay = day; }
+    const day = fmtD(m.created_at); if (day !== lastDay) { hedef.append(el("div", "daysep", day)); lastDay = day; }
     const mine = m.sender === me.id;
     const b = el("div", "bub " + (mine ? "me" : "them") + (m.hidden ? " gone" : "") + (m.kind === "sticker" ? " bare" : "") + (m.kind !== "text" ? " att" : ""));
     b.dataset.id = m.id;
@@ -1960,7 +2001,7 @@ async function renderChat(username, grp = null) {
       for (const [e, n] of cnt) { const c = el("button", "rxc" + (rm.get(me.id) === e ? " on" : ""), e + (n > 1 ? " " + n : "")); c.type = "button"; c.onclick = () => toggleReact(m, e); rx.append(c); }
     };
     reactDraw.set(m.id, drawRx); drawRx();
-    const tm = el("span", "tm", fmtT(m.created_at)); b.append(tm);
+    const tm = el("span", "tm", (m.edited_at ? t("ed_mark") + " · " : "") + fmtT(m.created_at)); b.append(tm);
     if (!grp && mine) { const st = el("span", "st" + (m.read_at ? " seen" : "")); st.title = m.read_at ? t("dm_seen") + " · " + fmtT(m.read_at) : t("dm_sent");
       st.innerHTML = m.read_at ? '<svg viewBox="0 0 18 12"><path d="M1 6.5l3.5 3.5L11 3M7 9.5l.5.5L17 3"/></svg>' : '<svg viewBox="0 0 18 12"><path d="M3 6.5l3.5 3.5L14 3"/></svg>'; tm.append(st); }
     // Telefonda mesajı sağa kaydırınca yanıtla
@@ -1980,6 +2021,11 @@ async function renderChat(username, grp = null) {
         const L = [];
         if (!m.hidden && allowed) L.push({ ad: t("dm_reply"), ic: "reply", is: () => setReply(m) });
         if (m.body && !m.hidden) L.push({ ad: t("dm_copy"), ic: "copy", is: () => { navigator.clipboard?.writeText(m.body).then(() => toast(t("dm_copied")), () => {}); } });
+        if (mine && allowed && m.kind === "text" && !m.hidden && Date.now() - new Date(m.created_at) < 9e5) L.push({ ad: t("ed"), ic: "pencil", is: async () => {
+          const y = await askLong(t("ed_m"), m.body, 4000); if (y == null || !y.trim() || y.trim() === m.body) return;
+          const { data, error } = await sb.rpc("mesaj_duzenle", { p_id: m.id, p_body: y.trim() }); if (error) return toast(hataYaz(error));
+          m.body = y.trim(); m.edited_at = data; yenile(m);
+        } });
         if (!mine) L.push({ ad: t("report"), ic: "flag", kirmizi: true, is: () => openReport({ message_id: m.id }) });
         if (mine || gmod) L.push({ ad: t("delete"), ic: "trash", kirmizi: true, is: async () => {
           if (!await ask(t("dm_del_q"), t("delete"))) return;
@@ -1993,7 +2039,7 @@ async function renderChat(username, grp = null) {
       const x = el("button", "mx"); x.type = "button"; x.title = t("pm_opts"); x.setAttribute("aria-label", x.title); x.append(icon("more")); x.onclick = () => mAc(x); menuBasili(b, mAc);
       b.append(x);
     }
-    list.append(b);
+    hedef.append(b);
   }
   function drawSeen() {
     if (grp) return; list.querySelectorAll(".seenline").forEach((n) => n.remove());
@@ -2008,10 +2054,13 @@ async function renderChat(username, grp = null) {
     await sb.from("notifications").update({ read: true }).eq("kind", "message").eq("actor_id", o.id).is("group_id", null).eq("read", false);
     refreshUnread();
   }
-  const MSEL = "id,sender,body,kind,data,created_at,read_at,hidden,reply_to";
+  const MSEL = "id,sender,body,kind,data,created_at,read_at,hidden,reply_to,edited_at";
   if (cid) {
-    const { data: msgs } = await sb.from("messages").select(MSEL).eq("conv_id", cid).order("id", { ascending: false }).limit(200);
-    const arr = (msgs || []).reverse();
+    const SAYFA = 60, eskiB = el("button", "more", t("dm_older")); eskiB.type = "button"; eskiB.hidden = true; list.append(eskiB);
+    const getir = async (once) => {
+      let s = sb.from("messages").select(MSEL).eq("conv_id", cid).order("id", { ascending: false }).limit(SAYFA); if (once) s = s.lt("id", once);
+      const { data, error } = await s; if (error) throw error;
+      const arr = (data || []).slice().reverse();
     const pids = arr.filter((m) => m.kind === "poll").map((m) => m.id);
     if (pids.length) {
       const { data: vs } = await sb.from("dm_votes").select("message_id,user_id,opt").in("message_id", pids);
@@ -2022,10 +2071,28 @@ async function renderChat(username, grp = null) {
       const { data: rs } = await sb.from("dm_reactions").select("message_id,user_id,emoji").in("message_id", ids);
       for (const r of rs || []) { if (!reacts.has(r.message_id)) reacts.set(r.message_id, new Map()); reacts.get(r.message_id).set(r.user_id, r.emoji); }
     }
+    return arr;
+    };
+    let ilk = 0, yuk = false;
+    const eskiler = async () => {
+      if (yuk || eskiB.hidden) return; yuk = true; eskiB.disabled = true;
+      try {
+        const arr = await getir(ilk), k = document.createDocumentFragment(), son = lastDay; if (!list.isConnected) return;
+        if (arr.length) {
+          lastDay = ""; hedef = k; for (const m of arr) bubble(m); hedef = list;
+          const s = eskiB.nextElementSibling; if (s && s.classList.contains("daysep") && s.textContent === lastDay) s.remove();
+          lastDay = son; const h = list.scrollHeight, y = list.scrollTop; list.classList.add("noanim"); eskiB.after(k); list.scrollTop = y + list.scrollHeight - h; ilk = arr[0].id; setTimeout(() => list.classList.remove("noanim"), 400);
+        }
+        eskiB.hidden = arr.length < SAYFA;
+      } catch { toast(t("error")); } finally { hedef = list; yuk = false; eskiB.disabled = false; }
+    };
+    eskiB.onclick = eskiler;
+    let arr = []; try { arr = await getir(0); } catch { toast(t("error")); }
+    ilk = arr.length ? arr[0].id : 0; eskiB.hidden = arr.length < SAYFA;
     list.classList.add("noanim");
     for (const m of arr) bubble(m);
     drawSeen();
-    toBottom(); setTimeout(() => { toBottom(); list.classList.remove("noanim"); }, 400);
+    toBottom(); setTimeout(() => { toBottom(); list.classList.remove("noanim"); list.addEventListener("scroll", () => { if (list.scrollTop < 120) eskiler(); }, { passive: true }); }, 400);
     markRead();
   }
   openGroup = grp ? grp.id : 0;
@@ -2051,8 +2118,10 @@ async function renderChat(username, grp = null) {
     if (ev.eventType === "DELETE") rm.delete(ev.old.user_id); else rm.set(r.user_id, r.emoji);
     reacts.set(r.message_id, rm); reactDraw.get(r.message_id)();
   });
-  if (!grp) rch.on("postgres_changes", { event: "UPDATE", schema: "public", table: "messages" }, (ev) => {
-    const m = msgs.get(ev.new.id); if (!m || m.read_at || !ev.new.read_at) return;
+  rch.on("postgres_changes", { event: "UPDATE", schema: "public", table: "messages" }, (ev) => {
+    const m = msgs.get(ev.new.id); if (!m) return;
+    if (ev.new.edited_at && ev.new.body !== m.body) { m.body = ev.new.body; m.edited_at = ev.new.edited_at; yenile(m); drawSeen(); }
+    if (grp || m.read_at || !ev.new.read_at) return;
     m.read_at = ev.new.read_at; const n = list.querySelector(`[data-id="${m.id}"] .st`);
     if (n) { n.classList.add("seen"); n.innerHTML = '<svg viewBox="0 0 18 12"><path d="M1 6.5l3.5 3.5L11 3M7 9.5l.5.5L17 3"/></svg>'; }
     drawSeen();
@@ -2099,7 +2168,7 @@ async function renderChat(username, grp = null) {
       setReply(null);
       if (!list.querySelector(`[data-id="${m.id}"]`)) { bubble(m); drawSeen(); toBottom(true); }
       return true;
-    } catch (er) { errp.textContent = er && (er.code === "P0001" || er.local) ? er.message : t("error"); errp.hidden = false; return false; }
+    } catch (er) { errp.textContent = er && er.local ? er.message : hataYaz(er); errp.hidden = false; return false; }
     finally { send.disabled = false; }
   }
   const up = async (blob, ext, ctype) => {
@@ -2365,7 +2434,7 @@ function groupForm(g, onDone) {
     b.disabled = false;
     if (res.error) {
       const m = res.error.message || "";
-      err.textContent = res.error.code === "P0001" ? m : /slug|groups_slug/.test(m) ? t("g_slug") : /name/.test(m) ? t("g_name") : t("error");
+      err.textContent = res.error.code === "P0001" ? hataYaz(res.error) : /slug|groups_slug/.test(m) ? t("g_slug") : /name/.test(m) ? t("g_name") : t("error");
       err.hidden = false; return;
     }
     await loadGroupConvs();
@@ -2426,7 +2495,7 @@ async function renderGroup(slug, tab, invite) {
     jb.onclick = async () => {
       if (!session || !me) return needLogin();
       const { data, error } = await sb.rpc("group_join", { gid: g.id });
-      if (error) return toast(error.code === "P0001" ? error.message : t("error"));
+      if (error) return toast(hataYaz(error));
       if (data === "member") { await loadGroupConvs(); route(); } else { jb.textContent = t("g_requested"); jb.disabled = true; }
     };
     acts.append(jb);
@@ -2454,7 +2523,7 @@ async function renderGroup(slug, tab, invite) {
     jb.onclick = async () => {
       if (!session || !me) return needLogin();
       const { error } = await sb.rpc("group_join_invite", { p_slug: g.slug, p_code: invite });
-      if (error) return toast(error.code === "P0001" ? error.message : t("error"));
+      if (error) return toast(hataYaz(error));
       await loadGroupConvs(); go({ g: g.slug });
     };
     ic.append(jb); M.append(ic);
@@ -2535,7 +2604,7 @@ async function renderGroup(slug, tab, invite) {
       if (!await ask(t("g_delete_q"), t("delete"))) return;
       const why = isAdmin() && g.owner !== session.user.id ? (await askText(t("a_why") || "?", "")) || "" : "";
       const { error } = await sb.rpc("group_delete", { gid: g.id, why });
-      if (error) return toast(error.code === "P0001" ? error.message : t("error"));
+      if (error) return toast(hataYaz(error));
       await loadGroupConvs(); go({ gruplar: 1 });
     };
     c.append(db); body.append(c); return;
@@ -2719,12 +2788,26 @@ async function yedekGecis() {
     session = v.session; await loadMe(); return !!me;
   } catch { return false; }
 }
+function engelKarti() {
+  const c = el("div", "card"), L = el("div"); c.append(el("h3", null, t("bl_t")), el("p", "muted small", t("bl_d")), L);
+  (async () => {
+    const { data: b, error } = await sb.from("user_blocks").select("blocked").eq("blocker", me.id).limit(500); if (error) return L.append(el("p", "muted small", t("error")));
+    if (!b.length) return L.append(el("p", "muted small", t("bl_none")));
+    const { data: ps } = await sb.from("profiles").select(PSEL).in("id", b.map((x) => x.blocked));
+    for (const p of ps || []) {
+      const r = el("div", "urow"), i = el("a", "grow"); i.href = link({ u: p.username }); i.onclick = (e) => { e.preventDefault(); go({ u: p.username }); }; i.append(el("div", "name", p.display_name), el("div", "handle", "@" + p.username));
+      const k = el("button", null, t("unblk")); k.onclick = async () => { k.disabled = true; const { error } = await sb.from("user_blocks").delete().eq("blocker", me.id).eq("blocked", p.id); if (error) { k.disabled = false; return toast(t("error")); } toast(t("unblk_done")); r.remove(); if (!L.children.length) L.append(el("p", "muted small", t("bl_none"))); };
+      r.append(avNode(p), i, k); L.append(r);
+    }
+  })();
+  return c;
+}
 async function renderMyData() {
   const M = $("#main"); M.replaceChildren(backTo(me ? { u: me.username } : {}, me ? "← " + t("my_profile") : t("back_feed")));
   M.append(el("h2", null, "🔐 " + t("my_t")));
   if (!session) { M.append(el("div", "empty", t("login_to"))); return; }
   M.append(el("p", "muted", t("my_intro")));
-  if (me) M.append(yedekKarti());
+  if (me) M.append(yedekKarti(), engelKarti());
   // İndir
   const c1 = el("div", "card"); c1.append(el("h3", null, "⬇️ " + t("my_dl")), el("p", "muted small", t("my_dl_d")));
   const dl = el("button", "primary", t("my_dl_b"));
