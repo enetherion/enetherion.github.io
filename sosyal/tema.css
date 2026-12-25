@@ -253,7 +253,21 @@ dialog.onay input, dialog.onay textarea { width:100%; margin-top:14px; padding:1
 .onay-d { display:flex; gap:8px; margin-top:20px; }
 .onay-d button { flex:1; min-height:42px; border-radius:9px; }
 button.tehlike { color:#ef7a78 !important; border-color:rgba(239,122,120,.38); font-weight:600; }
-button.tehlike:hover, .onay-d button.tehlike { background:rgba(239,122,120,.12) !important; border-color:rgba(239,122,120,.55); }
+button.tehlike:hover { background:rgba(239,122,120,.12) !important; border-color:rgba(239,122,120,.55); }
+.onay-d button.tehlike { background:#ef7a78 !important; border-color:#ef7a78; color:#0a0b0d !important; }
+.onay-d button.tehlike:hover { background:#f59a98 !important; border-color:#f59a98; }
+.onay-b { display:flex; align-items:center; gap:13px; } .onay-b h2 { flex:1; min-width:0; }
+.onay-i { flex:none; display:grid; place-items:center; width:42px; height:42px; border:1px solid rgba(239,122,120,.35); border-radius:10px; background:rgba(239,122,120,.1); color:#ef7a78; }
+.onay-i.altin { border-color:rgba(233,180,90,.35); background:var(--accent-soft); color:var(--accent); } .onay-i .ic { width:20px; height:20px; margin:0; }
+dialog.onay .onay-b + p { margin-top:14px; }
+.onay-k { display:flex; align-items:center; gap:12px; margin-top:18px; padding:12px; border:1px solid var(--line); border-radius:10px; background:#1a1d22; } .onay-k > :last-child { min-width:0; }
+.onay-m { margin:8px 0 0; padding:0; list-style:none; } .onay-m li { display:flex; gap:13px; padding:12px 0; font-size:14px; line-height:1.5; } .onay-m li + li { border-top:1px solid var(--line); }
+.onay-m .ic { flex:none; width:18px; height:18px; margin-top:2px; color:#9a9da4; } .onay-m + .onay-d { margin-top:10px; }
+@media (max-width:560px) {
+  dialog.onay { width:100%; max-width:none; margin:auto 0 0; padding-bottom:calc(18px + env(safe-area-inset-bottom)); border-width:1px 0 0; border-radius:16px 16px 0 0 !important; animation:onAc .22s var(--ease); }
+  .onay-d { flex-direction:column-reverse; gap:9px; } .onay-d button { flex:none; width:100%; min-height:48px; }
+}
+@keyframes onAc { from { transform:translateY(100%); } }
 input[type=checkbox], input[type=radio] { accent-color:var(--accent); }
 select { appearance:none; -webkit-appearance:none; background:#0d0f12 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9da4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center !important; padding-right:32px !important; }
 .app select { padding-right:32px !important; }

@@ -92,6 +92,12 @@
   .inbox a { display:flex; gap:10px; align-items:center; padding:12px; text-decoration:none; color:inherit; border-bottom:1px solid var(--border); }
   .inbox a:last-child { border-bottom:0; }
   .inbox a:hover { background:var(--panel2); }
+  .inbox .kay { position:relative; overflow:hidden; border-bottom:1px solid var(--border); } .inbox .kay:last-child { border-bottom:0; }
+  .inbox .kay a { position:relative; border-bottom:0; background:var(--panel); transition:transform .18s var(--ease); touch-action:pan-y; -webkit-touch-callout:none; } .inbox .kay a:hover { background:var(--panel2); }
+  .inbox .kay-s { display:none; position:absolute; inset:0 0 0 auto; width:92px; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:0; border:0; border-radius:0; background:#ef7a78; color:#0a0b0d; font-size:12.5px; font-weight:600; } .inbox .kay.acik .kay-s { display:flex; } .kay-s .ic { width:20px; height:20px; margin:0; }
+  .ku-b { justify-content:space-between; align-items:center; } .ku-c { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 10px; color:var(--muted); font-size:14px; text-decoration:none; } .ku-c:hover { color:var(--text); } .ku-c .ic { width:18px; height:18px; }
+  .cop { display:flex; gap:10px; align-items:center; padding:12px 6px 12px 12px; border-bottom:1px solid var(--border); } .cop:last-child { border-bottom:0; } .cop > button { flex:none; } .ku-g { color:var(--faint); font-size:12px; }
+  .ku-bos .ic { width:30px; height:30px; color:var(--faint); } .ku-bos h3 { margin:10px 0 4px; }
   .inbox .last { font-size:14px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .inbox a.new .last { color:var(--text); font-weight:600; }
   .dot { width:10px; height:10px; border-radius:50%; background:var(--accent); flex:none; }
@@ -255,6 +261,7 @@
   .emojis button { font-size:20px; padding:4px 8px; }
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1f2a40; border:1px solid var(--border); padding:10px 16px; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50; }
   .toast.show { opacity:1; }
+  .toast.ey { display:flex; align-items:center; padding:0 4px 0 16px; pointer-events:none; white-space:nowrap; } .toast.ey.show { pointer-events:auto; } .toast.ey button { min-height:44px; margin-left:14px; padding:0 14px; border:0; border-left:1px solid rgba(10,11,13,.18); border-radius:0; background:none; color:#7a5410; font-weight:600; }
   .counts { display:flex; gap:16px; margin-top:8px; font-size:14px; }
   .counts b { color: var(--text); }
   .counts a { color:inherit; text-decoration:none; padding:6px 0; margin:-6px 0; }
@@ -487,7 +494,7 @@ const I18N = {
     stk_dna: "It's in my genes", stk_teleskop: "Observing", stk_mikroskop: "Let's zoom in", stk_miknatis: "Attraction", stk_simsek: "Shocked!",
     stk_dunya: "Hello World", stk_alkis: "Bravo!", stk_kalp: "With love", stk_dusunce: "Hmm, theory…", stk_kahkaha: "Quantum laugh",
     stk_vay: "Mind blown", stk_tamam: "Got it", stk_uyku: "Entropy rising", stk_yildiz: "You're a star",
-    dm: "Messages", dm_t: "✉️ Messages", dm_none: "No messages yet. Open someone's profile and tap “Message” to start a chat.", dm_btn: "✉️ Message", dm_clear: "Delete chat", dm_clear_ask: "Delete your chat with {n}? The messages disappear for you and cannot be brought back. The other person still sees them.", dm_cleared: "Chat deleted",
+    dm: "Messages", dm_t: "✉️ Messages", dm_none: "No messages yet. Open someone's profile and tap “Message” to start a chat.", dm_btn: "✉️ Message", dm_clear: "Delete chat", dm_go: "Move to trash", dm_undo: "Undo", dm_i1: "You can restore it from the trash within 30 days.", dm_i2: "After 30 days it is permanently deleted for you.", dm_i3: "It is only removed for you; the other person still sees the messages.", dm_cleared: "Chat moved to trash", tr_t: "Trash", tr_d: "Deleted chats stay here for 30 days, then they are permanently deleted.", tr_none: "Trash is empty", tr_none_d: "Chats you delete stay here for 30 days and can be restored.", tr_back: "Restore", tr_ok: "Chat restored", tr_no: "Could not restore", tr_del: "Delete permanently", tr_del_q: "Delete this chat permanently? The messages cannot be restored again.", tr_all: "Empty trash", tr_all_q: "Empty the trash? Every chat in it will be permanently deleted and cannot be restored.", tr_gone: "Permanently deleted", tr_left: "{n} days left", tr_left1: "1 day left",
     dm_ph: "Write a message…", dm_send: "Send", dm_you: "You: ", dm_cant: "You can't message this person.", dm_new: "New message",
     dm_policy: "Who can send you the first message?", dm_p_everyone: "Everyone", dm_p_following: "Only people I follow (recommended)", dm_p_nobody: "No one",
     dm_safety: "Only you and this person can read this chat. Never share passwords, your address or phone number. If something feels wrong, report it or block the person.",
@@ -598,7 +605,7 @@ const I18N = {
     stk_dna: "Genlerimde var", stk_teleskop: "Gözlemdeyim", stk_mikroskop: "Yakından bakalım", stk_miknatis: "Çekim var", stk_simsek: "Şok!",
     stk_dunya: "Merhaba Dünya", stk_alkis: "Bravo!", stk_kalp: "Sevgiyle", stk_dusunce: "Hmm, teori…", stk_kahkaha: "Kuantum kahkaha",
     stk_vay: "Beyin yandı", stk_tamam: "Tamamdır", stk_uyku: "Entropi arttı", stk_yildiz: "Yıldızsın",
-    dm: "Mesajlar", dm_t: "✉️ Mesajlar", dm_none: "Henüz mesaj yok. Birinin profilini açıp “Mesaj”a basarak sohbet başlatabilirsin.", dm_btn: "✉️ Mesaj", dm_clear: "Sohbeti sil", dm_clear_ask: "{n} ile sohbetin silinsin mi? Mesajlar senden silinir ve geri getirilemez. Karşı taraf görmeye devam eder.", dm_cleared: "Sohbet silindi",
+    dm: "Mesajlar", dm_t: "✉️ Mesajlar", dm_none: "Henüz mesaj yok. Birinin profilini açıp “Mesaj”a basarak sohbet başlatabilirsin.", dm_btn: "✉️ Mesaj", dm_clear: "Sohbeti sil", dm_go: "Çöp kutusuna taşı", dm_undo: "Geri al", dm_i1: "30 gün içinde çöp kutusundan geri getirebilirsin.", dm_i2: "30 gün sonra senden kalıcı olarak silinir.", dm_i3: "Yalnızca senden kalkar; karşı taraf mesajları görmeye devam eder.", dm_cleared: "Sohbet çöp kutusuna taşındı", tr_t: "Çöp kutusu", tr_d: "Sildiğin sohbetler burada 30 gün durur, sonra kalıcı olarak silinir.", tr_none: "Çöp kutusu boş", tr_none_d: "Sildiğin sohbetler 30 gün burada durur ve geri getirilebilir.", tr_back: "Geri getir", tr_ok: "Sohbet geri getirildi", tr_no: "Geri getirilemedi", tr_del: "Kalıcı olarak sil", tr_del_q: "Sohbet kalıcı olarak silinsin mi? Mesajlar bir daha geri getirilemez.", tr_all: "Çöpü boşalt", tr_all_q: "Çöp kutusu boşaltılsın mı? İçindeki bütün sohbetler kalıcı olarak silinir ve geri getirilemez.", tr_gone: "Kalıcı olarak silindi", tr_left: "{n} gün kaldı", tr_left1: "1 gün kaldı",
     dm_ph: "Bir mesaj yaz…", dm_send: "Gönder", dm_you: "Sen: ", dm_cant: "Bu kişiye mesaj gönderemezsin.", dm_new: "Yeni mesaj",
     dm_policy: "Sana ilk mesajı kimler atabilir?", dm_p_everyone: "Herkes", dm_p_following: "Yalnızca takip ettiklerim (önerilen)", dm_p_nobody: "Hiç kimse",
     dm_safety: "Bu sohbeti yalnızca sen ve bu kişi okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters gelirse şikâyet et ya da kişiyi engelle.",
@@ -630,7 +637,12 @@ const params = new URLSearchParams(location.search);
 let lang = params.get("lang") || localStorage.getItem("lang") || ((navigator.language || "").startsWith("tr") ? "tr" : "en");
 const t = (k) => I18N[lang][k] ?? k;
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-function toast(m) { const e = $("#toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2000); }
+// ey: {ad, is} verilirse yazının yanında bir düğme çıkar (ör. Geri al) ve bildirim daha uzun kalır
+function toast(m, ey) {
+  const e = $("#toast"), kapat = () => e.classList.remove("show", "ey"); e.setAttribute("role", "status"); e.textContent = m; e.classList.toggle("ey", !!ey);
+  if (ey) { const b = el("button", null, ey.ad); b.type = "button"; b.onclick = () => { kapat(); ey.is(); }; e.append(b); }
+  e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(kapat, ey ? 6000 : 2000);
+}
 function ago(iso) {
   const m = (Date.now() - new Date(iso)) / 60000;
   if (m < 1) return t("now");
@@ -725,12 +737,19 @@ function muteBtn(g, kisa) { // kısa: sohbet üst çubuğunda yalnızca durum si
   b.onclick = async () => { b.disabled = true; await setMute(g, !g.muted); b.disabled = false; draw(); };
   draw(); return b;
 }
-// Sohbeti yalnızca kendin için sil (kurallar: sosyal/sohbet-sil.sql)
+// Sohbeti yalnızca kendin için sil (kurallar: sosyal/cop-kutusu.sql)
 async function chatDel(o, id, done) {
-  if (!id || !await ask(t("dm_clear_ask").replace("{n}", () => o.display_name), t("delete"))) return;
+  if (id && await onayla(t("dm_clear"), { evet: t("dm_go"), kirmizi: true, ic: "trash", kisi: kisiOnay(o), maddeler: [["undo", t("dm_i1")], ["clock", t("dm_i2")], ["eyeoff", t("dm_i3")]] })) await copeTasi(id, done);
+}
+const kisiOnay = (o) => { const w = el("div"); w.append(el("div", "name", o.display_name), el("div", "handle", "@" + o.username)); return [avNode(o), w]; };
+async function copeTasi(id, done) {
   const { error } = await sb.rpc("clear_conversation", { conv: id });
   if (error) return toast(t("error"));
-  toast(t("dm_cleared")); refreshUnread(); done();
+  refreshUnread(); done(); toast(t("dm_cleared"), { ad: t("dm_undo"), is: () => copGeri(id) });
+}
+async function copGeri(id) {
+  const { error } = await sb.rpc("sohbet_geri", { conv: id }); toast(t(error ? "tr_no" : "tr_ok"));
+  if (!error) { refreshUnread(); const q = new URLSearchParams(location.search); if (q.get("mesajlar") || q.get("cop")) route(); }
 }
 const chatOpts = (o, id, done) => [{ ad: t("pm_go"), ic: "user", is: () => go({ u: o.username }) }, ...(id ? [{ ad: t("dm_clear"), ic: "trash", kirmizi: true, is: () => chatDel(o, id, done) }] : [])];
 async function refreshUnread() {
@@ -1758,7 +1777,8 @@ const PSEL = "id,username,display_name,avatar,photo";
 function backTo(q, label) { const bk = el("a", "back muted", label); bk.href = link(q); bk.onclick = (e) => { e.preventDefault(); go(q); }; const tb = el("div", "tabs"); tb.append(bk); return tb; }
 async function renderInbox() {
   const M = $("#main"); M.replaceChildren(backTo({}, t("back_feed")));
-  M.append(el("h2", null, t("dm_t")));
+  const bas = el("div", "row ku-b"); bas.append(el("h2", null, t("dm_t"))); M.append(bas);
+  if (session && me) { const c = el("a", "ku-c"); c.href = link({ cop: 1 }); c.onclick = (e) => { e.preventDefault(); go({ cop: 1 }); }; c.append(icon("trash"), el("span", null, t("tr_t"))); bas.append(c); }
   if (!session || !me) { M.append(el("div", "empty", t("login_to"))); return; }
   const [{ data: convs, error }, { data: unr }, { data: gun }, { data: mut }] = await Promise.all([
     sb.from("conversations").select(`id,a,b,last_at,last_body,last_sender,pa:profiles!conversations_a_fkey(${PSEL}),pb:profiles!conversations_b_fkey(${PSEL}),grp:groups!conversations_group_id_fkey(id,slug,name,emoji)`)
@@ -1781,10 +1801,48 @@ async function renderInbox() {
     const top = el("div", "row"); const zm = el("span", "muted small", ago(c.last_at)); zm.style.cssText = "white-space:nowrap;margin-left:8px"; top.append(nm, zm); top.style.justifyContent = "space-between";
     w.append(top, el("div", "last", (c.last_sender === me.id ? t("dm_you") : "") + BAG.ozet(c.last_body)));
     a.append(gr ? el("div", "gem", gr.emoji) : avNode(o), w); if (n) a.append(el("span", "dot"));
-    if (!gr) { const L = () => chatOpts(o, c.id, () => { a.remove(); if (!box.children.length) renderInbox(); }); a.append(menuDugme(L, t("pm_opts"))); menuBasili(a, (yer) => menuAc(yer, L())); }
-    box.append(a);
+    if (!gr) { const cikar = () => { k.remove(); if (!box.children.length) renderInbox(); }, L = () => chatOpts(o, c.id, cikar), k = kaydir(a, t("delete"), () => copeTasi(c.id, cikar)); box.append(k); a.append(menuDugme(L, t("pm_opts"))); menuBasili(a, (yer) => menuAc(yer, L())); }
+    else box.append(a);
   }
   M.append(box);
+}
+// Dokunmatik ekranda satırı sola kaydırınca sağında "Sil" çıkar; aynı anda tek satır açık kalır
+let kayAcik = null;
+function kaydir(a, ad, is) {
+  const EN = 92, k = el("div", "kay"), b = el("button", "kay-s"); b.type = "button"; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); b.append(icon("trash"), el("span", null, ad)); k.append(b, a);
+  let x0 = 0, y0 = 0, bas = 0, dx = 0, yon = 0, oldu = false;
+  const koy = (x, yum) => { a.style.transition = yum ? "" : "none"; a.style.transform = x ? `translateX(${x}px)` : ""; dx = x; };
+  const kapat = () => { koy(0, true); k.classList.remove("acik"); if (kayAcik === kapat) kayAcik = null; };
+  b.onclick = () => { kapat(); is(); };
+  a.addEventListener("touchstart", (e) => { if (kayAcik && kayAcik !== kapat) kayAcik(); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; bas = dx; yon = 0; oldu = false; }, { passive: true });
+  a.addEventListener("touchmove", (e) => {
+    const x = e.touches[0].clientX - x0, y = e.touches[0].clientY - y0;
+    if (!yon) { if (Math.abs(x) < 10 && Math.abs(y) < 10) return; yon = Math.abs(x) > Math.abs(y) * 1.3 ? 1 : 2; if (yon === 1) k.classList.add("acik"); }
+    if (yon === 1) { if (e.cancelable) e.preventDefault(); oldu = true; koy(Math.max(-EN, Math.min(0, bas + x)), false); }
+  }, { passive: false });
+  const son = () => { if (yon !== 1) return; if (dx < -EN / 2) { koy(-EN, true); kayAcik = kapat; } else kapat(); };
+  a.addEventListener("touchend", son); a.addEventListener("touchcancel", son);
+  a.addEventListener("click", (e) => { if (oldu || dx) { e.preventDefault(); e.stopImmediatePropagation(); if (!oldu) kapat(); oldu = false; } }, true);
+  return k;
+}
+async function renderTrash() {
+  const M = $("#main"); M.replaceChildren(backTo({ mesajlar: 1 }, "← " + t("dm")));
+  const bas = el("div", "row ku-b"); bas.append(el("h2", null, t("tr_t"))); M.append(bas);
+  if (!session || !me) { M.append(el("div", "empty", t("login_to"))); return; }
+  const { data, error } = await sb.rpc("cop_kutusu"); if (error) { M.append(el("div", "empty", t("error"))); return; }
+  const bos = () => { const b = el("div", "empty ku-bos"); b.append(icon("trash"), el("h3", null, t("tr_none")), el("p", "muted small", t("tr_none_d"))); return b; };
+  if (!Array.isArray(data) || !data.length) { M.append(bos()); return; }
+  const hep = el("button", "ghost ku-c", t("tr_all")); hep.type = "button"; bas.append(hep);
+  const box = el("div", "card inbox"), ac = el("p", "muted small", t("tr_d")); box.style.padding = "0"; M.append(ac, box);
+  const bitti = () => { if (!box.children.length) { ac.remove(); hep.remove(); box.replaceWith(bos()); } };
+  hep.onclick = async () => { if (!await onayla(t("tr_all_q"), { evet: t("tr_all"), kirmizi: true, ic: "trash" })) return; const { error } = await sb.rpc("cop_bosalt", { conv: null }); if (error) return toast(t("error")); box.replaceChildren(); bitti(); toast(t("tr_gone")); };
+  for (const s of data) {
+    const r = el("div", "cop"), w = el("div", "grow"), g = Math.max(1, Math.ceil((new Date(s.son_tarih) - Date.now()) / 864e5)); w.style.minWidth = "0";
+    w.append(el("div", "name", s.kisi.display_name), el("div", "last", (s.benden ? t("dm_you") : "") + BAG.ozet(s.ozet)), el("div", "ku-g", g === 1 ? t("tr_left1") : t("tr_left").replace("{n}", g)));
+    const ge = el("button"); ge.type = "button"; ge.append(icon("undo"), el("span", null, t("tr_back"))); ge.onclick = async () => { ge.disabled = true; const { error } = await sb.rpc("sohbet_geri", { conv: s.id }); if (error) { ge.disabled = false; return toast(t("tr_no")); } r.remove(); bitti(); refreshUnread(); toast(t("tr_ok")); };
+    const si = el("button", "ghost mn-d"); si.type = "button"; si.title = t("tr_del"); si.setAttribute("aria-label", si.title); si.append(icon("trash")); si.onclick = async () => { if (!await onayla(t("tr_del_q"), { evet: t("tr_del"), kirmizi: true, ic: "trash", kisi: kisiOnay(s.kisi) })) return; const { error } = await sb.rpc("cop_bosalt", { conv: s.id }); if (error) return toast(t("error")); r.remove(); bitti(); toast(t("tr_gone")); };
+    r.append(avNode(s.kisi), w, ge, si); box.append(r);
+  }
 }
 const STICKERS = { eureka: "💡", roket: "🚀", atom: "⚛️", elma: "🍎", karadelik: "🕳️", saturn: "🪐", dna: "🧬", teleskop: "🔭", mikroskop: "🔬", miknatis: "🧲",
   simsek: "⚡", dunya: "🌍", alkis: "👏", kalp: "❤️", dusunce: "🤔", kahkaha: "😂", vay: "🤯", tamam: "👍", uyku: "😴", yildiz: "⭐" };
@@ -2910,6 +2968,7 @@ async function route() {
   chatHook = null; if (chatCleanup) { chatCleanup(); chatCleanup = null; } document.body.classList.remove("chatopen");
   if (q.get("bildirim")) return renderNotifs();
   if (q.get("mesajlar")) return renderInbox();
+  if (q.get("cop")) return renderTrash();
   if (q.get("mesaj")) return renderChat(q.get("mesaj"));
   if (q.get("gruplar")) return renderGroups();
   if (q.get("verilerim")) return renderMyData();

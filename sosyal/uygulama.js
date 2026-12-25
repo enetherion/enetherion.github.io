@@ -134,9 +134,9 @@
   const NAV = [
     ["/", "🧪", "Simülasyonlar", "Simulations", (p, q) => p === "/"],
     ["/kesifler/", "🔭", "Keşifler", "Discover", (p) => p.startsWith("/kesifler/")],
-    ["/topluluk/", "👥", "Topluluk", "Community", (p, q) => p.startsWith("/topluluk/") && !q.has("mesajlar") && !q.has("mesaj") && !q.has("bildirim")],
+    ["/topluluk/", "👥", "Topluluk", "Community", (p, q) => p.startsWith("/topluluk/") && !q.has("mesajlar") && !q.has("cop") && !q.has("mesaj") && !q.has("bildirim")],
     ["/videolar/", "🎬", "Videolar", "Videos", (p) => p.startsWith("/videolar/")],
-    ["/topluluk/?mesajlar=1", "✉️", "Mesajlar", "Messages", (p, q) => p.startsWith("/topluluk/") && (q.has("mesajlar") || q.has("mesaj"))],
+    ["/topluluk/?mesajlar=1", "✉️", "Mesajlar", "Messages", (p, q) => p.startsWith("/topluluk/") && (q.has("mesajlar") || q.has("cop") || q.has("mesaj"))],
   ];
   const navPages = /^\/(|kesifler\/|topluluk\/|videolar\/)$/.test(location.pathname);
   let nav = null;
