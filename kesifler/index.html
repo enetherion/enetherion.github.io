@@ -130,6 +130,16 @@
   .tabs .n { font-family:var(--mono); font-size:11px !important; }
   .tabs button.on .n { color:var(--accent) !important; }
   @media (max-width:600px) { main { padding:24px 16px 72px; } .row { grid-template-columns:92px 1fr !important; gap:12px !important; } .thumb { width:92px !important; height:66px !important; } .row h2 { font-size:17px !important; } }
+  .wteklif { padding:16px 0; }
+  .wteklif p { margin:0 0 12px; color:var(--muted); font-size:14px; overflow-wrap:anywhere; }
+  .wgo { height:36px; padding:0 14px; border:1px solid var(--line2); border-radius:6px; background:none; color:var(--text); font:500 14px var(--sans); cursor:pointer; }
+  .wgo:hover { border-color:var(--muted); }
+  .wgo:disabled { color:var(--faint); cursor:default; }
+  .wsayi, .whata { margin:0 0 12px; color:var(--muted); font-size:13px; }
+  #wsort[hidden] { display:none; }
+  #world .section-h { flex-wrap:wrap; gap:8px 16px; }
+  #wdil { height:34px; padding:0 10px; border:1px solid var(--line2); border-radius:6px; background:var(--panel); color:var(--text); font:14px var(--sans); }
+  #q::-webkit-search-cancel-button { display:none; }
 </style>
 <!--META-->
 <meta name="description" content="Space and physics news, new arXiv papers and the classic papers that changed physics, in one place. Uzay ve fizik haberleri, yeni arXiv makaleleri ve fiziği değiştiren klasik makaleler tek yerde.">
@@ -184,6 +194,7 @@
   <section id="world" hidden>
     <div class="section-h">
       <h3 data-i18n="world_h"></h3>
+      <select id="wdil"></select>
       <div class="sort" id="wsort">
         <button data-s="relevance_score:desc" class="on" data-i18n="w_rel"></button>
         <button data-s="cited_by_count:desc" data-i18n="w_cited"></button>
@@ -215,7 +226,7 @@ const I18N = {
     expand: "More", collapse: "Less", cites: "citations",
     k_haber: "News", k_makale: "New paper", k_klasik: "Classic", k_dunya: "Research",
     world_h: "🌍 Research papers worldwide", world_hint: "From OpenAlex, an open catalogue of over 250 million scholarly works. Results are in their original language.",
-    w_rel: "Most relevant", w_cited: "Most cited", w_new: "Newest", w_err: "The worldwide search is not available right now.", w_wait: "Searching…",
+    w_rel: "Most relevant", w_cited: "Most cited", w_new: "Newest", w_err: "The worldwide search is not available right now.", w_wait: "Searching…", w_go: "Search worldwide", w_lang: "All languages", w_langa: "Language of the works", w_offer: "Look for “{q}” in more than 250 million scholarly works.", w_more: "Show more", w_count: "{n} works found", w_cr: "Results from Crossref. OpenAlex's free daily limit for this connection has been used up, so the field and language filters do not apply.",
     ago_m: "min ago", ago_h: "h ago", ago_d: "d ago", just: "just now",
     note: "News and papers are collected automatically every hour and shown in their original language. Headlines link to the original source, where the full story lives. Images are shown only from sources that publish them under an open licence (ESO, ESA/Webb, ESA/Hubble, NOIRLab: CC BY 4.0), with their credit. New paper details come from arXiv and, region by region, from OpenAlex (metadata CC0), so work from Türkiye, Asia, Africa, Latin America and elsewhere appears alongside US and European research; arXiv papers are preprints and may not yet be peer-reviewed. The archive and the worldwide search use OpenAlex (CC0); citation counts are from the day a work was added. This site is not affiliated with or endorsed by any of these organisations.",
     sims: { "cift-sarkac": "Double Pendulum", yorunge: "Gravity", dalgalar: "Waves", elektrik: "Electric field", gaz: "Gas", optik: "Light", kuantum: "Quantum", gorelilik: "Relativity", ruzgar: "Wind tunnel", devre: "Circuits", manyetizma: "Magnetism", roket: "Rockets", karadelik: "Black hole", ses: "Sound" },
@@ -231,7 +242,7 @@ const I18N = {
     expand: "Devamı", collapse: "Kısalt", cites: "atıf",
     k_haber: "Haber", k_makale: "Yeni makale", k_klasik: "Klasik", k_dunya: "Araştırma",
     world_h: "🌍 Dünyadaki bilimsel makaleler", world_hint: "250 milyondan fazla bilimsel çalışmayı içeren açık katalog OpenAlex'ten. Sonuçlar orijinal dillerindedir.",
-    w_rel: "En ilgili", w_cited: "En çok atıf alan", w_new: "En yeni", w_err: "Dünya çapındaki arama şu an kullanılamıyor.", w_wait: "Aranıyor…",
+    w_rel: "En ilgili", w_cited: "En çok atıf alan", w_new: "En yeni", w_err: "Dünya çapındaki arama şu an kullanılamıyor.", w_wait: "Aranıyor…", w_go: "Dünyada ara", w_lang: "Tüm diller", w_langa: "Çalışmaların dili", w_offer: "“{q}” ifadesini 250 milyondan fazla bilimsel çalışmada ara.", w_more: "Daha fazla göster", w_count: "{n} çalışma bulundu", w_cr: "Sonuçlar Crossref'ten. Bu bağlantının OpenAlex'teki ücretsiz günlük hakkı doldu; alan ve dil süzgeci bu sonuçlara uygulanmıyor.",
     ago_m: "dk önce", ago_h: "sa önce", ago_d: "gün önce", just: "az önce",
     note: "Haberler ve makaleler her saat otomatik toplanır ve orijinal dillerinde (çoğunlukla İngilizce) gösterilir. Başlıklar, haberin tamamının bulunduğu asıl kaynağa gider. Görseller yalnızca açık lisansla yayınlayan kaynaklardan (ESO, ESA/Webb, ESA/Hubble, NOIRLab: CC BY 4.0), kredileriyle gösterilir. Yeni makale bilgileri arXiv'den ve bölge bölge OpenAlex'ten gelir (künye bilgileri CC0); böylece Türkiye, Asya, Afrika, Latin Amerika ve diğer bölgelerden çalışmalar da ABD ve Avrupa araştırmalarının yanında görünür. arXiv makaleleri ön baskıdır ve henüz hakem değerlendirmesinden geçmemiş olabilir. Arşiv ve dünya çapındaki arama OpenAlex (CC0) kullanır; atıf sayıları çalışmanın arşive eklendiği güne aittir. Bu site bu kuruluşların hiçbiriyle bağlantılı değildir ve onlar tarafından onaylanmamıştır.",
     sims: { "cift-sarkac": "Çift sarkaç", yorunge: "Kütleçekim", dalgalar: "Dalgalar", elektrik: "Elektrik alanı", gaz: "Gaz", optik: "Işık", kuantum: "Kuantum", gorelilik: "Görelilik", ruzgar: "Rüzgâr tüneli", devre: "Devreler", manyetizma: "Manyetizma", roket: "Roketler", karadelik: "Kara delik", ses: "Ses" },
@@ -653,31 +664,82 @@ async function arsivOzet(o) {
 // =====================================================================
 // DÜNYA ÇAPINDA ARAMA (OpenAlex, CORS açık, anahtar gerekmez)
 // =====================================================================
-let wTimer = null, wSeq = 0;
-function worldSearch() {
-  clearTimeout(wTimer);
+// Bağlantı başına günlük ücretsiz hak sınırlı (yaklaşık 100 arama): yazarken değil, düğmeyle ya da Enter ile aranır.
+// Hak dolunca ya da OpenAlex yanıt vermezse Crossref'e geçilir. Aynı arama bu ziyarette ikinci kez sorulmaz.
+let wSeq = 0, wDil = "";
+const WDILLER = ["tr", "en", "de", "fr", "es", "pt", "it", "nl", "pl", "ru", "uk", "ar", "fa", "id", "zh", "ja", "ko"];
+function dilCiz() {
+  const s = $("#wdil"), ad = new Intl.DisplayNames([lang], { type: "language" });
+  const buyuk = (x) => x.charAt(0).toLocaleUpperCase(lang) + x.slice(1);
+  s.replaceChildren(new Option(t("w_lang"), ""), ...WDILLER.map((k) => new Option(buyuk(ad.of(k)), k)));
+  s.value = wDil; s.setAttribute("aria-label", t("w_langa"));
+}
+const wDepo = new Map();
+const wAnahtar = () => [query.trim(), alanFilter || "", wSort, wDil].join("|");
+function worldSearch() { // sorgu ya da süzgeç değişti: önceden arandıysa sonucu, aranmadıysa düğmeyi göster
   const q = query.trim();
+  wSeq++;
   $("#world").hidden = q.length < 3;
+  $("#wsort").hidden = !wDepo.has(wAnahtar());
   if (q.length < 3) return;
-  const W = $("#wlist"); W.replaceChildren(el("div", "empty", t("w_wait")));
-  wTimer = setTimeout(async () => {
-    const my = ++wSeq;
-    const api = "https://api.openalex.org/works?per-page=15&search=" + encodeURIComponent(englishQuery(q)) + "&sort=" + wSort +
-      (alanFilter ? "&filter=primary_topic.field.id:" + ALANLAR[alanFilter].oa : "") +
-      "&select=id,doi,display_name,publication_year,cited_by_count,authorships,primary_location,open_access,abstract_inverted_index";
-    try {
-      const r = await fetch(api);
-      if (!r.ok) throw new Error(r.status);
-      const d = await r.json();
-      if (my !== wSeq) return;
-      W.replaceChildren();
-      const res = (d.results || []).map(oaItem);
-      if (!res.length) W.appendChild(el("div", "empty", t("none")));
-      for (const o of res) W.appendChild(row(o));
-    } catch {
-      if (my === wSeq) W.replaceChildren(el("div", "empty", t("w_err")));
-    }
-  }, 450);
+  if (wDepo.has(wAnahtar())) return worldCiz(wDepo.get(wAnahtar()));
+  const kutu = el("div", "wteklif"), b = el("button", "wgo", t("w_go"));
+  b.type = "button"; b.onclick = () => worldGetir();
+  kutu.append(el("p", null, t("w_offer").replace("{q}", () => q)), b);
+  $("#wlist").replaceChildren(kutu);
+}
+async function openalexAra(q, sayfa) {
+  const suz = [alanFilter && "primary_topic.field.id:" + ALANLAR[alanFilter].oa, wDil && "language:" + wDil].filter(Boolean).join(",");
+  const soz = wDil === "tr" ? q : englishQuery(q); // Türkçe çalışmalarda sözcük İngilizceye çevrilmez
+  const r = await fetch("https://api.openalex.org/works?per-page=25&page=" + sayfa + "&search=" + encodeURIComponent(soz) + "&sort=" + wSort +
+    (suz ? "&filter=" + suz : "") +
+    "&select=id,doi,display_name,publication_year,cited_by_count,authorships,primary_location,open_access,abstract_inverted_index");
+  if (!r.ok) throw new Error(r.status);
+  const d = await r.json();
+  return { ler: (d.results || []).map(oaItem), toplam: d.meta ? d.meta.count : 0 };
+}
+async function crossrefAra(q, sayfa) {
+  const sira = { "relevance_score:desc": "relevance", "cited_by_count:desc": "is-referenced-by-count", "publication_date:desc": "issued" }[wSort];
+  const r = await fetch("https://api.crossref.org/works?rows=25&offset=" + (sayfa - 1) * 25 + "&query=" + encodeURIComponent(englishQuery(q)) + "&sort=" + sira +
+    "&order=desc&select=DOI,title,author,issued,is-referenced-by-count,container-title");
+  if (!r.ok) throw new Error(r.status);
+  const d = (await r.json()).message;
+  return { toplam: d["total-results"], ler: (d.items || []).filter((x) => x.title && x.title[0]).map((x) => {
+    const y = (x.author || []).map((a) => a.name || [a.given, a.family].filter(Boolean).join(" ")).filter(Boolean);
+    const baslik = new DOMParser().parseFromString(x.title[0], "text/html").body.textContent;
+    return { tur: "dunya", kaynak: "crossref", baslik, ozet: "", yazar: y.slice(0, 3).join(", ") + (y.length > 3 ? ` +${y.length - 3}` : ""),
+      yil: x.issued?.["date-parts"]?.[0]?.[0], atif: x["is-referenced-by-count"], yer: (x["container-title"] || [])[0] || "",
+      link: "https://doi.org/" + encodeURI(x.DOI).replace(/#/g, "%23").replace(/\?/g, "%3F"), sim: simFor(baslik), ulkeler: [] };
+  }) };
+}
+async function worldGetir() {
+  const q = query.trim(), k = wAnahtar(), my = ++wSeq;
+  if (q.length < 3) return;
+  const D = wDepo.get(k) || { ler: [], sayfa: 0, toplam: 0, crossref: false };
+  $("#wsort").hidden = false;
+  if (!D.sayfa) $("#wlist").replaceChildren(el("div", "empty", t("w_wait")));
+  else { const b = $("#wlist .wgo"); if (b) { b.disabled = true; b.textContent = t("w_wait"); } }
+  try {
+    let y;
+    if (!D.crossref) try { y = await openalexAra(q, D.sayfa + 1); } catch (e) { if (D.sayfa) throw e; D.crossref = true; }
+    if (!y) y = await crossrefAra(q, D.sayfa + 1);
+    D.sayfa++; D.toplam = y.toplam; D.ler.push(...y.ler); D.son = !y.ler.length || D.sayfa * 25 >= y.toplam || D.sayfa >= 40;
+    wDepo.set(k, D);
+    if (my === wSeq) worldCiz(D);
+  } catch {
+    if (my !== wSeq) return;
+    if (D.sayfa) { worldCiz(D); $("#wlist .wgo")?.before(el("p", "whata", t("w_err"))); }
+    else $("#wlist").replaceChildren(el("div", "empty", t("w_err")));
+  }
+}
+function worldCiz(D) {
+  const W = $("#wlist"); W.replaceChildren();
+  $("#wsort").hidden = false;
+  if (D.crossref) W.appendChild(el("p", "whata", t("w_cr")));
+  if (!D.ler.length) return void W.appendChild(el("div", "empty", t("none")));
+  W.appendChild(el("p", "wsayi", t("w_count").replace("{n}", D.toplam.toLocaleString(lang))));
+  for (const o of D.ler) W.appendChild(row(o));
+  if (!D.son) { const k = el("div", "wteklif"), b = el("button", "wgo", t("w_more")); b.type = "button"; b.onclick = () => worldGetir(); k.append(b); W.appendChild(k); }
 }
 // OpenAlex özeti "ters dizin" olarak verir: kelimeleri yerlerine koyup metni yeniden kur
 function abstractFrom(inv) {
@@ -729,14 +791,19 @@ $("#q").addEventListener("input", (e) => {
   clearTimeout(rTimer); rTimer = setTimeout(() => { render(); syncUrl(); }, 120);
   worldSearch();
 });
-$("#q").addEventListener("keydown", (e) => { if (e.key === "Escape") $("#clear").click(); });
+$("#q").addEventListener("keydown", (e) => { if (e.key === "Escape") $("#clear").click(); if (e.key === "Enter" && !e.isComposing && !wDepo.has(wAnahtar())) worldGetir(); });
 $("#clear").onclick = () => { $("#q").value = ""; query = ""; render(); worldSearch(); syncUrl(); $("#q").focus(); };
 $("#more").onclick = () => { shown += 30; if (tab === "arsiv" && AR.ler.length < shown && !AR.son && !AR.bekle) arsivYukle(true); render(); };
 document.querySelectorAll("#wsort button").forEach((b) => (b.onclick = () => {
   wSort = b.dataset.s;
   document.querySelectorAll("#wsort button").forEach((x) => x.classList.toggle("on", x === b));
-  worldSearch();
+  if (wDepo.has(wAnahtar())) worldSearch(); else worldGetir();
 }));
+$("#wdil").onchange = (e) => {
+  const arandi = !$("#wsort").hidden;
+  wDil = e.target.value;
+  if (arandi && !wDepo.has(wAnahtar())) worldGetir(); else worldSearch();
+};
 $("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; applyLang(); syncUrl(); };
 window.addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); } });
 
@@ -746,6 +813,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-ph]").forEach((e) => (e.placeholder = t(e.dataset.i18nPh)));
   $("#lang").textContent = lang === "en" ? "TR" : "EN";
   $("#note").textContent = t("note");
+  dilCiz(); worldSearch();
   document.title = t("title") + " · Enetherion";
   render();
 }
@@ -757,7 +825,6 @@ $("#q").value = query;
 if (alanFilter && ALANLAR[alanFilter].arsiv && tab !== "arsiv") alanFilter = null;
 applyLang();
 Arsiv.hazirla().then((d) => { AR.dizin = d; AR.sayi = d.toplam; render(); }).catch(() => { AR.hata = true; render(); });
-worldSearch();
 fetch("../veri/kesifler.json?v=" + Math.floor(Date.now() / 600000))
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((d) => { data = d; render(); })
