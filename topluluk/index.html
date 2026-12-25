@@ -216,11 +216,6 @@
   .popt.on { outline:2px solid var(--accent); }
   .pfill { position:absolute; inset:0 auto 0 0; background:rgba(110,160,255,.25); transition:width .3s; }
   .plab, .pn { position:relative; } .pn { font-size:12px; color:var(--muted); white-space:nowrap; }
-  .betaw { padding-bottom:0; }
-  .beta { font-size:13px; border-bottom:1px solid var(--line, var(--border)); }
-  .beta summary { cursor:pointer; line-height:1.45; padding:10px 0; color:var(--muted); }
-  .beta summary b { font-weight:500; color:var(--text); }
-  .beta[open] { padding-bottom:12px; }
   .yp > * + * { margin-top:10px; } .yp h3 { margin-bottom:0; } .yp input { width:100%; } .yp .row input { flex:1; width:auto; min-width:0; }
   .ypr { border-top:1px solid var(--line, var(--border)); padding-top:10px; } .ypr span { overflow-wrap:anywhere; }
   .ypk { font:500 40px/1.2 var(--mono); letter-spacing:.06em; color:var(--text); user-select:all; }
@@ -238,8 +233,6 @@
   .gk { margin:28px 0 0; } .gk a.h { display:block; padding:12px 0; border-top:1px solid var(--line, var(--border)); color:var(--text); text-decoration:none; font:500 16.5px/1.35 var(--serif); }
   .gk a.h small { display:block; margin-bottom:3px; font:400 11px var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
   .gk .ey { display:block; margin-bottom:10px; } .gk a.all { display:inline-block; margin-top:4px; padding:8px 0; color:var(--accent); font-size:14px; text-decoration:none; }
-  .beta ul { margin:0 0 2px 18px; padding:0; color:var(--text); line-height:1.5; }
-  .beta li { margin:3px 0; }
   #dProfile { max-height:92vh; overflow-y:auto; }
   #dProfile .picrow .av.big { margin:0; }
   .flabel { font-size:13px; color:var(--muted); margin:8px 0 -2px; }
@@ -326,10 +319,6 @@
   </div>
 </header>
 
-<div class="wrap betaw"><details class="beta" id="beta">
-  <summary><b data-i18n="beta_t"></b> <span data-i18n="beta_s"></span></summary>
-  <ul><li data-i18n="beta_0"></li><li data-i18n="beta_1"></li><li data-i18n="beta_2"></li><li data-i18n="beta_3"></li><li data-i18n="beta_4"></li><li data-i18n="beta_5"></li></ul>
-</details></div>
 <main class="wrap" id="main"></main>
 
 <!-- Giriş -->
@@ -487,13 +476,7 @@ const I18N = {
     del_reason: "Reason for deleting", del_note: "Details (optional)", del_type: "Type {w} to confirm",
     dr_spam: "Spam or advertising", dr_abuse: "Harassment or hate", dr_nsfw: "Inappropriate content", dr_fake: "Fake account / impersonation", dr_child: "Under 15", dr_test: "Test account", dr_other: "Other",
     a_history: "Moderation log", h_delete: "deleted", h_ban: "banned", h_unban: "unbanned", joined: "Joined",
-    beta_t: "In testing.", beta_s: "Don't share personal information.", beta_0: "The community is in testing. Use it at your own risk; we are not responsible for any loss or harm.",
     gd_e: "Today's experiment", gd_go: "Try it", gd_yaz: "What did you find?", gd_ph: "What did you find in {n}?", gk_t: "Worth talking about", gk_go: "All discoveries",
-    beta_1: "Don't post your real address, phone number, school, ID, passwords or photos that reveal personal details.",
-    beta_2: "Posts, photos, videos and accounts may be reset, changed or deleted without notice while we test.",
-    beta_3: "Features can break, show errors or behave unexpectedly; there is no guarantee of uptime or data backup.",
-    beta_4: "Automatic content screening isn't ready yet; if you see something harmful, use “Report”.",
-    beta_5: "By using the community during this phase you accept these risks. Simulations and Discoveries are not affected.",
     gif_ph: "Search KLIPY", gif_device: "From device", gif_none: "No GIFs found.", gif_off: "GIF search isn't set up yet.",
     dm_attach: "Attach", dm_a_media: "Photo / video", dm_a_stk: "Sticker", dm_a_sim: "Simulation", dm_a_poll: "Poll",
     dm_votes: "votes", dm_more: "Show more", dm_sim_open: "Open", dm_sim_sub: "Interactive simulation",
@@ -604,13 +587,7 @@ const I18N = {
     del_reason: "Silme sebebi", del_note: "Ayrıntı (isteğe bağlı)", del_type: "Onaylamak için {w} yaz",
     dr_spam: "Spam veya reklam", dr_abuse: "Taciz veya nefret söylemi", dr_nsfw: "Uygunsuz içerik", dr_fake: "Sahte hesap / taklit", dr_child: "15 yaşından küçük", dr_test: "Test hesabı", dr_other: "Diğer",
     a_history: "Yönetim kaydı", h_delete: "sildi", h_ban: "engelledi", h_unban: "engeli kaldırdı", joined: "Katılım",
-    beta_t: "Deneme aşamasında.", beta_s: "Kişisel bilgilerini paylaşma.", beta_0: "Topluluk test aşamasında. Kullanım riski sana aittir; oluşabilecek kayıp ya da zararlardan sorumlu değiliz.",
     gd_e: "Günün deneyi", gd_go: "Dene", gd_yaz: "Ne buldun?", gd_ph: "{n} deneyinde ne buldun?", gk_t: "Konuşmaya değer", gk_go: "Bütün keşifler",
-    beta_1: "Gerçek adresini, telefon numaranı, okulunu, kimlik bilgilerini, şifrelerini ya da kişisel bilgi içeren fotoğrafları paylaşma.",
-    beta_2: "Test süresince gönderiler, fotoğraflar, videolar ve hesaplar haber verilmeden sıfırlanabilir, değiştirilebilir ya da silinebilir.",
-    beta_3: "Özellikler bozulabilir, hata verebilir ya da beklenmedik davranabilir; kesintisiz çalışma ya da veri yedeği garantisi yoktur.",
-    beta_4: "Otomatik içerik denetimi henüz hazır değil; zararlı bir şey görürsen “Şikâyet et”i kullan.",
-    beta_5: "Bu aşamada topluluğu kullanarak bu riskleri kabul etmiş olursun. Simülasyonlar ve Keşifler bundan etkilenmez.",
     gif_ph: "KLIPY'de ara", gif_device: "Cihazdan", gif_none: "GIF bulunamadı.", gif_off: "GIF araması henüz kurulmadı.",
     dm_attach: "Ek", dm_a_media: "Fotoğraf / video", dm_a_stk: "Çıkartma", dm_a_sim: "Simülasyon", dm_a_poll: "Anket",
     dm_votes: "oy", dm_more: "Devamını göster", dm_sim_open: "Aç", dm_sim_sub: "Etkileşimli simülasyon",
