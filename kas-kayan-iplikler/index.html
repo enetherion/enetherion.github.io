@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/kas-kayan-iplikler.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How a Muscle Contracts · Enetherion</title>
+<meta name="description" content="The filaments do not shrink, they slide past each other. İplikler kısalmıyor, birbirinin üstünde kayıyor.">
+<meta property="og:title" content="How a Muscle Contracts · Kas Nasıl Kasılır?">
+<meta property="og:description" content="The filaments do not shrink, they slide past each other.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/kas-kayan-iplikler.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let L = 2.3, ev = 0, bas_, iz = [], v = 0; const ky = (l) => (l <= 1.27 || l >= 3.65 ? 0 : l < 1.67 ? 0.84 * (l - 1.27) / 0.4 : l < 2 ? 0.84 + 0.16 * (l - 1.67) / 0.33 : l <= 2.25 ? 1 : (3.65 - l) / 1.4), hill = (F) => 0.25 * (1 - F) / (F + 0.25); // sarkomer boyu µm; v/vmax
+Deney({
+  id: "kas-kayan-iplikler", h: 1 / 60,
+  ayar: { ca: { ad: ["Kalsiyum (beyinden gelen emir)", "Calcium (order from the brain)"], min: 0, max: 100, adim: 1, d: 100, birim: "%" }, yuk: { ad: ["Kaldırılan yük", "Load to lift"], min: 0, max: 120, adim: 1, d: 25, birim: "%" }, atp: { ad: ["Enerji (ATP)", "Energy (ATP)"], d: true } },
+  hazir: [[["Kasılıyor", "Contracting"], {}], [["Gevşek", "Relaxed"], { ca: 0 }], [["Ağır yük", "Heavy load"], { yuk: 85 }], [["Enerji yok", "No energy"], { atp: false }]],
+  dugme: [[["Kas / gevşet", "Contract / relax"], (S) => S.ayarla({ ca: S.v.ca > 50 ? 0 : 100 }, false)]],
+  ipucu: ["Kırmızı kollar tutup çekiyor, bırakıp yeniden tutuyor", "The red arms grab, pull, let go and grab again"],
+  olcum: [[["Birimin boyu", "Length of one unit"], () => D.f(L, 2) + " µm"], [["Verebileceği kuvvet", "Force it can give"], (S) => "%" + S.f(100 * ky(L) * S.v.ca / 100, 0)], [["Kısalma hızı", "Shortening speed"], () => "%" + D.f(100 * Math.max(0, v), 0)], [["Tutan kol", "Arms holding"], () => String(bas_ ? bas_.filter((b) => b.t).length : 0)]],
+  bilgi: [["Kasın içinde iki tür iplik üst üste dizilidir: kalın miyozin ve ince aktin. Kasılırken ikisi de kısalmaz, yalnızca iç içe kayar.", "Inside a muscle two kinds of filament lie side by side: thick myosin and thin actin. When it contracts neither gets shorter; they slide into each other."], ["Miyozinin binlerce küçük kolu aktini tutar, büker ve bırakır. Her kol tek seferde bir metrenin yüz milyonda biri kadar çeker, ama milyarlarcası birlikte seni havaya zıplatır.", "Myosin has thousands of little arms that grab actin, bend and let go. Each pull moves it a hundred-millionth of a metre, yet billions together make you jump."], ["Emir kalsiyumla gelir, yakıt ATP'dir. ATP biterse kollar bırakamaz ve kas kilitlenir; ölümden sonraki sertlik budur. Ağır yükte kas yavaşlar, çok gerilmiş ya da çok kısalmış kas da zayıftır. Andrew ve Hugh Huxley bunu 1954'te iki ayrı ekiple buldu.", "The order comes as calcium, the fuel is ATP. Without ATP the arms cannot let go and the muscle locks, which is why bodies stiffen after death. Under a heavy load it slows, and a muscle stretched or shortened too far is weak. Andrew Huxley and Hugh Huxley found this in 1954, in two separate teams."]],
+  kur() { L = 2.75; iz = []; v = 0; bas_ = []; for (const sat of [0, 1]) for (const s of [-1, 1]) for (const u of [-1, 1]) for (let i = 0; i < 9; i++) bas_.push({ sat, s, u, x: 0.12 + i * 0.075, f: Math.random(), t: 0 }); this.y = 0; },
+  adim(S, h) { ev += h; const F0 = ky(L) * S.v.ca / 100, F = S.v.yuk / 100; let hd = 0; if (S.v.atp) { if (F0 <= 0.02) hd = L < 2.75 ? -0.5 : 0; else { const r = F / F0; hd = r < 1 ? hill(r) : -Math.min(0.6, (r - 1) * 0.9); } } if (!S.v.atp) hd = 0; v += (hd - v) * Math.min(1, h * 6); L = Math.max(1.55, Math.min(3.1, L - v * h * 0.32)); if (L <= 1.56 || L >= 3.09) v *= 0.9; const uc = 0.8 - (L / 2 - 1); // aktin ucunun ortadan uzaklığı (µm): L/2 - 1
+    for (const b of bas_) { const ic = b.x > L / 2 - 1; if (!S.v.atp) { b.t = ic && S.v.ca > 5 ? 1 : 0; continue; } b.f += h * (0.45 + 2.2 * Math.max(0, v)) * (S.v.ca > 3 ? 1 : 0); if (b.f >= 1) b.f = 0; b.t = ic && S.v.ca > 3 && b.f < 0.5 && ((b.x * 97 + b.sat * 7 + b.s * 3) % 1 + 1) % 1 < S.v.ca / 100 + 0.02 ? 1 : 0; } iz.push([ev, L]); while (iz[0][0] < ev - 10) iz.shift(); },
+  ciz(S, c) {
+    const W = S.W, b = S.bol(0.28), H = b.sahne.h, tel = S.tel; c.fillStyle = S.gecis(0, 0, 0, H, "#1c0f14", "#2c161b"); c.fillRect(0, 0, W, H); const cx = W / 2, k = W * 0.88 / 3.15, y0 = 56, hh = H - y0 - 40, X = (x) => cx + x * k, r = L / 2, sat = [0.27, 0.73].map((q) => y0 + hh * q), ar = hh * 0.145; // Z çizgileri
+    for (const s of [-1, 1]) { const p = []; for (let i = 0; i <= 16; i++) p.push([X(s * r) + (i % 2 ? 5 : -5), y0 + hh * i / 16]); S.yol(p, "#c9a4e8", tel ? 4 : 7); for (const y of sat) S.yol(Array.from({ length: 31 }, (_, i) => [X(s * (r - (r - 0.8) * i / 30)), y + Math.sin(i / 30 * 8 * Math.PI) * (tel ? 3 : 5) * Math.min(1, 0.8 / (r - 0.6 + 0.01))]), "rgba(143,208,160,.65)", 1.6); c.fillStyle = `rgba(200,120,130,.12)`; c.fillRect(s > 0 ? X(r) : 0, y0, s > 0 ? W - X(r) : X(-r), hh); }
+    const bn = this.bn || (this.bn = ["#5f9fd6", "#8fc0ea"].map((C) => { const o = document.createElement("canvas"); o.width = o.height = 32; Cizim.sphere(o.getContext("2d"), 16, 16, 14, C); return o; })); const ince = (x1, x2, y) => { const n = Math.floor(Math.abs(x2 - x1) * k / (tel ? 7 : 11)), q = tel ? 3.6 : 5.8; for (let i = 0; i < n; i++) { const x = x1 * k + cx + (x2 - x1) * k * i / n, a = i * 0.72; const z = q * 1.14; c.drawImage(bn[0], x - z, y + Math.sin(a) * q * 0.5 - z, 2 * z, 2 * z); c.drawImage(bn[1], x - z, y - Math.sin(a) * q * 0.5 - z, 2 * z, 2 * z); } }; const ys = []; for (const y of sat) ys.push(y - ar * 1.5, y + ar * 1.5); for (const y of ys) for (const s of [-1, 1]) ince(s * r, s * (r - 1), y); for (const y of sat) { S.kutu(X(-0.8), y - ar * 0.28, 1.6 * k, ar * 0.56, ar * 0.28, S.gecis(0, y - ar * 0.3, 0, y + ar * 0.3, "#f09a86", "#a83c34")); for (let x = -0.76; x < 0.78; x += 0.06) { c.fillStyle = "rgba(90,20,20,.25)"; c.fillRect(X(x), y - ar * 0.26, 2, ar * 0.52); } }
+    for (const q of bas_) { const y = sat[q.sat], x0 = X(q.s * q.x), dv = q.t ? (S.v.atp ? (q.f < 0.25 ? 0.5 - q.f * 4 : -0.5) : -0.5) : 0.35, uz = q.t ? 1 : 0.62, x1 = x0 + q.s * dv * ar * 0.75, y1 = y + q.u * ar * (0.28 + 1.0 * uz); S.yol([[x0, y + q.u * ar * 0.25], [x0 + (x1 - x0) * 0.2, y + q.u * ar * 0.6 * uz], [x1, y1]], "#e5675a", tel ? 2.2 : 3.8); if (q.t) Cizim.glow(c, x1, y1, ar * 0.45, "#ffd98f", 0.55); Cizim.sphere(c, x1, y1, ar * 0.17, q.t ? "#ffb08a" : "#d8584a"); } if (v > 0.02) for (const s of [-1, 1]) S.ok(X(s * (r - 0.05)), y0 + hh + 14, X(s * (r - 0.05)) - s * (18 + 60 * v), y0 + hh + 14, { renk: "#e9b45a", kal: 2.6 }); S.yaz(S.f(L, 2) + " µm", cx, y0 + hh + 14, { hiza: "orta", boy: 13, kutu: 1 }); if (!tel) { S.yaz(S.t(["kalın iplik: miyozin", "thick: myosin"]), cx, sat[0] - ar * 0.28 - 12, { hiza: "orta", boy: 11.5, kutu: 1, renk: "#f5b0a0" }); S.yaz(S.t(["ince iplik: aktin", "thin: actin"]), X(-r) + 16, ys[0] - 18, { boy: 11.5, kutu: 1, renk: "#a8d0f0" }); }
+    const p = []; for (let l = 1.2; l <= 3.75; l += 0.02) p.push([l, 100 * ky(l)]); S.grafik(b.grafik, { x: [1.2, 3.8], y: [0, 118], ad: S.t(["Boyuna göre en büyük kuvvet (%)", "Greatest force by length (%)"]), xAd: "µm", cizgi: [{ p }], nokta: [{ x: L, y: 100 * ky(L), renk: "#e5675a" }] });
+  },
+  sina(S) { let e = 0, F_ = 0; for (let f = 0; f <= 1; f += 0.001) if (f * hill(f) > e) { e = f * hill(f); F_ = f; } const o = [["yüksüz hız", hill(0), 1, 1e-9], ["en çok güç verdiği yük, Hill denkleminden", F_, 0.25 * (Math.sqrt(5) - 1), 5e-3], ["1,0 µm ince + 1,6 µm kalın iplik: kuvvetin bittiği boy", 2 * 1 + 1.65, 3.65, 1e-9]]; S.ayarla({ ca: 100, yuk: 25, atp: true }); S.bastan(); const a = L; S.ilerle(6); o.push(["emir gelince kısalır", +(L < a - 0.2), 1, 0]); S.ayarla({ yuk: 0 }, false); const uz = L; S.ayarla({ atp: false }, false); S.ilerle(1); const q = L; S.ilerle(3); o.push(["enerji bitince boyu kilitlenir", L - q, 0, 0.01]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

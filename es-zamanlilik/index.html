@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/es-zamanlilik.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>At the Same Time? · Enetherion</title>
+<meta name="description" content="Two bolts struck at once. Why does the person on the train disagree? İki yıldırım aynı anda düştü. Trendeki neden öyle demiyor?">
+<meta property="og:title" content="At the Same Time? · Aynı Anda mı?">
+<meta property="og:description" content="Two bolts struck at once. Why does the person on the train disagree?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/es-zamanlilik.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let t = -0.9; const L0 = 2, gm = (v) => 1 / Math.sqrt(1 - v * v);
+Deney({
+  id: "es-zamanlilik",
+  ayar: { v: { ad: ["Trenin hızı", "Speed of the train"], min: 0, max: 0.9, adim: 0.01, d: 0.5, bicim: (x) => "%" + D.f(x * 100, 0) + " c" }, yavas: { ad: ["Ağır çekim", "Slow motion"], d: false } },
+  hazir: [[["Yarı ışık hızı", "Half light speed"], {}], [["Duran tren", "Train at rest"], { v: 0 }], [["Çok hızlı", "Very fast"], { v: 0.85 }]],
+  dugme: [[["Yeniden çaktır", "Strike again"], () => { t = -0.9; }], [["Treni durdur", "Stop the train"], (S) => { t = -0.9; S.ayarla({ v: S.v.v ? 0 : 0.5 }, false); }]],
+  ipucu: ["Üstte perondaki, altta trendeki kişinin gördüğü var", "Top: seen from the platform. Bottom: seen from the train"],
+  olcum: [[["Perona göre fark", "Gap for the platform"], () => D.t(["sıfır, aynı anda", "zero, same time"])], [["Trene göre fark", "Gap for the train"], (S) => (S.v.v ? S.f(S.v.v * L0 * 1000 / 299792.458 * 1e3 * 0.3, 2) + " µs" : S.t(["sıfır", "zero"]))], [["Trendeki sıra", "Order on the train"], (S) => (S.v.v ? S.t(["önce ön", "front first"]) : S.t(["aynı anda", "together"]))], [["Tren boyu perondan", "Train as seen outside"], (S) => S.f(600 / gm(S.v.v), 0) + " m"]],
+  bilgi: [["Trenin iki ucuna yıldırım düşüyor. Perondaki kişi ortada duruyor ve iki ışığı aynı anda görüyor, demek ki ona göre yıldırımlar aynı anda düştü.", "Lightning strikes both ends of a train. The person on the platform stands in the middle and sees both flashes together, so for them the bolts fell at the same time."], ["Trendeki kişi de ortada ama öndeki ışığa doğru gidiyor. Ön ışığı önce görür. Işık herkes için aynı hızda gittiğine göre onun tek sonucu var: ön taraftaki yıldırım daha önce düştü.", "The passenger is also in the middle but rides towards the front flash and sees it first. Since light has the same speed for everyone, they can only conclude that the front bolt fell earlier."], ["İkisi de haklı. Evrenin her yerinde geçerli tek bir “şimdi” yok. Einstein bunu 1905'te buldu. Günlük hızlarda fark o kadar küçük ki fark etmiyoruz. Buradaki tren 600 metre uzunluğunda sayıldı.", "Both are right. There is no single “now” for the whole universe. Einstein found this in 1905. At everyday speeds the gap is far too small to notice. The train here is taken as 600 metres long."]],
+  degisti() { t = -0.9; },
+  ciz(S, c, dt) {
+    const v = S.v.v, g = gm(v); if (!S.durdu) t += dt * (S.v.yavas ? 0.22 : 0.55); const son = L0 / 2 * (1 + v) + 1.1; if (t > son) t = -0.9; const W = S.W, H = S.H, tel = S.tel, bh = (H - 44) / 2, sc = W * (tel ? 0.34 : 0.3), tr = Math.min(bh * 0.3, sc * 0.34), a = L0 / 2 / g;
+    const sahne = (y0, ad, tren, ti, oz) => { const zem = y0 + bh * 0.72, X = (x) => W / 2 + x * sc, bx = tren ? 0 : v * ti, yar = tren ? L0 / 2 : a, per = tren ? -v * ti : 0; c.save(); c.beginPath(); c.rect(0, y0, W, bh - 3); c.clip(); c.fillStyle = S.gecis(0, y0, 0, zem, "#141c30", "#33405a"); c.fillRect(0, y0, W, bh); for (let i = -9; i < 10; i++) { const x = X(((i * 0.45 + per + 40.5) % 8.1) - 4.05), h = tr * (0.35 + 0.35 * Math.abs(Math.sin(i * 7.3))); c.fillStyle = "rgba(12,16,26,.55)"; c.beginPath(); c.moveTo(x - tr, zem); c.lineTo(x, zem - h * 1.7); c.lineTo(x + tr, zem); c.fill(); } S.zemin(zem, 0, W, { r1: "#4b4a48", r2: "#1b1b1c", h: bh }); c.fillStyle = "#8f979f"; c.fillRect(0, zem - 3, W, 3); for (let i = -20; i < 21; i++) { const x = X(((i * 0.2 + per + 40) % 8) - 4); c.fillStyle = "#4a3524"; c.fillRect(x - 4, zem, 8, 5); }
+      // ışık halkaları
+      for (const [ev, r, yer] of oz) { const s = ti - ev; if (s > 0) { c.save(); c.beginPath(); c.rect(0, y0, W, zem - y0); c.clip(); S.daire(X(yer), zem - tr * 0.62, s * sc, null, Cizim.rgba(Cizim.hex(r), Math.max(0.12, 0.9 - s * 0.45)), 3); S.daire(X(yer), zem - tr * 0.62, s * sc, null, Cizim.rgba(Cizim.hex(r), Math.max(0.04, 0.24 - s * 0.12)), 10); c.restore(); } }
+      const x1 = X(bx - yar), w = 2 * yar * sc, n = 4; for (let i = 0; i < n; i++) { const x = x1 + w * i / n + 1.5, ww = w / n - 3; S.kutu(x, zem - tr - 6, ww, tr, i === n - 1 ? [4, 22, 4, 4] : 5, S.gecis(0, zem - tr, 0, zem, "#d9584a", "#8a2c22")); S.kutu(x + ww * 0.08, zem - tr * 0.86 - 4, ww * 0.84, tr * 0.42, 3, "#ffe9b8"); c.fillStyle = "#f1f0ec"; c.fillRect(x, zem - tr * 0.33 - 3, ww, 2.5); for (const q of [0.22, 0.78]) { S.daire(x + ww * q, zem - 5, 5.2, "#15171a", "#8f979f", 1.6); } } const yc = X(bx), py = X(per); S.insan(yc, zem - tr * 0.44 - 3, tr * 0.42, "#ffd98f"); S.kutu(py - 24, zem + bh * 0.13, 48, 5, 2, "#8f979f"); S.insan(py, zem + bh * 0.13, tr * 0.72, "#f1f0ec");
+      for (const [ev, r, yer] of oz) { const s = ti - ev; if (s > -0.02 && s < 0.22) { const x = X(yer), p = [[x + 14, y0]]; for (let i = 1; i < 7; i++) p.push([x + (i % 2 ? -9 : 9) * (1 - i / 7), y0 + (zem - tr - 6 - y0) * i / 6]); c.globalAlpha = 1 - Math.max(0, s) / 0.22; Cizim.glow(c, x, zem - tr, 60, r, 0.9); S.yol(p, r, 7); S.yol(p, "#fff", 2.5); c.globalAlpha = 1; } }
+      for (const [per2, x, renk] of [[per, py, "#f1f0ec"], [bx, yc, "#ffe9b8"]]) for (const [ev, r, yer] of oz) { const nerede = Math.abs((per2 === per ? (tren ? -v * ti : 0) : bx) - yer), s = ti - ev - nerede; if (s > 0 && s < 0.3) Cizim.glow(c, x, zem - tr * 0.62, 34, r, 0.9 * (1 - s / 0.3)); }
+      S.yaz(S.t(ad), 14, y0 + 16, { boy: tel ? 11.5 : 14, renk: "#f1f0ec", kal: 600, kutu: 1 }); c.restore(); };
+    // olaylar: perona göre ikisi t=0, x=±a. trene göre t' = -γ v x
+    sahne(42, ["Perondan bakınca", "From the platform"], false, t, [[0, "#ffd98f", -a], [0, "#8fd0f0", a]]); sahne(42 + bh, ["Trenden bakınca", "From the train"], true, t, [[v * L0 / 2, "#ffd98f", -L0 / 2], [-v * L0 / 2, "#8fd0f0", L0 / 2]]); c.fillStyle = "#e9b45a"; c.fillRect(0, 42 + bh - 3, W, 2);
+  },
+  sina() { const v = 0.6, g = gm(v), a = L0 / 2 / g, tx = (t, x) => [g * (t - v * x), g * (x - v * t)], [t1] = tx(0, a), [t2] = tx(0, -a); // yolcunun ışıkları gördüğü an, iki çerçevede aynı olmalı
+    const gor = a / (1 + v), [tp, xp] = tx(gor, v * gor); return [["trene göre fark = v·L₀/c²", t2 - t1, v * L0, 1e-12], ["öndeki ışık yolcuya varınca yolcu ortada", xp, 0, 1e-12], ["varış anı: ön olay + yarım tren", tp, -v * L0 / 2 + L0 / 2, 1e-12]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

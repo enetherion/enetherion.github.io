@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/maxwell-cini.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maxwell's Demon · Enetherion</title>
+<meta name="description" content="Run the door yourself: sort fast molecules and make a temperature gap for free. Kapıyı sen yönet: hızlı molekülleri ayırıp bedavaya sıcaklık farkı yarat.">
+<meta property="og:title" content="Maxwell's Demon · Maxwell'in Cini">
+<meta property="og:description" content="Run the door yourself: sort fast molecules and make a temperature gap for free.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/maxwell-cini.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let M, kapi = 0, oto = 0, is = 0, T0 = 300; const kap = [0.38, 0.62];
+const sic = (y) => { let e = 0, n = 0; for (const q of M) if ((q.x > 1) === !!y) { e += q.vx * q.vx + q.vy * q.vy; n++; } return n ? T0 * e / n : 0; }, say = (y) => M.filter((q) => (q.x > 1) === !!y).length;
+const entr = () => { let s = 0; const N = M.length; for (const y of [0, 1]) { const n = say(y), t = sic(y); if (n && t) s += n * (Math.log(t / T0) + Math.log(N / 2 / n)); } return s / N; };
+Deney({
+  id: "maxwell-cini", h: 1 / 240,
+  ayar: { n: { ad: ["Molekül sayısı", "Number of molecules"], min: 20, max: 300, adim: 10, d: 120, bastan: true }, cin: { ad: ["Kapıyı yöneten", "Who runs the door"], d: "sen", sec: { sen: ["Sen", "You"], cin: ["Hız cini", "Speed demon"], bas: ["Sayı cini", "Pressure demon"] } } },
+  hazir: [[["Hız cini", "Speed demon"], { cin: "cin" }], [["Sen", "You"], {}], [["Sayı cini", "Pressure demon"], { cin: "bas" }]],
+  dugme: [[["Kapıyı aç / kapat", "Open / close door"], () => { oto = !oto; }], [["Cini çağır", "Call the demon"], (S) => S.ayarla({ cin: S.v.cin === "cin" ? "sen" : "cin" }, false)]],
+  ipucu: ["Kutuya basılı tut: kapı açılır. Hızlıları sağa geçir", "Press and hold to open the door. Let fast ones go right"],
+  olcum: [[["Sol taraf", "Left side"], () => D.f(sic(0) - 273.15, 0) + " °C · " + say(0)], [["Sağ taraf", "Right side"], () => D.f(sic(1) - 273.15, 0) + " °C · " + say(1)], [["Sıcaklık farkı", "Temperature gap"], () => D.f(sic(1) - sic(0), 0) + " °C"], [["Gazın entropisi", "Entropy of the gas"], () => D.f(entr(), 3) + " k"]],
+  bilgi: [["Isı kendiliğinden soğuktan sıcağa akmaz. James Clerk Maxwell 1867'de şunu sordu: Kapıda duran minik bir cin hızlı molekülleri bir yana, yavaşları öbür yana geçirse, hiç enerji harcamadan bir tarafı ısıtamaz mı?", "Heat does not flow from cold to hot by itself. In 1867 James Clerk Maxwell asked: could a tiny demon at a door let fast molecules one way and slow ones the other, and heat one side for free?"], ["Burada cin gerçekten başarıyor ve gazın düzensizliği (entropisi) azalıyor. Peki yasa çiğneniyor mu?", "Here the demon really succeeds and the disorder (entropy) of the gas drops. So is the law broken?"], ["Hayır. Cinin her molekülün hızını ölçüp aklında tutması gerekir. Rolf Landauer ve Charles Bennett, bu bilgiyi silmenin en az onun kazandığı kadar ısı ürettiğini gösterdi. 2010'dan beri bu deney laboratuvarda gerçekten yapılıyor.", "No. The demon must measure and remember every molecule. Rolf Landauer and Charles Bennett showed that erasing this information releases at least as much heat as it gained. Since 2010 the experiment has been done in real labs."]],
+  kur(S) { M = []; is = 0; oto = 0; for (let i = 0; i < S.v.n; i++) { const g = () => Math.sqrt(-Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); M.push({ x: (i % 2) + 0.06 + 0.88 * Math.random(), y: 0.04 + 0.92 * Math.random(), vx: g(), vy: g() }); } const e = M.reduce((a, q) => a + q.vx ** 2 + q.vy ** 2, 0) / M.length, k = 1 / Math.sqrt(e); for (const q of M) { q.vx *= k; q.vy *= k; } },
+  bas() { is = 1; }, birak() { is = 0; },
+  adim(S, h) {
+    const H = h * 0.42; let ac = is || oto; if (S.v.cin !== "sen") { let iyi = 0, kotu = 0; for (const q of M) { const d = q.x - 1, s = Math.sign(d); if (Math.abs(d) > 0.05 || d * q.vx >= 0) continue; const yv = q.y + q.vy * Math.abs(d / q.vx); if (yv < kap[0] || yv > kap[1]) continue; const v2 = q.vx ** 2 + q.vy ** 2, ist = S.v.cin === "cin" ? (s < 0 ? v2 > 1.05 : v2 < 0.7) : s < 0; ist ? iyi++ : kotu++; } ac = iyi && !kotu; }
+    kapi += ((ac ? 1 : 0) - kapi) * 0.5; for (const q of M) { const x0 = q.x; q.x += q.vx * H; q.y += q.vy * H; if (q.y < 0.015) { q.y = 0.015; q.vy = Math.abs(q.vy); } if (q.y > 0.985) { q.y = 0.985; q.vy = -Math.abs(q.vy); } if (q.x < 0.015) { q.x = 0.015; q.vx = Math.abs(q.vx); } if (q.x > 1.985) { q.x = 1.985; q.vx = -Math.abs(q.vx); } if ((x0 - 1) * (q.x - 1) <= 0 && !(ac && q.y > kap[0] && q.y < kap[1])) { q.x = x0; q.vx = -q.vx; } }
+    // aynı bölmedeki moleküller arada bir çarpışıp enerji paylaşır
+    for (let k = 0; k < M.length * h * 0.5; k++) { const a = M[Math.random() * M.length | 0], b = M[Math.random() * M.length | 0]; if (a === b || (a.x > 1) !== (b.x > 1)) continue; const mx = (a.vx + b.vx) / 2, my = (a.vy + b.vy) / 2, r = Math.hypot(a.vx - b.vx, a.vy - b.vy) / 2, t = Math.random() * 6.283; a.vx = mx + r * Math.cos(t); a.vy = my + r * Math.sin(t); b.vx = mx - r * Math.cos(t); b.vy = my - r * Math.sin(t); }
+  },
+  ciz(S, c) {
+    const W = S.W, H = S.H, w = Math.min(W - 32, (H - 150) * 2), h = w / 2, x0 = (W - w) / 2, y0 = Math.max(54, (H - h) / 2 - 24), X = (x) => x0 + x * h, Y = (y) => y0 + y * h, isi = (T) => { const t = Math.max(-1, Math.min(1, (T - 300) / 160)); return t > 0 ? [229, 103 + 60 * (1 - t), 90] : [90 + 60 * (1 + t), 160, 215]; };
+    for (const y of [0, 1]) { const r = isi(sic(y)); c.fillStyle = Cizim.rgba(r, 0.07 + Math.min(0.16, Math.abs(sic(y) - 300) / 700)); c.fillRect(X(y), y0, h, h); S.yaz(S.f(sic(y) - 273.15, 0) + " °C", X(y + 0.5), y0 + h + 26, { hiza: "orta", boy: S.tel ? 15 : 19, renk: Cizim.rgba(r, 1), kal: 600 }); }
+    const R = Math.max(2.6, Math.min(6, h / 62)); for (const q of M) { const v = Math.hypot(q.vx, q.vy); Cizim.sphere(c, X(q.x), Y(q.y), R, v > 1.05 ? "#e5675a" : v > 0.75 ? "#e9b45a" : "#6fb4d6"); }
+    S.kutu(x0 - 5, y0 - 5, w + 10, h + 10, 7, null, "#565b64", 6); S.kutu(x0 - 5, y0 - 5, w + 10, h + 10, 7, null, "rgba(255,255,255,.25)", 1); const g = S.gecis(X(1) - 5, 0, X(1) + 5, 0, "#3a3e45", "#9aa0a9", "#3a3e45"); c.fillStyle = g; c.fillRect(X(1) - 5, y0, 10, kap[0] * h); c.fillRect(X(1) - 5, Y(kap[1]), 10, h * (1 - kap[1])); const kh = (kap[1] - kap[0]) * h; c.fillStyle = S.gecis(X(1) - 4, 0, X(1) + 4, 0, "#8a6428", "#f3c876", "#8a6428"); c.fillRect(X(1) - 4, Y(kap[0]) - kapi * kh, 8, kh);
+    S.yaz(kapi > 0.5 ? S.t(["kapı açık", "door open"]) : S.t(["kapı kapalı", "door shut"]), X(1), y0 + h + 26, { hiza: "orta", boy: 11.5, renk: kapi > 0.5 ? "#6fbf8f" : "#8d9096" }); S.yaz(S.t(["kırmızı hızlı, mavi yavaş", "red is fast, blue is slow"]), W / 2, y0 + h + 52, { hiza: "orta", boy: 11, renk: "#8d9096" });
+  },
+  sina(S) { S.ayarla({ n: 300, cin: "sen" }); const E = () => M.reduce((a, q) => a + q.vx ** 2 + q.vy ** 2, 0) / M.length, o = []; S.ilerle(5); o.push(["kapalı kapıda enerji korunur", E(), 1, 1e-9]); S.v.cin = "cin"; S.ilerle(40); o.push(["cin 40 K'den çok fark yaratır", +(sic(1) - sic(0) > 40), 1, 0], ["gazın entropisi azalır", +(entr() < -0.01), 1, 0], ["enerji yine aynı", E(), 1, 1e-9]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

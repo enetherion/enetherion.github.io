@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/difuzyon-yarisi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Diffusion Race · Enetherion</title>
+<meta name="description" content="Two gases race from both ends of a tube. Where they meet tells who is faster. İki gaz borunun iki ucundan yarışıyor. Buluştukları yer kimi ele veriyor?">
+<meta property="og:title" content="The Diffusion Race · Difüzyon Yarışı">
+<meta property="og:description" content="Two gases race from both ends of a tube. Where they meet tells who is faster.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/difuzyon-yarisi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let A, H_, t = 0, ev = 0; const GZ = { nh3: [["Amonyak", "Ammonia"], 17.03, "#8fb4ff", "NH₃"], hcl: [["Hidrojen klorür", "Hydrogen chloride"], 36.46, "#ffd98f", "HCl"], hbr: [["Hidrojen bromür", "Hydrogen bromide"], 80.91, "#ff9a7a", "HBr"], ma: [["Metilamin", "Methylamine"], 31.06, "#a8f0b0", "CH₃NH₂"] }, or = (S) => { const a = 1 / Math.sqrt(GZ[S.v.sol][1]), b = 1 / Math.sqrt(GZ[S.v.sag][1]); return a / (a + b); };
+Deney({
+  id: "difuzyon-yarisi", h: 1 / 60,
+  ayar: { sol: { ad: ["Soldaki gaz", "Gas on the left"], d: "nh3", sec: { nh3: GZ.nh3[0], ma: GZ.ma[0] }, bastan: true }, sag: { ad: ["Sağdaki gaz", "Gas on the right"], d: "hcl", sec: { hcl: GZ.hcl[0], hbr: GZ.hbr[0] }, bastan: true }, T: { ad: ["Sıcaklık", "Temperature"], min: 0, max: 100, adim: 1, d: 25, birim: "°C" } },
+  hazir: [[["Amonyak ve HCl", "Ammonia and HCl"], {}], [["Ağır rakip", "Heavy rival"], { sag: "hbr" }], [["Yakın yarış", "Close race"], { sol: "ma" }]],
+  dugme: [[["Yarışı başlat", "Start the race"], (S) => S.bastan()]],
+  ipucu: ["Beyaz halka ortada değil. Hafif olan daha çok yol aldı", "The white ring is not in the middle. The lighter one went further"],
+  olcum: [[["Hafif olan kaç kat hızlı?", "How much faster is the light one"], (S) => "× " + S.f(Math.sqrt(GZ[S.v.sag][1] / GZ[S.v.sol][1]), 2)], [["Beklenen buluşma yeri", "Expected meeting point"], (S) => S.f(100 * or(S), 0) + " cm"], [["Oluşan halka", "Ring seen at"], () => (H_.length > 20 ? D.f(100 * H_.reduce((a, q) => a + q[0], 0) / H_.length, 0) + " cm" : "…")]],
+  bilgi: [["Parfüm odaya kendiliğinden yayılır, çünkü gaz molekülleri durmadan her yöne uçar. Ama saniyede yüzlerce metre giderken bile koku birkaç saniyede gelir; yolda havaya milyarlarca kez çarparlar.", "Perfume spreads through a room by itself because gas molecules fly in every direction. They move at hundreds of metres per second, yet the smell takes seconds to arrive, because they hit air molecules billions of times on the way."], ["Aynı sıcaklıkta hafif molekül daha hızlıdır. Bir metrelik cam borunun bir ucuna amonyak, öbür ucuna hidrojen klorür koyarsan buluştukları yerde beyaz bir duman halkası oluşur ve ağır olanın tarafına daha yakındır.", "At the same temperature lighter molecules are faster. Put ammonia at one end of a one-metre glass tube and hydrogen chloride at the other: where they meet a white ring of smoke forms, closer to the heavier one."], ["Thomas Graham 1830'larda kuralı buldu: hız, kütlenin kareköküyle ters orantılıdır. Uranyumun iki türü de onlarca yıl bu minik fark kullanılarak ayrıldı. Gerçek deneyde halka birkaç dakikada çıkar ve hava akımı yüzünden yeri biraz oynar.", "Thomas Graham found the rule in the 1830s: speed goes as one over the square root of mass. For decades the two kinds of uranium were separated using this tiny difference. In the real experiment the ring takes minutes and drafts shift it slightly."]],
+  kur() { A = []; H_ = []; t = 0; },
+  adim(S, h) { t += h; ev += h; const hz = Math.sqrt((S.v.T + 273) / 298) * 1.0; if (t < 9 && A.length < 900) for (let i = 0; i < 3; i++) for (const s of [0, 1]) A.push({ s, x: s ? 0.995 : 0.005, y: Math.random() }); const D_ = [GZ[S.v.sol][1], GZ[S.v.sag][1]].map((m) => 0.0265 * hz * 17.03 / m); for (const p of A) { const g = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.283 * Math.random()), b = 6.2 * D_[p.s] / 1; p.x += g * Math.sqrt(2 * D_[p.s] * 0.12 * h) + (p.s ? -1 : 1) * 0.072 * hz * Math.sqrt(17.03 / (p.s ? GZ[S.v.sag][1] : GZ[S.v.sol][1])) * h; p.y += (Math.random() - 0.5) * 0.12; p.y = Math.abs(p.y); if (p.y > 1) p.y = 2 - p.y; if (p.x < 0.004) p.x = 0.008 - p.x; if (p.x > 0.996) p.x = 1.992 - p.x; } const so = A.filter((p) => !p.s && !p.k).sort((a, b) => b.x - a.x), sa = A.filter((p) => p.s && !p.k).sort((a, b) => a.x - b.x); for (let i = 0; i < Math.min(so.length, sa.length); i++) { if (so[i].x < sa[i].x) break; so[i].k = sa[i].k = 1; H_.push([(so[i].x + sa[i].x) / 2, Math.random(), ev, Math.random()]); } A = A.filter((p) => !p.k); if (H_.length > 900) H_.length = 900; },
+  ciz(S, c) {
+    const W = S.W, H = S.H, tel = S.tel, x0 = tel ? 30 : W * 0.09, w = W - 2 * x0, h = Math.min(H * 0.26, 130), y0 = 40 + (H - 40) * 0.44 - h / 2, X = (x) => x0 + x * w, sl = GZ[S.v.sol], sg = GZ[S.v.sag]; c.fillStyle = S.gecis(0, 0, 0, H, "#12161e", "#1c222d"); c.fillRect(0, 0, W, H); S.zemin(H * 0.86, 0, W, { r1: "#4a3826", r2: "#1c140c", h: H * 0.14 }); for (const u of [0.18, 0.82]) { S.kutu(X(u) - 5, y0 + h, 10, H * 0.86 - y0 - h, 2, S.gecis(X(u) - 5, 0, X(u) + 5, 0, "#4b5059", "#aab0b9", "#4b5059")); S.kutu(X(u) - 26, y0 + h, 52, 9, 3, "#6d747e"); S.kutu(X(u) - 32, H * 0.86 - 7, 64, 8, 3, "#565b64"); } S.kutu(x0, y0, w, h, h * 0.16, "rgba(6,8,12,.75)"); const r = tel ? 2 : 3; for (const p of A) { c.fillStyle = Cizim.rgba(Cizim.hex(p.s ? sg[2] : sl[2]), 0.8); c.beginPath(); c.arc(X(p.x), y0 + 6 + p.y * (h - 12), r, 0, 7); c.fill(); } for (const [x, y, , z] of H_) { const g = tel ? 7 : 13; c.fillStyle = "rgba(244,246,248,.05)"; c.beginPath(); c.arc(X(x), y0 + 7 + y * (h - 14), g * (0.6 + z), 0, 7); c.fill(); } S.kutu(x0, y0, w, h, h * 0.16, S.gecis(0, y0, 0, y0 + h, "rgba(255,255,255,.22)", "rgba(255,255,255,.02)", "rgba(255,255,255,.10)"), "rgba(215,235,245,.65)", 2.2);
+    for (const [s, G] of [[0, sl], [1, sg]]) { const x = s ? X(1) : X(0); S.kutu(x - (s ? 4 : 20), y0 - 4, 24, h + 8, 5, "#3a3d43"); for (let i = 0; i < 9; i++) S.daire(x + (s ? -1 : 1) * (5 + (i % 3) * 5), y0 + h * (0.14 + 0.09 * i), h * 0.09, "#eef0ec"); S.yaz(G[3], s ? X(1) : X(0), y0 - 24, { hiza: s ? "sag" : "", boy: tel ? 16 : 22, kal: 600, renk: G[2] }); S.yaz(S.f(G[1], 0) + " g/mol", s ? X(1) : X(0), y0 - (tel ? 42 : 48), { hiza: s ? "sag" : "", boy: 11.5 }); } const yc = y0 + h + 24; for (let i = 0; i <= 10; i++) { c.fillStyle = "rgba(255,255,255,.5)"; c.fillRect(X(i / 10) - 0.5, yc - 10, 1, i % 5 ? 5 : 9); if (i % (tel ? 5 : 2) === 0) S.yaz(i * 10 + (i === 10 ? " cm" : ""), X(i / 10), yc + 9, { hiza: "orta", boy: 11 }); } S.yol([[X(or(S)), y0 - 8], [X(or(S)), y0 + h + 13]], "rgba(233,180,90,.8)", 1.5, { kesik: [4, 4] }); if (H_.length > 20) S.yaz(S.t(["beyaz duman", "white smoke"]), X(or(S)), y0 - 20, { hiza: "orta", boy: 12.5, renk: "#f1f0ec", kutu: 1 }); S.yol([[X(0.5), yc - 12], [X(0.5), yc - 2]], "#fff", 2);
+  },
+  sina(S) { S.ayarla({ sol: "nh3", sag: "hcl", T: 25 }); S.bastan(); S.ilerle(24); const x = H_.reduce((a, q) => a + q[0], 0) / H_.length; return [["hız oranı √(36,46/17,03)", Math.sqrt(36.46 / 17.03), 1.463, 1e-3], ["halkanın beklenen yeri", or(S), 0.594, 1e-3], ["sahnede oluşan halkanın yeri", x, 0.594, 0.05]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

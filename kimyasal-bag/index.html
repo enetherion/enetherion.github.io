@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/kimyasal-bag.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Atoms Join · Enetherion</title>
+<meta name="description" content="Is the electron shared or given away? Bring two atoms together. Elektron paylaşılır mı, verilir mi? İki atomu yaklaştır.">
+<meta property="og:title" content="Why Atoms Join · Atomlar Neden Birleşir?">
+<meta property="og:description" content="Is the electron shared or given away? Bring two atoms together.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/kimyasal-bag.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let oto = 1, u = 0, yon = 1, ev = 0, NK = null; const AT = { H: [2.2, "#e8ebef", 0.6, 1], C: [2.55, "#565b64", 0.85, 4], N: [3.04, "#4a78d0", 0.8, 5], O: [3.44, "#d8483a", 0.78, 6], F: [3.98, "#9fd66a", 0.72, 7], Cl: [3.16, "#58b85a", 1.05, 7], Na: [0.93, "#b08be0", 1.3, 1], K: [0.82, "#8a5fd0", 1.5, 1] }, CF = { hh: ["H", "H", 0.74, 1], hcl: ["H", "Cl", 1.27, 1], ho: ["O", "H", 0.96, 1], hf: ["H", "F", 0.92, 1], nacl: ["Na", "Cl", 2.36, 1], kf: ["K", "F", 2.17, 1] }, fark = (S) => Math.abs(AT[CF[S.v.cift][0]][0] - AT[CF[S.v.cift][1]][0]), iyon = (S) => 1 - Math.exp(-(fark(S) ** 2) / 4);
+Deney({
+  id: "kimyasal-bag",
+  ayar: { cift: { ad: ["Hangi iki atom?", "Which two atoms"], d: "nacl", sec: { hh: ["H – H", "H – H"], hcl: ["H – Cl", "H – Cl"], ho: ["O – H", "O – H"], hf: ["H – F", "H – F"], nacl: ["Na – Cl", "Na – Cl"], kf: ["K – F", "K – F"] } }, uz: { ad: ["Aralarındaki uzaklık", "Gap between them"], min: 0, max: 100, adim: 1, d: 100, bicim: (x) => (x ? "%" + x : D.t(["bağlı", "bonded"])) } },
+  hazir: [[["Sofra tuzu", "Table salt"], {}], [["Hidrojen gazı", "Hydrogen gas"], { cift: "hh" }], [["Sudaki bağ", "The bond in water"], { cift: "ho" }]],
+  dugme: [[["Yaklaştır / ayır", "Join / pull apart"], () => { yon = -yon; oto = 1; }], [["Sıradaki çift", "Next pair"], (S) => { const k = Object.keys(CF); S.ayarla({ cift: k[(k.indexOf(S.v.cift) + 1) % 6] }, false); u = 0; yon = 1; oto = 1; }]],
+  ipucu: ["Atomları yaklaştır, elektron bulutunun nereye kaydığına bak", "Bring the atoms together and see where the electron cloud moves"],
+  olcum: [[["Bağın türü", "Kind of bond"], (S) => { const d = fark(S); return S.t(d > 1.7 ? ["iyonik", "ionic"] : d > 0.4 ? ["polar kovalent", "polar covalent"] : ["kovalent", "covalent"]); }], [["Çekme gücü farkı", "Difference in pull"], (S) => S.f(fark(S), 2)], [["İyonik payı", "Ionic share"], (S) => "%" + S.f(100 * iyon(S), 0)], [["Bağ uzunluğu", "Bond length"], (S) => S.f(CF[S.v.cift][2] * 100, 0) + " pm"]],
+  bilgi: [["Atomlar dış kabukları dolunca rahatlar. Bunu iki yolla yaparlar: elektronu paylaşarak ya da biri verip öbürü alarak.", "Atoms settle down when their outer shell is full. They get there in two ways: by sharing electrons, or by one giving and the other taking."], ["İki hidrojen elektronlarını eşit paylaşır; bu kovalent bağdır. Sodyum ise dıştaki tek elektronunu klora verir. Biri artı, öbürü eksi yüklü kalır ve birbirlerini çekerler; bu iyonik bağdır, sofra tuzu böyle oluşur.", "Two hydrogens share their electrons equally: a covalent bond. Sodium gives its single outer electron to chlorine. One is left positive, the other negative, and they attract: an ionic bond, which is how table salt forms."], ["Gerçekte çoğu bağ ikisinin arasındadır. Suda oksijen elektronları kendine doğru çeker, bu yüzden molekülün bir ucu hafif eksi olur. Suyun bunca şeyi çözebilmesi bundandır. Pay, Linus Pauling'in formülüyle hesaplandı.", "Most bonds are in between. In water, oxygen pulls the electrons towards itself, so one end of the molecule is slightly negative, which is why water dissolves so much. The share is calculated with Linus Pauling's formula."]],
+  degisti(S, k) { oto = 0; }, kur() { u = 0; yon = 1; oto = 1; NK = Array.from({ length: 900 }, () => { const a = Math.random() * 6.283, r = Math.sqrt(-Math.log(1 - Math.random() * 0.98)) * 0.5; return [r * Math.cos(a), r * Math.sin(a), Math.random(), Math.random() * 6.28]; }); },
+  bas(S, p) { oto = 0; }, surukle(S, p) { const m = this.m; if (m) S.ayarla({ uz: Math.max(0, Math.min(100, Math.round((Math.abs(p.x - S.W / 2) - m[0]) / m[1] * 100))) }, false); },
+  ciz(S, c, dt) {
+    if (!S.durdu) { ev += dt; if (oto) { u = Math.max(0, Math.min(1, u + yon * dt * 0.42)); S.v.uz = Math.round(100 * (1 - u)); } } if (!oto) u = 1 - S.v.uz / 100; const W = S.W, b = S.bol(0.24), H = b.sahne.h, tel = S.tel, [A, B, L] = CF[S.v.cift], a = AT[A], q = AT[B], sc = Math.min(W * 0.115, (H - 60) * 0.21), ra = a[2] * sc, rb = q[2] * sc, s = u * u * (3 - 2 * u), dmin = (ra + rb) * (fark(S) > 1.7 ? 1.02 : 0.68), dmax = Math.min(W * 0.66, dmin + sc * 3.4), d = dmax + (dmin - dmax) * s, cx = W / 2 + (rb > ra ? -1 : 1) * Math.abs(ra - rb) * 0.25, cy = 46 + (H - 46) / 2, xa = cx - d / 2, xb = cx + d / 2, i = iyon(S), v = q[0] > a[0] ? 1 : q[0] < a[0] ? -1 : 0, ion = fark(S) > 1.7; this.m = [dmin / 2, (dmax - dmin) / 2]; const y = Math.max(0, (s - 0.45) / 0.55), g = y * y * (3 - 2 * y); if (ion && g > 0.2) for (let j = 1; j < 4; j++) { const Rr = d * 0.5 + 14 * j; S.daire((xa + xb) / 2, cy, Rr, null, `rgba(233,180,90,${0.13 * g * (1 - j / 4)})`, 1.4); }
+    const kr = (h) => "#" + h.map((v) => Math.round(v).toString(16).padStart(2, "0")).join(""), buyA = ion ? ra * (1 - 0.28 * g * (v > 0 ? 1 : -0.7)) : ra, buyB = ion ? rb * (1 + 0.28 * g * (v > 0 ? 1 : -0.7)) : rb; for (const [x, r, C, ad] of [[xa, buyA, a[1], A], [xb, buyB, q[1], B]]) { Cizim.glow(c, x, cy, r * 1.7, C, 0.28); c.globalAlpha = 0.86; Cizim.sphere(c, x, cy, r, C); c.globalAlpha = 1; S.yaz(ad, x, cy, { hiza: "orta", boy: r * 0.8, kal: 700, renk: ad === "H" ? "#2b2e34" : "#fff", font: "Inter, system-ui, sans-serif" }); }
+    // bağ elektronlarının bulutu
+    c.save(); c.globalCompositeOperation = "lighter"; const kay = v * i, yer = (k) => { const ev1 = k % 2 ? xb : xa, ek = k % 2 ? rb : ra, or = (xa + xb) / 2 + (rb < ra ? 1 : -1) * Math.abs(ra - rb) * 0.4 + kay * d * 0.62; return [ev1, ek, or]; }; NK.forEach(([x, z, , f], k) => { const [e1, er, or] = yer(k), al = Math.max(0.12, 0.5 - 0.0), X = e1 + (or - e1) * g + x * (er * 1.5 * (1 - g) + (ion ? (v > 0 ? rb : ra) * 1.5 : d * 0.5) * g), Y = cy + z * (er * 1.5 * (1 - g) + (ion ? (v > 0 ? rb : ra) * 1.5 : Math.min(ra, rb) * 1.25) * g); c.fillStyle = `rgba(150,215,245,${al})`; c.fillRect(X + 1.4 * Math.sin(ev * 3 + f), Y + 1.4 * Math.cos(ev * 2.6 + f), tel ? 1.5 : 2, tel ? 1.5 : 2); }); c.restore(); for (let k = 0; k < 2; k++) { const [e1, er, or] = yer(k), an = ev * 2.2 + k * Math.PI, Ra = er * 1.12, X = (e1 + Ra * Math.cos(an)) * (1 - g) + (or + Math.cos(an) * (ion ? (v > 0 ? buyB : buyA) * 1.02 : d * 0.2)) * g, Y = cy + Ra * Math.sin(an) * (1 - g) + Math.sin(an) * (ion ? (v > 0 ? buyB : buyA) * 1.02 : Math.min(ra, rb) * 0.7) * g; Cizim.glow(c, X, Y, 16, "#8fd0f0", 0.8); Cizim.sphere(c, X, Y, tel ? 4 : 6.5, "#6fb4d6"); } if (g > 0.6 && i > 0.03) { const f = ion ? ["+", "−"] : ["δ+", "δ−"], o = v > 0 ? f : [f[1], f[0]]; S.yaz(o[0], xa, cy - buyA - 16, { hiza: "orta", boy: tel ? 17 : 24, kal: 700, renk: o[0].includes("+") ? "#e5907f" : "#8fd0f0" }); S.yaz(o[1], xb, cy - buyB - 16, { hiza: "orta", boy: tel ? 17 : 24, kal: 700, renk: o[1].includes("+") ? "#e5907f" : "#8fd0f0" }); } S.yaz(g < 0.5 ? S.t(["ayrı atomlar", "separate atoms"]) : ion ? S.t(["elektron verildi: iyonik bağ", "electron given: ionic bond"]) : i > 0.04 ? S.t(["eşit olmayan paylaşım", "shared unequally"]) : S.t(["eşit paylaşım: kovalent bağ", "shared equally: covalent bond"]), W / 2, H - 14, { hiza: "orta", boy: tel ? 12 : 15, kutu: 1, renk: "#f1f0ec" });
+    const p = []; for (let x = 0; x <= 3.4; x += 0.05) p.push([x, 100 * (1 - Math.exp(-x * x / 4))]); S.grafik(b.grafik, { x: [0, 3.4], y: [0, 108], ad: S.t(["İyonik payı (%)", "Ionic share (%)"]), xAd: S.t(["çekme farkı", "difference in pull"]), cizgi: [{ p }], nokta: Object.values(CF).map(([m, n]) => { const x = Math.abs(AT[m][0] - AT[n][0]), on = m === A && n === B; return { x, y: 100 * (1 - Math.exp(-x * x / 4)), renk: on ? "#e5675a" : "#8fb4ff" }; }).sort((m, n) => (m.renk > n.renk ? 1 : -1)) });
+  },
+  sina(S) { const o = []; S.ayarla({ cift: "nacl" }); o.push(["NaCl iyonik payı", iyon(S), 0.711, 5e-3]); S.ayarla({ cift: "ho" }); o.push(["O–H iyonik payı", iyon(S), 0.319, 5e-3]); S.ayarla({ cift: "hh" }); o.push(["H–H tam eşit", iyon(S), 0, 0]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

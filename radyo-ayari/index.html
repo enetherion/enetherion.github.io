@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/radyo-ayari.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tune the Radio · Enetherion</title>
+<meta name="description" content="How do we pick one station out of hundreds in the air? Havadaki yüzlerce istasyondan birini nasıl seçeriz?">
+<meta property="og:title" content="Tune the Radio · Radyoyu Ayarla">
+<meta property="og:description" content="How do we pick one station out of hundreds in the air?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/radyo-ayari.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let ev = 0; const IST = [[89.2, 1, ["Bilim FM", "Science FM"], [392, 494, 587]], [93.7, 0.7, ["Caz Radyo", "Jazz Radio"], [262, 311, 392, 466]], [95.1, 0.8, ["Haber", "News"], [330, 330, 440]], [101.4, 1, ["Klasik", "Classical"], [523, 659, 784]], [104.8, 0.5, ["Uzak istasyon", "Far station"], [220, 277, 330]]];
+const L = 0.25e-6, fr = (S) => 1 / (2 * Math.PI * Math.sqrt(L * S.v.k * 1e-12)) / 1e6, Q = (S) => S.v.q, kaz = (S, f) => 1 / Math.sqrt(1 + (Q(S) * (f / fr(S) - fr(S) / f)) ** 2), gel = (S) => IST.map((q) => q[1] * kaz(S, q[0])), ne = (S) => { const g = gel(S), m = g.indexOf(Math.max(...g)); return [m, g[m], Math.max(...g.filter((_, i) => i !== m))]; }; let adm = 0, sonra = 0;
+Deney({
+  id: "radyo-ayari",
+  ayar: { k: { ad: ["Ayar kondansatörü", "Tuning capacitor"], min: 8.4, max: 13.4, adim: 0.01, d: 11.55, birim: "pF" }, q: { ad: ["Seçicilik (Q)", "Selectivity (Q)"], min: 5, max: 300, adim: 1, d: 90 } },
+  hazir: [[["İki istasyon arası", "Between stations"], {}], [["Klasik", "Classical"], { k: 9.854 }], [["Kötü alıcı", "Poor receiver"], { q: 12, k: 11.3 }]],
+  dugme: [[["Sesi aç / kapat", "Sound on / off"], (S) => S.ses.cevir()], [["Sonraki istasyon", "Next station"], (S) => { const f = fr(S), y = IST.find((q) => q[0] > f + 0.15) || IST[0]; S.ayarla({ k: Math.round(1 / (L * (2 * Math.PI * y[0] * 1e6) ** 2) * 1e14) / 100 }, false); }]],
+  ipucu: ["Kadranı sürükle, istasyonu tam tepeye getir", "Drag the dial and bring a station to the peak"],
+  olcum: [[["Ayarlandığı frekans", "Tuned to"], (S) => S.f(fr(S), 2) + " MHz"], [["En güçlü istasyon", "Strongest station"], (S) => { const [m, g] = ne(S); return g > 0.25 ? S.t(IST[m][2]) : S.t(["cızırtı", "static"]); }], [["Karışma", "Interference"], (S) => { const [, a, b] = ne(S); return "%" + S.f(100 * b / a, 0); }], [["Geçirdiği aralık", "Bandwidth"], (S) => S.f(fr(S) / Q(S), 2) + " MHz"]],
+  bilgi: [["Anten bütün istasyonları aynı anda yakalar. Radyonun içindeki bobin ve kondansatör bir salıncak gibidir: yalnızca kendi ritmine uyan itişle büyük salınır.", "The antenna picks up every station at once. The coil and capacitor inside the radio act like a swing: only pushes that match its own rhythm make it swing high."], ["Düğmeyi çevirince kondansatörün levhaları birbirinin arasına girer, sığası ve dolayısıyla devrenin ritmi değişir. Ritim istasyonun frekansına uyunca o ses öne çıkar.", "Turning the knob slides the capacitor's plates between each other, which changes its capacitance and the circuit's rhythm. When the rhythm matches a station, that sound stands out."], ["Direnç azsa tepe sivridir ve komşu istasyon karışmaz. Bugünkü radyolar ve telefonlar bu işi çipte yapar ama fikir aynıdır. İstasyonlar uydurmadır, bobin 0,25 µH'dir.", "With little resistance the peak is sharp and neighbours do not mix in. Modern radios and phones do this on a chip, but the idea is the same. The stations are made up; the coil is 0.25 µH."]],
+  bas(S, p) { this.surukle(S, p); }, surukle(S, p) { const g = this.g; if (!g) return; const f = Math.max(87.2, Math.min(108.8, 87 + (p.x - g.x) / g.w * 22)); S.ayarla({ k: 1 / (L * (2 * Math.PI * f * 1e6) ** 2) * 1e12 }, false); },
+  ciz(S, c, dt) {
+    if (!S.durdu) ev += dt; const W = S.W, H = S.H, tel = S.tel, m = tel ? 12 : Math.max(24, W * 0.08), w = W - 2 * m, y0 = 48, rh = Math.min(230, (H - 60) * 0.52), f = fr(S), [ist, g1, g2] = ne(S), net = g1 > 0.25 ? Math.max(0, 1 - g2 / g1) * Math.min(1, g1 * 1.3) : 0;
+    if (S.ses.acik && ev > sonra) { sonra = ev + 0.24; adm++; const n = IST[ist][3]; if (net > 0.1) S.ses.vur(n[adm % n.length] * (adm % 8 > 5 ? 1.5 : 1), 0.4, 0.13 * net, "triangle"); if (net < 0.8) S.ses.gurultu(0.26, 0.12 * (1 - net), 2600); }
+    // radyo gövdesi
+    S.kutu(m, y0, w, rh, 16, S.gecis(0, y0, 0, y0 + rh, "#8a5a34", "#6a4023", "#4a2b17"), "rgba(255,225,180,.2)", 1); c.save(); c.beginPath(); c.roundRect(m, y0, w, rh, 16); c.clip(); c.strokeStyle = "rgba(40,20,8,.25)"; c.lineWidth = 1.2; for (let i = 0; i < 16; i++) S.egri((x) => y0 + rh * i / 16 + 6 * Cizim.noise3(x / 120, i * 0.7, 1), m, m + w, "rgba(40,20,8,.25)", 1, { adim: 8 }); c.restore();
+    const sp = Math.min(rh * 0.36, w * 0.13), sx = m + sp + 18, sy = y0 + rh * 0.56; S.daire(sx, sy, sp, "#1b120c", "rgba(255,225,180,.25)", 2); c.fillStyle = "#3a281a"; for (let a = 0; a < 6; a++) for (let e = 0; e < 1 + a * 6; e++) { const r = sp * 0.16 * a, t = e / (1 + a * 6) * 6.283; S.daire(sx + r * Math.cos(t), sy + r * Math.sin(t), 2.4, "#4d3622"); } if (net > 0.2) for (let i = 0; i < 3; i++) { const u = (ev * 0.9 + i / 3) % 1; S.daire(sx, sy, sp * (1 + u * 0.7), null, `rgba(255,220,160,${0.5 * net * (1 - u)})`, 2); }
+    // kadran
+    const kx = sx + sp + 22, kw = m + w - kx - 20, ky = y0 + rh * 0.2, kh = rh * 0.34, FX = (q) => kx + 12 + (q - 87) / 22 * (kw - 24); S.kutu(kx, ky, kw, kh, 6, S.gecis(0, ky, 0, ky + kh, "#f6e3b4", "#e0bf7c")); c.fillStyle = "#4a2b17"; for (let q = 88; q <= 108; q++) { c.fillRect(FX(q) - 0.6, ky + kh * 0.5, 1.2, q % 4 ? 6 : 12); if (q % 4 === 0) S.yaz(String(q), FX(q), ky + kh * 0.28, { hiza: "orta", boy: tel ? 10.5 : 13, renk: "#4a2b17", kal: 600 }); } c.fillStyle = "#c8321f"; c.fillRect(FX(f) - 1.2, ky + 3, 2.4, kh - 6); S.yaz(net > 0.25 ? S.t(IST[ist][2]) : S.t(["cızırtı", "static"]), kx + kw / 2, ky + kh + rh * 0.16, { hiza: "orta", boy: tel ? 13 : 18, renk: net > 0.25 ? "#ffe6b4" : "#b79a78", font: "Inter, system-ui, sans-serif", kal: 600 }); for (let i = 0; i < 5; i++) S.kutu(kx + kw / 2 - 40 + i * 17, ky + kh + rh * 0.27, 13, 5, 2, i < Math.round(net * 5) ? "#6fbf8f" : "rgba(0,0,0,.35)");
+    // tayf
+    const G = { x: tel ? 34 : 58, y: y0 + rh + 22, w: W - (tel ? 46 : 84), h: H - y0 - rh - 52 }; this.g = G; const p = [], v = []; for (let q = 87; q <= 109; q += 0.05) p.push([q, 100 * kaz(S, q)]); const g = S.grafik(G, { x: [87, 109], y: [0, 118], ad: S.t(["Alıcının geçirdiği (%)", "What the receiver lets in (%)"]), xAd: "MHz", cizgi: [{ p, dolgu: "rgba(233,180,90,.08)" }] }); IST.forEach(([q, a], i) => { const x = g.X(q), al = kaz(S, q); c.fillStyle = "rgba(255,255,255,.16)"; c.fillRect(x - 3, g.Y(a * 90), 6, g.Y(0) - g.Y(a * 90)); c.fillStyle = i === ist && net > 0.25 ? "#6fbf8f" : "#9fd0df"; c.fillRect(x - 3, g.Y(a * 90 * al), 6, g.Y(0) - g.Y(a * 90 * al)); });
+  },
+  sina(S) { S.ayarla({ k: 10, q: 100 }); const f = fr(S), o = [["rezonans 1/(2π√LC) (MHz)", f, 100.658, 1e-4]]; // RLC devresini karmaşık dirençle çöz
+    const R = 2 * Math.PI * f * 1e6 * L / 100, ak = (x) => { const w = 2 * Math.PI * x * 1e6; return R / Math.hypot(R, w * L - 1 / (w * 10e-12)); }; o.push(["101 MHz'de geçirme, devre denkleminden", ak(101) / kaz(S, 101), 1, 1e-9]); let a = f; while (ak(a) > Math.SQRT1_2) a += 1e-4; let b = f; while (ak(b) > Math.SQRT1_2) b -= 1e-4; o.push(["bant genişliği = f/Q (MHz)", a - b, f / 100, 1e-3]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

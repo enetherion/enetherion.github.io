@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/kaynasma.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuclear Fusion · Enetherion</title>
+<meta name="description" content="Heat a plasma and light the fire of the Sun in a bottle. Plazmayı ısıt, Güneş'in ateşini kabın içinde yak.">
+<meta property="og:title" content="Nuclear Fusion · Çekirdek Kaynaşması">
+<meta property="og:description" content="Heat a plasma and light the fire of the Sun in a bottle.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/kaynasma.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let P, F_, ev = 0, say = 0, uret; // D-T tepkime hızı <σv> (m³/s), Bosch-Hale 1992
+const sv = (T) => { const BG = 34.3827, mc = 1124656, C = [0, 1.17302e-9, 1.51361e-2, 7.51886e-2, 4.60643e-3, 1.35e-2, -1.0675e-4, 1.366e-5], t = T / (1 - T * (C[2] + T * (C[4] + T * C[6])) / (1 + T * (C[3] + T * (C[5] + T * C[7])))), x = (BG * BG / 4 / t) ** (1 / 3); return C[1] * t * Math.sqrt(x / (mc * T ** 3)) * Math.exp(-3 * x) * 1e-6; }, KE = 1.60218e-16;
+const guc = (S) => { const T = S.v.T, n = S.v.n * 1e20, f = n * n / 4 * sv(T) * 17590 * KE, a = f * 0.2, br = 5.35e-37 * n * n * Math.sqrt(T), k = 3 * n * T * KE / S.v.tau + br; return { f, a, k, Q: a >= k ? Infinity : f / (k - a) }; };
+Deney({
+  id: "kaynasma", h: 1 / 120,
+  ayar: { T: { ad: ["Plazmanın sıcaklığı", "Plasma temperature"], min: 1, max: 50, adim: 0.5, d: 14, bicim: (x, S) => S.f(x * 11.6, 0) + S.t([" milyon °C", " million °C"]) }, n: { ad: ["Yoğunluk", "Density"], min: 0.1, max: 3, adim: 0.05, d: 1, bicim: (x, S) => S.f(x, 2) + "×10²⁰/m³" }, tau: { ad: ["Isıyı tutma süresi", "Heat holding time"], min: 0.1, max: 6, adim: 0.1, d: 1.6, birim: "s" } },
+  hazir: [[["Büyük reaktör", "Large reactor"], {}], [["Soğuk", "Too cold"], { T: 2 }], [["Tutuşma", "Ignition"], { T: 15, tau: 4, n: 1.2 }], [["Bugünkü deneyler", "Today's experiments"], { tau: 0.5, n: 0.6 }]],
+  dugme: [[["Isıt", "Heat up"], (S) => S.ayarla({ T: Math.min(50, S.v.T + 3) }, false)], [["Soğut", "Cool down"], (S) => S.ayarla({ T: Math.max(1, S.v.T - 3) }, false)]],
+  ipucu: ["Sıcaklığı düşür: çekirdekler birbirini itip geri döner", "Lower the temperature: the nuclei repel and turn back"],
+  olcum: [[["Kaynaşma gücü", "Fusion power"], (S) => S.f(guc(S).f / 1e6, 2) + " MW/m³"], [["Kazanç Q", "Gain Q"], (S) => { const q = guc(S).Q; return q === Infinity ? S.t(["kendi yanıyor", "burns by itself"]) : S.f(q, q < 1 ? 2 : 1); }], [["Birleşen çekirdek", "Fusions seen"], () => String(say)], [["1 gram yakıt", "1 gram of fuel"], () => D.t(["8 ton petrol", "8 t of oil"])]],
+  bilgi: [["Güneş, hidrojen çekirdeklerini birleştirerek parlar. Yeryüzünde en kolayı hidrojenin iki ağır türünü, döteryum ile trityumu birleştirmektir: helyum ve hızlı bir nötron çıkar.", "The Sun shines by joining hydrogen nuclei. On Earth the easiest choice is to join two heavy kinds of hydrogen, deuterium and tritium: out come helium and a fast neutron."], ["Çekirdekler artı yüklü olduğu için birbirini iter. Yeterince yaklaşmaları için 100 milyon dereceden fazlası gerekir; bu, Güneş'in merkezinden yaklaşık on kat sıcaktır. Hiçbir kap buna dayanmaz, plazmayı mıknatıslar havada tutar.", "Nuclei are positively charged and repel each other. To get close enough they need over 100 million degrees, about ten times hotter than the centre of the Sun. No container survives that, so magnets hold the plasma in place."], ["Q, çıkan gücün ısıtma gücüne oranıdır. 2022'de ABD'deki NIF, lazerlerle ilk kez yakıta verilenden fazla enerji aldı. Fransa'da kurulan ITER'in hedefi Q = 10. Elektrik üreten bir santral için hâlâ uzun yol var.", "Q is the power out divided by the heating power. In 2022 NIF in the USA used lasers to get more energy than reached the fuel for the first time. ITER, being built in France, aims for Q = 10. A plant that makes electricity is still a long way off."]],
+  kur() { P = []; F_ = []; say = 0; for (let i = 0; i < 64; i++) P.push(this.yeni(i % 2)); uret = 0; }, yeni(t) { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * 0.9; return { t, x: r * Math.cos(a), y: r * Math.sin(a), a: Math.random() * 6.283, w: 0.6 + Math.random() * 0.9, k: 0 }; },
+  adim(S, h) { ev += h; const v = 0.16 * Math.sqrt(S.v.T), R = 1; for (const p of P) { p.a += (Math.random() - 0.5) * h * 5; p.x += Math.cos(p.a) * v * p.w * h; p.y += Math.sin(p.a) * v * p.w * h; const r = Math.hypot(p.x, p.y); if (r > R) { p.x *= R / r; p.y *= R / r; p.a = Math.atan2(-p.y, -p.x) + (Math.random() - 0.5) * 2; } p.k = Math.max(0, p.k - h * 3); } const hiz = Math.min(9, 5.5 * sv(S.v.T) / sv(14) * S.v.n * S.v.n); uret += hiz * h; for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 0.055 && a.t !== b.t && uret >= 1) { uret -= 1; say++; const t = Math.random() * 6.283; F_.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, t: 0, a: t }); Object.assign(a, this.yeni(a.t)); Object.assign(b, this.yeni(b.t)); } else if (d < 0.075) { const t = Math.atan2(a.y - b.y, a.x - b.x); a.a = t; b.a = t + Math.PI; a.k = b.k = 1; } } uret = Math.min(uret, 3); for (const f of F_) f.t += h; F_ = F_.filter((f) => f.t < 1.7); },
+  ciz(S, c) {
+    const W = S.W, b = S.bol(0.3), H = b.sahne.h, tel = S.tel, R = Math.min(W * 0.4, (H - 70) / 2 - 8), cx = W / 2, cy = 46 + (H - 46) / 2, G = guc(S), T = S.v.T, C = T < 5 ? Cizim.mix([120, 50, 60], [220, 100, 90], T / 5) : Cizim.mix([220, 100, 90], [236, 190, 255], Math.min(1, (T - 5) / 14)); // kap ve mıknatıslar
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; c.save(); c.translate(cx + (R + 30) * Math.cos(a), cy + (R + 30) * Math.sin(a)); c.rotate(a); S.kutu(-9, -15, 18, 30, 4, S.gecis(0, -15, 0, 15, "#d08a4c", "#7a4420"), "rgba(255,225,190,.3)", 1); c.restore(); } S.daire(cx, cy, R + 14, null, "#4b5059", 10); S.daire(cx, cy, R + 9, null, "rgba(255,255,255,.2)", 1); const g = c.createRadialGradient(cx, cy, 0, cx, cy, R); const al = Math.min(0.62, 0.2 + 0.2 * S.v.n); g.addColorStop(0, Cizim.rgba(Cizim.mix(C, [255, 255, 255], 0.35), al)); g.addColorStop(0.75, Cizim.rgba(C, al * 0.75)); g.addColorStop(1, Cizim.rgba(C, 0.04)); S.daire(cx, cy, R, g); for (const r of [0.35, 0.62, 0.88]) S.daire(cx, cy, R * r, null, "rgba(255,255,255,.08)", 1);
+    for (const p of P) { const x = cx + p.x * R, y = cy + p.y * R, s = tel ? 3 : 4.6; if (p.k > 0.3) Cizim.glow(c, x, y, 13, "#9fd0ff", 0.5 * p.k); Cizim.sphere(c, x - s * 0.6, y, s, "#e5675a"); Cizim.sphere(c, x + s * 0.6, y - s * 0.3, s, "#9aa4b2"); if (p.t) Cizim.sphere(c, x + s * 0.2, y + s * 0.8, s, "#9aa4b2"); }
+    for (const f of F_) { const x = cx + f.x * R, y = cy + f.y * R, s = tel ? 3 : 4.6; if (f.t < 0.35) Cizim.glow(c, x, y, 70, "#fff2c0", 1 - f.t / 0.35); const dn = f.t * R * 1.5, nx = x + Math.cos(f.a) * dn, ny = y + Math.sin(f.a) * dn; S.yol([[x, y], [nx, ny]], `rgba(190,205,225,${0.4 * (1 - f.t / 1.7)})`, 1.4); Cizim.sphere(c, nx, ny, s, "#c9d2de"); const da = Math.min(R * 0.2, f.t * R * 0.36), ax = x - Math.cos(f.a) * da, ay = y - Math.sin(f.a) * da; c.globalAlpha = 1 - f.t / 1.7; Cizim.glow(c, ax, ay, 22, "#ffd98f", 0.7); for (const [u, v, k] of [[-0.6, -0.6, "#e5675a"], [0.6, -0.6, "#9aa4b2"], [-0.6, 0.6, "#9aa4b2"], [0.6, 0.6, "#e5675a"]]) Cizim.sphere(c, ax + u * s, ay + v * s, s, k); c.globalAlpha = 1; }
+    const iy = G.Q === Infinity || G.Q > 1; S.yaz(G.Q === Infinity ? S.t(["Tutuştu: ısıtmadan yanıyor", "Ignited: burns without heating"]) : "Q = " + S.f(G.Q, G.Q < 1 ? 2 : 1) + (iy ? S.t([" · kazançlı", " · net gain"]) : S.t([" · verdiğinden az", " · less than you put in"])), cx, cy + R * 0.93, { hiza: "orta", boy: tel ? 11 : 15, kutu: 1, renk: iy ? "#6fbf8f" : "#e5675a" });
+    const p = []; for (let t = 1; t <= 50; t += 0.5) p.push([t * 11.6, S.v.n ** 2 * 1e40 / 4 * sv(t) * 17590 * KE / 1e6]); const mx = Math.max(...p.map((q) => q[1])); S.grafik(b.grafik, { x: [0, 580], y: [0, mx * 1.12], ad: S.t(["Kaynaşma gücü (MW/m³)", "Fusion power (MW/m³)"]), xAd: S.t(["milyon °C", "million °C"]), cizgi: [{ p }], nokta: [{ x: T * 11.6, y: G.f / 1e6, renk: "#e5675a" }] });
+  },
+  sina(S) { const m = (2.014102 + 3.016049 - 4.002602 - 1.008665) * 931.494; const o = [["açığa çıkan enerji (MeV), kütle farkından", m, 17.59, 1e-3], ["10 keV'de <σv> (m³/s)", sv(10), 1.136e-22, 0.01], ["20 keV'de <σv>", sv(20), 4.33e-22, 0.01]]; let b = 1e99; for (let T = 5; T < 40; T += 0.1) b = Math.min(b, 12 * T * T * KE * KE / (sv(T) * 3517 * KE) / KE); o.push(["en düşük üçlü çarpım (keV·s/m³)", b, 2.9e21, 0.06]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

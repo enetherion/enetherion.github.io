@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/faz-dizisi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phased Array Antenna · Enetherion</title>
+<meta name="description" content="Steer a beam anywhere without moving the antenna. Anteni hiç kıpırdatmadan dalgayı istediğin yöne çevir.">
+<meta property="og:title" content="Phased Array Antenna · Faz Dizili Anten">
+<meta property="og:description" content="Steer a beam anywhere without moving the antenna.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/faz-dizisi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let al, ev = 0, anah = "", oto = 0; const GW = 180; let GH = 120; const LA = 9; // dalga boyu (ızgara)
+const faz = (S, i) => -2 * Math.PI * S.v.d * i * Math.sin(S.v.th * Math.PI / 180), guc = (S, th) => { let a = 0, b = 0; for (let i = 0; i < S.v.n; i++) { const e = 2 * Math.PI * S.v.d * i * Math.sin(th) + faz(S, i); a += Math.cos(e); b += Math.sin(e); } return (a * a + b * b) / S.v.n ** 2; };
+function hesap(S) { const a = `${S.W | 0}.${S.H | 0}.${S.v.n}.${S.v.d}.${S.v.th}`; if (a === anah) return; anah = a; GH = Math.max(80, Math.round(GW * S.H / S.W)); const K = [], y0 = GH * 0.9; for (let i = 0; i < S.v.n; i++) K.push([GW / 2 + (i - (S.v.n - 1) / 2) * S.v.d * LA, y0, 1, faz(S, i)]); al = S.dalgaAlani(GW, GH, K, 2 * Math.PI / LA, { bos: (i, j) => j > y0, tavan: (S.v.n * 0.27) ** 2 }); }
+const gen = (S) => { let a = 0; const t0 = S.v.th * Math.PI / 180; while (a < 1.5 && guc(S, t0 + a) > 0.5) a += 0.002; let b = 0; while (b < 1.5 && guc(S, t0 - b) > 0.5) b += 0.002; return (a + b) * 180 / Math.PI; };
+Deney({
+  id: "faz-dizisi",
+  ayar: { n: { ad: ["Anten sayısı", "Number of antennas"], min: 1, max: 24, adim: 1, d: 10 }, th: { ad: ["Yönlendirme açısı", "Steering angle"], min: -70, max: 70, adim: 1, d: 25, birim: "°" }, d: { ad: ["Antenler arası (dalga boyu)", "Spacing (wavelengths)"], min: 0.25, max: 1.5, adim: 0.05, d: 0.5 }, tara: { ad: ["Kendiliğinden tarasın", "Scan automatically"], d: false } },
+  hazir: [[["Demet", "Beam"], {}], [["Tek anten", "One antenna"], { n: 1 }], [["Hayalet demetler", "Ghost beams"], { d: 1.2 }], [["Keskin demet", "Sharp beam"], { n: 24, th: -30 }]],
+  dugme: [[["Tara / durdur", "Scan / stop"], (S) => S.ayarla({ tara: !S.v.tara }, false)]],
+  ipucu: ["Uçağın olduğu yere dokun, demet oraya dönsün", "Tap anywhere to aim the beam there"],
+  olcum: [[["Komşu antenlerin gecikmesi", "Delay between neighbours"], (S) => S.f(Math.abs(S.v.d * Math.sin(S.v.th * Math.PI / 180)) * 100, 0) + S.t([" / 100 dalga", " / 100 wave"])], [["Demetin genişliği", "Beam width"], (S) => (S.v.n < 2 ? S.t(["her yön", "all directions"]) : S.f(gen(S), 0) + "°")], [["Hedefteki güç", "Power at the target"], (S) => "× " + S.v.n ** 2], [["Hayalet demet", "Ghost beam"], (S) => (hay(S) ? S.t(["var", "yes"]) : S.t(["yok", "none"]))]],
+  bilgi: [["Tek bir anten dalgayı her yöne yayar. Yan yana dizilen antenler birlikte çalışınca dalgaları bir yönde birbirini güçlendirir, öteki yönlerde siler: ortaya bir demet çıkar.", "A single antenna sends waves everywhere. Antennas in a row add up in one direction and cancel in the others, so a beam appears."], ["Her antene bir öncekinden azıcık geç başlamasını söylersen demet yana döner. Hiçbir parça kıpırdamadığı için yön saniyenin milyonda birinde değişebilir.", "Tell each antenna to start slightly later than its neighbour and the beam turns. Nothing moves, so the direction can change within a millionth of a second."], ["5G vericileri, savaş gemisi radarları ve Starlink çanakları böyle çalışır; tıptaki ultrason da aynı işi sesle yapar. Antenler yarım dalgadan çok ayrılırsa istenmeyen hayalet demetler çıkabilir.", "5G masts, ship radars and Starlink dishes work like this, and medical ultrasound does the same with sound. If the antennas are more than half a wave apart, unwanted ghost beams can appear."]],
+  boy() { anah = ""; }, bas(S, p) { this.surukle(S, p); }, surukle(S, p) { const a = Math.atan2(p.x - S.W / 2, S.H * 0.9 - p.y) * 180 / Math.PI; if (p.y < S.H * 0.88) S.ayarla({ th: Math.round(Math.max(-70, Math.min(70, a))), tara: false }, false); },
+  ciz(S, c, dt) {
+    if (!S.durdu) { ev += dt; if (S.v.tara) { oto += dt; S.v.th = Math.round(55 * Math.sin(oto * 0.8)); } } hesap(S); const W = S.W, H = S.H, y0 = H * 0.9, R = Math.min(W * 0.46, H * 0.72); al.ciz(-ev * 7, 0, 0, W, H); c.fillStyle = "rgba(7,8,10,.32)"; c.fillRect(0, 0, W, H); S.zemin(y0 + 10, 0, W);
+    // güç deseni
+    const p = []; for (let a = -90; a <= 90; a += 0.5) { const r = a * Math.PI / 180, g = Math.sqrt(guc(S, r)) * R; p.push([W / 2 + g * Math.sin(r), y0 - g * Math.cos(r)]); } S.yol(p, "#f3c876", 2.2, { dolgu: "rgba(233,180,90,.13)" }); for (const a of [-60, -30, 0, 30, 60]) { const r = a * Math.PI / 180; S.yol([[W / 2, y0], [W / 2 + R * 1.06 * Math.sin(r), y0 - R * 1.06 * Math.cos(r)]], "rgba(255,255,255,.13)", 1, { kesik: [3, 6] }); S.yaz(Math.abs(a) + "°", W / 2 + R * 1.13 * Math.sin(r), y0 - R * 1.13 * Math.cos(r), { hiza: "orta", boy: 10.5, renk: "#a9acb2" }); }
+    // antenler ve evre saatleri
+    const ad = S.v.d * LA / GW * W; for (let i = 0; i < S.v.n; i++) { const x = W / 2 + (i - (S.v.n - 1) / 2) * ad, w = Math.min(12, ad * 0.6), e = faz(S, i) - ev * 7; c.fillStyle = S.gecis(x - w / 2, 0, x + w / 2, 0, "#6d737c", "#e3e6ea", "#6d737c"); c.fillRect(x - 1.5, y0 - 10, 3, 20); S.kutu(x - w / 2, y0 - 14, w, 5, 2, "#dfe3e8"); if (ad > 9) { const r = Math.min(9, ad * 0.42), y = y0 + 28; S.daire(x, y, r, "#15171b", "rgba(255,255,255,.35)", 1); S.yol([[x, y], [x + r * Math.cos(e), y + r * Math.sin(e)]], "#e9b45a", 1.6); } }
+    const r = S.v.th * Math.PI / 180, ux = W / 2 + R * 0.94 * Math.sin(r), uy = Math.max(66, y0 - R * 0.94 * Math.cos(r)); c.save(); c.translate(ux, uy); Cizim.glow(c, 0, 0, 30, "#ffdf9e", 0.6); c.fillStyle = "#e9edf1"; c.beginPath(); c.moveTo(15, 0); c.lineTo(2, 3); c.lineTo(-5, 14); c.lineTo(-9, 14); c.lineTo(-5, 3); c.lineTo(-13, 2); c.lineTo(-16, 6); c.lineTo(-17, -6); c.lineTo(-13, -2); c.lineTo(-5, -3); c.lineTo(-9, -14); c.lineTo(-5, -14); c.lineTo(2, -3); c.fill(); c.restore();
+  },
+  sina(S) { S.ayarla({ n: 10, th: 25, d: 0.5, tara: false }); let m = 0, mt = 0; for (let a = -1.5; a < 1.5; a += 0.0005) { const g = guc(S, a); if (g > m) { m = g; mt = a; } } const o = [["demetin yönü (derece)", mt * 180 / Math.PI, 25, 2e-3]]; S.ayarla({ th: 0 }); o.push(["10 antende demet genişliği (derece)", gen(S), 10.2, 0.03]); o.push(["ilk sıfır: sin θ = 1/(N·d)", guc(S, Math.asin(0.2)), 0, 1e-9]); return o; },
+});
+function hay(S) { const s = Math.sin(S.v.th * Math.PI / 180); for (const m of [-3, -2, -1, 1, 2, 3]) if (Math.abs(s + m / S.v.d) <= 1.0001 && S.v.n > 1) return true; return false; }
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

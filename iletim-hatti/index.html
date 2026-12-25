@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/iletim-hatti.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Long Road of Electricity · Enetherion</title>
+<meta name="description" content="Why is electricity sent at hundreds of thousands of volts? See the loss yourself. Elektrik neden yüzlerce bin voltla taşınır? Kaybı sen gör.">
+<meta property="og:title" content="The Long Road of Electricity · Elektriğin Uzun Yolu">
+<meta property="og:description" content="Why is electricity sent at hundreds of thousands of volts? See the loss yourself.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/iletim-hatti.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let ev = 0; const RO = 1.68e-8; const R = (S) => RO * 2 * S.v.km * 1000 / (S.v.a * 1e-6), P = (S) => S.v.p * 1e6, U = (S) => 10 ** S.v.u;
+// kaynak gerilimi sabit: şehre ulaşan güç P, hat üstünde akım I: U·I = P + I²R
+const coz = (S) => { const u = U(S), r = R(S), D = u * u - 4 * r * P(S); if (D < 0) return null; const I = (u - Math.sqrt(D)) / 2 / r; return { I, k: I * I * r, o: I * I * r / (P(S) + I * I * r) }; };
+Deney({
+  id: "iletim-hatti",
+  ayar: { u: { ad: ["Hattın gerilimi", "Line voltage"], min: 3, max: 6, adim: 0.02, d: 4.5, bicim: (x, S) => (10 ** x >= 1e4 ? S.f(10 ** x / 1000, 0) : S.f(10 ** x / 1000, 1)) + " kV" }, km: { ad: ["Uzaklık", "Distance"], min: 5, max: 800, adim: 5, d: 100, birim: "km" }, p: { ad: ["Şehrin istediği güç", "Power the city needs"], min: 1, max: 300, adim: 1, d: 10, birim: "MW" }, a: { ad: ["Telin kalınlığı", "Wire thickness"], min: 50, max: 1000, adim: 10, d: 400, birim: "mm²" } },
+  hazir: [[["Düşük gerilim", "Low voltage"], {}], [["Yüksek gerilim", "High voltage"], { u: 5.58 }], [["Olmayacak iş", "Impossible"], { u: 4 }], [["Uzak baraj", "Faraway dam"], { u: 5.88, km: 800, p: 300 }]],
+  dugme: [[["400 kV'a çıkar", "Raise to 400 kV"], (S) => S.ayarla({ u: 5.6 }, false)], [["20 kV'a indir", "Drop to 20 kV"], (S) => S.ayarla({ u: 4.3 }, false)]],
+  ipucu: ["Gerilimi yükselt: tel soğur, şehir aydınlanır", "Raise the voltage: the wire cools, the city lights up"],
+  olcum: [[["Teldeki akım", "Current in the wire"], (S) => { const q = coz(S); return q ? S.f(q.I, 0) + " A" : S.t(["taşınamaz", "not possible"]); }], [["Yolda kaybolan", "Lost on the way"], (S) => { const q = coz(S); return q ? "%" + S.f(100 * q.o, q.o < 0.01 ? 2 : 1) : "–"; }], [["Isıya giden güç", "Turned into heat"], (S) => { const q = coz(S); return q ? (q.k > 1e6 ? S.f(q.k / 1e6, 1) + " MW" : S.f(q.k / 1e3, 0) + " kW") : "–"; }], [["Hattın direnci", "Line resistance"], (S) => S.f(R(S), 1) + " Ω"]],
+  bilgi: [["Taşınan güç, gerilim ile akımın çarpımıdır. Aynı gücü on kat yüksek gerilimle taşırsan akım on kat azalır.", "Power is voltage times current. Carry the same power at ten times the voltage and the current is ten times smaller."], ["Teli ısıtan akımdır ve ısı akımın karesiyle büyür. Akım on kat azalınca kayıp yüz kat azalır. Uzak hatlarda 154 ya da 400 bin volt kullanılmasının nedeni budur.", "It is current that heats the wire, and the heat grows with the square of the current. Ten times less current means a hundred times less loss. That is why long lines run at hundreds of thousands of volts."], ["Yüksek gerilim evde tehlikeli olurdu; şehir girişindeki ve mahalledeki transformatörler onu basamak basamak 230 volta indirir. Hesapta iki iletkenli bakır hat var; gerçek hatlar üç fazlıdır ve çoğunlukla alüminyumdandır.", "High voltage would be dangerous at home, so transformers near the city and in your street step it down to 230 volts (or 120). The sum assumes a two-wire copper line; real lines are three-phase and mostly aluminium."]],
+  ciz(S, c, dt) {
+    if (!S.durdu) ev += dt; const W = S.W, b = S.bol(0.32), h = b.sahne.h, yer = h * 0.84, q = coz(S), ko = q ? q.o : 1, isik = q ? 1 : 0.12 + 0.05 * Math.sin(ev * 23), tel = S.tel; const g = c.createLinearGradient(0, 0, 0, yer); g.addColorStop(0, "#070b16"); g.addColorStop(1, "#1f2b40"); c.fillStyle = g; c.fillRect(0, 0, W, yer); for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(255,255,255,${0.15 + 0.3 * ((i * 37) % 10) / 10})`; c.fillRect((i * 137.5) % W, (i * 61.8) % (yer * 0.6), 1.3, 1.3); } c.fillStyle = "#121a28"; c.beginPath(); c.moveTo(0, yer); for (let x = 0; x <= W; x += 6) c.lineTo(x, yer - 20 - 44 * Math.abs(Cizim.fbm(x / 180, 2, 7, 4))); c.lineTo(W, yer); c.fill(); S.zemin(yer, 0, W, { r1: "#1d241d", r2: "#090b0a", h: h - yer });
+    // santral
+    const sw = tel ? 58 : 104; c.fillStyle = S.gecis(0, yer - 90, 0, yer, "#aab0b8", "#565c65"); c.beginPath(); c.moveTo(12, yer); c.quadraticCurveTo(12 + sw * 0.13, yer - 40, 12 + sw * 0.1, yer - 76); c.lineTo(12 + sw * 0.5, yer - 76); c.quadraticCurveTo(12 + sw * 0.47, yer - 40, 12 + sw * 0.6, yer); c.fill(); for (let i = 0; i < 7; i++) { const u = ((ev * 0.12 + i / 7) % 1); Cizim.glow(c, 12 + sw * 0.3 + u * 30, yer - 78 - u * 60, 12 + 26 * u, "#dfe6ee", 0.22 * (1 - u)); } S.kutu(12 + sw * 0.55, yer - 34, sw * 0.42, 34, 2, S.gecis(0, yer - 34, 0, yer, "#6c727b", "#3a3f47")); for (let i = 0; i < 3; i++) S.kutu(12 + sw * 0.6 + i * sw * 0.12, yer - 24, sw * 0.07, 8, 1, "#ffd88a");
+    // direkler ve teller
+    const n = tel ? 3 : 5, x1 = 12 + sw, x2 = W - (tel ? 92 : 190), dh = 62 + 50 * (S.v.u - 3) / 3, D = [[x1, yer - 34]]; for (let i = 0; i < n; i++) D.push([x1 + (x2 - x1) * (i + 0.6) / (n + 0.1), yer - dh]); D.push([x2 + 16, yer - 30]); const is = q ? Math.min(1, ko * 2.2) : 1, renk = Cizim.rgba(Cizim.mix([160, 172, 186], [255, 96, 46], is), 1); for (const [k, dy] of [[-1, 0], [1, 0]]) for (let i = 0; i < D.length - 1; i++) { const [a, y1] = D[i], [e, y2] = D[i + 1], dx = k * (dh * 0.16), sg = 10 + 16 * is; const p = Array.from({ length: 25 }, (_, j) => { const u = j / 24; return [a + (e - a) * u + dx * (i ? 1 : u) * (i === D.length - 2 ? 1 - u : 1), y1 + (y2 - y1) * u + sg * 4 * u * (1 - u)]; }); if (is > 0.12) S.yol(p, `rgba(255,110,50,${0.28 * is})`, 8); S.yol(p, renk, 1.8); if (q) for (let j = 0; j < 3; j++) { const u = (ev * 0.4 * k + j / 3 + 9) % 1, z = p[Math.floor(u * 24)]; S.daire(z[0], z[1], Math.min(4, 0.8 + Math.log10(1 + q.I) * 0.8), "#ffe6ae"); } }
+    for (let i = 1; i <= n; i++) { const [x, y] = D[i], w = dh * 0.16; c.strokeStyle = "#8d949e"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x - w * 0.62, yer); c.lineTo(x - 2, y - 12); c.lineTo(x + 2, y - 12); c.lineTo(x + w * 0.62, yer); c.moveTo(x - w * 1.2, y); c.lineTo(x + w * 1.2, y); for (let j = 1; j < 5; j++) { const u = j / 5, v = (j + 1) / 5, a = w * 0.62 * (1 - u) + 2 * u, e = w * 0.62 * (1 - v) + 2 * v, yy = yer - (yer - y) * u, y3 = yer - (yer - y) * v; c.moveTo(x - a, yy); c.lineTo(x + e, y3); c.moveTo(x + a, yy); c.lineTo(x - e, y3); } c.stroke(); }
+    // şehir
+    const sx = x2 + 10, B = tel ? 5 : 8; if (isik > 0.5) Cizim.glow(c, sx + (W - sx) / 2, yer - 20, (W - sx) * 0.8, "#ffcf7a", 0.28); for (let i = 0; i < B; i++) { const w = (W - sx - 6) / B, x = sx + i * w, bh = 34 + ((i * 47) % 60); S.kutu(x, yer - bh, w - 2, bh, 1, S.gecis(0, yer - bh, 0, yer, "#2c3646", "#171d27")); for (let a = 0; a < Math.floor(bh / 10) - 1; a++) for (let e = 0; e < 3; e++) if ((i * 7 + a * 5 + e * 3) % 4) { c.fillStyle = `rgba(255,214,130,${isik * 0.9})`; c.fillRect(x + 3 + e * (w - 6) / 3, yer - bh + 6 + a * 10, (w - 6) / 3 - 2, 5); } }
+    S.yaz(q ? (ko < 0.03 ? S.t(["Tel serin, neredeyse kayıp yok", "Wire stays cool, almost no loss"]) : ko < 0.15 ? S.t(["Tel ısınıyor", "The wire is warming"]) : S.t(["Enerjinin çoğu teli ısıtıyor", "Much of the energy heats the wire"])) : S.t(["Bu gerilimle bu güç taşınamaz", "This voltage cannot carry this power"]), W / 2, 62, { hiza: "orta", boy: tel ? 11.5 : 13, kutu: 1, renk: q && ko < 0.03 ? "#6fbf8f" : ko < 0.15 ? "#e9b45a" : "#e5675a" });
+    const p = [], u0 = S.v.u; for (let u = 3; u <= 6; u += 0.02) { S.v.u = u; const z = coz(S); p.push([u, z ? 100 * z.o : 50]); } S.v.u = u0; S.grafik(b.grafik, { x: [3, 6], y: [0, 54], xAdim: 1, xBicim: (x) => S.f(10 ** (x - 3), 0) + " kV", ad: S.t(["Yolda kaybolan (%)", "Lost on the way (%)"]), cizgi: [{ p }], nokta: [{ x: u0, y: q ? 100 * ko : 50, renk: q && ko < 0.03 ? "#6fbf8f" : "#e5675a" }] });
+  },
+  sina(S) { S.ayarla({ u: 5, km: 100, p: 10, a: 400 }); const a = coz(S), o = [["hat direnci (Ω)", R(S), 8.4, 1e-9], ["güç dengesi: U·I = P + I²R", U(S) * a.I / (P(S) + a.k), 1, 1e-12]]; S.v.u = 6; const b = coz(S); o.push(["gerilim 10 kat → kayıp yaklaşık 100 kat az", a.k / b.k, 100, 0.03]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

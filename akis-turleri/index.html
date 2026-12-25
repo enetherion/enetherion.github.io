@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/akis-turleri.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smooth and Turbulent Flow · Enetherion</title>
+<meta name="description" content="Release dye into a stream, speed it up and catch the moment order breaks. Akıntıya boya bırak, hızı artır, düzenin bozulduğu anı yakala.">
+<meta property="og:title" content="Smooth and Turbulent Flow · Düzgün ve Çalkantılı Akış">
+<meta property="og:description" content="Release dye into a stream, speed it up and catch the moment order breaks.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/akis-turleri.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+// Boya zerreleri: ortalama akış (Poiseuille → 1/7 yasası) + Reynolds sayısı büyüdükçe artan çok ölçekli girdaplar
+let Z, ev = 0, ak = 0; const VIS = { su: [1.0e-3, 998, "Su", "Water"], yag: [0.07, 910, "Zeytinyağı", "Olive oil"], bal: [6, 1420, "Bal", "Honey"] }; const Re = (S) => VIS[S.v.siv][1] * S.v.v / 100 * S.v.d / 100 / VIS[S.v.siv][0];
+const cal = (S) => { const r = Re(S); return r < 2000 ? 0 : Math.min(1, (r - 2000) / 2200); }, prof = (S, y) => { const q = Math.abs(2 * y - 1), a = cal(S); return (1 - a) * 1.5 * (1 - q * q) + a * 1.14 * Math.max(0, 1 - q) ** (1 / 7); };
+Deney({
+  id: "akis-turleri", h: 1 / 120,
+  ayar: { v: { ad: ["Akış hızı", "Flow speed"], min: 0.5, max: 60, adim: 0.5, d: 6, birim: "cm/s" }, d: { ad: ["Borunun çapı", "Pipe diameter"], min: 0.5, max: 10, adim: 0.1, d: 2.4, birim: "cm" }, siv: { ad: ["Sıvı", "Liquid"], d: "su", sec: { su: VIS.su.slice(2), yag: VIS.yag.slice(2), bal: VIS.bal.slice(2) } } },
+  hazir: [[["Düzgün", "Smooth"], {}], [["Kararsız", "In between"], { v: 11 }], [["Çalkantılı", "Turbulent"], { v: 40 }], [["Bal", "Honey"], { siv: "bal", v: 40 }]],
+  dugme: [[["Musluğu aç", "Open the tap"], (S) => S.ayarla({ v: Math.min(60, S.v.v * 1.6) }, false)], [["Kıs", "Turn it down"], (S) => S.ayarla({ v: Math.max(0.5, S.v.v / 1.6) }, false)]],
+  ipucu: ["Hızı yavaşça artır: boya çizgisi ne zaman bozuluyor?", "Raise the speed slowly: when does the dye line break?"],
+  olcum: [[["Reynolds sayısı", "Reynolds number"], (S) => S.f(Re(S), 0)], [["Akış türü", "Kind of flow"], (S) => S.t(Re(S) < 2000 ? ["düzgün (laminer)", "smooth (laminar)"] : Re(S) < 4000 ? ["kararsız", "in between"] : ["çalkantılı", "turbulent"])], [["Bozulacağı hız", "Speed where it breaks"], (S) => { const q = S.v.v * 2000 / Re(S); return q > 1000 ? S.f(q / 100, 0) + " m/s" : S.f(q, 1) + " cm/s"; }]],
+  bilgi: [["Osborne Reynolds 1883'te cam bir borudan su akıttı ve ortasına ince bir boya çizgisi bıraktı. Yavaş akışta çizgi dümdüz kaldı. Hız belli bir değeri geçince çizgi birden titredi ve bütün boruya yayıldı.", "In 1883 Osborne Reynolds ran water through a glass pipe with a thin line of dye in the middle. In slow flow the line stayed straight. Past a certain speed it suddenly shivered and spread across the pipe."], ["Ne olacağını tek bir sayı belirler: yoğunluk × hız × çap ÷ ağdalılık. Bu Reynolds sayısı boruda yaklaşık 2000'in altındaysa akış düzgündür, 4000'in üstünde çalkantılıdır.", "One number decides what happens: density × speed × diameter ÷ thickness of the liquid. In a pipe the flow is smooth below a Reynolds number of about 2000 and turbulent above 4000."], ["Bal hep düzgün akar, musluktaki su ise genellikle çalkantılıdır. Çalkantı sıvıları iyi karıştırır ama borudan geçirmek için daha çok enerji ister. Girdapların biçimi burada temsilidir; geçiş değerleri ve hız dağılımı gerçektir.", "Honey always flows smoothly, while tap water is usually turbulent. Turbulence mixes well but needs more energy to push through a pipe. The eddies here are illustrative; the transition values and the speed profile are real."]],
+  kur() { Z = []; ak = 0; },
+  adim(S, h) { ev += h; const u = 0.12 + 0.28 * Math.min(1, S.v.v / 45), a = cal(S), ho = u * (0.5 + 1.1 * a); ak += h * (700 + 1500 * a) * u; while (ak > 1) { ak--; Z.push([0, 0.5 + (Math.random() - 0.5) * 0.022, Math.random()]); } for (const z of Z) { const [x, y] = z; z[0] += u * prof(S, y) * h; if (a > 0) { const q = Math.exp(-h / 0.13), sg = 0.42 * a * Math.min(1, x * 4) * Math.sqrt(1 - q * q); z[3] = (z[3] || 0) * q + sg * (Math.random() + Math.random() + Math.random() - 1.5) * 2; z[1] += z[3] * Math.min(1, 7 * y * (1 - y)) * h; const b = Math.min(1, x * 5), W = Math.min(1, 6 * y * (1 - y)); let vx = 0, vy = 0; for (const [k, g] of [[5, 0.24], [11, 0.15], [23, 0.09], [47, 0.05]]) { const X = (x - u * ev) * k * 1.7, Y = y * k * 0.36; vx += g * Cizim.noise3(X, Y, ev * k * 0.16 * u + 50); vy += g * Cizim.noise3(X + 40, Y + 17, ev * k * 0.16 * u); } z[0] += vx * ho * h * b; z[1] += vy * ho * 1.3 * h * b * W * a; } if (z[1] < 0.012) { z[1] = 0.024 - z[1]; z[3] = Math.abs(z[3] || 0); } if (z[1] > 0.988) { z[1] = 1.976 - z[1]; z[3] = -Math.abs(z[3] || 0); } } Z = Z.filter((z) => z[0] < 1); },
+  ciz(S, c) {
+    const W = S.W, H = S.H, b = S.bol(0.3), h = b.sahne.h, bh = Math.min(h * 0.58, 70 + S.v.d * 34), y0 = h * 0.52 - bh / 2, x0 = S.tel ? 26 : 50, w = W - x0, [r1, r2, r3] = { su: ["rgba(96,150,178,.30)", "rgba(52,96,122,.22)", "#e5675a"], yag: ["rgba(190,170,70,.32)", "rgba(130,112,40,.26)", "#7a2230"], bal: ["rgba(222,150,40,.5)", "rgba(160,92,16,.45)", "#5a1a1a"] }[S.v.siv];
+    c.fillStyle = S.gecis(0, y0, 0, y0 + bh, r1, r2, r1); c.fillRect(0, y0, W, bh); c.save(); c.beginPath(); c.rect(0, y0, W, bh); c.clip(); c.fillStyle = r3; for (const [x, y, s] of Z) { c.globalAlpha = 0.55 + 0.4 * s; c.fillRect(x0 + x * w, y0 + y * bh, 2.6, 2.2); } c.globalAlpha = 1; c.restore();
+    c.fillStyle = S.gecis(0, y0 - 7, 0, y0, "#50565f", "#dfe6ec", "#6d747e"); c.fillRect(0, y0 - 7, W, 7); c.fillRect(0, y0 + bh, W, 7); c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(0, y0 + bh * 0.08, W, bh * 0.07);
+    c.strokeStyle = S.gecis(0, h / 2 - 4, 0, h / 2 + 4, "#8f969f", "#eef1f4", "#8f969f"); c.lineWidth = 5; c.beginPath(); c.moveTo(x0 - 14, 48); c.lineTo(x0 - 14, y0 + bh / 2 - 8); c.quadraticCurveTo(x0 - 14, y0 + bh / 2, x0 - 6, y0 + bh / 2); c.lineTo(x0 + 2, y0 + bh / 2); c.stroke(); S.kutu(x0 - 24, 46, 20, 26, 4, r3);
+    // hız dağılımı okları
+    const X = W * 0.8; for (let i = 1; i < 10; i++) { const y = i / 10; S.ok(X, y0 + y * bh, X + 44 * prof(S, y), y0 + y * bh, { renk: "rgba(241,240,236,.75)", kal: 1.6 }); } S.yaz(S.t(["hız dağılımı", "speed profile"]), X + 24, y0 - 20, { hiza: "orta", boy: 11 });
+    // Reynolds göstergesi (logaritmik)
+    const g = b.grafik, L = (r) => g.x + g.w * Math.max(0, Math.min(1, (Math.log10(Math.max(r, 0.1)) + 1) / 6)), gy = g.y + g.h * 0.42; S.kutu(g.x, gy, g.w, 16, 8, S.gecis(g.x, 0, g.x + g.w, 0, "#28536a", "#3f7f9a", "#6fbf8f", "#6fbf8f", "#e5675a", "#8f3129")); for (const [r, a] of [[0.1, "0,1"], [10, "10"], [2000, "2000"], [4000, "4000"], [1e5, "100.000"]]) { if (S.tel && r === 4000) continue; c.fillStyle = "rgba(255,255,255,.6)"; c.fillRect(L(r) - 0.5, gy + 16, 1, 6); S.yaz(S.dil() === "tr" ? a : a.replace(".", "·").replace(",", ".").replace("·", ","), L(r), gy + 32, { hiza: r === 1e5 ? "sag" : r === 4000 ? "" : r === 2000 ? "sag" : "orta", boy: 11 }); } const q = L(Re(S)); c.fillStyle = "#f1f0ec"; c.beginPath(); c.moveTo(q, gy + 2); c.lineTo(q - 7, gy - 11); c.lineTo(q + 7, gy - 11); c.fill(); S.yaz("Re = " + S.f(Re(S), Re(S) < 10 ? 1 : 0), q, gy - 24, { hiza: "orta", boy: 14, renk: "#f1f0ec", kal: 600 });
+  },
+  sina(S) { S.ayarla({ v: 10, d: 2, siv: "su" }); const o = [["su, 10 cm/s, 2 cm boru: Reynolds", Re(S), 1996, 1e-3]]; let t = 0, n = 4000; for (let i = 0; i < n; i++) { const r = (i + 0.5) / n; t += 2 * r * prof(S, 0.5 + r / 2) / n; } S.v.v = 5; const m = prof(S, 0.5); o.push(["düzgün akışta (kanal) orta hız / ortalama", m, 1.5, 1e-9]); S.bastan(); S.ilerle(4); o.push(["düzgün akışta boya yayılmaz", +(Math.max(...Z.map((z) => Math.abs(z[1] - 0.5))) < 0.02), 1, 0]); S.v.v = 50; S.bastan(); S.ilerle(5); o.push(["çalkantıda boya dağılır", +(Z.filter((z) => Math.abs(z[1] - 0.5) > 0.1).length > Z.length * 0.2), 1, 0]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

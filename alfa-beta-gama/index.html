@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/alfa-beta-gama.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alpha, Beta, Gamma · Enetherion</title>
+<meta name="description" content="Paper, aluminium, lead: which stops what? Kâğıt, alüminyum, kurşun: hangisi hangi ışımayı durdurur?">
+<meta property="og:title" content="Alpha, Beta, Gamma · Alfa, Beta, Gama">
+<meta property="og:description" content="Paper, aluminium, lead: which stops what?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/alfa-beta-gama.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let P, ev = 0, say, tik = 0, IZ = []; const orn = (t) => { const q = say && say[t]; return q && q[1] > 4 ? "%" + D.f(100 * q[0] / q[1], 0) : "…"; }; const LV = { bos: [["Boş", "Nothing"], 0, 0], kagit: [["Kâğıt", "Paper"], 0.01, 0.0007], el: [["El", "Hand"], 2.5, 0.2], alu: [["Alüminyum", "Aluminium"], 0.5, 0.099], kursun: [["Kurşun", "Lead"], 5, 6.1] }; // kalınlık cm, gama için toplam μx (662 keV)
+const GEC = (S, t) => { const L = S.v.lev, k = S.v.kal; if (L === "bos") return 1; if (t === "a") return 0; if (t === "b") return { kagit: 0.97 ** k, el: 0.03 ** k, alu: 0.02 ** k, kursun: 0 }[L]; return Math.exp(-LV[L][2] * k); };
+Deney({
+  id: "alfa-beta-gama", h: 1 / 120,
+  ayar: { lev: { ad: ["Araya ne koyalım?", "What to put in the way"], d: "kagit", sec: Object.fromEntries(Object.entries(LV).map(([k, q]) => [k, q[0]])) }, kal: { ad: ["Kaç kat?", "How many layers"], min: 1, max: 5, adim: 1, d: 1, bicim: (x) => "× " + x }, mik: { ad: ["Mıknatıs", "Magnet"], d: false } },
+  hazir: [[["Kâğıt", "Paper"], {}], [["Alüminyum", "Aluminium"], { lev: "alu" }], [["Kurşun", "Lead"], { lev: "kursun" }], [["Mıknatısla ayır", "Split with a magnet"], { lev: "bos", mik: true }]],
+  dugme: [[["Sıradaki engel", "Next barrier"], (S) => { const k = Object.keys(LV); S.ayarla({ lev: k[(k.indexOf(S.v.lev) + 1) % 5] }, false); say = { a: [0, 0], b: [0, 0], g: [0, 0] }; }]],
+  ipucu: ["Engeli değiştir, sayaca ulaşanlara bak", "Change the barrier and see what reaches the counter"],
+  olcum: [[["Alfa geçen", "Alpha through"], () => orn("a")], [["Beta geçen", "Beta through"], () => orn("b")], [["Gama geçen", "Gamma through"], () => orn("g")]],
+  bilgi: [["Kararsız çekirdekler üç tür ışıma yapar. Alfa iki proton ve iki nötronluk ağır bir parçadır. Beta hızlı bir elektrondur. Gama ise çok yüksek enerjili ışıktır.", "Unstable nuclei give off three kinds of radiation. Alpha is a heavy lump of two protons and two neutrons. Beta is a fast electron. Gamma is very high-energy light."], ["Alfa havada birkaç santimetrede durur, bir kâğıt bile keser; ama solunup vücuda girerse en zararlısıdır. Betayı birkaç milimetre alüminyum durdurur. Gama tamamen durmaz, yalnızca azalır; bunun için kalın kurşun ya da beton gerekir.", "Alpha stops within a few centimetres of air and even paper blocks it, but it does the most harm if breathed in. A few millimetres of aluminium stop beta. Gamma never stops completely, it only fades; that takes thick lead or concrete."], ["Mıknatısta alfa bir yana, beta öbür yana kıvrılır; gama yüksüz olduğu için düz gider. Duman dedektörlerinin bir türü alfa, hastanelerdeki ışın tedavisi gama kullanır. Kurşun 5 cm, el 2,5 cm, alüminyum 5 mm sayıldı.", "In a magnet alpha bends one way, beta the other, and gamma goes straight because it has no charge. Some smoke detectors use alpha, and hospitals use gamma to treat tumours. Lead is taken as 5 cm, the hand 2.5 cm and aluminium 5 mm."]],
+  kur() { P = []; say = { a: [0, 0], b: [0, 0], g: [0, 0] }; this.t = 0; }, degisti() { say = { a: [0, 0], b: [0, 0], g: [0, 0] }; },
+  adim(S, h) { ev += h; this.t += h; if (this.t > 0.055) { this.t = 0; const t = "abg"[Math.random() * 3 | 0]; P.push({ x: 0.1, y: (Math.random() - 0.5) * 0.05, a: (Math.random() - 0.5) * 0.16, t, gec: Math.random() < GEC(S, t), der: Math.random(), k: 1 }); } const m = S.v.mik; for (const q of P) { const v = { a: 0.34, b: 0.62, g: 0.8 }[q.t] * h; if (m && q.x > 0.2 && q.x < 0.42) q.a += { a: -1.1, b: 2.6, g: 0 }[q.t] * v; q.x += Math.cos(q.a) * v; q.y += Math.sin(q.a) * v; if (!q.v && q.x > 0.5 + 0.02 * q.der * S.v.kal && S.v.lev !== "bos") { q.v = 1; if (!q.gec) { q.k = 0; q.dur = 1; } } if (q.x > 0.86) { q.k = 0; if (Math.abs(q.y) < 0.3) { say[q.t][0]++; tik = 1; } say[q.t][1]++; } if (q.dur) say[q.t][1]++; } for (const q of P) if (q.dur) IZ.push([q.x, q.y, ev, q.t]); P = P.filter((q) => q.k && Math.abs(q.y) < 0.5); IZ = IZ.filter((q) => ev - q[2] < 0.7); tik = Math.max(0, tik - h * 9); },
+  ciz(S, c) {
+    const W = S.W, H = S.H, tel = S.tel, X = (x) => x * W, cy = H * 0.54, Y = (y) => cy + y * W * (tel ? 1.1 : 0.62), RT = { a: "#e5675a", b: "#6fb4d6", g: "#ffe08a" }, L = S.v.lev; // kaynak
+    S.kutu(X(0.02), cy - 38, X(0.08), 76, 6, S.gecis(0, cy - 38, 0, cy + 38, "#8d949e", "#33383f")); S.kutu(X(0.085), cy - 9, X(0.02), 18, 2, "#0b0c0e"); const sx = X(0.055), r = tel ? 9 : 17; S.daire(sx, cy, r * 1.25, "#e9b45a"); c.fillStyle = "#1b1510"; for (let i = 0; i < 3; i++) { const a = i * 2.0944 - Math.PI / 2 - 0.5236; c.beginPath(); c.arc(sx, cy, r, a, a + 1.0472); c.arc(sx, cy, r * 0.3, a + 1.0472, a, true); c.fill(); } S.daire(sx, cy, r * 0.18, "#1b1510");
+    if (S.v.mik) { for (let x = 0.215; x < 0.42; x += tel ? 0.07 : 0.04) for (let y = -0.2; y <= 0.2; y += tel ? 0.1 : 0.065) { S.daire(X(x), Y(y), 6, null, "rgba(159,208,223,.4)", 1.2); S.daire(X(x), Y(y), 1.8, "rgba(159,208,223,.6)"); } S.kutu(X(0.2), Y(-0.24), X(0.22), Y(0.24) - Y(-0.24), 6, "rgba(159,208,223,.05)", "rgba(159,208,223,.3)", 1); }
+    // engel
+    const kt = { kagit: 3, el: 0, alu: 9, kursun: 34 }[L] * (tel ? 0.55 : 1), h = Math.min(H * 0.52, 330), y0 = cy - h / 2; if (L === "el") { c.save(); c.translate(X(0.53), cy); const k = h / 300; c.scale(k, k); c.fillStyle = S.gecis(-60, 0, 60, 0, "#e8b48c", "#c98a60"); c.beginPath(); c.roundRect(-52, -20, 100, 120, 30); c.fill(); for (const [x, l, w] of [[-52, 88, 22], [-27, 112, 23], [-1, 118, 23], [25, 96, 21]]) { c.beginPath(); c.roundRect(x, -20 - l + 20, w, l, 11); c.fill(); } c.save(); c.translate(44, 40); c.rotate(0.7); c.beginPath(); c.roundRect(-12, -76, 25, 96, 12); c.fill(); c.restore(); c.beginPath(); c.roundRect(-36, 80, 72, 90, 12); c.fill(); c.restore(); } else if (L !== "bos") for (let i = 0; i < S.v.kal; i++) S.kutu(X(0.5) + i * (kt + 5), y0, kt, h, 2, S.gecis(X(0.5) + i * (kt + 5), 0, X(0.5) + i * (kt + 5) + kt, 0, ...{ kagit: ["#f7f4ea", "#d8d2c0"], alu: ["#eef1f4", "#9aa1aa", "#d6dae0"], kursun: ["#70757e", "#3c4048", "#5a5f68"] }[L])); S.yaz(S.t(LV[L][0]) + (S.v.kal > 1 && L !== "bos" ? " × " + S.v.kal : ""), X(0.53), tel ? H - 18 : y0 - 16, { hiza: "orta", boy: 13, renk: "#f1f0ec", kutu: 2 });
+    for (const [x, y, t, k] of IZ) Cizim.glow(c, X(x), Y(y), 13 + 15 * (ev - t), RT[k], 0.8 * (1 - (ev - t) / 0.7)); for (const q of P) { const x = X(q.x), y = Y(q.y); if (q.t === "a") { const s = tel ? 3 : 4.5; for (const [a, b, k] of [[-1, -1, "#e5675a"], [1, -1, "#aab0b9"], [-1, 1, "#aab0b9"], [1, 1, "#e5675a"]]) Cizim.sphere(c, x + a * s * 0.75, y + b * s * 0.75, s, k); } else if (q.t === "b") { Cizim.glow(c, x, y, 11, RT.b, 0.7); Cizim.sphere(c, x, y, tel ? 2.6 : 3.8, "#6fb4d6"); } else { const p = []; for (let s = -13; s <= 13; s += 1) { const v = 5 * Math.exp(-((s / 7) ** 2)) * Math.sin(s * 1.25); p.push([x + Math.cos(q.a) * s - Math.sin(q.a) * v, y + Math.sin(q.a) * s + Math.cos(q.a) * v]); } S.yol(p, RT.g, 1.8); } }
+    // sayaç
+    const gx = X(0.86); S.kutu(gx, cy - 62, X(0.12), 124, 8, S.gecis(0, cy - 62, 0, cy + 62, "#d8a83c", "#8f6a1c")); S.kutu(gx + 8, cy - 50, X(0.12) - 16, 34, 4, "#15251a"); S.yaz(String(say.a[0] + say.b[0] + say.g[0]), gx + X(0.06), cy - 32, { hiza: "orta", boy: tel ? 13 : 20, kal: 700, renk: "#a8f0b0" }); S.daire(gx + X(0.06), cy + 22, tel ? 9 : 14, tik > 0.2 ? "#ff6a4c" : "#4a1c14", "#2a1a08", 2); if (tik > 0.2) Cizim.glow(c, gx + X(0.06), cy + 22, 30, "#ff6a4c", 0.7); // döküm
+    const bw = Math.min(W * 0.27, 190); [["a", ["alfa", "alpha"]], ["b", ["beta", "beta"]], ["g", ["gama", "gamma"]]].forEach(([t, ad], i) => { const x = W / 2 + (i - 1) * (bw + (tel ? 8 : 24)) - bw / 2, y = tel ? 58 : 66, g = GEC(S, t); S.yaz(S.t(ad), x, y, { boy: 12, renk: RT[t] }); S.yaz("%" + S.f(100 * g, g > 0 && g < 0.01 ? 1 : 0), x + bw, y, { hiza: "sag", boy: 12, renk: RT[t] }); S.kutu(x, y + 10, bw, 5, 2, "rgba(255,255,255,.08)"); S.kutu(x, y + 10, Math.max(g > 0 ? 2 : 0, bw * g), 5, 2, RT[t]); });
+  },
+  sina(S) { S.ayarla({ lev: "kursun", kal: 1 }); let n = 0; for (let i = 0; i < 400000; i++) { let x = 0; x = -Math.log(Math.random()) / 1.22; if (x > 5) n++; } const o = [["5 cm kurşundan geçen gama (foton sayarak)", n / 400000, GEC(S, "g"), 0.12], ["kâğıt alfayı durdurur", (S.v.lev = "kagit", GEC(S, "a")), 0, 0]]; S.v.lev = "alu"; o.push(["5 mm alüminyumdan geçen gama", GEC(S, "g"), Math.exp(-0.0745 * 2.7 * 0.5), 0.01]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

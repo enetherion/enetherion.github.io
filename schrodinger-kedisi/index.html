@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/schrodinger-kedisi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schrödinger's Cat · Enetherion</title>
+<meta name="description" content="Can you know the cat's state before opening the box? Open a hundred and count. Kutuyu açmadan kedinin durumu bilinir mi? Yüz kutu aç, say.">
+<meta property="og:title" content="Schrödinger's Cat · Schrödinger'in Kedisi">
+<meta property="og:description" content="Can you know the cat's state before opening the box? Open a hundred and count.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/schrodinger-kedisi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let ev = 0, t = 0, acik = 0, sonuc = null, ist = [0, 0], bek = 0, kapak = 0; const psag = (S, t) => 2 ** (-t / S.v.yari);
+const ac = (S, n = 1) => { for (let i = 0; i < n; i++) { const s = Math.random() < psag(S, t); ist[s ? 0 : 1]++; if (n === 1) { sonuc = s; acik = 1; } } };
+const kedi = (S, c, x, y, h, uy, al) => { c.save(); c.globalAlpha = al; c.translate(x, y); c.scale(h / 100, h / 100); const R = "#d99a52", K = "#8a5626", U = "#f3dfc0"; c.lineCap = "round"; c.lineJoin = "round"; if (uy) { c.fillStyle = S.gecis(0, -46, 0, 0, R, "#a86c30"); c.beginPath(); c.ellipse(4, -21, 47, 21, 0, 0, 7); c.fill(); c.strokeStyle = R; c.lineWidth = 9; c.beginPath(); c.moveTo(46, -14); c.quadraticCurveTo(62, 2, 20, -3); c.quadraticCurveTo(-6, -3, -22, -5); c.stroke(); } else { c.strokeStyle = R; c.lineWidth = 9; const q = 7 * Math.sin(ev * 2.4); c.beginPath(); c.moveTo(26, -10); c.bezierCurveTo(62, -8, 50 + q, -50, 58 + q, -64); c.stroke(); c.fillStyle = S.gecis(0, -66, 0, 0, R, "#a86c30"); c.beginPath(); c.moveTo(-26, 0); c.quadraticCurveTo(-32, -58, 0, -62); c.quadraticCurveTo(34, -58, 32, 0); c.fill(); c.fillStyle = U; c.beginPath(); c.ellipse(-2, -26, 13, 24, 0, 0, 7); c.fill(); for (const s of [-13, 11]) { c.fillStyle = U; c.beginPath(); c.ellipse(s, -3, 9, 5, 0, 0, 7); c.fill(); } } const bx = uy ? -34 : -2, by = uy ? -24 : -74; c.fillStyle = R; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(bx + s * 22, by - 6); c.lineTo(bx + s * 21, by - 36); c.lineTo(bx + s * 4, by - 20); c.fill(); c.fillStyle = "#e8a7a0"; c.beginPath(); c.moveTo(bx + s * 19, by - 12); c.lineTo(bx + s * 18.5, by - 28); c.lineTo(bx + s * 9, by - 19); c.fill(); c.fillStyle = R; } c.beginPath(); c.ellipse(bx, by, 25, 22, 0, 0, 7); c.fill(); c.strokeStyle = K; c.lineWidth = 3; for (const s of [-7, 0, 7]) { c.beginPath(); c.moveTo(bx + s, by - 21); c.lineTo(bx + s * 0.8, by - 13); c.stroke(); } c.fillStyle = U; c.beginPath(); c.ellipse(bx, by + 10, 12, 8, 0, 0, 7); c.fill(); if (uy) { c.strokeStyle = "#3a2414"; c.lineWidth = 2.4; for (const s of [-10, 10]) { c.beginPath(); c.arc(bx + s, by - 4, 5, 0.2, Math.PI - 0.2); c.stroke(); } } else { const kr = Math.sin(ev * 0.9) > 0.985 ? 0.1 : 1; for (const s of [-10, 10]) { c.fillStyle = "#a9d86a"; c.beginPath(); c.ellipse(bx + s, by - 2, 6, 6.6 * kr, 0, 0, 7); c.fill(); c.fillStyle = "#1a1410"; c.beginPath(); c.ellipse(bx + s, by - 2, 2.2, 5.6 * kr, 0, 0, 7); c.fill(); } } c.fillStyle = "#c9706a"; c.beginPath(); c.moveTo(bx - 3, by + 6); c.lineTo(bx + 3, by + 6); c.lineTo(bx, by + 9.5); c.fill(); c.strokeStyle = "rgba(255,255,255,.6)"; c.lineWidth = 1; for (const s of [-1, 1]) for (const k of [0, 4]) { c.beginPath(); c.moveTo(bx + s * 9, by + 9 + k * 0.6); c.lineTo(bx + s * 30, by + 6 + k * 1.6); c.stroke(); } c.restore(); };
+Deney({
+  id: "schrodinger-kedisi",
+  ayar: { yari: { ad: ["Atomun yarı ömrü", "Half-life of the atom"], min: 2, max: 60, adim: 1, d: 10, birim: "s" }, ic: { ad: ["Kutunun içini göster", "See inside the box"], d: true } },
+  hazir: [[["Kapalı kutu", "Closed box"], {}], [["Uzun yarı ömür", "Long half-life"], { yari: 60 }]],
+  dugme: [[["Kutuyu aç / kapat", "Open / close box"], (S) => { if (acik) { acik = 0; t = 0; sonuc = null; } else ac(S); }], [["100 kutu aç", "Open 100 boxes"], (S) => ac(S, 100)]],
+  ipucu: ["Bir süre bekle, sonra kutuyu aç", "Wait a while, then open the box"],
+  olcum: [[["Geçen süre", "Time passed"], () => D.f(t, 1) + " s"], [["Uyanık olma olasılığı", "Chance it is awake"], (S) => "%" + S.f(100 * psag(S, t), 0)], [["Açılan kutularda uyanık", "Awake in opened boxes"], () => { const n = ist[0] + ist[1]; return n ? ist[0] + " / " + n : "–"; }]],
+  bilgi: [["Kapalı bir kutuda bir kedi, bir atom ve bir düzenek var. Atom bozunursa uyku gazı salınır ve kedi uyur. (Schrödinger'in özgün hikâyesinde gaz zehirlidir, bizimki yalnızca uyutur.)", "A closed box holds a cat, an atom and a device. If the atom decays, sleeping gas is released and the cat dozes off. (In Schrödinger's original story the gas is poison; ours only makes it sleep.)"], ["Kuantum kuramına göre bakılmayan atom aynı anda hem bozunmuş hem bozunmamış gibi hesaplanır. O zaman kedi de hem uykuda hem uyanık mı olmalı? Erwin Schrödinger bunu 1935'te, kuramın bu yanının ne kadar tuhaf olduğunu göstermek için yazdı.", "Quantum theory treats an unwatched atom as decayed and not decayed at once. Should the cat then be both asleep and awake? Erwin Schrödinger wrote this in 1935 to show how strange that side of the theory is."], ["Bugünkü en yaygın açıklama şu: kedi, hava ve kutu durmadan atomla etkileşir, ikili durum göz açıp kapayana kadar dağılır. Buna eşevresizlik denir. Tek bir atomda ya da küçük devrelerde ise ikili durum gerçekten kurulabiliyor; kuantum bilgisayarlar bununla çalışır.", "The most common answer today: cat, air and box constantly interact with the atom, so the double state vanishes almost instantly. This is called decoherence. In a single atom or a small circuit the double state can really be made, and quantum computers run on it."]],
+  kur() { t = 4; acik = 0; sonuc = null; ist = [0, 0]; kapak = 0; }, bas(S) { if (acik) { acik = 0; t = 0; sonuc = null; } else ac(S); },
+  ciz(S, c, dt) {
+    if (!S.durdu) { ev += dt; if (!acik) t += dt; } kapak += ((acik ? 1 : 0) - kapak) * Math.min(1, dt * 7); const W = S.W, b = S.bol(0.26), H = b.sahne.h, tel = S.tel, yer = H * 0.9, w = Math.min(W * 0.7, H * 1.05, 560), h = w * 0.52, x0 = W / 2 - w / 2, y0 = yer - h, p = psag(S, t); c.fillStyle = S.gecis(0, 0, 0, yer, "#1b2230", "#2e3546"); c.fillRect(0, 0, W, yer); S.zemin(yer, 0, W, { r1: "#6b4c30", r2: "#2a1c10", h: H - yer });
+    // kutunun içi
+    const ic = S.v.ic || kapak > 0.02; S.kutu(x0, y0, w, h, 5, ic ? S.gecis(0, y0, 0, yer, "#2a2119", "#4a3826") : S.gecis(0, y0, 0, yer, "#b8874e", "#7d5528")); if (ic) { const kx = x0 + w * 0.6, kh = h * 0.6; if (acik) { if (!sonuc) for (let i = 0; i < 5; i++) Cizim.glow(c, x0 + w * (0.2 + 0.15 * i), yer - h * (0.2 + 0.1 * Math.sin(ev + i * 2)), h * 0.34, "#9fd8a8", 0.2); kedi(S, c, kx, yer - 4, kh, !sonuc, 1); if (!sonuc) for (let i = 0; i < 3; i++) { const u = (ev * 0.4 + i / 3) % 1; S.yaz("z", kx - kh * 0.2 + u * 26, yer - kh * 0.6 - u * 40, { hiza: "orta", boy: 12 + 9 * u, renk: `rgba(255,255,255,${1 - u})`, font: "Georgia, serif" }); } } else { const s = 0.06 * Math.sin(ev * 5); for (let i = 0; i < 4; i++) Cizim.glow(c, x0 + w * (0.25 + 0.17 * i), yer - h * 0.25, h * 0.36, "#9fd8a8", 0.16 * (1 - p)); kedi(S, c, kx + 3 * Math.sin(ev * 2), yer - 4, kh, true, Math.min(0.85, (1 - p) * 0.9 + s)); kedi(S, c, kx - 3 * Math.sin(ev * 2), yer - 4, kh, false, Math.max(0.05, p * 0.9 - s)); }
+      // atom, sayaç, şişe
+      const ax = x0 + w * 0.13, ay = yer - h * 0.62, boz = acik ? !sonuc : false; S.kutu(ax - h * 0.13, ay - h * 0.13, h * 0.26, h * 0.26, 5, "#15181d", "#6d747e", 2); const al = acik ? (sonuc ? 1 : 0.25) : p; Cizim.glow(c, ax, ay, h * 0.16, "#e9b45a", 0.8 * al); for (let i = 0; i < 9; i++) Cizim.sphere(c, ax + h * 0.021 * Math.sqrt(i) * Math.cos(i * 2.4), ay + h * 0.021 * Math.sqrt(i) * Math.sin(i * 2.4), h * 0.021, i % 2 ? "#9aa0a9" : "#e5675a"); if (!acik || boz) { const u = (ev * 0.8) % 1; S.daire(ax + h * 0.12 * u, ay - h * 0.09 * u, h * 0.014, `rgba(255,220,140,${(1 - u) * (acik ? 1 : 1 - p)})`); } S.yol([[ax, ay + h * 0.13], [ax, yer - h * 0.2], [x0 + w * 0.27, yer - h * 0.2]], "#6d747e", 2.5); const sx = x0 + w * 0.3; S.kutu(sx - h * 0.06, yer - h * 0.24, h * 0.12, h * 0.22, 5, boz ? "rgba(120,220,140,.14)" : "rgba(120,220,140,.55)", "rgba(255,255,255,.6)", 1.5); S.kutu(sx - h * 0.028, yer - h * 0.31, h * 0.056, h * 0.08, 2, boz ? "rgba(0,0,0,0)" : "#8a5a2e", "rgba(255,255,255,.4)", 1); if (!tel) S.yaz(S.t(["atom", "atom"]), ax, ay - h * 0.18, { hiza: "orta", boy: 11 }); }
+    else S.yaz("?", W / 2, y0 + h / 2, { hiza: "orta", boy: h * 0.5, renk: "rgba(40,24,10,.55)", font: "Georgia, serif", kal: 700 }); S.kutu(x0, y0, w, h, 5, null, "#8a6236", 7); // kapak
+    c.save(); c.translate(x0, y0); c.rotate(-kapak * 1.1); S.kutu(-8, -14, w + 16, 16, 3, S.gecis(0, -14, 0, 2, "#c99a5c", "#7d5528")); c.restore(); S.yaz(acik ? (sonuc ? S.t(["Uyanık", "Awake"]) : S.t(["Uyuyor", "Asleep"])) : S.t(["Kutu kapalı: ikisi birden", "Box closed: both at once"]), W / 2, y0 - (tel ? 26 : 36) - kapak * 6, { hiza: "orta", boy: tel ? 13.5 : 18, kal: 600, renk: acik ? (sonuc ? "#e9b45a" : "#9fd8a8") : "#f1f0ec", font: "Inter, system-ui, sans-serif", kutu: 1 });
+    const q = [], m = S.v.yari * 4; for (let i = 0; i <= 100; i++) q.push([m * i / 100, 100 * psag(S, m * i / 100)]); const n = ist[0] + ist[1]; S.grafik(b.grafik, { x: [0, m], y: [0, 108], ad: S.t(["Uyanık olma olasılığı (%)", "Chance it is awake (%)"]), xAd: "s", cizgi: [{ p: q }], nokta: [{ x: Math.min(m, t), y: 100 * p, renk: "#f1f0ec" }, ...(n > 9 ? [{ x: Math.min(m, t), y: 100 * ist[0] / n, renk: "#6fbf8f" }] : [])] });
+  },
+  sina(S) { S.ayarla({ yari: 10 }); S.bastan(); t = 10; ac(S, 20000); const o = [["bir yarı ömürde uyanık oranı", ist[0] / 20000, 0.5, 0.03]]; ist = [0, 0]; t = 30; ac(S, 40000); o.push(["üç yarı ömürde", ist[0] / 40000, 0.125, 0.06]); ist = [0, 0]; return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

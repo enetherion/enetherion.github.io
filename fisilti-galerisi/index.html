@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/fisilti-galerisi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whispering Gallery · Enetherion</title>
+<meta name="description" content="Whisper at one spot under a dome and be heard far across the room. Kubbenin bir ucunda fısılda, uzaktaki arkadaşın duysun.">
+<meta property="og:title" content="Whispering Gallery · Fısıltı Galerisi">
+<meta property="og:description" content="Whisper at one spot under a dome and be heard far across the room.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/fisilti-galerisi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let isin, dal, zaman = 0, ku, kaynak = 0, duyan = 0; const N = 90;
+const sekil = (S) => { const a = 1, b = Math.sqrt(1 - S.v.e ** 2); return { a, b, c: S.v.e }; };
+function at(S) { const { a, b, c: f } = sekil(S), x0 = -f + kaynak; isin = []; for (let i = 0; i < N; i++) { const t = (i + 0.5) / N * 2 * Math.PI, p = [[x0, 0]]; let x = x0, y = 0, dx = Math.cos(t), dy = Math.sin(t); for (let k = 0; k < 2; k++) { const A = dx * dx / a / a + dy * dy / b / b, B = 2 * (x * dx / a / a + y * dy / b / b), C = x * x / a / a + y * y / b / b - 1, s = (-B + Math.sqrt(B * B - 4 * A * C)) / 2 / A; x += dx * s; y += dy * s; p.push([x, y]); let nx = x / a / a, ny = y / b / b; const n = Math.hypot(nx, ny); nx /= n; ny /= n; const d = dx * nx + dy * ny; dx -= 2 * d * nx; dy -= 2 * d * ny; } isin.push({ p, d: [dx, dy] }); } zaman = 0; duyan = 0; for (const q of isin) { const [, p1, p2] = q.p, ux = p2[0] - p1[0], uy = p2[1] - p1[1], n = Math.hypot(ux, uy); if (Math.abs((f - p1[0]) * uy - (0 - p1[1]) * ux) / n < 0.045) duyan++; } }
+const konum = (q, s) => { for (let k = 0; k < 2; k++) { const [x, y] = q.p[k], [u, v] = q.p[k + 1], d = Math.hypot(u - x, v - y); if (s <= d) return [x + (u - x) * s / d, y + (v - y) * s / d]; s -= d; } return null; };
+Deney({
+  id: "fisilti-galerisi", h: 1 / 120,
+  ayar: { e: { ad: ["Kubbenin basıklığı", "How stretched the dome is"], min: 0, max: 0.92, adim: 0.01, d: 0.75, bastan: true }, iz: { ad: ["Ses yollarını göster", "Show the sound paths"], d: true } },
+  hazir: [[["Fısıltı salonu", "Whispering hall"], {}], [["Yuvarlak oda", "Round room"], { e: 0 }], [["Uzun kubbe", "Long dome"], { e: 0.9 }]],
+  dugme: [[["Fısılda", "Whisper"], (S) => { S.ses.ac(); S.ses.gurultu(0.25, 0.12, 3200); at(S); if (duyan > N * 0.4) S.ses.gurultu(0.3, 0.1, 3000, 1.55); }], [["Odağa dön", "Back to the focus"], (S) => { kaynak = 0; at(S); }]],
+  ipucu: ["Fısıldayanı sürükle: odaktan ayrılınca ses dağılır", "Drag the whisperer: off the focus the sound scatters"],
+  olcum: [[["Arkadaşına ulaşan ses", "Sound reaching your friend"], (S) => "%" + S.f(100 * duyan / N, 0)], [["Kubbe olmasaydı", "Without the dome"], (S) => "%" + S.f(100 * 0.045 * 2 / (2 * Math.PI * Math.max(0.09, 2 * S.v.e)), 1)], [["Her yolun uzunluğu", "Length of every path"], (S) => (kaynak ? S.t(["farklı", "different"]) : S.f(2 * 20, 0) + " m")], [["Aradaki uzaklık", "Distance between you"], (S) => S.f(40 * S.v.e, 1) + " m"]],
+  bilgi: [["Bu salonun planı bir elips. Elipsin iki özel noktası, yani odakları vardır: birinden çıkan her ses, duvarın neresine çarparsa çarpsın öteki odaktan geçer.", "The plan of this hall is an ellipse. An ellipse has two special points, its foci: every sound leaving one focus passes through the other, no matter where it hits the wall."], ["Üstelik bütün yollar aynı uzunluktadır, bu yüzden sesler aynı anda varır ve güçlü duyulur. Ortadaki insanlar ise hiçbir şey duymaz.", "All those paths are also equally long, so the sound arrives at the same moment and is strong. People standing in the middle hear nothing."], ["ABD Kongre binasındaki heykel salonu ve New York'taki Grand Central garı böyle yerlerdir. Böbrek taşı kıran cihazlar da aynı fikirle şok dalgasını taşta toplar.", "Statuary Hall in the US Capitol and Grand Central in New York are places like this. Machines that break kidney stones use the same idea to focus a shock wave on the stone."]],
+  kur(S) { at(S); }, adim(S, h) { zaman += h * 0.62; if (zaman > 2.9) zaman = 0; },
+  bas(S, p) { if (!ku) return; tut = Math.hypot(p.x - ku.X(-S.v.e + kaynak), p.y - ku.Y(0)) < 60; }, surukle(S, p) { if (!tut) return; const x = (p.x - ku.X(0)) / ku.k; let k = Math.max(-0.85 + S.v.e, Math.min(0.85 + S.v.e, x + S.v.e)); if (Math.abs(k) < 0.02) k = 0; kaynak = k; const z = zaman; at(S); zaman = z; },
+  ciz(S, c) {
+    const { a, b, c: f } = sekil(S), W = S.W, H = S.H, k = Math.min((W - 44) / 2, (H - 130) / 2 / b), X = (x) => W / 2 + x * k, Y = (y) => H / 2 + 12 + y * k; ku = { X, Y, k };
+    // mermer salon, üstten
+    const el = (q) => { c.beginPath(); c.ellipse(W / 2, Y(0), a * k + q, b * k + q, 0, 0, 7); }; el(14); c.fillStyle = S.gecis(0, Y(-b), 0, Y(b), "#8d8578", "#4b463e"); c.fill(); el(9); c.fillStyle = "#2a2722"; c.fill(); el(0); c.save(); c.clip(); const g = c.createRadialGradient(W / 2, Y(0), 0, W / 2, Y(0), a * k); g.addColorStop(0, "#35322d"); g.addColorStop(1, "#1a1916"); c.fillStyle = g; c.fillRect(0, 0, W, H); const kr = Math.max(26, k / 9); for (let i = -14; i <= 14; i++) for (let j = -9; j <= 9; j++) if ((i + j) & 1) { c.fillStyle = "rgba(255,240,215,.035)"; c.fillRect(W / 2 + i * kr, Y(0) + j * kr, kr, kr); }
+    c.globalCompositeOperation = "lighter"; if (S.v.iz) for (let i = 0; i < N; i += 2) { const q = isin[i], [x2, y2] = q.p[2]; c.strokeStyle = "rgba(233,180,90,.10)"; c.lineWidth = 1; c.beginPath(); c.moveTo(X(q.p[0][0]), Y(q.p[0][1])); c.lineTo(X(q.p[1][0]), Y(q.p[1][1])); c.lineTo(X(x2), Y(y2)); c.stroke(); }
+    for (let s = 0; s < 3; s++) { const P = isin.map((q) => konum(q, zaman - s * 0.035)); if (zaman - s * 0.035 > 0) for (const p of P) if (p) { S.daire(X(p[0]), Y(p[1]), 2.6 - s * 0.6, `rgba(255,220,150,${0.8 - s * 0.25})`); } }
+    const yak = Math.max(0, 1 - Math.abs(zaman - 2) * 9) * duyan / N; if (yak > 0) Cizim.glow(c, X(f), Y(0), 70, "#ffdc96", yak); c.restore();
+    el(0); c.strokeStyle = "rgba(255,240,215,.35)"; c.lineWidth = 1.5; c.stroke(); for (const q of [-f, f]) { S.yol([[X(q) - 7, Y(0)], [X(q) + 7, Y(0)]], "rgba(159,208,223,.9)", 1.5); S.yol([[X(q), Y(0) - 7], [X(q), Y(0) + 7]], "rgba(159,208,223,.9)", 1.5); }
+    const kisi = (x, r, ad) => { c.save(); c.fillStyle = "rgba(0,0,0,.4)"; c.beginPath(); c.ellipse(X(x) + 3, Y(0) + 4, 17, 11, 0, 0, 7); c.fill(); c.fillStyle = r; c.beginPath(); c.ellipse(X(x), Y(0), 10, 17, 0, 0, 7); c.fill(); Cizim.sphere(c, X(x), Y(0), 8, "#5a4434"); c.restore(); S.yaz(ad, X(x), Y(0) + 34, { hiza: "orta", boy: 12, kutu: 2 }); }; kisi(f, "#9fd0df", S.t(["arkadaşın", "your friend"])); kisi(-f + kaynak, "#e9b45a", S.t(["sen", "you"]));
+  },
+  sina(S) { kaynak = 0; S.ayarla({ e: 0.75 }); const o = Math.max(...isin.map((q) => { const [, p1, p2] = q.p, ux = p2[0] - p1[0], uy = p2[1] - p1[1]; return Math.abs((0.75 - p1[0]) * uy + p1[1] * ux) / Math.hypot(ux, uy); })), y = isin.map((q) => Math.hypot(q.p[1][0] + 0.75, q.p[1][1]) + Math.hypot(q.p[1][0] - 0.75, q.p[1][1])); return [["ışınların öteki odağa en büyük uzaklığı", o, 0, 1e-9], ["yol uzunluğu (2a)", y.reduce((p, q) => p + q) / N, 2, 1e-9], ["en uzun ile en kısa yol farkı", Math.max(...y) - Math.min(...y), 0, 1e-9]]; },
+}); let tut = false;
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

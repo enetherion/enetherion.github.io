@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/aktiflesme-enerjisi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Activation Energy · Enetherion</title>
+<meta name="description" content="Why does a match not light itself? There is a hill to climb first. Kibrit neden kendi kendine yanmaz? Önce aşılacak bir tepe var.">
+<meta property="og:title" content="Activation Energy · Aktifleşme Enerjisi">
+<meta property="og:description" content="Why does a match not light itself? There is a hill to climb first.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/aktiflesme-enerjisi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let B, ev = 0, ge = 0, den = 0; const RT = (S) => 8.314e-3 * (S.v.T + 273.15), Ea = (S) => S.v.Ea * (S.v.kat ? 0.55 : 1), pay = (S) => Math.exp(-Ea(S) / RT(S)), egri = (S, u) => { const e = Ea(S), d = -S.v.dE; if (u < 0.22) return 0; if (u > 0.8) return d; if (u < 0.5) { const q = (u - 0.22) / 0.28; return e * (q * q * (3 - 2 * q)); } const q = (u - 0.5) / 0.3; return e + (d - e) * (q * q * (3 - 2 * q)); };
+Deney({
+  id: "aktiflesme-enerjisi", h: 1 / 120,
+  ayar: { Ea: { ad: ["Tepenin yüksekliği", "Height of the hill"], min: 5, max: 60, adim: 1, d: 24, birim: "kJ/mol" }, T: { ad: ["Sıcaklık", "Temperature"], min: 0, max: 900, adim: 10, d: 620, birim: "°C" }, dE: { ad: ["Açığa çıkan enerji", "Energy released"], min: -20, max: 40, adim: 1, d: 18, birim: "kJ/mol" }, kat: { ad: ["Katalizör", "Catalyst"], d: false } },
+  hazir: [[["Isıtılmış", "Heated"], {}], [["Oda sıcaklığı", "Room temperature"], { T: 20 }], [["Katalizörlü", "With catalyst"], { kat: true, T: 300 }]],
+  dugme: [[["Katalizör", "Catalyst"], (S) => { ge = den = 0; S.ayarla({ kat: !S.v.kat }, false); }], [["Isıt", "Heat"], (S) => { ge = den = 0; S.ayarla({ T: Math.min(900, S.v.T + 100) }, false); }]],
+  ipucu: ["Toplar tepeyi aşmaya çalışıyor. Tepeyi alçalt ya da ısıt", "The balls try to cross the hill. Lower it or add heat"],
+  olcum: [[["Tepeyi aşabilenler", "Able to cross"], (S) => { const p = pay(S) * 100; return "%" + (p < 0.01 ? S.us(p, 1) : S.f(p, p < 1 ? 3 : 1)); }], [["Sayılan", "Counted"], () => ge + " / " + den], [["Aşılacak tepe", "Hill to cross"], (S) => S.f(Ea(S), 0) + " kJ/mol"]],
+  bilgi: [["Kâğıt yanınca çok enerji verir ama kendi kendine tutuşmaz. Önce bağların kopması için bir tepeyi aşması gerekir. Kibriti bu yüzden sürtersin: ilk itmeyi verirsin.", "Paper releases plenty of energy when it burns, yet it does not catch fire by itself. First its bonds must break, and that is a hill to climb. Striking a match gives that first push."], ["Aynı sıcaklıkta her molekülün enerjisi farklıdır. Tepeyi yalnızca en enerjikler aşar ve ısıttıkça onların payı hızla büyür.", "At one temperature molecules have different energies. Only the most energetic make it over, and their share grows quickly with heat."], ["Katalizör tepeyi alçaltır, vadilerin yerini değiştirmez: açığa çıkan enerji aynı kalır. Vücudundaki enzimler bunu yapar; onlar olmasa yediğini sindirmen yıllar alırdı.", "A catalyst lowers the hill but does not move the valleys, so the energy released stays the same. Enzymes in your body do this; without them digesting a meal would take years."]],
+  kur(S) { B = []; ge = den = 0; this.t = 0; for (let i = 0; i < 700; i++) this.adim(S, 1 / 120); }, degisti() { ge = den = 0; },
+  adim(S, h) { ev += h; this.t += h; if (this.t > 0.16) { this.t = 0; const E = -Math.log(1 - Math.random()) * RT(S); B.push({ u: 0.02, v: 0.34, E, y: 1, r: Math.random() }); den++; } for (const b of B) { const e = Math.max(0, egri(S, b.u)); if (b.y > 0) { const k = b.E - e, uz = b.u < 0.22 || b.u > 0.5; if (!uz && k <= 0) { b.y = -1; b.don = 1; } b.u += b.y * h * 0.34 * (uz ? 1 : Math.max(0.25, Math.sqrt(Math.max(0.02, k / Math.max(b.E, 1))))); if (b.u > 0.5 && !b.g) { b.g = 1; ge++; b.e0 = b.E; } if (b.g) b.v = 0.34 + 0.5 * Math.max(0, Ea(S) - egri(S, b.u)) / 60, b.u += h * (b.v - 0.34); } else b.u += -h * 0.3 * (0.35 + Math.min(1, (b.E - e + 1) / 12)); } B = B.filter((b) => b.u < 1.03 && b.u > 0); },
+  ciz(S, c) {
+    const W = S.W, b = S.bol(0.32), H = b.sahne.h, tel = S.tel, alt = H - 26, ust = 74, mx = 64, k = (alt - ust) / (mx + 45), y0 = alt - 42 * k, X = (u) => u * W, Y = (e) => y0 - e * k; c.fillStyle = S.gecis(0, 0, 0, H, "#10172a", "#1c2436"); c.fillRect(0, 0, W, H); const T = Math.min(1, S.v.T / 900); Cizim.glow(c, X(0.11), alt, W * 0.22, "#ff7a3a", 0.1 + 0.5 * T); const p = []; for (let i = 0; i <= 200; i++) p.push([X(i / 200), Y(egri(S, i / 200))]); if (S.v.kat) { S.v.kat = false; const q = []; for (let i = 0; i <= 200; i++) q.push([X(i / 200), Y(egri(S, i / 200))]); S.v.kat = true; S.yol(q, "rgba(255,255,255,.35)", 1.4, { kesik: [5, 5] }); } S.yol([...p, [W, H], [0, H]], "", 0, { kapali: true, dolgu: S.gecis(0, ust, 0, H, S.v.kat ? "#4f7f6a" : "#5a6b8c", "#1b2333") }); S.yol(p, S.v.kat ? "#8fe0b8" : "#c9d6ee", 3); const r = tel ? 5.5 : 9; for (const q of B) { const e = egri(S, q.u), x = X(q.u), y = Y(e) - r, s = Math.min(1, q.E / 45); if (q.g) { Cizim.glow(c, x, y, r * 2.6, "#ffd98f", 0.6); } Cizim.sphere(c, x, y, r, q.g ? "#e9b45a" : "#" + Cizim.mix([90, 130, 200], [240, 110, 80], s).map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")); } const xt = X(0.5); S.ok(xt, Y(0), xt, Y(Ea(S)) + 5, { renk: "#e9b45a", kal: 2.4 }); S.yaz(S.f(Ea(S), 0) + " kJ/mol", xt + 10, Y(Ea(S) * 0.45), { boy: tel ? 12 : 15, renk: "#e9b45a", kutu: 1 }); S.yol([[X(0.2), Y(0)], [X(0.98), Y(0)]], "rgba(255,255,255,.3)", 1, { kesik: [3, 5] }); if (Math.abs(S.v.dE) > 2) { S.ok(X(0.93), Y(0), X(0.93), Y(-S.v.dE), { renk: S.v.dE > 0 ? "#e5907f" : "#6fb4d6", kal: 2.4 }); S.yaz(S.v.dE > 0 ? S.t(["ısı verir", "gives heat"]) : S.t(["ısı ister", "takes heat"]), X(0.93), Y(S.v.dE > 0 ? 0 : -S.v.dE) - 12, { hiza: "orta", boy: 11, renk: S.v.dE > 0 ? "#e5907f" : "#6fb4d6", kutu: 1 }); } S.yaz(S.t(["başlangıç", "start"]), X(0.1), alt + 10, { hiza: "orta", boy: 11.5 }); S.yaz(S.t(["ürün", "product"]), X(0.9), alt + 10, { hiza: "orta", boy: 11.5 });
+    const q = [], a = [], rt = RT(S), m = 65; for (let e = 0; e <= m; e += 0.5) { const f = Math.exp(-e / rt); q.push([e, f]); if (e >= Ea(S)) a.push([e, f]); } S.grafik(b.grafik, { x: [0, m], y: [0, 1.12], yYazi: false, ad: S.t(["Moleküllerin enerji dağılımı", "Energy of the molecules"]), xAd: "kJ/mol", cizgi: [{ p: q, renk: "#9fd0df" }, { p: a, renk: "#e9b45a", dolgu: "rgba(233,180,90,.4)", kal: 2.6 }], dusey: [{ x: Ea(S), renk: "rgba(233,180,90,.6)" }] });
+  },
+  sina(S) { S.ayarla({ Ea: 12, T: 260, kat: false }); S.bastan(); let g = 0; const n = 200000; for (let i = 0; i < n; i++) if (-Math.log(1 - Math.random()) * RT(S) > 12) g++; const o = [["tepeyi aşan pay, tek tek sayarak", g / n, Math.exp(-12 / (8.314e-3 * 533.15)), 0.03]]; S.ilerle(160); o.push(["sahnede aşanların payı", ge / den, pay(S), 0.35]); const a = egri(S, 1); S.v.kat = true; o.push(["katalizör ürünün enerjisini değiştirmez", egri(S, 1), a, 0]); S.v.kat = false; return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

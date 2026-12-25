@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/lagrange-noktalari.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lagrange Points · Enetherion</title>
+<meta name="description" content="Five parking spots in space. Find one and leave a probe there. Uzayda park edilecek beş yer. Birini bul ve oraya bırak.">
+<meta property="og:title" content="Lagrange Points · Lagrange Noktaları">
+<meta property="og:description" content="Five parking spots in space. Find one and leave a probe there.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/lagrange-noktalari.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/dunya.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let P = [], arka = {}, pt = {}; const ekle = ([x, y]) => { P.push({ x, y, vx: 0, vy: 0, iz: [] }); if (P.length > 6) P.shift(); }, at = (S, i, s = 0.015) => { const [x, y] = bul(SIS[S.v.sis][0])[i]; ekle([x + s, y + (i > 2 ? s * 0.4 : 0)]); }; const acc = (mu, x, y, vx, vy) => { const r1 = Math.hypot(x + mu, y) ** 3, r2 = Math.hypot(x - 1 + mu, y) ** 3; return [2 * vy + x - (1 - mu) * (x + mu) / r1 - mu * (x - 1 + mu) / r2, -2 * vx + y - (1 - mu) * y / r1 - mu * y / r2]; }, U = (mu, x, y) => (x * x + y * y) / 2 + (1 - mu) / Math.hypot(x + mu, y) + mu / Math.hypot(x - 1 + mu, y);
+const bul = (mu) => { if (pt.mu === mu) return pt.p; const f = (x) => acc(mu, x, 0, 0, 0)[0], b = (l, r) => { let a = f(l); for (let i = 0; i < 80; i++) { const m = (l + r) / 2, v = f(m); if (v * a > 0) l = m; else r = m; } return (l + r) / 2; }; const p = [[b(-mu + 0.05, 1 - mu - 1e-5), 0], [b(1 - mu + 1e-5, 2), 0], [b(-2, -mu - 0.05), 0], [0.5 - mu, -Math.sqrt(3) / 2], [0.5 - mu, Math.sqrt(3) / 2]]; pt = { mu, p }; return p; };
+const SIS = { gd: [0.012, ["Dünya ve Ay", "Earth and Moon"]], mars: [0.035, ["Büyük uydu", "Large moon"]], ciftt: [0.12, ["Çok ağır ikinci cisim", "Very heavy second body"]] };
+Deney({
+  id: "lagrange-noktalari", h: 1 / 240,
+  ayar: { sis: { ad: ["İki cisim", "The two bodies"], d: "gd", sec: Object.fromEntries(Object.entries(SIS).map(([k, q]) => [k, q[1]])), bastan: true }, hiz: { ad: ["Hız", "Speed"], min: 0.2, max: 4, adim: 0.1, d: 1.4, birim: "×" }, har: { ad: ["Enerji haritası", "Energy map"], d: true } },
+  hazir: [[["Dünya ve Ay", "Earth and Moon"], {}], [["Ağır ikili", "Heavy pair"], { sis: "ciftt" }]],
+  dugme: [[["L4'e bırak", "Drop at L4"], (S) => at(S, 3)], [["L2'ye bırak", "Drop at L2"], (S) => at(S, 1)], [["Temizle", "Clear"], () => { P = []; }]],
+  ipucu: ["Haritada bir yere dokun, oraya bir araç bırak", "Tap the map to leave a probe there"],
+  olcum: [[["Bırakılan araç", "Probes released"], () => String(P.length)], [["L4 dengesi", "Is L4 stable?"], (S) => S.t(SIS[S.v.sis][0] < 0.03852 ? ["evet", "yes"] : ["hayır, cisim çok ağır", "no, body too heavy"])], [["Gerçek L1 ve L2", "Real L1 and L2"], () => D.t(["1,5 milyon km", "1.5 million km"])]],
+  bilgi: [["Dünya ile Ay gibi birbirinin çevresinde dönen iki cismin yakınında beş özel nokta vardır. Orada iki çekim ve dönmenin savurması birbirini tam dengeler; bıraktığın araç onlarla birlikte döner.", "Near two bodies circling each other, such as Earth and the Moon, there are five special points. There the two pulls and the outward throw of the rotation balance exactly, so a probe left there turns along with them."], ["L1, L2 ve L3 bir kalemin ucunda durmak gibidir: küçük bir itme aracı uzaklaştırır, arada bir motorla düzeltmek gerekir. L4 ve L5 ise bir çukur gibi davranır, araç çevresinde dolanıp kalır. İkinci cisim çok ağırsa bu da bozulur.", "L1, L2 and L3 are like standing a pencil on its tip: a small nudge sends the probe away, so it must fire its engine now and then. L4 and L5 act like a bowl, and the probe loops around and stays. If the second body is too heavy, that fails too."], ["James Webb Uzay Teleskobu, Güneş ile Dünya'nın L2 noktasının çevresinde dolanır. Jüpiter'in L4 ve L5 noktalarında ise binlerce Truva asteroidi birikmiştir. Harita, cisimlerle birlikte dönen bir gözlemcinin gözündendir.", "The James Webb Space Telescope circles the Sun–Earth L2 point. Thousands of Trojan asteroids have gathered at Jupiter's L4 and L5. The map is drawn for an observer who turns along with the bodies."]],
+  kur(S) { P = []; at(S, 3, 0.02); at(S, 1, 0.004); at(S, 4, 0.05); for (let i = 0; i < 1400; i++) this.adim(S, 1 / 240); },
+  bas(S, p) { const m = this.m; if (!m) return; ekle([(p.x - m[0]) / m[2], (p.y - m[1]) / m[2]]); },
+  adim(S, h) { const mu = SIS[S.v.sis][0], T = h * S.v.hiz * 0.9; for (const p of P) { if (p.son) continue; let kal = T; for (let i = 0; i < 300 && kal > 0; i++) { const r = Math.min(Math.hypot(p.x + mu, p.y), Math.hypot(p.x - 1 + mu, p.y)), d = Math.min(kal, 0.004, r * 0.05), f = (s) => { const [a, b] = acc(mu, ...s); return [s[2], s[3], a, b]; }, s0 = [p.x, p.y, p.vx, p.vy], k1 = f(s0), k2 = f(s0.map((v, j) => v + d / 2 * k1[j])), k3 = f(s0.map((v, j) => v + d / 2 * k2[j])), k4 = f(s0.map((v, j) => v + d * k3[j])); [p.x, p.y, p.vx, p.vy] = s0.map((v, j) => v + d / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); kal -= d; if (r < 0.03) { p.son = 1; break; } } p.iz.push([p.x, p.y]); if (p.iz.length > 1500) p.iz.shift(); if (Math.hypot(p.x, p.y) > 3) p.son = 1; } },
+  ciz(S, c) {
+    const W = S.W, H = S.H, tel = S.tel, mu = SIS[S.v.sis][0], k = Math.min(W / 2.75, (H - 40) / 2.42), ox = W / 2, oy = 34 + (H - 34) / 2; this.m = [ox, oy, k]; const X = (x) => ox + x * k, Y = (y) => oy + y * k; S.gok(47); if (S.v.har) { const kk = [mu, W, H].join(); if (arka.k !== kk) { const w = Math.round(W / 2), h = Math.round(H / 2), o = document.createElement("canvas"); o.width = w; o.height = h; const g = o.getContext("2d"), I = g.createImageData(w, h), L = bul(mu).map(([x, y]) => U(mu, x, y)), mn = L[3]; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const u = U(mu, (i * 2 - ox) / k, (j * 2 - oy) / k) - mn, q = Math.min(1, Math.sqrt(Math.max(0, u)) / 0.85), b = Math.sqrt(Math.max(0, u)) * 16, f = b - Math.floor(b), cz = f < 0.09 + 0.05 * (1 - q) ? 1 : 0, C = Cizim.mix([233, 180, 90], [30, 60, 110], Math.min(1, q * 1.25)), n = (j * w + i) * 4; for (let z = 0; z < 3; z++) I.data[n + z] = Math.min(255, C[z] * (cz ? 1.25 : 0.75)); I.data[n + 3] = (q > 0.98 ? 40 : cz ? 190 : 105) * (1 - 0.35 * q); } g.putImageData(I, 0, 0); arka = { k: kk, o }; } c.drawImage(arka.o, 0, 0, W, H); }
+    S.daire(X(-mu), Y(0), (1) * k, null, "rgba(255,255,255,.2)", 1); const RK = ["#8fd0f0", "#ff9a7a", "#a8f0b0", "#e0b0ff", "#ffe08a"]; P.forEach((p, i) => { const R = RK[i % 5]; S.yol(p.iz.map(([x, y]) => [X(x), Y(y)]), Cizim.rgba(Cizim.hex(R), 0.8), 1.7); if (!p.son) { Cizim.glow(c, X(p.x), Y(p.y), 14, R, 0.6); S.daire(X(p.x), Y(p.y), tel ? 3.4 : 5, R, "#0b0c0e", 1.4); } }); Cizim.drawPlanet(c, X(-mu), Y(0), k * 0.1, "earth", { light: [-0.6, -0.5, 0.6] }); Cizim.drawPlanet(c, X(1 - mu), Y(0), k * (0.028 + mu * 0.32), S.v.sis === "gd" ? "moon" : S.v.sis === "mars" ? "rock" : "ice", { light: [-0.6, -0.5, 0.6] }); bul(mu).forEach(([x, y], i) => { const a = X(x), b = Y(y); S.yol([[a - 5, b], [a + 5, b]], "#fff", 1.6); S.yol([[a, b - 5], [a, b + 5]], "#fff", 1.6); S.yaz("L" + (i + 1), a + (i === 0 ? -14 : i === 1 ? 14 : 0), b - 15, { hiza: "orta", boy: tel ? 11.5 : 14, kal: 700, renk: "#fff", kutu: 1 }); });
+  },
+  sina(S) { const m = 3.0035e-6, x = bul(m), o = [["Güneş-Dünya L1 uzaklığı (milyon km)", (1 - m - x[0][0]) * 149.598, 1.4915, 2e-3], ["L2 uzaklığı (milyon km)", (x[1][0] - 1 + m) * 149.598, 1.5014, 2e-3], ["L4'te net kuvvet", Math.hypot(...acc(0.012, ...bul(0.012)[3], 0, 0)), 0, 1e-12]]; const kal = (sis) => { S.ayarla({ sis, hiz: 1 }); S.bastan(); P = []; at(S, 3, 0.01); const [a, b] = bul(SIS[sis][0])[3]; let u = 0; for (let i = 0; i < 24000; i++) { this.adim(S, 1 / 240); if (i % 20 === 0) u = Math.max(u, Math.hypot(P[0].x - a, P[0].y - b)); } return u; }; o.push(["L4'teki araç yakında kalır (hafif cisim)", +(kal("gd") < 0.35), 1, 0], ["ağır cisimde kalamaz", +(kal("ciftt") > 0.35), 1, 0]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

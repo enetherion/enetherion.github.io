@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/gaz-yasalari.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gas Laws · Enetherion</title>
+<meta name="description" content="Push the piston, heat the gas: what happens to the pressure? Pistonu it, gazı ısıt: basınç nasıl değişiyor?">
+<meta property="og:title" content="Gas Laws · Gaz Yasaları">
+<meta property="og:description" content="Push the piston, heat the gas: what happens to the pressure?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/gaz-yasalari.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const olc = () => (itme.length ? top_ / (itme.length / 240) / (0.62 ** 2) / 110 * R * 298.15 / 24 / 100 : 0);
+let P, ev = 0, V = 1, itme = [], iz = [], top_ = 0; const R = 8.314462, bs = (S, V_ = V) => S.v.n * R * (S.v.T + 273.15) / V_ / 100; // bar (n mol, V litre)
+Deney({
+  id: "gaz-yasalari", h: 1 / 240,
+  ayar: { V: { ad: ["Hacim", "Volume"], min: 6, max: 40, adim: 0.5, d: 24, birim: "L" }, T: { ad: ["Sıcaklık", "Temperature"], min: -150, max: 600, adim: 5, d: 25, birim: "°C" }, n: { ad: ["Gaz miktarı", "Amount of gas"], min: 0.2, max: 2, adim: 0.1, d: 1, birim: "mol", bastan: true }, sabit: { ad: ["Basıncı sabit tut", "Keep pressure constant"], d: false } },
+  hazir: [[["1 mol gaz", "1 mole of gas"], {}], [["Sıkıştırılmış", "Squeezed"], { V: 8 }], [["Kızgın", "Very hot"], { T: 500 }], [["Çok soğuk", "Very cold"], { T: -140 }]],
+  dugme: [[["Yarıya sıkıştır", "Halve the volume"], (S) => S.ayarla({ V: Math.max(6, S.v.V / 2) }, false)], [["Genişlet", "Expand"], (S) => S.ayarla({ V: Math.min(40, S.v.V * 1.5) }, false)]],
+  ipucu: ["Pistonu sürükle, basınç göstergesine bak", "Drag the piston and watch the gauge"],
+  olcum: [[["Basınç", "Pressure"], (S) => S.f(bs(S), 2) + " bar"], [["Çarpmalardan ölçülen", "From counted hits"], () => D.f(olc(), 2) + " bar"], [["P × V", "P × V"], (S) => S.f(bs(S) * V, 1) + " L·bar"], [["Ortalama hız (azot)", "Average speed (nitrogen)"], (S) => S.f(Math.sqrt(8 * R * (S.v.T + 273.15) / Math.PI / 0.028), 0) + " m/s"]],
+  bilgi: [["Basınç, gaz taneciklerinin duvara durmadan çarpmasıdır. Her çarpma minicik bir itmedir; saniyede milyarlarcası bir araya gelince düzgün bir kuvvet olur.", "Pressure is gas particles constantly hitting the walls. Each hit is a tiny push; billions of them per second add up to a steady force."], ["Hacmi yarıya indirirsen tanecikler duvara iki kat sık çarpar ve basınç iki katına çıkar (Boyle). Isıtırsan hızlanırlar, daha sık ve daha sert çarparlar (Gay-Lussac). Hepsi tek satırda toplanır: PV = nRT.", "Halve the volume and particles hit the walls twice as often, so pressure doubles (Boyle). Heat it and they hit more often and harder (Gay-Lussac). It all fits in one line: PV = nRT."], ["Bu yüzden deodorant kutusu ateşe atılmaz ve bisiklet pompası ısınır. Soğuttukça basınç düşer; −273,15 °C'de sıfıra inerdi. Mutlak sıfır fikri buradan çıktı. Çok sıkışık ve çok soğuk gazlar bu kuraldan biraz sapar.", "That is why spray cans must not be thrown in a fire and why a bicycle pump gets warm. Pressure falls as you cool; it would reach zero at −273.15 °C, which is where the idea of absolute zero came from. Very dense or cold gases stray from the rule a little."]],
+  kur(S) { V = S.v.V; P = []; itme = []; iz = []; top_ = 0; for (let i = 0; i < Math.round(S.v.n * 110); i++) { const g = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.283 * Math.random()); P.push({ x: Math.random(), y: Math.random(), vx: g(), vy: g() }); } let s = 0; for (const p of P) s += p.vx ** 2; s = Math.sqrt(P.length / s); let q = 0; for (const p of P) { p.vx *= s; q += p.vy ** 2; } q = Math.sqrt(P.length / q); for (const p of P) p.vy *= q; },
+  degisti(S, k) { if (S.v.sabit && k !== "V") S.v.V = Math.max(6, Math.min(40, S.v.n * R * (S.v.T + 273.15) / 100 / 1.03)); }, bas(S, p) { this.surukle(S, p); }, surukle(S, p) { const m = this.m; if (m) S.ayarla({ V: Math.max(6, Math.min(40, (p.x - m[0]) / m[1] * 40)) }, false); },
+  adim(S, h) { ev += h; V += (S.v.V - V) * Math.min(1, h * 7); const v = 0.62 * Math.sqrt((S.v.T + 273.15) / 298.15), L = V / 24; let j = 0; for (const p of P) { p.x += p.vx * v * h / L; p.y += p.vy * v * h; if (p.x < 0) { p.x = -p.x; p.vx = Math.abs(p.vx); } if (p.x > 1) { p.x = 2 - p.x; p.vx = -Math.abs(p.vx); j += 2 * Math.abs(p.vx) * v; p.u = ev; } if (p.y < 0) { p.y = -p.y; p.vy = Math.abs(p.vy); } if (p.y > 1) { p.y = 2 - p.y; p.vy = -Math.abs(p.vy); } } itme.push(j); top_ += j; if (itme.length > 720) top_ -= itme.shift(); if (!iz.length || Math.abs(iz[iz.length - 1][0] - V) > 0.15) iz.push([V, bs(S)]); if (iz.length > 400) iz.shift(); },
+  ciz(S, c) {
+    const W = S.W, b = S.bol(0.36), H = b.sahne.h, tel = S.tel, x0 = tel ? 14 : 40, L = W * (tel ? 0.72 : 0.68), h = Math.min(H - 84, 280), y0 = 54 + (H - 54 - h) / 2 - 4, w = L * V / 40, T = (S.v.T + 150) / 750; this.m = [x0, L]; const Z = Cizim.mix([36, 66, 110], [160, 54, 26], T); S.kutu(x0 - 6, y0 - 6, L + 20, h + 12, 6, "#15171b", "#6d747e", 4); S.kutu(x0, y0, w, h, 2, S.gecis(0, y0, 0, y0 + h, Cizim.rgba(Z, 0.45), Cizim.rgba(Z, 0.85))); for (let i = 0; i < 9; i++) { const X = x0 + L * (i + 0.5) / 9, f = Math.max(0, T - 0.24) * 26; if (f > 1 && X < x0 + w + 20) { c.fillStyle = S.gecis(0, y0 + h + 24 - f, 0, y0 + h + 24, "rgba(255,190,80,0)", "rgba(255,120,40,.95)"); c.beginPath(); c.moveTo(X - 6, y0 + h + 24); c.quadraticCurveTo(X - 5, y0 + h + 18 - f * 0.3, X + Math.sin(ev * 9 + i) * 3, y0 + h + 24 - f); c.quadraticCurveTo(X + 5, y0 + h + 18 - f * 0.3, X + 6, y0 + h + 24); c.fill(); } } const r = tel ? 3 : 4.6; for (const p of P) { const x = x0 + r + p.x * (w - 2 * r), y = y0 + r + p.y * (h - 2 * r), s = Math.min(1, Math.hypot(p.vx, p.vy) * Math.sqrt((S.v.T + 273) / 298) / 2.6); if (p.u && ev - p.u < 0.12) Cizim.glow(c, x, y, 13, "#fff0c0", 0.8 * (1 - (ev - p.u) / 0.12)); S.daire(x, y, r, `rgb(${Cizim.mix([110, 170, 230], [255, 150, 90], s).map(Math.round).join()})`); }
+    S.kutu(x0 + w, y0 - 1, 18, h + 2, 2, S.gecis(0, y0, 0, y0 + h, "#c9ced4", "#7a818b", "#b4bac3")); S.kutu(x0 + w + 18, y0 + h * 0.44, Math.max(24, L - w + 34), h * 0.12, 2, "#9aa1ab"); S.kutu(x0 + w + 40 + Math.max(2, L - w + 12), y0 + h * 0.28, 12, h * 0.44, 4, "#e9b45a"); // gösterge
+    const gr = Math.min(tel ? 26 : 50, h * 0.24), gx = W - gr - (tel ? 8 : 26), gy = y0 + (tel ? 12 : 30) + gr * 0.4, pb = bs(S), mx = 12; S.daire(gx, gy, gr, "#f4f1e8", "#565b64", gr * 0.12); for (let i = 0; i <= 6; i++) { const a = -Math.PI * 1.25 + i / 6 * Math.PI * 1.5; S.yol([[gx + gr * 0.72 * Math.cos(a), gy + gr * 0.72 * Math.sin(a)], [gx + gr * 0.88 * Math.cos(a), gy + gr * 0.88 * Math.sin(a)]], i > 4 ? "#c0392b" : "#3a3d43", 1.8); } const a = -Math.PI * 1.25 + Math.min(1, Math.sqrt(pb / mx)) * Math.PI * 1.5 + 0.02 * Math.sin(ev * 31); S.yol([[gx, gy], [gx + gr * 0.74 * Math.cos(a), gy + gr * 0.74 * Math.sin(a)]], "#c0392b", 2.4); S.daire(gx, gy, gr * 0.08, "#3a3d43"); S.yaz(S.f(pb, 2) + " bar", gx, gy + gr + 14, { hiza: "orta", boy: tel ? 11.5 : 15, renk: "#f1f0ec", kutu: 1 });
+    const q = []; for (let v = 6; v <= 40; v += 0.5) q.push([v, bs(S, v)]); const ym = Math.max(2, Math.min(24, bs(S, 6) * 1.1)); S.grafik(b.grafik, { x: [5, 41], y: [0, ym], ad: S.t(["Basınç (bar)", "Pressure (bar)"]), xAd: "L", cizgi: [{ p: q }], nokta: [{ x: V, y: Math.min(ym, pb), renk: "#e5675a" }] });
+  },
+  sina(S) { const o = []; S.ayarla({ V: 22.711, T: 0, n: 1, sabit: false }); S.bastan(); V = 22.711; o.push(["0 °C, 22,71 L, 1 mol (bar)", bs(S), 1, 1e-3]); S.ayarla({ V: 24, T: 25 }); S.bastan(); S.ilerle(4); o.push(["duvara çarpmalardan ölçülen / PV=nRT", olc() / bs(S), 1, 0.1]); S.ayarla({ V: 12 }, false); S.ilerle(5); o.push(["yarı hacimde çarpmalardan basınç / 2 kat", olc() / (R * 298.15 / 24 / 100) / 2, 1, 0.1]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

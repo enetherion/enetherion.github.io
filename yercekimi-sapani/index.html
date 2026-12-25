@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/yercekimi-sapani.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gravity Slingshot · Enetherion</title>
+<meta name="description" content="Speed up without fuel by swinging behind Jupiter. Yakıt harcamadan hızlan: Jüpiter'in arkasından dolan.">
+<meta property="og:title" content="Gravity Slingshot · Yerçekimi Sapanı">
+<meta property="og:description" content="Speed up without fuel by swinging behind Jupiter.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/yercekimi-sapani.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/dunya.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const hiz = () => Math.hypot(q.vx, q.vy); let q, iz, sn, gr; const GM = 1.26687e8, RJ = 71492; // km, s
+Deney({
+  id: "yercekimi-sapani", h: 1 / 120,
+  ayar: { v0: { ad: ["Aracın hızı", "Probe speed"], min: 6, max: 25, adim: 0.5, d: 10, birim: "km/s" }, vp: { ad: ["Gezegenin hızı", "Planet speed"], min: 0, max: 20, adim: 0.1, d: 13.1, birim: "km/s" }, yak: { ad: ["Ne kadar yakından geçsin?", "How close to pass"], min: 1.2, max: 20, adim: 0.1, d: 5, birim: "R" }, yon: { ad: ["Hangi tarafından?", "Which side"], d: "arka", sec: { arka: ["Arkasından", "Behind"], on: ["Önünden", "In front"] } } },
+  hazir: [[["Hızlandıran geçiş", "Speeding up"], {}], [["Yavaşlatan geçiş", "Slowing down"], { yon: "on", yak: 14 }], [["Duran gezegen", "Planet at rest"], { vp: 0 }]],
+  dugme: [[["Yeniden yolla", "Send again"], (S) => S.bastan()], [["Arka ↔ ön", "Behind ↔ in front"], (S) => S.ayarla({ yon: S.v.yon === "arka" ? "on" : "arka" }, true)]],
+  ipucu: ["Gezegenin arkasından geçir: araç hız çalar", "Pass behind the planet and the probe steals some speed"],
+  olcum: [[["Şimdiki hız", "Speed now"], () => D.f(hiz(), 1) + " km/s"], [["Kazanç", "Gain"], (S) => { const g = hiz() - S.v.v0; return (g >= 0 ? "+" : "−") + S.f(Math.abs(g), 1) + " km/s"; }], [["Gezegene göre hızı", "Speed relative to planet"], (S) => S.f(Math.hypot(q.vx - S.v.vp, q.vy), 1) + " km/s"], [["En yakın geçiş", "Closest approach"], () => D.f(sn.r / RJ, 1) + " R"]],
+  bilgi: [["Uzay aracı bir gezegenin yanından geçerken çekimiyle yolu bükülür. Gezegene göre hızı girişte ve çıkışta aynıdır, yani çekim tek başına hız kazandırmaz.", "When a probe passes a planet, gravity bends its path. Relative to the planet it leaves as fast as it came, so gravity alone gives nothing."], ["Ama gezegen de Güneş'in çevresinde hızla gidiyor. Araç arkasından dolanırsa gezegenin hareketinden pay alır, tıpkı üstüne gelen trene atılan topun hızla sekmesi gibi. Gezegen de o kadarcık yavaşlar ama kütlesi dev olduğu için ölçülemez.", "But the planet itself is racing around the Sun. Swing behind it and the probe takes a share of that motion, like a ball bouncing off an oncoming train. The planet slows by the same push, far too little to measure."], ["Voyager 2 böyle Jüpiter, Satürn, Uranüs ve Neptün'ü tek yolculukta gezdi. Önünden geçmek ise yavaşlatır; Güneş'e yaklaşmak isteyen araçlar bunu kullanır.", "That is how Voyager 2 visited Jupiter, Saturn, Uranus and Neptune in one trip. Passing in front slows you down, which probes heading for the Sun use on purpose."]],
+  kur(S) { const u = S.v.v0, w = S.v.vp, s = S.v.yon === "arka" ? 1 : -1; // gezegen +x yönünde. araç aşağıdan yukarı (-y → +y)
+    const vx = 0, vy = u, rx = vx - w, ry = vy, vi = Math.hypot(rx, ry) || 0.1, rp = S.v.yak * RJ, B = rp * Math.sqrt(Math.max(0.05, vi * vi - 2 * GM / 3.2e6) + 2 * GM / rp) / vi, U = [rx / vi, ry / vi], D0 = 3.2e6, n = [-U[1], U[0]]; const kay = s; q = { x: -U[0] * D0 + n[0] * B * kay, y: -U[1] * D0 + n[1] * B * kay, vx: rx, vy: ry }; this.w = w; q.vx += w; q.px = 0; sn = { r: 1e12 }; iz = []; gr = [[0, hiz()]]; this.t = 0; this.bit = 0; },
+  adim(S, h) { const w = this.w; let kal = h * 120000; if (this.bit) { this.bit += h; if (this.bit > 1.4) S.bastan(); return; } let x = q.x, y = q.y, vx = q.vx - w, vy = q.vy; while (kal > 0) { const r = Math.hypot(x, y), d = Math.min(kal, r / Math.hypot(vx, vy) * 0.02), a = -GM / r ** 3; vx += a * x * d / 2; vy += a * y * d / 2; x += vx * d; y += vy * d; const r2 = Math.hypot(x, y), a2 = -GM / r2 ** 3; vx += a2 * x * d / 2; vy += a2 * y * d / 2; kal -= d; sn.r = Math.min(sn.r, r2); this.t += d; } q.x = x; q.y = y; q.vx = vx + w; q.vy = vy; iz.push([x + w * this.t, y]); gr.push([this.t / 3600, hiz()]); if (Math.hypot(x, y) > 3.3e6 && x * vx + y * vy > 0) this.bit = 0.01; },
+  ciz(S, c) {
+    const W = S.W, b = S.bol(0.27), H = b.sahne.h, tel = S.tel; S.gok(41); const sc = Math.min(W, H) / 4.6e6 * (tel ? 1 : 0.95), w = this.w, Tt = 3.2e6 / Math.hypot(S.v.v0, w), gx = w * (this.t - Tt), ox = W * 0.42, oy = 40 + (H - 40) / 2, X = (x) => ox + (x - w * Tt) * sc, Y = (y) => oy - y * sc; const px = X(w * this.t), py = Y(0); S.yol([[0, py], [W, py]], "rgba(233,180,90,.22)", 1.2, { kesik: [6, 7] }); S.yol(iz.map(([x, y]) => [X(x), Y(y)]), "rgba(143,208,240,.85)", 2.4); const R = tel ? 13 : 22; Cizim.drawPlanet(c, px, py, R, "jupiter", { light: [-0.7, -0.4, 0.6] }); if (w > 0.2) S.ok(px + R + 6, py, px + R + 6 + w * (tel ? 2 : 3.6), py, { renk: "#e9b45a", kal: 2.6 }); S.yaz(S.t(["Jüpiter ", "Jupiter "]) + S.f(w, 1) + " km/s", px, py + R + 16, { hiza: "orta", boy: 11.5, renk: "#e9b45a", kutu: 1 }); const x = X(q.x + w * this.t), y = Y(q.y), a = Math.atan2(-q.vy, q.vx), k = tel ? 0.55 : 0.9, v = hiz(); S.ok(x, y, x + Math.cos(a) * v * (tel ? 2 : 3.6), y + Math.sin(a) * v * (tel ? 2 : 3.6), { renk: "#6fbf8f", kal: 2.6 }); c.save(); c.translate(x, y); c.rotate(a); c.scale(k, k); S.kutu(-7, -18, 14, 36, 2, "#3d6d94", "#8fb4d6", 1); S.kutu(-9, -8, 18, 16, 3, S.gecis(0, -8, 0, 8, "#f2d58a", "#9a7430")); c.fillStyle = "#f1f0ec"; c.beginPath(); c.ellipse(13, 0, 5, 12, 0, 0, 7); c.fill(); c.restore(); S.yaz(S.f(v, 1) + " km/s", x + (tel ? 18 : 30), y + 16, { boy: 12.5, renk: "#6fbf8f", kutu: 1 }); const T = 2 * Tt / 3600 * 1.15, m = Math.max(S.v.v0, ...gr.map((g) => g[1])) * 1.12; S.grafik(b.grafik, { x: [0, Math.max(T, gr[gr.length - 1][0])], y: [0, m], ad: S.t(["Güneş'e göre hızı (km/s)", "Speed relative to the Sun (km/s)"]), xAd: S.t(["saat", "hours"]), cizgi: [{ p: [[0, S.v.v0], [T * 3, S.v.v0]], renk: "#8d9096", kesik: [4, 4] }, { p: gr, renk: "#6fbf8f", kal: 2.6 }] });
+  },
+  sina(S) { S.ayarla({ v0: 10, vp: 13.1, yak: 5, yon: "arka" }); S.bastan(); const g0 = Math.hypot(q.vx - 13.1, q.vy), vi = Math.hypot(10, 13.1), e = 1 + 5 * RJ * vi * vi / GM, t = 2 * Math.asin(1 / e); for (let i = 0; i < 4000 && !this.bit; i++) this.adim(S, 1 / 120); const g1 = Math.hypot(q.vx - 13.1, q.vy), y = hiz(); const o = [["gezegene göre hız değişmez", g1 / g0, 1, 5e-3], ["en yakın geçiş (R)", sn.r / RJ, 5, 0.03], ["Güneş'e göre hız arttı", +(y > 15), 1, 0]]; S.ayarla({ yon: "on", yak: 14 }, true); S.bastan(); for (let i = 0; i < 4000 && !this.bit; i++) this.adim(S, 1 / 120); o.push(["önünden geçince yavaşlar", +(hiz() < 10), 1, 0]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/enzim.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Enzymes Work · Enetherion</title>
+<meta name="description" content="A tiny machine cuts thousands of molecules a second. Overheat it and it breaks. Küçücük makine saniyede binlerce molekülü kesiyor. Isıt, sonra bozulsun.">
+<meta property="og:title" content="How Enzymes Work · Enzimler Nasıl Çalışır?">
+<meta property="og:description" content="A tiny machine cuts thousands of molecules a second. Overheat it and it breaks.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/enzim.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const boz = (S) => Math.max(1 - 1 / (1 + Math.exp((S.v.T - 47) / 2.1)), Math.max(0, Math.min(1, (4.4 - S.v.ph) / 1.6, 1)), Math.max(0, Math.min(1, (S.v.ph - 9.8) / 1.6))), yeni = () => ({ x: Math.random(), y: Math.random(), a: Math.random() * 6.28, d: Math.random() * 6.28, w: Math.random() * 2 - 1, e: 0, par: 0 });
+let P, En, ev = 0, say = 0, iz, par; const KM = 5, sic = (T) => { const a = Math.exp(-50000 / 8.314 * (1 / (T + 273.15) - 1 / 310.15)), b = 1 + Math.exp((T - 47) / 2.1); return a / b * (1 + Math.exp((37 - 47) / 2.1)); }, ph = (p) => { const f = (q) => 1 / (1 + 10 ** (5.2 - q) + 10 ** (q - 9)); return f(p) / f(7.1); }, hz = (S) => S.v.s / (KM + S.v.s) * sic(S.v.T) * ph(S.v.ph);
+Deney({
+  id: "enzim", h: 1 / 60,
+  ayar: { T: { ad: ["Sıcaklık", "Temperature"], min: 0, max: 70, adim: 1, d: 37, birim: "°C" }, s: { ad: ["Parçalanacak madde", "Material to cut"], min: 1, max: 30, adim: 1, d: 14, birim: "mmol/L" }, ph: { ad: ["Asitlik (pH)", "Acidity (pH)"], min: 2, max: 12, adim: 0.1, d: 7 } },
+  hazir: [[["Vücut sıcaklığı", "Body temperature"], {}], [["Buzdolabı", "Fridge"], { T: 4 }], [["Pişmiş", "Cooked"], { T: 65 }], [["Asitli ortam", "Acidic"], { ph: 3 }]],
+  dugme: [[["Isıt", "Heat"], (S) => S.ayarla({ T: Math.min(70, S.v.T + 10) }, false)], [["Soğut", "Cool"], (S) => S.ayarla({ T: Math.max(0, S.v.T - 10) }, false)]],
+  ipucu: ["Kilide uyan parça oturuyor ve ikiye ayrılıyor", "The piece that fits the lock settles in and splits"],
+  olcum: [[["Çalışma hızı", "Working speed"], (S) => "%" + S.f(100 * hz(S), 0)], [["Kesilen parça", "Pieces cut"], () => String(say)], [["Enzimin durumu", "State of the enzyme"], (S) => S.t(boz(S) > 0.6 ? ["bozuldu", "unfolded"] : boz(S) > 0.2 ? ["bozuluyor", "coming apart"] : S.v.T < 15 ? ["çok yavaş", "very slow"] : ["sağlam", "in shape"])]],
+  bilgi: [["Enzim, bir işi hızlandıran protein makinesidir. Üstündeki oyuğa yalnızca doğru parça oturur, tıpkı anahtar ve kilit gibi. Parça ikiye ayrılır ve enzim hiç değişmeden sıradakine geçer.", "An enzyme is a protein machine that speeds up a job. Only the right piece fits its pocket, like a key in a lock. The piece splits and the enzyme moves on, unchanged."], ["Isıttıkça hızlanır, çünkü parçalar daha sık çarpar. Ama yaklaşık 45 dereceden sonra protein çözülür ve oyuğun biçimi bozulur. Yumurtanın pişince katılaşması da protein bozulmasıdır ve geri dönmez.", "Warming speeds it up because pieces hit more often. Above about 45 degrees the protein unravels and the pocket loses its shape. An egg turning solid is the same thing, and it cannot be undone."], ["Tükürüğündeki amilaz ekmeği şekere çevirir: bir lokmayı uzun çiğnersen tatlılaşır. Bol madde varken hız bir sınıra dayanır, çünkü bütün enzimler doludur. Eğriler tipik bir insan enzimi içindir.", "Amylase in your saliva turns bread into sugar: chew a bite for long and it goes sweet. With plenty of material the speed hits a limit, because every enzyme is busy. The curves are for a typical human enzyme."]],
+  kur(S) { say = 0; iz = [[0, 0]]; par = []; this.t = 0; En = [[0.2, 0.36], [0.5, 0.66], [0.8, 0.36], [0.26, 0.8], [0.76, 0.8]].map(([x, y], i) => ({ x, y, a: i * 1.3, d: 0, q: null, bek: 0 })); P = []; for (let i = 0; i < 44; i++) P.push(yeni()); },
+  adim(S, h) { ev += h; this.t += h; const v = 0.13 * Math.sqrt((S.v.T + 273) / 310), B = boz(S), n = Math.round(4 + S.v.s * 1.35); P.forEach((p, i) => { p.on = i < n || p.e || p.par; if (p.e) return; p.a += (Math.random() - 0.5) * 7 * h; p.x += Math.cos(p.a) * v * h; p.y += Math.sin(p.a) * v * 1.5 * h; p.d += h * p.w; if (p.x < 0.02 || p.x > 0.98) { p.a = Math.PI - p.a; p.x = Math.max(0.02, Math.min(0.98, p.x)); } if (p.y < 0.05 || p.y > 0.95) { p.a = -p.a; p.y = Math.max(0.05, Math.min(0.95, p.y)); } if (p.par) { p.par -= h; if (p.par <= 0) Object.assign(p, yeni()); } }); for (const e of En) { e.x += Math.sin(ev * 0.4 + e.a * 5) * 0.006 * h * 3; if (e.q) { const p = e.q; p.x += (e.x - p.x) * Math.min(1, h * 7); p.y += (e.y - p.y) * Math.min(1, h * 7); p.d += Math.atan2(Math.sin(-p.d), Math.cos(-p.d)) * Math.min(1, h * 7); e.d += h * 1.9 * Math.max(0.05, sic(S.v.T)) * ph(S.v.ph); if (e.d >= 1) { say++; par.push([e.x, e.y, ev]); p.e = 0; p.par = 2.6; p.ayr = ev; p.a = -Math.PI / 2 + (Math.random() - 0.5); e.q = null; e.d = 0; e.bek = 0.25; } } else { e.bek -= h; if (e.bek <= 0 && B < 0.55 && Math.random() < h * 9 * ph(S.v.ph)) { let b = 0.16, m = null; for (const p of P) if (p.on && !p.e && !p.par) { const d = Math.hypot(p.x - e.x, (p.y - e.y) * 0.6); if (d < b) { b = d; m = p; } } if (m) { m.e = 1; e.q = m; e.d = 0; } } } } par = par.filter((q) => ev - q[2] < 0.5); if (this.t - iz[iz.length - 1][0] > 0.25 && this.t < 80) iz.push([this.t, say]); },
+  ciz(S, c) {
+    const W = S.W, b = S.bol(0.3), H = b.sahne.h, tel = S.tel, B = boz(S), R = Math.min(W * 0.1, H * 0.15), X = (x) => x * W, Yy = (y) => 40 + y * (H - 44); c.fillStyle = S.gecis(0, 0, 0, H, "#1a1024", "#2c1a30"); c.fillRect(0, 0, W, H); for (let i = 0; i < 14; i++) Cizim.glow(c, ((i * 0.618) % 1) * W, ((i * 0.43) % 1) * H, 60 + (i % 5) * 20, "#8a4a78", 0.10);
+    for (const [x, y, t] of par) Cizim.glow(c, X(x), Yy(y) - R * 0.5, R * 1.7, "#ffe0a0", 0.9 * (1 - (ev - t) / 0.5)); for (const e of En) { const x = X(e.x), y = Yy(e.y), p = []; for (let i = 0; i <= 90; i++) { const a = i / 90 * 2 * Math.PI, dg = 0.07 * Math.sin(a * 5 + e.a) + 0.05 * Math.sin(a * 3 + ev * 1.3 + e.a) + B * (0.24 * Math.sin(a * 4 + e.a * 3 + ev * 0.7) + 0.17 * Math.sin(a * 7 + ev)); let r = R * (1 + dg); const u = Math.atan2(Math.sin(a + Math.PI / 2), Math.cos(a + Math.PI / 2)); const g = 0.62; if (Math.abs(u) < g) r *= 1 - (1 - B * 0.9) * 0.62 * (0.5 + 0.5 * Math.cos(u / g * Math.PI)) ** 0.6; p.push([x + r * Math.cos(a) * 1.12, y + r * Math.sin(a)]); } const G = c.createRadialGradient(x - R * 0.4, y - R * 0.2, R * 0.1, x, y, R * 1.25), C = Cizim.mix([96, 190, 150], [150, 140, 130], B); G.addColorStop(0, Cizim.rgba(Cizim.mix(C, [255, 255, 255], 0.35), 1)); G.addColorStop(1, Cizim.rgba(Cizim.mix(C, [0, 0, 0], 0.45), 1)); S.yol(p, Cizim.rgba(Cizim.mix(C, [255, 255, 255], 0.4), 0.8), 2, { kapali: true, dolgu: G }); }
+    const s = R * 0.3; for (const p of P) { if (!p.on) continue; const x = X(p.x), y = Yy(p.y) - (p.e ? R * 0.52 : 0), ay = p.par ? s * (0.85 + 2.2 * (2.6 - p.par) / 2.6) : s * 0.72, al = p.par ? Math.min(1, p.par) : 1; c.globalAlpha = al; const a = p.d, ux = Math.cos(a), uy = Math.sin(a); if (!p.par) S.yol([[x - ux * ay, y - uy * ay], [x + ux * ay, y + uy * ay]], "#f3d9a8", s * 0.45); Cizim.sphere(c, x - ux * ay, y - uy * ay, s * 0.72, "#e9b45a"); Cizim.sphere(c, x + ux * ay, y + uy * ay, s * 0.72, p.par ? "#e9b45a" : "#e58a4a"); c.globalAlpha = 1; } S.yaz(S.f(S.v.T, 0) + " °C · pH " + S.f(S.v.ph, 1), 16, 58, { boy: tel ? 12 : 14, kutu: 1 });
+    const q = []; for (let T = 0; T <= 70; T++) q.push([T, 100 * S.v.s / (KM + S.v.s) * sic(T) * ph(S.v.ph)]); S.grafik(b.grafik, { x: [0, 70], y: [0, 130], ad: S.t(["Çalışma hızı (%)", "Working speed (%)"]), xAd: "°C", cizgi: [{ p: q }], nokta: [{ x: S.v.T, y: 100 * hz(S), renk: "#e5675a" }] });
+  },
+  sina(S) { const o = []; S.ayarla({ T: 37, ph: 7.1, s: KM }); o.push(["derişim Km iken hız en büyüğün yarısı", hz(S), 0.5, 1e-9], ["27'den 37 °C'ye hızlanma (Q₁₀, 50 kJ/mol)", sic(37) / sic(27), 1.9, 0.02]); let b = 0, Tb = 0; for (let T = 0; T < 70; T += 0.1) if (sic(T) > b) { b = sic(T); Tb = T; } o.push(["en hızlı sıcaklık (°C)", Tb, 42.5, 0.06]); const k = (T) => { S.ayarla({ T, s: 14 }); S.bastan(); S.ilerle(20); return say; }; const a = k(37), z = k(66); o.push(["37 °C'de kesiyor", +(a > 10), 1, 0], ["66 °C'de neredeyse hiç", +(z < a * 0.1), 1, 0]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

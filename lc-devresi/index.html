@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/lc-devresi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coil and Capacitor · Enetherion</title>
+<meta name="description" content="Energy swings between two parts like a child on a swing. Enerji iki parça arasında bir salıncak gibi gidip gelir.">
+<meta property="og:title" content="Coil and Capacitor · Bobin ve Kondansatör">
+<meta property="og:description" content="Energy swings between two parts like a child on a swing.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/lc-devresi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let q, i, kay, ev = 0, E0, yuk = 0; const w0 = (S) => 1 / Math.sqrt(S.v.l * 1e-3 * S.v.k * 1e-6), Ec = (S) => q * q / 2 / (S.v.k * 1e-6), El = (S) => S.v.l * 1e-3 * i * i / 2;
+Deney({
+  id: "lc-devresi", h: 1 / 480,
+  ayar: { l: { ad: ["Bobin", "Coil"], min: 1, max: 200, adim: 1, d: 50, birim: "mH" }, k: { ad: ["Kondansatör", "Capacitor"], min: 1, max: 500, adim: 1, d: 100, birim: "µF" }, r: { ad: ["Tellerin direnci", "Wire resistance"], min: 0, max: 20, adim: 0.1, d: 0.6, birim: "Ω" } },
+  hazir: [[["Hafif kayıplı", "Small loss"], {}], [["Kusursuz", "Perfect"], { r: 0 }], [["Hemen sönen", "Dies at once"], { r: 12 }]],
+  dugme: [[["Yeniden doldur", "Charge again"], (S) => S.bastan()]],
+  ipucu: ["Enerji mavi alandan altın alana geçip duruyor", "Energy keeps moving from the blue field to the gold one"],
+  olcum: [[["Salınım frekansı", "Frequency"], (S) => S.f(w0(S) / 2 / Math.PI, 1) + " Hz"], [["Akım", "Current"], () => D.f(i, 2) + " A"], [["Kondansatörün gerilimi", "Capacitor voltage"], (S) => S.f(q / (S.v.k * 1e-6), 1) + " V"], [["Kalan enerji", "Energy left"], (S) => "%" + S.f(100 * (Ec(S) + El(S)) / E0, 0)]],
+  bilgi: [["Dolu kondansatör yayı gerilmiş bir salıncak gibidir. Boşalırken akım bobinden geçer ve bobinde manyetik alan oluşur.", "A charged capacitor is like a swing pulled back. As it empties, current flows through the coil and builds a magnetic field."], ["Kondansatör boşaldığında akım durmaz: bobin akımın değişmesine direnir ve kondansatörü ters yönde doldurur. Sonra her şey geri döner.", "When the capacitor is empty the current does not stop: the coil resists the change and charges the capacitor the other way round. Then it all runs back."], ["Enerji elektrik alanı ile manyetik alan arasında gidip gelir. Tellerin direnci onu yavaş yavaş ısıya çevirir. İlk radyo vericileri bu salınımla çalıştı. Burada zaman, gözle izlenebilsin diye yavaşlatıldı.", "Energy moves between the electric and the magnetic field. The resistance of the wires slowly turns it into heat. The first radio transmitters worked with this oscillation. Time is slowed down here so you can follow it."]],
+  kur(S) { q = 12 * S.v.k * 1e-6; i = 0; kay = []; E0 = q * q / 2 / (S.v.k * 1e-6); ev = 0; }, degisti(S, k) { if (k !== "r") S.bastan(); },
+  // ekranda bir salınım 2,4 saniye sürer
+  adim(S, h) { const w = w0(S), dt = h * 2 * Math.PI / 2.4 / w, L = S.v.l * 1e-3, K = S.v.k * 1e-6, r = S.v.r, n = 4, H = dt / n; for (let a = 0; a < n; a++) { i -= (q / K) / L * H / 2; i *= Math.exp(-r / L * H); q += i * H; i -= (q / K) / L * H / 2; } ev += h; if (!kay.length || ev - kay[kay.length - 1][0] > 0.02) { kay.push([ev, Ec(S) / E0 * 100, El(S) / E0 * 100]); if (kay.length > 600) kay.shift(); } },
+  ciz(S, c) {
+    const W = S.W, b = S.bol(0.34), h = b.sahne.h, w = Math.min(W * 0.72, 560), u = Math.min(h * 0.56, 260), x0 = (W - w) / 2, y0 = 50 + (h - 50 - u) / 2, eC = Math.min(1, Ec(S) / E0), eL = Math.min(1, El(S) / E0), Q = q / (12 * S.v.k * 1e-6), I = i / (12 * Math.sqrt(S.v.k * 1e-6 / (S.v.l * 1e-3))), m = y0 + u / 2;
+    // tel ve yürüyen yükler
+    S.kutu(x0, y0, w, u, 14, null, "#8a5a2e", 5); S.kutu(x0, y0, w, u, 14, null, "rgba(255,220,170,.3)", 1); yuk -= I * 1.4; const cev = 2 * (w + u); for (let n = 0; n < 26; n++) { let s = (((n / 26) * cev + yuk) % cev + cev) % cev; const [X, Y] = s < w ? [x0 + s, y0] : s < w + u ? [x0 + w, y0 + s - w] : s < 2 * w + u ? [x0 + w - (s - w - u), y0 + u] : [x0, y0 + u - (s - 2 * w - u)]; if (Math.abs(X - x0) < 9 && Math.abs(Y - m) < 34) continue; S.daire(X, Y, 3, "#bfe3f5"); }
+    // kondansatör
+    const pw = S.tel ? 58 : 84, a = 17; c.fillStyle = "#07080a"; c.fillRect(x0 - 8, m - a, 16, 2 * a); if (eC > 0.02) for (let n = 0; n < 7; n++) { const X = x0 - pw / 2 + pw * (n + 0.5) / 7, s = Math.sign(Q); S.ok(X, m - a * s * 0.75, X, m + a * s * 0.75, { renk: `rgba(110,185,235,${eC})`, kal: 2 }); } Cizim.glow(c, x0, m, 90, "#5aa8dc", 0.42 * eC); for (const s of [-1, 1]) { S.kutu(x0 - pw / 2, m + s * a - 4, pw, 8, 2, S.gecis(0, m + s * a - 4, 0, m + s * a + 4, "#e3e7eb", "#7c828b")); const n = Math.round(Math.abs(Q) * 6); for (let k = 0; k < n; k++) S.yaz(Q * s < 0 ? "+" : "−", x0 - pw / 2 + pw * (k + 0.5) / n, m + s * (a + 13), { hiza: "orta", boy: 13, kal: 700, renk: Q * s < 0 ? "#e5675a" : "#7fc4ea" }); }
+    // bobin ve manyetik alanı
+    const bx = x0 + w, bh = u * 0.62, bw = S.tel ? 34 : 48, n = 11; c.fillStyle = "#07080a"; c.fillRect(bx - 6, m - bh / 2, 12, bh); if (eL > 0.01) { c.save(); c.globalCompositeOperation = "lighter"; for (let k = 1; k < 5; k++) { c.strokeStyle = `rgba(233,180,90,${0.7 * eL / Math.sqrt(k)})`; c.lineWidth = 1.7; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(bx + s * k * bw * 0.34, m, k * bw * 0.34, bh * (0.5 + k * 0.05), 0, 0, 7); c.stroke(); } } c.restore(); Cizim.glow(c, bx, m, 100, "#e9b45a", 0.4 * eL); S.ok(bx, m + Math.sign(I) * bh * 0.32, bx, m - Math.sign(I) * bh * 0.32, { renk: `rgba(255,228,170,${eL})`, kal: 3 }); } for (let k = 0; k < n; k++) { const y = m - bh / 2 + bh * (k + 0.5) / n; c.strokeStyle = S.gecis(bx - bw / 2, 0, bx + bw / 2, 0, "#7f4218", "#f0b27a", "#7f4218"); c.lineWidth = bh / n * 0.62; c.lineCap = "round"; c.beginPath(); c.moveTo(bx - bw / 2, y - 3); c.lineTo(bx + bw / 2, y + 3); c.stroke(); }
+    S.yaz(S.t(["kondansatör", "capacitor"]), x0, m + a + 34, { hiza: "orta", boy: 11.5, renk: "#9fd0df", kutu: 2 }); S.yaz(S.t(["bobin", "coil"]), bx, m + bh / 2 + 16, { hiza: "orta", boy: 11.5, renk: "#e9b45a", kutu: 2 });
+    // salıncak benzetmesi
+    const sx = W / 2, sy = m - u * 0.3, L = u * 0.46, t = Q * 0.8; S.yol([[sx - 26, sy], [sx + 26, sy]], "#6d727b", 4); S.yol([[sx, sy], [sx + L * Math.sin(t), sy + L * Math.cos(t)]], "rgba(255,255,255,.5)", 1.5); Cizim.sphere(c, sx + L * Math.sin(t), sy + L * Math.cos(t), 9, "#c9ccd2");
+    const s = kay.length ? kay[kay.length - 1][0] : 0, z = Math.max(0, s - 9); S.grafik(b.grafik, { x: [z, z + 9.4], y: [0, 108], ad: S.t(["Enerji (%)", "Energy (%)"]), xYazi: false, cizgi: [{ p: kay.map((k) => [k[0], k[1]]), renk: "#6fb4d6", ad: S.t(["elektrik alanı", "electric field"]) }, { p: kay.map((k) => [k[0], k[2]]), ad: S.t(["manyetik alan", "magnetic field"]) }, { p: kay.map((k) => [k[0], k[1] + k[2]]), renk: "rgba(255,255,255,.4)", kal: 1.2, kesik: [4, 4], ad: S.t(["toplam", "total"]) }] });
+  },
+  sina(S) { S.ayarla({ l: 50, k: 100, r: 0 }); const o = [["frekans 1/(2π√LC) (Hz)", w0(S) / 2 / Math.PI, 71.176, 1e-4]]; let n = 0, on = q, z = 0, ilk = 0, son = 0; for (let k = 0; k < 480 * 24; k++) { S.T.adim(S, 1 / 480); z += 1 / 480; if (on < 0 && q >= 0) { n++; if (!ilk) ilk = z; son = z; } on = q; } o.push(["sayılan salınım süresi (ekranda, sn)", (son - ilk) / (n - 1), 2.4, 2e-3], ["dirençsiz devrede enerji korunur", (Ec(S) + El(S)) / E0, 1, 1e-3]); S.ayarla({ r: 0.6 }); S.ilerle(2.4 * 5); o.push(["5 salınımda kalan enerji", (Ec(S) + El(S)) / E0, Math.exp(-0.6 / 0.05 * 5 / 71.176), 0.02]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/merkur-yorungesi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercury's Orbit · Enetherion</title>
+<meta name="description" content="A tiny drift Newton could not explain proved Einstein right. Newton'un açıklayamadığı küçücük kayma, Einstein'ı haklı çıkardı.">
+<meta property="og:title" content="Mercury's Orbit · Merkür'ün Yörüngesi">
+<meta property="og:description" content="A tiny drift Newton could not explain proved Einstein right.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/merkur-yorungesi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/dunya.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let iz, th, tur, dk; // u'' + u = 1/p + ε·p·u²  (p = a(1−e²)); ε = 3GM/(c²p)
+const EPS = 3 * 1476.625 / (5.790905e10 * (1 - 0.20563 ** 2)), yari = (e, p, x) => p / (1 + e * Math.cos(x));
+const coz = (e, ep, tamam) => { let u = 1 + e, w = 0, f = 0; const h = 1e-3, F = (u) => 1 - u + ep * u * u; let on = 0; for (let i = 0; i < 1e6; i++) { const k1 = w, l1 = F(u), k2 = w + h / 2 * l1, l2 = F(u + h / 2 * k1), k3 = w + h / 2 * l2, l3 = F(u + h / 2 * k2), k4 = w + h * l3, l4 = F(u + h * k3), w0 = w; u += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); w += h / 6 * (l1 + 2 * l2 + 2 * l3 + l4); f += h; if (w0 > 0 && w <= 0) { on++; if (on === tamam) return (f - h + h * w0 / (w0 - w)) / tamam - 2 * Math.PI; } } };
+Deney({
+  id: "merkur-yorungesi", h: 1 / 240,
+  ayar: { kat: { ad: ["Einstein etkisini büyüt", "Magnify Einstein's effect"], min: 0, max: 6, adim: 0.1, d: 5.8, bicim: (x) => (x ? "× " + D.f(Math.round(10 ** x), 0) : D.t(["Newton", "Newton"])) }, e: { ad: ["Yörüngenin basıklığı", "How stretched the orbit is"], min: 0.05, max: 0.7, adim: 0.01, d: 0.45 }, hiz: { ad: ["Hız", "Speed"], min: 0.2, max: 4, adim: 0.1, d: 1.6, birim: "×" } },
+  hazir: [[["Büyütülmüş kayma", "Magnified drift"], {}], [["Newton", "Newton"], { kat: 0 }], [["Merkür'ün basıklığı", "Mercury's real shape"], { e: 0.21 }]],
+  dugme: [[["Newton ↔ Einstein", "Newton ↔ Einstein"], (S) => { S.ayarla({ kat: S.v.kat ? 0 : 5.8 }, true); }], [["İzi temizle", "Clear the trail"], () => { iz = []; }]],
+  ipucu: ["Newton'a geç: yörünge hep aynı elipsin üstünde kalır", "Switch to Newton: the orbit stays on the same ellipse"],
+  olcum: [[["Bir turda kayma", "Drift per orbit"], (S) => { const x = (S.v.kat ? 10 ** S.v.kat : 0) * EPS * 360; return x < 0.01 && x ? S.us(x, 1) + "°" : S.f(x, 1) + "°"; }], [["Gerçek Merkür", "The real Mercury"], () => D.t(["yüzyılda 43″", "43″ per century"])], [["Tamamlanan tur", "Orbits done"], () => String(Math.floor(tur))]],
+  bilgi: [["Merkür'ün yörüngesi tam kapanmaz, her turda azıcık döner. Bunun çoğunu öbür gezegenlerin çekimi açıklar. Ama 1859'da Urbain Le Verrier, yüzyılda yaklaşık 40 açı saniyelik bir kısmın açıkta kaldığını gördü.", "Mercury's orbit never quite closes; it turns a little each time. Most of that comes from the pull of the other planets. But in 1859 Urbain Le Verrier found that about 40 arcseconds per century were left unexplained."], ["Gökbilimciler yıllarca Vulcan adını verdikleri görünmez bir gezegen aradı. 1915'te Einstein, kütlenin uzayı büktüğünü söyleyen kuramıyla tam 43 açı saniyesi hesapladı. Günlerce sevinçten kendine gelemediğini yazdı.", "For years astronomers searched for an unseen planet they called Vulcan. In 1915 Einstein's theory, in which mass bends space, gave exactly 43 arcseconds. He wrote that he was beside himself with joy for days."], ["43 açı saniyesi, 80 metre ötedeki bir madeni paranın görünen boyu kadardır ve bu kadarlık dönme bir yüzyıl sürer. Görebilmen için etki burada yüz binlerce kat büyütüldü.", "Forty-three arcseconds is the apparent size of a coin about 100 metres away, and turning that much takes a century. The effect is magnified hundreds of thousands of times here so you can see it."]],
+  kur(S) { iz = []; th = { u: 1 + S.v.e, w: 0, f: 0 }; tur = 0; dk = 0; for (let i = 0; i < 1500; i++) this.adim(S, 1 / 240); },
+  adim(S, h) { const ep = S.v.kat ? Math.min(0.12, 10 ** S.v.kat * EPS) : 0; let k = h * S.v.hiz * 2.6; for (let j = 0; j < 4; j++) { const df = k / 4 * th.u * th.u, a = 1 - th.u + ep * th.u * th.u; const w2 = th.w + a * df / 2; th.u += w2 * df; th.w = w2 + (1 - th.u + ep * th.u * th.u) * df / 2; th.f += df; } if (th.u < 0.2) th.u = 0.2; const y = tur; tur = th.f / (2 * Math.PI); if (!iz.length || th.f - iz[iz.length - 1][1] > 0.02) iz.push([1 / th.u, th.f]); if (iz.length > 4200) iz.shift(); },
+  ciz(S, c) {
+    const W = S.W, H = S.H, tel = S.tel; S.gok(23); const e = S.v.e, k = Math.min(W * 0.46, (H - 60) * 0.48) * (1 - e), cx = W / 2, cy = 40 + (H - 40) / 2, P = ([r, f]) => [cx + r * Math.cos(f) * k * 1.0, cy - r * Math.sin(f) * k]; const n = iz.length; for (let i = 0; i < n - 1; i += 60) { const p = iz.slice(i, i + 61).map(P); S.yol(p, `rgba(233,180,90,${0.12 + 0.7 * i / n})`, 1.5); } // günberi yönleri
+    const T = S.v.kat ? Math.min(0.12, 10 ** S.v.kat * EPS) : 0, f0 = Math.floor(th.f / (2 * Math.PI) / (1 + T)); for (let j = Math.max(0, f0 - 5); j <= f0; j++) { const f = j * 2 * Math.PI * (1 + T), al = 0.25 + 0.75 * (1 - (f0 - j) / 6); const p = P([1 / (1 + e), f]); S.yol([[cx, cy], p], `rgba(111,180,214,${0.6 * al})`, 1.3, { kesik: [4, 4] }); S.daire(p[0], p[1], 3.4, `rgba(143,208,240,${al})`); } Cizim.sun(c, cx, cy, tel ? 11 : 20, "#ffd27a", 0); const [x, y] = P([1 / th.u, th.f]); Cizim.drawPlanet(c, x, y, tel ? 6 : 10, "moon", { dir: Math.atan2(cy - y, cx - x) }); S.yaz(S.t(["mavi noktalar: Güneş'e en yakın yer", "blue dots: closest point to the Sun"]), W / 2, H - 16, { hiza: "orta", boy: tel ? 10 : 12, kutu: 1 });
+  },
+  sina() { const a = coz(0.20563, 1e-4, 3), b = EPS * 2 * Math.PI, y = b * 36525 / 87.9691 * 206264.806; return [["sayısal çözümde bir turun kayması, ε = 10⁻⁴", a / 1e-4, 2 * Math.PI, 2e-3], ["gerçek Merkür: yüzyılda açı saniyesi", y, 42.98, 1e-3], ["Newton'da kayma yok", coz(0.3, 0, 2), 0, 1e-6]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

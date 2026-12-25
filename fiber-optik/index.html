@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/fiber-optik.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fibre Optics · Enetherion</title>
+<meta name="description" content="Carry light through a bent glass thread without letting it escape. Işığı bükülen bir cam telde dışarı kaçırmadan taşı.">
+<meta property="og:title" content="Fibre Optics · Fiber Optik">
+<meta property="og:description" content="Carry light through a bent glass thread without letting it escape.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/fiber-optik.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let ev = 0, on = {}; const kr = (S) => Math.asin(S.v.n2 / S.v.n1), NA = (S) => Math.sqrt(Math.max(0, S.v.n1 ** 2 - S.v.n2 ** 2)), RAD = Math.PI / 180;
+// lif: S biçimli orta çizgi; ışın adım adım yürür, duvarda yansır ya da kaçar
+const orta = (S, t) => { const b = S.v.buk / 100; return [t, 0.5 - 0.27 * b * Math.sin(t * Math.PI * 2) * Math.sin(Math.PI * t)]; }, YR = 0.028;
+const uzak = (S, x, y) => { let t = Math.max(0, Math.min(1, x)); for (let k = 0; k < 6; k++) { const [a, b] = orta(S, t), e = 1e-3, [a2, b2] = orta(S, t + e), dx = (a2 - a) / e, dy = (b2 - b) / e, q = ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy); t += q; } const [a, b] = orta(S, t), [a2, b2] = orta(S, t + 1e-3), l = Math.hypot(a2 - a, b2 - b), nx = -(b2 - b) / l, ny = (a2 - a) / l; return [(x - a) * nx + (y - b) * ny, nx, ny, t]; };
+const izle = (S, aci, y0 = 0.3) => { const g = Math.asin(Math.sin(aci * RAD) / S.v.n1), [ax, ay] = orta(S, 0), [bx, by] = orta(S, 1e-3), eg = Math.atan2(by - ay, bx - ax); let x = 0.001, y = ay + y0 * YR, a = eg + g, p = [[x, y]], kac = null, say = 0, enk = 90; const h = 0.0011; for (let i = 0; i < 6000 && x < 1 && x >= 0; i++) { let X = x + Math.cos(a) * h, Y = y + Math.sin(a) * h, [d, nx, ny] = uzak(S, X, Y); if (Math.abs(d) >= YR) { const s = Math.sign(d), vx = Math.cos(a), vy = Math.sin(a), c = (vx * nx + vy * ny) * s; if (c > 0) { const gel = Math.acos(Math.min(1, c)); enk = Math.min(enk, gel / RAD); if (gel < kr(S)) { p.push([X, Y]); const kir = Math.asin(Math.min(1, S.v.n1 / S.v.n2 * Math.sin(gel))), tx = vx - c * s * nx, ty = vy - c * s * ny, l = Math.hypot(tx, ty) || 1; kac = [X, Y, s * nx * Math.cos(kir) + tx / l * Math.sin(kir), s * ny * Math.cos(kir) + ty / l * Math.sin(kir)]; break; } const rx = vx - 2 * c * s * nx, ry = vy - 2 * c * s * ny; a = Math.atan2(ry, rx); say++; p.push([X, Y]); x = X; y = Y; continue; } } x = X; y = Y; if (i % 12 === 0) p.push([x, y]); } p.push([x, y]); return { p, kac, say, enk }; };
+Deney({
+  id: "fiber-optik",
+  ayar: { aci: { ad: ["Işığın giriş açısı", "Entry angle"], min: -60, max: 60, adim: 1, d: 12, birim: "°" }, buk: { ad: ["Kablonun bükülmesi", "Bend of the cable"], min: 0, max: 100, adim: 1, d: 16, bicim: (x) => "%" + x }, n1: { ad: ["Göbeğin kırıcılığı", "Core index"], min: 1.4, max: 1.8, adim: 0.01, d: 1.6 }, n2: { ad: ["Kılıfın kırıcılığı", "Cladding index"], min: 1, max: 1.6, adim: 0.01, d: 1.4 } },
+  hazir: [[["Normal kablo", "Normal cable"], {}], [["Fazla bükülmüş", "Bent too far"], { buk: 100 }], [["Çok eğik giriş", "Too steep"], { aci: 58 }]],
+  dugme: [[["Kabloyu bük", "Bend the cable"], (S) => S.ayarla({ buk: S.v.buk > 60 ? 0 : S.v.buk + 35 }, false)]],
+  ipucu: ["Kabloyu bük: ışık bir yerden sonra kaçmaya başlar", "Bend the cable: at some point light starts to escape"],
+  olcum: [[["Yansıma sayısı", "Bounces"], (S) => String((on.r || izle(S, S.v.aci)).say)], [["Tam yansıma sınırı", "Limit angle"], (S) => (S.v.n2 < S.v.n1 ? S.f(kr(S) / RAD, 1) + "°" : S.t(["yok", "none"]))], [["Kablo hangi açıya kadar alır?", "Accepts light up to"], (S) => (NA(S) >= 1 ? "90°" : S.f(Math.asin(NA(S)) / RAD, 0) + "°")], [["Sonuç", "Result"], (S) => S.t((on.r || {}).kac ? ["ışık kaçtı", "light escaped"] : ["ışık ulaştı", "light arrived"])]],
+  bilgi: [["Cam tel iki katmandır. Işık içteki göbekte giderken kılıfa çok yatık çarparsa dışarı çıkamaz ve hiç kayıp vermeden geri yansır. Buna tam yansıma denir; hiçbir ayna bu kadar iyi değildir.", "A glass fibre has two layers. If light in the core hits the cladding at a shallow angle it cannot get out and bounces back with no loss. This is total internal reflection; no mirror is this good."], ["Kablo keskin bükülürse ışık duvara daha dik çarpar ve kaçar. İnternet kabloları bu yüzden köşeden kırılarak değil, geniş bir yayla döndürülür.", "If the cable is bent sharply light hits the wall more head-on and escapes. That is why internet cables are turned in wide curves, never folded."], ["Okyanusların altındaki kablolar kıtalar arası internetin neredeyse tamamını taşır. Gerçek göbek saç telinden incedir ve ışık saniyede milyarlarca kez yanıp söner. Aynı yöntem doktorların vücudun içine bakmasını sağlar.", "Cables under the oceans carry almost all internet traffic between continents. A real core is thinner than a hair and the light blinks billions of times a second. The same trick lets doctors look inside the body."]],
+  ciz(S, c, dt) {
+    if (!S.durdu) ev += dt; const W = S.W, H = S.H, tel = S.tel, m = tel ? 40 : 70, w = W - 2 * m, X = (x) => m + x * w, cy = H * 0.52, Y = (y) => cy + (y - 0.5) * w, kk = [S.v.aci, S.v.buk, S.v.n1, S.v.n2].join(); if (on.k !== kk) on = { k: kk, r: izle(S, S.v.aci), d: [-0.55, 0, 0.55].map((q) => izle(S, S.v.aci * 0.86, q)) }; const r = on.r, bant = (k, dolgu) => { const u = [], a = []; for (let t = 0; t <= 1.0001; t += 0.01) { const [x, y] = orta(S, t), [x2, y2] = orta(S, t + 1e-3), l = Math.hypot(x2 - x, y2 - y), nx = -(y2 - y) / l, ny = (x2 - x) / l; u.push([X(x + nx * k), Y(y + ny * k)]); a.unshift([X(x - nx * k), Y(y - ny * k)]); } S.yol([...u, ...a], "", 0, { kapali: true, dolgu }); }; bant(YR * 3.1, "#22262d"); bant(YR * 2.7, "#0e1116"); bant(YR * 1.9, "rgba(120,165,190,.26)"); bant(YR, "rgba(150,215,240,.30)"); bant(YR * 0.5, "rgba(190,235,250,.13)");
+    // ışık
+    const ciz = (q, al, k) => { const p = q.p.map(([x, y]) => [X(x), Y(y)]); if (k > 1.5) S.yol(p, `rgba(255,70,60,${0.25 * al})`, 9); S.yol(p, `rgba(255,120,96,${al})`, k); if (q.kac) { const [x, y, a, b] = q.kac, L = 0.16; S.yol([[X(x), Y(y)], [X(x + a * L), Y(y + b * L)]], `rgba(255,120,96,${0.55 * al})`, k, { kesik: [7, 5] }); } }; on.d.forEach((q) => ciz(q, 0.35, 1.1)); ciz(r, 1, 2.4); if (r.kac) Cizim.glow(c, X(r.kac[0]), Y(r.kac[1]), 38, "#ff7a60", 0.8);
+    // ilerleyen darbeler
+    const L = [0]; for (let i = 1; i < r.p.length; i++) L.push(L[i - 1] + Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1])); for (let k = 0; k < 6; k++) { const s = ((ev * 0.35 + k / 6) % 1) * 1.15; let i = L.findIndex((q) => q > s); if (i < 1) continue; const f = (s - L[i - 1]) / (L[i] - L[i - 1]), x = r.p[i - 1][0] + (r.p[i][0] - r.p[i - 1][0]) * f, y = r.p[i - 1][1] + (r.p[i][1] - r.p[i - 1][1]) * f; Cizim.glow(c, X(x), Y(y), 15, "#ffd0c0", 0.95); }
+    // lazer ve alıcı
+    const [ax, ay] = orta(S, 0), [bx, by] = orta(S, 1e-3), eg = Math.atan2(by - ay, bx - ax) + S.v.aci * RAD, gx = X(0), gy = Y(ay + 0.3 * YR), l = m * 0.95; S.yol([[gx - Math.cos(eg) * l, gy - Math.sin(eg) * l], [gx, gy]], "#ff7860", 2.4); c.save(); c.translate(gx - Math.cos(eg) * l, gy - Math.sin(eg) * l); c.rotate(eg); S.kutu(-26, -9, 32, 18, 4, S.gecis(0, -9, 0, 9, "#8d949e", "#33383f")); c.restore(); const [ex, ey] = orta(S, 1), var_ = !r.kac; Cizim.glow(c, X(1) + 14, Y(ey), var_ ? 60 : 0.1, "#ff8a70", var_ ? 0.7 + 0.3 * Math.sin(ev * 9) : 0); S.kutu(X(1) + 6, Y(ey) - 24, 22, 48, 4, var_ ? "#ff9a80" : "#2b2e34", "#8d949e", 2); S.yaz(var_ ? S.t(["ışık ulaştı", "light arrived"]) : S.t(["ışık kaçtı", "light escaped"]), W / 2, H - 26, { hiza: "orta", boy: 13.5, kutu: 1, renk: var_ ? "#6fbf8f" : "#e5675a" });
+    if (!tel) { S.yaz(S.t(["göbek", "core"]), X(0.5), Y(orta(S, 0.5)[1]) - YR * w * 3.1 - 34, { hiza: "orta", boy: 11.5, renk: "#9fd0df" }); S.ok(X(0.5), Y(orta(S, 0.5)[1]) - YR * w * 3.1 - 24, X(0.5), Y(orta(S, 0.5)[1]) - YR * w * 0.4, { renk: "#9fd0df", kal: 1.4 }); }
+  },
+  sina(S) { S.ayarla({ n1: 1.6, n2: 1.4, buk: 0, aci: 12 }); const r = izle(S, 12, 0), g = Math.asin(Math.sin(12 * RAD) / 1.6), o = [["düz telde duvara geliş açısı (°)", r.enk, 90 - g / RAD, 1e-3], ["yansıma sayısı", r.say, Math.round(Math.tan(g) / (2 * YR)), 0.35], ["ışık ulaşır", +!r.kac, 1, 0]]; const s = Math.asin(NA(S)) / RAD; o.push(["kabul açısının altında kalır, üstünde kaçar", +(!izle(S, s - 1).kac && !!izle(S, s + 1).kac), 1, 0]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

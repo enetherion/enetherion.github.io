@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/yildiz-sallanmasi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Planet That Wobbles Its Star · Enetherion</title>
+<meta name="description" content="Find a planet you cannot see from the wobble of its star. Göremediğin gezegeni yıldızının titremesinden bul.">
+<meta property="og:title" content="The Planet That Wobbles Its Star · Yıldızı Sallayan Gezegen">
+<meta property="og:description" content="Find a planet you cannot see from the wobble of its star.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/yildiz-sallanmasi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/dunya.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let ph = 0.6, olc = [], gizli = false; const K = (S) => 28.4329 * S.v.m * Math.sin(S.v.i * Math.PI / 180) / Math.sqrt(S.v.M * S.v.a); // m/s, m Jüpiter, M Güneş, a AB
+const per = (S) => Math.sqrt(S.v.a ** 3 / S.v.M) * 365.25;
+Deney({
+  id: "yildiz-sallanmasi",
+  ayar: { m: { ad: ["Gezegenin kütlesi", "Mass of the planet"], min: 0.003, max: 13, adim: 0.001, d: 4, bicim: (x) => (x < 0.1 ? D.f(x * 317.8, 0) + D.t([" Dünya", " Earths"]) : D.f(x, 1) + D.t([" Jüpiter", " Jupiters"])) }, a: { ad: ["Yıldıza uzaklığı", "Distance from the star"], min: 0.03, max: 6, adim: 0.01, d: 1, birim: "AB" }, M: { ad: ["Yıldızın kütlesi", "Mass of the star"], min: 0.1, max: 2, adim: 0.05, d: 1, bicim: (x) => D.f(x, 2) + D.t([" Güneş", " Suns"]) }, i: { ad: ["Yörünge eğikliği", "Tilt of the orbit"], min: 0, max: 90, adim: 1, d: 80, birim: "°" } },
+  hazir: [[["Ağır gezegen", "Heavy planet"], {}], [["51 Pegasi b", "51 Pegasi b"], { m: 0.47, a: 0.05, M: 1.1 }], [["Dünya gibi", "Like Earth"], { m: 0.003, a: 1 }], [["Tepeden bakış", "Seen from above"], { i: 0 }]],
+  dugme: [[["Gezegeni gizle", "Hide the planet"], () => { gizli = !gizli; }], [["Ölçümleri sil", "Clear the data"], () => { olc = []; }]],
+  ipucu: ["Koyu çizgiler kayıyor: yıldız bize gelip gidiyor", "The dark lines shift: the star moves towards us and away"],
+  olcum: [[["Yıldızın hızı", "Speed of the star"], (S) => { const k = K(S); return S.f(k, k < 1 ? 2 : 0) + " m/s"; }], [["Gezegenin yılı", "Planet's year"], (S) => S.f(per(S), 1) + S.t([" gün", " days"])], [["Bugün ölçülebilir mi?", "Can we measure it?"], (S) => S.t(K(S) > 0.3 ? ["evet", "yes"] : ["henüz değil", "not yet"])]],
+  bilgi: [["Gezegen yıldızın çevresinde dönmez, ikisi birlikte ortak ağırlık merkezinin çevresinde döner. Yıldız ağır olduğu için yalnızca azıcık sallanır.", "A planet does not simply circle its star; both circle their shared centre of mass. The star is heavy, so it only wobbles a little."], ["Yıldız bize yaklaşırken ışığı maviye, uzaklaşırken kırmızıya kayar. Tayftaki koyu çizgilerin oynamasından hızı ölçülür, oradan gezegenin yılı ve en az kütlesi çıkar.", "When the star comes towards us its light shifts to blue, when it moves away to red. The dance of the dark lines gives its speed, and from that the planet's year and minimum mass."], ["Michel Mayor ve Didier Queloz 1995'te 51 Pegasi b'yi böyle buldu ve 2019 Nobel Fizik Ödülü'nü paylaştı. Dünya, Güneş'i saniyede yalnızca 9 santimetre sallar. Sallanma ve renk kayması burada çok büyütüldü.", "Michel Mayor and Didier Queloz found 51 Pegasi b this way in 1995 and shared the 2019 Nobel Prize in Physics. Earth moves the Sun by only 9 centimetres per second. The wobble and colour shift are hugely magnified here."]],
+  degisti() { olc = []; }, kur() { olc = []; ph = 0.6; },
+  ciz(S, c, dt) {
+    const d = S.durdu ? 0 : dt; ph += d * 1.1; const W = S.W, b = S.bol(0.3), H = b.sahne.h, tel = S.tel, k = K(S), si = Math.sin(S.v.i * Math.PI / 180), ci = Math.cos(S.v.i * Math.PI / 180); S.gok(61); const th = H * 0.24, sy = 40 + (H - 40 - th) * 0.5, cx = W / 2, Ry = Math.min(W * 0.36, (H - 60 - th) * 0.95), R = Math.min(W * 0.085, (H - th) * 0.16), al = Math.min(R * 0.8, 4 + 7 * Math.log10(1 + k)), yr = (r, p) => [cx + r * Math.cos(p), sy + r * Math.sin(p) * Math.max(0.12, ci), Math.sin(p)], vr = -Math.cos(ph) * si; // + uzaklaşıyor
+    const rp = Ry * (0.45 + 0.55 * Math.min(1, Math.sqrt(S.v.a / 2))); const o = []; for (let i = 0; i <= 100; i++) o.push(yr(rp, i / 100 * 2 * Math.PI)); S.yol(o, "rgba(255,255,255,.25)", 1.1, { kesik: [4, 5] }); const p = yr(rp, ph), s = yr(al, ph + Math.PI), pr = Math.max(3, (tel ? 5 : 9) * Math.min(1.5, 0.45 + 0.4 * Math.cbrt(S.v.m))), gz = () => { if (!gizli) Cizim.drawPlanet(c, p[0], p[1], pr, S.v.m > 0.1 ? "jupiter" : "earth", { dir: Math.atan2(sy - p[1], cx - p[0]) }); }; if (p[2] < 0) gz(); const C = Cizim.mix([255, 226, 150], vr > 0 ? [255, 120, 80] : [150, 190, 255], Math.min(0.75, Math.abs(vr) * 0.75)); Cizim.sun(c, s[0], s[1], R, "#ffd27a", 0); c.globalAlpha = 0.45; Cizim.glow(c, s[0], s[1], R * 1.9, `rgb(${C.map(Math.round).join()})`.startsWith("rgb") ? "#" + C.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("") : "#fff", 0.9); c.globalAlpha = 1; S.yol([[cx - 6, sy], [cx + 6, sy]], "#fff", 1.4); S.yol([[cx, sy - 6], [cx, sy + 6]], "#fff", 1.4); if (p[2] >= 0) gz(); if (Math.abs(vr) > 0.08) S.yaz(vr > 0 ? S.t(["uzaklaşıyor", "moving away"]) : S.t(["yaklaşıyor", "coming closer"]), s[0], s[1] - R - 16, { hiza: "orta", boy: 12.5, kutu: 1, renk: vr > 0 ? "#ff9a7a" : "#9fc4ff" });
+    // tayf
+    const gx = 18, gw = W - 36, gy = H - th + 8, gh = th - 22, G = c.createLinearGradient(gx, 0, gx + gw, 0); [["#6a3fd0", 0], ["#3f6fe0", 0.2], ["#35b8c8", 0.36], ["#4cc060", 0.5], ["#e6d23c", 0.66], ["#ee8a2c", 0.8], ["#c22a1c", 1]].forEach(([r, u]) => G.addColorStop(u, r)); c.fillStyle = G; c.fillRect(gx, gy, gw, gh); const ky = vr * Math.min(gw * 0.05, 3 + 9 * Math.log10(1 + k)); for (const u of [0.08, 0.17, 0.31, 0.39, 0.52, 0.55, 0.69, 0.78, 0.9]) { c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(gx + u * gw - 0.5, gy - 5, 1, 5); c.fillRect(gx + u * gw - 0.5, gy + gh, 1, 5); c.fillStyle = "rgba(6,6,10,.85)"; c.fillRect(gx + u * gw + ky - (u === 0.69 ? 2.5 : 1.4), gy, u === 0.69 ? 5 : 2.8, gh); } S.yaz(S.t(["yıldızın tayfı", "spectrum of the star"]), gx, gy - 12, { boy: 11, kutu: 1 });
+    const T = per(S), gn = ((ph / 2 / Math.PI) % 2) * T; if (d && (this.t = (this.t || 0) + d) > 0.16) { this.t = 0; olc.push([gn, k * vr + (Math.random() + Math.random() + Math.random() - 1.5) * 1.2]); if (olc.length > 90) olc.shift(); } const q = [], ym = Math.max(3, k * 1.35); for (let j = 0; j <= 160; j++) { const u = j / 160 * 2; q.push([u * T, -k * Math.cos(u * 2 * Math.PI)]); } S.grafik(b.grafik, { x: [0, 2 * T], y: [-ym, ym], ad: S.t(["Yıldızın hızı (m/s)", "Speed of the star (m/s)"]), xAd: S.t(["gün", "days"]), cizgi: [{ p: q, renk: "rgba(233,180,90,.75)" }], nokta: olc.map(([x, y]) => ({ x, y: Math.max(-ym, Math.min(ym, y)), renk: y > 0 ? "#ff9a7a" : "#9fc4ff" })) });
+  },
+  sina(S) { const o = []; S.ayarla({ m: 1, a: 5.203, M: 1, i: 90 }); o.push(["Jüpiter'in Güneş'i sallaması (m/s)", K(S), 12.46, 3e-3]); S.ayarla({ m: 0.003146, a: 1 }); o.push(["Dünya'nınki (cm/s)", K(S) * 100, 8.95, 5e-3]); S.ayarla({ m: 0.46, a: 0.0527, M: 1.1 }); o.push(["51 Pegasi b (m/s, ölçülen 56)", K(S), 56, 0.06], ["51 Pegasi b'nin yılı (gün, 4,23)", per(S), 4.23, 0.01]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

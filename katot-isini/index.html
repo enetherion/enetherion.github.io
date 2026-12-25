@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/katot-isini.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cathode Ray Tube · Enetherion</title>
+<meta name="description" content="Bend an electron beam and draw on the screen like an old TV. Elektron demetini bük, eski televizyonlar gibi ekrana çiz.">
+<meta property="og:title" content="Cathode Ray Tube · Katot Işını Tüpü">
+<meta property="og:description" content="Bend an electron beam and draw on the screen like an old TV.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/katot-isini.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+// Elektron: eV = ½mv²; saptırma y = (Vs/d)(l/2V)(L + l/2)... ekranda sapma. l = 4 cm, d = 2 cm, L = 25 cm
+let ev = 0, iz = []; const l = 0.04, d = 0.02, L = 0.25, EM = 1.75882e11, c0 = 299792458, sap = (Vs, Va) => Vs / d * l / (2 * Va) * (L + l / 2), hiz = (Va) => c0 * Math.sqrt(1 - 1 / (1 + Va * 1000 / 510998.95) ** 2);
+const RES = ["00111100", "01000010", "10100101", "10000001", "10100101", "10011001", "01000010", "00111100"], sinyal = (S, t) => { const { mod, x, y, f } = S.v; if (mod === "nokta") return [x, y, 1]; if (mod === "dalga") { const u = (t * 0.8) % 1; return [-900 + 1800 * u, y * Math.sin(2 * Math.PI * f * u), 1]; } if (mod === "sekil") return [850 * Math.sin(t * 5), 850 * Math.sin(t * 5 * f / 2 + 0.6), 1]; const u = (t * 0.45) % 1, sat = Math.floor(u * 24), k = (u * 24) % 1, r = RES[Math.floor(sat / 3)][Math.min(7, Math.floor(k * 8))]; return [-850 + 1700 * k, 850 - 1700 * (sat + 0.5) / 24, +r]; };
+Deney({
+  id: "katot-isini", h: 1 / 1200,
+  ayar: { mod: { ad: ["Ekrana ne çizilsin", "What to draw"], d: "resim", sec: { nokta: ["Nokta", "Dot"], dalga: ["Dalga", "Wave"], sekil: ["Şekil", "Figure"], resim: ["TV görüntüsü", "TV picture"] } }, va: { ad: ["Hızlandıran gerilim", "Accelerating voltage"], min: 1, max: 20, adim: 0.5, d: 5, birim: "kV" }, x: { ad: ["Yan levhalar", "Side plates"], min: -1200, max: 1200, adim: 20, d: 400, birim: "V" }, y: { ad: ["Üst ve alt levha", "Top and bottom plates"], min: -1200, max: 1200, adim: 20, d: 600, birim: "V" }, f: { ad: ["Frekans", "Frequency"], min: 1, max: 8, adim: 1, d: 3 } },
+  hazir: [[["Televizyon", "Television"], {}], [["Osiloskop", "Oscilloscope"], { mod: "dalga" }], [["Şekil", "Figure"], { mod: "sekil" }], [["Tek nokta", "Single dot"], { mod: "nokta" }]],
+  dugme: [[["Sıradaki çizim", "Next drawing"], (S) => { const k = ["resim", "dalga", "sekil", "nokta"]; S.ayarla({ mod: k[(k.indexOf(S.v.mod) + 1) % 4] }, false); iz = []; }]],
+  ipucu: ["Hızlandıran gerilimi artır: demet daha az bükülür, resim küçülür", "Raise the accelerating voltage: the beam bends less and the picture shrinks"],
+  olcum: [[["Elektronun hızı", "Electron speed"], (S) => S.f(hiz(S.v.va) / 1e6, 0) + S.t([" bin km/sn", " thousand km/s"])], [["Işık hızının", "Share of light speed"], (S) => "%" + S.f(100 * hiz(S.v.va) / c0, 0)], [["Ekrandaki sapma", "Shift on the screen"], (S) => { const q = sinyal(S, ev); return S.f(100 * Math.hypot(sap(q[0], S.v.va * 1000), sap(q[1], S.v.va * 1000)), 1) + " cm"; }]],
+  bilgi: [["Isınan bir metal elektron saçar. Binlerce voltluk gerilim onları ışık hızının onda birinden fazlasına çıkarır. Çarptıkları yerde ekranın iç yüzü ışır.", "A hot metal sheds electrons. Thousands of volts push them past a tenth of the speed of light. Where they land, the coating inside the screen glows."], ["İki çift levha demeti yana ve yukarı büker. Demet ekranı satır satır tararken açılıp kapanırsa resim oluşur. Gerçek tarama saniyede 50 kez yapılır; burada görebilmen için yavaş.", "Two pairs of plates bend the beam sideways and up. Sweep the screen line by line while turning the beam on and off and you get a picture. Real sets did this 50 times a second; here it is slow so you can see it."], ["J. J. Thomson 1897'de böyle bir tüple elektronu keşfetti. Tüplü televizyonlar demeti levhayla değil mıknatısla bükerdi; osiloskoplar levha kullanır.", "J. J. Thomson discovered the electron with such a tube in 1897. Television tubes bent the beam with magnets rather than plates; oscilloscopes use plates."]],
+  kur() { iz = []; ev = 0; },
+  adim(S, h) { ev += h; const [x, y, p] = sinyal(S, ev), k = S.v.va * 1000; if (p) iz.push([sap(x, k), sap(y, k), ev]); const om = S.v.mod === "resim" ? 2.6 : 1.3; while (iz.length && (ev - iz[0][2] > om || iz.length > 3200)) iz.shift(); },
+  ciz(S, c) {
+    const W = S.W, H = S.H, tel = S.tel, dik = tel || W < 700, tw = dik ? W - 24 : W * 0.56, th = dik ? (H - 60) * 0.44 : Math.min(H * 0.46, 300), x0 = dik ? 12 : W * 0.03, cy = dik ? 52 + th / 2 : H * 0.52, er = dik ? Math.min(W * 0.42, (H - th - 84) * 0.5) : Math.min(W * 0.17, H * 0.32), ex = dik ? W / 2 : W * 0.8, ey = dik ? 66 + th + er : cy, [sx, sy, pp] = sinyal(S, ev), k = S.v.va * 1000, YB = 0.06, dy = sap(sy, k) / YB, dx = sap(sx, k) / YB;
+    // cam tüp (yandan)
+    const n0 = x0 + 8, n1 = x0 + tw * 0.5, n2 = x0 + tw - 16, bh = th * 0.13, sh = th * 0.48; c.beginPath(); c.moveTo(n0, cy - bh); c.lineTo(n1, cy - bh); c.bezierCurveTo(n1 + tw * 0.14, cy - bh, n2 - tw * 0.16, cy - sh, n2, cy - sh); c.quadraticCurveTo(n2 + 18, cy, n2, cy + sh); c.bezierCurveTo(n2 - tw * 0.16, cy + sh, n1 + tw * 0.14, cy + bh, n1, cy + bh); c.lineTo(n0, cy + bh); c.closePath(); c.fillStyle = S.gecis(0, cy - sh, 0, cy + sh, "rgba(150,190,210,.20)", "rgba(40,60,76,.12)", "rgba(150,190,210,.16)"); c.fill(); c.strokeStyle = "rgba(210,232,242,.55)"; c.lineWidth = 2; c.stroke();
+    // tabanca
+    const gx = n0 + tw * 0.05; Cizim.glow(c, gx, cy, 34, "#ff8a4a", 0.8); S.yol([[gx - 12, cy - 7], [gx, cy - 7], [gx - 4, cy], [gx, cy + 7], [gx - 12, cy + 7]], "#ffb27a", 2.4); for (const [u, r] of [[0.13, 0.8], [0.2, 0.7]]) for (const s of [-1, 1]) S.kutu(x0 + tw * u, cy + (s < 0 ? -bh * r : bh * 0.18), tw * 0.022, bh * (r - 0.18), 1, S.gecis(0, cy - bh, 0, cy + bh, "#d6dae0", "#6d727b")); const p1 = x0 + tw * 0.29, p2 = x0 + tw * 0.38, pw = tw * 0.075; for (const s of [-1, 1]) { S.kutu(p1, cy + s * bh * 0.68 - 3, pw, 6, 1, Cizim.rgba(sy * -s > 0 ? [229, 103, 90] : [111, 180, 214], 0.45 + Math.min(0.55, Math.abs(sy) / 1200))); } S.kutu(p2 + 6, cy - bh * 0.62, pw, bh * 1.24, 2, "rgba(233,180,90,.22)", "#e9b45a", 1.4);
+    // demet: levhada parabol, sonra doğru
+    const Y = dy * sh * 0.94, ya = -Y * 0.04; if (pp || S.v.mod !== "resim") { const q = [[gx, cy], [p1, cy], [p1 + pw, cy + ya], [n2 + 5, cy - Y]]; S.yol(q, "rgba(120,200,255,.22)", 9); S.yol(q, "#bfe6ff", 2); for (let i = 0; i < 9; i++) { const u = (ev * 1.3 + i / 9) % 1, X = gx + (n2 - gx) * u, yy = X < p1 + pw ? cy : cy - Y * (X - p1 - pw) / (n2 - p1 - pw); S.daire(X, yy, 2.4, "#fff"); } Cizim.glow(c, n2 + 4, cy - Y, 26, "#8dffb0", 0.9); }
+    if (!tel) { S.yaz(S.t(["elektron tabancası", "electron gun"]), n0, cy + bh + 18, { boy: 11.5 }); S.yaz(S.t(["saptıran levhalar", "deflection plates"]), p1, cy - bh - 16, { boy: 11.5 }); S.yaz(S.t(["ekran", "screen"]), n2 - 4, cy + sh + 16, { hiza: "orta", boy: 11.5 }); }
+    // ekranın önden görünüşü
+    const rr = er * 0.22; S.kutu(ex - er * 1.14, ey - er * 1.08, er * 2.28, er * 2.16, rr, S.gecis(0, ey - er, 0, ey + er, "#3d4149", "#191b1f"), "rgba(255,255,255,.15)", 1); c.save(); c.beginPath(); c.roundRect(ex - er, ey - er * 0.94, er * 2, er * 1.88, rr); c.clip(); c.fillStyle = S.gecis(0, ey - er, 0, ey + er, "#0c1b14", "#06100b"); c.fillRect(ex - er, ey - er, 2 * er, 2 * er); c.strokeStyle = "rgba(120,220,160,.10)"; c.lineWidth = 1; for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(ex + i * er / 4, ey - er); c.lineTo(ex + i * er / 4, ey + er); c.moveTo(ex - er, ey + i * er / 4); c.lineTo(ex + er, ey + i * er / 4); c.stroke(); } const om = S.v.mod === "resim" ? 2.6 : 1.3, r = S.v.mod === "resim" ? Math.max(3, er * 0.06) : 3; c.globalCompositeOperation = "lighter"; for (const q of iz) { const a = 1 - (ev - q[2]) / om; c.fillStyle = `rgba(120,255,170,${0.5 * a})`; c.fillRect(ex + q[0] / YB * er * 0.94 - r / 2, ey - q[1] / YB * er * 0.94 - r / 2, r, r); } if (pp) Cizim.glow(c, ex + dx * er * 0.94, ey - dy * er * 0.94, 24, "#c8ffd8", 1); c.restore();
+  },
+  sina() { // yörüngeyi adım adım çöz
+    const Va = 5000, Vs = 60, v = Math.sqrt(2 * EM * Va), a = EM * Vs / d; let x = 0, y = 0, vy = 0; const dt = (l + L) / v / 200000; while (x < l + L) { if (x < l) vy += a * dt; y += vy * dt; x += v * dt; } return [["ekrandaki sapma (m), hareket denkleminden", y, sap(Vs, Va), 1e-3], ["5 kV elektronun hızı (m/s)", hiz(5), 4.164e7, 1e-3]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

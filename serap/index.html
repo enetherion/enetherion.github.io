@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/serap.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mirage on the Road · Enetherion</title>
+<meta name="description" content="The water you see on hot asphalt is really the sky. Sıcak asfaltta gördüğün su aslında gökyüzüdür.">
+<meta property="og:title" content="Mirage on the Road · Yoldaki Serap">
+<meta property="og:description" content="The water you see on hot asphalt is really the sky.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/serap.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+// Yola yakın sıcak hava: n(h) = n0 − Δn·e^(−h/H). Işın y'' = d ln n/dh
+let ev = 0, on = {}; const H0 = 0.12, dn = (S) => 1.0e-6 * (S.v.t - S.v.hava) * 0.92, nn = (S, h) => 1.00027 - dn(S) * Math.exp(-Math.max(0, h) / H0), izle = (S, a, X = S.v.x, ad = 300) => { let y = S.v.goz, m = a, x = 0; const h = X / ad, p = [[0, y]]; for (let i = 0; i < ad; i++) { const g = (q) => dn(S) / H0 * Math.exp(-Math.max(0, q) / H0); m += g(y) * h / 2; y += m * h; m += g(y) * h / 2; x += h; p.push([x, y]); if (y <= 0) return { yer: 1, x, p }; } return { yer: 0, y, m, p }; };
+const kritik = (S) => { const f = Math.sqrt(2 * dn(S) * (1 - Math.exp(-S.v.goz / H0))); return f; }, sinir = (S) => (dn(S) > 0 ? S.v.goz / kritik(S) : Infinity);
+Deney({
+  id: "serap",
+  ayar: { t: { ad: ["Asfaltın sıcaklığı", "Asphalt temperature"], min: 20, max: 75, adim: 1, d: 62, birim: "°C" }, hava: { ad: ["Havanın sıcaklığı", "Air temperature"], min: 10, max: 45, adim: 1, d: 32, birim: "°C" }, goz: { ad: ["Gözünün yüksekliği", "Height of your eyes"], min: 0.3, max: 2.5, adim: 0.1, d: 1.2, birim: "m" }, x: { ad: ["Arabanın uzaklığı", "Distance of the car"], min: 100, max: 1200, adim: 10, d: 600, birim: "m" } },
+  hazir: [[["Yaz öğleni", "Summer noon"], {}], [["Serin sabah", "Cool morning"], { t: 20, hava: 20 }], [["Yere yakın bak", "Eyes near the ground"], { goz: 0.4, x: 350 }]],
+  dugme: [[["Yolu ısıt / soğut", "Heat / cool road"], (S) => S.ayarla({ t: S.v.t - S.v.hava > 8 ? S.v.hava : 65 }, false)]],
+  ipucu: ["Yolu soğut, sonra yeniden ısıt: su birikintisi belirir", "Cool the road, then heat it again: a puddle appears"],
+  olcum: [[["Serabın başladığı yer", "Mirage begins at"], (S) => (sinir(S) < 5000 ? S.f(sinir(S), 0) + " m" : "–")], [["Işının döndüğü en büyük açı", "Steepest ray turned back"], (S) => (dn(S) > 0 ? S.f(kritik(S) * 57.296, 2) + "°" : "0°")], [["Havanın kırıcılık farkı", "Change in refraction"], (S) => S.us(Math.max(0, dn(S)), 1)]],
+  bilgi: [["Güneşli günde asfalt havadan çok daha sıcaktır. Yola değen ince hava katmanı ısınır, seyrelir ve ışığı biraz daha az yavaşlatır.", "On a sunny day asphalt is far hotter than the air. The thin layer of air touching it heats up, thins out and slows light a little less."], ["Gökyüzünden çok yatık gelen ışık bu katmanda yukarı doğru kıvrılır ve gözüne sanki yoldan gelmiş gibi ulaşır. Beynin yolda gökyüzünü görünce su var sanır. Fotoğraf makinesi de onu çeker; hayal değil, gerçek bir görüntüdür.", "Light from the sky arriving at a very shallow angle curves upwards in this layer and reaches your eye as if it came from the road. Your brain sees sky on the ground and thinks of water. A camera records it too: it is a real image, not a trick of the mind."], ["Yaklaştıkça uzaklaşmasının nedeni açıdır: ışın ancak yarım dereceden küçük açılarda dönebilir. Sıcak katmanın kalınlığı burada 12 cm alındı; gerçekte rüzgârla değişir.", "It runs away as you approach because of the angle: a ray can turn only when it is shallower than about half a degree. The hot layer is taken as 12 cm thick here; in reality wind changes it."]],
+  ciz(S, c, dt) {
+    if (!S.durdu) ev += dt; const W = S.W, H = S.H, tel = S.tel, gh = Math.round(H * (tel ? 0.56 : 0.58)), uf = gh * 0.47, al = 0.016, py = (a) => uf - a / al * gh * 0.5; // bakış açısı → piksel (yakınlaştırılmış)
+    // gözün gördüğü: her satır için ışın izle
+    const kk = [S.v.t, S.v.hava, S.v.goz, S.v.x, gh].join(); if (on.k !== kk) { on = { k: kk, s: [] }; for (let y = Math.floor(uf) - 2; y <= gh; y++) { const a = -(y - uf) / (gh * 0.5) * al, r = izle(S, a, S.v.x, 160); let d = r.yer ? r.x : null; if (r.yer) on.s.push(["yol", d, y]); else { on.s.push(["ote", r.y, y, r.m]); } } }
+    c.fillStyle = S.gecis(0, 0, 0, uf, "#4a86ba", "#d5e6ec"); c.fillRect(0, 0, W, gh); const dag = (y0, s, r, k) => { c.fillStyle = r; c.beginPath(); c.moveTo(0, y0); for (let x = 0; x <= W; x += 5) c.lineTo(x, y0 - k * (0.35 + 0.65 * Cizim.fbm(x / 160, s, 3, 4))); c.lineTo(W, y0); c.fill(); }; dag(uf + 1, 2, "#8ba6b4", gh * 0.13); c.fillStyle = S.gecis(0, uf, 0, gh, "#c4aa78", "#a88a58"); c.fillRect(0, uf, W, gh - uf);
+    // yol: perspektif, her satırın gerçek uzaklığı ışından
+    const yg = 7, cx = W / 2, olc = gh * 0.5 / al, tit = (y) => (dn(S) > 5e-6 ? 1.6 * Math.sin(y * 0.6 + ev * 9) + 1.2 * Math.sin(y * 1.3 - ev * 13) : 0); for (const q of on.s) { const y = q[2]; if (q[0] === "yol") { const w = yg / q[1] * olc; c.fillStyle = "#4a4a4c"; c.fillRect(cx - w, y, 2 * w, 1.5); if (Math.floor(q[1] / 20) % 2) { c.fillStyle = "#e8e2cf"; c.fillRect(cx - w * 0.025, y, w * 0.05, 1.5); } c.fillStyle = "#e8e2cf"; c.fillRect(cx - w * 0.95, y, w * 0.03, 1.5); c.fillRect(cx + w * 0.92, y, w * 0.03, 1.5); } else if (y > uf + 1) { const w = yg / Math.max(sinir(S), 60) * olc * (1 + (y - uf) / gh); const g = q[1]; c.fillStyle = Cizim.rgba(Cizim.mix([214, 231, 238], [150, 190, 214], Math.min(1, g / 6)), 0.93); c.fillRect(cx - w * 1.02 + tit(y), y, 2.04 * w, 1.5); } }
+    // araba: ışınların vardığı yükseklikle dilim dilim çiz (düz ve ters görüntü)
+    const ah = 1.45, aw = 1.8, og = olc / S.v.x; const araba = (g, X, Y, k) => { g.fillStyle = "#b8372c"; g.beginPath(); g.roundRect(X - aw / 2 * k, Y - 0.95 * k, aw * k, 0.72 * k, 0.12 * k); g.fill(); g.fillStyle = "#8f2820"; g.beginPath(); g.moveTo(X - 0.72 * k, Y - 0.9 * k); g.lineTo(X - 0.55 * k, Y - 1.45 * k); g.lineTo(X + 0.55 * k, Y - 1.45 * k); g.lineTo(X + 0.72 * k, Y - 0.9 * k); g.fill(); g.fillStyle = "#bcd8e4"; g.beginPath(); g.moveTo(X - 0.6 * k, Y - 0.93 * k); g.lineTo(X - 0.48 * k, Y - 1.36 * k); g.lineTo(X + 0.48 * k, Y - 1.36 * k); g.lineTo(X + 0.6 * k, Y - 0.93 * k); g.fill(); g.fillStyle = "#fff6cf"; g.fillRect(X - 0.8 * k, Y - 0.72 * k, 0.32 * k, 0.17 * k); g.fillRect(X + 0.48 * k, Y - 0.72 * k, 0.32 * k, 0.17 * k); g.fillStyle = "#18181a"; g.fillRect(X - 0.84 * k, Y - 0.26 * k, 0.32 * k, 0.26 * k); g.fillRect(X + 0.52 * k, Y - 0.26 * k, 0.32 * k, 0.26 * k); };
+    const z = 120, t = (this.t = this.t || (() => { const q = document.createElement("canvas"); q.width = 2.4 * z; q.height = 1.6 * z; araba(q.getContext("2d"), 1.2 * z, 1.6 * z, z); return q; })()), bk = Math.max(1, 30 / (og * ah)); for (let y = uf - og * ah * bk * 1.6; y <= gh; y += 1) { const a = (uf - y) / (gh * 0.5) * al / 1, r = a > 0.0 ? { y: S.v.goz + a * S.v.x } : null; let v = null; if (y < uf) v = S.v.goz + a * S.v.x; else { const q = on.s[Math.round(y - Math.floor(uf) + 2)]; if (q && q[0] === "ote") v = q[1]; } if (v == null || v < 0 || v > ah) continue; const sy = (1.6 - v) * z; c.drawImage(t, 0, Math.min(1.6 * z - 1, sy), 2.4 * z, 1, cx - 1.2 * og + (y > uf + 2 ? tit(y) : 0), y, 2.4 * og, 1.4); }
+    S.yaz(S.t(["Dürbünle gördüğün", "Your view through binoculars"]), 14, gh - 16, { boy: 11.5, kutu: 1 });
+    // yandan: ışınların yolu
+    const y0 = gh, h2 = H - gh, yer = H - (tel ? 20 : 30), mx = Math.max(S.v.x, 200), X = (x) => 46 + x / mx * (W - (tel ? 110 : 190)), ky = (h2 - (tel ? 48 : 76)) / Math.max(1.9, S.v.goz * 1.25), Y = (h) => yer - h * ky; c.fillStyle = S.gecis(0, y0, 0, yer, "#0c1220", "#1b2636"); c.fillRect(0, y0, W, yer - y0); if (dn(S) > 0) { c.fillStyle = S.gecis(0, Y(0.35), 0, yer, "rgba(229,103,60,0)", `rgba(229,103,60,${Math.min(0.6, dn(S) / 4e-5)})`); c.fillRect(0, Y(0.35), W, yer - Y(0.35)); } c.fillStyle = "#3b3b3e"; c.fillRect(0, yer, W, H - yer); const kr = dn(S) > 0 ? kritik(S) : 0.004; for (const [m, r] of [[0.0, "#e9b45a"], [-kr * 0.72, "#9fd0df"], [-kr * 0.95, "#6fb4d6"], [-Math.max(kr * 1.25, S.v.goz / S.v.x * 1.5), "#6d727b"]]) { const q = izle(S, m, S.v.x, 200); S.yol(q.p.filter((_, i) => i % 3 === 0 || i === q.p.length - 1).map(([x, h]) => [X(x), Y(Math.max(0, h))]), r, 2); const u = 1 - (ev * 0.25) % 1, w = q.p[Math.floor(u * (q.p.length - 1))]; S.daire(X(w[0]), Y(Math.max(0, w[1])), 3, "#fff"); }
+    S.daire(X(0) - 6, Y(S.v.goz), 6, "#f1f0ec"); S.daire(X(0) - 4, Y(S.v.goz), 2.6, "#1b1d21"); araba(c, X(S.v.x) - 4, yer, ky * 0.98); S.yaz(S.t(["Yandan: ışığın yolu (yükseklik büyütülmüş)", "From the side: paths of light (height exaggerated)"]), 14, y0 + 14, { boy: 11, renk: "#a9acb2" });
+  },
+  sina(S) { S.ayarla({ t: 62, hava: 32, goz: 1.2, x: 1200 }); const k = kritik(S), a = izle(S, -k * 0.98, 1200, 40000), b = izle(S, -k * 1.02, 1200, 40000), o = [["sınırdan yatık ışın geri döner", +(!a.yer), 1, 0], ["sınırdan dik ışın yola çarpar", +!!b.yer, 1, 0], ["en büyük açı √(2Δn) (°)", k * 57.296, 0.4257, 2e-3]]; const p = izle(S, -k * 0.6, 400, 40000).p; const E = (i) => { const [x0, y0] = p[i], [x1, y1] = p[i + 1]; return ((y1 - y0) / (x1 - x0)) ** 2 / 2 - nn(S, (y0 + y1) / 2); }; o.push(["Snell değişmezi yol boyunca sabit", (E(20000) - E(5)) / dn(S), 0, 1e-3]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/gurultu-onleme.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noise-Cancelling Headphones · Enetherion</title>
+<meta name="description" content="Silence sound with sound: make the opposite wave and the noise is gone. Sesi sesle sustur: dalganın tersini üret, gürültü kaybolsun.">
+<meta property="og:title" content="Noise-Cancelling Headphones · Gürültü Önleyen Kulaklık">
+<meta property="og:description" content="Silence sound with sound: make the opposite wave and the noise is gone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/gurultu-onleme.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let ev = 0; const HRM = [1, 0.55, 0.3, 0.42, 0.18]; const w0 = (S) => 2 * Math.PI * S.v.f;
+const gur = (S, t) => HRM.reduce((a, g, i) => a + g * Math.sin(w0(S) * (i + 1) * t + i * 1.7), 0) * 0.5, ters = (S, t) => (S.v.acik ? -S.v.g / 100 * gur(S, t - S.v.gec / 1000) : 0);
+const kalan = (S) => { if (!S.v.acik) return 1; let a = 0, b = 0; HRM.forEach((g, i) => { const e = w0(S) * (i + 1) * S.v.gec / 1000, q = S.v.g / 100; a += g * g * (1 + q * q - 2 * q * Math.cos(e)); b += g * g; }); return a / b; }, dB = (S) => 10 * Math.log10(Math.max(1e-6, kalan(S)));
+const cal = (S) => { if (!S.ses.acik) return; HRM.forEach((g, i) => { const e = w0(S) * (i + 1) * S.v.gec / 1000, q = S.v.acik ? S.v.g / 100 : 0; S.ses.ton("g" + i, S.v.f * (i + 1), 0.085 * g * Math.sqrt(Math.max(0, 1 + q * q - 2 * q * Math.cos(e)))); }); };
+Deney({
+  id: "gurultu-onleme",
+  ayar: { acik: { ad: ["Gürültü önleme açık", "Noise cancelling on"], d: true }, f: { ad: ["Uğultunun frekansı", "Pitch of the hum"], min: 40, max: 1200, adim: 5, d: 110, birim: "Hz" }, g: { ad: ["Karşı sesin gücü", "Strength of the anti-noise"], min: 0, max: 150, adim: 1, d: 98, bicim: (x) => "%" + x }, gec: { ad: ["Elektroniğin gecikmesi", "Delay of the electronics"], min: 0, max: 2, adim: 0.01, d: 0.05, birim: "ms" } },
+  hazir: [[["Uçak uğultusu", "Plane hum"], {}], [["Tiz ses", "High sound"], { f: 1000 }], [["Yavaş elektronik", "Slow electronics"], { gec: 1.2 }], [["Kapalı", "Off"], { acik: false }]],
+  dugme: [[["Sesi aç / kapat", "Sound on / off"], (S) => S.ses.cevir(() => cal(S))]],
+  ipucu: ["Sesi aç, sonra gürültü önlemeyi kapatıp aç", "Turn the sound on, then toggle noise cancelling"],
+  olcum: [[["Kulağa ulaşan", "Reaches your ear"], (S) => "%" + S.f(100 * Math.sqrt(kalan(S)), 0)], [["Azalma", "Reduction"], (S) => (dB(S) < 0 ? S.f(-dB(S), 0) + " dB" : dB(S) > 0.5 ? S.t(["arttı! +", "louder! +"]) + S.f(dB(S), 0) + " dB" : "0 dB")], [["Gecikme, dalganın", "Delay as part of a wave"], (S) => "%" + S.f(100 * S.v.f * S.v.gec / 1000, 1)]],
+  bilgi: [["Kulaklığın dışındaki mikrofon gürültüyü dinler. Elektronik bu dalganın tam tersini üretir: gürültü yükselirken o alçalır. İkisi kulakta buluşunca toplam neredeyse sıfır olur.", "A microphone outside the headphone listens to the noise. The electronics make the exact opposite wave: when the noise goes up, it goes down. When the two meet at your ear the total is almost zero."], ["Karşı ses azıcık gecikirse tepeler ve çukurlar kayar. Pes sesin dalgası uzun olduğu için küçük gecikme önemsizdir; tiz seste aynı gecikme her şeyi bozar, hatta gürültüyü artırır.", "If the anti-noise is slightly late, crests and troughs slip. Low sounds have long waves, so a small delay hardly matters; with high sounds the same delay ruins everything and can make the noise louder."], ["Bu yüzden kulaklıklar motor uğultusunu çok iyi, insan konuşmasını daha az susturur. Tiz sesleri asıl kesen, kulağı saran yumuşak süngerdir.", "That is why headphones silence engine hum very well but voices much less. High sounds are blocked mainly by the soft cushion around your ear."]],
+  degisti(S) { cal(S); },
+  ciz(S, c, dt) {
+    if (!S.durdu) ev += dt * 0.12 / Math.max(1, S.v.f / 110) * 0.09; const W = S.W, H = S.H, sat = (H - 60) / 3, gx = S.tel ? 16 : 30, gw = W * (S.tel ? 0.58 : 0.62) - gx, pen = 2.6 / Math.min(400, Math.max(110, S.v.f)) * (S.v.f > 400 ? 400 / S.v.f * 1.2 : 1), A = sat * 0.27;
+    const ciz1 = (i, f, r, ad) => { const y = 54 + sat * (i + 0.5); S.kutu(gx, y - sat * 0.42, gw, sat * 0.84, 8, "rgba(255,255,255,.022)", "rgba(255,255,255,.07)", 1); c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(gx, y, gw, 1); c.save(); c.beginPath(); c.rect(gx, y - sat * 0.42, gw, sat * 0.84); c.clip(); S.egri((x) => y - A * f(ev + (gw - (x - gx)) / gw * -pen), gx, gx + gw, r, 2.4); c.restore(); S.yaz(ad, gx + 10, y - sat * 0.42 + 14, { boy: 11.5, renk: "#c4c6ca" }); };
+    ciz1(0, (t) => gur(S, t), "#e5675a", S.t(["Dışarıdaki gürültü", "Noise outside"])); ciz1(1, (t) => ters(S, t), "#9fd0df", S.t(["Kulaklığın ürettiği ters ses", "Opposite sound from the headphone"])); ciz1(2, (t) => gur(S, t) + ters(S, t), "#e9b45a", S.t(["Kulağa ulaşan toplam", "Total at your ear"]));
+    S.yaz("+", gx + gw / 2, 54 + sat, { hiza: "orta", boy: 18, kutu: 2 }); S.yaz("=", gx + gw / 2, 54 + sat * 2, { hiza: "orta", boy: 18, kutu: 2 });
+    // kulaklıklı baş
+    const x = gx + gw + (W - gx - gw) / 2, y = 54 + sat * 1.5, r = Math.min(W * 0.13, 84), n = Math.sqrt(kalan(S)); for (let i = 0; i < 6; i++) { const q = 1 - ((ev * 160 + i / 6) % 1); S.daire(x, y, r * (1.35 + q * 1.3), null, `rgba(229,103,90,${0.32 * (1 - q)})`, 2); }
+    c.fillStyle = S.gecis(x - r, 0, x + r, 0, "#c99a78", "#e2b894", "#b7835f"); c.beginPath(); c.ellipse(x, y, r * 0.72, r * 0.95, 0, 0, 7); c.fill(); c.fillStyle = "#33261e"; c.beginPath(); c.ellipse(x, y - r * 0.42, r * 0.76, r * 0.6, 0, Math.PI, 0); c.fill(); const g = n < 0.35; c.strokeStyle = "#33261e"; c.lineWidth = 2.5; for (const s of [-1, 1]) { c.beginPath(); g ? c.arc(x + s * r * 0.28, y - r * 0.02, r * 0.1, 0.1, Math.PI - 0.1) : (c.moveTo(x + s * r * 0.38, y - r * 0.12), c.lineTo(x + s * r * 0.18, y + r * 0.02)); c.stroke(); } c.beginPath(); g ? c.arc(x, y + r * 0.34, r * 0.24, 0.3, Math.PI - 0.3) : c.arc(x, y + r * 0.62, r * 0.2, Math.PI + 0.4, -0.4); c.stroke();
+    c.strokeStyle = S.gecis(x - r, 0, x + r, 0, "#23262b", "#7b8089", "#23262b"); c.lineWidth = r * 0.13; c.beginPath(); c.arc(x, y - r * 0.05, r * 0.98, Math.PI, 0); c.stroke(); for (const s of [-1, 1]) { S.kutu(x + s * r * 0.88 - r * 0.19, y - r * 0.32, r * 0.38, r * 0.66, r * 0.14, S.gecis(0, y - r * 0.32, 0, y + r * 0.34, "#5d636c", "#1d2024")); S.daire(x + s * r * 0.88, y, 3, S.v.acik ? "#6fbf8f" : "#5a5d63"); }
+    S.yaz(g ? S.t(["neredeyse sessiz", "almost silent"]) : n > 1.03 ? S.t(["daha gürültülü!", "even louder!"]) : S.t(["gürültülü", "noisy"]), x, y + r * 1.4, { hiza: "orta", boy: 12.5, renk: g ? "#6fbf8f" : "#e5675a" });
+  },
+  sina(S) { S.ayarla({ acik: true, f: 110, g: 98, gec: 0.05 }); let a = 0, b = 0; const n = 22000; for (let i = 0; i < n; i++) { const t = i / n / 110; a += (gur(S, t) + ters(S, t)) ** 2; b += gur(S, t) ** 2; } const o = [["kalan güç: dalgadan sayılan / hesaplanan", a / b / kalan(S), 1, 1e-6]]; S.ayarla({ g: 100, gec: 0 }); o.push(["kusursuz ters dalga: kalan", kalan(S), 0, 1e-12]); S.ayarla({ f: 500, g: 100, gec: 1 }); o.push(["yarım dalga gecikme temel sesi 4 kat güçlendirir", 2 - 2 * Math.cos(w0(S) * 0.001), 4, 1e-9]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

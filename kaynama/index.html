@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/kaynama.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tea on Everest · Enetherion</title>
+<meta name="description" content="Why does water boil at a lower temperature on a mountain top? Dağın tepesinde su neden daha soğukken kaynar?">
+<meta property="og:title" content="Tea on Everest · Everest'te Çay">
+<meta property="og:description" content="Why does water boil at a lower temperature on a mountain top?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/kaynama.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let T, kab, buhar, ev = 0, su = 1, pis = 0, iz; const basinc = (h) => 101.325 * (1 - 2.25577e-5 * h) ** 5.25588;
+// Su için Antoine denklemi (1–100 °C ve üstü), kPa
+const doy = (T) => { const [A, B, C] = T > 99 ? [8.14019, 1810.94, 244.485] : [8.07131, 1730.63, 233.426]; return 10 ** (A - B / (C + T)) * 0.133322; }, kay = (p) => { let a = 0, b = 200; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; doy(m) < p ? (a = m) : (b = m); } return a; }, P = (S) => (S.v.kap === "duduk" ? basinc(S.v.yuk) + 100 : basinc(S.v.yuk));
+Deney({
+  id: "kaynama", h: 1 / 60,
+  ayar: { yuk: { ad: ["Yükseklik", "Altitude"], min: 0, max: 12000, adim: 50, d: 8849, birim: "m" }, ocak: { ad: ["Ocağın ateşi", "Stove heat"], min: 0, max: 100, adim: 5, d: 70, bicim: (x) => "%" + x }, kap: { ad: ["Kap", "Pot"], d: "acik", sec: { acik: ["Açık tencere", "Open pot"], duduk: ["Düdüklü tencere", "Pressure cooker"] } } },
+  hazir: [[["Everest", "Everest"], {}], [["Deniz kıyısı", "Sea level"], { yuk: 0 }], [["Ankara", "Ankara"], { yuk: 900 }], [["Everest'te düdüklü", "Pressure cooker on Everest"], { kap: "duduk" }]],
+  dugme: [[["Deniz kıyısına in", "Go to sea level"], (S) => S.ayarla({ yuk: S.v.yuk < 100 ? 8849 : 0 }, false)]],
+  ipucu: ["Yüksekliği değiştir, suyun kaç derecede kaynadığına bak", "Change the altitude and see when the water boils"],
+  olcum: [[["Suyun sıcaklığı", "Water temperature"], () => D.f(T, 1) + " °C"], [["Kaynama noktası", "Boiling point"], (S) => S.f(kay(P(S)), 1) + " °C"], [["Üstteki basınç", "Pressure on top"], (S) => S.f(P(S), 0) + " kPa"], [["Makarna", "Pasta"], () => (pis >= 1 ? D.t(["pişti", "cooked"]) : "%" + D.f(pis * 100, 0))]],
+  bilgi: [["Suyun içindeki baloncuk ancak içindeki buhar, üstteki havanın basıncına karşı koyabilirse büyür. Kaynama noktası buharın bu güce ulaştığı sıcaklıktır.", "A bubble inside water can grow only if the steam in it can push back against the air above. The boiling point is the temperature at which steam becomes that strong."], ["Dağa çıktıkça hava incelir. Everest'in tepesinde basınç üçte bire iner ve su yaklaşık 70 °C'de kaynar. Ocağı ne kadar açarsan aç, açık tencerede sıcaklık bunu geçmez; çay iyi demlenmez, makarna pişmez.", "The air thins as you climb. On top of Everest the pressure is a third and water boils near 70 °C. However high you turn the stove, an open pot gets no hotter: tea stays weak and pasta stays hard."], ["Düdüklü tencere tersini yapar: buharı tutar, basıncı iki katına çıkarır ve su 120 °C'ye kadar sıvı kalır. Buharlaşma ise her sıcaklıkta, yalnızca yüzeyde olur. Hava modeli standart atmosferdir.", "A pressure cooker does the opposite: it traps steam, doubles the pressure and keeps water liquid up to 120 °C. Evaporation, by contrast, happens at any temperature but only at the surface. Air follows the standard atmosphere."]],
+  kur() { T = 20; kab = []; buhar = []; su = 1; pis = 0; iz = []; },
+  adim(S, h) {
+    ev += h; const k = kay(P(S)), g = S.v.ocak / 100, d = g * 12 - (T - 15) * 0.035; T += d * h; let f = 0; if (T > k) { f = Math.min(1.4, (T - k) * 0.5 + d * 0.12); T = Math.max(k, T - (T - k) * h * 9 - d * h); } pis = Math.min(1, pis + h * 0.045 * 2 ** ((T - 100) / 7) * (T > 60 ? 1 : 0)); su = Math.max(0.3, su - f * h * 0.004);
+    if (Math.random() < f * 0.9) for (let i = 0; i < 2; i++) kab.push({ x: Math.random(), y: 0, r: 0.4 + Math.random(), s: Math.random() * 9 }); if (T > k - 25 && T < k && Math.random() < 0.15 * g) kab.push({ x: Math.random(), y: 0, r: 0.25, s: Math.random() * 9 }); for (const b of kab) { b.y += h * (0.6 + b.r * 0.7); b.r += h * 0.7 * (T > k - 3 ? 1 : -0.6); } kab = kab.filter((b) => b.y < 1 && b.r > 0.05); if (kab.length > 160) kab.splice(0, 20);
+    if (Math.random() < (f * 0.5 + Math.max(0, T - 40) / 700) * (S.v.kap === "duduk" ? 0.3 : 1)) buhar.push({ x: S.v.kap === "duduk" ? 0.5 : 0.1 + 0.8 * Math.random(), y: 0, a: 1, s: Math.random() * 9 }); for (const b of buhar) { b.y += h * 0.35; b.a -= h * 0.45; } buhar = buhar.filter((b) => b.a > 0);
+  },
+  ciz(S, c) {
+    const W = S.W, H = S.H, b = S.bol(0.36), h = b.sahne.h, q = S.v.yuk / 12000, y = h * 0.8; const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, Cizim.rgba(Cizim.mix([52, 88, 128], [9, 16, 34], q), 1)); g.addColorStop(1, Cizim.rgba(Cizim.mix([148, 176, 196], [66, 98, 138], q), 1)); c.fillStyle = g; c.fillRect(0, 0, W, h);
+    const dz = (t, r, k, s) => { c.fillStyle = r; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= W; x += 5) c.lineTo(x, t - k * Cizim.fbm(x / 170 + s, s, 2, 5)); c.lineTo(W, h); c.fill(); }; dz(h * 0.62 + q * h * 0.35, "#5c6f84", h * 0.34, 3); dz(h * 0.78 + q * h * 0.3, "#3b4756", h * 0.25, 8); if (S.v.yuk > 4500) { c.fillStyle = "rgba(236,242,247,.92)"; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= W; x += 5) c.lineTo(x, y + 26 - 14 * Cizim.fbm(x / 90, 5, 1, 3)); c.lineTo(W, h); c.fill(); } else S.zemin(y + 24, 0, W, { r1: S.v.yuk < 300 ? "#b69c6d" : "#59684a", r2: "#2b2a22", h: h - y });
+    // ocak
+    const cx = W * (S.tel ? 0.4 : 0.42), pw = Math.min(210, W * 0.42), ph = Math.min(120, h * 0.34), yt = y - 8; for (let i = 0; i < 9; i++) { const x = cx - pw * 0.34 + i * pw * 0.085, u = (8 + 20 * S.v.ocak / 100) * (0.8 + 0.25 * Math.sin(ev * 17 + i * 2)); if (S.v.ocak) { c.fillStyle = S.gecis(0, yt + 12, 0, yt + 12 - u, "rgba(80,150,255,.95)", "rgba(140,200,255,.15)"); c.beginPath(); c.ellipse(x, yt + 14 - u / 2, 4.5, u / 2, 0, 0, 7); c.fill(); } } S.kutu(cx - pw * 0.44, yt + 12, pw * 0.88, 16, 4, S.gecis(0, yt + 12, 0, yt + 28, "#565b63", "#1b1d21"));
+    // cam tencere ve su
+    const x0 = cx - pw / 2, y1 = yt - ph, sy = y1 + ph * (1 - 0.74 * su), sg = Math.min(1, Math.max(0, T / 100)); c.fillStyle = S.gecis(0, sy, 0, yt, `rgba(120,185,210,.55)`, `rgba(60,125,160,.75)`); c.beginPath(); c.moveTo(x0 + 4, sy); const kb = T > kay(P(S)) - 0.6 ? 2.6 : 0.4; for (let x = 0; x <= pw - 8; x += 4) c.lineTo(x0 + 4 + x, sy + kb * Math.sin(x * 0.12 + ev * 11) * Math.sin(ev * 5 + x)); c.lineTo(x0 + pw - 4, yt - 3); c.lineTo(x0 + 4, yt - 3); c.fill(); for (let i = 0; i < 7; i++) { const a = ev * (kb > 1 ? 1.6 : 0.15) + i * 2, x = cx + pw * 0.33 * Math.sin(a + i), yy = (sy + yt) / 2 + ph * 0.2 * Math.cos(a * 1.3); c.save(); c.translate(x, yy); c.rotate(a); S.kutu(-15, -3.5, 30, 7, 3.5, Cizim.rgba(Cizim.mix([214, 178, 92], [244, 224, 160], pis), 1)); c.restore(); }
+    for (const q2 of kab) { const x = x0 + 10 + q2.x * (pw - 20) + 3 * Math.sin(q2.s + q2.y * 14), yy = yt - 4 - q2.y * (yt - 4 - sy); S.daire(x, yy, q2.r * 3.2, "rgba(235,248,255,.16)", "rgba(240,250,255,.75)", 1); }
+    c.strokeStyle = "rgba(230,240,246,.6)"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, yt - 8); c.quadraticCurveTo(x0, yt, x0 + 8, yt); c.lineTo(x0 + pw - 8, yt); c.quadraticCurveTo(x0 + pw, yt, x0 + pw, yt - 8); c.lineTo(x0 + pw, y1); c.stroke(); if (S.v.kap === "duduk") { S.kutu(x0 - 8, y1 - 12, pw + 16, 14, 6, S.gecis(0, y1 - 12, 0, y1 + 2, "#d8dce1", "#6b7078")); S.kutu(cx - 8, y1 - 26, 16, 15, 3, "#23262b"); }
+    for (const q2 of buhar) Cizim.glow(c, x0 + q2.x * pw + 12 * Math.sin(q2.s + q2.y * 4), (S.v.kap === "duduk" ? y1 - 26 : sy) - q2.y * h * 0.4, 14 + q2.y * 34, "#eef4f8", 0.17 * q2.a);
+    // termometre
+    const tx = Math.min(W - 40, cx + pw / 2 + (S.tel ? 44 : 80)), ty = Math.max(66, y1 - 20), th = yt - ty; S.kutu(tx - 7, ty, 14, th, 7, "rgba(255,255,255,.14)", "rgba(255,255,255,.5)", 1); const Yt = (t) => yt - 10 - (th - 20) * t / 130; S.kutu(tx - 3, Yt(T), 6, yt - Yt(T), 3, "#e5675a"); S.daire(tx, yt, 11, "#e5675a"); const kp = kay(P(S)); S.yol([[tx - 13, Yt(kp)], [tx + 13, Yt(kp)]], "#e9b45a", 2); S.yaz(S.f(kp, 0) + "°", tx - 18, Yt(kp), { hiza: "sag", boy: 12, renk: "#ffd98f", kutu: 2 });
+    const p = []; for (let t = 20; t <= 130; t += 1) p.push([t, doy(t)]); S.grafik(b.grafik, { x: [20, 130], y: [0, 215], ad: S.t(["Buharın itme gücü (kPa)", "Push of the steam (kPa)"]), xAd: "°C", cizgi: [{ p }, { p: [[20, P(S)], [130, P(S)]], renk: "#9fd0df", kal: 1.5, kesik: [5, 4], ad: S.t(["üstteki basınç", "pressure on top"]) }], nokta: [{ x: T, y: doy(T), renk: "#e5675a" }] });
+  },
+  sina(S) { const o = [["deniz kıyısında kaynama (°C)", kay(basinc(0)), 100, 2e-3], ["Everest basıncı (kPa)", basinc(8849), 31.4, 0.01], ["Everest'te kaynama (°C)", kay(basinc(8849)), 70.1, 0.01], ["düdüklü (deniz kıyısı, +100 kPa)", kay(basinc(0) + 100), 120.4, 5e-3]]; S.ayarla({ yuk: 8849, ocak: 100, kap: "acik" }); S.ilerle(30); o.push(["açık tencerede sıcaklık kaynama noktasında kalır", T, kay(P(S)), 0.01]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/hizlari-toplama.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can You Outrun Light? · Enetherion</title>
+<meta name="description" content="Launch a fast rocket from a fast rocket. It still cannot beat light. Hızlı bir roketten hızlı bir roket fırlat. Yine de ışığı geçemez.">
+<meta property="og:title" content="Can You Outrun Light? · Işığı Geçebilir misin?">
+<meta property="og:description" content="Launch a fast rocket from a fast rocket. It still cannot beat light.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/hizlari-toplama.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let t = 0; const top_ = (u, w) => (u + w) / (1 + u * w);
+Deney({
+  id: "hizlari-toplama",
+  ayar: { u: { ad: ["Büyük roketin hızı", "Speed of the big rocket"], min: 0, max: 0.99, adim: 0.01, d: 0.6, bicim: (x) => D.f(x, 2) + " c" }, w: { ad: ["Ondan fırlatılanın hızı", "Speed of the one it launches"], min: 0, max: 0.99, adim: 0.01, d: 0.7, bicim: (x) => D.f(x, 2) + " c" } },
+  hazir: [[["Hızlı üstüne hızlı", "Fast on fast"], {}], [["Yavaş hızlar", "Slow speeds"], { u: 0.05, w: 0.05 }], [["İkisi de %99", "Both at 99%"], { u: 0.99, w: 0.99 }]],
+  dugme: [[["Yeniden fırlat", "Launch again"], () => { t = 0; }]],
+  ipucu: ["İki hızı da sonuna kadar aç. Işık yine önde kalır", "Push both speeds to the limit. Light still stays ahead"],
+  olcum: [[["Yerden ölçülen hız", "Speed seen from the ground"], (S) => S.f(top_(S.v.u, S.v.w), 4) + " c"], [["Düz toplansaydı", "Simple addition"], (S) => S.f(S.v.u + S.v.w, 2) + " c"], [["Işığa kalan fark", "Still behind light by"], (S) => S.f((1 - top_(S.v.u, S.v.w)) * 299792.458, 0) + " km/s"]],
+  bilgi: [["Trende yürürsen hızın trenin hızına eklenir. Günlük hayatta bu tam doğru gibi görünür.", "Walk forward on a train and your speed adds to the train's. In daily life this looks exactly right."], ["Işık hızına yaklaşınca düz toplama bozulur, çünkü roketteki saat ve cetvel yerdekiyle aynı değildir. Doğru kural (u + w) / (1 + uw/c²) biçimindedir ve sonuç ışık hızını asla geçmez.", "Near the speed of light simple addition fails, because clocks and rulers in the rocket differ from those on the ground. The right rule is (u + w) / (1 + uw/c²), and the result never exceeds the speed of light."], ["Bunu CERN'de her gün görüyorlar: protona ne kadar enerji verirsen ver hızı ışık hızının %99,999999'unda kalır, yalnızca ağırlaşmış gibi davranır. Roketler kısalmış çizilmiyor, anlatım kolay olsun diye.", "They see this every day at CERN: however much energy a proton gets, it stays at 99.999999% of light speed and only acts as if it were heavier. The rockets are not drawn shortened, to keep the picture simple."]],
+  degisti() { t = 0; },
+  ciz(S, c, dt) {
+    if (!S.durdu) t += dt * 0.36; const { u, w } = S.v, s = top_(u, w), W = S.W, b = S.bol(0.34), H = b.sahne.h, tel = S.tel; if (t > 1.28) t = 0; S.gok(11); const x0 = W * 0.09, L = W * 0.8, yl = [0.28, 0.52, 0.76].map((q) => 40 + (H - 40) * q), T = Math.min(1, t), X = (v) => x0 + v * T * L; for (const y of yl) S.yol([[x0, y], [x0 + L, y]], "rgba(255,255,255,.13)", 1, { kesik: [3, 7] }); for (let i = 0; i <= 10; i++) { c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(x0 + L * i / 10, yl[2] + 26, 1, 7); }
+    const roket = (x, y, k, r, al) => { c.save(); c.translate(x, y); c.scale(k, k); if (al > 0.01) { const f = 26 + 26 * al + 5 * Math.sin(t * 160); c.fillStyle = S.gecis(-22 - f, 0, -22, 0, "rgba(255,120,40,0)", "#ffd98f"); c.beginPath(); c.moveTo(-22, -7); c.quadraticCurveTo(-30 - f, 0, -22, 7); c.fill(); } c.fillStyle = r; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(-20, m * 6); c.lineTo(-30, m * 19); c.lineTo(-4, m * 9); c.fill(); } c.fillStyle = S.gecis(0, -11, 0, 11, "#f7f7f5", "#8d939c"); c.beginPath(); c.moveTo(-23, -8); c.quadraticCurveTo(12, -15, 36, 0); c.quadraticCurveTo(12, 15, -23, 8); c.closePath(); c.fill(); c.fillStyle = r; c.beginPath(); c.moveTo(18, -8.6); c.quadraticCurveTo(29, -5, 36, 0); c.quadraticCurveTo(29, 5, 18, 8.6); c.fill(); S.daire(4, 0, 4.6, "#6fb4d6", "#3b4048", 1.6); c.restore(); }; const k = tel ? 0.6 : 1;
+    // ışık demeti
+    const lx = X(1); c.fillStyle = S.gecis(x0, 0, lx, 0, "rgba(255,240,190,0)", "rgba(255,240,190,.85)"); c.fillRect(x0, yl[0] - 2.5, lx - x0, 5); Cizim.glow(c, lx, yl[0], 30, "#fff3c8", 0.9); S.daire(lx, yl[0], 4, "#fff"); S.yaz(S.t(["ışık", "light"]), x0, yl[0] - 18, { boy: 12 }); S.yaz("1 c", W - 12, yl[0] - 18, { hiza: "sag", boy: 13, renk: "#fff3c8" });
+    roket(X(s), yl[1], 0.8 * k, "#e5675a", w); S.yaz(S.t(["fırlatılan", "launched"]), x0, yl[1] - 22 * k - 4, { boy: 12 }); S.yaz(S.f(s, 3) + " c", W - 12, yl[1] - 22 * k - 4, { hiza: "sag", boy: 13, renk: "#e5907f" }); roket(X(u), yl[2], 1.25 * k, "#e9b45a", u); S.yaz(S.t(["büyük roket", "big rocket"]), x0, yl[2] - 26 * k - 6, { boy: 12 }); S.yaz(S.f(u, 2) + " c", W - 12, yl[2] - 26 * k - 6, { hiza: "sag", boy: 13, renk: "#e9b45a" }); if (u + w > 1 && T < 1) { const gx = x0 + (u + w) * T * L; if (gx < W + 40) { c.globalAlpha = 0.25; roket(gx, yl[1], 0.8 * k, "#8d9096", 0); c.globalAlpha = 1; S.yaz(S.t(["düz toplama olsaydı", "if it simply added"]), Math.min(W - 70, gx), yl[1] + 24 * k + 6, { hiza: "orta", boy: 10.5, renk: "#8d9096" }); } }
+    const p = [], q = []; for (let i = 0; i <= 99; i++) { p.push([i / 100, top_(u, i / 100)]); if (u + i / 100 <= 1.4) q.push([i / 100, u + i / 100]); } S.grafik(b.grafik, { x: [0, 1], y: [0, 1.4], ad: S.t(["Yerden ölçülen hız (c)", "Speed from the ground (c)"]), xAd: S.t(["fırlatma hızı (c)", "launch speed (c)"]), cizgi: [{ p: [[0, 1], [1, 1]], renk: "#fff3c8", kesik: [4, 4], ad: S.t(["ışık", "light"]) }, { p: q, renk: "#8d9096", kesik: [3, 5], ad: S.t(["düz toplama", "simple sum"]) }, { p, renk: "#e5907f", kal: 2.6, ad: S.t(["gerçek", "real"]) }], nokta: [{ x: w, y: s, renk: "#e5675a" }] });
+  },
+  sina() { // iki Lorentz dönüşümünü arka arkaya uygula
+    const u = 0.6, w = 0.7, B = (v, [t, x]) => { const g = 1 / Math.sqrt(1 - v * v); return [g * (t + v * x), g * (x + v * t)]; }, [T, X] = B(u, [1, w]); return [["0,6c + 0,7c, Lorentz dönüşümünden", X / T, top_(u, w), 1e-12], ["½c + ½c", top_(0.5, 0.5), 0.8, 1e-12], ["ışık her roketten yine c", top_(0.93, 1), 1, 1e-12], ["100 km/s trenlerde düz toplamadan sapma (km/s)", 200 - top_(100 / 299792.458, 100 / 299792.458) * 299792.458, 2.225e-5, 0.01]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

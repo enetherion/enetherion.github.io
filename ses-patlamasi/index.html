@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/ses-patlamasi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sonic Boom · Enetherion</title>
+<meta name="description" content="Push a plane past the speed of sound and watch its waves turn into a cone. Uçağı ses hızının ötesine geçir, dalgaların koniye dönüşmesini izle.">
+<meta property="og:title" content="Sonic Boom · Ses Patlaması">
+<meta property="og:description" content="Push a plane past the speed of sound and watch its waves turn into a cone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/ses-patlamasi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let hal, uc, patla, zaman = 0; const VS = 343;
+const aci = (S) => (S.v.m > 1 ? Math.asin(1 / S.v.m) * 180 / Math.PI : 90);
+Deney({
+  id: "ses-patlamasi", h: 1 / 240,
+  ayar: { m: { ad: ["Uçağın hızı (Mach)", "Plane speed (Mach)"], min: 0, max: 2.6, adim: 0.02, d: 1.4 }, yuk: { ad: ["Uçuş yüksekliği", "Altitude"], min: 1, max: 12, adim: 0.5, d: 5, birim: "km" }, koni: { ad: ["Koniyi göster", "Show the cone"], d: true } },
+  hazir: [[["Sesten hızlı", "Supersonic"], {}], [["Yolcu uçağı", "Airliner"], { m: 0.84 }], [["Tam ses hızı", "Exactly Mach 1"], { m: 1 }], [["Concorde", "Concorde"], { m: 2.04, yuk: 12 }]],
+  ipucu: ["Hızı 1'in altına ve üstüne getir, halkaları izle", "Take the speed below and above 1 and watch the rings"],
+  olcum: [[["Hız", "Speed"], (S) => S.f(S.v.m * VS * 3.6, 0) + " km/" + S.t(["sa", "h"])], [["Mach açısı", "Mach angle"], (S) => (S.v.m > 1 ? S.f(aci(S), 1) + "°" : S.t(["koni yok", "no cone"]))], [["Patlama gecikmesi", "Boom arrives after"], (S) => (S.v.m > 1 ? S.f(S.v.yuk * 1000 / VS * Math.sqrt(1 - 1 / S.v.m ** 2), 1) + " s" : "–")], [["Yerdeki kişi", "Person on the ground"], () => patla > 0 ? D.t(["patlamayı duydu", "heard the boom"]) : D.t(["bekliyor", "waiting"])]],
+  bilgi: [["Uçak her an çevresine ses dalgası yayar. Ses hızından yavaşken halkalar önden gider ve geldiğini duyarsın. Ses hızına yaklaşınca halkalar burnun önünde sıkışır.", "A plane sends out sound waves all the time. Slower than sound, the rings run ahead and you hear it coming. Near the speed of sound the rings pile up at the nose."], ["Sesi geçince uçak kendi dalgalarının önüne geçer. Bütün halkalar bir koni yüzeyinde üst üste biner ve tek bir güçlü basınç sıçraması oluşur. Koni sana değince patlama duyarsın.", "Past the speed of sound the plane outruns its own waves. All the rings overlap on a cone, making one strong pressure jump. You hear a boom when the cone reaches you."], ["Patlama yalnızca ses duvarı aşılırken olmaz; uçak sesten hızlı uçtuğu sürece koni yerde onunla birlikte sürüklenir. Uçak ne kadar hızlıysa koni o kadar sivridir.", "The boom is not a one-time event at the 'barrier'. The cone sweeps along the ground as long as the plane stays supersonic. The faster the plane, the sharper the cone."]],
+  kur(S) { hal = []; uc = -0.1; patla = 0; zaman = 0; }, degisti() { hal = []; patla = 0; },
+  adim(S, h) { zaman += h; uc += h * S.v.m * 0.16; for (const q of hal) q.r += h * 0.16; if (!hal.length || zaman - hal[hal.length - 1].t > 0.16) hal.push({ x: uc, r: 0, t: zaman }); hal = hal.filter((q) => q.r < 1.7); if (uc > 1.12 || (S.v.m < 0.05 && zaman > 14)) { uc = -0.1; hal = []; zaman = 0; patla = 0; } if (patla > 0) patla = Math.max(0.0001, patla - h * 0.5);
+    const y = 0.09 + S.v.yuk / 12 * 0.3; if (S.v.m > 1 && patla === 0 && uc > 0.55) { const xk = uc - y * Math.sqrt(S.v.m ** 2 - 1) * 1.0; if (xk >= 0.55) { patla = 1; if (S.ses.acik) S.ses.gurultu(0.5, 0.7, 120); } } },
+  dugme: [[["Yeniden uçur", "Fly again"], (S) => S.bastan()], [["Sesi aç / kapat", "Sound on / off"], (S) => S.ses.cevir()]],
+  ciz(S, c) {
+    const W = S.W, H = S.H, yer = H * 0.86, y = yer - (0.09 + S.v.yuk / 12 * 0.3) * W * (S.tel ? 1.5 : 1), ol = W, g = c.createLinearGradient(0, 0, 0, yer); g.addColorStop(0, "#0c1a2e"); g.addColorStop(0.7, "#2b4763"); g.addColorStop(1, "#7d8c93"); c.fillStyle = g; c.fillRect(0, 0, W, yer);
+    const Y = Math.max(74, y), h = yer - Y; for (let i = 0; i < 6; i++) { const bx = ((i * 0.23 + 0.05) % 1.1) * W, by = yer - 40 - ((i * 53) % 90); c.fillStyle = "rgba(230,236,240,.07)"; for (let k = 0; k < 5; k++) { c.beginPath(); c.ellipse(bx + k * 22, by - (k % 2) * 7, 28, 11, 0, 0, 7); c.fill(); } }
+    c.save(); c.beginPath(); c.rect(0, 0, W, yer); c.clip(); for (const q of hal) S.daire(q.x * W, Y, q.r * ol, null, `rgba(235,242,247,${0.42 * Math.exp(-q.r * 2.1)})`, 1.4);
+    const ux = uc * W; if (S.v.m > 1.005 && S.v.koni) { const a = Math.asin(1 / S.v.m), u = W * 1.6; for (const s of [1, -1]) { const x2 = ux - u * Math.cos(a), y2 = Y + s * u * Math.sin(a); c.strokeStyle = S.gecis(ux, Y, x2, y2, "rgba(255,205,120,.95)", "rgba(255,205,120,.05)"); c.lineWidth = 3; c.beginPath(); c.moveTo(ux, Y); c.lineTo(x2, y2); c.stroke(); } c.fillStyle = "rgba(255,205,120,.05)"; c.beginPath(); c.moveTo(ux, Y); c.lineTo(ux - u * Math.cos(a), Y + u * Math.sin(a)); c.lineTo(ux - u * Math.cos(a), Y - u * Math.sin(a)); c.fill(); }
+    // jet
+    c.save(); c.translate(ux, Y); c.scale(S.tel ? 0.75 : 1, S.tel ? 0.75 : 1); if (S.v.m > 0.95) Cizim.glow(c, -72, 1, 24, "#ff9d4d", 0.7); c.fillStyle = S.gecis(0, -9, 0, 9, "#eef1f4", "#7d848d"); c.beginPath(); c.moveTo(6, 0); c.quadraticCurveTo(-14, -8, -40, -8); c.lineTo(-52, -9); c.lineTo(-66, -26); c.lineTo(-74, -26); c.lineTo(-68, -4); c.lineTo(-68, 5); c.quadraticCurveTo(-20, 8, 6, 0); c.fill(); c.fillStyle = "#58606a"; c.beginPath(); c.moveTo(-26, 2); c.lineTo(-60, 15); c.lineTo(-68, 15); c.lineTo(-58, 2); c.fill(); c.fillStyle = "#213a52"; c.beginPath(); c.ellipse(-15, -5.5, 8, 2.8, 0.18, 0, 7); c.fill(); c.restore(); c.restore();
+    // yer, koninin izi ve gözlemci
+    S.zemin(yer, 0, W, { r1: "#39463a", r2: "#0f1411" }); const gx = 0.55 * W; if (S.v.m > 1.005) { const xk = ux - h * Math.sqrt(S.v.m ** 2 - 1); if (xk > 0) { Cizim.glow(c, xk, yer, 36, "#ffcd78", 0.7); S.yaz(S.t(["patlama izi", "boom footprint"]), xk, yer + 20, { hiza: "orta", boy: 11, renk: "#ffcd78" }); } } S.insan(gx, yer, 44, patla > 0.01 ? "#ffcd78" : "#dfe3e8"); if (patla > 0.05) for (let i = 1; i < 4; i++) S.daire(gx, yer - 40, 14 + i * 11 + (1 - patla) * 16, null, `rgba(255,205,120,${patla * 0.7 / i})`, 2);
+    if (S.v.m <= 1) S.yaz(S.v.m > 0.97 ? S.t(["Halkalar burunda sıkışıyor", "Rings pile up at the nose"]) : S.t(["Ses uçaktan önce geliyor", "Sound arrives before the plane"]), W / 2, yer + 46, { hiza: "orta", boy: 12.5 });
+  },
+  sina(S) { // halkaların ortak teğeti: her açı için en uzak noktayı ölç
+    const o = []; for (const m of [1.4, 2]) { let en = -1e9, ea = 0; for (let a = 1; a < 90; a += 0.01) { const r = a * Math.PI / 180; let u = -1e9, k = 1e9; for (let t = 0; t <= 10; t += 0.5) { const d = -m * t * Math.sin(-r) * -1 + t; u = Math.max(u, d); k = Math.min(k, d); } if (-(u - k) > en) { en = -(u - k); ea = a; } } o.push([`Mach ${m}: halkaların ortak teğet açısı`, ea, Math.asin(1 / m) * 180 / Math.PI, 2e-3]); } return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

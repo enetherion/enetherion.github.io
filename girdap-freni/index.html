@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/girdap-freni.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Slow-Falling Magnet · Enetherion</title>
+<meta name="description" content="Why does a magnet drift slowly down a copper pipe? Mıknatıs bakır borudan neden süzülerek iner?">
+<meta property="og:title" content="The Slow-Falling Magnet · Ağır Ağır Düşen Mıknatıs">
+<meta property="og:description" content="Why does a magnet drift slowly down a copper pipe?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/girdap-freni.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+// İnce duvarlı boruda düşen dipol: F = 45 μ0² m² σ δ v / (1024 a⁴)
+let M, ev = 0; const mu = 4e-7 * Math.PI, MR = 0.0065, MH = 0.014, V = Math.PI * MR * MR * MH, KM = 7500 * V, MOM = 1.25 * V / mu, a0 = 0.0105, g0 = 9.81, SIG = { bakir: [5.96e7, ["Bakır", "Copper"], ["#6e3416", "#f0a36a", "#a55a2c"]], alum: [3.5e7, ["Alüminyum", "Aluminium"], ["#5a6068", "#e3e7eb", "#8d949e"]], pirinc: [1.6e7, ["Pirinç", "Brass"], ["#6b5318", "#f0d488", "#a8873a"]], yarik: [5.96e7, ["Boydan yarık bakır", "Copper with a slit"], ["#6e3416", "#f0a36a", "#a55a2c"]], plastik: [0, ["Plastik", "Plastic"], ["#3b4048", "#aab4c0", "#5b6470"]] };
+const kf = (t, d) => 45 * mu * mu * MOM * MOM * SIG[t][0] * d / 1000 * (t === "yarik" ? 0.12 : 1) / (1024 * a0 ** 4), BOY = 1;
+Deney({
+  id: "girdap-freni", h: 1 / 1000,
+  ayar: { t: { ad: ["Sağdaki boru", "Pipe on the right"], d: "bakir", sec: Object.fromEntries(Object.entries(SIG).filter(([k]) => k !== "plastik").map(([k, q]) => [k, q[1]])) }, d: { ad: ["Borunun kalınlığı", "Pipe wall"], min: 0.5, max: 5, adim: 0.5, d: 1.5, birim: "mm" }, yavas: { ad: ["Ağır çekim", "Slow motion"], d: false } },
+  hazir: [[["Bakır", "Copper"], {}], [["Kalın bakır", "Thick copper"], { d: 5 }], [["Pirinç", "Brass"], { t: "pirinc" }], [["Yarıklı boru", "Slit pipe"], { t: "yarik" }]],
+  dugme: [[["Mıknatısları bırak", "Drop the magnets"], (S) => S.bastan()]],
+  ipucu: ["Mıknatısları bırak, iki boruyu karşılaştır", "Drop the magnets and compare the two pipes"],
+  olcum: [[["Plastikte süre", "Time in plastic"], () => (M[0].s ? D.f(M[0].s, 2) + " s" : "…")], [["Metalde süre", "Time in metal"], (S) => (M[1].s ? S.f(M[1].s, 1) + " s" : "…")], [["Metaldeki hız", "Speed in metal"], () => D.f(M[1].v * 100, 1) + " cm/s"], [["Frenleyen kuvvet", "Braking force"], (S) => "%" + S.f(100 * kf(S.v.t, S.v.d) * M[1].v / (KM * g0), 0) + S.t([" ağırlık", " of weight"])]],
+  bilgi: [["Bakır mıknatısa yapışmaz. Ama mıknatıs yaklaşınca borunun duvarında halka halka akımlar dolaşmaya başlar; bunlara girdap akımı denir.", "Copper does not stick to a magnet. Yet as the magnet approaches, ring-shaped currents start flowing in the pipe wall; they are called eddy currents."], ["Bu akımlar kendi manyetik alanlarını yaratır ve hep düşüşe karşı koyar. Mıknatıs hızlandıkça fren de güçlenir, sonunda ağırlığıyla dengelenir ve mıknatıs sabit hızla süzülür.", "These currents create their own magnetic field, always against the fall. The faster the magnet, the stronger the brake, until it balances the weight and the magnet drifts down at a steady speed."], ["Boru boydan yarılırsa halkalar kapanamaz ve fren neredeyse kaybolur. Hızlı trenler, lunapark kuleleri ve kamyonlar bu frene güvenir: değen parça olmadığı için aşınmaz ve elektrik kesilse de çalışır.", "Slit the pipe along its length and the rings cannot close, so the brake nearly vanishes. Fast trains, drop towers and trucks trust this brake: nothing touches, so nothing wears out, and it works even in a power cut."]],
+  kur() { M = [{ y: 0, v: 0, s: 0 }, { y: 0, v: 0, s: 0 }]; ev = 0; },
+  adim(S, h) { if (S.v.yavas) h /= 5; ev += h; M.forEach((m, i) => { if (m.s) return; const k = i && m.y > 0.02 ? kf(S.v.t, S.v.d) : 0, u = k / KM; m.v = u ? g0 / u + (m.v - g0 / u) * Math.exp(-u * h) : m.v + g0 * h; m.y += m.v * h; if (m.y >= BOY + 0.06) { m.s = ev; m.v = 0; m.y = BOY + 0.06; } }); },
+  ciz(S, c) {
+    const W = S.W, H = S.H, tel = S.tel, yer = H - (tel ? 22 : 46), y0 = 84, L = yer - y0 - 40, k = L / BOY, pw = tel ? 58 : 84, xs = [W * (tel ? 0.24 : 0.26), W * (tel ? 0.66 : 0.6)]; S.zemin(yer, 0, W, { r1: "#4a3a2a", r2: "#1a130d", h: H - yer });
+    M.forEach((m, i) => { const t = i ? S.v.t : "plastik", x = xs[i], [r1, r2, r3] = SIG[t][2], dv = i ? 5 + S.v.d * 2.2 : 8, my = y0 + 16 + m.y * k, mh = tel ? 26 : 34, mw = pw * 0.6;
+      // borunun arka duvarı ve içi
+      S.kutu(x - pw / 2 - dv, y0 + 20, pw + 2 * dv, L, 2, S.gecis(x - pw / 2 - dv, 0, x + pw / 2 + dv, 0, r1, r2, r3, r1)); c.fillStyle = "rgba(8,8,10,.72)"; c.fillRect(x - pw / 2, y0 + 20, pw, L); c.fillStyle = S.gecis(x - pw / 2, 0, x + pw / 2, 0, "rgba(255,255,255,.12)", "rgba(255,255,255,0)", "rgba(255,255,255,.08)"); c.fillRect(x - pw / 2, y0 + 20, pw, L); c.fillStyle = r3; c.beginPath(); c.ellipse(x, y0 + 20, pw / 2 + dv, 9, 0, 0, 7); c.ellipse(x, y0 + 20, pw / 2, 6, 0, 0, 7); c.fill("evenodd"); if (i && t === "yarik") { c.fillStyle = "#050506"; c.fillRect(x + pw / 2 + 1, y0 + 20, 4, L); }
+      // girdap akımı halkaları: mıknatısın altında ve üstünde, ters yönde
+      if (i && !m.s && m.y > 0.02) { const g = Math.min(1, kf(S.v.t, S.v.d) * m.v / (KM * g0) * (t === "yarik" ? 2 : 1)); for (const s of [-1, 1]) for (let j = 0; j < 4; j++) { const yy = my + s * (mh * 0.55 + 7 + j * 10); if (yy < y0 + 22 || yy > y0 + L + 16) continue; const al = g * (0.95 - j * 0.2); c.strokeStyle = s > 0 ? `rgba(111,180,214,${al})` : `rgba(233,180,90,${al})`; c.lineWidth = 3 - j * 0.4; c.beginPath(); if (t === "yarik") c.ellipse(x, yy, pw / 2 + dv * 0.5, 7, 0, 0.5, 5.6); else c.ellipse(x, yy, pw / 2 + dv * 0.5, 7, 0, 0, 7); c.stroke(); const q = ev * 5 * -s + j; S.daire(x + (pw / 2 + dv * 0.5) * Math.cos(q), yy + 7 * Math.sin(q), 2.6, `rgba(255,255,255,${al})`); } if (!tel) S.ok(x + pw / 2 + dv + 26, my, x + pw / 2 + dv + 26, my - 58 * g, { renk: "#6fbf8f", kal: 3 }); if (!tel) S.ok(x + pw / 2 + dv + 40, my, x + pw / 2 + dv + 40, my + 58, { renk: "#e5675a", kal: 3 }); }
+      // mıknatıs
+      S.kutu(x - mw / 2, my - mh / 2, mw, mh / 2, 2, S.gecis(x - mw / 2, 0, x + mw / 2, 0, "#7a1f18", "#ef7a6c", "#8f2a20")); S.kutu(x - mw / 2, my, mw, mh / 2, 2, S.gecis(x - mw / 2, 0, x + mw / 2, 0, "#1f4a72", "#8cc4ee", "#27557f")); S.yaz("N", x, my - mh / 4, { hiza: "orta", boy: tel ? 10 : 13, renk: "#fff", kal: 700 }); S.yaz("S", x, my + mh / 4, { hiza: "orta", boy: tel ? 10 : 13, renk: "#fff", kal: 700 });
+      S.yaz(S.t(SIG[t][1]), x, y0 - 22, { hiza: "orta", boy: tel ? 12 : 14, renk: "#f1f0ec", font: "Inter, system-ui, sans-serif" }); S.yaz(S.f(m.s || ev, m.s && i ? 1 : 2) + " s", x, y0 - 4, { hiza: "orta", boy: tel ? 13 : 16, kal: 700, renk: m.s ? "#6fbf8f" : "#e9b45a" }); });
+  },
+  sina(S) { // halka akımlarını borunun boyunca topla
+    const d = 1.5e-3, s = 5.96e7; let I = 0; const dz = 1e-5; for (let z = -0.3; z < 0.3; z += dz) { const B = 3 * mu * MOM * a0 * z / (4 * Math.PI * (a0 * a0 + z * z) ** 2.5); I += B * B * dz; } const F = 2 * Math.PI * a0 * s * d * I; S.ayarla({ t: "bakir", d: 1.5 }); const o = [["fren katsayısı, halka toplamından (N·s/m)", F, kf("bakir", 1.5), 1e-4]]; S.ilerle(1); o.push(["sınır hız = mg/k (m/s)", M[1].v, KM * g0 / kf("bakir", 1.5), 1e-3], ["plastikte 1,06 m düşüş (s)", M[0].s, Math.sqrt(2 * 1.06 / g0), 3e-3]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

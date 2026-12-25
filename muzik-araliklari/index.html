@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/muzik-araliklari.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musical Intervals · Enetherion</title>
+<meta name="description" content="Why do the octave and the fifth sound sweet? Look at their waves. Oktav ve beşli neden kulağa uyumlu gelir? Dalgalarına bak.">
+<meta property="og:title" content="Musical Intervals · Müzik Aralıkları">
+<meta property="og:description" content="Why do the octave and the fifth sound sweet? Look at their waves.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/muzik-araliklari.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+const AR = { bir: [1, 1, "Aynı nota", "Unison"], ikinci: [16, 15, "Küçük ikili", "Minor second"], kucuk: [6, 5, "Küçük üçlü", "Minor third"], buyuk: [5, 4, "Büyük üçlü", "Major third"], dortlu: [4, 3, "Dörtlü", "Fourth"], triton: [45, 32, "Üç tam ses", "Tritone"], besli: [3, 2, "Beşli", "Fifth"], altili: [5, 3, "Büyük altılı", "Major sixth"], oktav: [2, 1, "Oktav", "Octave"] }; let ev = 0, egri = null;
+const oran = (S) => (S.v.serbest ? S.v.r : AR[S.v.ar][0] / AR[S.v.ar][1]), GR = [1, 0.6, 0.4, 0.28, 0.2, 0.14];
+// Plomp ve Levelt'in pürüzlülük ölçüsü (Sethares'in uyarlaması)
+const pur2 = (f1, f2, a) => { const s = 0.24 / (0.021 * Math.min(f1, f2) + 19), d = Math.abs(f2 - f1); return a * (Math.exp(-3.5 * s * d) - Math.exp(-5.75 * s * d)); };
+const puruz = (r, f = 262) => { const T = []; GR.forEach((g, i) => T.push([f * (i + 1), g], [f * r * (i + 1), g])); let s = 0; for (let i = 0; i < T.length; i++) for (let j = 0; j < i; j++) s += pur2(T[i][0], T[j][0], T[i][1] * T[j][1]); return s; };
+const cal = (S) => { if (!S.ses.acik) return; S.ses.ton("a", S.v.f, 0.09, GR); S.ses.ton("b", S.v.f * oran(S), 0.09, GR); };
+Deney({
+  id: "muzik-araliklari",
+  ayar: { ar: { ad: ["Aralık", "Interval"], d: "besli", sec: Object.fromEntries(Object.entries(AR).map(([k, q]) => [k, [q[2], q[3]]])), goster: (v) => !v.serbest }, serbest: { ad: ["Oranı kendim ayarlayayım", "Set the ratio myself"], d: false }, r: { ad: ["Frekans oranı", "Frequency ratio"], min: 1, max: 2.05, adim: 0.001, d: 1.5, on: 3, goster: (v) => v.serbest }, f: { ad: ["Alt nota", "Lower note"], min: 130, max: 520, adim: 1, d: 262, birim: "Hz" } },
+  hazir: [[["Beşli", "Fifth"], {}], [["Oktav", "Octave"], { ar: "oktav" }], [["Gergin", "Tense"], { ar: "ikinci" }], [["Üç tam ses", "Tritone"], { ar: "triton" }]],
+  dugme: [[["Sesi aç / kapat", "Sound on / off"], (S) => S.ses.cevir(() => cal(S))], [["Sırayla çal", "Play one by one"], (S) => { S.ses.vur(S.v.f, 0.9, 0.16, "triangle"); S.ses.vur(S.v.f * oran(S), 0.9, 0.16, "triangle", 0.55); S.ses.vur(S.v.f, 1.4, 0.12, "triangle", 1.1); S.ses.vur(S.v.f * oran(S), 1.4, 0.12, "triangle", 1.1); }]],
+  ipucu: ["Alttaki eğride noktayı sürükle, çukurları dinle", "Drag the point on the curve and listen to the dips"],
+  olcum: [[["Oran", "Ratio"], (S) => (S.v.serbest ? S.f(S.v.r, 3) : AR[S.v.ar][0] + " : " + AR[S.v.ar][1])], [["İki nota", "The two notes"], (S) => S.f(S.v.f, 0) + " + " + S.f(S.v.f * oran(S), 0) + " Hz"], [["Pürüz", "Roughness"], (S) => "%" + S.f(100 * puruz(oran(S), S.v.f) / enc(S), 0)], [["Desen kaç dalgada yineleniyor", "Pattern repeats after"], (S) => (S.v.serbest ? "–" : AR[S.v.ar][1] + S.t([" dalga", " waves"]))]],
+  bilgi: [["Oktavda üst nota tam iki kat hızlı titreşir, beşlide üç titreşime iki titreşim denk gelir. Oran basitse iki dalga sık sık aynı anda başa döner ve toplam desen düzenli kalır.", "In an octave the upper note vibrates exactly twice as fast; in a fifth, three vibrations meet two. When the ratio is simple the two waves often start over together and the pattern stays regular."], ["Her notanın içinde daha tiz eşlikçiler (harmonikler) vardır. Oran basitse bunların çoğu çakışır. Çakışmayıp birbirine çok yaklaşırlarsa hızlı vurular oluşur ve kulak pürüz duyar.", "Every note carries higher companions (harmonics). With a simple ratio many of them coincide. If they nearly coincide but do not, fast beats appear and the ear hears roughness."], ["Alttaki eğri bu pürüzü hesaplar: çukurlar 3:2, 4:3, 5:3 gibi basit oranlara düşer. Yine de neyin güzel bulunduğu biraz da alışkanlıktır; bazı müzik gelenekleri pürüzü bilerek kullanır.", "The curve below computes that roughness: its dips fall on simple ratios such as 3:2, 4:3 and 5:3. What sounds beautiful is also partly habit; some musical traditions use roughness on purpose."]],
+  kur() { egri = null; }, degisti(S, k) { if (k === "f") egri = null; cal(S); },
+  bas(S, p) { this.surukle(S, p); }, surukle(S, p) { if (this.g && p.y > this.gy) { S.ayarla({ serbest: true, r: Math.max(1, Math.min(2.05, Math.round(this.g.x(p.x) * 1000) / 1000)) }, false); cal(S); } },
+  ciz(S, c, dt) {
+    if (!S.durdu) ev += dt; const b = S.bol(0.36), W = S.W, h = b.sahne.h, r = oran(S), tel = S.tel, R = Math.min(W * 0.2, (h - 70) / 2), lx = W * 0.24, ly = 50 + (h - 50) / 2;
+    // iki dalga ve toplam
+    const wx = W * (tel ? 0.49 : 0.47), ww = W - wx - (tel ? 12 : 30), uy = tel ? 48 : 60, uh = tel ? h - 52 : h - 76, A = uh / 6 * 0.7, n = 6; [[(t) => Math.sin(t), "#e9b45a"], [(t) => Math.sin(r * t), "#9fd0df"], [(t) => (Math.sin(t) + Math.sin(r * t)) / 2 * 1.25, "#f1f0ec"]].forEach(([f, q], i) => { const y = uy + uh * (i + 0.5) / 3; c.fillStyle = "rgba(255,255,255,.1)"; c.fillRect(wx, y, ww, 1); S.egri((x) => y - A * f((x - wx) / ww * n * 2 * Math.PI - ev * 2.2), wx, wx + ww, q, i === 2 ? 2.6 : 2, { adim: 2 }); });
+    // Lissajous izi
+    const L = [], tm = S.v.serbest ? 60 : 2 * Math.PI * AR[S.v.ar][1]; for (let i = 0; i <= 600; i++) { const t = i / 600 * tm; L.push([lx + R * 0.92 * Math.sin(t), ly - R * 0.92 * Math.sin(r * t + ev * 0.25)]); } S.daire(lx, ly, R * 1.06, "rgba(255,255,255,.015)", "rgba(255,255,255,.07)", 1); S.yol(L, "rgba(243,200,118,.85)", 1.6);
+    if (!egri) { egri = []; for (let x = 1; x <= 2.05; x += 0.0025) egri.push([x, puruz(x, S.v.f)]); } const mx = enc(S); this.gy = b.grafik.y; this.g = S.grafik(b.grafik, { x: [1, 2.05], y: [0, mx * 1.18], yYazi: false, ad: S.t(["Pürüz (az = uyumlu)", "Roughness (low = smooth)"]), xAdim: 0.25, xAd: S.t(["frekans oranı", "frequency ratio"]), cizgi: [{ p: egri, dolgu: "rgba(233,180,90,.08)" }], dusey: [6 / 5, 5 / 4, 4 / 3, 3 / 2, 5 / 3, 2].map((x) => ({ x, renk: "rgba(159,208,223,.35)" })), nokta: [{ x: r, y: puruz(r, S.v.f) }] });
+  },
+  sina() { let o = []; for (const [k, a, z] of [["3:2", 1.44, 1.56], ["4:3", 1.29, 1.37], ["5:3", 1.62, 1.72]]) { let m = 1e9, x = 0; for (let r = a; r < z; r += 0.0005) { const p = puruz(r); if (p < m) { m = p; x = r; } } const [u, v] = k.split(":"); o.push([k + " yakınındaki pürüz çukuru", x, u / v, 2e-3]); } o.push(["küçük ikili beşliden pürüzlü", +(puruz(16 / 15) > 2 * puruz(1.5)), 1, 0]); return o; },
+});
+function enc(S) { if (!egri) { egri = []; for (let x = 1; x <= 2.05; x += 0.0025) egri.push([x, puruz(x, S.v.f)]); } return Math.max(...egri.map((q) => q[1])); }
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

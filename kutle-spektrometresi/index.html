@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/kutle-spektrometresi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mass Spectrometer · Enetherion</title>
+<meta name="description" content="Weigh ions with a magnet: the heavier ones turn wider. İyonları mıknatısla tart: ağır olan daha geniş döner.">
+<meta property="og:title" content="Mass Spectrometer · Kütle Spektrometresi">
+<meta property="og:description" content="Weigh ions with a magnet: the heavier ones turn wider.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/kutle-spektrometresi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let I_, vur, ev = 0, t0 = 0; const AMU = 1.66054e-27, QE = 1.60218e-19, NUM = { neon: [[20, 90.5], [21, 0.3], [22, 9.2], "Neon", "Neon", "Ne"], klor: [[35, 75.8], [37, 24.2], "Klor", "Chlorine", "Cl"], karbon: [[12, 60], [13, 25], [14, 15], "Karbon (zenginleştirilmiş)", "Carbon (enriched)", "C"], kursun: [[204, 1.4], [206, 24.1], [207, 22.1], [208, 52.4], "Kurşun", "Lead", "Pb"] }, izo = (S) => NUM[S.v.num].filter((q) => typeof q !== "string"), sem = (S) => NUM[S.v.num][NUM[S.v.num].length - 1];
+const yr = (S, m) => Math.sqrt(2 * m * AMU * S.v.u * 1000 / QE) / (S.v.b / 1000), GEN = 0.8;
+Deney({
+  id: "kutle-spektrometresi", h: 1 / 240,
+  ayar: { num: { ad: ["Örnek", "Sample"], d: "neon", sec: { neon: ["Neon", "Neon"], klor: ["Klor", "Chlorine"], karbon: ["Karbon", "Carbon"], kursun: ["Kurşun", "Lead"] } }, b: { ad: ["Mıknatıs", "Magnet"], min: 50, max: 1000, adim: 5, d: 120, birim: "mT" }, u: { ad: ["Hızlandıran gerilim", "Accelerating voltage"], min: 0.5, max: 10, adim: 0.1, d: 3, birim: "kV" } },
+  hazir: [[["Neon", "Neon"], {}], [["Klor", "Chlorine"], { num: "klor", b: 155 }], [["Karbon", "Carbon"], { num: "karbon", b: 95 }], [["Kurşun", "Lead"], { num: "kursun", b: 375 }]],
+  dugme: [[["Kâğıdı temizle", "Clear the plate"], (S) => { vur = []; }]],
+  ipucu: ["Mıknatısı değiştir, izotopları algılayıcıya düşür", "Change the magnet and land the isotopes on the detector"],
+  olcum: [[["En hafif izotopun çapı", "Path width, lightest"], (S) => S.f(200 * yr(S, izo(S)[0][0]), 1) + " cm"], [["En ağır izotopun çapı", "Path width, heaviest"], (S) => S.f(200 * yr(S, izo(S)[izo(S).length - 1][0]), 1) + " cm"], [["Sayılan iyon", "Ions counted"], () => String(vur.length)]],
+  bilgi: [["Atomlardan birer elektron koparılır, sonra hepsi aynı gerilimle hızlandırılır. Manyetik alan onları çember çizmeye zorlar: ağır olan zor döner ve daha geniş bir yay çizer.", "Each atom loses one electron and all are pushed by the same voltage. A magnetic field forces them into circles: heavier ones are harder to turn and draw a wider arc."], ["Düştükleri yer kütlelerini söyler. Aynı elementin farklı kütleli atomlarına izotop denir; Francis Aston neonun iki türünü böyle ayırdı.", "Where they land tells their mass. Atoms of the same element with different masses are called isotopes; Francis Aston separated two kinds of neon this way."], ["Bugün aynı yöntemle sporcularda doping, havalimanında patlayıcı, eski kemiklerde yaş aranır; Mars'taki Curiosity aracında da bir kütle spektrometresi var. Karbon örneğinde 14 kütleli atom gerçekte trilyonda birdir, burada görülsün diye çoğaltıldı.", "Today the same method looks for doping in athletes, explosives at airports and the age of old bones; the Curiosity rover on Mars carries one too. In real carbon, mass 14 is about one atom in a trillion; here it is boosted so you can see it."]],
+  kur(S) { I_ = []; vur = []; const Z = izo(S), T = Z.reduce((a, q) => a + q[1], 0); for (let i = 0; i < 160; i++) { let r = Math.random() * T, m = Z[0]; for (const q of Z) if ((r -= q[1]) <= 0) { m = q; break; } const x = 2 * yr(S, m[0]) * (1 + (Math.random() + Math.random() - 1) * 0.006); if (x < GEN) vur.push([x, m[0]]); } ev = 0; t0 = 0; }, degisti(S) { S.bastan(); },
+  adim(S, h) { ev += h; if (ev > t0) { t0 = ev + 0.05; let r = Math.random() * izo(S).reduce((a, q) => a + q[1], 0), m = izo(S)[0]; for (const q of izo(S)) if ((r -= q[1]) <= 0) { m = q; break; } I_.push({ m: m[0], a: -0.35, r: yr(S, m[0]) * (1 + (Math.random() + Math.random() - 1) * 0.006) }); } for (const q of I_) { q.a += h * 1.6 * Math.sqrt(20 / q.m) ** 0.5; if (q.a >= Math.PI && !q.v) { q.v = 1; if (2 * q.r < GEN) vur.push([2 * q.r, q.m]); } } I_ = I_.filter((q) => q.a < Math.PI); if (vur.length > 1500) vur.shift(); },
+  ciz(S, c) {
+    const W = S.W, H = S.H, tel = S.tel, m = tel ? 16 : W * 0.07, w = W - 2 * m, px = Math.min(w / (GEN + 0.06), (H - 190) / 0.42), hy = Math.min(H - (tel ? 100 : 130), 56 + 0.42 * px + 10), x0 = (W - (GEN + 0.06) * px) / 2 + 0.05 * px, X = (x) => x0 + x * px, RK = ["#e9b45a", "#9fd0df", "#e5675a", "#6fbf8f"], ren = (k) => RK[izo(S).findIndex((q) => q[0] === k) % 4], ust = 48;
+    // mıknatıs bölgesi
+    S.kutu(X(-0.05), ust, (GEN + 0.06) * px, hy - ust, 6, S.gecis(0, ust, 0, hy, "#1c222b", "#12161c"), "rgba(255,255,255,.12)", 1); const ad = tel ? 30 : 44; for (let y = ust + ad / 2; y < hy - 6; y += ad) for (let x = X(-0.05) + ad / 2; x < X(GEN); x += ad) { const r = 2 + 3 * S.v.b / 1000; S.daire(x, y, r + 2, null, "rgba(159,208,223,.22)", 1); S.daire(x, y, 1.2, "rgba(159,208,223,.35)"); } S.yaz(S.t(["mıknatıs: alan sana doğru", "magnet: field points at you"]), X(-0.05) + 10, ust + 14, { boy: 11, renk: "#9fd0df", kutu: 2 });
+    // yörüngeler
+    izo(S).forEach(([k, bol]) => { const r = yr(S, k), p = []; for (let a = 0; a <= Math.PI + 0.001; a += 0.05) { const x = r - r * Math.cos(a), y = r * Math.sin(a); if (x > GEN || y * px > hy - ust) break; p.push([X(x), hy - y * px]); } S.yol(p, Cizim.rgba(Cizim.hex(ren(k)), 0.2 + 0.3 * Math.min(1, bol / 50)), 1.5); }); for (const q of I_) { const x = q.a < 0 ? 0 : q.r - q.r * Math.cos(q.a), y = q.a < 0 ? q.a * 0.2 : q.r * Math.sin(q.a); if (x > GEN + 0.005 || y * px > hy - ust) continue; Cizim.sphere(c, X(x), hy - y * px, tel ? 3 : 4, ren(q.m)); }
+    // kaynak
+    const kh = Math.min(70, H - hy - 14); S.kutu(X(0) - 24, hy + 4, 48, kh, 5, S.gecis(X(0) - 24, 0, X(0) + 24, 0, "#33383f", "#8d949e", "#33383f")); c.fillStyle = "#0b0c0e"; c.fillRect(X(0) - 3, hy, 6, kh); Cizim.glow(c, X(0), hy + kh - 8, 22, "#ff9d5a", 0.8); S.yaz(sem(S) + "⁺", X(0), hy + kh / 2 + 4, { hiza: "orta", boy: 14, renk: "#fff", kal: 700, kutu: 2 });
+    // algılayıcı ve sayım
+    const dh = H - hy - 46, B = {}; let mx = 1; S.kutu(X(0.05), hy, (GEN - 0.05) * px, 7, 2, S.gecis(0, hy, 0, hy + 7, "#e3e7eb", "#7c828b")); for (const [x] of vur) { const k = Math.round(x * 250); B[k] = (B[k] || 0) + 1; mx = Math.max(mx, B[k]); } for (const [x, k] of vur.slice(-1)) Cizim.glow(c, X(x), hy, 16, ren(k), 0.8); for (const k in B) { const h = dh * B[k] / mx, x = k / 250, yk = izo(S).reduce((a, q) => (Math.abs(2 * yr(S, q[0]) - x) < Math.abs(2 * yr(S, a[0]) - x) ? q : a)); S.kutu(X(x) - 0.002 * px + 0.3, hy + 10, 0.004 * px - 0.6, h, 1, ren(yk[0])); } let son = -99; izo(S).forEach(([k, b]) => { const x = X(2 * yr(S, k)); if (x < X(GEN) && x - son > (tel ? 22 : 26)) { son = x; S.yaz(String(k), x, hy - 14, { hiza: "orta", boy: 12.5, renk: ren(k), kal: 700, kutu: 2 }); } }); for (let i = 10; i <= 80; i += 10) S.yaz(i + (i === 80 ? " cm" : ""), X(i / 100), H - 14, { hiza: i === 80 ? "sag" : "orta", boy: 10, renk: "#8d9096" }); if (2 * yr(S, izo(S)[0][0]) > GEN) S.yaz(S.t(["İyonlar algılayıcıyı aştı: mıknatısı güçlendir", "Ions overshoot: make the magnet stronger"]), W / 2, hy - 40, { hiza: "orta", boy: 13, kutu: 1, renk: "#e5675a" });
+  },
+  sina(S) { S.ayarla({ num: "neon", b: 120, u: 3 }); // Lorentz kuvvetiyle yörünge
+    const m = 20 * AMU, v = Math.sqrt(2 * QE * 3000 / m), w = QE * 0.12 / m; let x = 0, y = 0, a = 0; const dt = Math.PI / w / 100000; let vx = 0, vy = v; for (let i = 0; i < 100000; i++) { const c = Math.cos(w * dt), s = Math.sin(w * dt), q = vx * c + vy * s; vy = -vx * s + vy * c; vx = q; x += vx * dt; y += vy * dt; } return [["yarım turdan sonra uzaklık (m)", x, 2 * yr(S, 20), 1e-4], ["neon-20 yarıçapı (m)", yr(S, 20), 0.29397, 1e-3], ["22/20 yarıçap oranı", yr(S, 22) / yr(S, 20), Math.sqrt(1.1), 1e-9]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

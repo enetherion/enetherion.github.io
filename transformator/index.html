@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/transformator.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transformer · Enetherion</title>
+<meta name="description" content="Change the number of turns and step the voltage up or down. Sarım sayısını değiştir, gerilimi yükselt ya da düşür.">
+<meta property="og:title" content="Transformer · Transformatör">
+<meta property="og:description" content="Change the number of turns and step the voltage up or down.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/transformator.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let ev = 0; const V2 = (S) => S.v.u * S.v.n2 / S.v.n1, I2 = (S) => (S.v.dc ? 0 : V2(S) / S.v.r), I1 = (S) => I2(S) * S.v.n2 / S.v.n1;
+Deney({
+  id: "transformator",
+  ayar: { n1: { ad: ["Giriş sarımı", "Input turns"], min: 2, max: 30, adim: 1, d: 20 }, n2: { ad: ["Çıkış sarımı", "Output turns"], min: 1, max: 30, adim: 1, d: 4 }, u: { ad: ["Giriş gerilimi", "Input voltage"], min: 10, max: 240, adim: 5, d: 230, birim: "V" }, r: { ad: ["Ampulün direnci", "Bulb resistance"], min: 5, max: 200, adim: 5, d: 40, birim: "Ω" }, dc: { ad: ["Pil kullan (doğru akım)", "Use a battery (DC)"], d: false } },
+  hazir: [[["Şarj aleti", "Phone charger"], {}], [["Yükselten", "Step up"], { n1: 5, n2: 25, u: 20 }], [["Eşit sarım", "Equal turns"], { n1: 12, n2: 12, u: 100 }], [["Pille olmaz", "No use with DC"], { dc: true }]],
+  dugme: [[["Yönünü çevir", "Swap sides"], (S) => S.ayarla({ n1: Math.max(2, S.v.n2), n2: S.v.n1 }, false)]],
+  ipucu: ["Sarım sayılarını değiştir, ampule bak", "Change the turns and watch the bulb"],
+  olcum: [[["Çıkış gerilimi", "Output voltage"], (S) => (S.v.dc ? "0 V" : S.f(V2(S), 1) + " V")], [["Sarım oranı", "Turns ratio"], (S) => S.v.n1 + " : " + S.v.n2], [["Giriş / çıkış akımı", "Input / output current"], (S) => S.f(I1(S), 2) + " / " + S.f(I2(S), 2) + " A"], [["Aktarılan güç", "Power passed on"], (S) => S.f(I2(S) ** 2 * S.v.r, 0) + " W"]],
+  bilgi: [["İki bobin birbirine değmez. Girişteki değişen akım demir çekirdekte durmadan yön değiştiren bir manyetik alan yaratır, bu alan da çıkış bobininde gerilim doğurur.", "The two coils never touch. The changing current in the input makes a magnetic field that keeps flipping in the iron core, and this field creates a voltage in the output coil."], ["Her sarım aynı gerilimi verir; bu yüzden çıkışta sarım iki katıysa gerilim de iki katıdır. Bedava enerji yoktur: gerilim artınca akım aynı oranda azalır.", "Every turn gives the same voltage, so twice the turns gives twice the voltage. There is no free energy: when voltage goes up, current goes down by the same factor."], ["Pil takarsan alan değişmez ve ampul yanmaz. Telefon şarjından kapı ziline ve elektrik santraline kadar her yerde bir transformatör vardır. Burada kayıpsız sayıldı; iyileri gerçekten %98'in üstünde verimlidir.", "With a battery the field never changes and the bulb stays dark. There is a transformer in phone chargers, doorbells and power stations. This one is treated as loss-free; good ones really are over 98% efficient."]],
+  ciz(S, c, dt) {
+    if (!S.durdu) ev += dt; const W = S.W, H = S.H, b = S.bol(0.3), h = b.sahne.h, k = Math.min(W * (S.tel ? 0.56 : 0.5), (h - 70) * 1.35), kh = k * 0.72, x0 = W / 2 - k / 2, y0 = 54 + (h - 54 - kh) / 2, t = k * 0.17, fi = S.v.dc ? 0.8 : Math.sin(ev * 4), d = S.v.dc ? 0 : Math.cos(ev * 4);
+    // demir çekirdek (ince saclar)
+    c.save(); c.beginPath(); c.roundRect(x0, y0, k, kh, 6); c.rect(x0 + t, y0 + t, k - 2 * t, kh - 2 * t); c.clip("evenodd"); c.fillStyle = S.gecis(x0, y0, x0 + k, y0 + kh, "#8b9099", "#4b5059", "#6d727b"); c.fillRect(x0, y0, k, kh); c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 1; for (let i = 1; i < 8; i++) { const q = t * i / 8; c.strokeRect(x0 + q, y0 + q, k - 2 * q, kh - 2 * q); } c.globalCompositeOperation = "lighter"; c.fillStyle = fi > 0 ? `rgba(233,150,60,${0.4 * fi})` : `rgba(60,140,200,${-0.4 * fi})`; c.fillRect(x0, y0, k, kh); c.restore();
+    // alan okları
+    const cev = 2 * (k - t) + 2 * (kh - t), nok = (s) => { s = ((s % cev) + cev) % cev; const a = k - t, q = kh - t, X = x0 + t / 2, Y = y0 + t / 2; return s < a ? [X + s, Y, 0] : s < a + q ? [X + a, Y + s - a, Math.PI / 2] : s < 2 * a + q ? [X + a - (s - a - q), Y + q, Math.PI] : [X, Y + q - (s - 2 * a - q), -Math.PI / 2]; }; for (let i = 0; i < 14; i++) { const [x, y, a] = nok(cev * i / 14 + (S.v.dc ? 0 : 20 * Math.sin(ev * 4 - 1.57))); const L = 12 * Math.abs(fi), s = Math.sign(fi); if (L > 2) S.ok(x - Math.cos(a) * L * s, y - Math.sin(a) * L * s, x + Math.cos(a) * L * s, y + Math.sin(a) * L * s, { renk: "rgba(255,240,215,.9)", kal: 2.4 }); }
+    // bobinler
+    const bob = (cx, n, r1, r2, ak) => { const L = kh - 2 * t - 8, a = L / Math.max(n, 8), w = t + 18, ky = y0 + t + 4 + (L - a * n) / 2, kl = Math.max(2.4, a * 0.72); for (let i = 0; i < n; i++) { const y = ky + a * (i + 0.5); c.strokeStyle = S.gecis(cx - w / 2, 0, cx + w / 2, 0, r2, r1, r2); c.lineWidth = kl; c.lineCap = "round"; c.beginPath(); c.moveTo(cx - w / 2, y - a * 0.22); c.lineTo(cx + w / 2, y + a * 0.22); c.stroke(); if (Math.abs(ak) > 0.02) { const p = (((ev * ak * 0.6 + i * 0.37) % 1) + 1) % 1; S.daire(cx - w / 2 + w * p, y - a * 0.22 + a * 0.44 * p, Math.min(2.4, kl * 0.45), "#fff3d8"); } } return [ky + a * 0.3, ky + a * (n - 0.3), w]; }; const lx = x0 + t / 2, rx = x0 + k - t / 2, [a1, a2, w1] = bob(lx, S.v.n1, "#f0b27a", "#8f4b1e", S.v.dc ? 0.6 : d * 2), [b1, b2] = bob(rx, S.v.n2, "#f3d27e", "#93681c", S.v.dc ? 0 : -d * 2);
+    // teller, kaynak ve ampul
+    const kx = Math.max(S.tel ? 22 : 40, lx - k * 0.36), ax = Math.min(W - (S.tel ? 24 : 46), rx + k * 0.36), my = y0 + kh / 2; const tel = (p, r) => { S.yol(p, r, 3); S.yol(p, "rgba(255,255,255,.2)", 1); }; tel([[lx - w1 / 2, a1], [kx, a1], [kx, my - 22]], "#b4703c"); tel([[lx - w1 / 2, a2], [kx, a2], [kx, my + 22]], "#b4703c"); tel([[rx + w1 / 2, b1], [ax, Math.min(b1, my - 30)], [ax, my - 20]], "#c99a3d"); tel([[rx + w1 / 2, b2], [ax, Math.max(b2, my + 30)], [ax, my + 26]], "#c99a3d");
+    if (S.v.dc) { S.kutu(kx - 13, my - 24, 26, 48, 4, S.gecis(kx - 13, 0, kx + 13, 0, "#1c1f23", "#c9924a", "#1c1f23")); S.kutu(kx - 5, my - 29, 10, 6, 2, "#d6dae0"); S.yaz("+", kx, my - 12, { hiza: "orta", boy: 13, renk: "#fff" }); } else { S.daire(kx, my, 22, "#15171b", "#d6dae0", 2); S.egri((x) => my - 8 * Math.sin((x - kx) / 14 * Math.PI + ev * 4), kx - 14, kx + 14, "#e9b45a", 2); } S.yaz(S.v.u + " V", kx, my + 42, { hiza: "orta", boy: 12, kutu: 2 });
+    const pg = S.v.dc ? 0 : Math.min(1, (I2(S) ** 2 * S.v.r / 60) ** 0.5) * (0.75 + 0.25 * Math.abs(d)); if (pg > 0.02) Cizim.glow(c, ax, my - 4, 40 + 60 * pg, "#ffd88a", 0.75 * pg); S.daire(ax, my - 4, 17, `rgba(255,${225 + 20 * pg},${170 + 40 * pg},${0.12 + 0.75 * pg})`, "rgba(255,255,255,.6)", 1.4); S.yol([[ax - 5, my + 12], [ax - 6, my - 4], [ax - 2, my - 10], [ax + 2, my - 2], [ax + 6, my - 10], [ax + 5, my + 12]], pg > 0.05 ? "#fff0c4" : "#7a6a4a", 1.6); S.kutu(ax - 8, my + 12, 16, 14, 3, S.gecis(ax - 8, 0, ax + 8, 0, "#6d727b", "#d6dae0", "#6d727b")); S.yaz(S.v.dc ? "0 V" : S.f(V2(S), 0) + " V", ax, my + 42, { hiza: "orta", boy: 12, kutu: 2 });
+    const top_ = Math.max(S.v.u, S.v.dc ? 0 : V2(S)) * 1.55, G = (A, f) => Array.from({ length: 121 }, (_, i) => [i / 30, A * (f ? Math.sin(i / 30 * 2 * Math.PI + ev * 0) : 1)]), gz = (ev * 4 / (2 * Math.PI)) % 4; S.grafik(b.grafik, { x: [0, 4], y: [-top_, top_], xYazi: false, ad: S.t(["Gerilim (V)", "Voltage (V)"]), xAd: S.t(["zaman", "time"]), cizgi: [{ p: G(S.v.u * (S.v.dc ? 1 : Math.SQRT2), !S.v.dc), renk: "#d98a4f", ad: S.t(["giriş", "input"]) }, { p: S.v.dc ? [[0, 0], [4, 0]] : G(V2(S) * Math.SQRT2, 1), renk: "#f3c876", ad: S.t(["çıkış", "output"]) }], dusey: S.v.dc ? [] : [{ x: gz }] });
+  },
+  sina(S) { S.ayarla({ n1: 20, n2: 5, u: 200, r: 25, dc: false }); // akıyı say: her sarımda aynı gerilim
+    const w = 2 * Math.PI * 50, f = S.v.u * Math.SQRT2 / S.v.n1 / w; let e = 0; const n = 20000; for (let i = 0; i < n; i++) { const t = i / n / 50, dt = 1e-7, v = S.v.n2 * (f * Math.sin(w * (t + dt)) - f * Math.sin(w * (t - dt))) / 2 / dt; e += v * v / n; } return [["çıkış gerilimi, akı değişiminden (V)", Math.sqrt(e), 50, 1e-6], ["formül (V)", V2(S), 50, 1e-9], ["giren güç = çıkan güç", S.v.u * I1(S) / (V2(S) * I2(S)), 1, 1e-9]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/kutlecekim-zamani.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Time Slows Down · Enetherion</title>
+<meta name="description" content="Lower a clock: the closer to mass, the slower time runs. Bir saati aşağı indir: kütleye yaklaştıkça zaman ağır akar.">
+<meta property="og:title" content="Why Time Slows Down · Zaman Neden Yavaşlar?">
+<meta property="og:description" content="Lower a clock: the closer to mass, the slower time runs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/kutlecekim-zamani.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/dunya.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let ts = 0, tu = 0; const G = 6.6743e-11, C = 299792458, CIS = { dunya: [["Dünya", "Earth"], 5.972e24, 6.371e6], gunes: [["Güneş", "Sun"], 1.989e30, 6.957e8], beyaz: [["Beyaz cüce", "White dwarf"], 1.989e30, 7e6], notron: [["Nötron yıldızı", "Neutron star"], 2.785e30, 1.2e4], delik: [["Kara delik", "Black hole"], 1.989e31, 0] }, rs = (S) => 2 * G * CIS[S.v.cis][1] / C / C, R0 = (S) => CIS[S.v.cis][2] || rs(S) * 1.02, rr = (S) => R0(S) * S.v.r, hz = (S, r = rr(S)) => Math.sqrt(1 - rs(S) / r);
+const sure = (S, x) => { x = Math.abs(x); return x < 1e-6 ? S.f(x * 1e9, 1) + " ns" : x < 1e-3 ? S.f(x * 1e6, 1) + " µs" : x < 1 ? S.f(x * 1e3, 1) + " ms" : x < 120 ? S.f(x, 1) + " s" : x < 7200 ? S.f(x / 60, 0) + S.t([" dk", " min"]) : S.f(x / 3600, 1) + S.t([" sa", " h"]); };
+Deney({
+  id: "kutlecekim-zamani",
+  ayar: { cis: { ad: ["Gök cismi", "Object"], d: "notron", sec: Object.fromEntries(Object.entries(CIS).map(([k, q]) => [k, q[0]])) }, r: { ad: ["Alttaki saatin uzaklığı", "Distance of the lower clock"], min: 1, max: 6, adim: 0.01, d: 1.15, bicim: (x) => "× " + D.f(x, 2) + " R" } },
+  hazir: [[["Nötron yıldızı", "Neutron star"], {}], [["Kara deliğin kıyısı", "Edge of a black hole"], { cis: "delik", r: 1.05 }], [["Dünya", "Earth"], { cis: "dunya", r: 1 }]],
+  dugme: [[["Saatleri eşitle", "Sync the clocks"], () => { ts = tu = 0; }], [["Saati indir", "Lower the clock"], (S) => S.ayarla({ r: Math.max(1, S.v.r - 0.4) }, false)]],
+  ipucu: ["Alttaki saati sürükle, akışının değiştiğini gör", "Drag the lower clock and watch its pace change"],
+  olcum: [[["Alttaki saat", "Lower clock runs"], (S) => { const h = hz(S); return h > 0.999 ? S.t(["neredeyse aynı", "almost the same"]) : "%" + S.f(100 * h, 1); }], [["Bir günde geri kalır", "Loses in one day"], (S) => sure(S, 86400 * (1 - hz(S)))], [["Uzakta 1 yıl geçince", "After 1 year far away"], (S) => { const g = 365.25 * hz(S); return g > 365.2 ? S.t(["365,2 gün", "365.2 days"]) : S.f(g, 1) + S.t([" gün", " days"]); }]],
+  bilgi: [["Kütle yalnızca eşyayı değil zamanı da etkiler. Büyük bir kütleye ne kadar yakınsan saatin o kadar yavaş ilerler. Sen bir şey fark etmezsin; fark ancak iki saat yan yana gelince ortaya çıkar.", "Mass affects time as well as things. The closer you are to a large mass, the slower your clock runs. You notice nothing yourself; the gap shows only when two clocks are compared."], ["Dünya'da fark minik ama gerçek: GPS uydularındaki saatler bu yüzden günde 46 mikrosaniye ileri gider, uydunun hızı da 7 mikrosaniye geri alır. Düzeltilmeseydi haritadaki yerin her gün 11 kilometre kayardı.", "On Earth it is tiny but real: clocks on GPS satellites gain 46 microseconds a day because of it, while their speed takes 7 back. Without correction your position on the map would drift by 11 kilometres every day."], ["Kara deliğin sınırında uzaktan bakana göre zaman neredeyse durur. Aşağıdan yukarı çıkan ışık da enerji kaybedip kızarır; bu iki olay aynı şeyin iki yüzüdür. Yıldızın dönmesi hesaba katılmadı.", "At the edge of a black hole, time almost stops as seen from far away. Light climbing up also loses energy and turns redder; the two are sides of the same thing. The spin of the star is ignored."]],
+  bas(S, p) { this.surukle(S, p); }, surukle(S, p) { const m = this.m; if (m) S.ayarla({ r: Math.max(1, Math.min(6, 1 + (p.x - m[0]) / m[1] * 5)) }, false); },
+  ciz(S, c, dt) {
+    const h = hz(S), d = S.durdu ? 0 : dt; tu += d; ts += d * h; const W = S.W, b = S.bol(0.27), H = b.sahne.h, tel = S.tel; S.gok(17); const cy = 44 + (H - 44) * 0.56, R = Math.min(W * 0.15, H * 0.3), ox = R * 0.75, x1 = ox + R * 1.35, L = W * (tel ? 0.42 : 0.46), rc = Math.min(W * 0.085, H * 0.17), X = (r) => x1 + rc + (r - 1) / 5 * L; this.m = [x1 + rc, L]; // bükülmüş kare ağ
+    c.lineWidth = 1; const guc = { dunya: 0.12, gunes: 0.2, beyaz: 0.3, notron: 0.75, delik: 1 }[S.v.cis], bk = (x, y) => { const dx = x - ox, dy = y - cy, r = Math.hypot(dx, dy) + 1, k = guc * R * R * 0.75 / (r + R * 0.35); return [x - dx / r * Math.min(k, r * 0.8), y - dy / r * Math.min(k, r * 0.8)]; }, ad = tel ? 26 : 40; for (let i = -1; i * ad < W + ad; i++) S.yol(Array.from({ length: 41 }, (_, j) => bk(i * ad, H * j / 40)), "rgba(143,208,240,.16)", 1); for (let i = 0; i * ad < H + ad; i++) S.yol(Array.from({ length: 61 }, (_, j) => bk(W * j / 60, i * ad)), "rgba(143,208,240,.16)", 1);
+    const k = S.v.cis; if (k === "dunya") Cizim.drawPlanet(c, ox, cy, R, "earth", { light: [0.7, -0.3, 0.6] }); else if (k === "gunes") Cizim.sun(c, ox, cy, R, "#ffd27a", 0); else if (k === "beyaz") Cizim.sun(c, ox, cy, R * 0.9, "#dfeaff", 0); else if (k === "notron") { for (const s of [-1, 1]) { c.fillStyle = S.gecis(ox, cy, ox, cy + s * R * 2.4, "rgba(170,205,255,.6)", "rgba(170,205,255,0)"); c.beginPath(); c.moveTo(ox, cy); c.lineTo(ox - R * 0.34, cy + s * R * 2.4); c.lineTo(ox + R * 0.34, cy + s * R * 2.4); c.fill(); } Cizim.sun(c, ox, cy, R * 0.8, "#a9c4ff", 0); } else { Cizim.glow(c, ox, cy, R * 2.1, "#ff9a4a", 0.35); for (let i = 0; i < 26; i++) { c.strokeStyle = Cizim.rgba(Cizim.mix([255, 240, 200], [200, 70, 20], i / 26), 0.5 * (1 - i / 30)); c.lineWidth = 2.2; c.beginPath(); c.ellipse(ox, cy, R * (1.02 + i * 0.03), R * (0.3 + i * 0.011), -0.1, 0, 7); c.stroke(); } S.daire(ox, cy, R * 0.86, "#000", "#ffdca0", 2.4); c.strokeStyle = "#ffe6b8"; c.lineWidth = 3; c.beginPath(); c.ellipse(ox, cy + R * 0.04, R * 1.08, R * 0.3, -0.1, 0.15, Math.PI - 0.15); c.stroke(); }
+    const saat = (x, y, r, t, ad, R2) => { Cizim.glow(c, x, y, r * 1.7, R2, 0.22); S.daire(x, y, r, S.gecis(x - r, y - r, x + r, y + r, "#fdfbf4", "#cfc9b8"), "#3a3d43", Math.max(3, r * 0.1)); S.daire(x, y, r * 1.04, null, R2, 2); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, q = i % 3 ? 0.84 : 0.76; S.yol([[x + r * q * Math.sin(a), y - r * q * Math.cos(a)], [x + r * 0.91 * Math.sin(a), y - r * 0.91 * Math.cos(a)]], "#2b2e34", i % 3 ? 1.2 : 2.2); } const el = (a, l, w, k) => S.yol([[x - r * 0.12 * Math.sin(a), y + r * 0.12 * Math.cos(a)], [x + r * l * Math.sin(a), y - r * l * Math.cos(a)]], k, w); el(t * 2 * Math.PI / 96, 0.46, Math.max(2.4, r * 0.09), "#2b2e34"); el(t * 2 * Math.PI / 8, 0.74, Math.max(1.6, r * 0.05), "#c0392b"); S.daire(x, y, r * 0.07, "#2b2e34"); S.yaz(S.t(ad), x, y - r - 15, { hiza: "orta", boy: tel ? 10.5 : 13, kutu: 1, renk: R2 }); S.yaz(S.f(t, 1) + " s", x, y + r + 17, { hiza: "orta", boy: tel ? 12 : 15, kutu: 1, renk: "#f1f0ec" }); }; const xa = X(S.v.r), xu = W - rc - (tel ? 8 : 30); // yukarı çıkan ışık kızarır
+    const p = [], n = 160; for (let i = 0; i <= n; i++) { const x = xa + rc + (xu - rc - xa - rc) * i / n; if (xu - xa < rc * 2.6) break; const u = i / n, f = 1 - (1 - h) * u, y = cy + Math.sin(i / n * (xu - xa) / (tel ? 9 : 12) * (1 - (1 - h) * u / 2) - tu * 7 * h) * 7; p.push([x, y]); } if (p.length) S.yol(p, S.gecis(xa, 0, xu, 0, "#8fb4ff", Cizim.rgba(Cizim.mix([255, 90, 60], [143, 180, 255], h), 1)), 2); saat(xa, cy, rc, ts, ["yakındaki", "near"], "#e9b45a"); saat(xu, cy, rc, tu, ["uzaktaki", "far"], "#9fd0df");
+    const q = [], m = k === "delik" ? 1.001 : 1; for (let r = m; r <= 6; r += 0.02) q.push([r, 100 * Math.sqrt(1 - rs(S) / (R0(S) * r))]); const lo = q[0][1]; if (lo > 99) S.yaz(S.t(["Burada fark göze görünmez ama ölçülür: günde ", "Too small to see here, but measurable: per day "]) + sure(S, 86400 * (1 - h)), W / 2, H - 10, { hiza: "orta", boy: tel ? 10 : 12.5, kutu: 1 }); S.grafik(b.grafik, { x: [1, 6], y: lo > 99 ? [lo - (100 - lo) * 0.1, 100] : [0, 105], yYazi: lo <= 99, ad: S.t(["Zamanın akış hızı (%)", "Pace of time (%)"]), xAd: "R", cizgi: [{ p: q }], nokta: [{ x: S.v.r, y: 100 * h, renk: "#e5675a" }] });
+  },
+  sina(S) { const f = (r) => G * 5.972e24 / r / C / C, a = 2.656e7, kz = (f(6.371e6) - f(a)) * 86400e6, hzz = G * 5.972e24 / a / 2 / C / C * 86400e6; S.ayarla({ cis: "notron", r: 1 }); return [["GPS: kütleçekiminden (µs/gün)", kz, 45.7, 0.01], ["GPS: hızdan (µs/gün)", hzz, 7.2, 0.01], ["net (µs/gün)", kz - hzz, 38.5, 0.01], ["nötron yıldızı yüzeyinde zamanın hızı", hz(S), Math.sqrt(1 - 4135.6 / 12000), 2e-3]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

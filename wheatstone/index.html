@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/wheatstone.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wheatstone Bridge · Enetherion</title>
+<meta name="description" content="Bring the needle to zero and find the unknown resistor. İbreyi sıfıra getir, bilinmeyen direnci bul.">
+<meta property="og:title" content="Wheatstone Bridge · Wheatstone Köprüsü">
+<meta property="og:description" content="Bring the needle to zero and find the unknown resistor.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/wheatstone.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let Rx = 47, ib = 0, hz = 0, ev = 0; const U = 9, Rg = 50, Vb = (S) => { // köprünün iki orta noktası arasındaki akım (düğüm gerilimi yöntemi)
+  const { r1, r2, r3 } = S.v, g = 1 / Rg, a = 1 / r1 + 1 / r3 + g, b = 1 / r2 + 1 / Rx + g, D = a * b - g * g, A = (U / r1 * b + g * U / r2) / D, B = (U / r2 * a + g * U / r1) / D; return { A, B, Ig: (A - B) / Rg }; }, denge = (S) => Math.abs(Vb(S).Ig) < 1.2e-5;
+Deney({
+  id: "wheatstone", h: 1 / 120,
+  ayar: { r3: { ad: ["Ayarlı direnç", "Adjustable resistor"], min: 1, max: 300, adim: 1, d: 120, birim: "Ω" }, r1: { ad: ["Sol üst direnç", "Top left resistor"], min: 10, max: 200, adim: 10, d: 100, birim: "Ω" }, r2: { ad: ["Sağ üst direnç", "Top right resistor"], min: 10, max: 200, adim: 10, d: 100, birim: "Ω" } },
+  hazir: [[["Dengesiz", "Unbalanced"], {}], [["Dengede", "Balanced"], { r3: 47 }]],
+  dugme: [[["Yeni direnç", "New resistor"], (S) => { Rx = 5 + Math.floor(Math.random() * 250); S.ayarla({ r3: 150 }, false); }]],
+  ipucu: ["Ayarlı direnci değiştir, ibreyi ortaya getir", "Change the adjustable resistor until the needle is centred"],
+  olcum: [[["Ortadaki akım", "Current in the middle"], (S) => S.f(Vb(S).Ig * 1000, 2) + " mA"], [["Sol nokta", "Left point"], (S) => S.f(Vb(S).A, 2) + " V"], [["Sağ nokta", "Right point"], (S) => S.f(Vb(S).B, 2) + " V"], [["Gizli direnç", "Hidden resistor"], (S) => (denge(S) ? S.f(S.v.r3 * S.v.r2 / S.v.r1, 1) + " Ω" : S.t(["önce dengele", "balance first"]))]],
+  bilgi: [["Akım iki yoldan iner: sol ve sağ. İki yolun ortasındaki noktalar aynı gerilimdeyse aralarındaki ölçü aletinden akım geçmez. Köprü dengededir.", "Current runs down two paths, left and right. If the middle points of both paths are at the same voltage, no current passes through the meter between them. The bridge is balanced."], ["Denge anında üstteki ile alttaki dirençlerin oranı iki yanda aynıdır. Üç direnci biliyorsan dördüncüyü hesaplarsın. Pilin tam kaç volt olduğu önemli değildir; ölçümün gücü buradadır.", "At balance the ratio of top to bottom resistor is the same on both sides. Know three and you can work out the fourth. The exact battery voltage does not matter, which is what makes the method so precise."], ["Mutfak ve banyo tartıları böyle çalışır: metal çubuk azıcık eğilince üstündeki ince telin direnci değişir, köprünün dengesi bozulur ve bu sapma kilograma çevrilir.", "Kitchen and bathroom scales work this way: a metal bar bends slightly, the resistance of a thin wire on it changes, the bridge tips off balance and that shift is turned into kilograms."]],
+  adim(S, h) { const g = Math.max(-1, Math.min(1, Math.asinh(Vb(S).Ig * 1000 * 3) / 4.2)); hz += ((g - ib) * 260 - hz * 17) * h; ib += hz * h; ev += h; },
+  ciz(S, c) {
+    const W = S.W, H = S.H, tel = S.tel, cx = W / 2, R = Math.min(W * 0.36, (H - 116) / 2), cy = 56 + R + 10, P = { u: [cx, cy - R], a: [cx - R, cy], b: [cx + R, cy], d: [cx, cy + R] }, v = Vb(S), ak = [(U - v.A) / S.v.r1, (U - v.B) / S.v.r2, v.A / S.v.r3, v.B / Rx], tl = (p, q, I) => { S.yol([p, q], "#8a5a2e", 5); S.yol([p, q], "rgba(255,220,170,.3)", 1); const L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.floor(L / 20), f = ((ev * I * 420) % 20 + 20) % 20; for (let i = 0; i < n; i++) { const u = (i * 20 + f) / L; S.daire(p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, 2.5, "#ffe2a4"); } };
+    // pil çevrimi
+    const bx = Math.min(W - 16, cx + R + (tel ? 24 : 90)); S.yol([P.u, [bx, P.u[1]], [bx, P.d[1]], P.d], "#8a5a2e", 4); S.kutu(bx - 12, cy - 26, 24, 52, 4, S.gecis(bx - 12, 0, bx + 12, 0, "#1c1f23", "#c9924a", "#1c1f23")); S.kutu(bx - 5, cy - 31, 10, 6, 2, "#d6dae0"); if (!tel) S.yaz("9 V", bx + 20, cy, { boy: 12 });
+    tl(P.u, P.a, ak[0]); tl(P.u, P.b, ak[1]); tl(P.a, P.d, ak[2]); tl(P.b, P.d, ak[3]); tl(P.a, P.b, v.Ig);
+    const dir = (p, q, ad, tip, s) => { const x = (p[0] + q[0]) / 2, y = (p[1] + q[1]) / 2, a = Math.atan2(q[1] - p[1], q[0] - p[0]), w = tel ? 46 : 66, h = tel ? 15 : 20; c.save(); c.translate(x, y); c.rotate(a); if (tip === "x") { S.kutu(-w / 2 - 4, -h / 2 - 5, w + 8, h + 10, 4, S.gecis(0, -h, 0, h, "#4b5059", "#1d2024"), "#e9b45a", 1.5); } else S.kutu(-w / 2, -h / 2, w, h, h / 2.4, S.gecis(0, -h / 2, 0, h / 2, "#f0dcb4", "#c9a873", "#94734a")); if (tip === "x") S.yaz("?", 0, 0, { hiza: "orta", boy: 16, renk: "#e9b45a", kal: 700, serbest: 1 }); else [0.2, 0.36, 0.52, 0.8].forEach((u, i) => { c.fillStyle = ["#7a3b1d", "#222", "#8a1f1f", "#d6a63c"][i]; c.fillRect(-w / 2 + w * u, -h / 2, w * 0.07, h); }); c.restore(); if (tip === "a") S.ok(x - 20, y + 22, x + 20, y - 24, { renk: "#9fd0df", kal: 2.4 }); S.yaz(ad, x + s * (tel ? 32 : 52), y + (y < cy ? -14 : 16), { hiza: s < 0 ? "sag" : "", boy: tel ? 11 : 13, renk: "#f1f0ec", kutu: 2 }); }; dir(P.u, P.a, S.v.r1 + " Ω", "", -1); dir(P.u, P.b, S.v.r2 + " Ω", "", 1); dir(P.a, P.d, S.v.r3 + " Ω", "a", -1); dir(P.b, P.d, denge(S) ? S.f(S.v.r3 * S.v.r2 / S.v.r1, 0) + " Ω" : "? Ω", "x", 1);
+    for (const k in P) S.daire(...P[k], 4.5, "#e9b45a");
+    // galvanometre
+    const r = Math.min(R * 0.42, 74), dn = denge(S); S.daire(cx, cy, r, S.gecis(0, cy - r, 0, cy + r, "#f7f5ee", "#d2cebf"), dn ? "#6fbf8f" : "#4b5059", 4); c.save(); c.translate(cx, cy + r * 0.42); for (let i = -5; i <= 5; i++) { const a = -Math.PI / 2 + i * 0.17; c.strokeStyle = i ? "#444" : "#2f9a62"; c.lineWidth = i ? 1.2 : 3; c.beginPath(); c.moveTo(Math.cos(a) * r * 0.95, Math.sin(a) * r * 0.95); c.lineTo(Math.cos(a) * r * 1.12, Math.sin(a) * r * 1.12); c.stroke(); } const a = -Math.PI / 2 + ib * 0.9; c.strokeStyle = "#c8321f"; c.lineWidth = 2.2; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * r * 1.06, Math.sin(a) * r * 1.06); c.stroke(); S.daire(0, 0, 4, "#222"); c.restore(); S.yaz(dn ? S.t(["dengede", "balanced"]) : ib > 0 ? S.t(["direnci azalt", "lower it"]) : S.t(["direnci artır", "raise it"]), cx, cy + r + 17, { hiza: "orta", boy: tel ? 11 : 12.5, renk: dn ? "#6fbf8f" : "#a9acb2", kutu: 2 });
+  },
+  sina(S) { Rx = 47; S.ayarla({ r1: 100, r2: 100, r3: 47 }); const o = [["dengede ortadaki akım (A)", Vb(S).Ig, 0, 1e-15]]; S.ayarla({ r1: 200, r2: 50, r3: 188 }); o.push(["200:50 oranıyla da denge", Vb(S).Ig, 0, 1e-15]); S.ayarla({ r1: 100, r2: 100, r3: 150 }); const v = Vb(S); o.push(["sol düğümde akım dengesi", (U - v.A) / 100 - v.A / 150 - v.Ig, 0, 1e-12], ["sağ düğümde akım dengesi", (U - v.B) / 100 + v.Ig - v.B / 47, 0, 1e-12]); return o; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/kuyruklu-yildiz.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comet · Enetherion</title>
+<meta name="description" content="Why does the tail always point away from the Sun? Follow one round. Kuyruk neden hep Güneş'ten uzağa bakar? Yörüngede izle.">
+<meta property="og:title" content="Comet · Kuyruklu Yıldız">
+<meta property="og:description" content="Why does the tail always point away from the Sun? Follow one round.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/kuyruklu-yildiz.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/dunya.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let M = -0.0047 * 1.5, toz = [], ev = 0; const A0 = 17.834, ur = (S) => Math.hypot(...yer(1 - S.v.q / A0, M)) * A0; const E_ = (m, e) => { m = Math.atan2(Math.sin(m), Math.cos(m)); let x = Math.abs(m) < 0.4 ? Math.cbrt(6 * m) * 0.9 : m + e * Math.sin(m); for (let i = 0; i < 40; i++) { const d = (x - e * Math.sin(x) - m) / (1 - e * Math.cos(x)); x -= Math.max(-0.6, Math.min(0.6, d)); } return x; }, yer = (e, m) => { const x = E_(m, e); return [Math.cos(x) - e, Math.sqrt(1 - e * e) * Math.sin(x)]; }, KY = { halley: [["Halley", "Halley"], 17.834, 0.96714], encke: [["Encke", "Encke"], 2.215, 0.8483], hb: [["Hale-Bopp", "Hale–Bopp"], 177, 0.99498] };
+Deney({
+  id: "kuyruklu-yildiz",
+  ayar: { q: { ad: ["Güneş'e en yakın geçişi", "Closest approach to the Sun"], min: 0.15, max: 1.5, adim: 0.01, d: 0.59, birim: "AB" }, buz: { ad: ["Buz ve toz miktarı", "Amount of ice and dust"], min: 0.2, max: 2, adim: 0.1, d: 1, birim: "×" }, hiz: { ad: ["Hız", "Speed"], min: 0.2, max: 3, adim: 0.1, d: 1, birim: "×" } },
+  hazir: [[["Halley gibi", "Like Halley"], {}], [["Güneş'e çok yakın", "Close to the Sun"], { q: 0.2, buz: 1.6 }], [["Uzak geçiş", "Distant pass"], { q: 1.4 }]],
+  dugme: [[["En yakın an", "Closest point"], () => { M = -0.12 / A0 ** 1.5; }], [["Baştan", "Start over"], () => { M = -1.5 / A0 ** 1.5; }]].slice(0, 1),
+  ipucu: ["Güneş'ten uzaklaşırken bile kuyruk önde gider", "Even when it flies away from the Sun the tail goes first"],
+  olcum: [[["Güneş'e uzaklığı", "Distance to the Sun"], (S) => S.f(ur(S), 2) + S.t([" AB", " AU"])], [["Hızı", "Speed"], (S) => S.f(42.122 * Math.sqrt(1 / ur(S) - 1 / 2 / A0), 1) + " km/s"], [["Halley'nin yılı", "Halley's year"], () => D.f(KY.halley[1] ** 1.5, 0) + D.t([" yıl", " years"])]],
+  bilgi: [["Kuyruklu yıldız bir yıldız değil, birkaç kilometrelik kirli bir kartopudur. Güneş'e yaklaşınca buzu doğrudan gaza dönüşür ve tozu da birlikte savurur.", "A comet is not a star but a dirty snowball a few kilometres across. Near the Sun its ice turns straight into gas and carries dust away with it."], ["İki kuyruğu vardır. Mavi olan iyonlaşmış gazdır ve Güneş rüzgârıyla dümdüz geriye itilir. Sarımsı olan tozdur; ışığın hafif itmesiyle yavaşça uzaklaşır ve yörünge boyunca kıvrılır.", "It has two tails. The blue one is ionised gas, blown straight back by the solar wind. The yellowish one is dust; pushed gently by sunlight, it drifts away and curves along the orbit."], ["Kuyruk hareketin tersine değil, hep Güneş'in tersine bakar. Halley kuyruklu yıldızı her 76 yılda bir gelir, bir sonraki görünüşü 2061'dir. Ağustos'taki Perse göktaşları da Swift-Tuttle kuyruklu yıldızının bıraktığı tozdur.", "The tail points away from the Sun, not away from the motion. Halley's comet returns about every 76 years, next in 2061. The Perseid meteors in August are dust left by comet Swift–Tuttle."]],
+  kur() { toz = []; M = -1.5 / A0 ** 1.5; for (let i = 0; i < 150; i++) this.adim_(this.S0 || { v: { q: 0.59, buz: 1, hiz: 1 } }, 1 / 30); }, degisti() { toz = []; },
+  adim_(S, h) { const e = 1 - S.v.q / A0, n = 1 / A0 ** 1.5; M += h * S.v.hiz * 0.34 * n; if (M > 1.7 * n) { M = -1.7 * n; toz = []; } const [x, y] = yer(e, M).map((v) => v * A0), [x2, y2] = yer(e, M + 1e-4 * n).map((v) => v * A0), r = Math.hypot(x, y), g = Math.min(1.6, 0.9 / r ** 1.7) * S.v.buz, vx = (x2 - x) / 1e-4, vy = (y2 - y) / 1e-4; let k = g * 16 * S.v.hiz; for (; k > 0; k--) if (Math.random() < k) { const b = 0.25 + Math.random() * 0.95; toz.push({ x, y, vx: vx + (Math.random() - 0.5) * 0.1, vy: vy + (Math.random() - 0.5) * 0.1, b, t: 0, g }); } const dt = h * S.v.hiz * 0.34; for (const p of toz) { const r = Math.hypot(p.x, p.y), a = -(1 - p.b) / r ** 3; p.vx += a * p.x * dt; p.vy += a * p.y * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.t += dt; } toz = toz.filter((p) => p.t < 1.05); if (toz.length > 2600) toz.splice(0, toz.length - 2600); },
+  ciz(S, c, dt) {
+    this.S0 = S; if (!S.durdu) { ev += dt; this.adim_(S, Math.min(0.05, dt)); } const W = S.W, H = S.H, tel = S.tel; S.gok(71, true); const e = 1 - S.v.q / A0, k = Math.min(W / 5.2, (H - 40) / 4.3), ox = W * 0.62, oy = 36 + (H - 36) / 2, X = (x) => ox + x * k, Y = (y) => oy - y * k, n = 1 / A0 ** 1.5, o = []; for (let i = -100; i <= 100; i++) { const u = (i / 100) ** 3 * 2.4 * n + i / 100 * 0.1 * n, [x, y] = yer(e, u); o.push([X(x * A0), Y(y * A0)]); } S.yol(o, "rgba(255,255,255,.22)", 1.2, { kesik: [5, 6] }); S.daire(X(0), Y(0), k, null, "rgba(111,180,214,.3)", 1); const ea = ev * 0.25 + 2; Cizim.drawPlanet(c, X(Math.cos(ea)), Y(Math.sin(ea)), tel ? 4 : 6.5, "earth", { dir: Math.atan2(Math.sin(ea), -Math.cos(ea)) }); const [x, y] = yer(e, M).map((v) => v * A0), r = Math.hypot(x, y), g = Math.min(1.6, 0.9 / r ** 1.7) * S.v.buz, ux = x / r, uy = y / r; c.save(); c.globalCompositeOperation = "lighter"; for (const p of toz) { const u = p.t / 1.05; c.fillStyle = `rgba(255,222,160,${0.34 * (1 - u)})`; const s = (tel ? 1.6 : 2.4) + u * (tel ? 3 : 6); c.fillRect(X(p.x) - s / 2, Y(p.y) - s / 2, s, s); } // iyon kuyruğu
+    const L = Math.min(2.4, 0.5 + 1.1 * g) * (g > 0.05 ? 1 : g * 20), px = X(x), py = Y(y), dx = ux, dy = -uy; for (let j = -4; j <= 4; j++) { const a = Math.atan2(dy, dx) + j * 0.016 + 0.01 * Math.sin(ev * 2 + j * 2), l = L * k * (1 - Math.abs(j) * 0.09), q = []; for (let i = 0; i <= 24; i++) { const s = i / 24 * l, z = Math.sin(i * 0.55 - ev * 7 + j) * i * 0.09; q.push([px + Math.cos(a) * s - Math.sin(a) * z, py + Math.sin(a) * s + Math.cos(a) * z]); } S.yol(q, S.gecis(px, py, px + Math.cos(a) * l, py + Math.sin(a) * l, `rgba(120,175,255,${Math.min(0.5, 0.16 + 0.3 * g)})`, "rgba(90,130,255,0)"), 3); } c.restore(); Cizim.glow(c, px, py, (tel ? 13 : 22) * (0.6 + Math.min(1.2, g)), "#cfeee0", Math.min(0.95, 0.25 + 0.6 * g)); S.daire(px, py, tel ? 2.4 : 3.6, "#fff"); Cizim.sun(c, X(0), Y(0), tel ? 9 : 15, "#ffd27a", 0); const [x2, y2] = yer(e, M + 1e-3 * n).map((v) => v * A0), h = Math.hypot(x2 - x, y2 - y); S.ok(px, py, px + (x2 - x) / h * (tel ? 26 : 46), py - (y2 - y) / h * (tel ? 26 : 46), { renk: "#6fbf8f", kal: 2.2 }); if (g > 0.35) { S.yaz(S.t(["gaz kuyruğu", "gas tail"]), px + dx * L * k * 0.62 - dy * 18, py + dy * L * k * 0.62 + dx * 18, { hiza: "orta", boy: 11.5, renk: "#9fc4ff" }); } S.yaz(S.t(["Dünya'nın yörüngesi", "Earth's orbit"]), X(0), Y(-1) + 13, { hiza: "orta", boy: 10.5, renk: "#6fb4d6" });
+  },
+  sina(S) { S.ayarla({ q: 0.586 }); const e = 1 - 0.586 / A0, k = KY.halley, q = k[1] * (1 - k[2]); let m = 0; for (let i = 0; i < 200; i++) { const M0 = i / 200 * 3.1, x = E_(M0, e); m = Math.max(m, Math.abs(x - e * Math.sin(x) - M0)); } return [["Halley'nin yılı (yıl)", k[1] ** 1.5, 75.3, 2e-3], ["en yakındaki hızı (km/s)", 42.122 * Math.sqrt(1 / q - 1 / 2 / k[1]), 54.5, 3e-3], ["Kepler denklemi çözümü", m, 0, 1e-9]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

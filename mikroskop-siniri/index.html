@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/mikroskop-siniri.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Limit of a Microscope · Enetherion</title>
+<meta name="description" content="Bring two dots together: when does light see them as one? İki noktayı yaklaştır: ışık onları ne zaman tek görür?">
+<meta property="og:title" content="The Limit of a Microscope · Mikroskobun Sınırı">
+<meta property="og:description" content="Bring two dots together: when does light see them as one?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/mikroskop-siniri.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let gk = "", goz = null; const J1 = (x) => { let s = 0, n = 60; for (let i = 0; i < n; i++) { const t = Math.PI * (i + 0.5) / n; s += Math.cos(t - x * Math.sin(t)); } return s / n; }, TB = Array.from({ length: 1601 }, (_, i) => { const x = i * 0.025; return x < 1e-6 ? 1 : (2 * J1(x) / x) ** 2; }), airy = (x) => { const q = Math.abs(x) / 0.025, i = Math.floor(q); return i >= 1599 ? 0 : TB[i] + (TB[i + 1] - TB[i]) * (q - i); }, sinir = (S) => 0.61 * lam(S) / S.v.na, lam = (S) => (S.v.tur === "elektron" ? 0.004 * 0 + 0.0025 * 250 : S.v.l);
+const renk = (l) => (l < 380 ? [170, 120, 255] : l < 440 ? [120, 90, 255] : l < 490 ? [70, 150, 255] : l < 510 ? [60, 225, 200] : l < 580 ? [110, 235, 90] : l < 600 ? [250, 205, 70] : [255, 95, 70]); const CIS = [[10000, ["insan hücresi", "human cell"]], [2000, ["bakteri", "bacterium"]], [100, ["virüs", "virus"]], [2, ["DNA'nın kalınlığı", "DNA width"]]];
+const pr = (S, x) => { const k = 2 * Math.PI * S.v.na / lam(S), d = S.v.d / 2; return airy(k * (x - d)) + airy(k * (x + d)); }, cuk = (S) => { const o = pr(S, 0), t = Math.max(pr(S, S.v.d / 2), o); return 1 - o / t; };
+Deney({
+  id: "mikroskop-siniri",
+  ayar: { d: { ad: ["İki nokta arası", "Gap between dots"], min: 50, max: 1500, adim: 5, d: 320, birim: "nm" }, l: { ad: ["Işığın dalga boyu", "Wavelength"], min: 250, max: 700, adim: 5, d: 550, birim: "nm" }, na: { ad: ["Merceğin açıklığı", "Numerical aperture"], min: 0.1, max: 1.45, adim: 0.05, d: 0.95 } },
+  hazir: [[["Zar zor ayrı", "Just apart"], {}], [["Tek nokta sanılır", "Looks like one"], { d: 200 }], [["Yağlı mercek", "Oil lens"], { d: 200, na: 1.45, l: 400 }], [["Okul mikroskobu", "School microscope"], { d: 1200, na: 0.25 }]],
+  dugme: [[["Mora çevir", "Use violet light"], (S) => S.ayarla({ l: 400 }, false)], [["Yağ damlat", "Add oil"], (S) => S.ayarla({ na: 1.4 }, false)]],
+  ipucu: ["Noktaları yaklaştır, sonra ışığın rengini değiştir", "Bring the dots together, then change the colour of the light"],
+  olcum: [[["En küçük ayrıntı", "Smallest detail"], (S) => S.f(sinir(S), 0) + " nm"], [["Arada görünen çukur", "Dip between them"], (S) => "%" + S.f(100 * cuk(S), 0)], [["Sonuç", "Result"], (S) => S.t(cuk(S) > 0.2 ? ["iki nokta", "two dots"] : cuk(S) > 0.02 ? ["belli belirsiz", "barely two"] : ["tek nokta", "one dot"])]],
+  bilgi: [["Kusursuz bir mercek bile bir noktayı nokta olarak göstermez. Işık dalga olduğu için küçük bir leke ve çevresinde soluk halkalar oluşur.", "Even a perfect lens does not show a point as a point. Because light is a wave you get a small blob with faint rings around it."], ["İki leke üst üste binerse iki cismi ayıramazsın. Sınır yaklaşık olarak ışığın dalga boyunun yarısıdır. Ernst Abbe bunu 1873'te gösterdi; daha çok büyütmek işe yaramaz.", "When two blobs overlap you cannot tell the objects apart. The limit is roughly half the wavelength of light. Ernst Abbe showed this in 1873; more magnification does not help."], ["Mor ışık ve merceğe damlatılan yağ sınırı biraz iter. Virüsleri görmek içinse dalga boyu çok daha kısa olan elektronlar kullanılır. Molekülleri tek tek yakıp söndürerek bu sınırı aşan yöntem 2014 Nobel Kimya Ödülü'nü aldı.", "Violet light and a drop of oil on the lens push the limit a little. To see viruses we use electrons, whose wavelength is far shorter. A method that beats the limit by switching single molecules on and off won the 2014 Nobel Prize in Chemistry."]],
+  ciz(S, c) {
+    const W = S.W, b = S.bol(0.34), h = b.sahne.h, tel = S.tel, r = Math.min(W * 0.44, (h - 56) / 2), cx = tel ? W / 2 : W * 0.34, cy = 50 + (h - 50) / 2, AL = 2400, n = 220, C = renk(S.v.l), kk = [S.v.d, S.v.l, S.v.na].join(); if (gk !== kk) { gk = kk; goz = document.createElement("canvas"); goz.width = goz.height = n; const g = goz.getContext("2d"), I = g.createImageData(n, n), k = 2 * Math.PI * S.v.na / lam(S); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = (i / (n - 1) - 0.5) * AL, y = (j / (n - 1) - 0.5) * AL, v = Math.min(1, (airy(k * Math.hypot(x - S.v.d / 2, y)) + airy(k * Math.hypot(x + S.v.d / 2, y))) / 1.05) ** 0.75, q = (j * n + i) * 4, w = Math.max(0, v - 0.75) * 2.4; for (let a = 0; a < 3; a++) I.data[q + a] = 5 + C[a] * v + (255 - C[a]) * w; I.data[q + 3] = 255; } g.putImageData(I, 0, 0); }
+    c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(goz, cx - r, cy - r, 2 * r, 2 * r); c.restore(); S.daire(cx, cy, r + 6, null, "#1b1d21", 12); S.daire(cx, cy, r, null, "rgba(233,180,90,.5)", 1.3); const o = 500 / AL * 2 * r; S.kutu(cx - o / 2, cy + r * 0.72, o, 3, 1, "#fff"); S.yaz("500 nm", cx, cy + r * 0.72 + 14, { hiza: "orta", boy: 11, renk: "#fff" });
+    for (const s of [-1, 1]) { const x = cx + s * S.v.d / 2 / AL * 2 * r; S.yol([[x, cy - r * 0.62], [x, cy - r * 0.5]], "rgba(255,255,255,.7)", 1.5); } S.yaz(S.t(["gerçek yerleri", "true positions"]), cx, cy - r * 0.72, { hiza: "orta", boy: 11, renk: "#d6d8dc" });
+    if (!tel) { const x = W * 0.68, w = W * 0.27; S.yaz(S.t(["Bu mercekle görünür mü?", "Can this lens show it?"]), x, cy - r * 0.72, { boy: 13, renk: "#f1f0ec", font: "Inter, system-ui, sans-serif", kal: 600 }); CIS.forEach(([b2, ad], i) => { const y = cy - r * 0.4 + i * r * 0.4, L = Math.max(3, (Math.log10(b2) / 4) * w), ok = b2 > sinir(S); S.kutu(x, y + 10, w, 6, 3, "rgba(255,255,255,.07)"); S.kutu(x, y + 10, L, 6, 3, ok ? "#6fbf8f" : "#e5675a"); S.yaz(S.t(ad), x, y, { boy: 12, font: "Inter, system-ui, sans-serif" }); S.yaz(b2 >= 1000 ? S.f(b2 / 1000, 0) + " µm" : b2 + " nm", x + w, y, { hiza: "sag", boy: 11.5, renk: ok ? "#6fbf8f" : "#e5675a" }); }); const sx = x + Math.log10(sinir(S)) / 4 * w; S.yol([[sx, cy - r * 0.44], [sx, cy + r * 0.86]], "rgba(233,180,90,.7)", 1.4, { kesik: [4, 4] }); }
+    const p = [], a = [], e = [], k = 2 * Math.PI * S.v.na / lam(S); for (let x = -1200; x <= 1200; x += 8) { p.push([x, pr(S, x)]); a.push([x, airy(k * (x - S.v.d / 2))]); e.push([x, airy(k * (x + S.v.d / 2))]); } const r2 = Cizim.rgba(C, 1); S.grafik(b.grafik, { x: [-1200, 1200], y: [0, 2.1], yYazi: false, ad: S.t(["Parlaklık", "Brightness"]), xAd: "nm", cizgi: [{ p: a, renk: "rgba(255,255,255,.3)", kal: 1.2 }, { p: e, renk: "rgba(255,255,255,.3)", kal: 1.2 }, { p, renk: r2 }] });
+  },
+  sina(S) { S.ayarla({ l: 550, na: 0.95 }); let x = 0, m = 1; for (let q = 3; q < 4.5; q += 1e-3) { const v = airy(q); if (v < m) { m = v; x = q; } } S.v.d = sinir(S); return [["ilk karanlık halka (1,22π)", x, 3.8317, 5e-3], ["sınırdaki çukur (Rayleigh: %26,5)", cuk(S), 0.265, 0.02], ["sınır (nm)", sinir(S), 353.16, 1e-3]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>

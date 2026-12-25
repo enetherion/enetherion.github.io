@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Bu sayfa deneyler/alev-testi.js dosyasından üretildi (araclar/deney-uret.mjs); elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flame Test · Enetherion</title>
+<meta name="description" content="Where do fireworks get their colours? Hold a salt in the flame. Havai fişeklerin rengi nereden geliyor? Tuzu aleve tut.">
+<meta property="og:title" content="Flame Test · Alev Testi">
+<meta property="og:description" content="Where do fireworks get their colours? Hold a salt in the flame.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/alev-testi.webp">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/deney.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+</head>
+<body>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/cizim.js"></script>
+<script src="/sosyal/deney.js"></script>
+<script>
+let A, ev = 0; const EL = { li: [["Lityum", "Lithium"], [235, 40, 70], [[670.8, 1], [610.4, 0.35]]], na: [["Sodyum", "Sodium"], [255, 190, 40], [[589.0, 1], [589.6, 0.8]]], k: [["Potasyum", "Potassium"], [190, 130, 235], [[766.5, 0.8], [769.9, 0.7], [404.4, 0.55]]], ca: [["Kalsiyum", "Calcium"], [255, 110, 40], [[622, 0.8], [554, 0.45], [422.7, 0.4]]], sr: [["Stronsiyum", "Strontium"], [255, 40, 40], [[460.7, 0.5], [606, 0.7], [636, 0.9], [662, 0.8]]], ba: [["Baryum", "Barium"], [150, 230, 90], [[553.5, 0.8], [513, 0.7], [524, 0.8], [487, 0.35]]], cu: [["Bakır", "Copper"], [40, 220, 150], [[510.5, 0.8], [521.8, 0.9], [537, 0.6], [435, 0.35], [450, 0.35]]] };
+const rk = (l) => { let r = 0, g = 0, b = 0; if (l < 440) { r = (440 - l) / 60 * 0.45; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; } else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else r = 1; const f = l > 700 ? 0.45 + 0.55 * (780 - l) / 80 : 1; return [r, g, b].map((v) => 255 * f * v ** 0.8); };
+Deney({
+  id: "alev-testi", h: 1 / 60,
+  ayar: { el: { ad: ["Tuzdaki element", "Element in the salt"], d: "cu", sec: Object.fromEntries(Object.entries(EL).map(([k, q]) => [k, q[0]])) }, tel_: { ad: ["Teli aleve tut", "Hold the wire in the flame"], d: true } },
+  hazir: [[["Bakır", "Copper"], {}], [["Sodyum", "Sodium"], { el: "na" }], [["Stronsiyum", "Strontium"], { el: "sr" }], [["Potasyum", "Potassium"], { el: "k" }]],
+  dugme: [[["Sıradaki element", "Next element"], (S) => { const k = Object.keys(EL); S.ayarla({ el: k[(k.indexOf(S.v.el) + 1) % k.length], tel_: true }, false); }], [["Teli çek / tut", "Wire out / in"], (S) => S.ayarla({ tel_: !S.v.tel_ }, false)]],
+  ipucu: ["Elementi değiştir, alevin rengini ve çizgileri karşılaştır", "Change the element and compare the flame and its lines"],
+  olcum: [[["En parlak çizgi", "Brightest line"], (S) => S.f(EL[S.v.el][2].slice().sort((a, b) => b[1] - a[1])[0][0], 0) + " nm"], [["Bir fotonun enerjisi", "Energy of one photon"], (S) => S.f(1239.842 / EL[S.v.el][2].slice().sort((a, b) => b[1] - a[1])[0][0], 2) + " eV"], [["Nerede kullanılır?", "Where it is used"], (S) => S.t({ li: ["kırmızı işaret fişeği", "red flares"], na: ["sarı sokak lambası", "yellow street lamps"], k: ["mor havai fişek", "purple fireworks"], ca: ["turuncu havai fişek", "orange fireworks"], sr: ["kırmızı havai fişek", "red fireworks"], ba: ["yeşil havai fişek", "green fireworks"], cu: ["mavi-yeşil havai fişek", "blue-green fireworks"] }[S.v.el])]],
+  bilgi: [["Alevin ısısı atomun elektronlarını yukarı basamaklara fırlatır. Elektron geri düşerken aradaki enerjiyi ışık olarak verir.", "The heat of the flame throws an atom's electrons to higher steps. As they fall back they give off the difference as light."], ["Basamaklar her elementte farklıdır, bu yüzden rengi de farklıdır: bakır yeşil, sodyum sarı, stronsiyum kırmızı. Havai fişeklerin renkleri tam olarak bu tuzlardan gelir.", "The steps differ in every element, and so does the colour: copper green, sodium yellow, strontium red. Fireworks get their colours from exactly these salts."], ["Robert Bunsen ve Gustav Kirchhoff bu çizgilere bakarak 1860'ta yeni bir element, sezyumu buldu. Aynı yöntem yıldızların neden yapıldığını da söyler. Kalsiyum, stronsiyum, baryum ve bakırda renk çizgiden çok bant hâlindedir, burada sadeleştirildi.", "Looking at such lines, Robert Bunsen and Gustav Kirchhoff discovered a new element, caesium, in 1860. The same method tells us what stars are made of. For calcium, strontium, barium and copper the light comes mostly in bands, simplified here to lines."]],
+  kur() { A = []; this.b = 1; for (let i = 0; i < 90; i++) this.adim({ v: { tel_: true } }, 1 / 60); },
+  adim(S, h) { ev += h; for (let i = 0; i < 5; i++) A.push({ x: (Math.random() - 0.5) * 0.3, y: 0, t: 0, o: 0.55 + Math.random() * 0.5, f: Math.random() * 6.28 }); for (const p of A) { p.t += h; p.y += h * (1.15 + 0.7 * p.t); p.x *= 1 - h * 1.7; p.x += Math.sin(p.f + ev * 7 + p.y * 5) * h * 0.09 * p.y; } A = A.filter((p) => p.t < p.o * 0.85); this.b += ((S.v.tel_ ? 1 : 0) - this.b) * Math.min(1, h * 5); },
+  ciz(S, c) {
+    const W = S.W, b = S.bol(0.3), H = b.sahne.h, tel = S.tel, q = EL[S.v.el], k = Math.min((H - 60) * 0.5, W * 0.4), cx = W * 0.46, yb = H * 0.86, g = this.b; c.fillStyle = "#08090c"; c.fillRect(0, 0, W, H); const hexq = "#" + q[1].map((v) => v.toString(16).padStart(2, "0")).join(""); Cizim.glow(c, cx, yb - k * 0.75, k * 2, g > 0.5 ? hexq : "#3a6fd0", 0.16 + 0.22 * g); S.zemin(H * 0.955, 0, W, { r1: "#3a3d44", r2: "#15161a", h: H * 0.05 }); // bek
+    S.kutu(cx - k * 0.3, H * 0.955 - k * 0.07, k * 0.6, k * 0.07, 4, "#565b64"); S.kutu(cx - k * 0.085, yb, k * 0.17, H * 0.955 - yb - k * 0.05, 2, S.gecis(cx - k * 0.085, 0, cx + k * 0.085, 0, "#5d636d", "#c9ced4", "#4b5059")); S.kutu(cx - k * 0.105, yb - 5, k * 0.21, 8, 2, "#8d949e"); c.save(); c.globalCompositeOperation = "lighter"; for (const p of A) { const u = p.t / (p.o * 0.85), x = cx + p.x * k * 0.55, y = yb - p.y * k * 1.05, r = k * (0.105 - 0.075 * u), ust = Math.max(0, Math.min(1, (p.y - 0.42) / 0.22)) * g, C = Cizim.mix([46, 96, 235], q[1], ust), G = c.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, Cizim.rgba(C, 0.26 * (1 - u))); G.addColorStop(1, Cizim.rgba(C, 0)); c.fillStyle = G; c.fillRect(x - r, y - r, 2 * r, 2 * r); } const G = c.createLinearGradient(0, yb, 0, yb - k * 0.42); G.addColorStop(0, "rgba(120,190,255,.75)"); G.addColorStop(1, "rgba(120,190,255,0)"); c.fillStyle = G; c.beginPath(); c.moveTo(cx - k * 0.075, yb - 4); c.quadraticCurveTo(cx - k * 0.05, yb - k * 0.3, cx, yb - k * 0.45); c.quadraticCurveTo(cx + k * 0.05, yb - k * 0.3, cx + k * 0.075, yb - 4); c.fill(); c.restore();
+    const tx = cx + (1 - g) * k * 0.9, ty = yb - k * 0.5; S.yol([[tx, ty], [tx + k * 0.75, ty - k * 0.1]], "#aeb4bd", 2.2); S.kutu(tx + k * 0.74, ty - k * 0.1 - 7, k * 0.42, 14, 5, "#6b4c30"); S.daire(tx, ty, k * 0.032, null, "#e8c99a", 2.4); if (g > 0.6) Cizim.glow(c, tx, ty, k * 0.14, "#fff2d0", 0.9 * g); else S.daire(tx, ty, k * 0.025, "#fff"); S.yaz(S.t(q[0]), tel ? 14 : 30, 62, { boy: tel ? 18 : 28, kal: 600, renk: hexq, font: "'Source Serif 4', Georgia, serif" });
+    const gr = b.grafik, X = (l) => gr.x + gr.w * (l - 390) / 395, gy = gr.y + 16, gh = gr.h - 26; S.kutu(gr.x, gy, gr.w, gh, 3, "#030304", "rgba(255,255,255,.15)", 1); S.yaz(S.t(["ışığın çizgileri", "lines in its light"]), gr.x, gr.y, { boy: 11.5 }); for (const l of [400, 450, 500, 550, 600, 650, 700, 750]) S.yaz(String(l), X(l), gy + gh + 12, { hiza: "orta", boy: tel ? 9.5 : 11 }); for (const [l, s] of q[2]) { const C = rk(l), x = X(l), a = s * g; c.fillStyle = S.gecis(x - 9, 0, x + 9, 0, Cizim.rgba(C, 0), Cizim.rgba(C, 0.5 * a), Cizim.rgba(C, 0)); c.fillRect(x - 9, gy, 18, gh); c.fillStyle = Cizim.rgba(Cizim.mix(C, [255, 255, 255], 0.25), a); c.fillRect(x - 1.4, gy, 2.8, gh); }
+  },
+  sina() { const h = 6.62607015e-34 * 299792458 / 1.602176634e-19 * 1e9; return [["sodyum fotonunun enerjisi (eV)", h / 589.3, 2.104, 1e-3], ["lityum çizgisi (1,848 eV'luk basamak) (nm)", h / 1.8478, EL.li[2][0][0], 1e-3], ["potasyum (1,617 eV) (nm)", h / 1.6171, EL.k[2][0][0], 1e-3]]; },
+});
+</script>
+<script src="/sosyal/paylas.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+<script src="/sosyal/tema.js"></script>
+</body>
+</html>
