@@ -30,7 +30,7 @@ alter table public.videos add constraint videos_ayrinti_check check (
   visibility in ('public','followers','private')
   and category in ('fizik','uzay','kimya','biyoloji','matematik','teknoloji','dunya','saglik','tarih','deney','egitim','gunluk','eglence','muzik','oyun','diger')
   and level in ('herkes','orta','ileri') and lang in ('tr','en','de','es','fr','ar','ru','yok','diger')
-  and license in ('standart','ccby') and (sim is null or sim ~ '^[a-z-]{2,20}$')
+  and license in ('standart','ccby','kamu') and (sim is null or sim ~ '^[a-z-]{2,20}$')
   and public.video_tags_ok(tags) and public.video_sources_ok(sources));
 create index if not exists videos_kat on public.videos (category, created_at desc);
 create index if not exists videos_tags on public.videos using gin (tags);

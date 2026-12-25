@@ -90,7 +90,7 @@ function extras(b: Record<string, unknown>) {
     visibility: pick1(b.visibility, "public followers private", "public"), comments_on: b.comments_on !== false,
     category: pick1(b.category, "fizik uzay kimya biyoloji matematik teknoloji dunya saglik tarih deney egitim gunluk eglence muzik oyun diger", "diger"),
     level: pick1(b.level, "herkes orta ileri", "herkes"), lang: pick1(b.lang, "tr en de es fr ar ru yok diger", "tr"),
-    license: pick1(b.license, "standart ccby", "standart"), synthetic: b.synthetic === true, tags, sources,
+    license: pick1(b.license, "standart ccby kamu", "standart"), synthetic: b.synthetic === true, tags, sources,
     sim: /^[a-z-]{2,20}$/.test(String(b.sim || "")) ? String(b.sim) : null,
   };
 }
