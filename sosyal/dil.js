@@ -13,7 +13,7 @@
   else if (!url && !kayitli && YENI.includes(tarayici)) { let k = null; try { k = localStorage.getItem("lang"); } catch {} if (k !== "tr" && k !== "en") D = tarayici; }
   window.DIL = D;
   // Metinleri beş dile tam çevrilmiş deneyler (araclar/dil-uret.mjs yazar). Ötekiler yarım çevrilmesin diye İngilizce açılır.
-  const HAZIR = ["cift-sarkac","yorunge","dalgalar","elektrik","gaz","optik","kuantum","gorelilik","ruzgar","devre","manyetizma","roket","karadelik","ses","egik-atis","egik-duzlem","carpisma","newton-besigi","yay","serbest-dusus","ipte-dalga","fourier","maddenin-halleri","kaldirma-kuvveti","induksiyon","fotoelektrik","orbitaller","yari-omur","renk-karistirma","gokkusagi","ay-evreleri","mevsimler","molekul-sekilleri","dogal-secilim","salgin","turev-integral","fraktal","galton","siralama","sinir-agi","kaykay-parki","cam-kirma","isi-iletimi","isitma-egrisi","venturi","elektrik-motoru","statik-balon","alternatif-akim","goz","tek-tek-yarik","zincirleme-tepkime","isik-hizinda","bukulen-uzay","tutulma","gunes-sistemi","yildiz-yasami","atom-kurucu","ph-olcegi","denklestirme","kalitim","kalp","hucre","su-dongusu","sera-etkisi","levhalar","kopru","ruzgar-turbini","ivmeolcer","ses-tayfi"], bu = location.pathname.split("/").filter(Boolean)[0] || "";
+  const HAZIR = ["cift-sarkac","yorunge","dalgalar","elektrik","gaz","optik","kuantum","gorelilik","ruzgar","devre","manyetizma","roket","karadelik","ses","egik-atis","egik-duzlem","carpisma","newton-besigi","yay","serbest-dusus","ipte-dalga","fourier","maddenin-halleri","kaldirma-kuvveti","induksiyon","fotoelektrik","orbitaller","yari-omur","renk-karistirma","gokkusagi","ay-evreleri","mevsimler","molekul-sekilleri","dogal-secilim","salgin","turev-integral","fraktal","galton","siralama","sinir-agi","kaykay-parki","cam-kirma","isi-iletimi","isitma-egrisi","venturi","elektrik-motoru","statik-balon","alternatif-akim","goz","tek-tek-yarik","zincirleme-tepkime","isik-hizinda","bukulen-uzay","tutulma","gunes-sistemi","yildiz-yasami","atom-kurucu","ph-olcegi","denklestirme","kalitim","kalp","hucre","su-dongusu","sera-etkisi","levhalar","kopru","ruzgar-turbini","ivmeolcer","ses-tayfi","telefonla-g","vuru","duran-dalga","org-borusu","ses-patlamasi","ses-hizi","fisilti-galerisi","gurultu-onleme"], bu = location.pathname.split("/").filter(Boolean)[0] || "";
   const eksikDeney = D && document.currentScript && document.currentScript.hasAttribute("data-deney") && !HAZIR.includes(bu);
 
   const yasal = location.pathname.startsWith("/sosyal/");
@@ -147,7 +147,7 @@ html[dir=rtl] :is(output,.stat .v,.facts b,label.row b,label.row span:last-child
   }).observe(html, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...OZ, "lang"] });
   for (const ad of ["alert", "confirm", "prompt"]) { const f = window[ad]; window[ad] = (s, ...a) => f.call(window, cevir(s), ...a); }
   // Sözlük: ortak + bulunduğumuz deneyin kendi metinleri (sayfa çizilmeden önce yüklenir)
-  const v = "?v=" + (window.DIL_SURUM = "2"), y = location.pathname.split("/").filter(Boolean)[0] || "";
+  const v = "?v=" + (window.DIL_SURUM = "3"), y = location.pathname.split("/").filter(Boolean)[0] || "";
   document.write(`<script src="/sosyal/dil/${D}/ortak.js${v}"><\/script>`);
   if (document.currentScript && document.currentScript.hasAttribute("data-deney")) document.write(`<script src="/sosyal/dil/${D}/${encodeURIComponent(y)}.js${v}"><\/script>`);
 })();

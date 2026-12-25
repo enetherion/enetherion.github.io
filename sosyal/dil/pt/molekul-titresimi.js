@@ -1,1 +1,1 @@
-window.DIL_EKLE({"Nitrogen":"Nitrogênio","CO₂":"CO₂"});
+window.DIL_EKLE({"Carbon dioxide":"Dióxido de carbono","Nitrogen":"Nitrogênio","CO₂":"CO₂"});

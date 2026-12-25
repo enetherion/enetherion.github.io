@@ -1,1 +1,1 @@
-window.DIL_EKLE({"Ammeter":"Amperemeter"});
+window.DIL_EKLE({"Gas in the tube":"Gas im Rohr","Ammeter":"Amperemeter"});

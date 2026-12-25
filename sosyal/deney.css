@@ -13,3 +13,4 @@
 @media(max-width:800px){html,body{height:auto}.app{flex-direction:column;height:auto}.stage{height:60vh;height:60svh;flex:none}.panel{width:100%}
 .hud{flex-direction:column;gap:3px}.hud>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hint{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 nav.sirada{display:grid;gap:8px}nav.sirada a{display:flex;gap:12px;align-items:center;color:#d5d6d8;text-decoration:none;font-size:14.5px}nav.sirada img{border-radius:5px;border:1px solid rgba(255,255,255,.1);object-fit:cover}nav.sirada a:hover{color:#fff}nav.sirada a:hover img{border-color:rgba(255,255,255,.3)}
+html[lang=de] .panel h1{hyphens:auto;overflow-wrap:break-word}

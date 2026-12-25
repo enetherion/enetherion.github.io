@@ -1,1 +1,1 @@
-window.DIL_EKLE({"Ratio":"Proporción"});
+window.DIL_EKLE({"Ratio":"Proporción","waves":"ondas"});
