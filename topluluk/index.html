@@ -35,6 +35,7 @@
   @media (max-width:640px) { header h1 { display:none; } header .wrap { gap:4px; } .me { margin-left:auto; gap:2px; } header .back { white-space:nowrap; } header .wrap button.ghost { padding-left:8px; padding-right:8px; font-size:13px; } }
   .search { display:flex; gap:6px; margin:12px 0 0; }
   .search input { flex:1; background:var(--panel); border:1px solid var(--border); color:var(--text); border-radius:10px; padding:10px 12px; font:inherit; }
+  .srl { padding:0; margin-top:12px; }
   .search input:focus { outline:none; border-color:var(--accent); }
   .urow { display:flex; gap:10px; align-items:center; padding:10px 12px; text-decoration:none; color:inherit; border-bottom:1px solid var(--border); }
   .urow:hover { background:var(--panel2); }
@@ -475,7 +476,7 @@ const I18N = {
     p_t: "📲 Push notifications", p_off: "Get notified on this device even when the site is closed.", p_on: "✅ Push notifications are on for this device.", p_enable: "Turn on", p_disable: "Turn off",
     p_denied: "Notifications are blocked for this site in your browser settings. Allow them there, then try again.", p_unsup: "This browser doesn't support push notifications.",
     p_ios: "Notifications don't work on iPhone and iPad yet. You can see your new notifications on this page.", p_err: "Couldn't turn on notifications. Please try again.",
-    s_ph: "Search people by name or @username…", s_t: "Search people", s_none: "No one found with that name.", s_hint: "Type at least 2 characters.",
+    s_ph: "Search posts and people…", s_t: "Search", s_posts: "Posts", s_people: "People", s_nop: "No post contains these words. Try fewer or shorter words.", s_none: "No one found with that name.", s_hint: "Type at least 2 characters.",
     ok: "OK",
     copy_manual: "Copy the link:",
     pf_photo: "Profile photo", pf_upload: "📷 Upload", pf_remove: "Remove", pf_or_emoji: "…or pick an icon", pf_cover: "Cover image", pf_about: "About you",
@@ -586,7 +587,7 @@ const I18N = {
     p_t: "📲 Anlık bildirimler", p_off: "Site kapalıyken de bu cihaza bildirim gelsin.", p_on: "✅ Bu cihazda anlık bildirimler açık.", p_enable: "Aç", p_disable: "Kapat",
     p_denied: "Bu site için bildirimler tarayıcı ayarlarında engellenmiş. Oradan izin verip tekrar dene.", p_unsup: "Bu tarayıcı anlık bildirimleri desteklemiyor.",
     p_ios: "iPhone ve iPad'de anlık bildirim henüz yok. Yeni bildirimlerini bu sayfada görebilirsin.", p_err: "Bildirimler açılamadı. Lütfen tekrar dene.",
-    s_ph: "Kişi ara: ad ya da @kullanıcıadı…", s_t: "Kişi ara", s_none: "Bu adla kimse bulunamadı.", s_hint: "En az 2 harf yaz.",
+    s_ph: "Gönderi ya da kişi ara…", s_t: "Ara", s_posts: "Gönderiler", s_people: "Kişiler", s_nop: "Bu sözcüklerin geçtiği gönderi yok. Daha az ya da daha kısa sözcük dene.", s_none: "Bu adla kimse bulunamadı.", s_hint: "En az 2 harf yaz.",
     ok: "Tamam",
     copy_manual: "Bağlantıyı kopyala:",
     pf_photo: "Profil fotoğrafı", pf_upload: "📷 Yükle", pf_remove: "Kaldır", pf_or_emoji: "…ya da bir simge seç", pf_cover: "Kapak görseli", pf_about: "Hakkında",
@@ -1340,7 +1341,7 @@ function startCard() {
     const steps = [
       ["📷", t("st_photo"), !!me.photo, () => openProfile(true)],
       ["✍️", t("st_post"), (p.count || 0) > 0, () => { const ta = document.querySelector(".composer textarea"); if (ta) { ta.scrollIntoView({ block: "center" }); ta.focus(); } }],
-      ["➕", t("st_follow"), (f.count || 0) > 0, () => go({ ara: " " })],
+      ["➕", t("st_follow"), (f.count || 0) > 0, () => go({ ara: " ", tur: "kisi" })],
       ["👥", t("st_group"), (g.count || 0) > 0, () => go({ gruplar: 1 })],
       ["🔔", t("st_push"), !!sub, () => go({ bildirim: 1 })],
       ["🧪", t("st_sim"), (sp.count || 0) > 0, () => { location.href = "../?lang=" + lang; }],
@@ -2385,23 +2386,38 @@ function searchBox(val) {
   inp.maxLength = 40; inp.setAttribute("aria-label", t("s_t")); inp.autocomplete = "off";
   const b = el("button", null, "🔍"); b.type = "submit"; b.setAttribute("aria-label", t("s_t"));
   f.append(inp, b);
-  f.onsubmit = (e) => { e.preventDefault(); go({ ara: inp.value.trim() || " " }); };
+  f.onsubmit = (e) => { e.preventDefault(); const k = new URLSearchParams(location.search).get("tur"); go({ ara: inp.value.trim() || " ", ...(k ? { tur: k } : {}) }); };
   return f;
 }
 async function renderSearch(raw) {
   const M = $("#main"); M.replaceChildren();
   const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); };
   { const tb = el("div", "tabs"); tb.append(bk); M.append(tb); }
-  M.append(el("h2", null, "🔍 " + t("s_t")));
   const box = searchBox(raw.trim()); M.append(box);
   const inp = box.querySelector("input"); inp.focus();
-  const list = el("div", "card"); list.style.padding = "0"; list.style.marginTop = "12px"; M.append(list);
-  let timer = null, seq = 0;
+  let tur = new URLSearchParams(location.search).get("tur") === "kisi" || raw.trim().startsWith("@") ? "kisi" : "gonderi";
+  const tabs = el("div", "tabs"), list = el("div"), more = el("button", "more", t("more")); more.hidden = true; M.append(tabs, list, more);
+  const sekme = () => tabs.replaceChildren(...[["gonderi", "s_posts"], ["kisi", "s_people"]].map(([k, ad]) => { const b = el("button", tur === k ? "on" : "", t(ad)); b.type = "button"; b.onclick = () => { tur = k; sekme(); run(); }; return b; }));
+  sekme();
+  let timer = null, seq = 0, son = null;
+  // Gönderiler: sunucudaki ara_gonderi sözcük başlarına bakar, ı/i ve büyük/küçük harf fark etmez
+  async function gonderiler(my, term) {
+    const { data, error } = await sb.rpc("ara_gonderi", { q: term, once: son }).select(SEL).order("created_at", { ascending: false });
+    if (my !== seq) return;
+    if (error) { list.append(el("div", "empty", t("error"))); more.hidden = true; return; }
+    await loadLikes(data); if (my !== seq) return;
+    if (!data.length && !son) list.append(el("div", "empty", t("s_nop")));
+    for (const p of data) list.append(postCard(p));
+    more.hidden = data.length < 20; if (data.length) son = data[data.length - 1].created_at;
+  }
+  more.onclick = async () => { more.disabled = true; await gonderiler(seq, inp.value.trim()); more.disabled = false; };
   async function run() {
     const term = inp.value.trim().replace(/^@/, "").replace(/[^\p{L}\p{N}_ .-]/gu, "").slice(0, 40);
     const my = ++seq;
-    history.replaceState(null, "", link({ ara: inp.value.trim() || " " }));
-    list.replaceChildren();
+    history.replaceState(null, "", link({ ara: inp.value.trim() || " ", ...(tur === "kisi" ? { tur } : {}) }));
+    list.replaceChildren(); list.className = ""; more.hidden = true; son = null;
+    if (tur === "gonderi") { if (inp.value.trim().length < 2) list.append(el("div", "empty", t("s_hint"))); else await gonderiler(my, inp.value.trim()); return; }
+    list.className = "card srl";
     if (term.length < 2) { list.append(el("div", "empty", t("s_hint"))); return; }
     const pat = `%${term.replace(/[%_]/g, (c) => "\\" + c)}%`;
     const [a, b] = await Promise.all([
@@ -2427,8 +2443,8 @@ async function renderSearch(raw) {
       row.append(avNode(r), info); list.append(row);
     }
   }
-  inp.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 250); };
-  run();
+  inp.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 300); };
+  await run();
 }
 
 // =====================================================================
