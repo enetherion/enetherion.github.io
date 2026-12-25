@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-25T09:05:18Z",
+"guncellendi": "2026-12-25T11:56:26Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,54 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-china-lab-mers-cases.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "China shares lab findings on MERS cases: WHO",
+"link": "https://medicalxpress.com/news/2026-12-china-lab-mers-cases.html",
+"tarih": "2026-12-25T11:50:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-expert-venezuela-twin-quakes.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Expert study says Venezuela's twin quakes may have killed almost 35,000",
+"link": "https://phys.org/news/2026-12-expert-venezuela-twin-quakes.html",
+"tarih": "2026-12-25T11:40:02Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-australia-sydney-coldest-christmas-years.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Australia's Sydney shivers through coldest Christmas in years",
+"link": "https://phys.org/news/2026-12-australia-sydney-coldest-christmas-years.html",
+"tarih": "2026-12-25T11:20:35Z",
+"kredi": "Phys.org",
+"sim": "ruzgar",
+"alan": "yer"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-wretched-weather-prompts-holiday-chaos.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Wretched US weather prompts holiday travel chaos",
+"link": "https://phys.org/news/2026-12-wretched-weather-prompts-holiday-chaos.html",
+"tarih": "2026-12-25T11:19:41Z",
+"kredi": "Phys.org",
+"sim": "ruzgar",
+"alan": "yer"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
 "kaynak": "nasa",
@@ -9383,18 +9431,6 @@
 "alan": "fizik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-pills-score-medication.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Beyond counting pills: New score could help target medication reviews",
-"link": "https://medicalxpress.com/news/2026-12-pills-score-medication.html",
-"tarih": "2026-12-23T19:40:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39891",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -13400,18 +13436,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-el-nio-impacts-world-week.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "El Niño watch: The impacts around the world this week",
-"link": "https://phys.org/news/2026-12-el-nio-impacts-world-week.html",
-"tarih": "2026-12-22T07:40:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -13458,18 +13482,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-titanium-catalyst-polyester-bottles-reusable.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Titanium catalyst breaks down polyester in bottles and clothing into reusable chemicals",
-"link": "https://phys.org/news/2026-12-titanium-catalyst-polyester-bottles-reusable.html",
-"tarih": "2026-12-22T00:20:05Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-elements-idle-surface-atomically-thin.html",
@@ -13531,18 +13543,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-insights-smallest-plastic-particles-health.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "New insights into why the smallest plastic particles can be most harmful to health",
-"link": "https://phys.org/news/2026-12-insights-smallest-plastic-particles-health.html",
-"tarih": "2026-12-21T22:20:05Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "nasa:https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
