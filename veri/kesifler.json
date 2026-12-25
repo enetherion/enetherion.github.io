@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-25T13:14:57Z",
+"guncellendi": "2026-12-25T16:59:01Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -71,6 +71,54 @@
 },
 "ogeler": [
 {
+"id": "physorg-bio:https://phys.org/news/2026-12-mouse-brain-clearer-picture-mammalian.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "New mouse brain map offers a clearer picture of how mammalian brains are wired",
+"link": "https://phys.org/news/2026-12-mouse-brain-clearer-picture-mammalian.html",
+"tarih": "2026-12-25T16:00:02Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261215225731.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "16,000 whales have found an unexpected feeding paradise in the Arctic",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215225731.htm",
+"tarih": "2026-12-25T15:33:18Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261215225731.htm",
+"kaynak": "sd-earth",
+"kaynak_ad": "ScienceDaily · Earth & Climate",
+"tur": "haber",
+"baslik": "16,000 whales have found an unexpected feeding paradise in the Arctic",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215225731.htm",
+"tarih": "2026-12-25T15:33:18Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-disrupted-tdp-protein-interactions-trigger.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Disrupted TDP-43 protein interactions trigger ALS-like changes in mice",
+"link": "https://medicalxpress.com/news/2026-12-disrupted-tdp-protein-interactions-trigger.html",
+"tarih": "2026-12-25T15:10:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-crispr-gene-years-relief-severe.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -79,6 +127,18 @@
 "link": "https://medicalxpress.com/news/2026-12-crispr-gene-years-relief-severe.html",
 "tarih": "2026-12-25T13:00:01Z",
 "kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261219011215.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Scientists find a surprisingly effective way to reduce irregular heartbeats",
+"link": "https://www.sciencedaily.com/releases/2026/12/261219011215.htm",
+"tarih": "2026-12-25T12:33:38Z",
+"kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
 },
@@ -143,6 +203,18 @@
 "alan": "yer"
 },
 {
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218015849.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Ozempic may become less effective every time you stop and restart it",
+"link": "https://www.sciencedaily.com/releases/2026/12/261218015849.htm",
+"tarih": "2026-12-25T08:56:25Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -153,6 +225,18 @@
 "kredi": "NASA",
 "sim": null,
 "alan": "uzay"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261214215235.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "A common dietary fat may be fueling chronic itching",
+"link": "https://www.sciencedaily.com/releases/2026/12/261214215235.htm",
+"tarih": "2026-12-25T03:27:26Z",
+"kredi": "ScienceDaily",
+"sim": "gaz",
+"alan": "tip"
 },
 {
 "id": "openalex:W7118218379",
@@ -9403,18 +9487,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-molecular-sponge-heart-inflammation-cardiac.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "'Molecular sponge' can reduce heart inflammation and preserve cardiac function",
-"link": "https://medicalxpress.com/news/2026-12-molecular-sponge-heart-inflammation-cardiac.html",
-"tarih": "2026-12-23T20:00:08Z",
-"kredi": "Medical Xpress",
-"sim": "gaz",
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39912",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -13109,18 +13181,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-disease-horses-seasons-scientists.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Disease risk in horses changes with the seasons, scientists discover",
-"link": "https://phys.org/news/2026-12-disease-horses-seasons-scientists.html",
-"tarih": "2026-12-22T19:00:08Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218221256.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -13446,6 +13506,19 @@
 "kredi": "Phys.org",
 "sim": "gorelilik",
 "alan": "yer"
+},
+{
+"id": "alma:https://www.almaobservatory.org/en/press-releases/alma-captures-a-high-speed-molecular-jet-from-a-growing-massive-star-in-another-galaxy/",
+"kaynak": "alma",
+"kaynak_ad": "ALMA (Chile)",
+"tur": "haber",
+"baslik": "ALMA captures a high-speed molecular jet from a growing massive star in another galaxy",
+"link": "https://www.almaobservatory.org/en/press-releases/alma-captures-a-high-speed-molecular-jet-from-a-growing-massive-star-in-another-galaxy/",
+"tarih": "2026-12-22T09:00:00Z",
+"kredi": "ALMA (ESO/NAOJ/NRAO)",
+"ozet": "New observations of a young star in the Large Magellanic Cloud support a common mechanism for massive star formation across different galaxies Highlights ALMA obtained an unprecedented view of massive young stars in the Magellanic Clouds, resolving structures about 1,500 astronomical units across in the Large…",
+"sim": "gaz",
+"alan": "uzay"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
