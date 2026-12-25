@@ -11,7 +11,7 @@
 //   (finish ayrıca: visibility, comments_on, category, level, lang, tags[], sources[{ad,url}], sim, synthetic, license)
 //   {"a":"thumb","id":N} -> yeni kapak için imzalı bağlantı; {"a":"thumbset","id":N,"thumb":..} -> kapağı değiştirir
 //   {"a":"delete","id":N}            -> sahibi ya da yönetici siler (dosyalar dahil)
-//   {"a":"tasi"}                     -> yalnızca yönetici: B2'deki dosyaları R2'ye kopyalar (silmez), kalanı bildirir
+//   {"a":"tasi"}                     -> yalnızca yönetici: B2'deki dosyaları R2'ye kopyalar (silmez, küçükten büyüğe), kalanı bildirir; "id" verilirse o videoyu elden yüklemek için bağlantı döner
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { AwsClient } from "npm:aws4fetch@1.0.20";
 
@@ -163,8 +163,14 @@ Deno.serve(async (req) => {
   if (b.a === "tasi") {
     if (!isAdmin) return fail("forbidden", 403);
     if (!R2 || !B2) return fail("nokey", 503);
-    const { data: rows, error } = await db.from("videos").select("id,video_key,thumb_key").order("id"); if (error) return fail("db", 500);
+    const { data: rows, error } = await db.from("videos").select("id,video_key,thumb_key").order("size_bytes"); if (error) return fail("db", 500);
     const ler = (rows || []).flatMap((r) => [r.video_key, r.thumb_key]).filter(Boolean) as string[], bas = Date.now(), hata: string[] = []; let tamam = 0, yeni = 0, bayt = 0;
+    // Aslı elimizde olan video B2'den hiç indirilmeden yüklenebilsin: R2'de eksik olan tek dosya için imzalı bağlantı
+    if (b.id) {
+      const k = (rows || []).find((r) => r.id === Number(b.id))?.video_key; if (!k) return fail("notfound", 404);
+      const n = await head(k, B2), u = new URL(objUrl(k, R2)); if (await head(k, R2) === n) return json({ var: n });
+      u.searchParams.set("X-Amz-Expires", "1800"); return json({ boyut: n, url: (await R2.aws.sign(new Request(u, { method: "PUT", headers: { "Content-Type": "video/mp4" } }), { aws: { signQuery: true } })).url });
+    }
     // Süre sınırına takılmadan durur; yeniden çağrılınca kaldığı yerden sürer
     for (const k of ler) { if (Date.now() - bas > 60e3) break; try { const n = await kopyala(k, B2, R2); tamam++; if (n) { yeni++; bayt += n; } } catch (e) { hata.push(k.slice(-16) + ": " + (e as Error).message); if (hata.length > 4) break; } }
     return json({ toplam: ler.length, tamam, yeni, bayt, hata });
