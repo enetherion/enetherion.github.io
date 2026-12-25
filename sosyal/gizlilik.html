@@ -53,6 +53,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 <li><b>Supabase</b> (veritabanı, giriş, dosya deposu) — sunucular AB'de (Almanya, Frankfurt).</li>
 <li><b>Cloudflare R2</b> (Videolar bölümündeki videolar) — depo Doğu Avrupa'da. Videolar gizli bir depoda tutulur ve yalnızca süreli bağlantılarla izlenir. 25 Aralık 2026'dan önce yüklenen videoların yedek kopyası bir süre daha Backblaze B2'de (ABD) durur.</li>
 <li><b>GitHub Pages</b> (sitenin kendisi) — ABD.</li>
+<li><b>Resend</b> (e-posta ile giriş ve onay iletileri) — ABD; iletiler İrlanda'daki sunuculardan gönderilir. Yalnızca e-posta adresin ve giriş iletisi işlenir; açılma ya da tıklama takibi yapılmaz.</li>
 <li><b>Cloudflare Web Analytics</b> (yalnızca izin verirsen ziyaret sayımı) — ABD.</li>
 <li><b>KLIPY</b> (GIF araması) — GIF aradığında arama kelimen sunucumuz üzerinden KLIPY'ye gönderilir; GIF görselleri doğrudan KLIPY'den yüklendiği için KLIPY IP adresini görebilir.</li>
 <li><b>Google</b> (yalnızca Google ile girersen), tarayıcının bildirim servisi (Google, Apple ya da Mozilla; yalnızca bildirimleri açarsan), Android uygulamasında Google Firebase Cloud Messaging (yalnızca bildirimleri açarsan; cihazının bildirim adresi, bildirimi gönderenin adı ve yorum bildirimlerinde yorumun başı iletilir, özel mesajının içeriği iletilmez) ve jsDelivr (site kod kütüphanelerini yükler).</li>
@@ -127,6 +128,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 <li><b>Supabase</b> (database, sign-in, file storage) — servers in the EU (Frankfurt, Germany).</li>
 <li><b>Cloudflare R2</b> (videos in the Videos section) — stored in Eastern Europe. Videos are kept in a private bucket and can only be watched through short-lived links. Backup copies of videos uploaded before 25 December 2026 stay in Backblaze B2 (USA) for a while.</li>
 <li><b>GitHub Pages</b> (hosts the site) — USA.</li>
+<li><b>Resend</b> (sign-in and confirmation emails) — USA; emails are sent from servers in Ireland. Only your email address and the sign-in message are processed; opens and clicks are not tracked.</li>
 <li><b>Cloudflare Web Analytics</b> (visit counting, only if you allow it) — USA.</li>
 <li><b>KLIPY</b> (GIF search) — your search words are sent to KLIPY through our server; GIF images load directly from KLIPY, so KLIPY can see your IP address.</li>
 <li><b>Google</b> (only if you sign in with Google), your browser's push service (Google, Apple or Mozilla; only if you turn notifications on), Google Firebase Cloud Messaging in the Android app (only if you turn notifications on; it carries your device's push address, the sender's name and, for comments, the start of the comment, never the content of private messages) and jsDelivr (serves code libraries).</li>
