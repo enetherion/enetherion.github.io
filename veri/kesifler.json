@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-25T16:59:01Z",
+"guncellendi": "2026-12-25T19:04:46Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-brighter-night-neighborhood-linked-faster.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Brighter night lights in the neighborhood linked to faster brain aging",
+"link": "https://medicalxpress.com/news/2026-12-brighter-night-neighborhood-linked-faster.html",
+"tarih": "2026-12-25T18:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-mouse-brain-clearer-picture-mammalian.html",
 "kaynak": "physorg-bio",
@@ -9432,18 +9444,6 @@
 "baslik": "Turning the body into its own drug factory: The rise of in vivo cell therapy",
 "link": "https://medicalxpress.com/news/2026-12-body-drug-factory-vivo-cell.html",
 "tarih": "2026-12-23T20:20:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-cancer-patients-tool-treatment-decisions.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "For cancer patients 65+, this tool may help treatment decisions",
-"link": "https://medicalxpress.com/news/2026-12-cancer-patients-tool-treatment-decisions.html",
-"tarih": "2026-12-23T20:20:01Z",
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
