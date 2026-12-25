@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-25T05:18:48Z",
+"guncellendi": "2026-12-25T06:11:03Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -19,7 +19,7 @@
 "ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
-"arxiv-gr": 0,
+"arxiv-gr": 15,
 "arxiv-matter": 15,
 "arxiv-particle": 15,
 "arxiv-phys": 15,
@@ -42,10 +42,10 @@
 "plos-comp": 20,
 "plos-climate": 20,
 "arxiv-ai": 15,
-"arxiv-math": 0,
+"arxiv-math": 15,
 "arxiv-bio": 15,
 "arxiv-earth": 12,
-"arxiv-mat": 0,
+"arxiv-mat": 12,
 "oa-tr": 6,
 "oa-asia": 6,
 "oa-mideast": 6,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
+"link": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+"tarih": "2026-12-25T05:05:00Z",
+"kredi": "NASA",
+"sim": null,
+"alan": "uzay"
+},
 {
 "id": "openalex:W7118218379",
 "kaynak": "oa-med",
@@ -918,6 +930,76 @@
 "alan": "tip"
 },
 {
+"id": "arxiv:2612.41455",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+"link": "https://arxiv.org/abs/2612.41455",
+"yazar": "Kiymet Akdemir, Yusuf Dalva, Pinar Yanardag",
+"tarih": "2026-12-24T18:59:54Z",
+"ozet": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41452",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Spherical reduction of five-dimensional torsionless Chern-Simons gravity: eternal and evaporating BTZ black holes",
+"link": "https://arxiv.org/abs/2612.41452",
+"yazar": "Stefan Đorđ ević",
+"tarih": "2026-12-24T18:59:52Z",
+"ozet": "We perform a dimensional reduction of five-dimensional SO(4,2) Chern-Simons theory of gravity in the torsionless (Riemannian) sector over the 3-sphere and obtain an effective two-dimensional dilaton gravity theory. We derive the reduced field equations and show that they have two vacuum branches, one containing the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "karadelik",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.41454",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+"link": "https://arxiv.org/abs/2612.41454",
+"yazar": "Ying Wu, Boxuan Dong, Heshuai Li +6",
+"tarih": "2026-12-24T18:59:52Z",
+"ozet": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41447",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Strongly Language-Centric Causal World Models",
+"link": "https://arxiv.org/abs/2612.41447",
+"yazar": "Shengqu Cai, Jiuhai Chen, Zhiyang Xu +8",
+"tarih": "2026-12-24T18:59:21Z",
+"ozet": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41445",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Theory and applications of Hardy-space resultants",
+"link": "https://arxiv.org/abs/2612.41445",
+"yazar": "Henning Wunderlich",
+"tarih": "2026-12-24T18:59:10Z",
+"ozet": "We extend the polynomial resultant to pairs of functions in the Hardy space of the disk. We show how to read the locations and multiplicities of common zeros from finite matrices of Taylor coefficients and determine which classical laws carry over. We apply the theory in six fields, from stability theory to control…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
 "id": "arxiv:2612.41444",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -930,6 +1012,216 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "cift-sarkac",
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.41438",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Quantum optics with native excitations of a quantum magnet",
+"link": "https://arxiv.org/abs/2612.41438",
+"yazar": "Evgeny Pyshkin, Nikolai Pechuritsa, Yaromir Pizanov +2",
+"tarih": "2026-12-24T18:58:18Z",
+"ozet": "Controlled quantum excitations offer a way to investigate the dynamics of correlated matter. We construct a source of clean, propagating excitations native to a quantum-critical spin chain by driving a local Zeeman defect. In the ideal continuum theory, we show that a linear Zeeman-ramp protocol produces linear…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "manyetizma",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.41437",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+"link": "https://arxiv.org/abs/2612.41437",
+"yazar": "Zhexuan Xu, Yuchen Yan, Zuojun Li +28",
+"tarih": "2026-12-24T18:58:11Z",
+"ozet": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41435",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+"link": "https://arxiv.org/abs/2612.41435",
+"yazar": "Guanlin Mo, Kangke Cheng, Hu Ding",
+"tarih": "2026-12-24T18:57:07Z",
+"ozet": "Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but one agent covers only a short part of such a line: its…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41432",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+"link": "https://arxiv.org/abs/2612.41432",
+"yazar": "Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker +2",
+"tarih": "2026-12-24T18:56:31Z",
+"ozet": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41431",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
+"tur": "makale",
+"baslik": "Discovery of Possibly Resonant Quasi Periodic Oscillations Using the XMM-Newton Observatory Data of Dwarf Nova Z Cha in Quiescence",
+"link": "https://arxiv.org/abs/2612.41431",
+"yazar": "Şölen Balman",
+"tarih": "2026-12-24T18:55:37Z",
+"ozet": "I present a study of broadband noise and quasi-periodic oscillations (QPOs) in the quiescent dwarf nova, Z Cha using the XMM-Newton Observatory in the 0.3-10.0 keV range. Such QPOs are important for the diagnosis of disk structure in Z Cha and other dwarf novae. I discover two QPOs using the archival XMM-Newton EPIC…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "dalgalar",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.41428",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+"link": "https://arxiv.org/abs/2612.41428",
+"yazar": "Shabnam Hassani, Amin Nikanjam, Soroosh Shahtalebi",
+"tarih": "2026-12-24T18:55:17Z",
+"ozet": "Large language models are highly sensitive to prompt design, motivating reflective optimization methods that automate prompt refinement. Recent approaches such as GEPA use natural-language reflection to diagnose failures and propose prompt mutations. However, practical optimization often involves competing objectives…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41425",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Automating Coherent-Error Compensation with a Learned Quantum Compiler",
+"link": "https://arxiv.org/abs/2612.41425",
+"yazar": "Zian Wang, Himanshu Gupta",
+"tarih": "2026-12-24T18:54:45Z",
+"ozet": "Coherent errors can accumulate rapidly in quantum circuits; effective compensation requires deciding what hardware behavior to measure and how those measurements should modify a target circuit. Existing context-aware compilers rely on manually chosen diagnostics and hand-derived correction rules that may require…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.41423",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
+"link": "https://arxiv.org/abs/2612.41423",
+"yazar": "Mika Littor, Aakanksha Naik, Eric Horvitz +1",
+"tarih": "2026-12-24T18:54:27Z",
+"ozet": "Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy. These community-curated signals about atypical patients could be used to improve AI systems' ability to detect unusual cases, anticipate severe outcomes, and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41422",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Degree fluctuations in the dense regime of dynamic scale-free percolation",
+"link": "https://arxiv.org/abs/2612.41422",
+"yazar": "Rajat Subhra Hazra, Nikolai Kriukov, Michel Mandjes +1",
+"tarih": "2026-12-24T18:52:52Z",
+"ozet": "We study two stationary dynamic versions of a long-range inhomogeneous random graph on mathbb Z^d. The two models have the same distribution at each fixed time but differ fundamentally in their temporal dynamics. In the first model, the vertex labels and all edges are refreshed simultaneously at the epochs of a…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
+"id": "arxiv:2612.41421",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Learning to Trade Efficiently with Financial World Models",
+"link": "https://arxiv.org/abs/2612.41421",
+"yazar": "Humzah Merchant, Bradford Levy, Randall Balestriero",
+"tarih": "2026-12-24T18:52:48Z",
+"ozet": "Given a fixed compute budget, can learning to predict the world outperform directly learning to act in it? We investigate this question in financial markets, where decision-making decomposes into predicting market outcomes and optimizing a portfolio given that knowledge. Despite known downstream objectives and readily…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41420",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
+"link": "https://arxiv.org/abs/2612.41420",
+"yazar": "Filippo de Feo",
+"tarih": "2026-12-24T18:52:35Z",
+"ozet": "We study the optimal anytime convergence rate of the last iterate of stochastic gradient descent for nonsmooth strongly convex functions with predetermined step sizes. We prove that the optimal dimension-free anytime rate is (log t)/t for both deterministic and stochastic subgradients.",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
+"id": "arxiv:2612.41419",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Classical Obfuscation of Quantum Channels",
+"link": "https://arxiv.org/abs/2612.41419",
+"yazar": "Atul Mantri",
+"tarih": "2026-12-24T18:51:44Z",
+"ozet": "We construct a reusable, non-interactive classical obfuscator for all polynomial-size quantum circuits in the classical oracle model, assuming post-quantum one-way functions. An obfuscated program consists of a public string and hidden classical functions queried in superposition. Evaluation applies the circuit's…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.41417",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
+"tur": "makale",
+"baslik": "Continuous Symmetry Breaking and Multi-partite Entanglement Witness",
+"link": "https://arxiv.org/abs/2612.41417",
+"yazar": "Fang Xie, Yuan Fang, Michael Arshawsky +4",
+"tarih": "2026-12-24T18:50:37Z",
+"ozet": "Quantum Fisher information (QFI) has emerged as a key quantum information tool to characterize multi-partite entanglement in condensed matter systems. In this work, we investigate the properties of QFI in ground states with spontaneously broken continuous symmetries. We derive a rigorous lower bound of the QFI…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.41415",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
+"tur": "makale",
+"baslik": "Conformal reconstructions of scalar-tensor gravity",
+"link": "https://arxiv.org/abs/2612.41415",
+"yazar": "Luis Guajardo, Kristiansen Lara, Francisco Reyes",
+"tarih": "2026-12-24T18:50:07Z",
+"ozet": "We investigate the reconstruction of scalar-tensor theories from signed combinations of Einstein-Hilbert actions evaluated on conformally related metrics. In arbitrary spacetime dimension D>2, we formulate the two-copy reconstruction as a geometric problem in an auxiliary field space endowed with an indefinite metric.…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "gorelilik",
+"alan": "uzay"
+},
+{
+"id": "arxiv:2612.41412",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Rotation numbers of Siegel disks and the growth of entire functions",
+"link": "https://arxiv.org/abs/2612.41412",
+"yazar": "Lukas Geyer",
+"tarih": "2026-12-24T18:46:00Z",
+"ozet": "We show that every irrational number is the rotation number of a Siegel disk of a transcendental entire function from which infinity is accessible. The function can be chosen without critical points, and the access to infinity is along an internal ray of the disk. This answers a question of Bergweiler and shows that…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
 },
 {
 "id": "arxiv:2612.41411",
@@ -1831,8 +2123,8 @@
 },
 {
 "id": "arxiv:2612.41271",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "And spacetime emerges as already being",
 "link": "https://arxiv.org/abs/2612.41271",
@@ -1841,7 +2133,7 @@
 "ozet": "Relativistic spacetime has incredible explanatory power and survived all experiments up to date. But when one tries to combine it with quantum theory, internal tensions of quantum theory seem to be amplified in the context of a block universe, eg. superpositions involving different spacetime geometries, the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "fizik"
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.41269",
@@ -1887,8 +2179,8 @@
 },
 {
 "id": "arxiv:2612.41265",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
 "tur": "makale",
 "baslik": "The coherent layer breathing mode modulates exciton hybridization in a moiré heterobilayer",
 "link": "https://arxiv.org/abs/2612.41265",
@@ -1897,7 +2189,7 @@
 "ozet": "Moiré superlattices in transition metal dichalcogenide (TMD) heterostructures provide a versatile platform for engineering correlated quantum phases and hybridized excitons. While twist-angle engineering and electrostatic gating enable static control of exciton hybridization, its manipulation on ultrafast timescales…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
-"alan": "fizik"
+"alan": "kimya"
 },
 {
 "id": "arxiv:2612.41258",
@@ -2035,8 +2327,8 @@
 },
 {
 "id": "arxiv:2612.41232",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
 "tur": "makale",
 "baslik": "Discovery of Novel Second-Order Nonlinear Optical Materials via Ensemble Graph Neural Networks and First-Principles Calculations",
 "link": "https://arxiv.org/abs/2612.41232",
@@ -2045,7 +2337,7 @@
 "ozet": "Functional second-order nonlinear optical (NLO) crystals require a delicate balance of multiple, often competing properties. While a large second-harmonic generation (SHG) coefficient and a wide band gap are fundamental requirements, practical NLO performance also depends critically on refractive index, birefringence…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "optik",
-"alan": "fizik"
+"alan": "kimya"
 },
 {
 "id": "arxiv:2612.41224",
@@ -2317,8 +2609,8 @@
 },
 {
 "id": "arxiv:2612.41167",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
 "tur": "makale",
 "baslik": "Nanoscale imaging of the domain wall strain tensor in a uniaxial ferroelectric",
 "link": "https://arxiv.org/abs/2612.41167",
@@ -2327,7 +2619,7 @@
 "ozet": "LiNbO3 is a uniaxial ferroelectric of technological importance, particularly in photonics. Domains and domain walls play a key role in its functionality. The strain field in ferroelectric domains and in the vicinity of ferroelectric domain walls in a periodically poled congruent LiNbO3 crystal was imaged by…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "fizik"
+"alan": "kimya"
 },
 {
 "id": "arxiv:2612.41166",
@@ -2401,8 +2693,8 @@
 },
 {
 "id": "arxiv:2612.41144",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "Thermodynamic and dynamical instability of the Canfora-Maeda black hole",
 "link": "https://arxiv.org/abs/2612.41144",
@@ -2471,8 +2763,8 @@
 },
 {
 "id": "arxiv:2612.41092",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
 "tur": "makale",
 "baslik": "Lattice-preserving polarization rotation in $β''$-In$_2$Se$_3$ under electric field and interlayer sliding",
 "link": "https://arxiv.org/abs/2612.41092",
@@ -2481,7 +2773,7 @@
 "ozet": "A direct current along the layers of ferroelectric β''-In_2Se_3 rotates its polarization, creates sliding faults and finally turns the crystal amorphous. Which part of the crystal yields first, and whether the lattice is damaged at that stage, remains unclear. We study this first step with density functional theory…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "elektrik",
-"alan": "fizik"
+"alan": "kimya"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
@@ -4909,20 +5201,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "arxiv:2612.40275",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "The Limits of Quadratic Intuition: Hessian Rotation in Large-Step LLM Optimization",
-"link": "https://arxiv.org/abs/2612.40275",
-"yazar": "Huanran Chen, Kaiyue Wen, Haodong Wen +3",
-"tarih": "2026-12-24T04:09:08Z",
-"ozet": "Quadratic models have explained many phenomena in deep learning optimization, motivating us to exploit quadratic theory to design better optimization algorithms. Surprisingly, several natural prescriptions derived from quadratic intuition fail to deliver their expected benefits in LLM pretraining. These failures…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "arxiv:2612.40273",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -4935,48 +5213,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "ruzgar",
 "alan": "fizik"
-},
-{
-"id": "arxiv:2612.40272",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Gap-Agnostic Ground-State Preparation via Quantum Bandits",
-"link": "https://arxiv.org/abs/2612.40272",
-"yazar": "Mohsen Heidari, Mehrdad Moharrami, Alireza Tavakoli +1",
-"tarih": "2026-12-24T04:01:55Z",
-"ozet": "Preparing the ground state of a Hamiltonian is a central task in quantum computation. Existing near-optimal algorithms assume both a known lower bound on the spectral gap and access to an initial state with guaranteed ground-state overlap. We give ground-state preparation algorithms that require neither. For an…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.40271",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Certified Robustness for Deep Reinforcement Learning: A Survey",
-"link": "https://arxiv.org/abs/2612.40271",
-"yazar": "Zhongrui Zhao, Yanan Cai, Zhigang Lu +5",
-"tarih": "2026-12-24T03:59:43Z",
-"ozet": "Deep Reinforcement Learning (DRL) plays a crucial role in Artificial Intelligence (AI) and has made remarkable advances in solving sequential decision-making problems. Robustness is essential for DRL agents in defending against environmental or adversarial noise that causes misleading signals. Certified robustness…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.40269",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "TraceCraft: Synthesizing and Verifying Agent Trajectories in Executable Environments",
-"link": "https://arxiv.org/abs/2612.40269",
-"yazar": "Xingshan Zeng, Haiwei Xue, Jinbin Fu +6",
-"tarih": "2026-12-24T03:58:12Z",
-"ozet": "Training reliable tool-using agents requires interaction data that reflects realistic user behavior, executable actions, and verifiable outcomes. Synthesizing such data is challenging because task feasibility depends on environment state and domain policies, while successful completion alone does not establish the…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.40266",
@@ -4993,48 +5229,6 @@
 "alan": "uzay"
 },
 {
-"id": "arxiv:2612.40264",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "From Netlist to Schematic: A CDK with AI Reasoning and AI-Native Tools",
-"link": "https://arxiv.org/abs/2612.40264",
-"yazar": "Nova-Silicon Team",
-"tarih": "2026-12-24T03:53:22Z",
-"ozet": "A netlist specifies which terminals connect, but leaves the drawing to the engineer. GUARD is a circuit design kit (CDK) [1] that turns analog netlists into verified schematics. A deterministic engine places devices, routes wires, and reconstructs connectivity from the drawing. When several layouts are plausible, a…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "devre",
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.40257",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Learning Optimal Transfer Paths for Gradual Domain Adaptation via Reinforcement Learning",
-"link": "https://arxiv.org/abs/2612.40257",
-"yazar": "Hanbing Liu, Huaze Tang, Yansong Du +6",
-"tarih": "2026-12-24T03:46:07Z",
-"ozet": "Selecting an optimal transfer path, defined by which intermediate domains to visit and in what order, is crucial yet underexplored in Gradual Domain Adaptation (GDA), as it strongly influences stability, efficiency, and final accuracy. Prior works typically fix both the number and the ordering of domains, leading to a…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.40254",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding",
-"link": "https://arxiv.org/abs/2612.40254",
-"yazar": "Youhuizi Li, Jiapeng Zhou, Yuyu Yin +1",
-"tarih": "2026-12-24T03:45:17Z",
-"ozet": "Quantized self-speculative decoding accelerates Mixture-of-Experts (MoE) language models by drafting with low-bit routed experts and verifying in parallel with full-precision weights, yet low-bit quantization sharply degrades mean accepted length E[τ]. Through a layer- and component-level diagnostic study on…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "arxiv:2612.40252",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -5047,20 +5241,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik",
 "alan": "uzay"
-},
-{
-"id": "arxiv:2612.40251",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "InteractionGym: Closed-Loop Simulation for Real-Time Omni Agents",
-"link": "https://arxiv.org/abs/2612.40251",
-"yazar": "Yinhong Liu",
-"tarih": "2026-12-24T03:44:36Z",
-"ozet": "A real-time omni agent can listen, speak, watch a changing scene and act on it while a user is still talking. Its actions change what the user sees and what the user says next. We present IG, a closed-loop simulator that puts these events on a shared virtual clock. A small kernel delivers timestamped observations to…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.40250",
@@ -5103,20 +5283,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "devre",
 "alan": "fizik"
-},
-{
-"id": "arxiv:2612.40235",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "AAC-BENCH: Benchmarking Audio as Context for Proactive Voice Agents",
-"link": "https://arxiv.org/abs/2612.40235",
-"yazar": "The Hieu Pham, Phuc Huynh, Long Quan Ton +1",
-"tarih": "2026-12-24T03:17:27Z",
-"ozet": "Voice agents powered by Large Audio Language Models (LALMs) have shown strong capabilities in spoken interaction. However, existing benchmarks mainly treat audio as content to recognize, transcribe, or query, leaving underexplored whether agents can use the surrounding acoustic environment as context to adapt their…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "ses",
-"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.40232",
@@ -7920,34 +8086,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.39706",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "The Hofbauer-Sigmund conjecture for three-species Lotka-Volterra systems",
-"link": "https://arxiv.org/abs/2612.39706",
-"yazar": "Haoyu Albert Wang, Yuxiu Shao, Wei P. Dai",
-"tarih": "2026-12-23T18:37:10Z",
-"ozet": "We prove the Hofbauer-Sigmund conjecture for three-species Lotka-Volterra systems. A positive equilibrium is globally asymptotically stable whenever the interaction matrix is D-stable. A sign lemma for the dual problem of diagonal stability yields a correction to the classical Volterra function that depends only on a…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
-"id": "arxiv:2612.39704",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Super-lumping Markov chains",
-"link": "https://arxiv.org/abs/2612.39704",
-"yazar": "Andrew Lin",
-"tarih": "2026-12-23T18:36:29Z",
-"ozet": "We study sequences of Markov chains on product spaces mathfrak{X}^n (with mathfrak{X} countable), such that the chain on mathfrak{X}^n restricts to the chain on mathfrak{X}^m when lumped to any m-subset of coordinates. Such constructions are closely related to Crane and Lalley's cut-and-paste partition chains, with…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
 "id": "arxiv:2612.39700",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -8030,20 +8168,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik",
 "alan": "uzay"
-},
-{
-"id": "arxiv:2612.39693",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "The random wave conjecture for the fourth moment of Hecke-Maass forms",
-"link": "https://arxiv.org/abs/2612.39693",
-"yazar": "Tengyou Zhu",
-"tarih": "2026-12-23T18:32:15Z",
-"ozet": "We establish an asymptotic formula for the fourth moment of Hecke-Maass cusp forms on the modular surface as the Laplace eigenvalue tends to infinity. This asymptotic holds for every fixed bounded continuous weight and confirms the fourth moment prediction of Berry's random wave model.",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "dalgalar",
-"alan": "matematik"
 },
 {
 "id": "arxiv:2612.39684",
@@ -8430,20 +8554,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "arxiv:2612.39580",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Approximate Nash equilibria in zero-sum games via Heisenberg-scaling quantum estimation",
-"link": "https://arxiv.org/abs/2612.39580",
-"yazar": "Antonio Sannia, Barbara Jasser, Seth Lloyd +1",
-"tarih": "2026-12-23T17:33:17Z",
-"ozet": "Approximate Nash equilibria of zero-sum games underlie linear programming, robust optimization and adversarial learning, with equilibrium error measured by the duality gap, the sum of the players' maximal gains from unilateral deviation. By exploiting the Heisenberg scaling of quantum expectation value estimation, we…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261219011211.htm",
 "kaynak": "sd-matter",
 "kaynak_ad": "ScienceDaily · Matter & Energy",
@@ -8484,20 +8594,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.39560",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Shallow Cliffords and stabilizer states on the line",
-"link": "https://arxiv.org/abs/2612.39560",
-"yazar": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam +1",
-"tarih": "2026-12-23T17:23:19Z",
-"ozet": "We propose new constructions for Clifford circuit synthesis and stabilizer state preparation when the qubits are connected in a line. Our constructions aim at reducing the two-qubit gate depth of circuits which is one of the main sources of error in near-term quantum advantage experiments. For n-qubit Clifford…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.39559",
 "kaynak": "arxiv-mat",
 "kaynak_ad": "arXiv · Materials",
@@ -8510,20 +8606,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "arxiv:2612.39553",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Quantum signal processing by nondemolition measurements",
-"link": "https://arxiv.org/abs/2612.39553",
-"yazar": "Boaz Tamir",
-"tarih": "2026-12-23T17:22:03Z",
-"ozet": "Can we identify the frequency of a quantum signal and still have the signal available after the measurement? We describe a quantum nondemolition measurement of discrete momentum using controlled translations and a single reusable ancilla. On a ring of 2^n sites, n successive binary measurements identify an exact…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.39552",
@@ -9258,20 +9340,6 @@
 "ozet": "We construct an infinite tower of generalized gravitational detector observables, or charges, in four-dimensional (4d) asymptotically (anti-)de Sitter spacetimes which satisfy the L_Λw_{1+infty} algebra on a restricted chiral gravitational phase space parametrized by a boundary fluctuating metric and its canonically…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "uzay"
-},
-{
-"id": "arxiv:2612.39122",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
-"tur": "makale",
-"baslik": "Gaussian-process constraints on the metric of Sgr A* from its shadow to its stars",
-"link": "https://arxiv.org/abs/2612.39122",
-"yazar": "Herzallah Alharazin, Julia Yu. Panteleeva",
-"tarih": "2026-12-23T13:51:26Z",
-"ozet": "The shadow of Sgr A* and its stars' orbits probe the spacetime metric at distances a thousand times apart. We link them with a Gaussian-process prior over metrics tied to no single class. The data fix g_{tt} from the light ring to the stars, cap the horizon at 2.2M, and predict the flares' orbit. A prior three times…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik",
 "alan": "uzay"
 },
 {
@@ -13156,62 +13224,6 @@
 "kredi": "PLOS (CC BY 4.0)",
 "yazar": "Rosanna C. T. Wright, Simon C. Lovell, Anna Richmond +7",
 "ozet": "by Rosanna C. T. Wright, Simon C. Lovell, Anna Richmond, Christian Harrison, Eleri Ashworth, Aras Kadioglu, Joanne L. Fothergill, Ville-Petri Friman, Edze R. Westra, Michael A. Brockhurst",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004169",
-"kaynak": "plos-bio",
-"kaynak_ad": "PLOS Biology",
-"tur": "makale",
-"baslik": "Correction: The RNA-binding protein RBM39 scaffolds an m 6 A-dependent RNA decay complex that destabilizes Tat transcripts and restricts HIV-1 reactivation",
-"link": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004169",
-"tarih": "2026-12-22T14:00:00Z",
-"kredi": "PLOS (CC BY 4.0)",
-"yazar": "Xiaohui Deng, Siyi Xie, Mo Zhou +15",
-"ozet": "by Xiaohui Deng, Siyi Xie, Mo Zhou, Quyu Yuan, Shuangxin Wu, Peiming Huang, Minghua Chen, Jianteng Zeng, Pengle Guo, Jie Qin, Cancan Chen, Jiaye Liu, Bingfeng Liu, Xin He, Liqin Sun, Hui Zhang, Linghua Li, Ting Pan",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004168",
-"kaynak": "plos-bio",
-"kaynak_ad": "PLOS Biology",
-"tur": "makale",
-"baslik": "Conscious monitoring brings spontaneous blinking into voluntary motor control",
-"link": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004168",
-"tarih": "2026-12-22T14:00:00Z",
-"kredi": "PLOS (CC BY 4.0)",
-"yazar": "Zengbo Xie, Qiuhai Yue, Huijun Wang +6",
-"ozet": "by Zengbo Xie, Qiuhai Yue, Huijun Wang, Feng Shu, Yuhui Huang, Pingping Qiu, Yiting Liu, Lanting Qiu, René Marois What is awareness for? The question is especially contested in the study of volition, where some accounts posit a causal role for awareness in voluntary action while others assign it mainly perceptual or…",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015034",
-"kaynak": "plos-comp",
-"kaynak_ad": "PLOS Computational Biology",
-"tur": "makale",
-"baslik": "Integrated network pharmacology and transcriptomic meta-analysis identifies Alternaria alternata metabolites and host targets relevant to HIV latency",
-"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015034",
-"tarih": "2026-12-22T14:00:00Z",
-"kredi": "PLOS (CC BY 4.0)",
-"yazar": "Ugochukwu Jacob Anyaneji, Ernest Oduro-Kwateng, Ibrahim Oluwatobi Kehinde +3",
-"ozet": "by Ugochukwu Jacob Anyaneji, Ernest Oduro-Kwateng, Ibrahim Oluwatobi Kehinde, Sizwe Ndlovu, Mahmoud E. Soliman, Nompumelelo P. Mkhwanazi Background Persistent latent HIV reservoirs constitute a major obstacle to viral eradication, despite advances in HIV treatment. Current latency reversal agents (LRAs) exhibit…",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014545",
-"kaynak": "plos-comp",
-"kaynak_ad": "PLOS Computational Biology",
-"tur": "makale",
-"baslik": "Learning complex temporal dependencies via local synaptic plasticity",
-"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014545",
-"tarih": "2026-12-22T14:00:00Z",
-"kredi": "PLOS (CC BY 4.0)",
-"yazar": "Julian Ng-Kee-Kwong, Mufeng Tang, Thomas Akam +1",
-"ozet": "by Julian Ng-Kee-Kwong, Mufeng Tang, Thomas Akam, Rafal Bogacz The ability to extract and exploit temporal structure across diverse tasks is central to human cognition. Neuroscientists have typically relied on recurrent neural networks (RNNs) trained with backpropagation through time (BPTT) when modelling neural and…",
 "sim": null,
 "alan": "biyoloji"
 },
