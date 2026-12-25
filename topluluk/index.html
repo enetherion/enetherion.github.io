@@ -281,6 +281,14 @@
   .toast.show { opacity:1; }
   .counts { display:flex; gap:16px; margin-top:8px; font-size:14px; }
   .counts b { color: var(--text); }
+  .counts a { color:inherit; text-decoration:none; padding:6px 0; margin:-6px 0; }
+  .counts a:hover { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+  .menu .pop button { white-space:nowrap; }
+  .menu .pop button.red { color:var(--red); }
+  .pcard { overflow:visible; }
+  .pcard .cover { border-radius:inherit; border-bottom-left-radius:0; border-bottom-right-radius:0; }
+  .pcard .inner > .row > .menu > button { min-width:44px; min-height:44px; }
+  .urow > button { flex:none; }
   .setup { border:1px dashed #3a4a70; }
   .media1 { margin-top:10px; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--border); }
   .media1 img, .media1 video { display:block; width:100%; height:auto; max-height:75vh; object-fit:contain; background:#000; }
@@ -504,7 +512,7 @@ const I18N = {
     dm_today: "today", dm_yest: "yesterday", dm_photo: "Photo", dm_video: "Video", dm_typing_off: "", dm_push_t: "Get message notifications on this device",
     dm_push_b: "Turn on", dm_push_ok: "Notifications are on", dm_orig_gone: "Original message unavailable",
     dm_copy: "Copy text", dm_copied: "Copied", dm_report: "Report message", dm_delete: "Delete my message", dm_reported_note: "Message hidden (reported)",
-    blk: "🚫 Block", unblk: "Unblock", blk_q: "Block @{u}? They won't be able to message you.", blk_done: "Blocked.", unblk_done: "Unblocked.", blk_info: "You blocked this person.",
+    blk: "Block", unblk: "Unblock", blk_q: "Block @{u}? They won't be able to message you.", blk_done: "Blocked.", unblk_done: "Unblocked.", pm_share: "Share profile", pm_copy: "Copy link", pm_copied: "Link copied", pm_report: "Report this person", pm_opts: "Options", fl_followers: "Followers", fl_following: "Following", fl_none1: "No followers yet.", fl_none2: "Not following anyone yet.", a_profile: "Profile", blk_info: "You blocked this person.",
     n_message: "sent you a message", n_gmessage: "New message in", g_mute: "🔕 Mute", g_unmute: "🔔 Unmute", g_muted: "Muted. You won't get notifications from this group.", g_unmuted: "Notifications are on for this group.",
     founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
     n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
@@ -621,7 +629,7 @@ const I18N = {
     dm_today: "bugün", dm_yest: "dün", dm_photo: "Fotoğraf", dm_video: "Video", dm_typing_off: "", dm_push_t: "Bu cihazda mesaj bildirimi al",
     dm_push_b: "Aç", dm_push_ok: "Bildirimler açık", dm_orig_gone: "Asıl mesaj artık yok",
     dm_copy: "Metni kopyala", dm_copied: "Kopyalandı", dm_report: "Mesajı şikâyet et", dm_delete: "Mesajımı sil", dm_reported_note: "Mesaj gizlendi (şikâyet edildi)",
-    blk: "🚫 Engelle", unblk: "Engeli kaldır", blk_q: "@{u} engellensin mi? Sana mesaj gönderemeyecek.", blk_done: "Engellendi.", unblk_done: "Engel kaldırıldı.", blk_info: "Bu kişiyi engelledin.",
+    blk: "Engelle", unblk: "Engeli kaldır", blk_q: "@{u} engellensin mi? Sana mesaj gönderemeyecek.", blk_done: "Engellendi.", unblk_done: "Engel kaldırıldı.", pm_share: "Profili paylaş", pm_copy: "Bağlantıyı kopyala", pm_copied: "Bağlantı kopyalandı", pm_report: "Kişiyi şikâyet et", pm_opts: "Seçenekler", fl_followers: "Takipçiler", fl_following: "Takip edilenler", fl_none1: "Henüz takipçisi yok.", fl_none2: "Henüz kimseyi takip etmiyor.", a_profile: "Profil", blk_info: "Bu kişiyi engelledin.",
     n_message: "sana mesaj gönderdi", n_gmessage: "Yeni grup mesajı:", g_mute: "🔕 Sessize al", g_unmute: "🔔 Sesi aç", g_muted: "Sessize alındı. Bu gruptan bildirim gelmeyecek.", g_unmuted: "Bu grubun bildirimleri açık.",
     founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
     n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
@@ -1536,6 +1544,63 @@ async function renderPost(id) {
 // =====================================================================
 // PROFİL SAYFASI
 // =====================================================================
+function profileMenu(pr, engelli, engelYaz) {
+  const m = el("div", "menu"), mb = el("button", "ghost", "⋯"), own = me && pr.id === me.id, yol = "/topluluk/?u=" + pr.username;
+  mb.setAttribute("aria-label", t("pm_opts")); mb.setAttribute("aria-haspopup", "menu"); m.append(mb);
+  mb.onclick = (e) => {
+    e.stopPropagation(); const acik = m.querySelector(".pop"); document.querySelectorAll(".pop").forEach((x) => x.remove()); if (acik) return;
+    const pop = el("div", "pop"), ek = (ad, is, sinif) => { const b = el("button", sinif || null, ad); b.type = "button"; b.onclick = is; pop.append(b); };
+    ek(t("pm_share"), () => BAG.paylas(yol));
+    ek(t("pm_copy"), async () => { const u = location.origin + yol; try { await navigator.clipboard.writeText(u); toast(t("pm_copied")); } catch { await askText(t("copy_manual"), u); } });
+    if (own) { ek(t("edit_profile"), () => openProfile(true)); ek(t("my_data_b"), () => go({ verilerim: 1 })); }
+    else {
+      ek(t("pm_report"), () => (session && me ? openReport({ person_id: pr.id }) : needLogin()), "red");
+      if (session && me) ek(engelli() ? t("unblk") : t("blk"), async () => {
+        const v = engelli(); if (!v && !await ask(t("blk_q").replace("{u}", pr.username))) return;
+        const res = v ? await sb.from("user_blocks").delete().eq("blocker", me.id).eq("blocked", pr.id) : await sb.from("user_blocks").insert({ blocker: me.id, blocked: pr.id });
+        if (res.error) return toast(t("error")); engelYaz(!v); toast(t(v ? "unblk_done" : "blk_done"));
+      }, engelli() ? "" : "red");
+    }
+    m.append(pop);
+  };
+  return m;
+}
+// Takipçiler / takip edilenler: 40'ar 40'ar yüklenir
+async function renderFollows(username, tur) {
+  const M = $("#main"); M.replaceChildren(); const ler = tur === "takipci";
+  const { data: pr } = await sb.from("profiles").select("id,username,display_name").eq("username", username).maybeSingle();
+  if (!pr) { M.append(el("div", "empty", t("not_found"))); return; }
+  const tb = el("div", "tabs"), bk = el("a", "back muted", "← @" + pr.username); bk.href = link({ u: pr.username }); bk.onclick = (e) => { e.preventDefault(); go({ u: pr.username }); }; tb.append(bk);
+  for (const [k, ad] of [["takipci", "fl_followers"], ["takip", "fl_following"]]) { const b = el("button", k === tur ? "on" : "", t(ad)); b.onclick = () => { if (k !== tur) { history.replaceState(null, "", link({ u: pr.username, liste: k })); route(); } }; tb.append(b); }
+  const list = el("div", "card"); list.style.padding = "0"; const more = el("button", "more", t("more")); more.hidden = true; M.append(tb, list, more);
+  const ben = ler ? "followee" : "follower", o = ler ? "follower" : "followee"; let n = 0;
+  async function page() {
+    more.disabled = true;
+    const { data, error } = await sb.from("follows").select(`created_at,p:profiles!follows_${o}_fkey(id,username,display_name,avatar,photo,bio)`).eq(ben, pr.id).order("created_at", { ascending: false }).order(o).range(n, n + 39);
+    more.disabled = false; if (!list.isConnected) return;
+    if (error) { if (!n) list.append(el("div", "empty", t("error"))); else toast(t("error")); return; }
+    const ps = data.map((x) => x.p).filter(Boolean); let ta = new Set();
+    if (session && me && ps.length) { const { data: f } = await sb.from("follows").select("followee").eq("follower", me.id).in("followee", ps.map((p) => p.id)); ta = new Set((f || []).map((x) => x.followee)); }
+    if (!n && !ps.length) list.append(el("div", "empty", t(ler ? "fl_none1" : "fl_none2")));
+    for (const p of ps) {
+      const row = el("a", "urow"); row.href = link({ u: p.username }); row.onclick = (e) => { e.preventDefault(); go({ u: p.username }); };
+      const info = el("div", "grow"); info.style.minWidth = "0"; const nm = el("div", "name", p.display_name), bd = badge(p.id); if (bd) nm.append(bd);
+      info.append(nm, el("div", "handle", "@" + p.username)); if (p.bio) info.append(el("div", "bio", p.bio)); row.append(avNode(p), info);
+      if (!me || p.id !== me.id) {
+        let on = ta.has(p.id); const b = el("button"), ciz = () => { b.className = on ? "on" : "primary"; b.textContent = t(on ? "following" : "follow"); }; ciz();
+        b.onclick = async (e) => {
+          e.preventDefault(); e.stopPropagation(); if (!session || !me) return needLogin(); b.disabled = true;
+          const res = on ? await sb.from("follows").delete().eq("follower", me.id).eq("followee", p.id) : await sb.from("follows").insert({ follower: me.id, followee: p.id });
+          b.disabled = false; if (res.error) return toast(t("error")); on = !on; ciz();
+        };
+        row.append(b);
+      }
+      list.append(row);
+    }
+    n += data.length; more.hidden = data.length < 40;
+  }
+  more.onclick = page; await page();
+}
 async function renderProfile(username) {
   const M = $("#main"); M.replaceChildren();
   const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); };
@@ -1554,7 +1619,10 @@ async function renderProfile(username) {
   const info = el("div", "grow"); const pn = el("div", "name", pr.display_name); const pbd = badge(pr.id); if (pbd) pn.append(pbd);
   info.append(pn, el("div", "handle", "@" + pr.username));
   r.append(avNode(pr, "av big"), info);
-  const acts = el("div", "pact");
+  let blocked = false;
+  if (session && me && pr.id !== me.id) { const { data: bk } = await sb.from("user_blocks").select("blocked").eq("blocker", me.id).eq("blocked", pr.id).maybeSingle(); blocked = !!bk; }
+  r.append(profileMenu(pr, () => blocked, (v) => { blocked = v; }));
+  const acts = el("div", "pact"), cn = el("div", "counts muted");
   if (session && me && pr.id === me.id) {
     const e = el("button", null, "✏️ " + t("edit_profile")); e.onclick = () => openProfile(true); acts.append(e);
     const vd = el("button", "ghost", t("my_data_b")); vd.onclick = () => go({ verilerim: 1 }); acts.append(vd);
@@ -1568,6 +1636,7 @@ async function renderProfile(username) {
                      : await sb.from("follows").insert({ follower: session.user.id, followee: pr.id });
       if (res.error) return toast(t("error"));
       on = !on; b.className = on ? "on" : "primary"; b.textContent = t(on ? "following" : "follow");
+      fr.count = Math.max(0, (fr.count || 0) + (on ? 1 : -1)); const n = cn.querySelector("[data-k=followers] b"); if (n) n.textContent = fr.count;
     };
     acts.append(b);
     if (me) {
@@ -1584,23 +1653,9 @@ async function renderProfile(username) {
     const a = el("a", null, linkIcon(href) + " " + href.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""));
     a.href = href; a.target = "_blank"; a.rel = "noopener nofollow ugc"; meta.append(a);
   }
-  if (session && me && pr.id !== me.id) {
-    const { data: bk } = await sb.from("user_blocks").select("blocked").eq("blocker", me.id).eq("blocked", pr.id).maybeSingle();
-    let blocked = !!bk;
-    const bb = el("button", "ghost small", blocked ? t("unblk") : t("blk")); bb.style.marginLeft = "auto";
-    bb.onclick = async () => {
-      if (!blocked && !await ask(t("blk_q").replace("{u}", pr.username))) return;
-      const res = blocked ? await sb.from("user_blocks").delete().eq("blocker", me.id).eq("blocked", pr.id)
-                          : await sb.from("user_blocks").insert({ blocker: me.id, blocked: pr.id });
-      if (res.error) return toast(t("error"));
-      blocked = !blocked; bb.textContent = blocked ? t("unblk") : t("blk"); toast(blocked ? t("blk_done") : t("unblk_done"));
-    };
-    c.append(bb);
-  }
   meta.append(el("span", null, "🗓 " + t("joined") + " " + new Date(pr.created_at).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { month: "long", year: "numeric" })));
   c.append(meta);
-  const cn = el("div", "counts muted");
-  for (const [n, k] of [[pc.count, "posts"], [fr.count, "followers"], [fg.count, "followings"]]) { const s = el("span"); s.append(el("b", null, String(n ?? 0)), " " + t(k)); cn.append(s); }
+  for (const [n, k, l] of [[pc.count, "posts"], [fr.count, "followers", "takipci"], [fg.count, "followings", "takip"]]) { const s = el(l ? "a" : "span"); s.dataset.k = k; if (l) { s.href = link({ u: pr.username, liste: l }); s.onclick = (e) => { e.preventDefault(); go({ u: pr.username, liste: l }); }; } s.append(el("b", null, String(n ?? 0)), " " + t(k)); cn.append(s); }
   c.append(cn);
   if (isAdmin() && pr.id !== me.id) {
     const { data: bl } = await sb.rpc("admin_bans");
@@ -1731,16 +1786,17 @@ async function renderAdmin() {
   if (!reps.length) M.append(el("div", "empty", t("a_none")));
   for (const r of reps) {
     const c = el("div", "card rep");
-    const top = el("div", "muted small", `${t("r_" + r.reason)} · ${t("a_by")} @${r.reporter} · ${ago(r.created_at)} · ${r.post_id ? "post" : r.comment_id ? "comment" : "✉️ message"} · ${r.report_count}×` + (r.hidden ? " · " + t("a_hidden") : "") + (r.author_banned ? " · " + t("a_banned") : ""));
+    const top = el("div", "muted small", `${t("r_" + r.reason)} · ${t("a_by")} @${r.reporter} · ${ago(r.created_at)} · ${r.post_id ? "post" : r.comment_id ? "comment" : r.person_id ? t("a_profile") : "✉️ message"} · ${r.report_count}×` + (r.hidden ? " · " + t("a_hidden") : "") + (r.author_banned ? " · " + t("a_banned") : ""));
     c.append(top);
     if (r.note) c.append(el("p", "muted small", "“" + r.note + "”"));
     c.append(el("p", "body", (r.author ? "@" + r.author + ": " : "") + (r.body ?? "—")));
     const acts = el("div", "acts");
     const btn = (txt, fn, color) => { const b = el("button", null, txt); if (color) b.style.color = color; b.onclick = fn; acts.append(b); };
-    const kind = r.post_id ? "post" : r.comment_id ? "comment" : "message", id = r.post_id || r.comment_id || r.message_id;
+    const kind = r.post_id ? "post" : r.comment_id ? "comment" : r.person_id ? "person" : "message", id = r.post_id || r.comment_id || r.message_id;
     if (r.post_id) btn(t("a_open"), () => go({ p: r.post_id }));
-    if (kind !== "message") btn(r.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide(kind, id, !r.hidden)) renderAdmin(); }, "#ffd36b");
-    btn(t("a_del"), async () => {
+    if (kind === "person") btn(t("a_open"), () => go({ u: r.author }));
+    if (kind === "post" || kind === "comment") btn(r.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide(kind, id, !r.hidden)) renderAdmin(); }, "#ffd36b");
+    if (kind !== "person") btn(t("a_del"), async () => {
       if (!await ask(t("del_q"))) return;
       const { error } = await sb.from(kind === "post" ? "posts" : kind === "comment" ? "comments" : "messages").delete().eq("id", id);
       toast(error ? t("error") : t("a_done")); renderAdmin();
@@ -2906,6 +2962,7 @@ async function route() {
   if (q.get("g")) return renderGroup(q.get("g"), q.get("sekme") || "akis", q.get("davet"));
   if (q.get("admin")) return renderAdmin();
   if (q.get("p")) return renderPost(+q.get("p"));
+  if (q.get("u") && ["takipci", "takip"].includes(q.get("liste"))) return renderFollows(q.get("u"), q.get("liste"));
   if (q.get("u")) return renderProfile(q.get("u"));
   if (q.has("ara")) return renderSearch(q.get("ara") || "");
   return renderFeed();
@@ -2931,6 +2988,7 @@ else {
   const { data } = await sb.auth.getSession();
   session = data.session;
   await loadMe();
+  if (isAdmin()) localStorage.setItem("sayma", "1"); // yöneticinin kendi ziyaretleri sayılmasın
   if (session && !me) await yedekGecis();
   renderHeader();
   if (session && !me) openProfile(false);

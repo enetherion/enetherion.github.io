@@ -10,6 +10,14 @@
     return s;
   }
   window.icon = icon;
+  // Ziyaret sayacı (Cloudflare Web Analytics, çerezsiz): yalnızca canlı sitede ve kişi izin verdiyse. "sayma": yöneticinin kendi cihazı.
+  // Adresinde giriş ya da davet anahtarı olan sayfalarda hiç yüklenmez.
+  window.sayacAc = () => {
+    try { if (location.hostname !== 'enetherion.com' || localStorage.getItem('istatistik') !== '1' || localStorage.getItem('sayma')) return; } catch { return; }
+    if (location.hash.includes('token') || /[?&](davet|yedek|code|token)/.test(location.search) || document.querySelector('script[data-cf-beacon]')) return;
+    const b = document.createElement('script'); b.type = 'module'; b.src = 'https://static.cloudflareinsights.com/beacon.min.js'; b.dataset.cfBeacon = JSON.stringify({ token: '8f89ca8226ce43478340fc60932d92b2', spa: false }); document.head.append(b);
+  };
+  window.sayacAc();
   // Arayüzde kullanılan emoji -> ikon
   const EMOJI = {
     '🧪':'flask','🔭':'telescope','👥':'users','🎬':'clapper','✉️':'mail','✉':'mail','🔔':'bell','🔕':'belloff','🔍':'search','➕':'plus','＋':'plus','+':null,

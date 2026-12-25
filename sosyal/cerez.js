@@ -1,11 +1,11 @@
-// Çerez / yerel depolama bilgilendirmesi ve yasal bağlantılar (yalnızca zorunlu depolama kullanıldığı için onay değil, bilgilendirme).
+// Yerel depolama bilgilendirmesi, ziyaret sayımı izni ve yasal bağlantılar. Sayaç yalnızca izin verilirse yüklenir (tema.js: sayacAc).
 (() => {
   const root = new URL(".", document.currentScript.src).pathname.replace(/sosyal\/$/, "");
   const L = () => (document.documentElement.lang || "").startsWith("tr") ? "tr" : "en";
   const T = {
-    tr: { msg: "Bu site yalnızca çalışması için gereken yerel depolamayı kullanır (oturum, dil). Reklam ya da izleme çerezi yok.", more: "Gizlilik", ok: "Tamam",
+    tr: { msg: "Reklam ya da izleme çerezi kullanmıyoruz. Siteye kaç kişinin geldiğini görmek için ziyaretini isimsiz olarak sayabilir miyiz?", more: "Ayrıntılar", ok: "İzin ver", no: "Hayır", say: "Ziyaret sayımı",
           privacy: "Gizlilik ve KVKK", terms: "Kullanım Şartları", req: "Veri talebi / iletişim", app: "Android uygulaması" },
-    en: { msg: "This site only uses the local storage it needs to work (session, language). No advertising or tracking cookies.", more: "Privacy", ok: "OK",
+    en: { msg: "We use no advertising or tracking cookies. May we count your visit anonymously, so we know how many people come here?", more: "Details", ok: "Allow", no: "No", say: "Visit counting",
           privacy: "Privacy", terms: "Terms of Use", req: "Data request / contact", app: "Android app" },
   };
   const css = document.createElement("style");
@@ -22,15 +22,17 @@
       for (const [href, txt] of [["sosyal/gizlilik.html", t.privacy], ["sosyal/kosullar.html", t.terms], ["topluluk/?talep=1", t.req], ["?uygulama=1", t.app]]) {
         const a = document.createElement("a"); a.href = href[0] === "?" ? root + "?lang=" + l + "#uygulama" : root + href + (href.includes("?") ? "&" : "?") + "lang=" + l; a.textContent = txt; box.append(a);
       }
+      // İzin sonradan da verilip geri alınabilsin
+      const s = document.createElement("a"); s.href = "#"; s.textContent = t.say; s.onclick = (e) => { e.preventDefault(); localStorage.removeItem("istatistik"); localStorage.removeItem("sayma"); draw(); }; box.append(s);
     }
     let bar = document.querySelector(".cz");
-    if (localStorage.getItem("depolama_bilgi") === "1") { if (bar) bar.remove(); return; }
+    if (localStorage.getItem("istatistik") || localStorage.getItem("sayma")) { if (bar) bar.remove(); return; }
     if (!bar) { bar = document.createElement("div"); bar.className = "cz"; bar.setAttribute("role", "region"); document.body.append(bar); }
     bar.replaceChildren();
     const p = document.createElement("p"); p.textContent = t.msg + " ";
     const a = document.createElement("a"); a.href = root + "sosyal/gizlilik.html?lang=" + l; a.textContent = t.more; p.append(a);
-    const b = document.createElement("button"); b.textContent = t.ok; b.onclick = () => { localStorage.setItem("depolama_bilgi", "1"); bar.remove(); };
-    bar.append(p, b);
+    const sec = (ad, v) => { const b = document.createElement("button"); b.textContent = ad; b.onclick = () => { localStorage.setItem("istatistik", v); localStorage.setItem("depolama_bilgi", "1"); bar.remove(); if (v === "1" && window.sayacAc) window.sayacAc(); }; return b; };
+    bar.append(p, sec(t.no, "0"), sec(t.ok, "1"));
   }
   draw();
   // Dil değişince metni yenile
