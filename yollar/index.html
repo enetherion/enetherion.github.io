@@ -36,8 +36,13 @@
 <meta name="description" content="Eight learning paths from easy to hard: motion, light, electricity, the sky, sound, matter, life and quantum. Kolaydan zora sıralı sekiz öğrenme yolu: hareket, ışık, elektrik, gökyüzü, ses, madde, canlılık ve kuantum.">
 <link rel="alternate" hreflang="tr" href="https://enetherion.com/yollar/?lang=tr">
 <link rel="alternate" hreflang="en" href="https://enetherion.com/yollar/?lang=en">
+<link rel="alternate" hreflang="es" href="https://enetherion.com/yollar/?lang=es">
+<link rel="alternate" hreflang="pt" href="https://enetherion.com/yollar/?lang=pt">
+<link rel="alternate" hreflang="de" href="https://enetherion.com/yollar/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://enetherion.com/yollar/?lang=fr">
+<link rel="alternate" hreflang="ar" href="https://enetherion.com/yollar/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://enetherion.com/yollar/">
-<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/yollar/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
+<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/yollar/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
 <meta property="og:site_name" content="Enetherion">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://enetherion.com/yollar/">
@@ -49,8 +54,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Learning paths","alternateName":"Öğrenme yolları","description":"Eight learning paths from easy to hard: motion, light, electricity, the sky, sound, matter, life and quantum.","url":"https://enetherion.com/yollar/","inLanguage":["tr","en"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Learning paths","alternateName":"Öğrenme yolları","description":"Eight learning paths from easy to hard: motion, light, electricity, the sky, sound, matter, life and quantum.","url":"https://enetherion.com/yollar/","inLanguage":["tr","en","es","pt","de","fr","ar"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
 <script src="/sosyal/hata.js" defer></script>
+<script src="/sosyal/dil.js?v=1"></script>
 <!--/META-->
 </head>
 <body>
@@ -69,7 +75,7 @@
   const el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const k in a) k === "class" ? (e.className = a[k]) : e.setAttribute(k, a[k]); e.append(...c); return e; };
   function ciz() {
     const i = lang === "tr" ? 0 : 1, u = T[lang], y = YOLLAR.find((x) => x.id === q.get("yol")); document.documentElement.lang = lang;
-    const dil = el("button", { class: "ghost", type: "button" }, lang === "tr" ? "EN" : "TR"); dil.setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçeye geç");
+    const dil = el("button", { id: "lang", class: "ghost", type: "button" }, lang === "tr" ? "EN" : "TR"); dil.setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçeye geç");
     dil.onclick = () => { lang = lang === "tr" ? "en" : "tr"; q.set("lang", lang); history.replaceState(null, "", "?" + q); ciz(); };
     M.replaceChildren(el("div", { class: "ust" }, el("a", { href: y ? "./?lang=" + lang : "../?lang=" + lang }, "← " + (y ? u.hep : u.geri)), dil));
     if (!y) {

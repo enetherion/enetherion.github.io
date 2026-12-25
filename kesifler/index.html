@@ -93,7 +93,7 @@
   header h1 { font-family:var(--serif) !important; font-size:clamp(34px,5vw,52px) !important; font-weight:520 !important; letter-spacing:-.02em; margin:14px 0 12px !important; line-height:1.05; }
   #filtAc { display:none; }
   @media (max-width:700px) {
-    main header { position:relative !important; display:block !important; } header #lang { position:absolute; right:0; top:0; }
+    main header { position:relative !important; display:block !important; } header #lang { position:absolute; right:0; top:0; } [dir=rtl] header #lang { right:auto; left:0; }
     header h1 { margin:10px 0 6px !important; } .sub { font-size:15px !important; line-height:1.5 !important; padding-bottom:0; }
     #filtAc { display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:6px 0; background:none !important; border:0 !important; color:var(--muted); font-size:13px; }
     #filtAc::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
@@ -106,7 +106,7 @@
   .search { background:#0d0f12 !important; border:1px solid var(--line2) !important; border-radius:8px !important; box-shadow:none !important; }
   .search:focus-within { border-color:rgba(233,180,90,.6) !important; }
   .search input { border:0 !important; background:transparent !important; box-shadow:none !important; }
-  .chips { flex-wrap:nowrap !important; overflow-x:auto; scrollbar-width:none; padding-bottom:4px; mask-image:linear-gradient(90deg,#000 92%,transparent); -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent); }
+  .chips { flex-wrap:nowrap !important; overflow-x:auto; scrollbar-width:none; padding-bottom:4px; mask-image:linear-gradient(90deg,#000 92%,transparent); -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent); } [dir=rtl] .chips { mask-image:linear-gradient(270deg,#000 92%,transparent) !important; -webkit-mask-image:linear-gradient(270deg,#000 92%,transparent) !important; }
   .chips::-webkit-scrollbar { display:none; }
   .chips button { white-space:nowrap; border-radius:4px !important; font-size:12.5px !important; padding:4px 10px !important; color:var(--muted); border-color:var(--line) !important; }
   .chips button.on { color:var(--text) !important; border-color:var(--line2) !important; background:var(--panel2) !important; }
@@ -145,8 +145,13 @@
 <meta name="description" content="Space and physics news, new arXiv papers and the classic papers that changed physics, in one place. Uzay ve fizik haberleri, yeni arXiv makaleleri ve fiziği değiştiren klasik makaleler tek yerde.">
 <link rel="alternate" hreflang="tr" href="https://enetherion.com/kesifler/?lang=tr">
 <link rel="alternate" hreflang="en" href="https://enetherion.com/kesifler/?lang=en">
+<link rel="alternate" hreflang="es" href="https://enetherion.com/kesifler/?lang=es">
+<link rel="alternate" hreflang="pt" href="https://enetherion.com/kesifler/?lang=pt">
+<link rel="alternate" hreflang="de" href="https://enetherion.com/kesifler/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://enetherion.com/kesifler/?lang=fr">
+<link rel="alternate" hreflang="ar" href="https://enetherion.com/kesifler/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://enetherion.com/kesifler/">
-<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/kesifler/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
+<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/kesifler/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
 <meta property="og:site_name" content="Enetherion">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://enetherion.com/kesifler/">
@@ -158,8 +163,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Discoveries","alternateName":"Keşifler","description":"Space and physics news, new arXiv papers and the classic papers that changed physics, in one place.","url":"https://enetherion.com/kesifler/","inLanguage":["tr","en"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Discoveries","alternateName":"Keşifler","description":"Space and physics news, new arXiv papers and the classic papers that changed physics, in one place.","url":"https://enetherion.com/kesifler/","inLanguage":["tr","en","es","pt","de","fr","ar"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
 <script src="/sosyal/hata.js" defer></script>
+<script src="/sosyal/dil.js?v=1"></script>
 <!--/META-->
 </head>
 <body>
@@ -327,7 +333,7 @@ const flag = (cc) => cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUp
 let regionNames = null;
 const enNames = new Intl.DisplayNames(["en"], { type: "region" });
 function countryName(cc) {
-  try { if (!regionNames || regionNames.lang !== lang) { regionNames = new Intl.DisplayNames([lang], { type: "region" }); regionNames.lang = lang; } return regionNames.of(cc); }
+  try { if (!regionNames || regionNames.lang !== lang) { regionNames = new Intl.DisplayNames([window.DIL || lang], { type: "region" }); regionNames.lang = lang; } return regionNames.of(cc); }
   catch { return cc; }
 }
 function flagsText(list) {
@@ -669,7 +675,7 @@ async function arsivOzet(o) {
 let wSeq = 0, wDil = "";
 const WDILLER = ["tr", "en", "de", "fr", "es", "pt", "it", "nl", "pl", "ru", "uk", "ar", "fa", "id", "zh", "ja", "ko"];
 function dilCiz() {
-  const s = $("#wdil"), ad = new Intl.DisplayNames([lang], { type: "language" });
+  const s = $("#wdil"), ad = new Intl.DisplayNames([window.DIL || lang], { type: "language" });
   const buyuk = (x) => x.charAt(0).toLocaleUpperCase(lang) + x.slice(1);
   s.replaceChildren(new Option(t("w_lang"), ""), ...WDILLER.map((k) => new Option(buyuk(ad.of(k)), k)));
   s.value = wDil; s.setAttribute("aria-label", t("w_langa"));

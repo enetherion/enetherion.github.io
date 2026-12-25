@@ -1,6 +1,14 @@
 {
-  "surum": "0.11.0",
+  "surum": "0.12.0",
   "boyut": "63 MB",
-  "tr": ["Gönderi arama", "Sohbet çöp kutusu", "Yeni sürüm bildirimi"],
-  "en": ["Post search", "Chat trash", "Update notice"]
+  "tr": [
+    "Arkadaşlar ve yakın arkadaşlar",
+    "Kimler görsün seçimi",
+    "Video ve kanal arama"
+  ],
+  "en": [
+    "Friends and close friends",
+    "Choose who can see it",
+    "Video and channel search"
+  ]
 }

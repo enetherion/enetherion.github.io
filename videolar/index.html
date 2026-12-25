@@ -140,8 +140,13 @@
 <meta name="description" content="Experiments, documentaries and explainers: science picks and community videos. Deneyler, belgeseller ve anlatımlar: bilim seçkisi ve topluluk videoları.">
 <link rel="alternate" hreflang="tr" href="https://enetherion.com/videolar/?lang=tr">
 <link rel="alternate" hreflang="en" href="https://enetherion.com/videolar/?lang=en">
+<link rel="alternate" hreflang="es" href="https://enetherion.com/videolar/?lang=es">
+<link rel="alternate" hreflang="pt" href="https://enetherion.com/videolar/?lang=pt">
+<link rel="alternate" hreflang="de" href="https://enetherion.com/videolar/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://enetherion.com/videolar/?lang=fr">
+<link rel="alternate" hreflang="ar" href="https://enetherion.com/videolar/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://enetherion.com/videolar/">
-<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/videolar/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
+<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/videolar/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
 <meta property="og:site_name" content="Enetherion">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://enetherion.com/videolar/">
@@ -153,8 +158,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Videos","alternateName":"Videolar","description":"Experiments, documentaries and explainers: science picks and community videos.","url":"https://enetherion.com/videolar/","inLanguage":["tr","en"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Videos","alternateName":"Videolar","description":"Experiments, documentaries and explainers: science picks and community videos.","url":"https://enetherion.com/videolar/","inLanguage":["tr","en","es","pt","de","fr","ar"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
 <script src="/sosyal/hata.js" defer></script>
+<script src="/sosyal/dil.js?v=1"></script>
 <!--/META-->
 </head>
 <body>
@@ -294,7 +300,7 @@ function header() {
   } else {
     const l = el("a", null, t("login")); l.href = "../topluluk/?lang=" + lang; l.className = "back"; l.style.display = "inline"; box.append(l);
   }
-  const lb = el("button", "ghost", lang === "tr" ? "EN" : "TR");
+  const lb = el("button", "ghost", lang === "tr" ? "EN" : "TR"); lb.id = "lang";
   lb.onclick = () => { lang = lang === "tr" ? "en" : "tr"; localStorage.setItem("lang", lang); const q = new URLSearchParams(location.search); q.set("lang", lang); history.replaceState(null, "", "?" + q); header(); route(); };
   box.append(lb);
 }

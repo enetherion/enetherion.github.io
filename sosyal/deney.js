@@ -12,7 +12,8 @@
   window.Deney = function (T) {
     const K = (window.DENEYLER || []).find((d) => d.id === T.id) || { ad: [T.id, T.id], oz: ["", ""], du: 2 };
     let L = q.get("lang") === "tr" || q.get("lang") === "en" ? q.get("lang") : (navigator.language || "").startsWith("tr") ? "tr" : "en";
-    const t = (a) => (Array.isArray(a) ? a[L === "tr" ? 0 : 1] : typeof a === "function" ? a(S) : a);
+    const D = window.dilCevir || ((x) => x); // es, pt, de, fr, ar: sosyal/dil.js
+    const t = (a) => D(Array.isArray(a) ? a[L === "tr" ? 0 : 1] : typeof a === "function" ? a(S) : a);
     const A = T.ayar || {}, S = { T, v: {}, W: 0, H: 0, zaman: 0, durdu: false, hiz: 1, RENK, YAZI };
     for (const k in A) S.v[k] = A[k].d;
 
@@ -141,7 +142,7 @@
       $("#hint").textContent = t(T.ipucu || ""); guncelle.forEach((f) => f()); olc();
     }
     const yuzde = (s) => (L === "en" ? s.replace(/^%(.+)$/, "$1%") : s);
-    const olc = () => { for (const [e, f] of olcEl) { const s = yuzde(String(f(S))); if (e.textContent !== s) e.textContent = s; } $("#bilgi").textContent = T.durum ? T.durum(S) : ""; guncelle.forEach((f) => f()); };
+    const olc = () => { for (const [e, f] of olcEl) { const s = D(yuzde(String(f(S)))); if (e.textContent !== s) e.textContent = s; } $("#bilgi").textContent = T.durum ? D(T.durum(S)) : ""; guncelle.forEach((f) => f()); };
 
     // ---------- dokunma
     const yer = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }; let bas = false;
