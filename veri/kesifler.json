@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-25T04:15:45Z",
+"guncellendi": "2026-12-25T05:18:48Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -19,7 +19,7 @@
 "ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
-"arxiv-gr": 15,
+"arxiv-gr": 0,
 "arxiv-matter": 15,
 "arxiv-particle": 15,
 "arxiv-phys": 15,
@@ -42,10 +42,10 @@
 "plos-comp": 20,
 "plos-climate": 20,
 "arxiv-ai": 15,
-"arxiv-math": 15,
+"arxiv-math": 0,
 "arxiv-bio": 15,
 "arxiv-earth": 12,
-"arxiv-mat": 12,
+"arxiv-mat": 0,
 "oa-tr": 6,
 "oa-asia": 6,
 "oa-mideast": 6,
@@ -918,6 +918,20 @@
 "alan": "tip"
 },
 {
+"id": "arxiv:2612.41444",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Nonlinearity-induced active cooling",
+"link": "https://arxiv.org/abs/2612.41444",
+"yazar": "Ruicheng Bao, Yijia Cheng, Jing-Bo Zeng +2",
+"tarih": "2026-12-24T18:59:09Z",
+"ozet": "Self-propelled particles stir their surroundings, so one expects a probe in an active bath of such particles to heat up. We prove that this intuition holds for linear dynamics but that nonlinear forces can overturn it. When a fixed structure breaks translation symmetry, the probe's fluctuations shift the bath between…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "cift-sarkac",
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.41411",
 "kaynak": "arxiv-quant",
 "kaynak_ad": "arXiv · Quantum",
@@ -930,6 +944,48 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.41408",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
+"link": "https://arxiv.org/abs/2612.41408",
+"yazar": "Hazel Mak",
+"tarih": "2026-12-24T18:43:56Z",
+"ozet": "We show that, up to isomorphism, the automorphism tower Aut^n(G) of a finite group G cannot be periodic unless it is constant. This answers a question of Simon Thomas in the negative. In other words, if the n-fold iterated automorphism group Aut^n(G) is isomorphic to G for some nge 1, then already Aut(G)cong G. The…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41406",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+"link": "https://arxiv.org/abs/2612.41406",
+"yazar": "Mehmet Iscan",
+"tarih": "2026-12-24T18:43:14Z",
+"ozet": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a last-place memory rule with a prepaid…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41404",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Distance based feature selection for microRNA-cancer classification",
+"link": "https://arxiv.org/abs/2612.41404",
+"yazar": "Aljosa Marjanovic, Annika Betken, Catharina Gerarda Maria Groothuis-Oudshoorn +2",
+"tarih": "2026-12-24T18:41:13Z",
+"ozet": "MicroRNA (miRNA) expression profiles are of interest as potential cancer biomarkers, but the large number of measured miRNAs and the need to consider combinations of features make informative panel selection challenging. We develop a geometry-driven feature selection framework that can be used to find subsets of…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.41402",
@@ -946,6 +1002,20 @@
 "alan": "matematik"
 },
 {
+"id": "arxiv:2612.41400",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Improved Analysis of Stein Variational Gradient Descent",
+"link": "https://arxiv.org/abs/2612.41400",
+"yazar": "Zijian Liu, Soumyadip Ghosh, Yingdong Lu +1",
+"tarih": "2026-12-24T18:38:45Z",
+"ozet": "Stein Variational Gradient Descent (SVGD) is a particle-based variational inference method that transports a collection of particles toward a target distribution through deterministic interacting updates. Existing convergence analyses of SVGD can broadly be divided into two regimes: Mean-Field SVGD, which studies the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
 "id": "arxiv:2612.41399",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -960,6 +1030,20 @@
 "alan": "matematik"
 },
 {
+"id": "arxiv:2612.41397",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+"link": "https://arxiv.org/abs/2612.41397",
+"yazar": "Muchan Deng, Xiaoyu Zhang, Shuai Wang +1",
+"tarih": "2026-12-24T18:37:23Z",
+"ozet": "A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier. In this paper, we reveal cross-carrier composition attacks, a new class of threats…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
 "id": "arxiv:2612.41393",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -972,6 +1056,34 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "matematik"
+},
+{
+"id": "arxiv:2612.41392",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "Waterproof River: An AI Tutor for Waterproof",
+"link": "https://arxiv.org/abs/2612.41392",
+"yazar": "Dick Arends, Pim Otte, Mikołaj Pujanek +1",
+"tarih": "2026-12-24T18:33:29Z",
+"ozet": "We introduce Waterproof River: An LLM-based tutor that augments the educational software Waterproof. In Waterproof, students can write proofs in controlled natural language. Waterproof River gives additional support with writing proofs in this form. We give an overview of its features, such as helping with syntax…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41391",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "CoreCalc: A Core Sequent Calculus Tool",
+"link": "https://arxiv.org/abs/2612.41391",
+"yazar": "Jørgen Villadsen",
+"tarih": "2026-12-24T18:33:08Z",
+"ozet": "We present a tool for teaching classical propositional logic using the sequent calculus. The tool is a concise formalization in the Isabelle proof assistant. The formalization shows that the proof system is sound and complete. The tool has been used for several years as a gentle introduction to propositional logic and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "ses",
+"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.41390",
@@ -1058,6 +1170,20 @@
 "alan": "fizik"
 },
 {
+"id": "arxiv:2612.41373",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "A spectator-oscillator proof of a spectral gap for the bosonic Moore-Read parent Hamiltonian",
+"link": "https://arxiv.org/abs/2612.41373",
+"yazar": "Alexander Seidel, Xiang Tang",
+"tarih": "2026-12-24T18:23:48Z",
+"ozet": "In this work, we introduce a spectator-oscillator formalism to study the spectral gap problem for fractional quantum Hall parent Hamiltonians. Specifically, we apply this formalism in detail to the parent Hamiltonian of the bosonic Moore-Read state at filling ν=1. We show how the permutation symmetry of the many-body…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.41370",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -1081,6 +1207,34 @@
 "yazar": "Umair Ahmed, Robert Stewart Cant",
 "tarih": "2026-12-24T18:22:05Z",
 "ozet": "The flame-wall interaction (FWI) of thermodiffusively unstable lean hydrogen-air flames in laminar boundary layers is investigated using pointwise adaptive mesh refinement (AMR) based direct numerical simulations at an equivalence ratio of 0.4, pressures of 1--40 bar and reactant temperatures of 300--700 K. To…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.41368",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+"link": "https://arxiv.org/abs/2612.41368",
+"yazar": "Yingxin Li, Mingqiao Liu, Kaiyu Jiang +8",
+"tarih": "2026-12-24T18:21:59Z",
+"ozet": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41365",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "New irrational 2d CFTs from boundary bootstrap",
+"link": "https://arxiv.org/abs/2612.41365",
+"yazar": "Dalimil Mazáč, Zechuan Zheng",
+"tarih": "2026-12-24T18:21:25Z",
+"ozet": "We identify five new candidate compact unitary two-dimensional conformal field theories with only Virasoro chiral symmetry at four central charges between 1 and 1.18. The smallest central charge we find is capprox 1.1175253, lower than any previously known example with c>1. Aided heavily by AI models, we start from…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
@@ -1110,6 +1264,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "optik",
 "alan": "kimya"
+},
+{
+"id": "arxiv:2612.41359",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Matrix Product Operator Intertwiners for Stochastic Circuits",
+"link": "https://arxiv.org/abs/2612.41359",
+"yazar": "Jimin Li, Frank Verstraete",
+"tarih": "2026-12-24T18:11:47Z",
+"ozet": "Duality transformations are widely found in equilibrium and out-of-equilibrium statistical mechanical systems, and the latter typically show richer complexity. In this work, we consider dualities in driven stochastic circuits and their implementation by matrix product operators (MPOs). Specifically, we generalise the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "devre",
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41357",
@@ -1182,6 +1350,20 @@
 "alan": "uzay"
 },
 {
+"id": "arxiv:2612.41344",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support",
+"link": "https://arxiv.org/abs/2612.41344",
+"yazar": "Tyler Morris, Carter Whitworth, Jennifer Martindale-Adams +5",
+"tarih": "2026-12-24T18:00:43Z",
+"ozet": "Informal caregivers of persons with Alzheimer's disease and related dementias often need timely, practical, and emotionally supportive guidance, yet existing large language model (LLM) evaluations for healthcare primarily emphasize clinical correctness, retrieval faithfulness, or general text quality. These criteria…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
 "id": "arxiv:2612.41341",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -1206,6 +1388,20 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "biyoloji"
+},
+{
+"id": "arxiv:2612.41338",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps",
+"link": "https://arxiv.org/abs/2612.41338",
+"yazar": "Mingzhi Zhang, Weijian Luo, Tianyang Hu +1",
+"tarih": "2026-12-24T17:59:09Z",
+"ozet": "Continuous diffusion language models (CDLMs) offer a promising approach to parallel text generation through iterative denoising. At inference time, a sampler turns the model's predictions into text, typically by simulating a probability-flow ODE. However, even accurate integration can produce incompatible combinations…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.41336",
@@ -1236,6 +1432,34 @@
 "alan": "biyoloji"
 },
 {
+"id": "arxiv:2612.41334",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+"link": "https://arxiv.org/abs/2612.41334",
+"yazar": "Xinyuan Xie, Zheng Yu, Ruijie Zhang +10",
+"tarih": "2026-12-24T17:56:57Z",
+"ozet": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41332",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+"link": "https://arxiv.org/abs/2612.41332",
+"yazar": "Yuchi Wang, Xinyu Fang, Rongyao Fang +7",
+"tarih": "2026-12-24T17:55:10Z",
+"ozet": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
 "id": "arxiv:2612.41327",
 "kaynak": "arxiv-astro",
 "kaynak_ad": "arXiv · Astrophysics",
@@ -1248,6 +1472,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "uzay"
+},
+{
+"id": "arxiv:2612.41325",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Large deviations in product-kernel aggregation: instantons, ensemble inequivalence and gel nucleation",
+"link": "https://arxiv.org/abs/2612.41325",
+"yazar": "R. Goutham, R. Rajesh, V. Subashri +1",
+"tarih": "2026-12-24T17:49:23Z",
+"ozet": "Using a path integral, we derive the exact large deviation function (LDF) of the particle number in product-kernel aggregation and the instantons that realize rare fluctuations. Along the instanton, the gel nucleates dynamically, and the cluster-mass distribution and gel fraction are obtained in closed form. The LDF…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41324",
@@ -1290,6 +1528,34 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "ruzgar",
 "alan": "kimya"
+},
+{
+"id": "arxiv:2612.41318",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "A Progressively Compensated Linear Indexer for Sparse Attention",
+"link": "https://arxiv.org/abs/2612.41318",
+"yazar": "Gramsci Li, Heng Xu, Lele Yang +3",
+"tarih": "2026-12-24T17:45:53Z",
+"ozet": "A few index heads can identify which keys deserve full scoring even when those heads cannot reliably select the final attention set. We exploit this difference in the Progressively Compensated Linear Indexer (PCLI). A linear scan uses activation rates from completed query blocks. The variant PCLI^dagger restores…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.41317",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
+"tur": "makale",
+"baslik": "When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State",
+"link": "https://arxiv.org/abs/2612.41317",
+"yazar": "Muralidhar Kurni, Ramesh Krishnamaneni",
+"tarih": "2026-12-24T17:45:44Z",
+"ozet": "An AI agent may plan offline without current authority to invoke tools. We study sound authorization under stale policy state using timebounded, authority-enforced predicate commitments (policy leases), not cached verdicts. Budgeted lease selection maximizes weighted certifiable ALLOW and DENY decisions under a…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "ses",
+"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.41316",
@@ -1565,8 +1831,8 @@
 },
 {
 "id": "arxiv:2612.41271",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
 "tur": "makale",
 "baslik": "And spacetime emerges as already being",
 "link": "https://arxiv.org/abs/2612.41271",
@@ -1575,7 +1841,7 @@
 "ozet": "Relativistic spacetime has incredible explanatory power and survived all experiments up to date. But when one tries to combine it with quantum theory, internal tensions of quantum theory seem to be amplified in the context of a block universe, eg. superpositions involving different spacetime geometries, the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "uzay"
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41269",
@@ -1621,8 +1887,8 @@
 },
 {
 "id": "arxiv:2612.41265",
-"kaynak": "arxiv-mat",
-"kaynak_ad": "arXiv · Materials",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "The coherent layer breathing mode modulates exciton hybridization in a moiré heterobilayer",
 "link": "https://arxiv.org/abs/2612.41265",
@@ -1631,7 +1897,7 @@
 "ozet": "Moiré superlattices in transition metal dichalcogenide (TMD) heterostructures provide a versatile platform for engineering correlated quantum phases and hybridized excitons. While twist-angle engineering and electrostatic gating enable static control of exciton hybridization, its manipulation on ultrafast timescales…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
-"alan": "kimya"
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41258",
@@ -1769,8 +2035,8 @@
 },
 {
 "id": "arxiv:2612.41232",
-"kaynak": "arxiv-mat",
-"kaynak_ad": "arXiv · Materials",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
 "tur": "makale",
 "baslik": "Discovery of Novel Second-Order Nonlinear Optical Materials via Ensemble Graph Neural Networks and First-Principles Calculations",
 "link": "https://arxiv.org/abs/2612.41232",
@@ -1779,7 +2045,7 @@
 "ozet": "Functional second-order nonlinear optical (NLO) crystals require a delicate balance of multiple, often competing properties. While a large second-harmonic generation (SHG) coefficient and a wide band gap are fundamental requirements, practical NLO performance also depends critically on refractive index, birefringence…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "optik",
-"alan": "kimya"
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41224",
@@ -1947,8 +2213,8 @@
 },
 {
 "id": "arxiv:2612.41188",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Conformal bootstrap for Conformal Loop Ensembles",
 "link": "https://arxiv.org/abs/2612.41188",
@@ -1957,7 +2223,7 @@
 "ozet": "Conformal field theory (CFT) and conformal loop ensembles (CLE) are two major approaches to 2D critical statistical models. However, the precise CFT structure underlying CLE has long remained elusive in mathematics. In this paper, we provide a comprehensive understanding of this CFT. In particular, we establish the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "matematik"
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41184",
@@ -2051,8 +2317,8 @@
 },
 {
 "id": "arxiv:2612.41167",
-"kaynak": "arxiv-mat",
-"kaynak_ad": "arXiv · Materials",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Nanoscale imaging of the domain wall strain tensor in a uniaxial ferroelectric",
 "link": "https://arxiv.org/abs/2612.41167",
@@ -2061,7 +2327,21 @@
 "ozet": "LiNbO3 is a uniaxial ferroelectric of technological importance, particularly in photonics. Domains and domain walls play a key role in its functionality. The strain field in ferroelectric domains and in the vicinity of ferroelectric domain walls in a periodically poled congruent LiNbO3 crystal was imaged by…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "kimya"
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.41166",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Mesoscopic irreversible thermodynamics: Microscopic foundations, macroscopic correspondence, and tests of coherent dynamics",
+"link": "https://arxiv.org/abs/2612.41166",
+"yazar": "Giorgio Sonnino",
+"tarih": "2026-12-24T15:55:31Z",
+"ozet": "Canonical commutation relations and a dimensionless quantization coefficient were introduced as postulates in an earlier formulation of mesoscopic irreversible thermodynamics. We investigate their microscopic foundations, physical interpretation, and experimental consequences. First, calibrated quantum Brownian…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41164",
@@ -2121,8 +2401,8 @@
 },
 {
 "id": "arxiv:2612.41144",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
 "tur": "makale",
 "baslik": "Thermodynamic and dynamical instability of the Canfora-Maeda black hole",
 "link": "https://arxiv.org/abs/2612.41144",
@@ -2143,6 +2423,20 @@
 "yazar": "Sabarnya Mitra",
 "tarih": "2026-12-24T15:34:45Z",
 "ozet": "We present in this proceeding a systematic finite-volume analysis of improved chiral order parameter on N_τ=8 lattices in (2+1)-flavor QCD for smaller-than-physical and physical light quark masses, using highly improved staggered fermions. We show results of this chiral observable on various lattices of differing…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "arxiv:2612.41110",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Triangular-lattice Toom's rule and the phase transition where it loses bistability",
+"link": "https://arxiv.org/abs/2612.41110",
+"yazar": "Chinmay Panchariya, David A. Huse",
+"tarih": "2026-12-24T15:21:19Z",
+"ozet": "We present and study a nonequilibrium ferromagnetic Ising model on the triangular lattice that is an analog of noisy Toom's rule dynamics. At low temperatures and applied fields, the ordered phase is fully bistable: the nonequilibrium dynamics removes finite domains of the other phase. We study the first-order phase…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
@@ -2177,8 +2471,8 @@
 },
 {
 "id": "arxiv:2612.41092",
-"kaynak": "arxiv-mat",
-"kaynak_ad": "arXiv · Materials",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Lattice-preserving polarization rotation in $β''$-In$_2$Se$_3$ under electric field and interlayer sliding",
 "link": "https://arxiv.org/abs/2612.41092",
@@ -2187,7 +2481,7 @@
 "ozet": "A direct current along the layers of ferroelectric β''-In_2Se_3 rotates its polarization, creates sliding faults and finally turns the crystal amorphous. Which part of the crystal yields first, and whether the lattice is damaged at that stage, remains unclear. We study this first step with density functional theory…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "elektrik",
-"alan": "kimya"
+"alan": "fizik"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
@@ -2296,6 +2590,20 @@
 "alan": "biyoloji"
 },
 {
+"id": "arxiv:2612.41056",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Order-to-disorder crossover in stacks of sequentially deposited tortuous rods",
+"link": "https://arxiv.org/abs/2612.41056",
+"yazar": "Emerson M. Alves, Juliana M. L. Rangel, Apiano F. Morais",
+"tarih": "2026-12-24T14:31:49Z",
+"ozet": "Rods deposited one at a time under gravity, lying along a common direction, form ordered stacks whose cross-section resembles a packing of disks. We study how this order is lost when the rods are tortuous, using rigid-body simulations of the sequential deposition of rods generated as random walks with tortuosity τ…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.41055",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -2382,6 +2690,20 @@
 "alan": "tip"
 },
 {
+"id": "arxiv:2612.41036",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Automatic differentiation in classical density functional theory: Techniques, tools, and tricks of the trade",
+"link": "https://arxiv.org/abs/2612.41036",
+"yazar": "Florian Sammüller",
+"tarih": "2026-12-24T14:16:20Z",
+"ozet": "We give a unified account of automatic differentiation techniques in the context of classical density functional theory and show how its variational structure ties in naturally with modern differentiable programming paradigms. Aside from the machine learning of neural density functionals, we argue in favor of…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.41031",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -2408,6 +2730,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gaz",
 "alan": "uzay"
+},
+{
+"id": "arxiv:2612.41027",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Thermoelectric Transport and Fano Resonance in a Quantum Dot Coupled to Majorana Zero Modes",
+"link": "https://arxiv.org/abs/2612.41027",
+"yazar": "Wei Wang, Zhen-Gang Zhu, Gang Su",
+"tarih": "2026-12-24T14:11:51Z",
+"ozet": "We systematically investigate the charge and thermoelectric transport properties of a single-level quantum dot coupled to Majorana zero modes and a finite Kitaev chain using the nonequilibrium Green's function formalism. By comparing the effective Majorana model with the microscopic Kitaev chain model, we examine the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "kuantum",
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41023",
@@ -2546,6 +2882,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "biyoloji"
+},
+{
+"id": "arxiv:2612.40981",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Performance limits of simultaneous three-terminal heat pumps",
+"link": "https://arxiv.org/abs/2612.40981",
+"yazar": "Xiaojie Sheng, Yingying Hu, Zhuolin Ye",
+"tarih": "2026-12-24T13:41:43Z",
+"ozet": "We determine the maximum coefficient of performance (COP) at a prescribed heating load for a heat engine and a heat pump operating simultaneously at equal mean work rates. In configuration A they share the cold reservoir and only the pump heats the intermediate reservoir. In B both machines heat the intermediate…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-multicomponent-workplace-physical.html",
@@ -2701,8 +3051,8 @@
 },
 {
 "id": "arxiv:2612.40862",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
 "tur": "makale",
 "baslik": "MLP Classification of cWB Triggers for Core-Collapse Supernovae Searches with a Single LIGO Detector",
 "link": "https://arxiv.org/abs/2612.40862",
@@ -4783,48 +5133,6 @@
 "alan": "yer"
 },
 {
-"id": "arxiv:2612.40230",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Exact Information States for Bounded-Budget Multi-Agent Recovery and Fault-Support Attribution",
-"link": "https://arxiv.org/abs/2612.40230",
-"yazar": "Wenyan Peng",
-"tarih": "2026-12-24T03:11:46Z",
-"ozet": "A coordinator delegates an exclusive resource to m agents; after asynchronous revocation, agent i may execute up to K_i in mathbb{N}_0 stale operations. We study worst-case recovery and post-hoc fault-support attribution under budgets K in mathbb{N}_0^m, attribution meaning fault-count support compatibility or…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.40227",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Beyond Consensus: Anchoring Self-Evolving Reasoning in Code Execution",
-"link": "https://arxiv.org/abs/2612.40227",
-"yazar": "Qiyuan Chen, Yuze Zhao, Jiahe Chen +2",
-"tarih": "2026-12-24T03:07:29Z",
-"ozet": "Reinforcement learning with verifiable rewards has driven strong progress in mathematical reasoning, but self-evolving methods that generate their own problems lack reference answers. Existing frameworks rely on the Solver's majority vote for pseudo-labels; this signal often fails on hard boundary problems and trains…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.40226",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Shortcut Learning From Sampled Candidate Lists in Temporal Link Prediction",
-"link": "https://arxiv.org/abs/2612.40226",
-"yazar": "Nipun Bansal",
-"tarih": "2026-12-24T03:06:22Z",
-"ozet": "Temporal link predictors are trained against sampled negatives and evaluated on sampled candidate lists, and both samplers shape what a ranker learns. In this paper, we study both on the Temporal Graph Benchmark (TGB), whose lists draw up to half of their negatives from the past destinations of the source. These lists…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "arxiv:2612.40217",
 "kaynak": "arxiv-particle",
 "kaynak_ad": "arXiv · Particles & Nuclei",
@@ -4837,34 +5145,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
-},
-{
-"id": "arxiv:2612.40216",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Astra-Attn: Adaptive Sparsity Through Routing and Allocation for Video Diffusion Transformers",
-"link": "https://arxiv.org/abs/2612.40216",
-"yazar": "Wenqi Zeng, Haotian Ma, YuAng Chen",
-"tarih": "2026-12-24T02:54:59Z",
-"ozet": "Sparse attention accelerates video diffusion by computing selected blocks exactly and approximating the rest. The same fraction of exact blocks can produce very different errors across heads and across generation requests. We introduce textbf{Astra-Attn} (Adaptive Sparsity Through Routing and Allocation), a…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.40201",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Near-IR spectroscopy for DESI quasars from Roman first-look grism data",
-"link": "https://arxiv.org/abs/2612.40201",
-"yazar": "Qiaoya Wu, Yue Shen, Ming-Yang Zhuang +2",
-"tarih": "2026-12-24T02:35:06Z",
-"ozet": "We present 1.0-1.9 μm slitless grism spectra of 715 DESI DR1 quasars observed during commissioning of the Nancy Grace Roman Space Telescope. The DESI and Roman spectra cover broad rest-frame wavelengths for these quasars, allowing comparisons of their rest UV/optical/NIR emission line properties. The Roman spectra…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.40186",
@@ -4892,20 +5172,6 @@
 "ozet": "For an Unruh--DeWitt detector accelerated uniformly for all time, a/2π appears in the decay rate of the response, the temperature assigned to each instant and the Planck factor. We show that these come apart when the acceleration is not uniform. For a detector coupled to one chiral sector of a massless field in 1+1…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "uzay"
-},
-{
-"id": "arxiv:2612.40184",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "A reliability score for Gaia DR4 asteroid rotation periods: period doubling and scanning-law aliases",
-"link": "https://arxiv.org/abs/2612.40184",
-"yazar": "Sehaj Hitesh Chawla",
-"tarih": "2026-12-24T02:16:34Z",
-"ozet": "Gaia Data Release 4 (DR4) gives rotation periods for about 55,500 asteroids from sparse photometry fitted with a triaxial ellipsoid, but no probability that a period is correct. We derive one from a comparison with the Asteroid Lightcurve Database (LCDB). For the 3696 asteroids with the most reliable LCDB periods…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "yorunge",
 "alan": "uzay"
 },
 {
@@ -7376,34 +7642,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "arxiv:2612.39769",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
-"link": "https://arxiv.org/abs/2612.39769",
-"yazar": "Weijie Lyu, Dingyi Dai, Ming-Hsuan Yang",
-"tarih": "2026-12-23T18:59:57Z",
-"ozet": "Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work. We…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.39768",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
-"link": "https://arxiv.org/abs/2612.39768",
-"yazar": "Yen-Jen Wang, Shuying Deng, Haozhe Jiang +3",
-"tarih": "2026-12-23T18:59:52Z",
-"ozet": "We present MimicNow, a humanoid motion-tracking framework that trains in 15 minutes on one consumer GPU and tracks all 129,514 BONES-SEED clips in simulation with zero failures. While recent trackers cover most motions, full coverage remains costly: SuperMimic requires 19.6 GPU-hours for zero failures, whereas…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "arxiv:2612.39764",
 "kaynak": "arxiv-quant",
 "kaynak_ad": "arXiv · Quantum",
@@ -7460,20 +7698,6 @@
 "alan": "matematik"
 },
 {
-"id": "arxiv:2612.39754",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
-"link": "https://arxiv.org/abs/2612.39754",
-"yazar": "Jihyuk Byun, Jungmyung Wi, Geewook Kim",
-"tarih": "2026-12-23T18:58:02Z",
-"ozet": "Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who will visit only one leaves four tables empty, while just refusing the request leaves the user with none. How much to do depends on the service, so an agent must…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "arxiv:2612.39753",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -7502,20 +7726,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.39747",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
-"link": "https://arxiv.org/abs/2612.39747",
-"yazar": "Kamrul Hasan",
-"tarih": "2026-12-23T18:54:28Z",
-"ozet": "Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the remaining time does to detection results. We define five channels through which time reaches flow features and audit six public releases.…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "arxiv:2612.39745",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -7530,20 +7740,6 @@
 "alan": "uzay"
 },
 {
-"id": "arxiv:2612.39744",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
-"link": "https://arxiv.org/abs/2612.39744",
-"yazar": "Lennart Röstel, Johannes Pitz, Leon Sievers +1",
-"tarih": "2026-12-23T18:53:43Z",
-"ozet": "We study purely tactile, goal-conditioned in-hand reorientation: a multi-fingered robotic hand manipulates an object to a desired goal pose using only joint position and torque measurements, without vision. Unlike prior work, we give the agent no information about the initial object pose, so it must identify the pose…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "arxiv:2612.39742",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -7556,34 +7752,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "matematik"
-},
-{
-"id": "arxiv:2612.39741",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
-"link": "https://arxiv.org/abs/2612.39741",
-"yazar": "Hongbo Zhao, Fanhu Zeng, Mingkun Yang +5",
-"tarih": "2026-12-23T18:53:21Z",
-"ozet": "Model merging provides a practical way to combine multiple experts into a single model without retraining or increasing inference cost. However, existing merging methods are largely developed for supervised fine-tuning and do not account for the distinctive structure of reinforcement learning with verifiable rewards…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.39739",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "The Harness: One Agent Harness for Anything that Acts",
-"link": "https://arxiv.org/abs/2612.39739",
-"yazar": "Sihan Xu, Zilin Wang, Hui Shen +11",
-"tarih": "2026-12-23T18:52:51Z",
-"ozet": "Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are skilled and fast but narrow; foundation models are general…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.39737",
@@ -7642,34 +7810,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.39729",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
-"link": "https://arxiv.org/abs/2612.39729",
-"yazar": "Chihan Cui, Yang Zhou, Ming Liu",
-"tarih": "2026-12-23T18:48:25Z",
-"ozet": "The transition from monolithic to chiplet-based GPUs challenges conventional LLM serving optimizations. Modern serving systems overlook physically distributed compute, memory, and I/O resources, causing performance anomalies during concurrent computation and communication. Diagnosing these anomalies is challenging…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "arxiv:2612.39727",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "A harness for evaluating coding agents that build surrogate models",
-"link": "https://arxiv.org/abs/2612.39727",
-"yazar": "Maxwell Bolt, Maurice Reimer, Ilias Bilionis",
-"tarih": "2026-12-23T18:47:43Z",
-"ozet": "Common engineering tasks, such as optimization and uncertainty quantification, require a large number of forward model solves and are often infeasible for expensive simulators. Approximating these simulators with machine learning surrogates pays the cost of training upfront to create an approximate model that computes…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "arxiv:2612.39728",
 "kaynak": "arxiv-math",
 "kaynak_ad": "arXiv · Mathematics",
@@ -7696,20 +7836,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "matematik"
-},
-{
-"id": "arxiv:2612.39725",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Axisymmetry-informed Neural Operators",
-"link": "https://arxiv.org/abs/2612.39725",
-"yazar": "Hao Tang, Jianwei Chen, Jiongyu Zhu +2",
-"tarih": "2026-12-23T18:46:55Z",
-"ozet": "Spherical neural operators have advanced operator learning on the sphere by exploiting group symmetries, with equivariance and invariance providing powerful inductive biases. However, such transformation laws are limited in characterizing the diverse physical responses. In this work, we explore a complementary…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.39719",
@@ -8462,20 +8588,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "arxiv:2612.39543",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "High-order unitary designs with optimal gate count and depth",
-"link": "https://arxiv.org/abs/2612.39543",
-"yazar": "Zimu Li, Zhengyi Han, Hexuan Li +2",
-"tarih": "2026-12-23T17:17:17Z",
-"ozet": "We prove that ancilla-free circuits of continuous one- and two-qudit gates on n qudits form multiplicative-error approximate unitary t-designs with simultaneously optimal gate count and circuit depth for all t=n^{Ω(1)}. In particular, our construction achieves Θ(nt/log n) gates and Θ(t/log n) depth at polynomial…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "devre",
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.39542",
@@ -9523,62 +9635,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.38789",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Competing active steering objectives can drive entanglement transitions",
-"link": "https://arxiv.org/abs/2612.38789",
-"yazar": "Samuel Morales, Reinhold Egger, Yuval Gefen +1",
-"tarih": "2026-12-23T10:32:48Z",
-"ozet": "We show that competing objectives in active steering protocols can drive an entanglement transition in ensembles of measurement-conditioned state trajectories. Varying the relative target weight at otherwise fixed resources produces a sharp change in the distribution of trajectory entanglement. The transition occurs…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gorelilik",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.38788",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Superconducting CISS effect: Hidden nonreciprocity in chiral ferromagnet/superconductor junctions",
-"link": "https://arxiv.org/abs/2612.38788",
-"yazar": "Andreas Costa, Jaroslav Fabian",
-"tarih": "2026-12-23T10:32:10Z",
-"ozet": "In normal two-terminal conductors, reciprocity forbids magnetization-odd conductance at arbitrary bias within the elastic single-particle scattering picture. This constraint challenges the interpretation of chirality-induced spin selectivity (CISS), typically observed in molecular junctions and reflecting the…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "manyetizma",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.38759",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Network Analysis of the Configuration Space of Penrose Tiling Quasicrystals with Phason Flips",
-"link": "https://arxiv.org/abs/2612.38759",
-"yazar": "Han Xie, Yilong Han",
-"tarih": "2026-12-23T10:05:59Z",
-"ozet": "Aperiodic tilings such as Penrose tilings are prototypical models of quasicrystals. A tiling's configuration space---all legal arrangements connected by local phason flips---is exponentially large in the number of tiles, so its global structure has been difficult to resolve. Here we propose a general method…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.38747",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Quantum Printing and Erasure: Structured-Light Manipulation of Skyrmions",
-"link": "https://arxiv.org/abs/2612.38747",
-"yazar": "Xiang Li, Avinash Pathapati, Yuefei Liu +1",
-"tarih": "2026-12-23T10:01:04Z",
-"ozet": "Light-matter interaction imprints optical spin (SAM) and orbital angular momentum (OAM) onto the magnetic order, nucleating skyrmions even in the absence of chiral interactions. This process exemplifies quantum printing, a general framework in which coherent optical information is imprinted into matter. We show that…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "yorunge",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.38746",
 "kaynak": "arxiv-mat",
 "kaynak_ad": "arXiv · Materials",
@@ -9673,20 +9729,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.38677",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "A comparative study of the three-band Emery and one-band Hubbard models for cuprates",
-"link": "https://arxiv.org/abs/2612.38677",
-"yazar": "Ping Xu, Xiaodong Wang, Shao-Hang Shi +4",
-"tarih": "2026-12-23T09:19:52Z",
-"ozet": "In this work, we perform a comparative study of the two-dimensional three-band Emery model and the one-band Hubbard model. These two models are closely related for cuprates by noting that the Emery model can be downfolded to a low-energy effective one-band Hubbard model via Zhang-Rice singlet. While both two models…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
-},
-{
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -9713,34 +9755,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.38610",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Mixed derivatives of the low-temperature pressure of the three-dimensional Ising model",
-"link": "https://arxiv.org/abs/2612.38610",
-"yazar": "ALLVERSE Team",
-"tarih": "2026-12-23T08:52:24Z",
-"ozet": "In the simple cubic Ising model, how does spin alignment between layers change as we strengthen the bonds within each layer? At zero field this response is the covariance per site of the two bond sums. We prove that at low temperature it satisfies no polynomial identity with coefficients rational in the two means per…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.38608",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Josephson diode effect in an artificially asymmetric superconducting interferometer",
-"link": "https://arxiv.org/abs/2612.38608",
-"yazar": "Yupeng Li, Anqi Wang, Yu Hong +11",
-"tarih": "2026-12-23T08:51:54Z",
-"ozet": "Since the discovery of the superconducting/Josephson diode effect (SDE/JDE), substantial research efforts have been directed toward performance enhancement and practical application exploration. While promising, the SDE's transition to widespread use depends on solving key challenges related to performance stability…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.38584",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -9755,48 +9769,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "arxiv:2612.38574",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
-"tur": "makale",
-"baslik": "Electrically switchable periodic-chaotic attractor in semiconductor lasers",
-"link": "https://arxiv.org/abs/2612.38574",
-"yazar": "Yang Chen, Yuanlong Fan, Yunzhi Zhu +8",
-"tarih": "2026-12-23T08:31:12Z",
-"ozet": "Semiconductor lasers have achieved control over optical mode characteristics through non-Hermitian physics. However, nonlinear coupling between the carriers and the optical field gives rise to distinct attractors that govern the long-term behaviour of the laser. How these attractors relate to non-Hermitian mode…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.38568",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Chaos Bounds for the Out-of-Time-Order Tensor from Eigenstate Thermalization",
-"link": "https://arxiv.org/abs/2612.38568",
-"yazar": "Xiao-Kan Guo",
-"tarih": "2026-12-23T08:29:55Z",
-"ozet": "The Maldacena-Shenker-Stanford (MSS) chaos bound follows from an out-of-time-order correlator (OTOC) model with the eigenstate thermalization hypothesis (ETH). Extending this derivation to the out-of-time-order tensor (OTOT) brings two themes into focus. The first concerns the input from ETH: in the Murthy--Srednicki…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "cift-sarkac",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.38566",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Surface participation of superconducting circuits from two capacitance calculations",
-"link": "https://arxiv.org/abs/2612.38566",
-"yazar": "Joseph Yaker, Nicolas Dirnegger",
-"tarih": "2026-12-23T08:28:43Z",
-"ozet": "The contribution of a thin dielectric layer to loss in a superconducting circuit is proportional to its surface participation, the fraction of electric energy stored in the layer. Direct evaluation typically requires resolving nanometer-scale features in millimeter-scale circuits. We instead infer surface…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "devre",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.38557",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -9809,20 +9781,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "arxiv:2612.38525",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Probing Phase Transitions from Sparse Spin Configuration Data with Categorical Flow Matching",
-"link": "https://arxiv.org/abs/2612.38525",
-"yazar": "Hsuan-Yu Wu, Daw-Wei Wang",
-"tarih": "2026-12-23T08:02:04Z",
-"ozet": "Theoretical studies of phase transitions usually assume a model Hamiltonian and compute observables numerically for comparison with experiment, a procedure limited to small sizes for many-body systems and able to test only the assumed model. Generative models trained directly on measured configurations offer a…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
@@ -12983,20 +12941,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "arxiv:2612.37745",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Learning to Control Topological Correlations in Superconducting Neural Fields",
-"link": "https://arxiv.org/abs/2612.37745",
-"yazar": "A. Barış Özgüler",
-"tarih": "2026-12-22T18:59:13Z",
-"ozet": "We control vortex pairing in simulated multiterminal Josephson junction arrays while keeping the distribution of global coherence close to a prescribed target. A neural controller inspects each phase configuration before choosing a perturbation. Its task is to set how often every possible pairing of vortices and…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "ruzgar",
-"alan": "fizik"
-},
-{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218221256.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -13079,20 +13023,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "arxiv:2612.37588",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Digital quantum simulation of thermal relaxation asymmetries and a quantum Otto engine on IBM quantum processors",
-"link": "https://arxiv.org/abs/2612.37588",
-"yazar": "Victoria Dordyay, Enrique Arroyo, Daniel Manzano",
-"tarih": "2026-12-22T17:52:44Z",
-"ozet": "However, digital quantum computers natively implement unitary gates, so simulating dissipative dynamics requires embedding non-unitary maps in a larger Hilbert space. Here we combine a Choi-Kraus decomposition of the thermal relaxation map, a unitary dilation of each Kraus operator, state purification and single-qubit…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-noctilucent-clouds-possibly.html",
@@ -13214,6 +13144,76 @@
 "kredi": "Phys.org",
 "sim": "yorunge",
 "alan": "yer"
+},
+{
+"id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004172",
+"kaynak": "plos-bio",
+"kaynak_ad": "PLOS Biology",
+"tur": "makale",
+"baslik": "Correction: Resistance mutation supply modulates the benefit of CRISPR immunity against virulent phages in Pseudomonas aeruginosa",
+"link": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004172",
+"tarih": "2026-12-22T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Rosanna C. T. Wright, Simon C. Lovell, Anna Richmond +7",
+"ozet": "by Rosanna C. T. Wright, Simon C. Lovell, Anna Richmond, Christian Harrison, Eleri Ashworth, Aras Kadioglu, Joanne L. Fothergill, Ville-Petri Friman, Edze R. Westra, Michael A. Brockhurst",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004169",
+"kaynak": "plos-bio",
+"kaynak_ad": "PLOS Biology",
+"tur": "makale",
+"baslik": "Correction: The RNA-binding protein RBM39 scaffolds an m 6 A-dependent RNA decay complex that destabilizes Tat transcripts and restricts HIV-1 reactivation",
+"link": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004169",
+"tarih": "2026-12-22T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Xiaohui Deng, Siyi Xie, Mo Zhou +15",
+"ozet": "by Xiaohui Deng, Siyi Xie, Mo Zhou, Quyu Yuan, Shuangxin Wu, Peiming Huang, Minghua Chen, Jianteng Zeng, Pengle Guo, Jie Qin, Cancan Chen, Jiaye Liu, Bingfeng Liu, Xin He, Liqin Sun, Hui Zhang, Linghua Li, Ting Pan",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-bio:https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004168",
+"kaynak": "plos-bio",
+"kaynak_ad": "PLOS Biology",
+"tur": "makale",
+"baslik": "Conscious monitoring brings spontaneous blinking into voluntary motor control",
+"link": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004168",
+"tarih": "2026-12-22T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Zengbo Xie, Qiuhai Yue, Huijun Wang +6",
+"ozet": "by Zengbo Xie, Qiuhai Yue, Huijun Wang, Feng Shu, Yuhui Huang, Pingping Qiu, Yiting Liu, Lanting Qiu, René Marois What is awareness for? The question is especially contested in the study of volition, where some accounts posit a causal role for awareness in voluntary action while others assign it mainly perceptual or…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015034",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Integrated network pharmacology and transcriptomic meta-analysis identifies Alternaria alternata metabolites and host targets relevant to HIV latency",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015034",
+"tarih": "2026-12-22T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Ugochukwu Jacob Anyaneji, Ernest Oduro-Kwateng, Ibrahim Oluwatobi Kehinde +3",
+"ozet": "by Ugochukwu Jacob Anyaneji, Ernest Oduro-Kwateng, Ibrahim Oluwatobi Kehinde, Sizwe Ndlovu, Mahmoud E. Soliman, Nompumelelo P. Mkhwanazi Background Persistent latent HIV reservoirs constitute a major obstacle to viral eradication, despite advances in HIV treatment. Current latency reversal agents (LRAs) exhibit…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014545",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Learning complex temporal dependencies via local synaptic plasticity",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014545",
+"tarih": "2026-12-22T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Julian Ng-Kee-Kwong, Mufeng Tang, Thomas Akam +1",
+"ozet": "by Julian Ng-Kee-Kwong, Mufeng Tang, Thomas Akam, Rafal Bogacz The ability to extract and exploit temporal structure across diverse tasks is central to human cognition. Neuroscientists have typically relied on recurrent neural networks (RNNs) trained with backpropagation through time (BPTT) when modelling neural and…",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-experimental-high-tide-outlook-months.html",
