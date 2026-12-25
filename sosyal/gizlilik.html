@@ -14,7 +14,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 <span class="lang"><a href="#" id="sw"></a></span>
 
 <section id="tr"><h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
-<p class="muted">Sürüm 2026-12-21 · Son güncelleme: 25 Aralık 2026 (gece yedekleri, video deposu, ziyaret sayımı, çevrim içi bilgisi, mesajlar, gruplar, videolar, GIF araması, veri indirme ve hesap silme eklendi) · 24 Aralık 2026 (yedek e-posta eklendi; deneylerdeki mikrofon ve hareket sensörü açıklandı)</p>
+<p class="muted">Sürüm 2026-12-21 · Son güncelleme: 25 Aralık 2026 (gece yedekleri, fotoğraf ve video yedeği, video deposu, ziyaret sayımı, çevrim içi bilgisi, mesajlar, gruplar, videolar, GIF araması, veri indirme ve hesap silme eklendi) · 24 Aralık 2026 (yedek e-posta eklendi; deneylerdeki mikrofon ve hareket sensörü açıklandı)</p>
 <p>Enetherion (“site”), bireysel olarak geliştirilen bir bilim platformudur. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) madde 10 uyarınca aydınlatma metni ve AB Genel Veri Koruma Tüzüğü (GDPR) kapsamında gizlilik bildirimidir.</p>
 <div class="box"><b>Kısaca:</b> Simülasyonlar ve Keşifler için hiçbir kişisel veri toplamıyoruz. Topluluğa katılırsan yalnızca hizmeti sunmak için gereken verileri işliyoruz. Reklam için profil çıkarmıyoruz, verini satmıyoruz, izleme çerezi kullanmıyoruz. Verini istediğin an indirebilir, hesabını kendin silebilirsin.</div>
 
@@ -51,7 +51,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 <p>Verilerini satmıyoruz. Siteyi çalıştırmak için şu hizmet sağlayıcıları kullanıyoruz; hepsi Türkiye dışındadır:</p>
 <ul>
 <li><b>Supabase</b> (veritabanı, giriş, dosya deposu) — sunucular AB'de (Almanya, Frankfurt).</li>
-<li><b>Cloudflare R2</b> (Videolar bölümündeki videolar) — depo Doğu Avrupa'da. Videolar gizli bir depoda tutulur ve yalnızca süreli bağlantılarla izlenir. 25 Aralık 2026'dan önce yüklenen videoların yedek kopyası bir süre daha Backblaze B2'de (ABD) durur.</li>
+<li><b>Cloudflare R2</b> (Videolar bölümündeki videolar) — depo Doğu Avrupa'da. Videolar gizli bir depoda tutulur ve yalnızca süreli bağlantılarla izlenir.</li>
+<li><b>Backblaze B2</b> (fotoğraf, video ve dosyaların gece yedekleri) — ABD. Gönderi fotoğrafları, profil resimleri ve mesajlarda gönderdiğin dosyalar şifrelenerek, Videolar bölümündeki videolar gizli bir depoda saklanır. Bir dosyayı sildiğinde yedekteki kopyası da en geç 30 gün içinde kalıcı olarak silinir.</li>
 <li><b>GitHub</b> (sitenin kendisi ve veritabanının gece yedekleri) — ABD. Yedekte hesap bilgileri, gönderiler ve mesajlar bulunur; fotoğraf ve video dosyaları bulunmaz. Yedekler şifrelenmiş olarak saklanır, şifreyi açan anahtar GitHub'da durmaz ve her yedek 30 gün sonra silinir.</li>
 <li><b>Resend</b> (e-posta ile giriş ve onay iletileri) — ABD; iletiler İrlanda'daki sunuculardan gönderilir. Yalnızca e-posta adresin ve giriş iletisi işlenir; açılma ya da tıklama takibi yapılmaz.</li>
 <li><b>Cloudflare Web Analytics</b> (yalnızca izin verirsen ziyaret sayımı) — ABD.</li>
@@ -89,7 +90,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 </section>
 
 <section id="en" hidden><h1>Privacy Policy</h1>
-<p class="muted">Version 2026-12-21 · Last updated: 25 December 2026 (nightly backups, video storage, visit counting, online status, messages, groups, videos, GIF search, data download and account deletion added) · 24 December 2026 (backup email added; microphone and motion sensor in experiments explained)</p>
+<p class="muted">Version 2026-12-21 · Last updated: 25 December 2026 (nightly backups, photo and video backups, video storage, visit counting, online status, messages, groups, videos, GIF search, data download and account deletion added) · 24 December 2026 (backup email added; microphone and motion sensor in experiments explained)</p>
 <p>Enetherion (“the site”) is an independently developed science platform. This is our privacy notice under the EU General Data Protection Regulation (GDPR) and the information notice required by Turkey's Personal Data Protection Law No. 6698 (KVKK), Article 10.</p>
 <div class="box"><b>In short:</b> we collect no personal data for Simulations and Discoveries. If you join the community, we process only what is needed to run it. We don't build advertising profiles, don't sell your data and don't use tracking cookies. You can download your data or delete your account yourself at any time.</div>
 
@@ -126,7 +127,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 <p>We don't sell your data. We use these service providers to run the site, all outside Turkey:</p>
 <ul>
 <li><b>Supabase</b> (database, sign-in, file storage) — servers in the EU (Frankfurt, Germany).</li>
-<li><b>Cloudflare R2</b> (videos in the Videos section) — stored in Eastern Europe. Videos are kept in a private bucket and can only be watched through short-lived links. Backup copies of videos uploaded before 25 December 2026 stay in Backblaze B2 (USA) for a while.</li>
+<li><b>Cloudflare R2</b> (videos in the Videos section) — stored in Eastern Europe. Videos are kept in a private bucket and can only be watched through short-lived links.</li>
+<li><b>Backblaze B2</b> (nightly backups of photos, videos and files) — USA. Post photos, profile pictures and files you send in messages are stored encrypted; videos from the Videos section are kept in a private bucket. When you delete a file, its backup copy is permanently deleted within 30 days as well.</li>
 <li><b>GitHub</b> (hosts the site and the nightly database backups) — USA. A backup holds account details, posts and messages, but not photo or video files. Backups are stored encrypted, the key that opens them is not kept on GitHub, and each one is deleted after 30 days.</li>
 <li><b>Resend</b> (sign-in and confirmation emails) — USA; emails are sent from servers in Ireland. Only your email address and the sign-in message are processed; opens and clicks are not tracked.</li>
 <li><b>Cloudflare Web Analytics</b> (visit counting, only if you allow it) — USA.</li>
