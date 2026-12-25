@@ -217,3 +217,36 @@ main > header .brandmark { margin-bottom: 14px; }
 }
 @media (max-width:800px) and (prefers-reduced-motion:reduce) { .pmobil .app > .panel, .pmobil .tutamac { transition:none !important; } }
 .composer textarea { padding:8px 10px !important; }
+
+/* ---------- menü ve onay (menu.js): uygulamadaki küçük açılır menünün aynısı */
+.mn-ort { position:fixed; inset:0; z-index:10060; }
+.mn { position:absolute; min-width:184px; max-width:min(300px, calc(100vw - 20px)); max-height:calc(100vh - 20px); overflow-y:auto; padding:4px 0; background:#1a1d22; border:1px solid #30343b; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.5); outline:none; animation:mnAc .13s var(--ease); }
+@keyframes mnAc { from { opacity:0; } }
+.mn button.mn-o { display:flex; justify-content:flex-start; gap:11px; width:100%; min-height:40px; padding:8px 16px 8px 13px; border:0; border-radius:0; background:transparent; color:#f1f0ec; font-size:14px; font-weight:500; text-align:left; }
+.mn button.mn-o .ic { width:17px; height:17px; color:#9a9da4; }
+.mn button.mn-o:hover, .mn button.mn-o:focus-visible { background:rgba(255,255,255,.06); outline:0; }
+.mn button.kirmizi, .mn button.kirmizi .ic { color:#ef7a78; }
+.mn-tep { display:grid; grid-template-columns:repeat(5,44px); justify-content:center; padding:0 5px 4px; margin-bottom:4px; border-bottom:1px solid var(--line); }
+.mn-tep button, .mn-hep button { width:44px; height:40px; padding:0; border:0; border-radius:8px; background:transparent; font-size:22px; line-height:1; }
+.mn-tep button:hover, .mn-hep button:hover { background:rgba(255,255,255,.06); }
+.mn-tep button.sec { background:var(--accent-soft); }
+.mn-tep button.ek .ic { width:30px; height:30px; padding:6px; border-radius:50%; background:#24272d; }
+.mn-hep { display:grid; grid-template-columns:repeat(6,1fr); max-height:300px; overflow-y:auto; padding:4px 6px; overscroll-behavior:contain; }
+.mn-hep button { width:100%; }
+.mn.genis { width:290px; }
+button.mn-d { flex:none; width:40px; height:40px; padding:0; color:var(--muted); }
+button.mn-d .ic { width:20px; height:20px; }
+button.mn-d[aria-expanded=true] { color:var(--text); background:rgba(255,255,255,.06); }
+dialog.onay { width:min(360px, calc(100vw - 32px)); padding:22px 20px 18px; border-radius:14px !important; animation:mnAc .15s var(--ease); }
+dialog.onay h2 { margin:0; font-size:19px !important; line-height:1.3; overflow-wrap:anywhere; }
+dialog.onay p { margin:8px 0 0; color:#9a9da4; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+dialog.onay input { width:100%; margin-top:14px; padding:10px 12px; }
+.onay-d { display:flex; gap:8px; margin-top:20px; }
+.onay-d button { flex:1; min-height:42px; border-radius:9px; }
+button.tehlike { color:#ef7a78 !important; border-color:rgba(239,122,120,.38); font-weight:600; }
+button.tehlike:hover, .onay-d button.tehlike { background:rgba(239,122,120,.12) !important; border-color:rgba(239,122,120,.55); }
+input[type=checkbox], input[type=radio] { accent-color:var(--accent); }
+select { appearance:none; -webkit-appearance:none; background:#0d0f12 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9da4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center !important; padding-right:32px !important; }
+.app select { padding-right:32px !important; }
+@media (prefers-reduced-motion:reduce) { .mn, dialog.onay { animation:none; } }
+h1 > .ic:first-child, h2 > .ic:first-child, h3 > .ic:first-child { margin-right:8px; } a.back > .ic:first-child { margin-right:6px; }

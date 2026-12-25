@@ -94,7 +94,7 @@
   .player.tall video { width:auto; max-width:100%; height:78vh; }
   .vt { font-size:20px; margin:12px 0 8px; line-height:1.3; overflow-wrap:anywhere; }
   .acts { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-  .pill { border-radius:999px; }
+  .pill { border-radius:6px; }
   .desc { background:var(--panel); border-radius:12px; padding:12px; margin-top:12px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:14.5px; line-height:1.5; }
   .desc.clamp { max-height:7.5em; overflow:hidden; }
   .status { display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; }
@@ -148,12 +148,11 @@
   <textarea id="rNote" maxlength="300" style="margin-top:8px;min-height:60px"></textarea>
   <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="ghost" id="rCancel"></button><button class="primary" id="rSend"></button></div>
 </dialog>
-<dialog id="dAsk"><p id="askT" style="margin-top:0;white-space:pre-wrap"></p><input id="askI" hidden>
-  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="ghost" id="askNo"></button><button class="primary" id="askYes"></button></div></dialog>
 <div class="toast" id="toast"></div>
 
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/baglanti.js"></script>
+<script src="/sosyal/menu.js"></script>
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
 import { ayrintiFormu, kunye, metin, STIL } from "./ayrinti.js";
@@ -180,7 +179,7 @@ const I18N = {
     u_need: "Yüklemek için içerik kutusunu işaretle.", u_daily: "Bugünlük yükleme sınırına (5 video) ulaştın.", u_full: "Video deposu doldu. Yönetici yer açana kadar yükleme yapılamıyor.",
     u_off: "Video yükleme henüz kurulmadı.", u_profile: "Önce Topluluk'ta profilini oluştur.", u_banned: "Hesabın engellendiği için yükleme yapamazsın.",
     u_hevc: "Videon en fazla 1080p ve izlemeye uygun boyuta otomatik sıkıştırılır; iPhone (HEVC) videoları da her tarayıcıda açılan MP4'e çevrilir.", u_comp: "Sıkıştırılıyor…", u_will: "Yüklemeden önce sıkıştırılacak: {a} → yaklaşık {b} ({p})", u_asis: "Sıkıştırma gerekmiyor ({a}), olduğu gibi yüklenecek.", u_cfail: "Bu tarayıcı videoyu sıkıştıramadı. Chrome ya da Edge'in güncel sürümünü dene.", u_keep: "Sıkıştırma ve yükleme bitene kadar bu sayfayı kapatma.", u_probe: "Video inceleniyor…", u_ready: "Video hazır ({a}). Yükle'ye basınca gönderilecek.", u_net: "Yükleme sırasında bağlantı koptu. İnternetini kontrol edip tekrar dene.",
-    del_q: "Bu video kalıcı olarak silinsin mi?", r_title: "Videoyu şikâyet et", r_note: "Ayrıntı (isteğe bağlı)", r_send: "Gönder", cancel: "Vazgeç", ok: "Tamam", reported: "Şikâyetin alındı. Teşekkürler!",
+    del_q: "Bu video silinsin mi? Yorumları ve beğenileriyle birlikte kalıcı olarak silinir.", com_del_q: "Bu yorum silinsin mi? Geri getirilemez.", r_title: "Videoyu şikâyet et", r_note: "Ayrıntı (isteğe bağlı)", r_send: "Gönder", cancel: "Vazgeç", ok: "Tamam", reported: "Şikâyetin alındı. Teşekkürler!",
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret", r_sexual: "Cinsel içerik", r_violence: "Şiddet", r_misinfo: "Yanlış bilgi", r_child: "Çocuk istismarı", r_notscience: "Bilimsel değil", r_other: "Diğer",
     admin: "🛡 Video yönetimi", a_pending: "Bilim onayı bekleyenler", a_reports: "Video şikâyetleri", a_ok: "✔ Bilime al", a_no: "✖ Genel'de kalsın",
     a_hide: "Gizle", a_show: "Göster", a_dismiss: "Şikâyeti kapat", a_none: "Bekleyen yok.", a_done: "Yapıldı", error: "Bir şeyler ters gitti. Tekrar dene.",
@@ -205,7 +204,7 @@ const I18N = {
     u_need: "Tick the content box to upload.", u_daily: "You reached today's upload limit (5 videos).", u_full: "Video storage is full. Uploads are paused until space is freed.",
     u_off: "Video uploads aren't set up yet.", u_profile: "Create your profile in Community first.", u_banned: "Your account is blocked from uploading.",
     u_hevc: "Your video is compressed to at most 1080p and a streaming-friendly size; iPhone (HEVC) videos are converted to MP4 that plays everywhere.", u_comp: "Compressing…", u_will: "Will be compressed before upload: {a} → about {b} ({p})", u_asis: "No compression needed ({a}); uploading as is.", u_cfail: "This browser couldn't compress the video. Try a recent Chrome or Edge.", u_keep: "Keep this page open until compression and upload finish.", u_probe: "Checking the video…", u_ready: "Video ready ({a}). It is sent when you press Upload.", u_net: "The connection dropped during upload. Check your internet and try again.",
-    del_q: "Delete this video permanently?", r_title: "Report video", r_note: "Details (optional)", r_send: "Send", cancel: "Cancel", ok: "OK", reported: "Thanks, we got your report.",
+    del_q: "Delete this video? It is deleted permanently with its comments and likes.", com_del_q: "Delete this comment? This cannot be undone.", r_title: "Report video", r_note: "Details (optional)", r_send: "Send", cancel: "Cancel", ok: "OK", reported: "Thanks, we got your report.",
     r_spam: "Spam or ads", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence", r_misinfo: "Misinformation", r_child: "Child abuse", r_notscience: "Not scientific", r_other: "Other",
     admin: "🛡 Video moderation", a_pending: "Waiting for science review", a_reports: "Video reports", a_ok: "✔ Add to Science", a_no: "✖ Keep in General",
     a_hide: "Hide", a_show: "Unhide", a_dismiss: "Dismiss", a_none: "Nothing waiting.", a_done: "Done", error: "Something went wrong. Try again.",
@@ -252,15 +251,7 @@ const link = (q) => "?" + new URLSearchParams({ ...q, lang }).toString();
 function go(q) { history.pushState(null, "", link(q)); route(); scrollTo(0, 0); }
 window.spaGo = (q) => { delete q.lang; go(q); };
 window.addEventListener("popstate", route);
-function dlg(msg, input) {
-  return new Promise((res) => {
-    const d = $("#dAsk"); $("#askT").textContent = msg; const i = $("#askI"); i.hidden = !input; i.value = "";
-    $("#askYes").textContent = t("ok"); $("#askNo").textContent = t("cancel");
-    const done = (v) => { d.close(); res(v); };
-    $("#askYes").onclick = () => done(input ? i.value : true); $("#askNo").onclick = () => done(input ? null : false);
-    d.oncancel = () => res(input ? null : false); d.showModal(); if (input) i.focus();
-  });
-}
+const dlg = (msg, evet = t("del")) => onayla(msg, { evet, kirmizi: true });
 
 let sb, session = null, me = null, isAdmin = false, admins = new Set();
 BAG.kur({ sb: () => sb, me: () => me, lang: () => lang, toast: (m) => toast(m) });
@@ -475,13 +466,10 @@ async function renderWatch(id) {
   const sh = el("button", "pill", t("share"));
   sh.onclick = () => BAG.paylas("/videolar/?v=" + v.id, v.title);
   row.append(lb, sh);
-  if (me && me.id !== v.user_id) { const rp = el("button", "pill ghost", t("report")); rp.onclick = () => openReport(v.id); row.append(rp); }
-  if (me && me.id === v.user_id) { const e = el("button", "pill", metin(lang, "edit")); e.onclick = () => go({ duzenle: v.id }); row.append(e); }
-  if (me && (me.id === v.user_id || isAdmin)) {
-    const d = el("button", "pill ghost", t("del")); d.style.color = "var(--red)";
-    d.onclick = async () => { if (!await dlg(t("del_q"))) return; const r = await fn({ a: "delete", id: v.id }); if (r.ok) { toast(t("a_done")); go({}); } else toast(t("error")); };
-    row.append(d);
-  }
+  if (me) row.append(menuDugme(() => [
+    ...(me.id === v.user_id ? [{ ad: metin(lang, "edit"), ic: "pencil", is: () => go({ duzenle: v.id }) }] : [{ ad: t("report"), ic: "flag", kirmizi: true, is: () => openReport(v.id) }]),
+    ...(me.id === v.user_id || isAdmin ? [{ ad: t("del"), ic: "trash", kirmizi: true, is: async () => { if (!await dlg(t("del_q"))) return; const r = await fn({ a: "delete", id: v.id }); if (r.ok) { toast(t("a_done")); go({}); } else toast(t("error")); } }] : []),
+  ]));
   left.append(row);
   if (v.visibility !== "public") { const s = el("span", "status wait", bilgiAd(GOR, v.visibility, lang)); s.style.cssText = "margin:10px 8px 0 0"; left.append(s); }
   if (v.sci_status !== "none") {
@@ -521,10 +509,9 @@ async function renderWatch(id) {
       top.append(nm, el("span", "muted", " · " + ago(c.created_at)));
       const cb = el("div", "b"), ck = BAG.yaz(cb, c.body); w.append(top, cb); if (ck) w.append(ck);
       if (me && (me.id === c.user_id || me.id === v.user_id || isAdmin)) {
-        const x = el("button", "ghost small", "🗑"); x.onclick = async () => { if (!await dlg(t("del_q").replace(/video/i, "yorum"))) return; await sb.from("video_comments").delete().eq("id", c.id); loadComments(); };
-        w.append(x);
-      }
-      r.append(w); cl.append(r);
+        const x = menuDugme(() => [{ ad: t("del"), ic: "trash", kirmizi: true, is: async () => { if (!await dlg(t("com_del_q"))) return; await sb.from("video_comments").delete().eq("id", c.id); loadComments(); } }]);
+        r.append(w, x);
+      } else r.append(w); cl.append(r);
     }
   }
   loadComments();
@@ -759,7 +746,7 @@ async function renderAdmin() {
     const h = el("button", null, r.hidden ? t("a_show") : t("a_hide")); h.onclick = () => act(sb.rpc("admin_video_hide", { vid: r.video_id, hide: !r.hidden }));
     const out = el("button", null, t("a_no")); out.title = "Bilim bölümünden çıkar"; out.hidden = r.sci_status !== "approved";
     out.onclick = () => act(sb.rpc("admin_video_science", { vid: r.video_id, approve: false }));
-    const d = el("button", null, t("del")); d.style.color = "var(--red)";
+    const d = el("button", "tehlike", t("del"));
     d.onclick = async () => { if (!await dlg(t("del_q"))) return; const x = await fn({ a: "delete", id: r.video_id, why: t("r_" + r.reason) }); toast(x.ok ? t("a_done") : t("error")); renderAdmin(); };
     const ds = el("button", "ghost", t("a_dismiss")); ds.onclick = () => act(sb.rpc("admin_video_dismiss", { rid: r.id }));
     c.append(a, w, h, out, d, ds); M.append(c);

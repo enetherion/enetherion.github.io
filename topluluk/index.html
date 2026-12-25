@@ -66,9 +66,10 @@
   .gform label.r input { width:auto; margin-top:3px; }
   .gform label.r:has(input:checked) { border-color:var(--accent); }
   .sname { font-size:12px; font-weight:700; color:var(--accent); margin-bottom:2px; }
-  .mrole { font-size:11px; font-weight:700; color:#ffd36b; margin-left:6px; }
+  .mrole { font-size:11px; font-weight:700; color:var(--accent); margin-left:6px; }
   @media (max-width:640px) { .gform .two { grid-template-columns:1fr; } }
   .card { background: var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; margin:10px 0; }
+  .ekd { white-space:nowrap; } @media (max-width:640px) { .ekd { width:40px; height:40px; padding:0; } .ekd span { display:none; } .ekd .ic { width:20px; height:20px; } }
   .composer textarea { background: transparent; border:0; padding:4px 0; min-height:70px; }
   .row { display:flex; gap:10px; align-items:center; }
   .grow { flex:1; min-width:0; }
@@ -101,8 +102,9 @@
   .bub.them { align-self:flex-start; border-bottom-left-radius:4px; }
   .bub .tm { display:block; font-size:11px; color:var(--muted); margin-top:3px; }
   .bub.me .tm { color:#b9c9ee; text-align:right; }
-  .bub .mx { position:absolute; top:2px; right:-26px; background:none; border:0; color:var(--muted); padding:2px 4px; font-size:14px; cursor:pointer; }
-  .bub.them .mx { right:auto; left:auto; right:-26px; }
+  .bub .mx { position:absolute; top:0; right:-34px; width:32px; height:32px; background:none; border:0; color:var(--faint); padding:0; cursor:pointer; }
+  .bub .mx:hover, .bub .mx[aria-expanded=true] { color:var(--text); background:none; } .bub .mx .ic { width:17px; height:17px; }
+  .bub.them .mx { left:auto; right:-34px; }
   .bub.gone { opacity:.55; font-style:italic; }
   .chatbar { display:flex; gap:6px; padding:10px; border-top:1px solid var(--border); }
   .chatbar textarea { flex:1; min-height:42px; max-height:140px; resize:vertical; }
@@ -111,10 +113,6 @@
   .chatfull { position:fixed; inset:0; z-index:40; background:var(--bg); display:flex; flex-direction:column; height:100dvh; }
   .chead { display:flex; align-items:center; gap:10px; padding:8px max(12px, calc((100% - 860px) / 2)); border-bottom:1px solid var(--border); background:var(--panel); }
   .chead .ghost { font-size:20px; padding:4px 10px; }
-  .csil { flex:none; display:grid; place-items:center; width:40px; height:40px; padding:0 !important; background:none; border:0; color:var(--muted); border-radius:10px; }
-  .csil:hover, .csil:focus-visible { color:var(--red, #ef6f6c); }
-  .csil[hidden] { display:none; }
-  .csil svg { width:18px; height:18px; }
   .chatfull .chat { flex:1; min-height:0; max-height:none; overflow-y:auto; padding:14px max(12px, calc((100% - 860px) / 2)); }
   .dmsafe { align-self:center; text-align:center; max-width:560px; margin:4px 0 10px; }
   .chatfull .chatbar { padding:8px max(10px, calc((100% - 860px) / 2)); border-top:1px solid var(--border); background:var(--panel); align-items:flex-end; }
@@ -128,10 +126,6 @@
   .aopt { display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:14px; padding:11px 14px; font-size:15px; text-align:left; width:100%; background:transparent; border:0; border-radius:10px; }
   .aopt:hover, .aopt:active { background:var(--panel2); }
   .aopt .ai { font-size:22px; width:28px; text-align:center; }
-  .sheetbg { position:fixed; inset:0; z-index:60; background:rgba(3,5,10,.6); display:flex; align-items:flex-end; justify-content:center; }
-  .sheet { width:min(460px,100%); background:var(--panel); border:1px solid var(--border); border-radius:16px 16px 0 0; padding:8px 8px calc(10px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:2px; }
-  .sheet .aopt.danger { color:#ff7b86; }
-  .sheet .grab { width:40px; height:4px; border-radius:2px; background:var(--border); margin:4px auto 8px; }
   .pact { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .pact button { flex:1 1 140px; white-space:nowrap; }
   .pcard .inner .row .grow { min-width:0; }
@@ -150,7 +144,7 @@
   .gifnote { text-align:right; margin-top:4px; }
   .pollform { display:flex; flex-direction:column; gap:8px; }
   .bub { overflow-wrap:anywhere; display:block; }
-  .bub.me .mx { right:auto; left:-26px; }
+  .bub.me .mx { right:auto; left:-34px; }
   .bub .txt { white-space:pre-wrap; }
   .bub.att { max-width:min(78%, 380px); }
   .bub .txt.clamp { display:-webkit-box; -webkit-line-clamp:14; -webkit-box-orient:vertical; overflow:hidden; }
@@ -196,14 +190,8 @@
   @keyframes trayIn { from { opacity:0; transform:translateY(8px) scale(.96); } }
   @keyframes slideUp { from { opacity:0; transform:translateY(6px); } }
   @keyframes fadeIn { from { opacity:0; } }
-  .sheetbg { animation:fadeIn .18s ease; } .sheetbg .sheet { animation:sheetUp .26s cubic-bezier(.2,.8,.2,1); }
-  .sheetbg.out { opacity:0; transition:opacity .18s; } .sheetbg.out .sheet { transform:translateY(30px); transition:transform .18s; }
-  @keyframes sheetUp { from { transform:translateY(40px); opacity:.4; } }
-  .rxrow { display:grid; grid-template-columns:repeat(5, 1fr); gap:4px; padding:4px 4px 10px; margin-bottom:6px; border-bottom:1px solid var(--border); }
-  .rxe { background:none; border:0; font-size:24px; line-height:1; padding:6px; border-radius:10px; cursor:pointer; transition:transform .12s, background .15s; }
-  .rxe:active { transform:scale(1.25); } .rxe.on { background:rgba(233,180,90,.16); }
   #main { animation:fadeIn .2s ease; }
-  @media (prefers-reduced-motion: reduce) { .chat .bub, .chatfull .tray, .sheetbg, .sheetbg .sheet, .replybar, #main, .seenline { animation:none !important; } }
+  @media (prefers-reduced-motion: reduce) { .chat .bub, .chatfull .tray, .replybar, #main, .seenline { animation:none !important; } }
   .stk { font-size:72px; line-height:1.1; }
   .stkl { font-size:12px; color:var(--muted); }
   .dm1 img, .dmgif, .dmvid { display:block; width:100%; max-height:420px; object-fit:contain; border-radius:12px; background:#000; cursor:zoom-in; margin-bottom:4px; }
@@ -262,25 +250,18 @@
   dialog .f { display:flex; flex-direction:column; gap:10px; }
   .or { text-align:center; color:var(--muted); font-size:12.5px; margin:6px 0; }
   .google { display:flex; align-items:center; justify-content:center; gap:10px; background:#fff; color:#1f1f1f; border-color:#fff; font-weight:600; }
-  .rxmore { color:var(--muted); font-size:22px; } .rxall { display:grid; grid-template-columns:repeat(8,1fr); max-height:46vh; overflow-y:auto; padding:8px; overscroll-behavior:contain; } .rxall .rxe { font-size:23px; padding:6px 0; }
+
   .hburst { position:absolute; left:50%; top:50%; font-size:42px; pointer-events:none; animation:hburst .7s ease-out both; } @keyframes hburst { 0% { transform:translate(-50%,-50%) scale(.2); opacity:0 } 35% { transform:translate(-50%,-50%) scale(1.25); opacity:1 } 100% { transform:translate(-50%,-50%) scale(1); opacity:0 } }
   .emojis { display:flex; flex-wrap:wrap; gap:6px; }
   .emojis button { font-size:20px; padding:4px 8px; }
-  .menu { position:relative; }
-  .menu .pop { position:absolute; right:0; top:100%; background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:4px; z-index:5; min-width:150px; }
-  .menu .pop button { display:block; width:100%; text-align:left; background:none; border:0; padding:8px 10px; }
-  .menu .pop button:hover { background:#222c44; }
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1f2a40; border:1px solid var(--border); padding:10px 16px; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50; }
   .toast.show { opacity:1; }
   .counts { display:flex; gap:16px; margin-top:8px; font-size:14px; }
   .counts b { color: var(--text); }
   .counts a { color:inherit; text-decoration:none; padding:6px 0; margin:-6px 0; }
   .counts a:hover { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
-  .menu .pop button { white-space:nowrap; }
-  .menu .pop button.red { color:var(--red); }
   .pcard { overflow:visible; }
   .pcard .cover { border-radius:inherit; border-bottom-left-radius:0; border-bottom-right-radius:0; }
-  .pcard .inner > .row > .menu > button { min-width:44px; min-height:44px; }
   .urow > button { flex:none; }
   .setup { border:1px dashed #3a4a70; }
   .media1 { margin-top:10px; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--border); }
@@ -304,8 +285,7 @@
   .notif .what { line-height:1.4; }
   .notif .snip { color:var(--muted); font-size:13px; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:60ch; }
   .badge { display:inline-block; margin-left:6px; font-size:11px; font-weight:700; color:#071020; background:linear-gradient(90deg,#ffd36b,#6ea8ff); border-radius:6px; padding:1px 6px; vertical-align:middle; }
-  .pop button.adm { color:#ffd36b; }
-  .rep { border-left:3px solid #ffd36b; }
+  .rep { border-left:2px solid var(--accent); }
 </style>
 <link rel="stylesheet" href="/sosyal/tema.css">
 </head>
@@ -389,6 +369,7 @@
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/gunun.js"></script>
 <script src="/sosyal/baglanti.js"></script>
+<script src="/sosyal/menu.js"></script>
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../sosyal/ayar.js";
 
@@ -419,7 +400,7 @@ const I18N = {
     g_make_mod: "Make moderator", g_unmake_mod: "Remove moderator", g_kick: "Remove", g_ban: "Remove and block", g_kick_q: "Remove this member?",
     g_approve: "Approve", g_reject: "Reject", g_noreqs: "No pending requests.", g_back: "← Groups", g_open_videos: "Open group videos →",
     g_videos_d: "Videos shared only in this group.", g_hide: "Hide group (admin)", g_show: "Unhide group (admin)", g_hidden: "This group is hidden by the moderators.",
-    g_safety: "🔒 Only group members can read this chat. Never share passwords, addresses or phone numbers. Report anything that goes wrong.",
+    g_safety: "Only group members can read this chat. Never share passwords, addresses or phone numbers. Report anything that goes wrong.",
     g_chat_join: "Only members can read and write in the group chat.",
     transfer_ok: "I explicitly consent to my data being stored with service providers abroad (EU and USA) as described in the Privacy Policy.",
     c_title: "Terms and privacy", c_first: "Before you continue, please confirm the following. You can read the full texts through the links.",
@@ -438,7 +419,7 @@ const I18N = {
     ck_terms: "Terms of Use", ck_privacy: "Privacy Policy", ck_transfer: "Transfer abroad (explicit consent)", ck_age13: "Age statement", ck_account_deleted: "Account deleted",
     my_del_d: "Permanently deletes your account, profile, posts, comments, likes, messages and their attachments, group memberships, the groups you founded, your videos and uploaded files. This cannot be undone. Download your data first if you want a copy.",
     my_del_admin: "The administrator account can't be deleted from here.", my_del_type: "To confirm, type your username:", my_del_b: "Delete my account permanently",
-    my_del_q: "Last check: your account and everything you shared will be deleted permanently. Continue?",
+    my_del_q: "Delete your account? Your account and everything you shared will be deleted permanently.",
     my_del_vid: "Deleting your videos…", my_del_files: "Deleting your files…", my_del_acc: "Deleting your account…", my_del_vfail: "A video couldn't be deleted. Please try again.",
     rq_t: "Data request & contact", rq_short: "Questions, corrections, objections or any other request about your data. Only the site administrator can read it.", rq_open: "Open the form",
     rq_intro: "Use this form for requests under KVKK Article 11 / GDPR (access, correction, deletion, objection) or anything else. It is not public; only the site administrator sees it. We reply within 30 days, free of charge.",
@@ -453,7 +434,7 @@ const I18N = {
     compose_ph: "What did you discover? Share an experiment, a question or an idea…", post: "Post", attached: "Attached simulation", remove: "Remove",
     compose_hint: "Tip: open any simulation and press “Share to community” to attach your setup.",
     open_sim: "Open this setup →", like: "Like", comment: "Comment", share: "Share", copied: "Link copied",
-    delete: "Delete", report: "Report", del_q: "Delete this post?", more: "Show more", nothing: "Nothing here yet.",
+    delete: "Delete", report: "Report", del_q: "Delete this post? This cannot be undone.", com_del_q: "Delete this comment? This cannot be undone.", dm_del_q: "Delete this message?", rx_more: "Choose another emoji", pm_go: "Go to profile", g_ban_q: "Remove and block this member? They won't be able to join again.", more: "Show more", nothing: "Nothing here yet.",
     nothing_follow: "Follow people to see their posts here.", login_to: "Sign in to post, like and comment.",
     comments: "Comments", comment_ph: "Write a comment…", send: "Send", follow: "Follow", following: "Following",
     followers: "followers", followings: "following", posts: "posts", not_found: "Not found.", back_feed: "← Community",
@@ -489,7 +470,7 @@ const I18N = {
     dm: "Messages", dm_t: "✉️ Messages", dm_none: "No messages yet. Open someone's profile and tap “Message” to start a chat.", dm_btn: "✉️ Message", dm_clear: "Delete chat", dm_clear_ask: "Delete your chat with {n}? The messages disappear for you and cannot be brought back. The other person still sees them.", dm_cleared: "Chat deleted",
     dm_ph: "Write a message…", dm_send: "Send", dm_you: "You: ", dm_cant: "You can't message this person.", dm_new: "New message",
     dm_policy: "Who can send you the first message?", dm_p_everyone: "Everyone", dm_p_following: "Only people I follow (recommended)", dm_p_nobody: "No one",
-    dm_safety: "🔒 Only you and this person can read this chat. Never share passwords, your address or phone number. If something feels wrong, report it or block the person.",
+    dm_safety: "Only you and this person can read this chat. Never share passwords, your address or phone number. If something feels wrong, report it or block the person.",
     pf_online: "Show when I'm online and last seen (only to people I chat with)",
     dm_reply: "Reply", dm_react: "React", dm_online: "online", dm_seen_at: "last seen", dm_seen: "Seen", dm_sent: "Sent",
     dm_today: "today", dm_yest: "yesterday", dm_photo: "Photo", dm_video: "Video", dm_typing_off: "", dm_push_t: "Get message notifications on this device",
@@ -498,7 +479,7 @@ const I18N = {
     blk: "Block", unblk: "Unblock", blk_q: "Block @{u}? They won't be able to message you.", blk_done: "Blocked.", unblk_done: "Unblocked.", pm_share: "Share profile", pm_copy: "Copy link", pm_copied: "Link copied", pm_report: "Report this person", pm_opts: "Options", fl_followers: "Followers", fl_following: "Following", fl_none1: "No followers yet.", fl_none2: "Not following anyone yet.", a_profile: "Profile", blk_info: "You blocked this person.",
     n_message: "sent you a message", n_gmessage: "New message in", g_mute: "🔕 Mute", g_unmute: "🔔 Unmute", g_muted: "Muted. You won't get notifications from this group.", g_unmuted: "Notifications are on for this group.",
     founder: "Founder", notif: "Notifications", n_like: "liked your post", n_comment: "commented on your post", n_follow: "started following you",
-    n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "🛡 Ban user", a_unban: "🛡 Unban user",
+    n_none: "No notifications yet. When someone likes, comments on or follows you, it shows up here.", n_clear: "Clear all", n_clear_q: "Delete all notifications?", n_new: "New notification", admin: "🛡 Moderation", a_hide: "🛡 Hide", a_show: "🛡 Unhide", a_del: "🛡 Delete", a_ban: "Ban from site", a_unban: "🛡 Unban user",
     a_delete_user: "🛡 Delete account", a_ban_q: "Ban @{u}? Their posts and comments will be hidden and they will not be able to post.", a_ban_why: "Reason (optional)",
     a_del_user_q: "Permanently delete @{u}'s account and everything they posted? Type DELETE to confirm.", a_done: "Done.",
     a_reports: "Reports", a_bans: "Banned users", a_none: "No open reports.", a_dismiss: "Dismiss", a_open: "Open", a_by: "reported by", a_banned: "banned", a_hidden: "hidden", reserved: "This name is reserved.", religious: "Religious names can't be used as a username or display name.", error: "Something went wrong. Please try again.",
@@ -530,7 +511,7 @@ const I18N = {
     g_make_mod: "Yardımcı yönetici yap", g_unmake_mod: "Yöneticilikten al", g_kick: "Çıkar", g_ban: "Çıkar ve engelle", g_kick_q: "Bu üye çıkarılsın mı?",
     g_approve: "Onayla", g_reject: "Reddet", g_noreqs: "Bekleyen istek yok.", g_back: "← Gruplar", g_open_videos: "Grup videolarını aç →",
     g_videos_d: "Yalnızca bu grupta paylaşılan videolar.", g_hide: "Grubu gizle (yönetici)", g_show: "Grubu göster (yönetici)", g_hidden: "Bu grup yönetim tarafından gizlendi.",
-    g_safety: "🔒 Bu sohbeti yalnızca grup üyeleri okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters giderse şikâyet et.",
+    g_safety: "Bu sohbeti yalnızca grup üyeleri okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters giderse şikâyet et.",
     g_chat_join: "Grup sohbetini yalnızca üyeler okuyup yazabilir.",
     transfer_ok: "Verilerimin, Gizlilik Politikası'nda açıklandığı şekilde yurt dışındaki (AB ve ABD) hizmet sağlayıcılarda saklanmasına açık rıza veriyorum.",
     c_title: "Şartlar ve gizlilik", c_first: "Devam etmeden önce lütfen aşağıdakileri onayla. Metinlerin tamamını bağlantılardan okuyabilirsin.",
@@ -549,7 +530,7 @@ const I18N = {
     ck_terms: "Kullanım Şartları", ck_privacy: "Gizlilik Politikası", ck_transfer: "Yurt dışı aktarım (açık rıza)", ck_age13: "Yaş beyanı", ck_account_deleted: "Hesap silindi",
     my_del_d: "Hesabını, profilini, gönderilerini, yorumlarını, beğenilerini, mesajlarını ve eklerini, grup üyeliklerini, kurduğun grupları, videolarını ve yüklediğin dosyaları kalıcı olarak siler. Geri alınamaz. Bir kopya istiyorsan önce verilerini indir.",
     my_del_admin: "Yönetici hesabı buradan silinemez.", my_del_type: "Onaylamak için kullanıcı adını yaz:", my_del_b: "Hesabımı kalıcı olarak sil",
-    my_del_q: "Son kontrol: hesabın ve paylaştığın her şey kalıcı olarak silinecek. Devam edilsin mi?",
+    my_del_q: "Hesabın silinsin mi? Hesabın ve paylaştığın her şey kalıcı olarak silinir.",
     my_del_vid: "Videoların siliniyor…", my_del_files: "Dosyaların siliniyor…", my_del_acc: "Hesabın siliniyor…", my_del_vfail: "Bir video silinemedi. Lütfen tekrar dene.",
     rq_t: "Veri talebi ve iletişim", rq_short: "Verilerinle ilgili soru, düzeltme, itiraz ya da başka bir talep. Yalnızca site yöneticisi okuyabilir.", rq_open: "Formu aç",
     rq_intro: "KVKK madde 11 / GDPR kapsamındaki taleplerin (bilgi, düzeltme, silme, itiraz) ya da başka her şey için bu formu kullan. Herkese açık değildir; yalnızca site yöneticisi görür. En geç 30 gün içinde ücretsiz yanıtlarız.",
@@ -564,7 +545,7 @@ const I18N = {
     compose_ph: "Ne keşfettin? Bir deney, bir soru ya da bir fikir paylaş…", post: "Paylaş", attached: "Eklenen simülasyon", remove: "Kaldır",
     compose_hint: "İpucu: Herhangi bir simülasyonu aç ve “Toplulukta paylaş”a bas; kurduğun düzen buraya eklenir.",
     open_sim: "Bu düzeni aç →", like: "Beğen", comment: "Yorum", share: "Paylaş", copied: "Bağlantı kopyalandı",
-    delete: "Sil", report: "Şikâyet et", del_q: "Bu gönderi silinsin mi?", more: "Daha fazla göster", nothing: "Burada henüz bir şey yok.",
+    delete: "Sil", report: "Şikâyet et", del_q: "Bu gönderi silinsin mi? Geri getirilemez.", com_del_q: "Bu yorum silinsin mi? Geri getirilemez.", dm_del_q: "Mesaj silinsin mi?", rx_more: "Başka emoji seç", pm_go: "Profile git", g_ban_q: "Bu üye çıkarılıp engellensin mi? Gruba bir daha katılamaz.", more: "Daha fazla göster", nothing: "Burada henüz bir şey yok.",
     nothing_follow: "Gönderilerini burada görmek için insanları takip et.", login_to: "Paylaşmak, beğenmek ve yorum yapmak için giriş yap.",
     comments: "Yorumlar", comment_ph: "Bir yorum yaz…", send: "Gönder", follow: "Takip et", following: "Takip ediliyor",
     followers: "takipçi", followings: "takip", posts: "gönderi", not_found: "Bulunamadı.", back_feed: "← Topluluk",
@@ -600,7 +581,7 @@ const I18N = {
     dm: "Mesajlar", dm_t: "✉️ Mesajlar", dm_none: "Henüz mesaj yok. Birinin profilini açıp “Mesaj”a basarak sohbet başlatabilirsin.", dm_btn: "✉️ Mesaj", dm_clear: "Sohbeti sil", dm_clear_ask: "{n} ile sohbetin silinsin mi? Mesajlar senden silinir ve geri getirilemez. Karşı taraf görmeye devam eder.", dm_cleared: "Sohbet silindi",
     dm_ph: "Bir mesaj yaz…", dm_send: "Gönder", dm_you: "Sen: ", dm_cant: "Bu kişiye mesaj gönderemezsin.", dm_new: "Yeni mesaj",
     dm_policy: "Sana ilk mesajı kimler atabilir?", dm_p_everyone: "Herkes", dm_p_following: "Yalnızca takip ettiklerim (önerilen)", dm_p_nobody: "Hiç kimse",
-    dm_safety: "🔒 Bu sohbeti yalnızca sen ve bu kişi okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters gelirse şikâyet et ya da kişiyi engelle.",
+    dm_safety: "Bu sohbeti yalnızca sen ve bu kişi okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters gelirse şikâyet et ya da kişiyi engelle.",
     pf_online: "Çevrim içi olduğumu ve son görülmemi göster (yalnızca sohbet ettiğim kişilere)",
     dm_reply: "Yanıtla", dm_react: "Tepki ver", dm_online: "çevrim içi", dm_seen_at: "son görülme", dm_seen: "Görüldü", dm_sent: "Gönderildi",
     dm_today: "bugün", dm_yest: "dün", dm_photo: "Fotoğraf", dm_video: "Video", dm_typing_off: "", dm_push_t: "Bu cihazda mesaj bildirimi al",
@@ -609,7 +590,7 @@ const I18N = {
     blk: "Engelle", unblk: "Engeli kaldır", blk_q: "@{u} engellensin mi? Sana mesaj gönderemeyecek.", blk_done: "Engellendi.", unblk_done: "Engel kaldırıldı.", pm_share: "Profili paylaş", pm_copy: "Bağlantıyı kopyala", pm_copied: "Bağlantı kopyalandı", pm_report: "Kişiyi şikâyet et", pm_opts: "Seçenekler", fl_followers: "Takipçiler", fl_following: "Takip edilenler", fl_none1: "Henüz takipçisi yok.", fl_none2: "Henüz kimseyi takip etmiyor.", a_profile: "Profil", blk_info: "Bu kişiyi engelledin.",
     n_message: "sana mesaj gönderdi", n_gmessage: "Yeni grup mesajı:", g_mute: "🔕 Sessize al", g_unmute: "🔔 Sesi aç", g_muted: "Sessize alındı. Bu gruptan bildirim gelmeyecek.", g_unmuted: "Bu grubun bildirimleri açık.",
     founder: "Kurucu", notif: "Bildirimler", n_like: "gönderini beğendi", n_comment: "gönderine yorum yaptı", n_follow: "seni takip etmeye başladı",
-    n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "🛡 Kullanıcıyı engelle", a_unban: "🛡 Engeli kaldır",
+    n_none: "Henüz bildirim yok. Biri gönderini beğenince, yorum yapınca ya da seni takip edince burada görünür.", n_clear: "Tümünü temizle", n_clear_q: "Tüm bildirimler silinsin mi?", n_new: "Yeni bildirim", admin: "🛡 Yönetim", a_hide: "🛡 Gizle", a_show: "🛡 Göster", a_del: "🛡 Sil", a_ban: "Siteden engelle", a_unban: "🛡 Engeli kaldır",
     a_delete_user: "🛡 Hesabı sil", a_ban_q: "@{u} engellensin mi? Gönderileri ve yorumları gizlenir, bir daha paylaşım yapamaz.", a_ban_why: "Sebep (isteğe bağlı)",
     a_del_user_q: "@{u} hesabı ve paylaştığı her şey kalıcı olarak silinsin mi? Onaylamak için SİL yaz.", a_done: "Tamam.",
     a_reports: "Şikâyetler", a_bans: "Engellenen kullanıcılar", a_none: "Açık şikâyet yok.", a_dismiss: "Yoksay", a_open: "Aç", a_by: "şikâyet eden", a_banned: "engelli", a_hidden: "gizli", reserved: "Bu ad ayrılmıştır.", religious: "Dinî adlar kullanıcı adı ya da görünen ad olarak kullanılamaz.", error: "Bir şeyler ters gitti. Lütfen tekrar dene.",
@@ -659,28 +640,11 @@ function badge(uid) { if (!admins.has(uid)) return null; const b = el("span", "b
 // Yönetici eylemleri
 async function adminHide(kind, id, hide) { const { error } = await sb.rpc("admin_set_hidden", { kind, item: id, hide }); toast(error ? t("error") : t("a_done")); return !error; }
 // Site içi onay / yazı pencereleri (tarayıcının kendi pencereleri bazı yerlerde engellenebiliyor)
-function ask(msg) { return dlgAsk(msg, null); }
-function askText(msg, val = "") { return dlgAsk(msg, val); }
-function dlgAsk(msg, val) {
-  return new Promise((done) => {
-    const d = el("dialog"); const f = el("form"); f.method = "dialog";
-    f.append(el("p", null, msg));
-    let inp = null;
-    if (val !== null) { inp = el("input"); inp.value = val; inp.style.cssText = "width:100%;margin:6px 0 4px;padding:9px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit"; f.append(inp); }
-    const row = el("div", "acts"); row.style.justifyContent = "flex-end";
-    const no = el("button", null, t("cancel")); no.type = "button";
-    const yes = el("button", "primary", t("ok")); yes.type = "submit";
-    row.append(no, yes); f.append(row); d.append(f); document.body.append(d);
-    let result = val === null ? false : null;
-    no.onclick = () => d.close();
-    f.onsubmit = (e) => { e.preventDefault(); result = val === null ? true : inp.value; d.close(); };
-    d.onclose = () => { d.remove(); done(result); };
-    d.showModal(); (inp || yes).focus(); if (inp) inp.select();
-  });
-}
+const ask = (msg, evet, kirmizi = true) => onayla(msg, { evet, kirmizi });
+const askText = (msg, val = "", evet) => onayla(msg, { evet, deger: val });
 async function adminBan(uid, uname, ban) {
   let why = "";
-  if (ban) { if (!await ask(t("a_ban_q").replace("{u}", uname))) return false; why = await askText(t("a_ban_why")) || ""; }
+  if (ban) { if (!await ask(t("a_ban_q").replace("{u}", uname), t("blk"))) return false; why = await askText(t("a_ban_why")) || ""; }
   const { error } = await sb.rpc("admin_ban", { target: uid, ban, why }); toast(error ? t("error") : t("a_done")); return !error;
 }
 function askDelete(uname) {
@@ -695,7 +659,7 @@ function askDelete(uname) {
     const er = el("p", "err"); er.hidden = true;
     const row = el("div", "acts"); row.style.justifyContent = "flex-end";
     const no = el("button", null, t("cancel")); no.type = "button";
-    const yes = el("button", "primary", t("a_delete_user").replace("🛡 ", "")); yes.type = "submit"; yes.style.background = "var(--red)";
+    const yes = el("button", "primary", t("a_delete_user").replace("🛡 ", "")); yes.type = "submit"; yes.className = "tehlike";
     row.append(no, yes); f.append(sel, note, conf, er, row); d.append(f); document.body.append(d);
     let result = null;
     no.onclick = () => d.close();
@@ -740,18 +704,13 @@ function muteBtn(g, kisa) { // kısa: sohbet üst çubuğunda yalnızca durum si
   draw(); return b;
 }
 // Sohbeti yalnızca kendin için sil (kurallar: sosyal/sohbet-sil.sql)
-function chatDelBtn(o, getId, done) {
-  const b = el("button", "csil"); b.type = "button"; b.title = t("dm_clear"); b.setAttribute("aria-label", t("dm_clear"));
-  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
-  b.onclick = async (e) => {
-    e.preventDefault(); e.stopPropagation(); const id = getId(); if (!id) return;
-    if (!await ask(t("dm_clear_ask").replace("{n}", () => o.display_name))) return;
-    b.disabled = true; const { error } = await sb.rpc("clear_conversation", { conv: id }); b.disabled = false;
-    if (error) return toast(t("error"));
-    toast(t("dm_cleared")); refreshUnread(); done();
-  };
-  return b;
+async function chatDel(o, id, done) {
+  if (!id || !await ask(t("dm_clear_ask").replace("{n}", () => o.display_name), t("delete"))) return;
+  const { error } = await sb.rpc("clear_conversation", { conv: id });
+  if (error) return toast(t("error"));
+  toast(t("dm_cleared")); refreshUnread(); done();
 }
+const chatOpts = (o, id, done) => [{ ad: t("pm_go"), ic: "user", is: () => go({ u: o.username }) }, ...(id ? [{ ad: t("dm_clear"), ic: "trash", kirmizi: true, is: () => chatDel(o, id, done) }] : [])];
 async function refreshUnread() {
   if (!session) { unread = 0; return paintBell(); }
   const [{ count }, dmr, gr] = await Promise.all([
@@ -824,9 +783,11 @@ function renderHeader() {
     const mc = el("span", "cnt"); mc.hidden = true; mb.append(mc); mb.onclick = () => go({ mesajlar: 1 });
     box.append(mb, bl);
   }
-  if (isAdmin()) { const a = el("button", "ghost", t("admin")); a.style.color = "#ffd36b"; a.onclick = () => go({ admin: 1 }); box.append(a); }
-  const out = el("button", "ghost", t("logout")); out.onclick = async () => { try { await disablePush(); } catch {} await sb.auth.signOut(); };
-  box.append(out);
+  box.append(menuDugme(() => [
+    ...(me ? [{ ad: t("my_profile"), ic: "user", is: () => go({ u: me.username }) }, { ad: t("my_data_b"), ic: "lock", is: () => go({ verilerim: 1 }) }] : []),
+    ...(isAdmin() ? [{ ad: t("admin"), ic: "shield", is: () => go({ admin: 1 }) }] : []),
+    { ad: t("logout"), ic: "logout", is: async () => { try { await disablePush(); } catch {} await sb.auth.signOut(); } },
+  ], t("pm_opts")));
   paintBell();
 }
 $("#lang").onclick = () => { lang = lang === "en" ? "tr" : "en"; localStorage.setItem("lang", lang); const q = new URLSearchParams(location.search); q.set("lang", lang); history.replaceState(null, "", "?" + q); renderHeader(); route(); };
@@ -1029,24 +990,6 @@ function pickVia(inp, o = {}) {
     inp.dispatchEvent(new Event("change"));
   } });
 }
-function actionSheet(opts, rx) {
-  const bg = el("div", "sheetbg"); const sh = el("div", "sheet"); sh.append(el("div", "grab"));
-  const close = () => { bg.classList.add("out"); setTimeout(() => bg.remove(), 180); };
-  if (rx) {
-    const row = el("div", "rxrow keep");
-    for (const e of rx.emojis) { const b = el("button", "rxe" + (rx.mine === e ? " on" : ""), e); b.type = "button"; b.onclick = () => { close(); rx.pick(e); }; row.append(b); }
-    if (rx.more && window.EMOJILER) { const b = el("button", "rxe rxmore", "+"); b.type = "button"; b.title = lang === "tr" ? "Başka emoji seç" : "Choose another emoji"; b.setAttribute("aria-label", b.title);
-      b.onclick = () => { const all = el("div", "rxall keep"); for (const g of window.EMOJILER) for (const e of g) { const x = el("button", "rxe", e); x.type = "button"; x.onclick = () => { close(); rx.more(e); }; all.append(x); } sh.replaceChildren(el("div", "grab"), all); }; row.append(b); }
-    sh.append(row);
-  }
-  for (const [ic, lb, fn, cls] of opts) {
-    const b = el("button", "aopt" + (cls ? " " + cls : "")); b.type = "button"; b.append(el("span", "ai", ic), el("span", null, lb));
-    b.onclick = () => { close(); fn(); }; sh.append(b);
-  }
-  const c = el("button", "aopt"); c.type = "button"; c.append(el("span", "ai", "✕"), el("span", null, t("cancel"))); c.onclick = close; sh.append(c);
-  bg.onclick = (e) => { if (e.target === bg) close(); };
-  bg.append(sh); document.body.append(bg);
-}
 function openLightbox(src) {
   if (window.openZoom) return window.openZoom(src);
   const d = el("dialog", "lb"); const im = el("img"); im.src = src; d.append(im);
@@ -1087,31 +1030,15 @@ function postCard(p, { detail = false, gmod = false } = {}) {
   head.append(av, who);
   // menü
   if (session) {
-    const m = el("div", "menu"); const mb = el("button", "ghost", "⋯"); mb.setAttribute("aria-label", lang === "tr" ? "Seçenekler" : "Options"); m.append(mb);
-    mb.onclick = (e) => {
-      e.stopPropagation();
-      document.querySelectorAll(".pop").forEach((x) => x.remove());
-      const pop = el("div", "pop");
-      if (p.user_id === session.user.id) {
-        const d = el("button", null, t("delete"));
-        d.onclick = async () => { if (!await ask(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); removePostFiles(p); detail ? go({}) : c.remove(); };
-        pop.append(d);
-      } else {
-        const r = el("button", null, t("report")); r.onclick = () => openReport({ post_id: p.id }); pop.append(r);
-        if (gmod && !isAdmin()) {
-          const d = el("button", "adm", t("delete"));
-          d.onclick = async () => { if (!await ask(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); c.remove(); };
-          pop.append(d);
-        }
-      }
-      if (isAdmin() && p.user_id !== session.user.id) {
-        const mk = (txt, fn) => { const b = el("button", "adm", txt); b.onclick = fn; pop.append(b); };
-        mk(p.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide("post", p.id, !p.hidden)) { p.hidden = !p.hidden; c.replaceWith(postCard(p, { detail })); } });
-        mk(t("a_del"), async () => { if (!await ask(t("del_q"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); removePostFiles(p); detail ? go({}) : c.remove(); });
-        mk(t("a_ban"), async () => { if (await adminBan(p.user_id, prof.username, true)) c.remove(); });
-      }
-      m.append(pop);
-    };
+    const m = menuDugme(() => {
+      const own = p.user_id === session.user.id, L = [{ ad: t("pm_copy"), ic: "link", is: async () => { const u = location.origin + "/topluluk/?p=" + p.id; try { await navigator.clipboard.writeText(u); toast(t("pm_copied")); } catch { await askText(t("copy_manual"), u); } } }];
+      const sil = async () => { if (!await ask(t("del_q"), t("delete"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); if (own || isAdmin()) removePostFiles(p); detail ? go({}) : c.remove(); };
+      if (!own) L.push({ ad: t("report"), ic: "flag", is: () => openReport({ post_id: p.id }) });
+      if (!own && isAdmin()) L.push({ ad: p.hidden ? t("a_show") : t("a_hide"), ic: "eye", is: async () => { if (await adminHide("post", p.id, !p.hidden)) { p.hidden = !p.hidden; c.replaceWith(postCard(p, { detail })); } } },
+        { ad: t("a_ban"), ic: "ban", kirmizi: true, is: async () => { if (await adminBan(p.user_id, prof.username, true)) c.remove(); } });
+      if (own || gmod || isAdmin()) L.push({ ad: t("delete"), ic: "trash", kirmizi: true, is: sil });
+      return L;
+    }, t("pm_opts"));
     head.append(m);
   }
   c.append(head);
@@ -1148,7 +1075,6 @@ function postCard(p, { detail = false, gmod = false } = {}) {
   c.append(acts);
   return c;
 }
-document.addEventListener("click", () => document.querySelectorAll(".pop").forEach((x) => x.remove()));
 function needLogin() { if (!session) $("#dLogin").showModal(); else if (!me) openProfile(false); }
 
 // =====================================================================
@@ -1240,9 +1166,10 @@ function composer(groupId = null) {
   const picksBox = el("div", "picks");
   const ruleP = el("p", "muted small", t("m_rule")); ruleP.hidden = true;
   const fileIn = el("input"); fileIn.type = "file"; fileIn.accept = "image/*,video/*"; fileIn.multiple = true; fileIn.hidden = true;
-  const lnk = el("button", "ghost", t("bag_b")); lnk.type = "button";
+  const ekD = (ic, ad) => { const b = el("button", "ghost ekd"); b.title = ad; b.setAttribute("aria-label", ad); b.append(icon(ic), el("span", null, ad)); return b; };
+  const lnk = ekD("link", t("bag_b")); lnk.type = "button";
   lnk.onclick = () => BAG.sec((u) => { att = { link: u }; sessionStorage.setItem("paylasim", JSON.stringify(att)); showAtt(); ta.oninput(); });
-  const mb = el("button", "ghost", t("add_media"));
+  const mb = ekD("image", t("add_media"));
   const upd = () => { pb.disabled = !(ta.value.trim() || picks.length || att); };
   function showPicks() {
     picksBox.replaceChildren();
@@ -1477,22 +1404,13 @@ async function renderPost(id) {
       r.append(av, w);
       if (session) {
         const own = c.user_id === session.user.id;
-        const b = el("button", "ghost small", own ? t("delete") : t("report"));
-        b.onclick = async () => {
-          if (!own) return openReport({ comment_id: c.id });
-          if (!await ask(t("del_q"))) return;
-          await sb.from("comments").delete().eq("id", c.id); load();
-        };
-        r.append(b);
-        if (isAdmin() && !own) {
-          const hb = el("button", "ghost small", c.hidden ? t("a_show") : t("a_hide")); hb.style.color = "#ffd36b";
-          hb.onclick = async () => { if (await adminHide("comment", c.id, !c.hidden)) load(); };
-          const db = el("button", "ghost small", t("a_del")); db.style.color = "#ffd36b";
-          db.onclick = async () => { if (!await ask(t("del_q"))) return; await sb.from("comments").delete().eq("id", c.id); load(); };
-          const bb = el("button", "ghost small", t("a_ban")); bb.style.color = "#ffd36b";
-          bb.onclick = async () => { if (await adminBan(c.user_id, c.profiles?.username, true)) load(); };
-          r.append(hb, db, bb);
-        }
+        const sil = async () => { if (!await ask(t("com_del_q"), t("delete"))) return; await sb.from("comments").delete().eq("id", c.id); load(); };
+        r.append(menuDugme(() => [
+          ...(own ? [] : [{ ad: t("report"), ic: "flag", is: () => openReport({ comment_id: c.id }) }]),
+          ...(isAdmin() && !own ? [{ ad: c.hidden ? t("a_show") : t("a_hide"), ic: "eye", is: async () => { if (await adminHide("comment", c.id, !c.hidden)) load(); } },
+            { ad: t("a_ban"), ic: "ban", kirmizi: true, is: async () => { if (await adminBan(c.user_id, c.profiles?.username, true)) load(); } }] : []),
+          ...(own || isAdmin() ? [{ ad: t("delete"), ic: "trash", kirmizi: true, is: sil }] : []),
+        ], t("pm_opts")));
       }
       const cb = el("p", "body"), ck = BAG.yaz(cb, c.body); d.append(r, cb); if (ck) d.append(ck); list.append(d);
     }
@@ -1521,26 +1439,20 @@ async function renderPost(id) {
 // =====================================================================
 // PROFİL SAYFASI
 // =====================================================================
-function profileMenu(pr, engelli, engelYaz) {
-  const m = el("div", "menu"), mb = el("button", "ghost", "⋯"), own = me && pr.id === me.id, yol = "/topluluk/?u=" + pr.username;
-  mb.setAttribute("aria-label", t("pm_opts")); mb.setAttribute("aria-haspopup", "menu"); m.append(mb);
-  mb.onclick = (e) => {
-    e.stopPropagation(); const acik = m.querySelector(".pop"); document.querySelectorAll(".pop").forEach((x) => x.remove()); if (acik) return;
-    const pop = el("div", "pop"), ek = (ad, is, sinif) => { const b = el("button", sinif || null, ad); b.type = "button"; b.onclick = is; pop.append(b); };
-    ek(t("pm_share"), () => BAG.paylas(yol));
-    ek(t("pm_copy"), async () => { const u = location.origin + yol; try { await navigator.clipboard.writeText(u); toast(t("pm_copied")); } catch { await askText(t("copy_manual"), u); } });
-    if (own) { ek(t("edit_profile"), () => openProfile(true)); ek(t("my_data_b"), () => go({ verilerim: 1 })); }
-    else {
-      ek(t("pm_report"), () => (session && me ? openReport({ person_id: pr.id }) : needLogin()), "red");
-      if (session && me) ek(engelli() ? t("unblk") : t("blk"), async () => {
-        const v = engelli(); if (!v && !await ask(t("blk_q").replace("{u}", pr.username))) return;
-        const res = v ? await sb.from("user_blocks").delete().eq("blocker", me.id).eq("blocked", pr.id) : await sb.from("user_blocks").insert({ blocker: me.id, blocked: pr.id });
-        if (res.error) return toast(t("error")); engelYaz(!v); toast(t(v ? "unblk_done" : "blk_done"));
-      }, engelli() ? "" : "red");
-    }
-    m.append(pop);
-  };
-  return m;
+function profileMenu(pr, engelli, engelYaz, yon) {
+  const own = me && pr.id === me.id, yol = "/topluluk/?u=" + pr.username;
+  return menuDugme(() => {
+    const L = [{ ad: t("pm_share"), ic: "share", is: () => BAG.paylas(yol) },
+      { ad: t("pm_copy"), ic: "link", is: async () => { const u = location.origin + yol; try { await navigator.clipboard.writeText(u); toast(t("pm_copied")); } catch { await askText(t("copy_manual"), u); } } }];
+    if (own) return [...L, { ad: t("edit_profile"), ic: "pencil", is: () => openProfile(true) }, { ad: t("my_data_b"), ic: "lock", is: () => go({ verilerim: 1 }) }];
+    L.push({ ad: t("pm_report"), ic: "flag", kirmizi: true, is: () => (session && me ? openReport({ person_id: pr.id }) : needLogin()) });
+    if (session && me) L.push({ ad: engelli() ? t("unblk") : t("blk"), ic: "ban", kirmizi: !engelli(), is: async () => {
+      const v = engelli(); if (!v && !await ask(t("blk_q").replace("{u}", pr.username), t("blk"))) return;
+      const res = v ? await sb.from("user_blocks").delete().eq("blocker", me.id).eq("blocked", pr.id) : await sb.from("user_blocks").insert({ blocker: me.id, blocked: pr.id });
+      if (res.error) return toast(t("error")); engelYaz(!v); toast(t(v ? "unblk_done" : "blk_done"));
+    } });
+    return [...L, ...yon()];
+  }, t("pm_opts"));
 }
 // Takipçiler / takip edilenler: 40'ar 40'ar yüklenir
 async function renderFollows(username, tur) {
@@ -1598,7 +1510,10 @@ async function renderProfile(username) {
   r.append(avNode(pr, "av big"), info);
   let blocked = false;
   if (session && me && pr.id !== me.id) { const { data: bk } = await sb.from("user_blocks").select("blocked").eq("blocker", me.id).eq("blocked", pr.id).maybeSingle(); blocked = !!bk; }
-  r.append(profileMenu(pr, () => blocked, (v) => { blocked = v; }));
+  let banned = false;
+  r.append(profileMenu(pr, () => blocked, (v) => { blocked = v; }, () => (isAdmin() ? [
+    { ad: banned ? t("a_unban") : t("a_ban"), ic: "shield", kirmizi: !banned, is: async () => { if (await adminBan(pr.id, pr.username, !banned)) renderProfile(username); } },
+    { ad: t("a_delete_user"), ic: "trash", kirmizi: true, is: async () => { if (await adminDeleteUser(pr.id, pr.username)) go({}); } }] : [])));
   const acts = el("div", "pact"), cn = el("div", "counts muted");
   if (session && me && pr.id === me.id) {
     const e = el("button", null, "✏️ " + t("edit_profile")); e.onclick = () => openProfile(true); acts.append(e);
@@ -1634,17 +1549,7 @@ async function renderProfile(username) {
   c.append(meta);
   for (const [n, k, l] of [[pc.count, "posts"], [fr.count, "followers", "takipci"], [fg.count, "followings", "takip"]]) { const s = el(l ? "a" : "span"); s.dataset.k = k; if (l) { s.href = link({ u: pr.username, liste: l }); s.onclick = (e) => { e.preventDefault(); go({ u: pr.username, liste: l }); }; } s.append(el("b", null, String(n ?? 0)), " " + t(k)); cn.append(s); }
   c.append(cn);
-  if (isAdmin() && pr.id !== me.id) {
-    const { data: bl } = await sb.rpc("admin_bans");
-    const banned = (bl || []).some((b) => b.user_id === pr.id);
-    const ar = el("div", "acts");
-    const bb = el("button", null, banned ? t("a_unban") : t("a_ban")); bb.style.color = "#ffd36b";
-    bb.onclick = async () => { if (await adminBan(pr.id, pr.username, !banned)) renderProfile(username); };
-    const db = el("button", null, t("a_delete_user")); db.style.color = "var(--red)";
-    db.onclick = async () => { if (await adminDeleteUser(pr.id, pr.username)) go({}); };
-    ar.append(bb, db); if (banned) ar.prepend(el("span", "err small", "⛔ " + t("a_banned") + "  "));
-    c.append(ar);
-  }
+  if (isAdmin() && pr.id !== me.id) sb.rpc("admin_bans").then(({ data: bl }) => { banned = (bl || []).some((b) => b.user_id === pr.id); if (banned) c.append(el("p", "err small", t("a_banned"))); });
   M.append(card);
   const { data: posts } = await sb.from("posts").select(SEL).eq("user_id", pr.id).is("group_id", null).order("created_at", { ascending: false }).limit(40);
   await loadLikes(posts || []);
@@ -1730,7 +1635,7 @@ async function renderNotifs() {
     .neq("kind", "message").order("created_at", { ascending: false }).limit(100);
   if (error) { M.append(el("div", "empty", t("error"))); return; }
   clr.hidden = !data.length;
-  clr.onclick = async () => { if (!await ask(t("n_clear_q"))) return; await sb.from("notifications").delete().eq("user_id", session.user.id); renderNotifs(); refreshUnread(); };
+  clr.onclick = async () => { if (!await ask(t("n_clear_q"), t("n_clear"))) return; await sb.from("notifications").delete().eq("user_id", session.user.id); renderNotifs(); refreshUnread(); };
   if (!data.length) { M.append(el("div", "empty", t("n_none"))); return; }
   for (const n of data) {
     const a = n.actor || { username: "?", display_name: "?", avatar: "👤" };
@@ -1768,16 +1673,16 @@ async function renderAdmin() {
     if (r.note) c.append(el("p", "muted small", "“" + r.note + "”"));
     c.append(el("p", "body", (r.author ? "@" + r.author + ": " : "") + (r.body ?? "—")));
     const acts = el("div", "acts");
-    const btn = (txt, fn, color) => { const b = el("button", null, txt); if (color) b.style.color = color; b.onclick = fn; acts.append(b); };
+    const btn = (txt, fn, kir) => { const b = el("button", kir ? "tehlike" : null, txt); b.onclick = fn; acts.append(b); };
     const kind = r.post_id ? "post" : r.comment_id ? "comment" : r.person_id ? "person" : "message", id = r.post_id || r.comment_id || r.message_id;
     if (r.post_id) btn(t("a_open"), () => go({ p: r.post_id }));
     if (kind === "person") btn(t("a_open"), () => go({ u: r.author }));
-    if (kind === "post" || kind === "comment") btn(r.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide(kind, id, !r.hidden)) renderAdmin(); }, "#ffd36b");
+    if (kind === "post" || kind === "comment") btn(r.hidden ? t("a_show") : t("a_hide"), async () => { if (await adminHide(kind, id, !r.hidden)) renderAdmin(); });
     if (kind !== "person") btn(t("a_del"), async () => {
-      if (!await ask(t("del_q"))) return;
+      if (!await ask(t(kind === "comment" ? "com_del_q" : kind === "message" ? "dm_del_q" : "del_q"), t("delete"))) return;
       const { error } = await sb.from(kind === "post" ? "posts" : kind === "comment" ? "comments" : "messages").delete().eq("id", id);
       toast(error ? t("error") : t("a_done")); renderAdmin();
-    }, "#ffd36b");
+    }, true);
     if (r.author_id && !r.author_banned) btn(t("a_ban"), async () => { if (await adminBan(r.author_id, r.author, true)) renderAdmin(); }, "var(--red)");
     btn(t("a_dismiss"), async () => { const { error } = await sb.rpc("admin_dismiss_report", { rid: r.id }); toast(error ? t("error") : t("a_done")); renderAdmin(); });
     c.append(acts); M.append(c);
@@ -1837,7 +1742,7 @@ async function renderInbox() {
     const top = el("div", "row"); const zm = el("span", "muted small", ago(c.last_at)); zm.style.cssText = "white-space:nowrap;margin-left:8px"; top.append(nm, zm); top.style.justifyContent = "space-between";
     w.append(top, el("div", "last", (c.last_sender === me.id ? t("dm_you") : "") + BAG.ozet(c.last_body)));
     a.append(gr ? el("div", "gem", gr.emoji) : avNode(o), w); if (n) a.append(el("span", "dot"));
-    if (!gr) a.append(chatDelBtn(o, () => c.id, () => { a.remove(); if (!box.children.length) renderInbox(); }));
+    if (!gr) { const L = () => chatOpts(o, c.id, () => { a.remove(); if (!box.children.length) renderInbox(); }); a.append(menuDugme(L, t("pm_opts"))); menuBasili(a, (yer) => menuAc(yer, L())); }
     box.append(a);
   }
   M.append(box);
@@ -1883,7 +1788,7 @@ async function renderChat(username, grp = null) {
     const sub = el("div", "handle chsub", "@" + o.username);
     who.append(nm, sub);
     head.append(bk, avNode(o), who);
-    var delBtn = chatDelBtn(o, () => cid, () => go({ mesajlar: 1 })); delBtn.hidden = true; head.append(delBtn);
+    head.append(menuDugme(() => chatOpts(o, cid, () => go({ mesajlar: 1 })), t("pm_opts")));
     var presenceEl = sub;
   }
   wrap.append(head);
@@ -1919,7 +1824,7 @@ async function renderChat(username, grp = null) {
   } else {
     const lo = me.id < o.id ? me.id : o.id, hi = me.id < o.id ? o.id : me.id;
     const { data: conv } = await sb.from("conversations").select("id").eq("a", lo).eq("b", hi).maybeSingle();
-    cid = conv ? conv.id : null; delBtn.hidden = !cid;
+    cid = conv ? conv.id : null;
     ({ data: allowed } = await sb.rpc("can_message", { target: o.id }));
     if (!allowed) { bar.hidden = true; errp.textContent = t("dm_cant"); errp.hidden = false; }
   }
@@ -2071,21 +1976,21 @@ async function renderChat(username, grp = null) {
         const h = el("span", "hburst", "❤️"); b.append(h); setTimeout(() => h.remove(), 700); if ((reacts.get(m.id) || new Map()).get(me.id) !== "❤️") toggleReact(m, "❤️"); });
     }
     if (!m.hidden || mine || gmod) {
-      const x = el("button", "mx", "⋯"); x.type = "button"; x.title = mine || gmod ? t("dm_delete") : t("dm_report");
-      x.onclick = () => {
-        const opts = [];
-        if (!m.hidden && allowed) opts.push(["↩️", t("dm_reply"), () => setReply(m)]);
-        if (m.body && !m.hidden) opts.push(["📋", t("dm_copy"), () => { navigator.clipboard?.writeText(m.body).then(() => toast(t("dm_copied")), () => {}); }]);
-        if (mine || gmod) opts.push(["🗑️", t("dm_delete"), async () => {
-          if (!await ask(t("dm_delete") + "?")) return;
+      const mAc = (yer) => {
+        const L = [];
+        if (!m.hidden && allowed) L.push({ ad: t("dm_reply"), ic: "reply", is: () => setReply(m) });
+        if (m.body && !m.hidden) L.push({ ad: t("dm_copy"), ic: "copy", is: () => { navigator.clipboard?.writeText(m.body).then(() => toast(t("dm_copied")), () => {}); } });
+        if (!mine) L.push({ ad: t("report"), ic: "flag", kirmizi: true, is: () => openReport({ message_id: m.id }) });
+        if (mine || gmod) L.push({ ad: t("delete"), ic: "trash", kirmizi: true, is: async () => {
+          if (!await ask(t("dm_del_q"), t("delete"))) return;
           const { error } = await sb.from("messages").delete().eq("id", m.id);
           if (error) return toast(t("error"));
           const ps = dmPaths(m); if (ps.length) sb.storage.from("dm").remove(ps);
           b.remove();
-        }, "danger"]);
-        if (!mine) opts.push(["🚩", t("dm_report"), () => openReport({ message_id: m.id }), "danger"]);
-        actionSheet(opts, !m.hidden && allowed ? { emojis: quick(), mine: (reacts.get(m.id) || new Map()).get(me.id), pick: (e) => toggleReact(m, e), more: (e) => { useEmo(e); if ((reacts.get(m.id) || new Map()).get(me.id) !== e) toggleReact(m, e); } } : null);
+        } });
+        menuAc(yer, L, !m.hidden && allowed ? { emojiler: quick(), emojim: (reacts.get(m.id) || new Map()).get(me.id), sec: (e) => toggleReact(m, e), ekAd: t("rx_more"), ek: (e) => { useEmo(e); if ((reacts.get(m.id) || new Map()).get(me.id) !== e) toggleReact(m, e); } } : null);
       };
+      const x = el("button", "mx"); x.type = "button"; x.title = t("pm_opts"); x.setAttribute("aria-label", x.title); x.append(icon("more")); x.onclick = () => mAc(x); menuBasili(b, mAc);
       b.append(x);
     }
     list.append(b);
@@ -2181,7 +2086,7 @@ async function renderChat(username, grp = null) {
     if (cid) return cid;
     if (grp) throw Object.assign(new Error(t("g_chat_join")), { local: true });
     const { data, error } = await sb.rpc("start_conversation", { target: o.id }); if (error) throw error;
-    cid = data; delBtn.hidden = false; return cid;
+    cid = data; return cid;
   }
   async function sendMsg(kind, data, body) {
     errp.hidden = true; send.disabled = true;
@@ -2536,12 +2441,8 @@ async function renderGroup(slug, tab, invite) {
     acts.append(ib);
   }
   if (!g.hidden) { const pb = el("button", null, t("share")); pb.onclick = () => BAG.paylas("/topluluk/?g=" + g.slug, g.name); acts.append(pb); }
-  if (g.role) acts.append(muteBtn(g));
-  if (g.role && g.role !== "owner") {
-    const lb = el("button", "ghost", t("g_leave"));
-    lb.onclick = async () => { if (!await ask(t("g_leave_q"))) return; const { error } = await sb.rpc("group_leave", { gid: g.id }); if (error) return toast(t("error")); await loadGroupConvs(); route(); };
-    acts.append(lb);
-  }
+  if (g.role) acts.append(menuDugme(() => [{ ad: t(g.muted ? "g_unmute" : "g_mute"), ic: g.muted ? "bell" : "belloff", is: () => setMute(g, !g.muted) },
+    ...(g.role !== "owner" ? [{ ad: t("g_leave"), ic: "logout", kirmizi: true, is: async () => { if (!await ask(t("g_leave_q"), t("g_leave"))) return; const { error } = await sb.rpc("group_leave", { gid: g.id }); if (error) return toast(t("error")); await loadGroupConvs(); route(); } }] : [])], t("pm_opts")));
   hd.append(acts); hc.append(hd);
   if (g.description) hc.append(el("p", "gdesc", g.description));
   if (g.hidden) hc.append(el("p", "err", t("g_hidden")));
@@ -2583,7 +2484,7 @@ async function renderGroup(slug, tab, invite) {
     const order = { owner: 0, mod: 1, member: 2 };
     const box = el("div", "card"); box.style.padding = "0";
     for (const m of (ms || []).sort((a, b) => order[a.role] - order[b.role])) {
-      const pr = m.profiles || {}; const row = el("div", "urow gm");
+      const pr = m.profiles || {}; const row = el("div", "urow");
       const a = el("a", "grow"); a.href = link({ u: pr.username }); a.style.cssText = "text-decoration:none;color:inherit;min-width:0";
       a.onclick = (e) => { e.preventDefault(); go({ u: pr.username }); };
       const nm = el("div", "name", pr.display_name || "?"); const bd = badge(m.user_id); if (bd) nm.append(bd);
@@ -2592,16 +2493,11 @@ async function renderGroup(slug, tab, invite) {
       row.append(avNode(pr), a);
       const mine = session && m.user_id === session.user.id;
       if (!mine && m.role !== "owner" && mod && (m.role === "member" || g.role === "owner" || isAdmin())) {
-        if (g.role === "owner" || isAdmin()) {
-          const rb = el("button", "ghost small", m.role === "mod" ? t("g_unmake_mod") : t("g_make_mod"));
-          rb.onclick = async () => { const { error } = await sb.rpc("group_set_role", { gid: g.id, target: m.user_id, p_role: m.role === "mod" ? "member" : "mod" }); if (error) return toast(t("error")); route(); };
-          row.append(rb);
-        }
-        const kb = el("button", "ghost small", t("g_kick"));
-        kb.onclick = async () => { if (!await ask(t("g_kick_q"))) return; const { error } = await sb.rpc("group_kick", { gid: g.id, target: m.user_id, ban: false }); if (error) return toast(error.message || t("error")); route(); };
-        const xb = el("button", "ghost small", t("g_ban")); xb.style.color = "var(--red)";
-        xb.onclick = async () => { if (!await ask(t("g_kick_q"))) return; const { error } = await sb.rpc("group_kick", { gid: g.id, target: m.user_id, ban: true }); if (error) return toast(error.message || t("error")); route(); };
-        row.append(kb, xb);
+        const at = async (ban) => { if (!await ask(t(ban ? "g_ban_q" : "g_kick_q"), t(ban ? "g_ban" : "g_kick"))) return; const { error } = await sb.rpc("group_kick", { gid: g.id, target: m.user_id, ban }); if (error) return toast(error.message || t("error")); route(); };
+        row.append(menuDugme(() => [
+          ...(g.role === "owner" || isAdmin() ? [{ ad: m.role === "mod" ? t("g_unmake_mod") : t("g_make_mod"), ic: "shield", is: async () => { const { error } = await sb.rpc("group_set_role", { gid: g.id, target: m.user_id, p_role: m.role === "mod" ? "member" : "mod" }); if (error) return toast(t("error")); route(); } }] : []),
+          { ad: t("g_kick"), ic: "logout", kirmizi: true, is: () => at(false) }, { ad: t("g_ban"), ic: "ban", kirmizi: true, is: () => at(true) },
+        ], t("pm_opts")));
       }
       box.append(row);
     }
@@ -2630,13 +2526,13 @@ async function renderGroup(slug, tab, invite) {
       const u = `${location.origin}${location.pathname}?g=${g.slug}&davet=${data}&lang=${lang}`; try { await navigator.clipboard.writeText(u); toast(t("g_invite_copied")); } catch { await askText(t("copy_manual"), u); } };
     c.append(rn);
     if (isAdmin()) {
-      const hb = el("button", null, g.hidden ? t("g_show") : t("g_hide")); hb.style.color = "#ffd36b";
+      const hb = el("button", null, g.hidden ? t("g_show") : t("g_hide"));
       hb.onclick = async () => { const { error } = await sb.rpc("admin_group_hide", { gid: g.id, hide: !g.hidden }); toast(error ? t("error") : t("a_done")); route(); };
       c.append(hb);
     }
-    const db = el("button", null, t("g_delete")); db.style.color = "var(--red)";
+    const db = el("button", "tehlike", t("g_delete"));
     db.onclick = async () => {
-      if (!await ask(t("g_delete_q"))) return;
+      if (!await ask(t("g_delete_q"), t("delete"))) return;
       const why = isAdmin() && g.owner !== session.user.id ? (await askText(t("a_why") || "?", "")) || "" : "";
       const { error } = await sb.rpc("group_delete", { gid: g.id, why });
       if (error) return toast(error.code === "P0001" ? error.message : t("error"));
@@ -2757,7 +2653,7 @@ function yedekKarti() {
     for (const y of data.filter((x) => x.onayli)) {
       const r = el("div", "row ypr"), b = el("button", "ghost", t("yp_remove"));
       b.onclick = async () => {
-        if (!await ask(t("yp_remove_q").replace("{e}", () => y.email))) return;
+        if (!await ask(t("yp_remove_q").replace("{e}", () => y.email), t("yp_remove"))) return;
         b.disabled = true; const { error } = await sb.rpc("yedek_kaldir", { p_id: y.id }); if (error) { b.disabled = false; return hata(t("error")); }
         try { await sb.auth.signOut({ scope: "others" }); } catch {} toast(t("yp_removed")); ciz();
       };
@@ -2858,11 +2754,11 @@ async function renderMyData() {
   if (isAdmin()) { c4.append(el("p", "muted small", t("my_del_admin"))); M.append(c4); return; }
   const inp = el("input"); inp.placeholder = me ? "@" + me.username : ""; inp.autocomplete = "off";
   const st = el("p", "muted small"); st.hidden = true;
-  const db = el("button", null, t("my_del_b")); db.style.color = "var(--red)";
+  const db = el("button", "tehlike", t("my_del_b"));
   db.onclick = async () => {
     const name = inp.value.trim().replace(/^@/, "");
     if (!me || name.toLowerCase() !== me.username.toLowerCase()) { st.textContent = t("my_del_type"); st.hidden = false; return; }
-    if (!await ask(t("my_del_q"))) return;
+    if (!await ask(t("my_del_q"), t("delete"))) return;
     db.disabled = true; inp.disabled = true;
     try { await deleteMyAccount(name, (m) => { st.textContent = m; st.hidden = false; }); toast(t("deleted")); go({}); }
     catch (e) { st.textContent = e.message || t("error"); st.hidden = false; db.disabled = false; inp.disabled = false; }
