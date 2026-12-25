@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-25T11:56:26Z",
+"guncellendi": "2026-12-25T13:14:57Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-crispr-gene-years-relief-severe.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "CRISPR gene editing delivers years of relief from severe sickle cell crises",
+"link": "https://medicalxpress.com/news/2026-12-crispr-gene-years-relief-severe.html",
+"tarih": "2026-12-25T13:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-molecular-properties.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Which molecular properties allow us to detect smells? It depends on the smell",
+"link": "https://phys.org/news/2026-12-molecular-properties.html",
+"tarih": "2026-12-25T12:00:01Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-china-lab-mers-cases.html",
 "kaynak": "medxpress",
@@ -9391,18 +9415,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-covid-vaccines-effective.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "WHO says COVID vaccines still effective",
-"link": "https://medicalxpress.com/news/2026-12-covid-vaccines-effective.html",
-"tarih": "2026-12-23T20:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39912",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -13756,18 +13768,6 @@
 "tarih": "2026-12-21T13:30:01Z",
 "kredi": "Phys.org",
 "sim": "gaz",
-"alan": "kimya"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-saturn-moon-titan-icy-clouds.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Saturn's moon Titan: How its icy clouds could form complex organic molecules",
-"link": "https://phys.org/news/2026-12-saturn-moon-titan-icy-clouds.html",
-"tarih": "2026-12-21T13:20:02Z",
-"kredi": "Phys.org",
-"sim": "roket",
 "alan": "kimya"
 },
 {
