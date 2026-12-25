@@ -87,7 +87,7 @@ function extras(b: Record<string, unknown>) {
   const sources = (Array.isArray(b.sources) ? b.sources : []).map((s) => ({ ad: String(s?.ad || "").trim().slice(0, 120), url: String(s?.url || "").trim() }))
     .filter((s) => /^https?:\/\/[^\s"'<>]{4,390}$/.test(s.url)).slice(0, 10);
   return {
-    visibility: pick1(b.visibility, "public followers private", "public"), comments_on: b.comments_on !== false,
+    visibility: pick1(b.visibility, "public followers friends close private", "public"), comments_on: b.comments_on !== false,
     category: pick1(b.category, "fizik uzay kimya biyoloji matematik teknoloji dunya saglik tarih deney egitim gunluk eglence muzik oyun diger", "diger"),
     level: pick1(b.level, "herkes orta ileri", "herkes"), lang: pick1(b.lang, "tr en de es fr ar ru yok diger", "tr"),
     license: pick1(b.license, "standart ccby kamu", "standart"), synthetic: b.synthetic === true, tags, sources,
@@ -134,12 +134,27 @@ Deno.serve(async (req) => {
       const { data: fs } = await db.from("follows").select("followee").eq("follower", viewer).in("followee", owners);
       for (const f of fs || []) fol.add(f.followee);
     }
+    // Arkadaşlara ve yakın arkadaşlara açık videolar
+    const sahipler = (g: string) => [...new Set((rows || []).filter((r) => r.visibility === g).map((r) => r.user_id))];
+    const ark = new Set<string>(), yakin = new Set<string>(), aS = sahipler("friends"), yS = sahipler("close");
+    if (viewer && aS.length) {
+      const [{ data: f1 }, { data: f2 }] = await Promise.all([
+        db.from("arkadasliklar").select("b").eq("a", viewer).eq("durum", "arkadas").in("b", aS),
+        db.from("arkadasliklar").select("a").eq("b", viewer).eq("durum", "arkadas").in("a", aS)]);
+      for (const f of f1 || []) ark.add(f.b);
+      for (const f of f2 || []) ark.add(f.a);
+    }
+    if (viewer && yS.length) {
+      const { data: fs } = await db.from("yakin_arkadaslar").select("sahip").eq("kisi", viewer).in("sahip", yS);
+      for (const f of fs || []) yakin.add(f.sahip);
+    }
+    const acik = (r: { visibility: string; user_id: string }) => (r.visibility === "followers" && fol.has(r.user_id)) || (r.visibility === "friends" && ark.has(r.user_id)) || (r.visibility === "close" && yakin.has(r.user_id));
     const full = new Set((Array.isArray(b.full) ? b.full : []).map(Number));
     const out: Record<string, { v?: string; t?: string }> = {};
     for (const r of rows || []) {
       if (r.hidden && r.user_id !== viewer && !admin) continue;
       if (r.group_id && !admin && !gOpen.has(r.group_id) && !gMember.has(r.group_id)) continue;
-      if (r.visibility !== "public" && r.user_id !== viewer && !admin && !(r.visibility === "followers" && fol.has(r.user_id))) continue;
+      if (r.visibility !== "public" && r.user_id !== viewer && !admin && !acik(r)) continue;
       const o: { v?: string; t?: string } = {};
       if (r.thumb_key) o.t = await presignGet(r.thumb_key);
       if (full.has(r.id)) o.v = await presignGet(r.video_key);

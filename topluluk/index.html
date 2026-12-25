@@ -70,6 +70,10 @@
   @media (max-width:640px) { .gform .two { grid-template-columns:1fr; } }
   .card { background: var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; margin:10px 0; }
   .ekd { white-space:nowrap; } @media (max-width:640px) { .ekd { width:40px; height:40px; padding:0; } .ekd span { display:none; } .ekd .ic { width:20px; height:20px; } }
+  .ktb { white-space:nowrap; font-size:13px; color:var(--muted); } .ktb .ic { width:15px; height:15px; } .kth { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 0; } .kth[hidden] { display:none; }
+  .kt { display:inline-flex; align-items:center; gap:4px; margin-left:6px; color:var(--accent); } .kt .ic { width:13px; height:13px; }
+  .urow.ar > button + button { margin-left:0; } .urow.ar .handle { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .arh { padding:12px 12px 6px; }
+  @media (max-width:480px) { .composer .acts:has(> .ktb) { flex-wrap:wrap; } .composer .acts > .ktb { order:-1; flex:1 0 100%; justify-content:flex-start; } .urow.ar.iki { flex-wrap:wrap; } .urow.ar.iki > .grow { flex:1 1 calc(100% - 60px); } .urow.ar.iki > button { flex:1; } }
   .composer textarea { background: transparent; border:0; padding:4px 0; min-height:70px; }
   .row { display:flex; gap:10px; align-items:center; }
   .grow { flex:1; min-width:0; }
@@ -368,6 +372,8 @@
     <div id="pLinks" class="f" style="gap:6px"></div>
     <div class="flabel" data-i18n="dm_policy"></div>
     <select id="pDm"></select>
+    <div class="flabel" data-i18n="fr_policy"></div>
+    <select id="pArk"></select>
     <label class="chk" style="margin-top:6px"><input type="checkbox" id="pOnline"><span data-i18n="pf_online"></span></label>
     <div id="pChecks">
       <label class="chk"><input type="checkbox" id="pAge"><span data-i18n="age_ok"></span></label>
@@ -463,8 +469,15 @@ const I18N = {
     compose_hint: "Tip: open any simulation and press “Share to community” to attach your setup.",
     open_sim: "Open this setup →", like: "Like", comment: "Comment", share: "Share", copied: "Link copied",
     delete: "Delete", report: "Report", del_q: "Delete this post? This cannot be undone.", com_del_q: "Delete this comment? This cannot be undone.", dm_del_q: "Delete this message?", rx_more: "Choose another emoji", pm_go: "Go to profile", g_ban_q: "Remove and block this member? They won't be able to join again.", more: "Show more", nothing: "Nothing here yet.",
-    nothing_follow: "Follow people to see their posts here.", login_to: "Sign in to post, like and comment.",
+    nothing_follow: "Follow people or add friends to see their posts here.", login_to: "Sign in to post, like and comment.",
     comments: "Comments", comment_ph: "Write a comment…", send: "Send", follow: "Follow", following: "Following",
+    ar_t: "Friends", ar_mine: "My friends", ar_add: "Add friend", ar_sent: "Request sent", ar_back: "Withdraw request", ar_ok: "Accept", ar_no: "Decline", ar_is: "Friends", ar_out: "Remove friend",
+    ar_out_q: "Remove @{u} from your friends? They won't be notified. They'll no longer see posts you share with friends.", ar_out_d: "Removed.", ar_new: "You are now friends.", ar_sent_d: "Request sent.",
+    ar_wants: "sent you a friend request", ar_in: "Received", ar_outg: "Sent", ar_tab1: "Friends", ar_tab2: "Requests", ar_tab3: "Close",
+    ar_none: "No friends yet. Open someone's profile and tap Add friend.", ar_find: "Find people", ar_rnone: "No pending requests.", ar_priv: "Only you can see this list.",
+    yk_add: "Add to close friends", yk_del: "Remove from close friends", yk_on: "Close friend", yk_a: "Add", yk_d: "They aren't told when you add or remove them. They can only tell from a post you share with close friends.", yk_added: "Added to close friends.", yk_deld: "Removed from close friends.", yk_none: "You need friends first to build this list.",
+    kt_t: "Who can see this?", kt_herkes: "Everyone", kt_arkadas: "Friends", kt_yakin: "Close friends", kt_0a: "You have no friends yet, so only you will see this post.", kt_0y: "Your close friends list is empty, so only you will see this post.", kt_edit: "Edit the list",
+    fr_policy: "Who can send you friend requests?", fr_p_everyone: "Everyone", fr_p_following: "Only people I follow", fr_p_nobody: "No one", n_friend_req: "sent you a friend request", n_friend_ok: "accepted your friend request",
     followers: "followers", followings: "following", posts: "posts", not_found: "Not found.", back_feed: "← Community",
     report_t: "Report", report_send: "Send report", report_note: "Anything we should know? (optional)", reported: "Thanks. We will review it.",
     r_spam: "Spam or advertising", r_abuse: "Harassment or hate", r_sexual: "Sexual content", r_violence: "Violence or threats", r_misinfo: "Dangerous misinformation", r_child: "A child may be at risk", r_other: "Something else",
@@ -497,7 +510,7 @@ const I18N = {
     stk_vay: "Mind blown", stk_tamam: "Got it", stk_uyku: "Entropy rising", stk_yildiz: "You're a star",
     dm: "Messages", dm_t: "✉️ Messages", dm_none: "No messages yet. Open someone's profile and tap “Message” to start a chat.", dm_btn: "✉️ Message", dm_clear: "Delete chat", dm_go: "Move to trash", dm_undo: "Undo", dm_i1: "You can restore it from the trash within 30 days.", dm_i2: "After 30 days it is permanently deleted for you.", dm_i3: "It is only removed for you; the other person still sees the messages.", dm_cleared: "Chat moved to trash", tr_t: "Trash", tr_d: "Deleted chats stay here for 30 days, then they are permanently deleted.", tr_none: "Trash is empty", tr_none_d: "Chats you delete stay here for 30 days and can be restored.", tr_back: "Restore", tr_ok: "Chat restored", tr_no: "Could not restore", tr_del: "Delete permanently", tr_del_q: "Delete this chat permanently? The messages cannot be restored again.", tr_all: "Empty trash", tr_all_q: "Empty the trash? Every chat in it will be permanently deleted and cannot be restored.", tr_gone: "Permanently deleted", tr_left: "{n} days left", tr_left1: "1 day left",
     dm_ph: "Write a message…", dm_send: "Send", dm_you: "You: ", dm_cant: "You can't message this person.", dm_new: "New message",
-    dm_policy: "Who can send you the first message?", dm_p_everyone: "Everyone", dm_p_following: "Only people I follow (recommended)", dm_p_nobody: "No one",
+    dm_policy: "Who can send you the first message?", dm_p_everyone: "Everyone", dm_p_following: "People I follow and my friends (recommended)", dm_p_nobody: "No one",
     dm_safety: "Only you and this person can read this chat. Never share passwords, your address or phone number. If something feels wrong, report it or block the person.",
     pf_online: "Show when I'm online and last seen (only to people I chat with)",
     dm_reply: "Reply", dm_react: "React", dm_online: "online", dm_seen_at: "last seen", dm_seen: "Seen", dm_sent: "Sent",
@@ -574,8 +587,15 @@ const I18N = {
     compose_hint: "İpucu: Herhangi bir simülasyonu aç ve “Toplulukta paylaş”a bas; kurduğun düzen buraya eklenir.",
     open_sim: "Bu düzeni aç →", like: "Beğen", comment: "Yorum", share: "Paylaş", copied: "Bağlantı kopyalandı",
     delete: "Sil", report: "Şikâyet et", del_q: "Bu gönderi silinsin mi? Geri getirilemez.", com_del_q: "Bu yorum silinsin mi? Geri getirilemez.", dm_del_q: "Mesaj silinsin mi?", rx_more: "Başka emoji seç", pm_go: "Profile git", g_ban_q: "Bu üye çıkarılıp engellensin mi? Gruba bir daha katılamaz.", more: "Daha fazla göster", nothing: "Burada henüz bir şey yok.",
-    nothing_follow: "Gönderilerini burada görmek için insanları takip et.", login_to: "Paylaşmak, beğenmek ve yorum yapmak için giriş yap.",
+    nothing_follow: "Gönderilerini burada görmek için insanları takip et ya da arkadaş ekle.", login_to: "Paylaşmak, beğenmek ve yorum yapmak için giriş yap.",
     comments: "Yorumlar", comment_ph: "Bir yorum yaz…", send: "Gönder", follow: "Takip et", following: "Takip ediliyor",
+    ar_t: "Arkadaşlar", ar_mine: "Arkadaşlarım", ar_add: "Arkadaş ekle", ar_sent: "İstek gönderildi", ar_back: "İsteği geri çek", ar_ok: "Kabul et", ar_no: "Reddet", ar_is: "Arkadaşsınız", ar_out: "Arkadaşlıktan çıkar",
+    ar_out_q: "@{u} arkadaşlıktan çıkarılsın mı? Ona bildirim gitmez. Arkadaşlarına paylaştıklarını artık göremez.", ar_out_d: "Çıkarıldı.", ar_new: "Artık arkadaşsınız.", ar_sent_d: "İstek gönderildi.",
+    ar_wants: "sana arkadaşlık isteği gönderdi", ar_in: "Gelen", ar_outg: "Gönderdiğin", ar_tab1: "Arkadaşlar", ar_tab2: "İstekler", ar_tab3: "Yakın",
+    ar_none: "Henüz arkadaşın yok. Birinin profilini açıp Arkadaş ekle düğmesine bas.", ar_find: "Kişi ara", ar_rnone: "Bekleyen istek yok.", ar_priv: "Bu listeyi yalnızca sen görürsün.",
+    yk_add: "Yakın arkadaşlara ekle", yk_del: "Yakın arkadaşlardan çıkar", yk_on: "Yakın arkadaş", yk_a: "Ekle", yk_d: "Eklediğin ya da çıkardığın kişiye haber gitmez. Yalnızca yakın arkadaşlarına bir şey paylaşırsan, gönderinin etiketinden anlayabilir.", yk_added: "Yakın arkadaşlara eklendi.", yk_deld: "Yakın arkadaşlardan çıkarıldı.", yk_none: "Bu listeyi kurmak için önce arkadaş eklemelisin.",
+    kt_t: "Kimler görsün?", kt_herkes: "Herkes", kt_arkadas: "Arkadaşlarım", kt_yakin: "Yakın arkadaşlarım", kt_0a: "Henüz arkadaşın yok; bu gönderiyi yalnızca sen görürsün.", kt_0y: "Yakın arkadaş listen boş; bu gönderiyi yalnızca sen görürsün.", kt_edit: "Listeyi düzenle",
+    fr_policy: "Sana kimler arkadaşlık isteği gönderebilir?", fr_p_everyone: "Herkes", fr_p_following: "Yalnızca takip ettiklerim", fr_p_nobody: "Hiç kimse", n_friend_req: "sana arkadaşlık isteği gönderdi", n_friend_ok: "arkadaşlık isteğini kabul etti",
     followers: "takipçi", followings: "takip", posts: "gönderi", not_found: "Bulunamadı.", back_feed: "← Topluluk",
     report_t: "Şikâyet et", report_send: "Şikâyeti gönder", report_note: "Bilmemiz gereken bir şey var mı? (isteğe bağlı)", reported: "Teşekkürler. İnceleyeceğiz.",
     r_spam: "Spam ya da reklam", r_abuse: "Taciz ya da nefret söylemi", r_sexual: "Cinsel içerik", r_violence: "Şiddet ya da tehdit", r_misinfo: "Tehlikeli yanlış bilgi", r_child: "Bir çocuk tehlikede olabilir", r_other: "Başka bir şey",
@@ -608,7 +628,7 @@ const I18N = {
     stk_vay: "Beyin yandı", stk_tamam: "Tamamdır", stk_uyku: "Entropi arttı", stk_yildiz: "Yıldızsın",
     dm: "Mesajlar", dm_t: "✉️ Mesajlar", dm_none: "Henüz mesaj yok. Birinin profilini açıp “Mesaj”a basarak sohbet başlatabilirsin.", dm_btn: "✉️ Mesaj", dm_clear: "Sohbeti sil", dm_go: "Çöp kutusuna taşı", dm_undo: "Geri al", dm_i1: "30 gün içinde çöp kutusundan geri getirebilirsin.", dm_i2: "30 gün sonra senden kalıcı olarak silinir.", dm_i3: "Yalnızca senden kalkar; karşı taraf mesajları görmeye devam eder.", dm_cleared: "Sohbet çöp kutusuna taşındı", tr_t: "Çöp kutusu", tr_d: "Sildiğin sohbetler burada 30 gün durur, sonra kalıcı olarak silinir.", tr_none: "Çöp kutusu boş", tr_none_d: "Sildiğin sohbetler 30 gün burada durur ve geri getirilebilir.", tr_back: "Geri getir", tr_ok: "Sohbet geri getirildi", tr_no: "Geri getirilemedi", tr_del: "Kalıcı olarak sil", tr_del_q: "Sohbet kalıcı olarak silinsin mi? Mesajlar bir daha geri getirilemez.", tr_all: "Çöpü boşalt", tr_all_q: "Çöp kutusu boşaltılsın mı? İçindeki bütün sohbetler kalıcı olarak silinir ve geri getirilemez.", tr_gone: "Kalıcı olarak silindi", tr_left: "{n} gün kaldı", tr_left1: "1 gün kaldı",
     dm_ph: "Bir mesaj yaz…", dm_send: "Gönder", dm_you: "Sen: ", dm_cant: "Bu kişiye mesaj gönderemezsin.", dm_new: "Yeni mesaj",
-    dm_policy: "Sana ilk mesajı kimler atabilir?", dm_p_everyone: "Herkes", dm_p_following: "Yalnızca takip ettiklerim (önerilen)", dm_p_nobody: "Hiç kimse",
+    dm_policy: "Sana ilk mesajı kimler atabilir?", dm_p_everyone: "Herkes", dm_p_following: "Takip ettiklerim ve arkadaşlarım (önerilen)", dm_p_nobody: "Hiç kimse",
     dm_safety: "Bu sohbeti yalnızca sen ve bu kişi okuyabilir. Şifreni, adresini ya da telefon numaranı asla paylaşma. Bir şey ters gelirse şikâyet et ya da kişiyi engelle.",
     pf_online: "Çevrim içi olduğumu ve son görülmemi göster (yalnızca sohbet ettiğim kişilere)",
     dm_reply: "Yanıtla", dm_react: "Tepki ver", dm_online: "çevrim içi", dm_seen_at: "son görülme", dm_seen: "Görüldü", dm_sent: "Gönderildi",
@@ -676,7 +696,7 @@ async function adminHide(kind, id, hide) { const { error } = await sb.rpc("admin
 const ask = (msg, evet, kirmizi = true) => onayla(msg, { evet, kirmizi });
 const askText = (msg, val = "", evet) => onayla(msg, { evet, deger: val });
 const askLong = (msg, val, enCok) => onayla(msg, { evet: t("save"), deger: val, enCok });
-const hataYaz = (e) => (/uygunsuz/.test(e?.message || "") ? t("bad_word") : e?.code === "P0001" || /sınır|limit/i.test(e?.message || "") ? e.message : t("error"));
+const hataYaz = (e) => (/uygunsuz/.test(e?.message || "") ? t("bad_word") : e?.code === "P0001" || /sınır|limit/i.test(e?.message || "") ? (e.message.split(" / ").length === 2 ? e.message.split(" / ")[lang === "tr" ? 0 : 1] : e.message) : t("error"));
 async function adminBan(uid, uname, ban) {
   let why = "";
   if (ban) { if (!await ask(t("a_ban_q").replace("{u}", uname), t("blk"))) return false; why = await askText(t("a_ban_why")) || ""; }
@@ -826,7 +846,7 @@ function renderHeader() {
     box.append(mb, bl);
   }
   box.append(menuDugme(() => [
-    ...(me ? [{ ad: t("my_profile"), ic: "user", is: () => go({ u: me.username }) }, { ad: t("my_data_b"), ic: "lock", is: () => go({ verilerim: 1 }) }] : []),
+    ...(me ? [{ ad: t("my_profile"), ic: "user", is: () => go({ u: me.username }) }, { ad: t("ar_mine"), ic: "users", is: () => go({ arkadaslar: 1 }) }, { ad: t("my_data_b"), ic: "lock", is: () => go({ verilerim: 1 }) }] : []),
     ...(isAdmin() ? [{ ad: t("admin"), ic: "shield", is: () => go({ admin: 1 }) }] : []),
     { ad: t("logout"), ic: "logout", is: async () => { try { await disablePush(); } catch {} await sb.auth.signOut(); } },
   ], t("pm_opts")));
@@ -910,6 +930,9 @@ function openProfile(edit) {
   const dmSel = $("#pDm"); dmSel.replaceChildren();
   for (const k of ["following", "everyone", "nobody"]) { const o = el("option", null, t("dm_p_" + k)); o.value = k; dmSel.append(o); }
   dmSel.value = edit && me.dm_policy ? me.dm_policy : "following";
+  const arSel = $("#pArk"); arSel.replaceChildren();
+  for (const k of ["everyone", "following", "nobody"]) { const o = el("option", null, t("fr_p_" + k)); o.value = k; arSel.append(o); }
+  arSel.value = edit && me.friend_policy ? me.friend_policy : "everyone";
   const lk = $("#pLinks"); lk.replaceChildren();
   const cur = edit && Array.isArray(me.links) ? me.links : [];
   for (let i = 0; i < 5; i++) { const inp = el("input"); inp.type = "url"; inp.maxLength = 200; inp.placeholder = t("pf_link_ph"); inp.value = cur[i] || ""; inp.className = "plink"; lk.append(inp); }
@@ -972,7 +995,7 @@ async function saveProfile(edit) {
     if (pf.coverBlob) { const path = `${uid}/b_${rid()}.webp`; const up = await sb.storage.from("avatars").upload(path, pf.coverBlob, { contentType: "image/webp" }); if (up.error) throw up.error; pf.cover = path; fresh.push(path); pf.coverBlob = null; }
   } catch { $("#pSave").disabled = false; $("#pSave").textContent = t("save"); if (fresh.length) sb.storage.from("avatars").remove(fresh); return err(t("error")); }
   $("#pSave").textContent = t("save");
-  const row = { display_name, avatar: pickedEmoji, bio, location, links, photo: pf.photo, banner: pf.cover, dm_policy: $("#pDm").value, show_online: $("#pOnline").checked };
+  const row = { display_name, avatar: pickedEmoji, bio, location, links, photo: pf.photo, banner: pf.cover, dm_policy: $("#pDm").value, friend_policy: $("#pArk").value, show_online: $("#pOnline").checked };
   const { error } = edit
     ? await sb.from("profiles").update(row).eq("id", session.user.id)
     : await sb.from("profiles").insert({ ...row, id: session.user.id, username, age_ok: true, terms_ok: true });
@@ -1060,6 +1083,7 @@ function renderMedia(p) {
   for (const m of items) { const im = el("img"); im.src = mediaUrl(m.path); im.loading = "lazy"; im.alt = ""; im.onclick = () => openLightbox(im.src); g.append(im); }
   return g;
 }
+const KITLE = { herkes: "globe", arkadas: "users", yakin: "star" }, kapali = (p) => p.kitle === "arkadas" || p.kitle === "yakin";
 function postCard(p, { detail = false, gmod = false } = {}) {
   const c = el("article", "card");
   const prof = p.profiles || {};
@@ -1069,12 +1093,12 @@ function postCard(p, { detail = false, gmod = false } = {}) {
   const nm = el("a", "name", prof.display_name || "?"); nm.href = av.href; nm.onclick = av.onclick;
   const bd = badge(p.user_id);
   who.append(nm); if (bd) who.append(bd);
-  who.append(el("div", "handle", `@${prof.username} · ${ago(p.created_at)}${p.edited_at ? " · " + t("ed_mark") : ""}`));
+  { const h = el("div", "handle", `@${prof.username} · ${ago(p.created_at)}${p.edited_at ? " · " + t("ed_mark") : ""}`); if (kapali(p)) { const k = el("span", "kt"); k.append(icon(KITLE[p.kitle]), t("kt_" + p.kitle).replace(/^(Arkadaşlar|Yakın arkadaşlar)ım$/, "$1")); h.append(k); } who.append(h); }
   head.append(av, who);
   // menü
   if (session) {
     const m = menuDugme(() => {
-      const own = p.user_id === session.user.id, L = [{ ad: t("pm_copy"), ic: "link", is: async () => { const u = location.origin + "/topluluk/?p=" + p.id; try { await navigator.clipboard.writeText(u); toast(t("pm_copied")); } catch { await askText(t("copy_manual"), u); } } }];
+      const own = p.user_id === session.user.id, L = kapali(p) ? [] : [{ ad: t("pm_copy"), ic: "link", is: async () => { const u = location.origin + "/topluluk/?p=" + p.id; try { await navigator.clipboard.writeText(u); toast(t("pm_copied")); } catch { await askText(t("copy_manual"), u); } } }];
       const sil = async () => { if (!await ask(t("del_q"), t("delete"))) return; const { error } = await sb.from("posts").delete().eq("id", p.id); if (error) return toast(t("error")); if (own || isAdmin()) removePostFiles(p); detail ? go({}) : c.remove(); };
       if (own && !p.hidden) L.push({ ad: t("ed"), ic: "pencil", is: async () => {
         const y = await askLong(t("ed_p"), p.body || "", 500); if (y == null || y.trim() === (p.body || "").trim()) return;
@@ -1125,7 +1149,7 @@ function postCard(p, { detail = false, gmod = false } = {}) {
   cb.onclick = () => go({ p: p.id });
   const sh = el("button", "ghost", "🔗"); sh.title = t("share");
   sh.onclick = () => BAG.paylas("/topluluk/?p=" + p.id);
-  acts.append(lb, cb, el("span", "sp"), sh);
+  acts.append(lb, cb, el("span", "sp")); if (!kapali(p)) acts.append(sh); // kapalı gönderinin bağlantısı başkasında açılmaz
   c.append(acts);
   return c;
 }
@@ -1190,7 +1214,7 @@ function composer(groupId = null) {
     const b = el("button", "primary", t("login")); b.onclick = needLogin; r.append(b); c.append(r);
     return c;
   }
-  let att = null;
+  let att = null, kitle = "herkes";
   try { att = JSON.parse(sessionStorage.getItem("paylasim") || "null"); } catch {}
   const head = el("div", "row"); head.append(avNode(me));
   const ta = el("textarea"); ta.maxLength = 500; ta.placeholder = t("compose_ph"); head.append(ta); ta.style.flex = "1";
@@ -1298,7 +1322,7 @@ function composer(groupId = null) {
       }
       const row = { user_id: uid, body: (ta.value.trim() + (att && att.link ? "\n" + att.link : "")).trim() };
       if (row.body.length > 500) throw Object.assign(new Error(t("bag_uzun")), { code: "P0001" });
-      if (groupId) row.group_id = groupId;
+      if (groupId) row.group_id = groupId; else if (kitle !== "herkes") row.kitle = kitle;
       if (att && SIMS.includes(att.sim)) { row.sim = att.sim; if (/^\/[a-z-]+\/(\?[^<>"'\s]*)?$/.test(att.url || "")) row.sim_url = att.url; }
       if (image_path) row.image_path = image_path;
       if (media.length) row.media = media;
@@ -1314,7 +1338,19 @@ function composer(groupId = null) {
       errp.hidden = false; pb.disabled = false; pb.textContent = t("post");
     }
   };
-  foot.append(mb, lnk, cnt, sp, pb); c.append(foot, errp);
+  // Kim görsün? Her yeni gönderi "Herkes" ile başlar; grup gönderisi grubun kurallarına uyar
+  const kb = el("button", "ghost ktb"), kh = el("div", "kth muted small"); kb.type = "button"; kh.hidden = true;
+  const kitleYaz = () => { kb.replaceChildren(icon(KITLE[kitle]), el("span", null, t("kt_" + kitle))); kb.title = t("kt_t"); kb.setAttribute("aria-label", t("kt_t") + " " + t("kt_" + kitle)); };
+  const kitleSec = async (k) => {
+    kitle = k; kitleYaz(); kh.hidden = true; if (k === "herkes") return;
+    const { data } = await sb.rpc("arkadaslarim"); if (kitle !== k || !data) return;
+    if (data.some((x) => x.durum === "arkadas" && (k === "arkadas" || x.yakin))) return;
+    const a = el("a", null, t("kt_edit")); a.href = link({ arkadaslar: k === "yakin" ? "yakin" : 1 }); a.onclick = (e) => { e.preventDefault(); go({ arkadaslar: k === "yakin" ? "yakin" : 1 }); };
+    kh.replaceChildren(el("span", null, t(k === "yakin" ? "kt_0y" : "kt_0a")), a); kh.hidden = false;
+  };
+  kb.onclick = () => menuAc(kb, Object.keys(KITLE).map((k) => ({ ad: t("kt_" + k), ic: KITLE[k], is: () => kitleSec(k) })));
+  kitleYaz();
+  foot.append(mb, lnk); if (!groupId) foot.append(kb); foot.append(cnt, sp, pb); c.append(foot, kh, errp);
   if (att) setTimeout(() => { if (c.isConnected) c.scrollIntoView({ block: "center" }); }, 400);   // paylaşılan şeyle gelindi: yazı kutusu görünsün
   if (params.get("yeni")) setTimeout(() => ta.focus(), 50);
   return c;
@@ -1323,7 +1359,7 @@ function composer(groupId = null) {
 // =====================================================================
 // AKIŞ
 // =====================================================================
-const SEL = "id,user_id,body,sim,sim_url,image_path,media,like_count,comment_count,hidden,created_at,edited_at,profiles!posts_user_id_fkey(username,display_name,avatar,photo)";
+const SEL = "id,user_id,body,sim,sim_url,image_path,media,like_count,comment_count,hidden,created_at,edited_at,kitle,profiles!posts_user_id_fkey(username,display_name,avatar,photo)";
 let feedTab = "explore";
 // Yeni kullanıcı için başlangıç rehberi (tamamlananlar işaretlenir, gizlenebilir)
 function startCard() {
@@ -1406,8 +1442,8 @@ async function renderFeed() {
   let followIds = null;
   if (feedTab === "following") {
     if (!session) { list.append(el("div", "empty", t("login_to"))); return; }
-    const { data } = await sb.from("follows").select("followee").eq("follower", session.user.id);
-    followIds = (data || []).map((r) => r.followee);
+    const [{ data }, { data: ark }] = await Promise.all([sb.from("follows").select("followee").eq("follower", session.user.id), sb.rpc("arkadaslarim")]);
+    followIds = [...new Set([...(data || []).map((r) => r.followee), ...(Array.isArray(ark) ? ark : []).filter((x) => x.durum === "arkadas").map((x) => x.id)])];
     if (!followIds.length) { list.append(el("div", "empty", t("nothing_follow"))); return; }
   }
   async function page() {
@@ -1544,6 +1580,66 @@ async function renderFollows(username, tur) {
   }
   more.onclick = page; await page();
 }
+// =====================================================================
+// ARKADAŞLAR: karşılıklı onayla kurulur; yakın arkadaş listesini yalnızca sahibi görür (kurallar: sosyal/arkadas.sql)
+// =====================================================================
+async function arkCagir(ad, kisi, ek) { const { data, error } = await sb.rpc(ad, { p_kisi: kisi, ...ek }); if (error) { toast(hataYaz(error)); return null; } return data ?? true; }
+async function arkCikar(p) { if (!await ask(t("ar_out_q").replace("{u}", p.username), t("ar_out"))) return false; if (!await arkCagir("arkadas_sil", p.id)) return false; toast(t("ar_out_d")); return true; }
+async function yakinYap(p, v) { const r = await arkCagir("yakin_ayarla", p.id, { p_yakin: v }); if (r === null) return false; toast(t(v ? "yk_added" : "yk_deld")); return true; }
+// Profildeki düğme: duruma göre ekle / istek gönderildi / kabul-ret / arkadaşsınız
+async function arkadasDugmesi(yer, pr, yenile) {
+  const { data, error } = await sb.rpc("arkadas_durum", { p_kisi: pr.id }); if (error || !data) return;
+  let d = data.durum, yakin = !!data.yakin;
+  const dug = (cls, ic, ad, is) => { const b = el("button", cls, ad); b.type = "button"; b.prepend(icon(ic)); b.onclick = async () => { b.disabled = true; try { await is(b); } finally { b.disabled = false; } }; return b; };
+  const ciz = () => {
+    if (d === "gelen") {
+      yer.replaceChildren(dug("", "check", t("ar_ok"), async () => { if (await arkCagir("arkadas_yanit", pr.id, { p_kabul: true })) { toast(t("ar_new")); yenile(); } }),
+        dug("", "x", t("ar_no"), async () => { if (await arkCagir("arkadas_yanit", pr.id, { p_kabul: false })) { d = "yok"; ciz(); } }));
+    } else if (d === "giden") {
+      yer.replaceChildren(dug("on", "clock", t("ar_sent"), async (b) => menuAc(b, [{ ad: t("ar_back"), ic: "x", kirmizi: true, is: async () => { if (await arkCagir("arkadas_sil", pr.id)) { d = "yok"; ciz(); } } }])));
+    } else if (d === "arkadas") {
+      yer.replaceChildren(dug("on", yakin ? "star" : "users", t(yakin ? "yk_on" : "ar_is"), async (b) => menuAc(b, [
+        { ad: t(yakin ? "yk_del" : "yk_add"), ic: "star", is: async () => { if (await yakinYap(pr, !yakin)) { yakin = !yakin; ciz(); } } },
+        { ad: t("ar_out"), ic: "x", kirmizi: true, is: async () => { if (await arkCikar(pr)) yenile(); } }])));
+    } else yer.replaceChildren(dug("", "userPlus", t("ar_add"), async () => { const r = await arkCagir("arkadas_iste", pr.id); if (!r) return; if (r === "arkadas") { toast(t("ar_new")); return yenile(); } toast(t("ar_sent_d")); d = "giden"; ciz(); }));
+  };
+  ciz();
+}
+async function renderFriends(sek) {
+  const M = $("#main"); M.replaceChildren(); const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); };
+  const tb = el("div", "tabs"); tb.append(bk); M.append(tb);
+  if (!session || !me) { M.append(el("div", "empty", t("login_to"))); return; }
+  M.append(el("h2", null, t("ar_mine")));
+  const sekmeler = el("div", "tabs"), not = el("p", "muted small"), list = el("div", "card"); list.style.padding = "0"; M.append(sekmeler, not, list);
+  let ler = [];
+  const satir = (p, ...son) => {
+    const r = el("div", "urow ar"), i = el("a", "grow"); i.href = link({ u: p.username }); i.style.cssText = "min-width:0;text-decoration:none;color:inherit"; i.onclick = (e) => { e.preventDefault(); go({ u: p.username }); };
+    i.append(el("div", "name", p.display_name), el("div", "handle", "@" + p.username)); r.append(avNode(p), i, ...son); if (son.length > 1 && son.every((x) => !x.classList.contains("mn-d"))) r.classList.add("iki"); return r;
+  };
+  const dug = (cls, ad, is) => { const b = el("button", cls, ad); b.type = "button"; b.onclick = async () => { b.disabled = true; if (await is() === false) b.disabled = false; }; return b; };
+  const yanit = async (p, v) => { if (!await arkCagir("arkadas_yanit", p.id, { p_kabul: v })) return cek(); if (v) toast(t("ar_new")); await cek(); refreshUnread(); };
+  const ciz = () => {
+    const ark = ler.filter((x) => x.durum === "arkadas"), gelen = ler.filter((x) => x.durum === "gelen"), giden = ler.filter((x) => x.durum === "giden");
+    sekmeler.replaceChildren(...[["1", "ar_tab1", ark.length], ["istek", "ar_tab2", gelen.length], ["yakin", "ar_tab3", ark.filter((x) => x.yakin).length]].map(([k, ad, n]) => { const b = el("button", sek === k ? "on" : "", t(ad) + (n ? " · " + n : "")); b.type = "button"; b.onclick = () => { sek = k; history.replaceState(null, "", link({ arkadaslar: k })); ciz(); }; return b; }));
+    not.textContent = sek === "yakin" ? t("yk_d") : t("ar_priv"); list.replaceChildren();
+    if (sek === "istek") {
+      if (!gelen.length && !giden.length) list.append(el("div", "empty", t("ar_rnone")));
+      if (gelen.length) list.append(el("div", "muted small arh", t("ar_in")), ...gelen.map((p) => satir(p, dug("primary", t("ar_ok"), () => yanit(p, true)), dug("", t("ar_no"), () => yanit(p, false)))));
+      if (giden.length) list.append(el("div", "muted small arh", t("ar_outg")), ...giden.map((p) => satir(p, dug("", t("ar_back"), async () => { if (!await arkCagir("arkadas_sil", p.id)) return false; await cek(); }))));
+    } else if (!ark.length) {
+      const e = el("div", "empty", t(sek === "yakin" ? "yk_none" : "ar_none")), b = el("button", null, t("ar_find")); b.style.cssText = "display:block;margin:12px auto 0"; b.onclick = () => go({ ara: " ", tur: "kisi" }); e.append(b); list.append(e);
+    } else if (sek === "yakin") {
+      for (const p of [...ark].sort((a, b) => b.yakin - a.yakin)) { const b = dug(p.yakin ? "on" : "", t(p.yakin ? "remove" : "yk_a"), async () => { if (!await yakinYap(p, !p.yakin)) return false; p.yakin = !p.yakin; ciz(); }); b.setAttribute("aria-label", t(p.yakin ? "yk_del" : "yk_add") + ": " + p.display_name); list.append(satir(p, b)); }
+    } else for (const p of ark) {
+      const r = satir(p, menuDugme(() => [{ ad: t("dm_btn"), ic: "mail", is: () => go({ mesaj: p.username }) },
+        { ad: t(p.yakin ? "yk_del" : "yk_add"), ic: "star", is: async () => { if (await yakinYap(p, !p.yakin)) { p.yakin = !p.yakin; ciz(); } } },
+        { ad: t("ar_out"), ic: "x", kirmizi: true, is: async () => { if (await arkCikar(p)) cek(); } }], t("pm_opts")));
+      if (p.yakin) { const k = el("span", "kt"); k.title = t("yk_on"); k.append(icon("star")); r.querySelector(".name").append(k); } list.append(r);
+    }
+  };
+  async function cek() { const { data, error } = await sb.rpc("arkadaslarim"); if (!list.isConnected) return; if (error) { list.replaceChildren(el("div", "empty", t("error"))); return; } ler = Array.isArray(data) ? data : []; ciz(); }
+  await cek();
+}
 async function renderProfile(username) {
   const M = $("#main"); M.replaceChildren();
   const bk = el("a", "back muted", t("back_feed")); bk.href = link({}); bk.onclick = (e) => { e.preventDefault(); go({}); };
@@ -1571,7 +1667,7 @@ async function renderProfile(username) {
   const acts = el("div", "pact"), cn = el("div", "counts muted");
   if (session && me && pr.id === me.id) {
     const e = el("button", null, "✏️ " + t("edit_profile")); e.onclick = () => openProfile(true); acts.append(e);
-    const vd = el("button", "ghost", t("my_data_b")); vd.onclick = () => go({ verilerim: 1 }); acts.append(vd);
+    const ab = el("button", null, t("ar_mine")); ab.prepend(icon("users")); ab.onclick = () => go({ arkadaslar: 1 }); acts.append(ab);
   } else if (session) {
     const { data: f } = await sb.from("follows").select("follower").eq("follower", session.user.id).eq("followee", pr.id).maybeSingle();
     let on = !!f;
@@ -1586,6 +1682,7 @@ async function renderProfile(username) {
     };
     acts.append(b);
     if (me) {
+      const ay = el("span"); ay.style.display = "contents"; acts.append(ay); arkadasDugmesi(ay, pr, () => renderProfile(username));
       const mb = el("button", null, t("dm_btn")); mb.onclick = () => go({ mesaj: pr.username }); acts.append(mb);
     }
   }
@@ -1702,7 +1799,7 @@ async function renderNotifs() {
     if (snip) w.append(el("div", "snip", "“" + snip + "”"));
     w.append(el("div", "muted small", ago(n.created_at)));
     r.append(w);
-    r.onclick = () => n.post_id ? go({ p: n.post_id }) : go({ u: a.username });
+    r.onclick = () => n.post_id ? go({ p: n.post_id }) : n.kind === "friend_req" ? go({ arkadaslar: "istek" }) : go({ u: a.username });
     M.append(r);
   }
   // Sayfa açılınca hepsi okundu sayılır (vurgu bu ziyarette kalır)
@@ -2999,6 +3096,7 @@ async function route() {
   if (q.get("gsohbet")) { const g = await loadGroup(q.get("gsohbet")); if (g) return renderChat(null, g); }
   if (q.get("g")) return renderGroup(q.get("g"), q.get("sekme") || "akis", q.get("davet"));
   if (q.get("admin")) return renderAdmin();
+  if (q.get("arkadaslar")) return renderFriends(["istek", "yakin"].includes(q.get("arkadaslar")) ? q.get("arkadaslar") : "1");
   if (q.get("p")) return renderPost(+q.get("p"));
   if (q.get("u") && ["takipci", "takip"].includes(q.get("liste"))) return renderFollows(q.get("u"), q.get("liste"));
   if (q.get("u")) return renderProfile(q.get("u"));

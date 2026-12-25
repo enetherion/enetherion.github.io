@@ -21,8 +21,8 @@ const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 const TEXT: Record<string, Record<string, string>> = {
-  tr: { title: "Enetherion", like: "gönderini beğendi", comment: "gönderine yorum yaptı", follow: "seni takip etmeye başladı", message: "sana mesaj gönderdi", group: "gruba mesaj yazdı" },
-  en: { title: "Enetherion", like: "liked your post", comment: "commented on your post", follow: "started following you", message: "sent you a message", group: "sent a message to the group" },
+  tr: { title: "Enetherion", like: "gönderini beğendi", comment: "gönderine yorum yaptı", follow: "seni takip etmeye başladı", message: "sana mesaj gönderdi", friend_req: "sana arkadaşlık isteği gönderdi", friend_ok: "arkadaşlık isteğini kabul etti", group: "gruba mesaj yazdı" },
+  en: { title: "Enetherion", like: "liked your post", comment: "commented on your post", follow: "started following you", message: "sent you a message", friend_req: "sent you a friend request", friend_ok: "accepted your friend request", group: "sent a message to the group" },
 };
 
 let appServer: webpush.ApplicationServer | null = null;
@@ -200,7 +200,7 @@ Deno.serve(async (req) => {
       const who = actor ? `${actor.display_name} (@${actor.username})` : "?";
       const u = encodeURIComponent(actor?.username || "");
       // Mesaj içeriği kilit ekranında gösterilmez; yalnızca kimden geldiği yazar
-      const url = `${SITE}/topluluk/?${grp ? "gsohbet=" + grp.slug : n.kind === "message" ? "mesaj=" + u : n.post_id ? "p=" + n.post_id : "u=" + u}&lang=${lang}`;
+      const url = `${SITE}/topluluk/?${grp ? "gsohbet=" + grp.slug : n.kind === "message" ? "mesaj=" + u : n.post_id ? "p=" + n.post_id : n.kind === "friend_req" ? "arkadaslar=istek" : "u=" + u}&lang=${lang}`;
       const payload = JSON.stringify({ title: grp?.name || L.title, body: `${who} ${L[ne]}${snippet ? ": “" + snippet + "”" : ""}`, url, tag });
       try {
         const sub = srv!.subscribe({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } });

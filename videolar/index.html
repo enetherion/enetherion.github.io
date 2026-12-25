@@ -29,6 +29,11 @@
   .back { color:var(--muted); text-decoration:none; font-size:13px; white-space:nowrap; }
   .search { flex:1; max-width:460px; margin:0 auto; }
   .grow { flex:1; min-width:0; }
+  .suz { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 18px; } .suz select { width:auto; min-width:0; font-size:13px; }
+  .kanl { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; margin:0 0 22px; }
+  .kanl a { display:flex; gap:12px; align-items:center; padding:12px; border:1px solid var(--line); border-radius:10px; color:inherit; text-decoration:none; min-width:0; } .kanl a:hover { border-color:var(--line2); }
+  .kanl .av { width:44px; height:44px; font-size:22px; flex:none; } .kanl .t, .kanl .small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .kanl .t { font-weight:600; }
+  .daha { display:block; margin:20px auto 0; }
   .row { display:flex; align-items:center; gap:8px; }
   .muted { color:var(--muted); } .small { font-size:13px; }
   main { max-width:1280px; margin:0 auto; padding:14px; min-height:100vh; }
@@ -157,7 +162,7 @@
 <header><div class="hbar">
   <a class="back" href="../" id="lBack"></a>
   <h1><a href="./"><span id="lTitle"></span></a></h1>
-  <input class="search" id="q" type="search">
+  <input class="search" id="q" type="search" maxlength="60" autocomplete="off" enterkeyhint="search">
   <div class="row" id="me"></div>
 </div></header>
 <main id="main"></main>
@@ -182,7 +187,7 @@ import { KAT, GOR, ad as bilgiAd } from "../sosyal/video-bilgi.js";
 
 const I18N = {
   tr: {
-    back: "← Simülasyonlar", title: "Videolar", search: "Videolarda ara…", upload: "＋ Video yükle", login: "Giriş yap", community: "Topluluk",
+    back: "← Simülasyonlar", title: "Videolar", search: "Video ya da kanal ara", s_v: "Videolar", s_k: "Kanallar", s_for: "“{q}” için sonuçlar", s_sort: "Sırala", s_dur: "Süre", s_ilgi: "En ilgili", s_yeni: "En yeni", s_izlenme: "En çok izlenen", s_hepsi: "Her süre", s_kisa: "2 dakikadan kısa", s_orta: "2–5 dakika", s_uzun: "5 dakikadan uzun", s_more: "Daha fazla göster", s_all: "Tüm kanallar", s_min: "En az 2 harf yaz.", s_nov: "Bu sözcüklerle eşleşen video yok. Daha az ya da daha kısa sözcük dene.", s_nok: "Bu adda, videosu olan bir kanal yok.", s_n: "{n} video", upload: "＋ Video yükle", login: "Giriş yap", community: "Topluluk",
     g_back: "Gruba dön", g_priv: "Bu grup gizli. Videolarını yalnızca üyeler izleyebilir.", g_notmember: "Buraya yalnızca grup üyeleri yükleyebilir.", g_upto: "Yüklenecek grup:",
     sci: "🔬 Bilim", gen: "🎬 Genel", sci_info: "Yalnızca onaylı bilim videoları: deneyler, belgeseller, anlatımlar.", gen_info: "Topluluğun tüm diğer videoları.",
     home: "🏠 Ana sayfa", feed: "📱 Akış", r_cont: "▶️ İzlemeye devam et", r_pop: "🔥 Şu an popüler", r_top: "🏆 En çok izlenen 10", r_new: "🆕 Yeni eklenenler", r_sci: "🔬 Bilim seçkisi", r_short: "📱 Dikey ve kısa", r_quick: "⚡ 2 dakikadan kısa", r_liked: "❤️ En çok beğenilen", r_talk: "💬 En çok konuşulan", r_from: "📺 {n} kanalından", r_all: "Tümü", featured: "ÖNE ÇIKAN", watch_now: "▶ İzle",
@@ -207,7 +212,7 @@ const I18N = {
     ago_now: "az önce", ago_m: "dk önce", ago_h: "sa önce", ago_d: "gün önce", ago_mo: "ay önce", ago_y: "yıl önce",
   },
   en: {
-    back: "← Simulations", title: "Videos", search: "Search videos…", upload: "＋ Upload video", login: "Sign in", community: "Community",
+    back: "← Simulations", title: "Videos", search: "Search videos and channels", s_v: "Videos", s_k: "Channels", s_for: "Results for “{q}”", s_sort: "Sort", s_dur: "Length", s_ilgi: "Most relevant", s_yeni: "Newest", s_izlenme: "Most viewed", s_hepsi: "Any length", s_kisa: "Under 2 minutes", s_orta: "2–5 minutes", s_uzun: "Over 5 minutes", s_more: "Show more", s_all: "All channels", s_min: "Type at least 2 letters.", s_nov: "No video matches these words. Try fewer or shorter words.", s_nok: "No channel with videos has this name.", s_n: "{n} videos", upload: "＋ Upload video", login: "Sign in", community: "Community",
     g_back: "Back to group", g_priv: "This group is private. Only members can watch its videos.", g_notmember: "Only group members can upload here.", g_upto: "Uploading to group:",
     sci: "🔬 Science", gen: "🎬 General", sci_info: "Approved science videos only: experiments, documentaries, explainers.", gen_info: "Everything else from the community.",
     home: "🏠 Home", feed: "📱 Feed", r_cont: "▶️ Continue watching", r_pop: "🔥 Trending now", r_top: "🏆 Top 10 most watched", r_new: "🆕 Recently added", r_sci: "🔬 Science picks", r_short: "📱 Vertical & short", r_quick: "⚡ Under 2 minutes", r_liked: "❤️ Most liked", r_talk: "💬 Most discussed", r_from: "📺 From {n}", r_all: "See all", featured: "FEATURED", watch_now: "▶ Watch",
@@ -279,7 +284,7 @@ const VSEL = "id,user_id,group_id,title,description,sci_status,video_url,thumb_u
 
 function header() {
   document.documentElement.lang = lang;
-  $("#lBack").textContent = t("back"); $("#lTitle").textContent = t("title"); $("#q").placeholder = t("search");
+  $("#lBack").textContent = t("back"); $("#lTitle").textContent = t("title"); $("#q").placeholder = t("search"); $("#q").setAttribute("aria-label", t("search"));
   const box = $("#me"); box.replaceChildren();
   const c = el("a", "back", t("community")); c.href = "../topluluk/?lang=" + lang; c.style.display = "inline"; box.append(c);
   if (me) {
@@ -320,7 +325,37 @@ async function listInto(M, vids, emptyText) {
   if (horiz.length) { if (vert.length) M.append(el("h2", null, t("horizontal"))); const g = el("div", "grid"); for (const v of horiz) g.append(card(v)); M.append(g); }
 }
 
-async function renderHome(sec, q, f = {}) {
+// Arama: videolar (başlık, etiket, kanal, konu, açıklama) ve kanallar. Kurallar: sosyal/video-arama.sql
+let araNo = 0;
+async function renderSearch(q, { tur, sira, sure }) {
+  const no = ++araNo, M = $("#main"), eski = () => no !== araNo, git = (x) => go({ ara: q, ...(tur === "kanal" ? { tur } : {}), ...(sira !== "ilgi" ? { sira } : {}), ...(sure !== "hepsi" ? { sure } : {}), ...x });
+  const tabs = el("div", "tabs");
+  for (const [k, lb] of [["video", t("s_v")], ["kanal", t("s_k")]]) { const b = el("button", "tab" + (tur === k ? " on" : ""), lb); b.type = "button"; b.onclick = () => go({ ara: q, ...(k === "kanal" ? { tur: k } : {}) }); tabs.append(b); }
+  const bas = el("p", "muted small", q.length < 2 ? t("s_min") : t("s_for").replace("{q}", () => q)), govde = el("div");
+  M.replaceChildren(tabs, bas);
+  if (q.length < 2) return;
+  if (tur === "video") {
+    const suz = el("div", "suz"), sec = (ad, ler, v, is) => { const s = el("select"); s.setAttribute("aria-label", ad); for (const k of ler) { const o = el("option", null, t("s_" + k)); o.value = k; s.append(o); } s.value = v; s.onchange = () => is(s.value); suz.append(s); };
+    sec(t("s_sort"), ["ilgi", "yeni", "izlenme"], sira, (v) => git({ sira: v })); sec(t("s_dur"), ["hepsi", "kisa", "orta", "uzun"], sure, (v) => git({ sure: v })); M.append(suz);
+  }
+  M.append(govde);
+  const kanallar = (ler) => { const g = el("div", "kanl"); for (const k of ler) { const a = el("a"), w = el("div", "grow"), ad = el("div", "t", k.display_name); a.href = link({ kanal: k.username }); a.onclick = (e) => { e.preventDefault(); go({ kanal: k.username }); }; if (admins.has(k.id)) ad.append(el("span", "badge", lang === "tr" ? "Kurucu" : "Founder")); w.append(ad, el("div", "muted small", "@" + k.username + " · " + (lang === "en" && k.video === 1 ? "1 video" : t("s_n").replace("{n}", k.video)))); a.append(avNode(k), w); g.append(a); } return g; };
+  const videolar = async (atla) => {
+    const { data: s, error } = await sb.rpc("ara_video", { q, p_sira: sira, p_sure: sure, p_atla: atla }); if (error) throw error; if (!s.length) return [];
+    const { data, error: h } = await sb.from("videos").select(VSEL).in("id", s.map((x) => x.id)); if (h) throw h;
+    const m = new Map(data.map((v) => [v.id, v])), ler = s.map((x) => m.get(x.id)).filter(Boolean); await signUrls(ler.map((v) => v.id)); ler.tam = s.length === 24; return ler;
+  };
+  try {
+    const [kr, vs] = await Promise.all([sb.rpc("ara_kanal", { q }), tur === "video" ? videolar(0) : []]); if (eski()) return; if (kr.error) throw kr.error;
+    const ks = kr.data || [];
+    if (tur === "kanal") { govde.append(ks.length ? kanallar(ks) : el("div", "empty", t("s_nok"))); return; }
+    if (ks.length) { govde.append(kanallar(ks.slice(0, 3))); if (ks.length > 3) { const b = el("button", null, t("s_all")); b.type = "button"; b.style.marginBottom = "20px"; b.onclick = () => go({ ara: q, tur: "kanal" }); govde.append(b); } }
+    if (!vs.length) { govde.append(el("div", "empty", t("s_nov"))); return; }
+    const g = el("div", "grid"); for (const v of vs) g.append(card(v)); govde.append(g);
+    let atla = 24; if (vs.tam) { const b = el("button", "daha", t("s_more")); b.type = "button"; b.onclick = async () => { b.disabled = true; try { const ek = await videolar(atla); atla += 24; for (const v of ek) g.append(card(v)); if (!ek.tam) b.remove(); } catch { toast(t("error")); } b.disabled = false; }; govde.append(b); }
+  } catch { if (!eski()) govde.replaceChildren(el("div", "empty", t("error"))); }
+}
+async function renderHome(sec, f = {}) {
   const M = $("#main"); M.replaceChildren();
   const tabs = el("div", "tabs");
   for (const [k, lb] of [["ana", t("home")], ["akis", t("feed")], ["bilim", t("sci")], ["genel", t("gen")]]) {
@@ -332,16 +367,14 @@ async function renderHome(sec, q, f = {}) {
   for (const k of KAT) kb(k[lang === "tr" ? 1 : 2], f.kat === k[0], f.kat === k[0] ? {} : { kat: k[0] });
   M.append(kl);
   if (f.kat || f.etiket) sec = "hepsi";
-  if (sec === "ana" && !q) return renderRails(M);
-  if (sec === "ana") sec = "hepsi";
+  if (sec === "ana") return renderRails(M);
   if (sec !== "hepsi") M.append(el("p", "muted small secinfo", sec === "bilim" ? t("sci_info") : t("gen_info")));
   let qq = sb.from("videos").select(VSEL).eq("hidden", false).is("group_id", null).order("created_at", { ascending: false }).limit(60);
   if (sec === "bilim") qq = qq.eq("sci_status", "approved"); else if (sec === "genel") qq = qq.neq("sci_status", "approved");
   if (f.kat) qq = qq.eq("category", f.kat); if (f.etiket) qq = qq.contains("tags", [f.etiket]);
-  if (q) qq = qq.ilike("title", "%" + q.replace(/[%_\\]/g, (c) => "\\" + c) + "%");
   const { data, error } = await qq;
   if (error) { M.append(el("div", "empty", t("error"))); return; }
-  await listInto(M, data, q || f.kat || f.etiket ? t("nores") : t("none"));
+  await listInto(M, data, f.kat || f.etiket ? t("nores") : t("none"));
 }
 
 // ---------------- Raflı ana sayfa
@@ -786,11 +819,14 @@ $("#rSend").onclick = async () => {
   $("#dRep").close(); toast(error && error.code !== "23505" ? t("error") : t("reported"));
 };
 
-let qT; $("#q").oninput = () => { clearTimeout(qT); qT = setTimeout(() => { const q = $("#q").value.trim(); const cur = new URLSearchParams(location.search); history.replaceState(null, "", link(q ? { b: cur.get("b") || "bilim", ara: q } : { b: cur.get("b") || "bilim" })); route(); }, 400); };
+// Yazarken arar; ilk harflerde geçmişe tek kayıt düşer, geri tuşu önceki sayfaya döner
+let qT; const araGit = () => { clearTimeout(qT); const q = $("#q").value.trim(), cur = new URLSearchParams(location.search), once = cur.get("ara") || ""; if (q === once) return; if (!q) return go({}); if (once) { cur.set("ara", q); history.replaceState(null, "", "?" + cur); route(); } else go({ ara: q }); };
+$("#q").oninput = () => { clearTimeout(qT); qT = setTimeout(araGit, 350); }; $("#q").onkeydown = (e) => { if (e.key === "Enter") { araGit(); $("#q").blur(); } };
 
 function route() {
   const q = new URLSearchParams(location.search);
-  document.title = t("title") + " · Enetherion"; akisKapat();
+  document.title = t("title") + " · Enetherion"; akisKapat(); araNo++;
+  const ara = (q.get("ara") || "").trim().slice(0, 60); if ($("#q").value.trim() !== ara) $("#q").value = ara;
   if (q.get("akis")) return akisAc({ sb, me, isAdmin, admins, lang, VSEL, imzala: signUrls, bag: (id) => { const s = SIGNED[id] || {}; return { v: SIGN_RE.test(s.v || "") ? s.v : null, t: SIGN_RE.test(s.t || "") ? s.t : null }; }, avNode, fmtNum, ago, go, toast, sikayet: openReport, ilk: +q.get("akis") > 1 ? +q.get("akis") : 0 });
   if (q.get("v")) return renderWatch(+q.get("v"));
   if (q.get("duzenle")) return renderEdit(+q.get("duzenle"));
@@ -798,10 +834,11 @@ function route() {
   if (q.get("grup")) return renderGroupVideos(q.get("grup"));
   if (q.get("yonet")) return renderAdmin();
   if (q.get("kanal")) return renderChannel(q.get("kanal"));
-  $("#q").value = q.get("ara") || "";
+  const sec1 = (ad, ler) => (ler.includes(q.get(ad)) ? q.get(ad) : ler[0]);
+  if (ara) return renderSearch(ara, { tur: sec1("tur", ["video", "kanal"]), sira: sec1("sira", ["ilgi", "yeni", "izlenme"]), sure: sec1("sure", ["hepsi", "kisa", "orta", "uzun"]) });
   const b = q.get("b");
   const kat = KAT.some((k) => k[0] === q.get("kat")) ? q.get("kat") : ""; const etiket = (q.get("etiket") || "").replace(/["{}\\,]/g, "").slice(0, 30);
-  return renderHome(b === "genel" || b === "bilim" ? b : "ana", q.get("ara") || "", { kat, etiket });
+  return renderHome(b === "genel" || b === "bilim" ? b : "ana", { kat, etiket });
 }
 
 (async () => {
