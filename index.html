@@ -125,7 +125,7 @@
 <link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/","description":"Enetherion: 171 interactive science experiments that run in your browser, plus science news, videos and a community. Free.","inLanguage":["tr","en","es","pt","de","fr","ar"],"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
 <script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=4"></script>
+<script src="/sosyal/dil.js?v=5"></script>
 <!--/META-->
 </head>
 <body>
@@ -157,7 +157,7 @@
 
   <section class="app" id="uygulama">
     <div><div class="eyebrow" data-i18n="app_e"></div><h2 data-i18n="app_t"></h2><p data-i18n="app_s"></p>
-      <div class="cta"><a class="primary" id="apk" href="https://github.com/enetherion/enetherion.github.io/releases/latest/download/Enetherion.apk" data-i18n="app_go"></a></div><p class="not" data-i18n="app_n"></p></div>
+      <div class="cta"><a class="primary" id="apk" href="https://github.com/enetherion/enetherion.github.io/releases/latest/download/Enetherion.apk" data-i18n="app_go"></a></div><p class="not"><span id="apkSurum" data-keep></span><span data-i18n="app_n"></span></p></div>
     <ol><li data-i18n="app_1"></li><li data-i18n="app_2"></li><li data-i18n="app_3"></li><li data-i18n="app_4"></li></ol>
     <details class="guven"><summary data-i18n="gv_t"></summary><p data-i18n="gv_1"></p><p data-i18n="gv_2"></p><p data-i18n="gv_3"></p><code id="sha">ec60a87753b0c3ba7338ef578f7bfff58faa8c5611bad1d4e065d22059d868c8</code></details>
   </section>
@@ -172,7 +172,7 @@ const I18N = {
   en: { title: "Open science lab", sub: "Interactive simulations you can play with, change and share.",
         disc_e: "Discoveries · updated hourly", disc_t: "Latest from the field", disc_go: "All news and papers →",
         yol_t: "Learning paths", yol_s: "Eight guided routes from easy to hard, with a question to answer in every experiment.", vid_t: "Videos", vid_s: "Explainers, experiments and documentaries — reviewed science picks and community uploads.", comm_t: "Community", comm_s: "Share the setups you build, follow curious people, talk science in groups and messages.",
-        gv_t: "Is this app safe?", gv_1: "It asks for only two permissions: the camera if you take a photo, and notifications if you want them. It can't read your contacts, texts, location or gallery; it only sees the files you pick.", gv_2: "“Play Protect hasn't seen this app before” doesn't mean a virus was found. Tap “Scan app”: Google checks the package, then the install continues. If it says the app is harmful, don't install it and write to us.", gv_3: "Download the app only from enetherion.com. If the fingerprint (SHA-256) of your file matches the one below, the file has not been altered.", app_e: "Android app", app_t: "Put the laboratory in your pocket", app_s: "All 171 experiments are inside the app, so they open without internet too. News, community and messages are there as well.", app_go: "Download for Android", app_n: "Version 0.12.0 · 63 MB · Android 7 or newer · free. Not available for iPhone yet; the website works there.",
+        gv_t: "Is this app safe?", gv_1: "It asks for only two permissions: the camera if you take a photo, and notifications if you want them. It can't read your contacts, texts, location or gallery; it only sees the files you pick.", gv_2: "“Play Protect hasn't seen this app before” doesn't mean a virus was found. Tap “Scan app”: Google checks the package, then the install continues. If it says the app is harmful, don't install it and write to us.", gv_3: "Download the app only from enetherion.com. If the fingerprint (SHA-256) of your file matches the one below, the file has not been altered.", app_e: "Android app", app_t: "Put the laboratory in your pocket", app_s: "All 171 experiments are inside the app, so they open without internet too. News, community and messages are there as well.", app_go: "Download for Android", app_n: "63 MB · Android 7 or newer · free. Not available for iPhone yet; the website works there.",
         app_1: "Open this page on your Android phone and tap the download button.", app_2: "When the download ends, open the file Enetherion.apk.", app_3: "Android asks for permission because the app does not come from Google Play. Allow your browser to install this app, then go back.", app_4: "Tap Install. New versions will be on this page too.",
         n_sim: "Simulations", n_disc: "Discoveries", n_comm: "Community", n_vid: "Videos",
         eyebrow: "Enetherion · An open physics laboratory", h1a: "Don't just read physics.", h1b: "Run it.",
@@ -182,7 +182,7 @@ const I18N = {
   tr: { title: "Açık bilim laboratuvarı", sub: "Oynayabileceğin, değiştirebileceğin ve paylaşabileceğin etkileşimli simülasyonlar.",
         disc_e: "KEŞİFLER · SAATLİK GÜNCELLENİR", disc_t: "Bilim dünyasından son gelişmeler", disc_go: "Tüm haber ve makaleler →",
         yol_t: "Öğrenme yolları", yol_s: "Kolaydan zora sıralı sekiz yol. Her deneyde cevabını kendin bulacağın bir soru var.", vid_t: "Videolar", vid_s: "Anlatımlar, deneyler ve belgeseller: onaylı bilim seçkisi ve topluluk videoları.", comm_t: "Topluluk", comm_s: "Kurduğun deney düzeneklerini paylaş, meraklı insanları takip et, gruplarda ve mesajlarda bilim konuş.",
-        gv_t: "Bu uygulama güvenli mi?", gv_1: "Yalnızca iki izin sorar: fotoğraf çekersen kamera, istersen bildirim. Rehberine, SMS'lerine, konumuna ve galerine giremez; galeriden yalnızca seçtiğin dosyayı görür.", gv_2: "“Play Protect bu uygulamayı daha önce görmedi” yazısı virüs bulundu demek değildir. “Uygulamayı tara”ya dokun: Google paketi inceler, sonra kurulumu sürdürür. Zararlı olduğunu söylerse kurma ve bize yaz.", gv_3: "Uygulamayı yalnızca enetherion.com'dan indir. İndirdiğin dosyanın parmak izi (SHA-256) aşağıdakiyle aynıysa dosya değiştirilmemiştir.", app_e: "ANDROID UYGULAMASI", app_t: "Laboratuvar cebinde dursun", app_s: "171 deneyin hepsi uygulamanın içinde, internet olmadan da açılır. Haberler, topluluk ve mesajlar da orada.", app_go: "Android için indir", app_n: "Sürüm 0.12.0 · 63 MB · Android 7 ve üstü · ücretsiz. iPhone uygulaması henüz yok; orada site çalışıyor.",
+        gv_t: "Bu uygulama güvenli mi?", gv_1: "Yalnızca iki izin sorar: fotoğraf çekersen kamera, istersen bildirim. Rehberine, SMS'lerine, konumuna ve galerine giremez; galeriden yalnızca seçtiğin dosyayı görür.", gv_2: "“Play Protect bu uygulamayı daha önce görmedi” yazısı virüs bulundu demek değildir. “Uygulamayı tara”ya dokun: Google paketi inceler, sonra kurulumu sürdürür. Zararlı olduğunu söylerse kurma ve bize yaz.", gv_3: "Uygulamayı yalnızca enetherion.com'dan indir. İndirdiğin dosyanın parmak izi (SHA-256) aşağıdakiyle aynıysa dosya değiştirilmemiştir.", app_e: "ANDROID UYGULAMASI", app_t: "Laboratuvar cebinde dursun", app_s: "171 deneyin hepsi uygulamanın içinde, internet olmadan da açılır. Haberler, topluluk ve mesajlar da orada.", app_go: "Android için indir", app_n: "63 MB · Android 7 ve üstü · ücretsiz. iPhone uygulaması henüz yok; orada site çalışıyor.",
         app_1: "Bu sayfayı Android telefonunda aç ve indirme düğmesine dokun.", app_2: "İndirme bitince Enetherion.apk dosyasını aç.", app_3: "Uygulama Google Play'den gelmediği için Android izin ister. Tarayıcına bu uygulamayı yükleme izni ver, sonra geri dön.", app_4: "Yükle'ye dokun. Yeni sürümleri de bu sayfadan indirirsin.",
         n_sim: "Simülasyonlar", n_disc: "Keşifler", n_comm: "Topluluk", n_vid: "Videolar",
         eyebrow: "ENETHERION · AÇIK FİZİK LABORATUVARI", h1a: "Fiziği sadece okuma.", h1b: "Çalıştır.",
@@ -402,6 +402,8 @@ function suz() {
 }
 document.querySelector("#q").oninput = suz; document.querySelector("#duzey").onchange = suz;
 fetch("veri/arsiv/dizin.json?v=" + Math.floor(Date.now() / 3600000)).then((r) => r.json()).then((d) => { document.querySelector("#stN").textContent = d.toplam.toLocaleString(lang); }).catch(() => {});
+// Uygulamanın güncel sürümü tek yerden okunur: veri/surum.json
+fetch("veri/surum.json?v=" + Math.floor(Date.now() / 600000)).then((r) => r.json()).then((d) => { document.querySelector("#apkSurum").textContent = "Enetherion " + d.surum + " · "; }).catch(() => {});
 // Keşifler şeridi: en yeni 3 haber başlığı (metin her zaman textContent ile)
 fetch("veri/kesifler.json?v=" + Math.floor(Date.now() / 600000)).then((r) => r.json()).then((d) => {
   const box = document.querySelector("#discList");

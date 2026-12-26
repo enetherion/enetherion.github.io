@@ -147,7 +147,7 @@ html[dir=rtl] :is(output,.stat .v,.facts b,label.row b,label.row span:last-child
   }).observe(html, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...OZ, "lang"] });
   for (const ad of ["alert", "confirm", "prompt"]) { const f = window[ad]; window[ad] = (s, ...a) => f.call(window, cevir(s), ...a); }
   // Sözlük: ortak + bulunduğumuz deneyin kendi metinleri (sayfa çizilmeden önce yüklenir)
-  const v = "?v=" + (window.DIL_SURUM = "4"), y = location.pathname.split("/").filter(Boolean)[0] || "";
+  const v = "?v=" + (window.DIL_SURUM = "5"), y = location.pathname.split("/").filter(Boolean)[0] || "";
   document.write(`<script src="/sosyal/dil/${D}/ortak.js${v}"><\/script>`);
   if (document.currentScript && document.currentScript.hasAttribute("data-deney")) document.write(`<script src="/sosyal/dil/${D}/${encodeURIComponent(y)}.js${v}"><\/script>`);
 })();
