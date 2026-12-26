@@ -1,14 +1,14 @@
 {
-  "surum": "0.12.0",
+  "surum": "0.13.0",
   "boyut": "63 MB",
   "tr": [
-    "Arkadaşlar ve yakın arkadaşlar",
-    "Kimler görsün seçimi",
-    "Video ve kanal arama"
+    "Yorumlara yanıt",
+    "Sohbette \"yazıyor…\" bilgisi",
+    "Bir kez öten, sakin bildirimler"
   ],
   "en": [
-    "Friends and close friends",
-    "Choose who can see it",
-    "Video and channel search"
+    "Reply to comments",
+    "\"typing…\" in chats",
+    "Calmer notifications that ring once"
   ]
 }
