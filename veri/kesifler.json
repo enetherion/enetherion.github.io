@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-26T17:49:22Z",
+"guncellendi": "2026-12-26T20:53:41Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-el-niolinked-landslides-ecuador.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "El Niño–linked flooding, landslides kill 17 in Ecuador",
+"link": "https://phys.org/news/2026-12-el-niolinked-landslides-ecuador.html",
+"tarih": "2026-12-26T20:52:43Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-biological-age-years-breakfast-bedtime.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Your biological age could change by years between breakfast and bedtime",
+"link": "https://medicalxpress.com/news/2026-12-biological-age-years-breakfast-bedtime.html",
+"tarih": "2026-12-26T20:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
 "kaynak": "sd-tech",
@@ -11514,18 +11538,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-national-trial-free-mobile-app.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "National trial finds free mobile app improves teen recovery after spine surgery",
-"link": "https://medicalxpress.com/news/2026-12-national-trial-free-mobile-app.html",
-"tarih": "2026-12-23T20:40:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39939",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -13829,18 +13841,6 @@
 "ozet": "A new theory shows that two different predictions for the maximum possible superconducting current in a thin strip turn out to be equivalent. [Physics 19, s161] Published Tue Dec 22, 2026",
 "sim": "devre",
 "alan": "fizik"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-traffic-nosub2sub-pollution-halved-uk.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Traffic NO 2 pollution has halved in UK cities in a decade",
-"link": "https://phys.org/news/2026-12-traffic-nosub2sub-pollution-halved-uk.html",
-"tarih": "2026-12-22T09:00:02Z",
-"kredi": "Phys.org",
-"sim": "gorelilik",
-"alan": "yer"
 },
 {
 "id": "alma:https://www.almaobservatory.org/en/press-releases/alma-captures-a-high-speed-molecular-jet-from-a-growing-massive-star-in-another-galaxy/",
