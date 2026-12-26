@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-26T05:06:56Z",
+"guncellendi": "2026-12-26T05:57:55Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -17,12 +17,12 @@
 "alma": 9,
 "saao": 8,
 "ras": 4,
-"arxiv-astro": 0,
+"arxiv-astro": 25,
 "arxiv-quant": 15,
-"arxiv-gr": 0,
+"arxiv-gr": 15,
 "arxiv-matter": 15,
-"arxiv-particle": 0,
-"arxiv-phys": 0,
+"arxiv-particle": 15,
+"arxiv-phys": 15,
 "sd-health": 20,
 "sd-life": 20,
 "sd-earth": 20,
@@ -43,9 +43,9 @@
 "plos-climate": 20,
 "arxiv-ai": 15,
 "arxiv-math": 15,
-"arxiv-bio": 0,
-"arxiv-earth": 0,
-"arxiv-mat": 0,
+"arxiv-bio": 15,
+"arxiv-earth": 12,
+"arxiv-mat": 12,
 "oa-tr": 6,
 "oa-asia": 6,
 "oa-mideast": 6,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
+"link": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+"tarih": "2026-12-26T05:05:00Z",
+"kredi": "NASA",
+"sim": null,
+"alan": "uzay"
+},
 {
 "id": "openalex:W7124701861",
 "kaynak": "oa-med",
@@ -3697,8 +3709,8 @@
 },
 {
 "id": "arxiv:2612.41271",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "And spacetime emerges as already being",
 "link": "https://arxiv.org/abs/2612.41271",
@@ -3707,7 +3719,7 @@
 "ozet": "Relativistic spacetime has incredible explanatory power and survived all experiments up to date. But when one tries to combine it with quantum theory, internal tensions of quantum theory seem to be amplified in the context of a block universe, eg. superpositions involving different spacetime geometries, the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "fizik"
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.41269",
@@ -3753,8 +3765,8 @@
 },
 {
 "id": "arxiv:2612.41265",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
 "tur": "makale",
 "baslik": "The coherent layer breathing mode modulates exciton hybridization in a moiré heterobilayer",
 "link": "https://arxiv.org/abs/2612.41265",
@@ -3763,7 +3775,7 @@
 "ozet": "Moiré superlattices in transition metal dichalcogenide (TMD) heterostructures provide a versatile platform for engineering correlated quantum phases and hybridized excitons. While twist-angle engineering and electrostatic gating enable static control of exciton hybridization, its manipulation on ultrafast timescales…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
-"alan": "fizik"
+"alan": "kimya"
 },
 {
 "id": "arxiv:2612.41258",
@@ -4183,8 +4195,8 @@
 },
 {
 "id": "arxiv:2612.41167",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
 "tur": "makale",
 "baslik": "Nanoscale imaging of the domain wall strain tensor in a uniaxial ferroelectric",
 "link": "https://arxiv.org/abs/2612.41167",
@@ -4193,7 +4205,7 @@
 "ozet": "LiNbO3 is a uniaxial ferroelectric of technological importance, particularly in photonics. Domains and domain walls play a key role in its functionality. The strain field in ferroelectric domains and in the vicinity of ferroelectric domain walls in a periodically poled congruent LiNbO3 crystal was imaged by…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "fizik"
+"alan": "kimya"
 },
 {
 "id": "arxiv:2612.41166",
@@ -4337,8 +4349,8 @@
 },
 {
 "id": "arxiv:2612.41092",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
+"kaynak": "arxiv-mat",
+"kaynak_ad": "arXiv · Materials",
 "tur": "makale",
 "baslik": "Lattice-preserving polarization rotation in $β''$-In$_2$Se$_3$ under electric field and interlayer sliding",
 "link": "https://arxiv.org/abs/2612.41092",
@@ -4347,7 +4359,7 @@
 "ozet": "A direct current along the layers of ferroelectric β''-In_2Se_3 rotates its polarization, creates sliding faults and finally turns the crystal amorphous. Which part of the crystal yields first, and whether the lattice is damaged at that stage, remains unclear. We study this first step with density functional theory…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "elektrik",
-"alan": "fizik"
+"alan": "kimya"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
@@ -4431,8 +4443,8 @@
 },
 {
 "id": "arxiv:2612.41062",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
+"kaynak": "arxiv-earth",
+"kaynak_ad": "arXiv · Atmosphere & Geophysics",
 "tur": "makale",
 "baslik": "Transport closures for charged porous materials",
 "link": "https://arxiv.org/abs/2612.41062",
@@ -4441,7 +4453,7 @@
 "ozet": "Charged porous materials are central to electrochemical energy storage, membrane separations, subsurface transport, and biological tissues, among other systems. In these media, three-dimensional pore geometry and connectivity span multiple length scales alongside nonlinear coupling among fluid, ionic, and…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "ruzgar",
-"alan": "fizik"
+"alan": "yer"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-human-brain-plasticity-maturation-unique.html",
