@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-26T04:08:20Z",
+"guncellendi": "2026-12-26T05:06:56Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -17,12 +17,12 @@
 "alma": 9,
 "saao": 8,
 "ras": 4,
-"arxiv-astro": 25,
+"arxiv-astro": 0,
 "arxiv-quant": 15,
-"arxiv-gr": 15,
+"arxiv-gr": 0,
 "arxiv-matter": 15,
-"arxiv-particle": 15,
-"arxiv-phys": 15,
+"arxiv-particle": 0,
+"arxiv-phys": 0,
 "sd-health": 20,
 "sd-life": 20,
 "sd-earth": 20,
@@ -43,9 +43,9 @@
 "plos-climate": 20,
 "arxiv-ai": 15,
 "arxiv-math": 15,
-"arxiv-bio": 15,
+"arxiv-bio": 0,
 "arxiv-earth": 0,
-"arxiv-mat": 12,
+"arxiv-mat": 0,
 "oa-tr": 6,
 "oa-asia": 6,
 "oa-mideast": 6,
@@ -3697,8 +3697,8 @@
 },
 {
 "id": "arxiv:2612.41271",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
 "tur": "makale",
 "baslik": "And spacetime emerges as already being",
 "link": "https://arxiv.org/abs/2612.41271",
@@ -3707,7 +3707,7 @@
 "ozet": "Relativistic spacetime has incredible explanatory power and survived all experiments up to date. But when one tries to combine it with quantum theory, internal tensions of quantum theory seem to be amplified in the context of a block universe, eg. superpositions involving different spacetime geometries, the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "uzay"
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41269",
@@ -3753,8 +3753,8 @@
 },
 {
 "id": "arxiv:2612.41265",
-"kaynak": "arxiv-mat",
-"kaynak_ad": "arXiv · Materials",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "The coherent layer breathing mode modulates exciton hybridization in a moiré heterobilayer",
 "link": "https://arxiv.org/abs/2612.41265",
@@ -3763,7 +3763,7 @@
 "ozet": "Moiré superlattices in transition metal dichalcogenide (TMD) heterostructures provide a versatile platform for engineering correlated quantum phases and hybridized excitons. While twist-angle engineering and electrostatic gating enable static control of exciton hybridization, its manipulation on ultrafast timescales…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
-"alan": "kimya"
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41258",
@@ -4183,8 +4183,8 @@
 },
 {
 "id": "arxiv:2612.41167",
-"kaynak": "arxiv-mat",
-"kaynak_ad": "arXiv · Materials",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Nanoscale imaging of the domain wall strain tensor in a uniaxial ferroelectric",
 "link": "https://arxiv.org/abs/2612.41167",
@@ -4193,7 +4193,7 @@
 "ozet": "LiNbO3 is a uniaxial ferroelectric of technological importance, particularly in photonics. Domains and domain walls play a key role in its functionality. The strain field in ferroelectric domains and in the vicinity of ferroelectric domain walls in a periodically poled congruent LiNbO3 crystal was imaged by…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "kimya"
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41166",
@@ -4337,8 +4337,8 @@
 },
 {
 "id": "arxiv:2612.41092",
-"kaynak": "arxiv-mat",
-"kaynak_ad": "arXiv · Materials",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Lattice-preserving polarization rotation in $β''$-In$_2$Se$_3$ under electric field and interlayer sliding",
 "link": "https://arxiv.org/abs/2612.41092",
@@ -4347,7 +4347,7 @@
 "ozet": "A direct current along the layers of ferroelectric β''-In_2Se_3 rotates its polarization, creates sliding faults and finally turns the crystal amorphous. Which part of the crystal yields first, and whether the lattice is damaged at that stage, remains unclear. We study this first step with density functional theory…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "elektrik",
-"alan": "kimya"
+"alan": "fizik"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
@@ -10843,20 +10843,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.39619",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Addressable T Gates on Good Quantum LDPC Codes via p-adic Chern--Simons Theory",
-"link": "https://arxiv.org/abs/2612.39619",
-"yazar": "Yiming Li, Zimu Li, Zhengyi Han +2",
-"tarih": "2026-12-23T17:57:22Z",
-"ozet": "We construct asymptotically good quantum LDPC and quantum locally testable codes supporting a linear number of parallelizable and addressable transversal R_ell phase gates at any level ell ge 2 of the Clifford hierarchy. Conceptually, the construction realizes a non-Archimedean abelian Chern--Simons theory with…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.39617",
 "kaynak": "arxiv-particle",
 "kaynak_ad": "arXiv · Particles & Nuclei",
@@ -12813,6 +12799,19 @@
 "sim": null,
 "alan": "yer",
 "oa": "https://aasrresearch.com/index.php/JSIES/article/download/448/469"
+},
+{
+"id": "elife:https://elifesciences.org/articles/109113",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "How Occam’s razor guides human decision-making",
+"link": "https://elifesciences.org/articles/109113",
+"tarih": "2026-12-23T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "Occam’s razor is the principle that, all else being equal, simpler explanations should be preferred over more complex ones. This principle is thought to guide human decision-making, but the nature of this guidance is not known. Here, we used preregistered behavioral experiments to show that people tend to prefer the…",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-metal-free-phosphor-blue-microsecond.html",
