@@ -8,7 +8,7 @@
     if (/^Script error|ResizeObserver|Failed to fetch|NetworkError|Load failed|AbortError|NotAllowedError|extension:\/\//i.test(m + yer)) return; // bağlantı kopması ve eklentiler bizim hatamız değil
     giden.add(m);
     fetch(URL_ + "/rest/v1/rpc/hata_bildir", { method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer", headers: { "content-type": "application/json", apikey: ANAHTAR },
-      body: JSON.stringify({ p_yer: "site", p_surum: "v56", p_sayfa: location.pathname, p_mesaj: m + (yer ? " · " + yer : "") }) }).catch(() => {});
+      body: JSON.stringify({ p_yer: "site", p_surum: "v58", p_sayfa: location.pathname, p_mesaj: m + (yer ? " · " + yer : "") }) }).catch(() => {});
   };
   addEventListener("error", (e) => { if (e.message) bildir(e.message, e.filename ? e.filename.split("?")[0].replace(location.origin, "") + ":" + e.lineno : ""); });
   addEventListener("unhandledrejection", (e) => { const r = e.reason; bildir(r && r.message ? (r.name || "Error") + ": " + r.message : typeof r === "string" ? r : "", ""); });
