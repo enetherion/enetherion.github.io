@@ -197,7 +197,8 @@ Deno.serve(async (req) => {
         console.error("fcm failed", String(e));
       }
     }
-    const srv = subs?.length ? await server() : null;
+    // Uygulamaya ulaştıysa ya da bu cihazda uygulama varken sessizse tarayıcıya ayrıca gitmez: aynı telefon iki kez titremesin
+    const srv = subs?.length && !sent && !(sessiz && apps?.length) ? await server() : null;
     for (const s of srv ? subs! : []) {
       const lang = s.lang === "en" ? "en" : "tr";
       const L = TEXT[lang];

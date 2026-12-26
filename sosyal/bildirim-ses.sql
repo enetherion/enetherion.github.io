@@ -1,5 +1,5 @@
 -- Enetherion · bildirim sesi/titreşimi. Aynı sohbet (ya da beğeni/yorum gibi etkinlikler) bir kez öter, sonrakiler sessiz gelir.
--- Kişi bildirimi görmediyse 1 saat sonra bir kez daha, ondan sonra en çok günde bir. Görünce sayaç sıfırlanır (en az 2 dk ara).
+-- Son ötüşten 3 saat geçmeden, okunsa bile, bir daha ötmez. Hiç okunmuyorsa ikinci ötüşten sonra en çok günde bir.
 create table if not exists public.push_ses (
   user_id uuid not null references public.profiles(id) on delete cascade,
   konu    text not null,
@@ -25,7 +25,7 @@ begin
   k := push_konu(n);
   insert into push_ses as p (user_id, konu) values (n.user_id, k)
   on conflict (user_id, konu) do update set son = now(), sayi = p.sayi + 1
-    where p.son < now() - case p.sayi when 0 then interval '2 minutes' when 1 then interval '1 hour' else interval '24 hours' end
+    where p.son < now() - case when p.sayi < 2 then interval '3 hours' else interval '24 hours' end
   returning sayi into r;
   return r is not null;
 end $$;
