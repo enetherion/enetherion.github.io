@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-26T13:10:00Z",
+"guncellendi": "2026-12-26T17:49:22Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -71,6 +71,30 @@
 },
 "ogeler": [
 {
+"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
+"kaynak": "sd-tech",
+"kaynak_ad": "ScienceDaily · Computers & Math",
+"tur": "haber",
+"baslik": "AI may have solved one of math’s greatest mysteries, but no human understands the proof",
+"link": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
+"tarih": "2026-12-26T17:47:54Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases",
+"link": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+"tarih": "2026-12-26T13:54:53Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-parents-children.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -95,6 +119,66 @@
 "alan": "biyoloji"
 },
 {
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261214215231.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Scientists discover a surprising reason why your heart can’t heal itself",
+"link": "https://www.sciencedaily.com/releases/2026/12/261214215231.htm",
+"tarih": "2026-12-26T12:50:01Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261213035452.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Scientists develop $60 blood test that detects lung cancer with remarkable accuracy",
+"link": "https://www.sciencedaily.com/releases/2026/12/261213035452.htm",
+"tarih": "2026-12-26T12:06:22Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261214215237.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "James Webb spots a monster black hole from the dawn of time",
+"link": "https://www.sciencedaily.com/releases/2026/12/261214215237.htm",
+"tarih": "2026-12-26T10:08:27Z",
+"kredi": "ScienceDaily",
+"sim": "karadelik",
+"alan": "kimya"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261216074043.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Arctic sea ice is hiding far more life than scientists expected",
+"link": "https://www.sciencedaily.com/releases/2026/12/261216074043.htm",
+"tarih": "2026-12-26T06:29:17Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261216074043.htm",
+"kaynak": "sd-earth",
+"kaynak_ad": "ScienceDaily · Earth & Climate",
+"tur": "haber",
+"baslik": "Arctic sea ice is hiding far more life than scientists expected",
+"link": "https://www.sciencedaily.com/releases/2026/12/261216074043.htm",
+"tarih": "2026-12-26T06:29:17Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "yer"
+},
+{
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -105,6 +189,30 @@
 "kredi": "NASA",
 "sim": null,
 "alan": "uzay"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261216074035.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Scientists accidentally discover a 100-million-year-old flower hidden inside a rock",
+"link": "https://www.sciencedaily.com/releases/2026/12/261216074035.htm",
+"tarih": "2026-12-26T04:28:36Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-fossil:https://www.sciencedaily.com/releases/2026/12/261216074035.htm",
+"kaynak": "sd-fossil",
+"kaynak_ad": "ScienceDaily · Fossils & Ruins",
+"tur": "haber",
+"baslik": "Scientists accidentally discover a 100-million-year-old flower hidden inside a rock",
+"link": "https://www.sciencedaily.com/releases/2026/12/261216074035.htm",
+"tarih": "2026-12-26T04:28:36Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tarih"
 },
 {
 "id": "openalex:W7124701861",
