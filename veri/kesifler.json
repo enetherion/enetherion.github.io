@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-26T20:53:41Z",
+"guncellendi": "2026-12-26T21:51:35Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-brazil-swelters-intense-christmas-day.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Brazil swelters under intense Christmas Day heat wave",
+"link": "https://phys.org/news/2026-12-brazil-swelters-intense-christmas-day.html",
+"tarih": "2026-12-26T21:10:01Z",
+"kredi": "Phys.org",
+"sim": "dalgalar",
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ebola-death-toll-dr-congo.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Ebola death toll in DR Congo tops 7,000",
+"link": "https://medicalxpress.com/news/2026-12-ebola-death-toll-dr-congo.html",
+"tarih": "2026-12-26T20:54:49Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-el-niolinked-landslides-ecuador.html",
 "kaynak": "physorg-earth",
@@ -11526,18 +11550,6 @@
 "alan": "fizik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-glp-linked-cardiovascular-adults-liver.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "GLP-1 use linked to lower cardiovascular risk among adults with liver disease",
-"link": "https://medicalxpress.com/news/2026-12-glp-linked-cardiovascular-adults-liver.html",
-"tarih": "2026-12-23T20:40:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.39939",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -13764,18 +13776,6 @@
 "baslik": "Hotter and cooler temperatures determine when trees leaf and bloom",
 "link": "https://phys.org/news/2026-12-hotter-cooler-temperatures-trees-leaf.html",
 "tarih": "2026-12-22T13:00:08Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-bacteria-toxic-impact-naphthenic-acids.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Glowing bacteria pick out toxic impact of naphthenic acids in oil sands wastewater",
-"link": "https://phys.org/news/2026-12-bacteria-toxic-impact-naphthenic-acids.html",
-"tarih": "2026-12-22T12:00:05Z",
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
