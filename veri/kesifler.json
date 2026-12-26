@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-26T01:25:01Z",
+"guncellendi": "2026-12-26T04:08:20Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -44,7 +44,7 @@
 "arxiv-ai": 15,
 "arxiv-math": 15,
 "arxiv-bio": 15,
-"arxiv-earth": 12,
+"arxiv-earth": 0,
 "arxiv-mat": 12,
 "oa-tr": 6,
 "oa-asia": 6,
@@ -4431,8 +4431,8 @@
 },
 {
 "id": "arxiv:2612.41062",
-"kaynak": "arxiv-earth",
-"kaynak_ad": "arXiv · Atmosphere & Geophysics",
+"kaynak": "arxiv-phys",
+"kaynak_ad": "arXiv · Physics",
 "tur": "makale",
 "baslik": "Transport closures for charged porous materials",
 "link": "https://arxiv.org/abs/2612.41062",
@@ -4441,7 +4441,7 @@
 "ozet": "Charged porous materials are central to electrochemical energy storage, membrane separations, subsurface transport, and biological tissues, among other systems. In these media, three-dimensional pore geometry and connectivity span multiple length scales alongside nonlinear coupling among fluid, ionic, and…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "ruzgar",
-"alan": "yer"
+"alan": "fizik"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-human-brain-plasticity-maturation-unique.html",
