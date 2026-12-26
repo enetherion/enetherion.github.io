@@ -1,14 +1,14 @@
 {
-  "surum": "0.13.0",
+  "surum": "0.13.1",
   "boyut": "63 MB",
   "tr": [
-    "Yorumlara yanıt",
-    "Sohbette \"yazıyor…\" bilgisi",
-    "Bir kez öten, sakin bildirimler"
+    "Daha az titreşim",
+    "Köprüye zeminden destek",
+    "80 deneyde daha sahneyi sürükleyerek ayar"
   ],
   "en": [
-    "Reply to comments",
-    "\"typing…\" in chats",
-    "Calmer notifications that ring once"
+    "Less vibration",
+    "Bridge piers from the ground",
+    "Drag the scene in 80 more experiments"
   ]
 }
