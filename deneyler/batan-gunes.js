@@ -5,7 +5,7 @@ const Tm = (S, h) => Math.max(217, 283 - 0.0065 * h) + S.v.dt / (1 + Math.exp(-(
 const izle = (S, a, X) => { let y = S.v.goz, m = a, x = 0; const p = [[0, y]]; let k = 0; while (x < X) { const yakin = y < 60, h = yakin ? 90 : y < 2000 ? 800 : 4000, g = (q) => dN(S, q) + 1 / RD; m += g(y) * h / 2; y += m * h; m += g(y) * h / 2; x += h; if (k++ % 4 === 0) p.push([x, y]); if (y < 0) return { deniz: 1, x, p }; if (y > 60000) break; } return { deniz: 0, y, x, m: m, p }; };
 const gercek = (S, a) => { const r = izle(S, a, 1.5e6); return r.deniz ? null : r.m - r.x / RD; }; // atmosfer dışındaki yönün yere göre açısı
 Deney({
-  id: "batan-gunes",
+  id: "batan-gunes", tut: ["gx", "g"],
   ayar: { g: { ad: ["Güneşin gerçek yüksekliği", "True height of the Sun"], min: -60, max: 40, adim: 1, d: -20, bicim: (x) => x + "′" }, dt: { ad: ["Üstteki sıcak hava katmanı", "Warm layer above"], min: 0, max: 12, adim: 0.5, d: 0, birim: "°C" }, hk: { ad: ["Katmanın yüksekliği", "Height of the layer"], min: 5, max: 40, adim: 1, d: 22, birim: "m", goster: (v) => v.dt > 0 }, goz: { ad: ["Gözünün yüksekliği", "Height of your eyes"], min: 2, max: 30, adim: 1, d: 12, birim: "m" }, gx: { ad: ["Geminin uzaklığı", "Distance of the ship"], min: 5, max: 40, adim: 1, d: 18, birim: "km" } },
   hazir: [[["Gün batımı", "Sunset"], {}], [["Çoktan batmıştı", "Already set"], { g: -33 }], [["Fata Morgana", "Fata Morgana"], { g: 40, dt: 9, hk: 22, gx: 26, goz: 16 }], [["Yüksekte", "Higher up"], { g: 25 }]],
   dugme: [[["Batır", "Let it set"], (S) => { S.inis = 1; S.ayarla({ g: 40 }, false); }], [["Sıcak katman", "Warm layer"], (S) => S.ayarla({ dt: S.v.dt ? 0 : 9 }, false)]],

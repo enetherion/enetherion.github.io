@@ -40,7 +40,7 @@
 <script>
 let P, iz, par, ev = 0; const EA = 50, EK = 38, oran = (S) => Math.exp(-(S.v.kat ? EK : EA) * 1000 / 8.314 * (1 / (S.v.T + 273.15) - 1 / 298.15)) * (S.v.kat ? Math.exp((EA - EK) * 1000 / 8.314 / 298.15) : 1); // 25 °C'ye göre hız çarpanı
 Deney({
-  id: "tepkime-hizi", h: 1 / 120,
+  id: "tepkime-hizi", tut: ["T"], h: 1 / 120,
   ayar: { T: { ad: ["Sıcaklık", "Temperature"], min: 0, max: 80, adim: 1, d: 35, birim: "°C" }, n: { ad: ["Her türden tanecik", "Particles of each kind"], min: 10, max: 60, adim: 2, d: 36, bastan: true }, kat: { ad: ["Katalizör", "Catalyst"], d: false } },
   hazir: [[["Ilık", "Warm"], {}], [["Buz gibi", "Ice cold"], { T: 0 }], [["Sıcak", "Hot"], { T: 75 }], [["Katalizörlü", "With catalyst"], { kat: true }]],
   dugme: [[["10 °C ısıt", "Heat by 10 °C"], (S) => S.ayarla({ T: Math.min(80, S.v.T + 10) }, false)], [["Katalizör", "Catalyst"], (S) => S.ayarla({ kat: !S.v.kat }, false)]],

@@ -41,7 +41,7 @@
 const uz = (u) => Math.hypot(u.x, u.y), yakl = (u) => (u.x * u.vx + u.y * u.vy) / uz(u);
 let U, ac = 0, ev = 0, EK = [], A = []; const C0 = 299792.458; // km/s
 Deney({
-  id: "radar", h: 1 / 60,
+  id: "radar", tut: ["hiz", "n"], h: 1 / 60,
   ayar: { n: { ad: ["Uçak sayısı", "Number of planes"], min: 1, max: 8, adim: 1, d: 4, bastan: true }, hiz: { ad: ["Antenin dönüşü", "Antenna speed"], min: 4, max: 30, adim: 1, d: 12, bicim: (x) => x + D.t([" tur/dk", " rpm"]) }, giz: { ad: ["Görünmez uçak ekle", "Add a stealth plane"], d: false, bastan: true }, bul: { ad: ["Yağmur bulutu", "Rain cloud"], d: false } },
   hazir: [[["Dört uçak", "Four planes"], {}], [["Görünmez uçak", "Stealth plane"], { giz: true }], [["Yağmurda", "In the rain"], { bul: true }]],
   dugme: [[["Görünmez uçak", "Stealth plane"], (S) => S.ayarla({ giz: !S.v.giz })], [["Yağmur", "Rain"], (S) => S.ayarla({ bul: !S.v.bul }, false)]],

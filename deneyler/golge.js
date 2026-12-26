@@ -1,6 +1,6 @@
 let ev = 0, goz = null, gk = ""; const boy = (S) => { const { k, o, a, b } = S.v, m = b / a; return { umb: o - (k - o) * m, pen: o + (k + o) * m }; };
 Deney({
-  id: "golge",
+  id: "golge", tut: ["a", "o"],
   ayar: { k: { ad: ["Lambanın genişliği", "Width of the lamp"], min: 0, max: 60, adim: 1, d: 24, birim: "cm" }, o: { ad: ["Topun genişliği", "Width of the ball"], min: 5, max: 60, adim: 1, d: 26, birim: "cm" }, a: { ad: ["Lamba ile top arası", "Lamp to ball"], min: 40, max: 200, adim: 5, d: 110, birim: "cm" }, b: { ad: ["Top ile duvar arası", "Ball to wall"], min: 5, max: 200, adim: 5, d: 90, birim: "cm" }, iki: { ad: ["İki renkli lamba", "Two coloured lamps"], d: false } },
   hazir: [[["Geniş lamba", "Wide lamp"], {}], [["Nokta ışık", "Point of light"], { k: 0 }], [["Halkalı tutulma", "Annular eclipse"], { k: 50, o: 18, a: 100, b: 140 }], [["Renkli gölgeler", "Coloured shadows"], { iki: true, k: 6 }]],
   dugme: [[["Lambayı küçült", "Smaller lamp"], (S) => S.ayarla({ k: Math.max(0, S.v.k - 8) }, false)], [["Duvara yaklaştır", "Closer to the wall"], (S) => S.ayarla({ b: Math.max(5, S.v.b - 25) }, false)]],

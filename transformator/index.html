@@ -40,7 +40,7 @@
 <script>
 let ev = 0; const V2 = (S) => S.v.u * S.v.n2 / S.v.n1, I2 = (S) => (S.v.dc ? 0 : V2(S) / S.v.r), I1 = (S) => I2(S) * S.v.n2 / S.v.n1;
 Deney({
-  id: "transformator",
+  id: "transformator", tut: ["n1", "n2"],
   ayar: { n1: { ad: ["Giriş sarımı", "Input turns"], min: 2, max: 30, adim: 1, d: 20 }, n2: { ad: ["Çıkış sarımı", "Output turns"], min: 1, max: 30, adim: 1, d: 4 }, u: { ad: ["Giriş gerilimi", "Input voltage"], min: 10, max: 240, adim: 5, d: 230, birim: "V" }, r: { ad: ["Ampulün direnci", "Bulb resistance"], min: 5, max: 200, adim: 5, d: 40, birim: "Ω" }, dc: { ad: ["Pil kullan (doğru akım)", "Use a battery (DC)"], d: false } },
   hazir: [[["Şarj aleti", "Phone charger"], {}], [["Yükselten", "Step up"], { n1: 5, n2: 25, u: 20 }], [["Eşit sarım", "Equal turns"], { n1: 12, n2: 12, u: 100 }], [["Pille olmaz", "No use with DC"], { dc: true }]],
   dugme: [[["Yönünü çevir", "Swap sides"], (S) => S.ayarla({ n1: Math.max(2, S.v.n2), n2: S.v.n1 }, false)]],

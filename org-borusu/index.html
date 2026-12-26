@@ -5,40 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Organ Pipe · Enetherion</title>
+<meta name="description" content="Why does closing the end of a pipe drop the note by an octave? Borunun ucunu kapatınca ses neden bir oktav kalınlaşır?">
+<meta property="og:title" content="Organ Pipe · Org Borusu">
+<meta property="og:description" content="Why does closing the end of a pipe drop the note by an octave?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/org-borusu.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Why does closing the end of a pipe drop the note by an octave? Borunun ucunu kapatınca ses neden bir oktav kalınlaşır?">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/org-borusu/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/org-borusu/?lang=en">
-<link rel="alternate" hreflang="es" href="https://enetherion.com/org-borusu/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://enetherion.com/org-borusu/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://enetherion.com/org-borusu/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://enetherion.com/org-borusu/?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://enetherion.com/org-borusu/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/org-borusu/">
-<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/org-borusu/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/org-borusu/">
-<meta property="og:title" content="Organ Pipe · Org Borusu">
-<meta property="og:description" content="Why does closing the end of a pipe drop the note by an octave?">
-<meta property="og:image" content="https://enetherion.com/kapak/org-borusu.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Organ Pipe","alternateName":"Org Borusu","description":"Why does closing the end of a pipe drop the note by an octave?","url":"https://enetherion.com/org-borusu/","image":"https://enetherion.com/kapak/org-borusu.webp","inLanguage":["tr","en","es","pt","de","fr","ar"],"learningResourceType":"Interactive simulation","educationalLevel":"High school","about":"Waves and sound","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Org Borusu · Organ Pipe</h1><p>Borunun ucunu kapatınca ses neden bir oktav kalınlaşır?</p><p>Why does closing the end of a pipe drop the note by an octave?</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -47,7 +25,7 @@ let ev = 0; const VS = 343, f1 = (S) => VS / (S.v.kapali ? 4 : 2) / S.v.L, kat =
 const NOTA = (f) => { const n = Math.round(69 + 12 * Math.log2(f / 440)); return ["Do", "Do♯", "Re", "Mi♭", "Mi", "Fa", "Fa♯", "Sol", "La♭", "La", "Si♭", "Si"][((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1); }, NOTE = (f) => { const n = Math.round(69 + 12 * Math.log2(f / 440)); return ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"][((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1); };
 const cal = (S) => S.ses.acik && S.ses.ton("b", fr(S), 0.13, S.v.n === 1 ? (S.v.kapali ? [1, 0, 0.35, 0, 0.14, 0, 0.05] : [1, 0.55, 0.3, 0.2, 0.12, 0.08, 0.05]) : [1, 0.05]);
 Deney({
-  id: "org-borusu", h: 1 / 120,
+  id: "org-borusu", tut: ["n", "L"], h: 1 / 120,
   ayar: { L: { ad: ["Borunun boyu", "Pipe length"], min: 0.15, max: 2.4, adim: 0.01, d: 0.66, birim: "m" }, kapali: { ad: ["Üst ucu kapalı", "Top end closed"], d: false }, n: { ad: ["Kaçıncı ses", "Mode number"], min: 1, max: 5, adim: 1, d: 1 } },
   hazir: [[["Açık boru", "Open pipe"], {}], [["Aynı boru, kapalı", "Same pipe, closed"], { kapali: true }], [["Üçüncü ses", "Third mode"], { n: 3 }], [["Koca bas boru", "Big bass pipe"], { L: 2.4, kapali: true }]],
   dugme: [[["Üfle / durdur", "Blow / stop"], (S) => S.ses.cevir(() => cal(S))]],

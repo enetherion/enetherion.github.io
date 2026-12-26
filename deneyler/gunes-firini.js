@@ -2,7 +2,7 @@ let T, ev = 0; const SB = 5.670374e-8, GY = 0.00465, yog = (S) => { // odaktaki 
   const D = S.v.D, f = S.v.f * D, r = Math.hypot(f * GY * 1.15, D * S.v.hata / 1000 * S.v.f, Math.abs(S.v.kay) / 100 * D / (2 * S.v.f) * 1.0); return { C: 0.9 * (D * D / 4) / (r * r), r }; }, dur = (S) => (293 ** 4 + (1000 * S.v.gun / 100 * Math.min(46000, yog(S).C)) / SB) ** 0.25;
 const HED = [[373, ["su kaynar", "water boils"]], [506, ["kâğıt tutuşur", "paper burns"]], [933, ["alüminyum erir", "aluminium melts"]], [1811, ["demir erir", "iron melts"]], [3695, ["tungsten erir", "tungsten melts"]]];
 Deney({
-  id: "gunes-firini", h: 1 / 120,
+  id: "gunes-firini", tut: ["D", "kay"], h: 1 / 120,
   ayar: { D: { ad: ["Çanağın genişliği", "Width of the dish"], min: 0.2, max: 10, adim: 0.1, d: 1.5, birim: "m" }, f: { ad: ["Çukurluk (odak / genişlik)", "Focal ratio"], min: 0.25, max: 1.2, adim: 0.05, d: 0.45 }, kay: { ad: ["Hedefin odaktan kayması", "Target off focus"], min: -20, max: 20, adim: 0.5, d: 6, bicim: (x) => "%" + D.f(x, 1) }, hata: { ad: ["Aynanın pürüzü", "Roughness of the mirror"], min: 0, max: 40, adim: 1, d: 6, bicim: (x) => D.f(x / 17.45, 1) + "°" }, gun: { ad: ["Güneş", "Sunshine"], min: 10, max: 100, adim: 5, d: 90, bicim: (x) => "%" + x } },
   hazir: [[["Odağın biraz dışında", "Slightly off focus"], {}], [["Tam odakta", "In focus"], { kay: 0 }], [["Yemek pişiren çanak", "Solar cooker"], { hata: 40, kay: 8 }], [["Odeillo gibi", "Like Odeillo"], { D: 10, hata: 2, kay: 0 }]],
   dugme: [[["Odağa getir", "Bring to focus"], (S) => S.ayarla({ kay: 0 }, false)], [["Soğut", "Cool it"], () => { T = 293; }]],

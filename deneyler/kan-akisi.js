@@ -3,7 +3,7 @@ const hucre = (br) => { if (res && resR === br) return res; resR = br; const n =
 const oran = (S) => (1 - S.v.dar / 100), bagil = (S) => oran(S) ** 4 * (S.v.bas / 100), kalp = () => 1 + 0.55 * Math.max(0, Math.sin(ev * 7.5)) ** 3;
 const cap = (S, x) => 1 - S.v.dar / 100 * Math.exp(-(((x - 0.55) / 0.13) ** 2));
 Deney({
-  id: "kan-akisi", h: 1 / 120,
+  id: "kan-akisi", tut: ["bas", "dar"], h: 1 / 120,
   ayar: { dar: { ad: ["Damarın daralması", "Narrowing of the artery"], min: 0, max: 85, adim: 1, d: 30, bicim: (x) => "%" + x }, bas: { ad: ["Kalbin bastığı basınç", "Pressure from the heart"], min: 60, max: 200, adim: 1, d: 100, birim: "mmHg" } },
   hazir: [[["Hafif daralma", "Mild narrowing"], {}], [["Sağlıklı", "Healthy"], { dar: 0 }], [["Yarıya inmiş", "Half as wide"], { dar: 50 }], [["Yüksek tansiyon", "High pressure"], { dar: 50, bas: 180 }]],
   dugme: [[["Yarıya indir", "Halve it"], (S) => S.ayarla({ dar: 50 }, false)], [["Temizle", "Clear it"], (S) => S.ayarla({ dar: 0, bas: 100 }, false)]],

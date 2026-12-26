@@ -5,40 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Near Light Speed · Enetherion</title>
+<meta name="description" content="Fly to the stars and see why your clock runs slow and the sky crowds ahead. Geminle yıldızlara git; saatin neden yavaşladığını ve göğün neden büzüldüğünü gör.">
+<meta property="og:title" content="Near Light Speed · Işık Hızına Yakın Yolculuk">
+<meta property="og:description" content="Fly to the stars and see why your clock runs slow and the sky crowds ahead.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/isik-hizinda.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Fly to the stars and see why your clock runs slow and the sky crowds ahead. Geminle yıldızlara git; saatin neden yavaşladığını ve göğün neden büzüldüğünü gör.">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/isik-hizinda/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/isik-hizinda/?lang=en">
-<link rel="alternate" hreflang="es" href="https://enetherion.com/isik-hizinda/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://enetherion.com/isik-hizinda/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://enetherion.com/isik-hizinda/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://enetherion.com/isik-hizinda/?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://enetherion.com/isik-hizinda/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/isik-hizinda/">
-<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/isik-hizinda/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/isik-hizinda/">
-<meta property="og:title" content="Near Light Speed · Işık Hızına Yakın Yolculuk">
-<meta property="og:description" content="Fly to the stars and see why your clock runs slow and the sky crowds ahead.">
-<meta property="og:image" content="https://enetherion.com/kapak/isik-hizinda.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Near Light Speed","alternateName":"Işık Hızına Yakın Yolculuk","description":"Fly to the stars and see why your clock runs slow and the sky crowds ahead.","url":"https://enetherion.com/isik-hizinda/","image":"https://enetherion.com/kapak/isik-hizinda.webp","inLanguage":["tr","en","es","pt","de","fr","ar"],"learningResourceType":"Interactive simulation","educationalLevel":"High school","about":"Relativity","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Işık Hızına Yakın Yolculuk · Near Light Speed</h1><p>Geminle yıldızlara git; saatin neden yavaşladığını ve göğün neden büzüldüğünü gör.</p><p>Fly to the stars and see why your clock runs slow and the sky crowds ahead.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -50,7 +28,7 @@ const sicR = (T) => { T = Math.max(1000, Math.min(40000, T)) / 100; const r = T 
 const TR = [], ISI = new Float32Array(5200 * 8); const tr = (T) => { const i = Math.max(0, Math.min(95, Math.round((Math.log(Math.max(900, T)) - 6.8) / 3.9 * 95))); return TR[i] || (TR[i] = sicR(Math.exp(6.8 + i / 95 * 3.9)).map((v) => v / 255)); };
 const yil = (S, y) => (y >= 1e6 ? S.f(y / 1e6, 2) + S.t([" milyon yıl", " million years"]) : y >= 100 ? S.f(y, 0) + S.t([" yıl", " years"]) : y >= 1 ? S.f(y, 1) + S.t([" yıl", " years"]) : y * 365.25 >= 1 ? S.f(y * 365.25, 0) + S.t([" gün", " days"]) : S.f(y * 8766, 1) + S.t([" saat", " hours"]));
 Deney({
-  id: "isik-hizinda", h: 1 / 120, zemin: "#020305",
+  id: "isik-hizinda", tut: ["fi"], h: 1 / 120, zemin: "#020305",
   ayar: { fi: { ad: ["Geminin hızı", "Ship speed"], min: 0, max: 14, adim: 0.02, d: 1.2, bicim: (x, S) => (S.dil() === "tr" ? "ışığın %" + yuzde({ f: S.f, v: { fi: x } }) + " kadarı" : yuzde({ f: S.f, v: { fi: x } }) + "% of light") }, hed: { ad: ["Nereye?", "Where to?"], d: "proxima", bastan: true, sec: { proxima: HED.proxima[1], trappist: HED.trappist[1], merkez: HED.merkez[1], andromeda: HED.andromeda[1] } }, renk: { ad: ["Renk kaymasını göster", "Show colour shift"], d: true } },
   hazir: [[["Işığın %83'ü", "83% of light speed"], {}], [["Duruyoruz", "Standing still"], { fi: 0 }], [["Işığın %99'u", "99%"], { fi: 2.65, hed: "trappist" }], [["Galaksinin merkezi, bir ömürde", "Galactic centre in a lifetime"], { fi: 7, hed: "merkez" }], [["Andromeda'ya", "To Andromeda"], { fi: 12, hed: "andromeda" }]],
   dugme: [[["Yola çık", "Launch"], () => { u = 0; }]], ipucu: ["Hızı artır: yıldızlar öne toplanır", "Go faster: the stars crowd ahead"],

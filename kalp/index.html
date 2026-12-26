@@ -5,40 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How the Heart Works · Enetherion</title>
+<meta name="description" content="Watch valves, pressure and ECG together, then start running. Kapakçıkları, basıncı ve EKG'yi aynı anda izle; koşuya başla.">
+<meta property="og:title" content="How the Heart Works · Kalp Nasıl Çalışır?">
+<meta property="og:description" content="Watch valves, pressure and ECG together, then start running.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/kalp.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Watch valves, pressure and ECG together, then start running. Kapakçıkları, basıncı ve EKG'yi aynı anda izle; koşuya başla.">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/kalp/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/kalp/?lang=en">
-<link rel="alternate" hreflang="es" href="https://enetherion.com/kalp/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://enetherion.com/kalp/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://enetherion.com/kalp/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://enetherion.com/kalp/?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://enetherion.com/kalp/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/kalp/">
-<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/kalp/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/kalp/">
-<meta property="og:title" content="How the Heart Works · Kalp Nasıl Çalışır?">
-<meta property="og:description" content="Watch valves, pressure and ECG together, then start running.">
-<meta property="og:image" content="https://enetherion.com/kapak/kalp.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How the Heart Works","alternateName":"Kalp Nasıl Çalışır?","description":"Watch valves, pressure and ECG together, then start running.","url":"https://enetherion.com/kalp/","image":"https://enetherion.com/kapak/kalp.webp","inLanguage":["tr","en","es","pt","de","fr","ar"],"learningResourceType":"Interactive simulation","educationalLevel":"Middle school","about":"Biology","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Kalp Nasıl Çalışır? · How the Heart Works</h1><p>Kapakçıkları, basıncı ve EKG'yi aynı anda izle; koşuya başla.</p><p>Watch valves, pressure and ECG together, then start running.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -48,7 +26,7 @@ const DUR = { uyku: [52, 1.9, 1.05, 8], otur: [70, 2.3, 1.05, 7.9], yuru: [105, 
 const EF = (t, T) => { const s = 0.3 * Math.sqrt(T); return t < s ? 0.5 * (1 - Math.cos(Math.PI * t / s)) : t < 1.55 * s ? 0.5 * (1 + Math.cos(Math.PI * (t - s) / (0.55 * s))) : 0; }, EKG = (t, T) => { const q = t / T, g = (m, s, a) => a * Math.exp(-(((t - m) / s) ** 2)); const k = Math.sqrt(T); return g(T - 0.16 * k, 0.025, 0.14) + g(-0.028, 0.01, -0.1) + g(0, 0.011, 1.05) + g(0.03, 0.011, -0.24) + g(T, 0.011, 1.05) + g(T - 0.028, 0.01, -0.1) + g(0.29 * k, 0.045 * k, 0.3); };
 const par = (S) => { const d = DUR[S.v.dur]; return { T: 60 / S.v.nab, E: d[1] * (S.v.guc / 100), R: d[2] * (S.v.dar / 100), P0: d[3] }; };
 Deney({
-  id: "kalp", h: 1 / 2000, carpan: (S) => S.v.hz,
+  id: "kalp", tut: ["nab", "guc"], h: 1 / 2000, carpan: (S) => S.v.hz,
   ayar: { dur: { ad: ["Ne yapıyorsun?", "What are you doing?"], d: "otur", sec: { uyku: ["Uyuyorum", "Sleeping"], otur: ["Oturuyorum", "Sitting"], yuru: ["Yürüyorum", "Walking"], kos: ["Koşuyorum", "Running"], sporcu: ["Sporcu kalbi", "Athlete's heart"] } }, nab: { ad: ["Nabız", "Heart rate"], min: 40, max: 190, adim: 1, d: 70, birim: ["atım/dk", "bpm"] }, guc: { ad: ["Kalbin kasılma gücü", "Squeeze strength"], min: 40, max: 150, adim: 5, d: 100, bicim: (x) => "%" + x }, dar: { ad: ["Damar direnci", "Artery resistance"], min: 50, max: 200, adim: 5, d: 100, bicim: (x) => "%" + x }, hz: { ad: ["Zaman hızı", "Time speed"], min: 0.1, max: 1, adim: 0.05, d: 0.5, bicim: (x, S) => S.f(x, 2) + "×" }, ses: { ad: ["Kalp sesini duy", "Hear the beat"], d: false } },
   hazir: [[["Dinlenirken", "At rest"], {}], [["Koşarken", "Running"], { dur: "kos", nab: 160 }], [["Uykuda", "Asleep"], { dur: "uyku", nab: 52 }], [["Dar damarlar", "Narrow arteries"], { dar: 160 }], [["Ağır çekim", "Slow motion"], { hz: 0.15 }]],
   ipucu: ["Kapakçıklar kanı tek yöne geçirir", "Valves let blood flow one way only"],

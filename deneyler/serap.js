@@ -2,7 +2,7 @@
 let ev = 0, on = {}; const H0 = 0.12, dn = (S) => 1.0e-6 * (S.v.t - S.v.hava) * 0.92, nn = (S, h) => 1.00027 - dn(S) * Math.exp(-Math.max(0, h) / H0), izle = (S, a, X = S.v.x, ad = 300) => { let y = S.v.goz, m = a, x = 0; const h = X / ad, p = [[0, y]]; for (let i = 0; i < ad; i++) { const g = (q) => dn(S) / H0 * Math.exp(-Math.max(0, q) / H0); m += g(y) * h / 2; y += m * h; m += g(y) * h / 2; x += h; p.push([x, y]); if (y <= 0) return { yer: 1, x, p }; } return { yer: 0, y, m, p }; };
 const kritik = (S) => { const f = Math.sqrt(2 * dn(S) * (1 - Math.exp(-S.v.goz / H0))); return f; }, sinir = (S) => (dn(S) > 0 ? S.v.goz / kritik(S) : Infinity);
 Deney({
-  id: "serap",
+  id: "serap", tut: ["x", "t"],
   ayar: { t: { ad: ["Asfaltın sıcaklığı", "Asphalt temperature"], min: 20, max: 75, adim: 1, d: 62, birim: "°C" }, hava: { ad: ["Havanın sıcaklığı", "Air temperature"], min: 10, max: 45, adim: 1, d: 32, birim: "°C" }, goz: { ad: ["Gözünün yüksekliği", "Height of your eyes"], min: 0.3, max: 2.5, adim: 0.1, d: 1.2, birim: "m" }, x: { ad: ["Arabanın uzaklığı", "Distance of the car"], min: 100, max: 1200, adim: 10, d: 600, birim: "m" } },
   hazir: [[["Yaz öğleni", "Summer noon"], {}], [["Serin sabah", "Cool morning"], { t: 20, hava: 20 }], [["Yere yakın bak", "Eyes near the ground"], { goz: 0.4, x: 350 }]],
   dugme: [[["Yolu ısıt / soğut", "Heat / cool road"], (S) => S.ayarla({ t: S.v.t - S.v.hava > 8 ? S.v.hava : 65 }, false)]],

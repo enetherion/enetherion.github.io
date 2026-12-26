@@ -5,7 +5,7 @@ function sangir(S) { if (!ac || !S.v.ses) return; const n = ac.sampleRate * 0.9,
 // kadehin yan profili: u 0 (dip) → 1 (ağız), yarıçap oranı
 const prof = (u) => 0.98 * Math.sqrt(Math.max(0, 1 - (1 - Math.min(1, u * 1.25)) ** 2.3)) * (1 - 0.17 * Math.max(0, u - 0.45) ** 1.4 / 0.43);
 Deney({
-  id: "cam-kirma", h: 1 / 2000,
+  id: "cam-kirma", tut: ["f", "db"], tutK: [0.35], h: 1 / 2000,
   ayar: { f: { ad: ["Sesin frekansı", "Sound frequency"], min: 480, max: 760, adim: 0.5, d: 640, birim: "Hz", on: 1 }, db: { ad: ["Ses şiddeti", "Loudness"], min: 70, max: 120, adim: 1, d: 104, birim: "dB" }, su: { ad: ["Kadehteki su", "Water in the glass"], min: 0, max: 90, adim: 5, d: 0, bicim: (x) => "%" + x }, ses: { ad: ["Sesi duy", "Hear it"], d: false } },
   hazir: [[["Yanlış frekans", "Wrong frequency"], {}], [["Çok yakın", "Very close"], { f: 677.5, db: 108 }], [["Tam rezonans", "Right on resonance"], { f: 680, db: 108 }], [["Rezonans ama kısık", "Resonance, too quiet"], { f: 680, db: 96 }], [["Suyla dene", "Try with water"], { f: 680, db: 110, su: 80 }]],
   dugme: [[["Frekansı tara", "Sweep pitch"], (S) => { if (kir) { kir = null; a = [0, 0]; } tara = tara ? 0 : 1; if (tara) S.v.f = 610; }], [["Yeni kadeh", "New glass"], () => { kir = null; a = [0, 0]; }]], ipucu: ["Frekansı kadehin kendi sesine getir", "Tune the sound to the glass's own note"],

@@ -41,7 +41,7 @@
 const oran = (t) => { const q = P.filter((p) => p.t === t); return q.filter((p) => p.y > 0.5).length + " / " + q.length; };
 let P, ev = 0, atp = 0, pomp = 0, faz = 0, tas = [], ND = null; const TR = { oks: ["O₂", 0, "#ff8a7a", ["Oksijen", "Oxygen"]], sek: ["", 1, "#e9b45a", ["Şeker", "Sugar"]], na: ["Na⁺", 2, "#b08be0", ["Sodyum", "Sodium"]], k: ["K⁺", 2, "#6fbf8f", ["Potasyum", "Potassium"]] }, nern = (d, i, T = 310.15) => 8.314 * T / 96485 * Math.log(d / i) * 1000;
 Deney({
-  id: "zar-gecisi", h: 1 / 60,
+  id: "zar-gecisi", tut: ["goster"], h: 1 / 60,
   ayar: { goster: { ad: ["Kimi izleyelim?", "Whom to follow"], d: "hepsi", sec: { hepsi: ["Hepsi", "All"], oks: TR.oks[3], sek: TR.sek[3], iyon: ["İyonlar", "Ions"] } }, kanal: { ad: ["Şeker kapısı açık", "Sugar door open"], d: true }, atp: { ad: ["Pompaya enerji ver (ATP)", "Give the pump energy (ATP)"], d: true } },
   hazir: [[["Canlı hücre", "Living cell"], {}], [["Enerjisi biten hücre", "Out of energy"], { atp: false }], [["Yalnızca oksijen", "Oxygen only"], { goster: "oks" }]],
   dugme: [[["Enerjiyi kes / ver", "Power off / on"], (S) => S.ayarla({ atp: !S.v.atp }, false)], [["Şeker kapısı", "Sugar door"], (S) => S.ayarla({ kanal: !S.v.kanal }, false)]],

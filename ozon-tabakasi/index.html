@@ -41,7 +41,7 @@
 <script>
 let F, O, ev = 0, say = [0, 0], cl = []; const SG = { a: 0, b: 4.0e-19, c: 1.0e-17 }, NU = (S) => S.v.du * 2.687e16, gec = (S, t) => Math.exp(-SG[t] * NU(S)), uvi = (S) => 12.5 * (S.v.du / 300) ** -1.23;
 Deney({
-  id: "ozon-tabakasi", h: 1 / 60,
+  id: "ozon-tabakasi", tut: ["du"], h: 1 / 60,
   ayar: { du: { ad: ["Ozon miktarı", "Amount of ozone"], min: 80, max: 500, adim: 5, d: 300, bicim: (x) => x + " DU · " + D.f(x / 100, 1) + " mm" }, cl: { ad: ["Klor gazları (CFC)", "Chlorine gases (CFC)"], d: false } },
   hazir: [[["Sağlıklı kalkan", "Healthy shield"], {}], [["Ozon deliği", "Ozone hole"], { du: 110 }], [["Klor saldırısı", "Chlorine attack"], { cl: true }]],
   dugme: [[["Klor salıver", "Release chlorine"], (S) => S.ayarla({ cl: !S.v.cl }, false)], [["Ozonu yenile", "Restore ozone"], (S) => S.ayarla({ du: 300, cl: false }, false)]],

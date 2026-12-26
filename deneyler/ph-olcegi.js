@@ -5,7 +5,7 @@ const derC = (m) => { const H = 10 ** -m[1], Ka = 10 ** -m[2]; if (!m[3]) return
 function coz(m, sey) { const C = derC(m) / sey, Ka = 10 ** -m[2]; let a = -1, b = 15.5; for (let i = 0; i < 60; i++) { const p = (a + b) / 2, H = 10 ** -p, f = m[3] > 0 ? H - KW / H - C * Ka / (Ka + H) : m[3] < 0 ? H + C * H / (Ka + H) - KW / H : H - KW / H; f > 0 ? (a = p) : (b = p); } return (a + b) / 2; }
 const sey = (S) => top_ / 100 * 10 ** S.v.on, pH = (S) => coz(M[S.v.mad], sey(S));
 Deney({
-  id: "ph-olcegi", h: 1 / 60,
+  id: "ph-olcegi", tut: ["mad", "on"], h: 1 / 60,
   ayar: { mad: { ad: ["Ne dökelim?", "What shall we pour?"], d: "limon", bastan: true, sec: Object.fromEntries(Object.keys(M).map((k) => [k, M[k][0]])) }, on: { ad: ["Önceden kaç kat seyreltilmiş?", "Already diluted by"], min: 0, max: 7, adim: 1, d: 0, bastan: true, bicim: (x, S) => S.f(10 ** x, 0) + "×" }, ind: { ad: ["Renk değiştiren boya (indikatör) damlat", "Add colour indicator"], d: true } },
   hazir: [[["Limon", "Lemon"], {}], [["Sabun", "Soap"], { mad: "sabun" }], [["Süt, boyasız", "Milk, no dye"], { mad: "sut", ind: false }], [["Lavabo açıcı", "Drain cleaner"], { mad: "lavabo" }], [["On milyon kat seyreltik asit", "Acid diluted ten million times"], { mad: "mide", on: 7 }]],
   dugme: [[["Su ekle", "Add water"], () => { hedef = Math.min(1000, hedef + 150); }], [["Boşalt, yeniden dök", "Pour again"], (S) => S.bastan()]], ipucu: ["Su ekle, pH'ın 7'ye yaklaşmasını izle", "Add water and watch the pH creep toward 7"],

@@ -42,7 +42,7 @@ const ic = () => { const o = []; for (let j = 0; j < IS_; j++) for (let i = 0; i
 let ev = 0, T, don = 0, IS_ = 48, t = 0, su; const LAM = 299792.458 / 2.45e6 * 100; // cm: 12,24
 const alan = (x, y) => { const k = Math.PI / (LAM / 2) * 1.0; const a = Math.cos(k * 0.86 * x + 0.5) * Math.cos(k * 0.51 * y + 0.3), b = Math.cos(k * 0.3 * x + 1.1) * Math.cos(k * 0.954 * y + 0.9); return (0.72 * a + 0.6 * b) ** 2; };
 Deney({
-  id: "mikrodalga", h: 1 / 30,
+  id: "mikrodalga", tut: ["guc"], h: 1 / 30,
   ayar: { don: { ad: ["Tabak dönsün", "Turn the plate"], d: false }, guc: { ad: ["Güç", "Power"], min: 200, max: 1000, adim: 50, d: 700, birim: "W" }, kut: { ad: ["Yemek", "Food"], d: "peynir", sec: { peynir: ["Peynir tabağı", "Plate of cheese"], buz: ["Donmuş yemek", "Frozen food"] }, bastan: true } },
   hazir: [[["Tabak duruyor", "Plate still"], {}], [["Tabak dönüyor", "Plate turning"], { don: true }], [["Donmuş yemek", "Frozen food"], { kut: "buz" }]],
   dugme: [[["Tabağı döndür", "Turn the plate"], (S) => { S.ayarla({ don: !S.v.don }, false); }], [["Yeni yemek", "Fresh food"], (S) => S.bastan()]],

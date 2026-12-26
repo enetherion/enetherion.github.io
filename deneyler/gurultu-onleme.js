@@ -3,7 +3,7 @@ const gur = (S, t) => HRM.reduce((a, g, i) => a + g * Math.sin(w0(S) * (i + 1) *
 const kalan = (S) => { if (!S.v.acik) return 1; let a = 0, b = 0; HRM.forEach((g, i) => { const e = w0(S) * (i + 1) * S.v.gec / 1000, q = S.v.g / 100; a += g * g * (1 + q * q - 2 * q * Math.cos(e)); b += g * g; }); return a / b; }, dB = (S) => 10 * Math.log10(Math.max(1e-6, kalan(S)));
 const cal = (S) => { if (!S.ses.acik) return; HRM.forEach((g, i) => { const e = w0(S) * (i + 1) * S.v.gec / 1000, q = S.v.acik ? S.v.g / 100 : 0; S.ses.ton("g" + i, S.v.f * (i + 1), 0.085 * g * Math.sqrt(Math.max(0, 1 + q * q - 2 * q * Math.cos(e)))); }); };
 Deney({
-  id: "gurultu-onleme",
+  id: "gurultu-onleme", tut: ["f", "g"], tutK: [0.5],
   ayar: { acik: { ad: ["Gürültü önleme açık", "Noise cancelling on"], d: true }, f: { ad: ["Uğultunun frekansı", "Pitch of the hum"], min: 40, max: 1200, adim: 5, d: 110, birim: "Hz" }, g: { ad: ["Karşı sesin gücü", "Strength of the anti-noise"], min: 0, max: 150, adim: 1, d: 98, bicim: (x) => "%" + x }, gec: { ad: ["Elektroniğin gecikmesi", "Delay of the electronics"], min: 0, max: 2, adim: 0.01, d: 0.05, birim: "ms" } },
   hazir: [[["Uçak uğultusu", "Plane hum"], {}], [["Tiz ses", "High sound"], { f: 1000 }], [["Yavaş elektronik", "Slow electronics"], { gec: 1.2 }], [["Kapalı", "Off"], { acik: false }]],
   dugme: [[["Sesi aç / kapat", "Sound on / off"], (S) => S.ses.cevir(() => cal(S))]],

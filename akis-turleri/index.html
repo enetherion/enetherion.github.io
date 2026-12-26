@@ -42,7 +42,7 @@
 let Z, ev = 0, ak = 0; const VIS = { su: [1.0e-3, 998, "Su", "Water"], yag: [0.07, 910, "Zeytinyağı", "Olive oil"], bal: [6, 1420, "Bal", "Honey"] }; const Re = (S) => VIS[S.v.siv][1] * S.v.v / 100 * S.v.d / 100 / VIS[S.v.siv][0];
 const cal = (S) => { const r = Re(S); return r < 2000 ? 0 : Math.min(1, (r - 2000) / 2200); }, prof = (S, y) => { const q = Math.abs(2 * y - 1), a = cal(S); return (1 - a) * 1.5 * (1 - q * q) + a * 1.14 * Math.max(0, 1 - q) ** (1 / 7); };
 Deney({
-  id: "akis-turleri", h: 1 / 120,
+  id: "akis-turleri", tut: ["v", "d"], h: 1 / 120,
   ayar: { v: { ad: ["Akış hızı", "Flow speed"], min: 0.5, max: 60, adim: 0.5, d: 6, birim: "cm/s" }, d: { ad: ["Borunun çapı", "Pipe diameter"], min: 0.5, max: 10, adim: 0.1, d: 2.4, birim: "cm" }, siv: { ad: ["Sıvı", "Liquid"], d: "su", sec: { su: VIS.su.slice(2), yag: VIS.yag.slice(2), bal: VIS.bal.slice(2) } } },
   hazir: [[["Düzgün", "Smooth"], {}], [["Kararsız", "In between"], { v: 11 }], [["Çalkantılı", "Turbulent"], { v: 40 }], [["Bal", "Honey"], { siv: "bal", v: 40 }]],
   dugme: [[["Musluğu aç", "Open the tap"], (S) => S.ayarla({ v: Math.min(60, S.v.v * 1.6) }, false)], [["Kıs", "Turn it down"], (S) => S.ayarla({ v: Math.max(0.5, S.v.v / 1.6) }, false)]],

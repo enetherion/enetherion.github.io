@@ -1,7 +1,7 @@
 let I_, vur, ev = 0, t0 = 0; const AMU = 1.66054e-27, QE = 1.60218e-19, NUM = { neon: [[20, 90.5], [21, 0.3], [22, 9.2], "Neon", "Neon", "Ne"], klor: [[35, 75.8], [37, 24.2], "Klor", "Chlorine", "Cl"], karbon: [[12, 60], [13, 25], [14, 15], "Karbon (zenginleştirilmiş)", "Carbon (enriched)", "C"], kursun: [[204, 1.4], [206, 24.1], [207, 22.1], [208, 52.4], "Kurşun", "Lead", "Pb"] }, izo = (S) => NUM[S.v.num].filter((q) => typeof q !== "string"), sem = (S) => NUM[S.v.num][NUM[S.v.num].length - 1];
 const yr = (S, m) => Math.sqrt(2 * m * AMU * S.v.u * 1000 / QE) / (S.v.b / 1000), GEN = 0.8;
 Deney({
-  id: "kutle-spektrometresi", h: 1 / 240,
+  id: "kutle-spektrometresi", tut: ["b", "u"], tutK: [0.3, 0.5], h: 1 / 240,
   ayar: { num: { ad: ["Örnek", "Sample"], d: "neon", sec: { neon: ["Neon", "Neon"], klor: ["Klor", "Chlorine"], karbon: ["Karbon", "Carbon"], kursun: ["Kurşun", "Lead"] } }, b: { ad: ["Mıknatıs", "Magnet"], min: 50, max: 1000, adim: 5, d: 120, birim: "mT" }, u: { ad: ["Hızlandıran gerilim", "Accelerating voltage"], min: 0.5, max: 10, adim: 0.1, d: 3, birim: "kV" } },
   hazir: [[["Neon", "Neon"], {}], [["Klor", "Chlorine"], { num: "klor", b: 155 }], [["Karbon", "Carbon"], { num: "karbon", b: 95 }], [["Kurşun", "Lead"], { num: "kursun", b: 375 }]],
   dugme: [[["Kâğıdı temizle", "Clear the plate"], (S) => { vur = []; }]],

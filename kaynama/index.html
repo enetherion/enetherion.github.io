@@ -5,35 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tea on Everest · Enetherion</title>
+<meta name="description" content="Why does water boil at a lower temperature on a mountain top? Dağın tepesinde su neden daha soğukken kaynar?">
+<meta property="og:title" content="Tea on Everest · Everest'te Çay">
+<meta property="og:description" content="Why does water boil at a lower temperature on a mountain top?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/kaynama.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Why does water boil at a lower temperature on a mountain top? Dağın tepesinde su neden daha soğukken kaynar?">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/kaynama/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/kaynama/?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/kaynama/">
-<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/kaynama/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/kaynama/">
-<meta property="og:title" content="Tea on Everest · Everest'te Çay">
-<meta property="og:description" content="Why does water boil at a lower temperature on a mountain top?">
-<meta property="og:image" content="https://enetherion.com/kapak/kaynama.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Tea on Everest","alternateName":"Everest'te Çay","description":"Why does water boil at a lower temperature on a mountain top?","url":"https://enetherion.com/kaynama/","image":"https://enetherion.com/kapak/kaynama.webp","inLanguage":["tr","en"],"learningResourceType":"Interactive simulation","educationalLevel":"Middle school","about":"Heat and fluids","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Everest'te Çay · Tea on Everest</h1><p>Dağın tepesinde su neden daha soğukken kaynar?</p><p>Why does water boil at a lower temperature on a mountain top?</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -42,7 +25,7 @@ let T, kab, buhar, ev = 0, su = 1, pis = 0, iz; const basinc = (h) => 101.325 * 
 // Su için Antoine denklemi (1–100 °C ve üstü), kPa
 const doy = (T) => { const [A, B, C] = T > 99 ? [8.14019, 1810.94, 244.485] : [8.07131, 1730.63, 233.426]; return 10 ** (A - B / (C + T)) * 0.133322; }, kay = (p) => { let a = 0, b = 200; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; doy(m) < p ? (a = m) : (b = m); } return a; }, P = (S) => (S.v.kap === "duduk" ? basinc(S.v.yuk) + 100 : basinc(S.v.yuk));
 Deney({
-  id: "kaynama", h: 1 / 60,
+  id: "kaynama", tut: ["ocak", "yuk"], h: 1 / 60,
   ayar: { yuk: { ad: ["Yükseklik", "Altitude"], min: 0, max: 12000, adim: 50, d: 8849, birim: "m" }, ocak: { ad: ["Ocağın ateşi", "Stove heat"], min: 0, max: 100, adim: 5, d: 70, bicim: (x) => "%" + x }, kap: { ad: ["Kap", "Pot"], d: "acik", sec: { acik: ["Açık tencere", "Open pot"], duduk: ["Düdüklü tencere", "Pressure cooker"] } } },
   hazir: [[["Everest", "Everest"], {}], [["Deniz kıyısı", "Sea level"], { yuk: 0 }], [["Ankara", "Ankara"], { yuk: 900 }], [["Everest'te düdüklü", "Pressure cooker on Everest"], { kap: "duduk" }]],
   dugme: [[["Deniz kıyısına in", "Go to sea level"], (S) => S.ayarla({ yuk: S.v.yuk < 100 ? 8849 : 0 }, false)]],

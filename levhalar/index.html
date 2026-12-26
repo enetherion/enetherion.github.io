@@ -5,40 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moving Plates · Enetherion</title>
+<meta name="description" content="Push, pull and slide the plates to make mountains, volcanoes and quakes. Kıtaları it, çek, sürt: dağlar, yanardağlar ve depremler doğsun.">
+<meta property="og:title" content="Moving Plates · Levha Hareketleri">
+<meta property="og:description" content="Push, pull and slide the plates to make mountains, volcanoes and quakes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/levhalar.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Push, pull and slide the plates to make mountains, volcanoes and quakes. Kıtaları it, çek, sürt: dağlar, yanardağlar ve depremler doğsun.">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/levhalar/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/levhalar/?lang=en">
-<link rel="alternate" hreflang="es" href="https://enetherion.com/levhalar/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://enetherion.com/levhalar/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://enetherion.com/levhalar/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://enetherion.com/levhalar/?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://enetherion.com/levhalar/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/levhalar/">
-<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/levhalar/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/levhalar/">
-<meta property="og:title" content="Moving Plates · Levha Hareketleri">
-<meta property="og:description" content="Push, pull and slide the plates to make mountains, volcanoes and quakes.">
-<meta property="og:image" content="https://enetherion.com/kapak/levhalar.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Moving Plates","alternateName":"Levha Hareketleri","description":"Push, pull and slide the plates to make mountains, volcanoes and quakes.","url":"https://enetherion.com/levhalar/","image":"https://enetherion.com/kapak/levhalar.webp","inLanguage":["tr","en","es","pt","de","fr","ar"],"learningResourceType":"Interactive simulation","educationalLevel":"Primary school","about":"Earth science","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Levha Hareketleri · Moving Plates</h1><p>Kıtaları it, çek, sürt: dağlar, yanardağlar ve depremler doğsun.</p><p>Push, pull and slide the plates to make mountains, volcanoes and quakes.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -47,7 +25,7 @@
 const RC = 2.8, RM = 3.3, TERS = [[0, 0.77], [0.99, 1.07], [1.77, 1.95], [2.58, 3.6], [4.19, 5.24], [6.03, 7.14], [8.1, 9.1], [9.8, 11.06], [12, 13.2], [14, 15.2], [16, 17.2], [18, 19]], duz = (yas) => TERS.some(([a, b]) => yas >= a && yas < b), derin = (yas) => 2.5 + 0.35 * Math.sqrt(Math.max(0, yas)), dag = (kal) => (kal - 35) * (1 - RC / RM), kok = (h) => h * RC / (RM - RC), Mw = (A, D) => (Math.log10(3e10 * A * D) - 9.05) / 1.5;
 let t, dep, son, kay, gec, iz, sars, SCN = null, magma, pat; const v = (S) => S.v.hiz, kalin = (S) => 35 + Math.min(37, 35 * Math.max(0, 10 * v(S) * t - 120) / 260), olay = (S, x, y, m) => { dep.push({ x, y, m, t: 0 }); if (dep.length > 40) dep.shift(); son = m; };
 Deney({
-  id: "levhalar", h: 1 / 60,
+  id: "levhalar", tut: ["tur"], h: 1 / 60,
   ayar: { tur: { ad: ["Levhalar ne yapıyor?", "What are the plates doing?"], d: "dal", bastan: true, sec: { ayril: ["Ayrılıyor", "Pulling apart"], dal: ["Biri altına dalıyor", "One dives under"], carp: ["İki kıta çarpışıyor", "Two continents collide"], yan: ["Yana sürtüyor", "Sliding past"] } }, hiz: { ad: ["Hız (tırnak uzaması: 4)", "Speed (fingernails grow at 4)"], min: 1, max: 15, adim: 0.5, d: 7, birim: ["cm/yıl", "cm/yr"] } },
   hazir: [[["Japonya, And Dağları", "Japan, the Andes"], {}], [["Himalayalar", "Himalayas"], { tur: "carp", hiz: 5 }], [["Okyanusun ortası", "Mid-ocean ridge"], { tur: "ayril", hiz: 5 }], [["Kuzey Anadolu Fayı", "North Anatolian Fault"], { tur: "yan", hiz: 2.5 }]],
   dugme: [[["Zamanı ileri sar", "Skip ahead"], (S) => S.ilerle(5)]], ipucu: ["Zamanın akışını izle", "Watch time go by"],

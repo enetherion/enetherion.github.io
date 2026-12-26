@@ -5,35 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sound Around the Corner · Enetherion</title>
+<meta name="description" content="Why can we hear someone behind a door but not see them? Kapının arkasındakini neden duyarız ama göremeyiz?">
+<meta property="og:title" content="Sound Around the Corner · Köşeyi Dönen Ses">
+<meta property="og:description" content="Why can we hear someone behind a door but not see them?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/ses-kirinimi.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Why can we hear someone behind a door but not see them? Kapının arkasındakini neden duyarız ama göremeyiz?">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/ses-kirinimi/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/ses-kirinimi/?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/ses-kirinimi/">
-<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/ses-kirinimi/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/ses-kirinimi/">
-<meta property="og:title" content="Sound Around the Corner · Köşeyi Dönen Ses">
-<meta property="og:description" content="Why can we hear someone behind a door but not see them?">
-<meta property="og:image" content="https://enetherion.com/kapak/ses-kirinimi.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Sound Around the Corner","alternateName":"Köşeyi Dönen Ses","description":"Why can we hear someone behind a door but not see them?","url":"https://enetherion.com/ses-kirinimi/","image":"https://enetherion.com/kapak/ses-kirinimi.webp","inLanguage":["tr","en"],"learningResourceType":"Interactive simulation","educationalLevel":"Middle school","about":"Waves and sound","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Köşeyi Dönen Ses · Sound Around the Corner</h1><p>Kapının arkasındakini neden duyarız ama göremeyiz?</p><p>Why can we hear someone behind a door but not see them?</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -44,7 +27,7 @@ function hesap(S) { const a = `${S.W | 0}.${S.H | 0}.${S.v.a}.${S.v.ll}`; if (a 
 const golge = (S) => { if (lam(S) < 0.02) { let g = 0; for (let i = 0; i < 24; i++) { const x = 1.7 + i * 0.03; g += lam(S) * 3 / 8 / Math.PI ** 2 * (1 / (x - S.v.a / 2) ** 2 + 1 / (x + S.v.a / 2) ** 2) / 24; } return Math.min(1, g); } const s = (q) => { const L = lam(S), n = 400; let a = 0, b = 0; for (let i = 0; i < n; i++) { const y = -S.v.a / 2 + S.v.a * (i + 0.5) / n, r = Math.hypot(3, q - y); a += Math.cos(2 * Math.PI * r / L) / Math.sqrt(r); b += Math.sin(2 * Math.PI * r / L) / Math.sqrt(r); } return a * a + b * b; }; let g = 0, o = 0; for (let i = 0; i < 24; i++) { g += s(1.7 + i * 0.03); o += s(-0.2 + i * 0.017); } return Math.min(1, g / o); };
 const alanH = (S) => S.H - 0; let sonG = 0, sonA = "";
 Deney({
-  id: "ses-kirinimi",
+  id: "ses-kirinimi", tut: ["ll", "a"],
   ayar: { ll: { ad: ["Dalga boyu", "Wavelength"], min: -6.3, max: 0.4, adim: 0.02, d: -0.1, bicim: (x, S) => { const l = 10 ** x; return l >= 1 ? S.f(l, 2) + " m" : l >= 0.01 ? S.f(l * 100, l < 0.1 ? 1 : 0) + " cm" : l >= 1e-3 ? S.f(l * 1000, 1) + " mm" : S.f(l * 1e6, l < 1e-5 ? 1 : 0) + " µm"; } }, a: { ad: ["Kapı aralığı", "Door gap"], min: 0.2, max: 2, adim: 0.05, d: 0.9, birim: "m" } },
   hazir: [[["Konuşma sesi", "Voice"], {}], [["Pes ses", "Low note"], { ll: 0.3 }], [["Islık", "Whistle"], { ll: -1 }], [["Işık", "Light"], { ll: -6.3 }]],
   dugme: [[["Ses yap", "Make it sound"], (S) => S.ayarla({ ll: -0.1 }, false)], [["Işık yap", "Make it light"], (S) => S.ayarla({ ll: -6.3 }, false)]],

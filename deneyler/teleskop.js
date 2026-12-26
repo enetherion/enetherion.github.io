@@ -1,6 +1,6 @@
 let ev = 0, buy = null, kuc = null, nk = ""; const CIS = { saturn: [44, ["Satürn", "Saturn"]], jupiter: [44, ["Jüpiter", "Jupiter"]], ay: [420, ["Ay kraterleri", "Moon craters"]], cift: [3, ["Çift yıldız", "Double star"]] }; const ALAN = { saturn: 130, jupiter: 420, ay: 900, cift: 9 }, bg = (S) => S.v.F / S.v.goz, ay = (S) => 138 / S.v.D, gorr = (S) => Math.hypot(ay(S), S.v.hava ? 1.5 : 0, 60 / bg(S)), isik = (S) => (S.v.D / 6) ** 2; // göz 1 yay dakikasını ayırır
 Deney({
-  id: "teleskop",
+  id: "teleskop", tut: ["F", "D"],
   ayar: { D: { ad: ["Merceğin çapı", "Lens diameter"], min: 10, max: 400, adim: 5, d: 150, birim: "mm" }, F: { ad: ["Teleskobun odağı", "Telescope focal length"], min: 300, max: 3000, adim: 50, d: 1200, birim: "mm" }, goz: { ad: ["Göz merceği", "Eyepiece"], min: 4, max: 40, adim: 1, d: 6, birim: "mm" }, cis: { ad: ["Nereye bakıyorsun?", "What to look at"], d: "saturn", sec: Object.fromEntries(Object.entries(CIS).map(([k, q]) => [k, q[1]])) }, hava: { ad: ["Havanın titremesi", "Shimmering air"], d: true } },
   hazir: [[["15 cm'lik teleskop", "15 cm telescope"], {}], [["Galileo, 1610", "Galileo, 1610"], { D: 15, F: 1000, goz: 40 }], [["Büyük teleskop", "Large telescope"], { D: 400, F: 3000, goz: 10, hava: false }], [["Çift yıldız", "Double star"], { cis: "cift", D: 60, goz: 4 }]],
   dugme: [[["Galileo'nunki", "Galileo's own"], (S) => S.ayarla({ D: 15, F: 1000, goz: 40 }, false)], [["15 cm'lik", "The 15 cm one"], (S) => S.ayarla({ D: 150, F: 1200, goz: 6 }, false)]],

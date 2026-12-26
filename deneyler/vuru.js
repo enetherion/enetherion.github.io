@@ -2,7 +2,7 @@ let ev = 0; const ACK = [["Sesi aç / kapat", "Sound on / off"], (S) => S.ses.ce
 const cal = (S) => { if (!S.ses.acik) return; S.ses.ton("a", S.v.f1, 0.11); S.ses.ton("b", S.v.f2, S.v.iki ? 0.11 : 0); };
 const vurus = (S) => Math.abs(S.v.f1 - S.v.f2);
 Deney({
-  id: "vuru", h: 1 / 240,
+  id: "vuru", tut: ["f2"], tutK: [0.08], h: 1 / 240,
   ayar: { f1: { ad: ["Birinci nota", "First note"], min: 220, max: 660, adim: 0.5, d: 440, birim: "Hz" }, f2: { ad: ["İkinci nota", "Second note"], min: 220, max: 660, adim: 0.5, d: 443, birim: "Hz" }, iki: { ad: ["İkisi birlikte çalsın", "Play both together"], d: true } },
   hazir: [[["3 vuru", "3 beats"], {}], [["Akortlu", "In tune"], { f2: 440 }], [["Hızlı vuru", "Fast beats"], { f2: 452 }], [["İki ayrı nota", "Two notes"], { f2: 550 }]],
   dugme: [ACK, [["Akort et", "Tune it"], (S) => S.ayarla({ f2: S.v.f1 }, false)]],

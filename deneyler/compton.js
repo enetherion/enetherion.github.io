@@ -1,7 +1,7 @@
 let ev = 0, t = 0; const ME = 510.99895, LC = 2.42631, RAD = Math.PI / 180, son = (S) => { const a = S.v.aci * RAD, E = S.v.E, E2 = E / (1 + E / ME * (1 - Math.cos(a))), T = E - E2, f = Math.atan2(E2 * Math.sin(a), E - E2 * Math.cos(a)); return { E2, T, f, l: 1239.842 / E, l2: 1239.842 / E2 }; }, KN = (E, a) => { const P = 1 / (1 + E / ME * (1 - Math.cos(a))); return P * P * (P + 1 / P - Math.sin(a) ** 2) / 2; };
 const rk = (l, l0) => { const q = Math.max(0, Math.min(1, (l / l0 - 1) / 1.2)); return Cizim.mix([150, 130, 255], [255, 110, 80], q); };
 Deney({
-  id: "compton",
+  id: "compton", tut: ["-aci", "E"],
   ayar: { aci: { ad: ["Işığın sapma açısı", "Scattering angle"], min: 0, max: 180, adim: 1, d: 90, birim: "°" }, E: { ad: ["Gelen fotonun enerjisi", "Photon energy"], min: 10, max: 1500, adim: 5, d: 300, birim: "keV" }, yavas: { ad: ["Ağır çekim", "Slow motion"], d: false } },
   hazir: [[["Yandan saçılma", "Sideways"], {}], [["Geri dönüş", "Straight back"], { aci: 180 }], [["Hafif sıyırma", "Glancing"], { aci: 25 }], [["Compton'ın X ışını", "Compton's X-rays"], { E: 17.5, aci: 90 }]],
   dugme: [[["Yeniden çarpıştır", "Collide again"], () => { t = 0; }], [["Rastgele açı", "Random angle"], (S) => { let a; do a = Math.random() * Math.PI; while (Math.random() > KN(S.v.E, a) * Math.sin(a)); t = 0; S.ayarla({ aci: Math.round(a / RAD) }, false); }]],

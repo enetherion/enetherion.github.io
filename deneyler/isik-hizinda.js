@@ -5,7 +5,7 @@ const sicR = (T) => { T = Math.max(1000, Math.min(40000, T)) / 100; const r = T 
 const TR = [], ISI = new Float32Array(5200 * 8); const tr = (T) => { const i = Math.max(0, Math.min(95, Math.round((Math.log(Math.max(900, T)) - 6.8) / 3.9 * 95))); return TR[i] || (TR[i] = sicR(Math.exp(6.8 + i / 95 * 3.9)).map((v) => v / 255)); };
 const yil = (S, y) => (y >= 1e6 ? S.f(y / 1e6, 2) + S.t([" milyon yıl", " million years"]) : y >= 100 ? S.f(y, 0) + S.t([" yıl", " years"]) : y >= 1 ? S.f(y, 1) + S.t([" yıl", " years"]) : y * 365.25 >= 1 ? S.f(y * 365.25, 0) + S.t([" gün", " days"]) : S.f(y * 8766, 1) + S.t([" saat", " hours"]));
 Deney({
-  id: "isik-hizinda", h: 1 / 120, zemin: "#020305",
+  id: "isik-hizinda", tut: ["fi"], h: 1 / 120, zemin: "#020305",
   ayar: { fi: { ad: ["Geminin hızı", "Ship speed"], min: 0, max: 14, adim: 0.02, d: 1.2, bicim: (x, S) => (S.dil() === "tr" ? "ışığın %" + yuzde({ f: S.f, v: { fi: x } }) + " kadarı" : yuzde({ f: S.f, v: { fi: x } }) + "% of light") }, hed: { ad: ["Nereye?", "Where to?"], d: "proxima", bastan: true, sec: { proxima: HED.proxima[1], trappist: HED.trappist[1], merkez: HED.merkez[1], andromeda: HED.andromeda[1] } }, renk: { ad: ["Renk kaymasını göster", "Show colour shift"], d: true } },
   hazir: [[["Işığın %83'ü", "83% of light speed"], {}], [["Duruyoruz", "Standing still"], { fi: 0 }], [["Işığın %99'u", "99%"], { fi: 2.65, hed: "trappist" }], [["Galaksinin merkezi, bir ömürde", "Galactic centre in a lifetime"], { fi: 7, hed: "merkez" }], [["Andromeda'ya", "To Andromeda"], { fi: 12, hed: "andromeda" }]],
   dugme: [[["Yola çık", "Launch"], () => { u = 0; }]], ipucu: ["Hızı artır: yıldızlar öne toplanır", "Go faster: the stars crowd ahead"],

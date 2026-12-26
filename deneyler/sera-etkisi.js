@@ -2,7 +2,7 @@
 const SIG = 5.670374e-8, G0 = 1361, C0 = 4.4e8, YIL = 3.156e7, T0 = 13.9 + 273.15, alb = (T, S) => S.v.alb / 100, gelen = (S) => G0 * S.v.gun / 100 * (1 - S.v.alb / 100) / 4, epsi = (S) => { if (!S.v.gaz) return 0; const g = G0 * 0.7 / 4, T = T0 + 3 * Math.log2(Math.max(20, S.v.co2) / 280); return 2 * (1 - g / (SIG * T ** 4)); }, deng = (S) => (gelen(S) / ((1 - epsi(S) / 2) * SIG)) ** 0.25;
 let T, yil, iz, F, MOL, seh, say = { u: 0, k: 0 }; const TB = 0.2;
 Deney({
-  id: "sera-etkisi", h: 1 / 60,
+  id: "sera-etkisi", tut: ["co2", "gun"], h: 1 / 60,
   ayar: { gaz: { ad: ["Havada sera gazı var", "Greenhouse gases in the air"], d: true }, co2: { ad: ["Karbondioksit (CO₂)", "Carbon dioxide (CO₂)"], min: 180, max: 1200, adim: 5, d: 425, birim: "ppm" }, alb: { ad: ["Işığı geri yansıtan kısım (buz, bulut)", "Light reflected (ice, clouds)"], min: 10, max: 60, adim: 1, d: 30, bicim: (x) => "%" + x }, gun: { ad: ["Güneş'in parlaklığı", "Brightness of the Sun"], min: 80, max: 120, adim: 1, d: 100, bicim: (x) => "%" + x } },
   hazir: [[["Bugünkü hava", "Today's air"], {}], [["1750 yılı", "The year 1750"], { co2: 280 }], [["CO₂ iki katı", "Double CO₂"], { co2: 560 }], [["Buz Çağı", "Ice Age"], { co2: 185, alb: 32 }], [["Hiç sera gazı yok", "No greenhouse gas"], { gaz: false }]],
   dugme: [[["1750'den başlat", "Start from 1750"], () => { T = T0; yil = 0; iz = [[0, 13.9]]; }]], ipucu: ["Kırmızı ışığın nereye gittiğini izle", "Follow where the red light goes"],

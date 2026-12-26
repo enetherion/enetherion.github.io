@@ -41,7 +41,7 @@
 let el, atom, ev = 0, izg; const GZ = { civa: [4.89, ["Cıva", "Mercury"], [150, 120, 255], "254 nm"], neon: [18.7, ["Neon", "Neon"], [255, 120, 70], ["turuncu ışık", "orange light"]] }, VK = 1.5; // karşı gerilim
 const akim = (S, V) => { const e = GZ[S.v.gaz][0]; let s = 0, n = 0; for (let i = -12; i <= 12; i++) { const d = i / 12 * 0.16 * e, w = Math.exp(-((i / 5) ** 2)); let E = V + d - 0; const k = Math.floor(Math.max(0, E) / e), kal = E - k * e, gec = 1 / (1 + Math.exp(-(kal - VK * (e / 4.89) * 0.7) * 6 / e)); s += w * gec * Math.max(0, V) ** 1.2 * (1 + 0.05 * k); n += w; } return s / n; };
 Deney({
-  id: "franck-hertz", h: 1 / 120,
+  id: "franck-hertz", tut: ["V"], tutBas: (S) => { S.v.tara = false; }, h: 1 / 120,
   ayar: { V: { ad: ["Hızlandıran gerilim", "Accelerating voltage"], min: 0, max: 60, adim: 0.1, d: 17, birim: "V" }, gaz: { ad: ["Tüpteki gaz", "Gas in the tube"], d: "civa", bastan: true, sec: { civa: GZ.civa[1], neon: GZ.neon[1] } }, tara: { ad: ["Gerilimi kendin artır", "Sweep the voltage"], d: false } },
   hazir: [[["Cıva", "Mercury"], {}], [["Eşiğin altında", "Below the step"], { V: 4 }], [["Neon", "Neon"], { gaz: "neon", V: 45 }]],
   dugme: [[["Baştan tara", "Sweep from zero"], (S) => { izg = []; S.ayarla({ V: 0, tara: true }, false); }]],

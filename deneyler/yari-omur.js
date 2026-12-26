@@ -1,6 +1,6 @@
 const IZ = { c14: [5730, ["yıl", "years"], ["Karbon-14", "Carbon-14"]], i131: [8.02, ["gün", "days"], ["İyot-131", "Iodine-131"]], tc99: [6.01, ["saat", "hours"], ["Teknesyum-99m", "Technetium-99m"]], u238: [4.468, ["milyar yıl", "billion years"], ["Uranyum-238", "Uranium-238"]] }, TS = 4; let C, kalan, iz, parla, top_, sonT = 0;
 Deney({
-  id: "yari-omur", h: 1 / 60,
+  id: "yari-omur", tut: ["n"], h: 1 / 60,
   ayar: { n: { ad: ["Çekirdek sayısı", "Number of nuclei"], min: 20, max: 1600, adim: 20, d: 800, bastan: true }, izo: { ad: ["Element", "Isotope"], d: "c14", bastan: true, sec: { c14: IZ.c14[2], i131: IZ.i131[2], tc99: IZ.tc99[2], u238: IZ.u238[2] } } },
   hazir: [[["Karbon-14", "Carbon-14"], {}], [["Az çekirdek", "Few nuclei"], { n: 40 }], [["Tıptaki iyot", "Medical iodine"], { izo: "i131" }], [["Dünya'nın saati", "Earth's clock"], { izo: "u238" }]],
   ipucu: ["Hangi çekirdeğin bozunacağını kimse bilemez", "Nobody can tell which nucleus goes next"],

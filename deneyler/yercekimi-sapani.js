@@ -1,6 +1,6 @@
 const hiz = () => Math.hypot(q.vx, q.vy); let q, iz, sn, gr; const GM = 1.26687e8, RJ = 71492; // km, s
 Deney({
-  id: "yercekimi-sapani", h: 1 / 120,
+  id: "yercekimi-sapani", tut: ["-yak", "v0"], h: 1 / 120,
   ayar: { v0: { ad: ["Aracın hızı", "Probe speed"], min: 6, max: 25, adim: 0.5, d: 10, birim: "km/s" }, vp: { ad: ["Gezegenin hızı", "Planet speed"], min: 0, max: 20, adim: 0.1, d: 13.1, birim: "km/s" }, yak: { ad: ["Ne kadar yakından geçsin?", "How close to pass"], min: 1.2, max: 20, adim: 0.1, d: 5, birim: "R" }, yon: { ad: ["Hangi tarafından?", "Which side"], d: "arka", sec: { arka: ["Arkasından", "Behind"], on: ["Önünden", "In front"] } } },
   hazir: [[["Hızlandıran geçiş", "Speeding up"], {}], [["Yavaşlatan geçiş", "Slowing down"], { yon: "on", yak: 14 }], [["Duran gezegen", "Planet at rest"], { vp: 0 }]],
   dugme: [[["Yeniden yolla", "Send again"], (S) => S.bastan()], [["Arka ↔ ön", "Behind ↔ in front"], (S) => S.ayarla({ yon: S.v.yon === "arka" ? "on" : "arka" }, true)]],

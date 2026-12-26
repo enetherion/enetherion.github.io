@@ -2,7 +2,7 @@ let P, F_, ev = 0, say = 0, uret; // D-T tepkime hızı <σv> (m³/s), Bosch-Hal
 const sv = (T) => { const BG = 34.3827, mc = 1124656, C = [0, 1.17302e-9, 1.51361e-2, 7.51886e-2, 4.60643e-3, 1.35e-2, -1.0675e-4, 1.366e-5], t = T / (1 - T * (C[2] + T * (C[4] + T * C[6])) / (1 + T * (C[3] + T * (C[5] + T * C[7])))), x = (BG * BG / 4 / t) ** (1 / 3); return C[1] * t * Math.sqrt(x / (mc * T ** 3)) * Math.exp(-3 * x) * 1e-6; }, KE = 1.60218e-16;
 const guc = (S) => { const T = S.v.T, n = S.v.n * 1e20, f = n * n / 4 * sv(T) * 17590 * KE, a = f * 0.2, br = 5.35e-37 * n * n * Math.sqrt(T), k = 3 * n * T * KE / S.v.tau + br; return { f, a, k, Q: a >= k ? Infinity : f / (k - a) }; };
 Deney({
-  id: "kaynasma", h: 1 / 120,
+  id: "kaynasma", tut: ["T", "n"], h: 1 / 120,
   ayar: { T: { ad: ["Plazmanın sıcaklığı", "Plasma temperature"], min: 1, max: 50, adim: 0.5, d: 14, bicim: (x, S) => S.f(x * 11.6, 0) + S.t([" milyon °C", " million °C"]) }, n: { ad: ["Yoğunluk", "Density"], min: 0.1, max: 3, adim: 0.05, d: 1, bicim: (x, S) => S.f(x, 2) + "×10²⁰/m³" }, tau: { ad: ["Isıyı tutma süresi", "Heat holding time"], min: 0.1, max: 6, adim: 0.1, d: 1.6, birim: "s" } },
   hazir: [[["Büyük reaktör", "Large reactor"], {}], [["Soğuk", "Too cold"], { T: 2 }], [["Tutuşma", "Ignition"], { T: 15, tau: 4, n: 1.2 }], [["Bugünkü deneyler", "Today's experiments"], { tau: 0.5, n: 0.6 }]],
   dugme: [[["Isıt", "Heat up"], (S) => S.ayarla({ T: Math.min(50, S.v.T + 3) }, false)], [["Soğut", "Cool down"], (S) => S.ayarla({ T: Math.max(1, S.v.T - 3) }, false)]],

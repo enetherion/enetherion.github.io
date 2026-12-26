@@ -1,6 +1,6 @@
 let t = 0; const top_ = (u, w) => (u + w) / (1 + u * w);
 Deney({
-  id: "hizlari-toplama",
+  id: "hizlari-toplama", tut: ["w", "u"],
   ayar: { u: { ad: ["Büyük roketin hızı", "Speed of the big rocket"], min: 0, max: 0.99, adim: 0.01, d: 0.6, bicim: (x) => D.f(x, 2) + " c" }, w: { ad: ["Ondan fırlatılanın hızı", "Speed of the one it launches"], min: 0, max: 0.99, adim: 0.01, d: 0.7, bicim: (x) => D.f(x, 2) + " c" } },
   hazir: [[["Hızlı üstüne hızlı", "Fast on fast"], {}], [["Yavaş hızlar", "Slow speeds"], { u: 0.05, w: 0.05 }], [["İkisi de %99", "Both at 99%"], { u: 0.99, w: 0.99 }]],
   dugme: [[["Yeniden fırlat", "Launch again"], () => { t = 0; }]],

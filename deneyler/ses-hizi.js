@@ -1,7 +1,7 @@
 let t0 = -1, ges = 0, olculen = 0, gizli = null, tut = 0; const hiz = (T) => 331.3 * Math.sqrt(1 + T / 273.15), T_ = (S) => (S.v.gizem && gizli !== null ? gizli : S.v.T);
 const cirp = (S) => { t0 = 0; olculen = 0; S.ses.ac(); S.ses.gurultu(0.05, 0.5, 1800); };
 Deney({
-  id: "ses-hizi", h: 1 / 500,
+  id: "ses-hizi", tut: ["d", "T"], h: 1 / 500,
   ayar: { d: { ad: ["Kayalığa uzaklık", "Distance to the cliff"], min: 50, max: 600, adim: 10, d: 340, birim: "m" }, gizem: { ad: ["Gizli sıcaklık", "Hidden temperature"], d: false }, T: { ad: ["Havanın sıcaklığı", "Air temperature"], min: -40, max: 50, adim: 1, d: 20, birim: "°C", goster: (v) => !v.gizem } },
   hazir: [[["Ilık gün", "Mild day"], {}], [["Kutup gecesi", "Polar night"], { T: -40 }], [["Çöl öğlesi", "Desert noon"], { T: 48 }], [["Gizemli hava", "Mystery air"], { gizem: true }]],
   dugme: [[["El çırp", "Clap"], cirp], [["Yeni gizli sıcaklık", "New hidden temperature"], (S) => { gizli = Math.round(-35 + Math.random() * 80); S.ayarla({ gizem: true }, false); t0 = -1; olculen = 0; }]],

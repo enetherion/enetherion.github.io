@@ -40,7 +40,7 @@
 <script>
 let Y, M, ev = 0, kop = 0; const CMC = 8.2; // mmol/L (SDS, 25 °C)
 Deney({
-  id: "sabun", h: 1 / 60,
+  id: "sabun", tut: ["sabun", "T"], h: 1 / 60,
   ayar: { sabun: { ad: ["Sabun", "Soap"], min: 0, max: 30, adim: 1, d: 16, birim: "mmol/L", bastan: true }, T: { ad: ["Suyun sıcaklığı", "Water temperature"], min: 5, max: 60, adim: 1, d: 40, birim: "°C" }, ov: { ad: ["Ovala", "Scrub"], d: true } },
   hazir: [[["Sabunlu su", "Soapy water"], {}], [["Yalnızca su", "Water only"], { sabun: 0 }], [["Çok az sabun", "Too little soap"], { sabun: 5 }]],
   dugme: [[["Yeni leke", "New stain"], (S) => S.bastan()], [["Ovala", "Scrub"], (S) => S.ayarla({ ov: !S.v.ov }, false)]],

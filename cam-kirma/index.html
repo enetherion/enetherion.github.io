@@ -5,40 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shatter a Glass with Sound · Enetherion</title>
+<meta name="description" content="Find the glass's own note, turn up the sound and let resonance break it. Kadehin kendi notasını bul, sesi aç ve rezonansla parçala.">
+<meta property="og:title" content="Shatter a Glass with Sound · Sesle Kadeh Kır">
+<meta property="og:description" content="Find the glass's own note, turn up the sound and let resonance break it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/cam-kirma.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Find the glass's own note, turn up the sound and let resonance break it. Kadehin kendi notasını bul, sesi aç ve rezonansla parçala.">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/cam-kirma/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/cam-kirma/?lang=en">
-<link rel="alternate" hreflang="es" href="https://enetherion.com/cam-kirma/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://enetherion.com/cam-kirma/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://enetherion.com/cam-kirma/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://enetherion.com/cam-kirma/?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://enetherion.com/cam-kirma/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/cam-kirma/">
-<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/cam-kirma/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/cam-kirma/">
-<meta property="og:title" content="Shatter a Glass with Sound · Sesle Kadeh Kır">
-<meta property="og:description" content="Find the glass's own note, turn up the sound and let resonance break it.">
-<meta property="og:image" content="https://enetherion.com/kapak/cam-kirma.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Shatter a Glass with Sound","alternateName":"Sesle Kadeh Kır","description":"Find the glass's own note, turn up the sound and let resonance break it.","url":"https://enetherion.com/cam-kirma/","image":"https://enetherion.com/kapak/cam-kirma.webp","inLanguage":["tr","en","es","pt","de","fr","ar"],"learningResourceType":"Interactive simulation","educationalLevel":"Middle school","about":"Waves and sound","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Sesle Kadeh Kır · Shatter a Glass with Sound</h1><p>Kadehin kendi notasını bul, sesi aç ve rezonansla parçala.</p><p>Find the glass's own note, turn up the sound and let resonance break it.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -50,7 +28,7 @@ function sangir(S) { if (!ac || !S.v.ses) return; const n = ac.sampleRate * 0.9,
 // kadehin yan profili: u 0 (dip) → 1 (ağız), yarıçap oranı
 const prof = (u) => 0.98 * Math.sqrt(Math.max(0, 1 - (1 - Math.min(1, u * 1.25)) ** 2.3)) * (1 - 0.17 * Math.max(0, u - 0.45) ** 1.4 / 0.43);
 Deney({
-  id: "cam-kirma", h: 1 / 2000,
+  id: "cam-kirma", tut: ["f", "db"], tutK: [0.35], h: 1 / 2000,
   ayar: { f: { ad: ["Sesin frekansı", "Sound frequency"], min: 480, max: 760, adim: 0.5, d: 640, birim: "Hz", on: 1 }, db: { ad: ["Ses şiddeti", "Loudness"], min: 70, max: 120, adim: 1, d: 104, birim: "dB" }, su: { ad: ["Kadehteki su", "Water in the glass"], min: 0, max: 90, adim: 5, d: 0, bicim: (x) => "%" + x }, ses: { ad: ["Sesi duy", "Hear it"], d: false } },
   hazir: [[["Yanlış frekans", "Wrong frequency"], {}], [["Çok yakın", "Very close"], { f: 677.5, db: 108 }], [["Tam rezonans", "Right on resonance"], { f: 680, db: 108 }], [["Rezonans ama kısık", "Resonance, too quiet"], { f: 680, db: 96 }], [["Suyla dene", "Try with water"], { f: 680, db: 110, su: 80 }]],
   dugme: [[["Frekansı tara", "Sweep pitch"], (S) => { if (kir) { kir = null; a = [0, 0]; } tara = tara ? 0 : 1; if (tara) S.v.f = 610; }], [["Yeni kadeh", "New glass"], () => { kir = null; a = [0, 0]; }]], ipucu: ["Frekansı kadehin kendi sesine getir", "Tune the sound to the glass's own note"],

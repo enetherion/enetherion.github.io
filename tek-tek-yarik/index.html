@@ -5,40 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Double Slit, One at a Time · Enetherion</title>
+<meta name="description" content="Send electrons one by one and watch single dots build a wave pattern. Elektronları tek tek yolla; noktalar yavaşça bir dalga deseni çizsin.">
+<meta property="og:title" content="Double Slit, One at a Time · Tek Tek Çift Yarık">
+<meta property="og:description" content="Send electrons one by one and watch single dots build a wave pattern.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/tek-tek-yarik.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Send electrons one by one and watch single dots build a wave pattern. Elektronları tek tek yolla; noktalar yavaşça bir dalga deseni çizsin.">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/tek-tek-yarik/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/tek-tek-yarik/?lang=en">
-<link rel="alternate" hreflang="es" href="https://enetherion.com/tek-tek-yarik/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://enetherion.com/tek-tek-yarik/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://enetherion.com/tek-tek-yarik/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://enetherion.com/tek-tek-yarik/?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://enetherion.com/tek-tek-yarik/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/tek-tek-yarik/">
-<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/tek-tek-yarik/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/tek-tek-yarik/">
-<meta property="og:title" content="Double Slit, One at a Time · Tek Tek Çift Yarık">
-<meta property="og:description" content="Send electrons one by one and watch single dots build a wave pattern.">
-<meta property="og:image" content="https://enetherion.com/kapak/tek-tek-yarik.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Double Slit, One at a Time","alternateName":"Tek Tek Çift Yarık","description":"Send electrons one by one and watch single dots build a wave pattern.","url":"https://enetherion.com/tek-tek-yarik/","image":"https://enetherion.com/kapak/tek-tek-yarik.webp","inLanguage":["tr","en","es","pt","de","fr","ar"],"learningResourceType":"Interactive simulation","educationalLevel":"High school","about":"Atoms and quantum","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Tek Tek Çift Yarık · Double Slit, One at a Time</h1><p>Elektronları tek tek yolla; noktalar yavaşça bir dalga deseni çizsin.</p><p>Send electrons one by one and watch single dots build a wave pattern.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -49,7 +27,7 @@ const W = 60e-6; // ekranın görünen genişliği: 60 µm
 const yog = (S, x) => { const l = lam(S), a = S.v.a * 1e-9, d = S.v.d * 1e-9, s = x / DE, be = Math.PI * a * s / l, sn = be ? Math.sin(be) / be : 1; if (S.v.yarik === "bir") return sn * sn; const al = Math.PI * d * s / l; return S.v.iz ? sn * sn * 0.5 : sn * sn * Math.cos(al) ** 2; };
 const sec = (S) => { for (;;) { const x = (Math.random() - 0.5) * W; if (Math.random() < yog(S, x)) return x; } };
 Deney({
-  id: "tek-tek-yarik", h: 1 / 120,
+  id: "tek-tek-yarik", tut: ["hiz", "d|a"], tutK: [0.2], h: 1 / 120,
   ayar: { yarik: { ad: ["Yarıklar", "Slits"], d: "iki", bastan: true, sec: { iki: ["İkisi açık", "Both open"], bir: ["Biri kapalı", "One closed"] } }, iz: { ad: ["Hangi yarıktan geçtiğine bak", "Watch which slit it uses"], d: false, bastan: true }, hiz: { ad: ["Saniyede elektron", "Electrons per second"], min: 1, max: 2000, adim: 1, d: 12 }, kv: { ad: ["Elektronun enerjisi", "Electron energy"], min: 5, max: 100, adim: 1, d: 50, birim: "keV", bastan: true }, d: { ad: ["Yarıklar arası", "Slit spacing"], min: 400, max: 2000, adim: 20, d: 800, birim: "nm", bastan: true, goster: (v) => v.yarik === "iki" }, a: { ad: ["Yarık genişliği", "Slit width"], min: 60, max: 400, adim: 10, d: 160, birim: "nm", bastan: true }, egri: { ad: ["Dalganın öngörüsünü göster", "Show the wave prediction"], d: true } },
   hazir: [[["Tek tek", "One by one"], {}], [["Hızlı yağmur", "Fast rain"], { hiz: 1500 }], [["Bakınca desen gider", "Look, and it vanishes"], { iz: true, hiz: 1500 }], [["Tek yarık", "Single slit"], { yarik: "bir", hiz: 1500 }], [["Yavaş elektron", "Slower electrons"], { kv: 10, hiz: 1500 }]],
   dugme: [[["1000 elektron yolla", "Send 1000 electrons"], (S) => { for (let i = 0; i < 1000; i++) vur(S, sec(S)); }]], ipucu: ["Bir süre izle: rastgele noktalardan desen çıkar", "Watch for a while: a pattern grows out of random dots"],

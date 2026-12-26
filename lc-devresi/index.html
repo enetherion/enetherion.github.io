@@ -40,7 +40,7 @@
 <script>
 let q, i, kay, ev = 0, E0, yuk = 0; const w0 = (S) => 1 / Math.sqrt(S.v.l * 1e-3 * S.v.k * 1e-6), Ec = (S) => q * q / 2 / (S.v.k * 1e-6), El = (S) => S.v.l * 1e-3 * i * i / 2;
 Deney({
-  id: "lc-devresi", h: 1 / 480,
+  id: "lc-devresi", tut: ["l", "k"], h: 1 / 480,
   ayar: { l: { ad: ["Bobin", "Coil"], min: 1, max: 200, adim: 1, d: 50, birim: "mH" }, k: { ad: ["Kondansatör", "Capacitor"], min: 1, max: 500, adim: 1, d: 100, birim: "µF" }, r: { ad: ["Tellerin direnci", "Wire resistance"], min: 0, max: 20, adim: 0.1, d: 0.6, birim: "Ω" } },
   hazir: [[["Hafif kayıplı", "Small loss"], {}], [["Kusursuz", "Perfect"], { r: 0 }], [["Hemen sönen", "Dies at once"], { r: 12 }]],
   dugme: [[["Yeniden doldur", "Charge again"], (S) => S.bastan()]],

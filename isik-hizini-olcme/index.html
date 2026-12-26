@@ -41,7 +41,7 @@
 let ev = 0, ac = 0, F = []; const C = 299792458, gec = (S) => { // diş aralığı ne kadar üst üste: gidiş dönüşte çarkın döndüğü pay
   const u = 2 * S.v.L * 1000 / C * S.v.d * S.v.n, k = ((u % 1) + 1) % 1; return Math.abs(1 - 2 * k); }, ilk = (S) => C / (4 * S.v.L * 1000 * S.v.n);
 Deney({
-  id: "isik-hizini-olcme",
+  id: "isik-hizini-olcme", tut: ["d", "L"], tutK: [0.5],
   ayar: { d: { ad: ["Çarkın hızı", "Speed of the wheel"], min: 0, max: 60, adim: 0.1, d: 8, birim: ["tur/s", "rev/s"] }, L: { ad: ["Aynanın uzaklığı", "Distance to the mirror"], min: 2, max: 20, adim: 0.001, d: 8.633, birim: "km" }, n: { ad: ["Diş sayısı", "Number of teeth"], min: 100, max: 1000, adim: 20, d: 720 } },
   hazir: [[["Yavaş çark", "Slow wheel"], {}], [["Işık kayboldu", "Light is gone"], { d: 12.1 }], [["Yeniden göründü", "Light is back"], { d: 24.1 }]],
   dugme: [[["Hızlandır", "Speed up"], (S) => S.ayarla({ d: Math.min(60, Math.round((S.v.d + 1) * 10) / 10) }, false)], [["Tam karart", "Find the dark point"], (S) => S.ayarla({ d: Math.min(60, Math.round(ilk(S) * 10) / 10) }, false)]],

@@ -2,7 +2,7 @@ let T, kab, buhar, ev = 0, su = 1, pis = 0, iz; const basinc = (h) => 101.325 * 
 // Su için Antoine denklemi (1–100 °C ve üstü), kPa
 const doy = (T) => { const [A, B, C] = T > 99 ? [8.14019, 1810.94, 244.485] : [8.07131, 1730.63, 233.426]; return 10 ** (A - B / (C + T)) * 0.133322; }, kay = (p) => { let a = 0, b = 200; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; doy(m) < p ? (a = m) : (b = m); } return a; }, P = (S) => (S.v.kap === "duduk" ? basinc(S.v.yuk) + 100 : basinc(S.v.yuk));
 Deney({
-  id: "kaynama", h: 1 / 60,
+  id: "kaynama", tut: ["ocak", "yuk"], h: 1 / 60,
   ayar: { yuk: { ad: ["Yükseklik", "Altitude"], min: 0, max: 12000, adim: 50, d: 8849, birim: "m" }, ocak: { ad: ["Ocağın ateşi", "Stove heat"], min: 0, max: 100, adim: 5, d: 70, bicim: (x) => "%" + x }, kap: { ad: ["Kap", "Pot"], d: "acik", sec: { acik: ["Açık tencere", "Open pot"], duduk: ["Düdüklü tencere", "Pressure cooker"] } } },
   hazir: [[["Everest", "Everest"], {}], [["Deniz kıyısı", "Sea level"], { yuk: 0 }], [["Ankara", "Ankara"], { yuk: 900 }], [["Everest'te düdüklü", "Pressure cooker on Everest"], { kap: "duduk" }]],
   dugme: [[["Deniz kıyısına in", "Go to sea level"], (S) => S.ayarla({ yuk: S.v.yuk < 100 ? 8849 : 0 }, false)]],

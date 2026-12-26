@@ -5,40 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sorting Race · Enetherion</title>
+<meta name="description" content="Race six sorting methods side by side. Altı sıralama yöntemini aynı anda yarıştır.">
+<meta property="og:title" content="Sorting Race · Sıralama Yarışı">
+<meta property="og:description" content="Race six sorting methods side by side.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/siralama.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Race six sorting methods side by side. Altı sıralama yöntemini aynı anda yarıştır.">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/siralama/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/siralama/?lang=en">
-<link rel="alternate" hreflang="es" href="https://enetherion.com/siralama/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://enetherion.com/siralama/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://enetherion.com/siralama/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://enetherion.com/siralama/?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://enetherion.com/siralama/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/siralama/">
-<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/siralama/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/siralama/">
-<meta property="og:title" content="Sorting Race · Sıralama Yarışı">
-<meta property="og:description" content="Race six sorting methods side by side.">
-<meta property="og:image" content="https://enetherion.com/kapak/siralama.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Sorting Race","alternateName":"Sıralama Yarışı","description":"Race six sorting methods side by side.","url":"https://enetherion.com/siralama/","image":"https://enetherion.com/kapak/siralama.webp","inLanguage":["tr","en","es","pt","de","fr","ar"],"learningResourceType":"Interactive simulation","educationalLevel":"Middle school","about":"Computing and AI","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Sıralama Yarışı · Sorting Race</h1><p>Altı sıralama yöntemini aynı anda yarıştır.</p><p>Race six sorting methods side by side.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -47,7 +25,7 @@ const AL = { kabarcik: [["Kabarcık", "Bubble"], "n²", function* (a) { for (let
   birlesme: [["Birleştirmeli", "Merge"], "n log n", function* (a, l = 0, r = a.length) { if (r - l < 2) return; const m = (l + r) >> 1, f = AL.birlesme[2]; yield* f(a, l, m); yield* f(a, m, r); const t = []; let i = l, j = m; while (i < m && j < r) { yield [0, i, j]; t.push(a[i] <= a[j] ? a[i++] : a[j++]); } while (i < m) t.push(a[i++]); while (j < r) t.push(a[j++]); for (let k = 0; k < t.length; k++) { if (a[l + k] !== t[k]) { a[l + k] = t[k]; yield [1, l + k, l + k]; } } }], hizli: [["Hızlı", "Quick"], "n log n", function* (a, l = 0, r = a.length - 1) { if (l >= r) return; const m = (l + r) >> 1; [a[m], a[r]] = [a[r], a[m]]; yield [1, m, r]; const p = a[r]; let i = l; for (let j = l; j < r; j++) { yield [0, j, r]; if (a[j] < p) { if (i !== j) { [a[i], a[j]] = [a[j], a[i]]; yield [1, i, j]; } i++; } } [a[i], a[r]] = [a[r], a[i]]; yield [1, i, r]; yield* AL.hizli[2](a, l, i - 1); yield* AL.hizli[2](a, i + 1, r); }], yigin: [["Yığın", "Heap"], "n log n", function* (a) { const n = a.length; function* in_(i, u) { for (;;) { let b = i, l = 2 * i + 1; if (l < u) { yield [0, l, b]; if (a[l] > a[b]) b = l; } if (l + 1 < u) { yield [0, l + 1, b]; if (a[l + 1] > a[b]) b = l + 1; } if (b === i) return; [a[i], a[b]] = [a[b], a[i]]; yield [1, i, b]; i = b; } } for (let i = (n >> 1) - 1; i >= 0; i--) yield* in_(i, n); for (let u = n - 1; u > 0; u--) { [a[0], a[u]] = [a[u], a[0]]; yield [1, 0, u]; yield* in_(0, u); } }] };
 let Y, bitS = 0, bek = 0; const dizi = (S) => { const n = S.v.n, a = Array.from({ length: n }, (_, i) => i + 1), kar = (k) => { for (let q = 0; q < k; q++) { const i = Math.floor(Math.random() * n), j = Math.floor(Math.random() * n); [a[i], a[j]] = [a[j], a[i]]; } }; if (S.v.tur === "ters") a.reverse(); else if (S.v.tur === "neredeyse") for (let q = 0; q < n / 8; q++) { const i = Math.floor(Math.random() * (n - 3)); [a[i], a[i + 2]] = [a[i + 2], a[i]]; } else if (S.v.tur === "tekrar") { for (let i = 0; i < n; i++) a[i] = Math.ceil((i + 1) / n * 5) * n / 5; kar(n * 4); } else for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 Deney({
-  id: "siralama", h: 1 / 240,
+  id: "siralama", tut: ["n"], h: 1 / 240,
   ayar: { n: { ad: ["Sayı adedi", "How many numbers"], min: 10, max: 120, adim: 1, d: 48, bastan: true }, tur: { ad: ["Başlangıç", "Starting order"], d: "karisik", bastan: true, sec: { karisik: ["Karışık", "Shuffled"], ters: ["Ters", "Reversed"], neredeyse: ["Neredeyse sıralı", "Almost sorted"], tekrar: ["Çok tekrarlı", "Many repeats"] } }, hz: { ad: ["Hız (saniyede adım)", "Speed (steps per second)"], min: 5, max: 1200, adim: 5, d: 160 } },
   hazir: [[["Karışık", "Shuffled"], {}], [["Ters sıralı", "Reversed"], { tur: "ters" }], [["Neredeyse sıralı", "Almost sorted"], { tur: "neredeyse" }], [["120 sayı", "120 numbers"], { n: 120, hz: 600 }], [["Yavaş çekim", "Slow motion"], { n: 14, hz: 8 }]],
   dugme: [[["Yeni yarış", "New race"], (S) => S.bastan()]], ipucu: ["Hepsi aynı sayılarla, aynı hızda başlar", "All start with the same numbers and speed"],

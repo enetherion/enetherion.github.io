@@ -1,6 +1,6 @@
 let P, H_, ev = 0, top_; const RAD = Math.PI / 180;
 Deney({
-  id: "stern-gerlach", h: 1 / 120,
+  id: "stern-gerlach", tut: ["a2|say", "a3"], h: 1 / 120,
   ayar: { say: { ad: ["Mıknatıs sayısı", "Magnets"], min: 1, max: 3, adim: 1, d: 2, bastan: true }, a2: { ad: ["İkinci mıknatısın açısı", "Second magnet angle"], min: 0, max: 180, adim: 5, d: 90, birim: "°", goster: (v) => v.say > 1, bastan: true }, a3: { ad: ["Üçüncünün açısı", "Third magnet angle"], min: 0, max: 180, adim: 5, d: 0, birim: "°", goster: (v) => v.say > 2, bastan: true }, klasik: { ad: ["Klasik fizik olsaydı", "If physics were classical"], d: false, bastan: true } },
   hazir: [[["İki mıknatıs", "Two magnets"], {}], [["Tek mıknatıs", "One magnet"], { say: 1 }], [["Klasik beklenti", "Classical guess"], { say: 1, klasik: true }], [["Üç mıknatıs", "Three magnets"], { say: 3 }]],
   dugme: [[["45° çevir", "Turn by 45°"], (S) => S.ayarla({ a2: (S.v.a2 + 45) % 225 })], [["Ekranı temizle", "Clear the screen"], (S) => S.bastan()]],

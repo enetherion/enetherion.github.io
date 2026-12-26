@@ -5,40 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alternating Current · Enetherion</title>
+<meta name="description" content="Mains current flips direction fifty times a second. See how coils and capacitors respond. Prizdeki elektrik saniyede elli kez yön değiştirir; bobin ve sığaç ona nasıl uyar?">
+<meta property="og:title" content="Alternating Current · Alternatif Akım">
+<meta property="og:description" content="Mains current flips direction fifty times a second. See how coils and capacitors respond.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/alternatif-akim.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Mains current flips direction fifty times a second. See how coils and capacitors respond. Prizdeki elektrik saniyede elli kez yön değiştirir; bobin ve sığaç ona nasıl uyar?">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/alternatif-akim/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/alternatif-akim/?lang=en">
-<link rel="alternate" hreflang="es" href="https://enetherion.com/alternatif-akim/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://enetherion.com/alternatif-akim/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://enetherion.com/alternatif-akim/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://enetherion.com/alternatif-akim/?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://enetherion.com/alternatif-akim/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/alternatif-akim/">
-<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/alternatif-akim/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/alternatif-akim/">
-<meta property="og:title" content="Alternating Current · Alternatif Akım">
-<meta property="og:description" content="Mains current flips direction fifty times a second. See how coils and capacitors respond.">
-<meta property="og:image" content="https://enetherion.com/kapak/alternatif-akim.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Alternating Current","alternateName":"Alternatif Akım","description":"Mains current flips direction fifty times a second. See how coils and capacitors respond.","url":"https://enetherion.com/alternatif-akim/","image":"https://enetherion.com/kapak/alternatif-akim.webp","inLanguage":["tr","en","es","pt","de","fr","ar"],"learningResourceType":"Interactive simulation","educationalLevel":"High school","about":"Electricity and magnetism","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Alternatif Akım · Alternating Current</h1><p>Prizdeki elektrik saniyede elli kez yön değiştirir; bobin ve sığaç ona nasıl uyar?</p><p>Mains current flips direction fifty times a second. See how coils and capacitors respond.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -46,7 +24,7 @@
 const VAR = { r: ["r"], l: ["l"], c: ["c"], rlc: ["r", "l", "c"] }, RN = { v: "#e9b45a", i: "#9fd0df" }; let t = 0;
 const dev = (S) => { const e = VAR[S.v.dev], w = 2 * Math.PI * S.v.f, R = e.includes("r") ? S.v.r : 0.5, XL = e.includes("l") ? w * S.v.l / 1000 : 0, XC = e.includes("c") ? 1 / (w * S.v.c * 1e-6) : 0, X = XL - XC, Z = Math.hypot(R, X), fi = Math.atan2(X, R), Vt = S.v.vv * Math.SQRT2; return { e, w, R, XL, XC, Z, fi, Vt, It: Vt / Z }; };
 Deney({
-  id: "alternatif-akim", h: 1 / 20000, carpan: (S) => S.v.hz,
+  id: "alternatif-akim", tut: ["f", "vv"], h: 1 / 20000, carpan: (S) => S.v.hz,
   ayar: { dev: { ad: ["Devrede ne var?", "What is in the circuit?"], d: "r", sec: { r: ["Lamba", "Lamp"], l: ["Bobin", "Coil"], c: ["Sığaç", "Capacitor"], rlc: ["Üçü birden", "All three"] } }, vv: { ad: ["Gerilim (etkin)", "Voltage (RMS)"], min: 10, max: 240, adim: 5, d: 230, birim: "V" }, f: { ad: ["Frekans", "Frequency"], min: 10, max: 200, adim: 1, d: 50, birim: "Hz" }, r: { ad: ["Lambanın direnci", "Lamp resistance"], min: 50, max: 1000, adim: 10, d: 500, birim: "Ω", goster: (v) => v.dev === "r" || v.dev === "rlc" }, l: { ad: ["Bobin", "Inductance"], min: 100, max: 3000, adim: 50, d: 1000, birim: "mH", goster: (v) => v.dev === "l" || v.dev === "rlc" }, c: { ad: ["Sığaç", "Capacitance"], min: 1, max: 40, adim: 0.5, d: 10, birim: "µF", goster: (v) => v.dev === "c" || v.dev === "rlc" }, hz: { ad: ["Yavaş çekim", "Slow motion"], min: 0.002, max: 0.05, adim: 0.001, d: 0.01, bicim: (x, S) => S.f(x, 3) + "×" } },
   hazir: [[["Prizdeki lamba", "Lamp on the mains"], {}], [["Bobin geciktirir", "A coil lags"], { dev: "l" }], [["Sığaç önde gider", "A capacitor leads"], { dev: "c" }], [["Hepsi birden", "All together"], { dev: "rlc", c: 5 }], [["Rezonans", "Resonance"], { dev: "rlc", l: 1000, c: 10, f: 50 }], [["ABD prizi", "US mains"], { vv: 120, f: 60, r: 144 }]],
   ipucu: ["Elektronlar ilerlemez, ileri geri sallanır", "The electrons do not travel; they swing back and forth"],

@@ -3,7 +3,7 @@ const w = (S, k) => ORT[S.v.ort][0](k), k0 = (S) => 2 * Math.PI / S.v.lam, vf = 
 const kurK = (S) => { const s = 1 / S.v.en, a = []; for (let i = -40; i <= 40; i++) { const k = k0(S) + i / 40 * 3.6 * s; if (k > 0.01) a.push([k, Math.exp(-((k - k0(S)) ** 2) / 2 / s / s), w(S, k)]); } const T = a.reduce((p, q) => p + q[1], 0); a.forEach((q) => (q[1] /= T)); K = a; };
 const dalga = (x, z) => { let a = 0, b = 0; for (const [k, g, o] of K) { const e = k * x - o * z; a += g * Math.cos(e); b += g * Math.sin(e); } return [a, b]; };
 Deney({
-  id: "grup-hizi", h: 1 / 120,
+  id: "grup-hizi", tut: ["lam", "en"], tutK: [0.7], h: 1 / 120,
   ayar: { ort: { ad: ["Dalganın türü", "Kind of wave"], d: "su", bastan: true, sec: Object.fromEntries(Object.entries(ORT).map(([k, q]) => [k, [q[1], q[2]]])) }, lam: { ad: ["Dalga boyu", "Wavelength"], min: 3, max: 14, adim: 0.5, d: 7, birim: "m", bastan: true }, en: { ad: ["Paketin genişliği", "Packet width"], min: 4, max: 20, adim: 0.5, d: 10, birim: "m", bastan: true } },
   hazir: [[["Okyanus", "Ocean"], {}], [["Boşlukta ışık", "Light in vacuum"], { ort: "bos" }], [["Kırışıklar", "Ripples"], { ort: "kil" }], [["Elektron", "Electron"], { ort: "kua", en: 6 }]],
   ipucu: ["Kırmızı nokta tepeyi, altın çizgi paketi izliyor", "The red dot follows a crest, the gold line the packet"],

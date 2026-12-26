@@ -2,7 +2,7 @@
 let M, ev = 0; const mu = 4e-7 * Math.PI, MR = 0.0065, MH = 0.014, V = Math.PI * MR * MR * MH, KM = 7500 * V, MOM = 1.25 * V / mu, a0 = 0.0105, g0 = 9.81, SIG = { bakir: [5.96e7, ["Bakır", "Copper"], ["#6e3416", "#f0a36a", "#a55a2c"]], alum: [3.5e7, ["Alüminyum", "Aluminium"], ["#5a6068", "#e3e7eb", "#8d949e"]], pirinc: [1.6e7, ["Pirinç", "Brass"], ["#6b5318", "#f0d488", "#a8873a"]], yarik: [5.96e7, ["Boydan yarık bakır", "Copper with a slit"], ["#6e3416", "#f0a36a", "#a55a2c"]], plastik: [0, ["Plastik", "Plastic"], ["#3b4048", "#aab4c0", "#5b6470"]] };
 const kf = (t, d) => 45 * mu * mu * MOM * MOM * SIG[t][0] * d / 1000 * (t === "yarik" ? 0.12 : 1) / (1024 * a0 ** 4), BOY = 1;
 Deney({
-  id: "girdap-freni", h: 1 / 1000,
+  id: "girdap-freni", tut: ["d"], h: 1 / 1000,
   ayar: { t: { ad: ["Sağdaki boru", "Pipe on the right"], d: "bakir", sec: Object.fromEntries(Object.entries(SIG).filter(([k]) => k !== "plastik").map(([k, q]) => [k, q[1]])) }, d: { ad: ["Borunun kalınlığı", "Pipe wall"], min: 0.5, max: 5, adim: 0.5, d: 1.5, birim: "mm" }, yavas: { ad: ["Ağır çekim", "Slow motion"], d: false } },
   hazir: [[["Bakır", "Copper"], {}], [["Kalın bakır", "Thick copper"], { d: 5 }], [["Pirinç", "Brass"], { t: "pirinc" }], [["Yarıklı boru", "Slit pipe"], { t: "yarik" }]],
   dugme: [[["Mıknatısları bırak", "Drop the magnets"], (S) => S.bastan()]],

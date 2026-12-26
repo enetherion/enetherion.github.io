@@ -2,7 +2,7 @@
 const RO = 1.225, EV = 0.35, LO = 8.1, CPM = 0.48, cp = (l, b) => { l = Math.max(0.6, l); const i = 1 / (1 / (l + 0.08 * b) - 0.035 / (b ** 3 + 1)), x = 0.5176 * (116 / i - 0.4 * b - 5) * Math.exp(-21 / i) + 0.0068 * l; return Math.max(-0.4, x); }, alan = (R) => Math.PI * R * R, betz = (c) => { let a = 0, b = 1 / 3; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; 4 * m * (1 - m) ** 2 < c ? (a = m) : (b = m); } return a; };
 let w, ac, HV, SCN = null, fr, enj; const lam = (S) => (S.v.ruz > 0.2 ? w * S.v.R / S.v.ruz : 0), pit = (S) => (fr ? 85 : S.v.pit), kopt = (R) => 0.5 * RO * Math.PI * R ** 5 * CPM / LO ** 3, guc = (S) => kopt(S.v.R) * S.v.yuk / 100 * w ** 3 * 0.94, CP = (S) => (S.v.ruz > 0.2 ? Math.min(CPM * 1.2, kopt(S.v.R) * S.v.yuk / 100 * w ** 3 / (0.5 * RO * alan(S.v.R) * S.v.ruz ** 3)) : 0);
 Deney({
-  id: "ruzgar-turbini", h: 1 / 240,
+  id: "ruzgar-turbini", tut: ["ruz", "R"], h: 1 / 240,
   ayar: { ruz: { ad: ["Rüzgâr", "Wind"], min: 0, max: 30, adim: 0.5, d: 9, birim: "m/s" }, pit: { ad: ["Kanat açısı", "Blade angle"], min: 0, max: 30, adim: 0.5, d: 6, bicim: (x, S) => S.f(x, 1) + "°" }, yuk: { ad: ["Jeneratörün direnci", "Generator load"], min: 0, max: 400, adim: 5, d: 220, bicim: (x) => "%" + x }, R: { ad: ["Kanat boyu", "Blade length"], min: 5, max: 110, adim: 1, d: 60, birim: "m" } },
   hazir: [[["Sen ayarla", "Tune it yourself"], {}], [["En iyi ayar", "Best tuning"], { pit: 0, yuk: 100 }], [["Hafif esinti", "Light breeze"], { ruz: 4, pit: 0, yuk: 100 }], [["Dev türbin", "Giant turbine"], { R: 110, ruz: 11, pit: 0, yuk: 100 }], [["Fırtına", "Storm"], { ruz: 28 }]],
   ipucu: ["İbreyi altın çizgiye yaklaştır", "Bring the marker close to the gold line"],

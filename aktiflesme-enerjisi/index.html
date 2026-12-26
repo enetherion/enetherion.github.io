@@ -40,7 +40,7 @@
 <script>
 let B, ev = 0, ge = 0, den = 0; const RT = (S) => 8.314e-3 * (S.v.T + 273.15), Ea = (S) => S.v.Ea * (S.v.kat ? 0.55 : 1), pay = (S) => Math.exp(-Ea(S) / RT(S)), egri = (S, u) => { const e = Ea(S), d = -S.v.dE; if (u < 0.22) return 0; if (u > 0.8) return d; if (u < 0.5) { const q = (u - 0.22) / 0.28; return e * (q * q * (3 - 2 * q)); } const q = (u - 0.5) / 0.3; return e + (d - e) * (q * q * (3 - 2 * q)); };
 Deney({
-  id: "aktiflesme-enerjisi", h: 1 / 120,
+  id: "aktiflesme-enerjisi", tut: ["T", "Ea"], h: 1 / 120,
   ayar: { Ea: { ad: ["Tepenin yüksekliği", "Height of the hill"], min: 5, max: 60, adim: 1, d: 24, birim: "kJ/mol" }, T: { ad: ["Sıcaklık", "Temperature"], min: 0, max: 900, adim: 10, d: 620, birim: "°C" }, dE: { ad: ["Açığa çıkan enerji", "Energy released"], min: -20, max: 40, adim: 1, d: 18, birim: "kJ/mol" }, kat: { ad: ["Katalizör", "Catalyst"], d: false } },
   hazir: [[["Isıtılmış", "Heated"], {}], [["Oda sıcaklığı", "Room temperature"], { T: 20 }], [["Katalizörlü", "With catalyst"], { kat: true, T: 300 }]],
   dugme: [[["Katalizör", "Catalyst"], (S) => { ge = den = 0; S.ayarla({ kat: !S.v.kat }, false); }], [["Isıt", "Heat"], (S) => { ge = den = 0; S.ayarla({ T: Math.min(900, S.v.T + 100) }, false); }]],

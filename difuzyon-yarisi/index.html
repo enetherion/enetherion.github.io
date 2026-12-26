@@ -40,7 +40,7 @@
 <script>
 let A, H_, t = 0, ev = 0; const GZ = { nh3: [["Amonyak", "Ammonia"], 17.03, "#8fb4ff", "NH₃"], hcl: [["Hidrojen klorür", "Hydrogen chloride"], 36.46, "#ffd98f", "HCl"], hbr: [["Hidrojen bromür", "Hydrogen bromide"], 80.91, "#ff9a7a", "HBr"], ma: [["Metilamin", "Methylamine"], 31.06, "#a8f0b0", "CH₃NH₂"] }, or = (S) => { const a = 1 / Math.sqrt(GZ[S.v.sol][1]), b = 1 / Math.sqrt(GZ[S.v.sag][1]); return a / (a + b); };
 Deney({
-  id: "difuzyon-yarisi", h: 1 / 60,
+  id: "difuzyon-yarisi", tut: ["T"], h: 1 / 60,
   ayar: { sol: { ad: ["Soldaki gaz", "Gas on the left"], d: "nh3", sec: { nh3: GZ.nh3[0], ma: GZ.ma[0] }, bastan: true }, sag: { ad: ["Sağdaki gaz", "Gas on the right"], d: "hcl", sec: { hcl: GZ.hcl[0], hbr: GZ.hbr[0] }, bastan: true }, T: { ad: ["Sıcaklık", "Temperature"], min: 0, max: 100, adim: 1, d: 25, birim: "°C" } },
   hazir: [[["Amonyak ve HCl", "Ammonia and HCl"], {}], [["Ağır rakip", "Heavy rival"], { sag: "hbr" }], [["Yakın yarış", "Close race"], { sol: "ma" }]],
   dugme: [[["Yarışı başlat", "Start the race"], (S) => S.bastan()]],

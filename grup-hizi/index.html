@@ -5,35 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Group and Phase Velocity · Enetherion</title>
+<meta name="description" content="Why do the crests inside a wave packet move at a different speed? Dalga paketinin içindeki tepeler neden paketten ayrı hızda gider?">
+<meta property="og:title" content="Group and Phase Velocity · Grup ve Faz Hızı">
+<meta property="og:description" content="Why do the crests inside a wave packet move at a different speed?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/grup-hizi.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Why do the crests inside a wave packet move at a different speed? Dalga paketinin içindeki tepeler neden paketten ayrı hızda gider?">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/grup-hizi/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/grup-hizi/?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/grup-hizi/">
-<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/grup-hizi/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/grup-hizi/">
-<meta property="og:title" content="Group and Phase Velocity · Grup ve Faz Hızı">
-<meta property="og:description" content="Why do the crests inside a wave packet move at a different speed?">
-<meta property="og:image" content="https://enetherion.com/kapak/grup-hizi.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Group and Phase Velocity","alternateName":"Grup ve Faz Hızı","description":"Why do the crests inside a wave packet move at a different speed?","url":"https://enetherion.com/grup-hizi/","image":"https://enetherion.com/kapak/grup-hizi.webp","inLanguage":["tr","en"],"learningResourceType":"Interactive simulation","educationalLevel":"University","about":"Waves and sound","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Grup ve Faz Hızı · Group and Phase Velocity</h1><p>Dalga paketinin içindeki tepeler neden paketten ayrı hızda gider?</p><p>Why do the crests inside a wave packet move at a different speed?</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -43,7 +26,7 @@ const w = (S, k) => ORT[S.v.ort][0](k), k0 = (S) => 2 * Math.PI / S.v.lam, vf = 
 const kurK = (S) => { const s = 1 / S.v.en, a = []; for (let i = -40; i <= 40; i++) { const k = k0(S) + i / 40 * 3.6 * s; if (k > 0.01) a.push([k, Math.exp(-((k - k0(S)) ** 2) / 2 / s / s), w(S, k)]); } const T = a.reduce((p, q) => p + q[1], 0); a.forEach((q) => (q[1] /= T)); K = a; };
 const dalga = (x, z) => { let a = 0, b = 0; for (const [k, g, o] of K) { const e = k * x - o * z; a += g * Math.cos(e); b += g * Math.sin(e); } return [a, b]; };
 Deney({
-  id: "grup-hizi", h: 1 / 120,
+  id: "grup-hizi", tut: ["lam", "en"], tutK: [0.7], h: 1 / 120,
   ayar: { ort: { ad: ["Dalganın türü", "Kind of wave"], d: "su", bastan: true, sec: Object.fromEntries(Object.entries(ORT).map(([k, q]) => [k, [q[1], q[2]]])) }, lam: { ad: ["Dalga boyu", "Wavelength"], min: 3, max: 14, adim: 0.5, d: 7, birim: "m", bastan: true }, en: { ad: ["Paketin genişliği", "Packet width"], min: 4, max: 20, adim: 0.5, d: 10, birim: "m", bastan: true } },
   hazir: [[["Okyanus", "Ocean"], {}], [["Boşlukta ışık", "Light in vacuum"], { ort: "bos" }], [["Kırışıklar", "Ripples"], { ort: "kil" }], [["Elektron", "Electron"], { ort: "kua", en: 6 }]],
   ipucu: ["Kırmızı nokta tepeyi, altın çizgi paketi izliyor", "The red dot follows a crest, the gold line the packet"],

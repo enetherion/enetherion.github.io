@@ -41,7 +41,7 @@
 const boz = (S) => Math.max(1 - 1 / (1 + Math.exp((S.v.T - 47) / 2.1)), Math.max(0, Math.min(1, (4.4 - S.v.ph) / 1.6, 1)), Math.max(0, Math.min(1, (S.v.ph - 9.8) / 1.6))), yeni = () => ({ x: Math.random(), y: Math.random(), a: Math.random() * 6.28, d: Math.random() * 6.28, w: Math.random() * 2 - 1, e: 0, par: 0 });
 let P, En, ev = 0, say = 0, iz, par; const KM = 5, sic = (T) => { const a = Math.exp(-50000 / 8.314 * (1 / (T + 273.15) - 1 / 310.15)), b = 1 + Math.exp((T - 47) / 2.1); return a / b * (1 + Math.exp((37 - 47) / 2.1)); }, ph = (p) => { const f = (q) => 1 / (1 + 10 ** (5.2 - q) + 10 ** (q - 9)); return f(p) / f(7.1); }, hz = (S) => S.v.s / (KM + S.v.s) * sic(S.v.T) * ph(S.v.ph);
 Deney({
-  id: "enzim", h: 1 / 60,
+  id: "enzim", tut: ["T", "ph"], h: 1 / 60,
   ayar: { T: { ad: ["Sıcaklık", "Temperature"], min: 0, max: 70, adim: 1, d: 37, birim: "°C" }, s: { ad: ["Parçalanacak madde", "Material to cut"], min: 1, max: 30, adim: 1, d: 14, birim: "mmol/L" }, ph: { ad: ["Asitlik (pH)", "Acidity (pH)"], min: 2, max: 12, adim: 0.1, d: 7 } },
   hazir: [[["Vücut sıcaklığı", "Body temperature"], {}], [["Buzdolabı", "Fridge"], { T: 4 }], [["Pişmiş", "Cooked"], { T: 65 }], [["Asitli ortam", "Acidic"], { ph: 3 }]],
   dugme: [[["Isıt", "Heat"], (S) => S.ayarla({ T: Math.min(70, S.v.T + 10) }, false)], [["Soğut", "Cool"], (S) => S.ayarla({ T: Math.max(0, S.v.T - 10) }, false)]],

@@ -1,6 +1,6 @@
 let L = 2.3, ev = 0, bas_, iz = [], v = 0; const ky = (l) => (l <= 1.27 || l >= 3.65 ? 0 : l < 1.67 ? 0.84 * (l - 1.27) / 0.4 : l < 2 ? 0.84 + 0.16 * (l - 1.67) / 0.33 : l <= 2.25 ? 1 : (3.65 - l) / 1.4), hill = (F) => 0.25 * (1 - F) / (F + 0.25); // sarkomer boyu µm; v/vmax
 Deney({
-  id: "kas-kayan-iplikler", h: 1 / 60,
+  id: "kas-kayan-iplikler", tut: ["yuk", "ca"], h: 1 / 60,
   ayar: { ca: { ad: ["Kalsiyum (beyinden gelen emir)", "Calcium (order from the brain)"], min: 0, max: 100, adim: 1, d: 100, birim: "%" }, yuk: { ad: ["Kaldırılan yük", "Load to lift"], min: 0, max: 120, adim: 1, d: 25, birim: "%" }, atp: { ad: ["Enerji (ATP)", "Energy (ATP)"], d: true } },
   hazir: [[["Kasılıyor", "Contracting"], {}], [["Gevşek", "Relaxed"], { ca: 0 }], [["Ağır yük", "Heavy load"], { yuk: 85 }], [["Enerji yok", "No energy"], { atp: false }]],
   dugme: [[["Kas / gevşet", "Contract / relax"], (S) => S.ayarla({ ca: S.v.ca > 50 ? 0 : 100 }, false)]],

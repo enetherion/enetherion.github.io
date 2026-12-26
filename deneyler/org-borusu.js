@@ -2,7 +2,7 @@ let ev = 0; const VS = 343, f1 = (S) => VS / (S.v.kapali ? 4 : 2) / S.v.L, kat =
 const NOTA = (f) => { const n = Math.round(69 + 12 * Math.log2(f / 440)); return ["Do", "Do♯", "Re", "Mi♭", "Mi", "Fa", "Fa♯", "Sol", "La♭", "La", "Si♭", "Si"][((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1); }, NOTE = (f) => { const n = Math.round(69 + 12 * Math.log2(f / 440)); return ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"][((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1); };
 const cal = (S) => S.ses.acik && S.ses.ton("b", fr(S), 0.13, S.v.n === 1 ? (S.v.kapali ? [1, 0, 0.35, 0, 0.14, 0, 0.05] : [1, 0.55, 0.3, 0.2, 0.12, 0.08, 0.05]) : [1, 0.05]);
 Deney({
-  id: "org-borusu", h: 1 / 120,
+  id: "org-borusu", tut: ["n", "L"], h: 1 / 120,
   ayar: { L: { ad: ["Borunun boyu", "Pipe length"], min: 0.15, max: 2.4, adim: 0.01, d: 0.66, birim: "m" }, kapali: { ad: ["Üst ucu kapalı", "Top end closed"], d: false }, n: { ad: ["Kaçıncı ses", "Mode number"], min: 1, max: 5, adim: 1, d: 1 } },
   hazir: [[["Açık boru", "Open pipe"], {}], [["Aynı boru, kapalı", "Same pipe, closed"], { kapali: true }], [["Üçüncü ses", "Third mode"], { n: 3 }], [["Koca bas boru", "Big bass pipe"], { L: 2.4, kapali: true }]],
   dugme: [[["Üfle / durdur", "Blow / stop"], (S) => S.ses.cevir(() => cal(S))]],

@@ -1,6 +1,6 @@
 let M = 0; const E_ = (m, e) => { let x = m + e * Math.sin(m); for (let i = 0; i < 12; i++) x -= (x - e * Math.sin(x) - m) / (1 - e * Math.cos(x)); return x; }, yer = (a, e, m) => { const x = E_(m, e); return [a * (Math.cos(x) - e), a * Math.sqrt(1 - e * e) * Math.sin(x)]; }, hizi = (a, e, m) => { const [x, y] = yer(a, e, m), r = Math.hypot(x, y); return 29.785 * Math.sqrt(2 / r - 1 / a); }, GZ = [["Merkür", "Mercury", 0.387, 0.2408], ["Venüs", "Venus", 0.723, 0.6152], ["Dünya", "Earth", 1, 1], ["Mars", "Mars", 1.524, 1.8808], ["Jüpiter", "Jupiter", 5.203, 11.862], ["Satürn", "Saturn", 9.537, 29.457]];
 Deney({
-  id: "kepler-yasalari",
+  id: "kepler-yasalari", tut: ["a", "e"],
   ayar: { e: { ad: ["Yörüngenin basıklığı", "How stretched the orbit is"], min: 0, max: 0.85, adim: 0.01, d: 0.55 }, a: { ad: ["Yörüngenin büyüklüğü", "Size of the orbit"], min: 0.4, max: 5, adim: 0.05, d: 1, birim: "AB" }, dil: { ad: ["Alan dilimleri", "Area slices"], min: 4, max: 16, adim: 1, d: 10 } },
   hazir: [[["Basık yörünge", "Stretched orbit"], {}], [["Dünya: neredeyse çember", "Earth: almost a circle"], { e: 0.02 }], [["Kuyruklu yıldız gibi", "Like a comet"], { e: 0.85, a: 2 }]],
   dugme: [[["Çember ↔ elips", "Circle ↔ ellipse"], (S) => S.ayarla({ e: S.v.e > 0.1 ? 0 : 0.55 }, false)]],

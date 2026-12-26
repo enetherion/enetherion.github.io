@@ -1,6 +1,6 @@
 let ev = 0, t = 0; const HB = 1.054571817e-34, ME = 9.1093837e-31, KUT = { el: [ME, ["Elektron", "Electron"], 1], pr: [1836.15 * ME, ["Proton", "Proton"], 1836.15], toz: [1e-15, ["Toz tanesi", "Speck of dust"], 1] }, dv = (S) => HB / 2 / (S.v.dx * 1e-9) / KUT[S.v.kut][0], sg = (S, t) => S.v.dx * Math.sqrt(1 + (dv(S) * t * 1e-15 / (S.v.dx * 1e-9)) ** 2); // t: femtosaniye
 Deney({
-  id: "belirsizlik",
+  id: "belirsizlik", tut: ["dx"],
   ayar: { dx: { ad: ["Yerindeki belirsizlik", "Uncertainty in place"], min: 0.05, max: 1.5, adim: 0.01, d: 0.3, birim: "nm" }, kut: { ad: ["Parçacık", "Particle"], d: "el", sec: { el: KUT.el[1], pr: KUT.pr[1], toz: KUT.toz[1] } }, serbest: { ad: ["Bırak, zaman geçsin", "Let go and wait"], d: true } },
   hazir: [[["Orta", "Medium"], {}], [["Yeri kesin", "Place is sharp"], { dx: 0.08 }], [["Hızı kesin", "Speed is sharp"], { dx: 1.3 }], [["Toz tanesi", "Speck of dust"], { kut: "toz" }]],
   dugme: [[["Yeniden ölç", "Measure again"], () => { t = 0; }], [["Daha çok sıkıştır", "Squeeze harder"], (S) => { t = 0; S.ayarla({ dx: Math.max(0.05, S.v.dx / 2) }, false); }]],

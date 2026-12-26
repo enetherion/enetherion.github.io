@@ -42,7 +42,7 @@
 let ph = 0.6, olc = [], gizli = false; const K = (S) => 28.4329 * S.v.m * Math.sin(S.v.i * Math.PI / 180) / Math.sqrt(S.v.M * S.v.a); // m/s, m Jüpiter, M Güneş, a AB
 const per = (S) => Math.sqrt(S.v.a ** 3 / S.v.M) * 365.25;
 Deney({
-  id: "yildiz-sallanmasi",
+  id: "yildiz-sallanmasi", tut: ["a", "m"],
   ayar: { m: { ad: ["Gezegenin kütlesi", "Mass of the planet"], min: 0.003, max: 13, adim: 0.001, d: 4, bicim: (x) => (x < 0.1 ? D.f(x * 317.8, 0) + D.t([" Dünya", " Earths"]) : D.f(x, 1) + D.t([" Jüpiter", " Jupiters"])) }, a: { ad: ["Yıldıza uzaklığı", "Distance from the star"], min: 0.03, max: 6, adim: 0.01, d: 1, birim: "AB" }, M: { ad: ["Yıldızın kütlesi", "Mass of the star"], min: 0.1, max: 2, adim: 0.05, d: 1, bicim: (x) => D.f(x, 2) + D.t([" Güneş", " Suns"]) }, i: { ad: ["Yörünge eğikliği", "Tilt of the orbit"], min: 0, max: 90, adim: 1, d: 80, birim: "°" } },
   hazir: [[["Ağır gezegen", "Heavy planet"], {}], [["51 Pegasi b", "51 Pegasi b"], { m: 0.47, a: 0.05, M: 1.1 }], [["Dünya gibi", "Like Earth"], { m: 0.003, a: 1 }], [["Tepeden bakış", "Seen from above"], { i: 0 }]],
   dugme: [[["Gezegeni gizle", "Hide the planet"], () => { gizli = !gizli; }], [["Ölçümleri sil", "Clear the data"], () => { olc = []; }]],

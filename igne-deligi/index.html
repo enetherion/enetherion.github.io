@@ -40,7 +40,7 @@
 <script>
 let ev = 0, goz = null, kuc = null; const LAM = 550e-6, bul = (S) => { const a = S.v.a, L = S.v.L * 10; return Math.hypot(a * (1 + L / 4000), 1.22 * LAM * L / a * 2 * 0.5); }, eniyi = (S) => Math.sqrt(1.22 * LAM * S.v.L * 10), poz = (S) => 0.02 * (S.v.L * 10 / S.v.a / 16) ** 2 / 100 * 1; // f/16 kuralı: güneşte ISO 100 → 1/100 sn
 Deney({
-  id: "igne-deligi",
+  id: "igne-deligi", tut: ["L", "a"],
   ayar: { a: { ad: ["Deliğin çapı", "Hole diameter"], min: 0.05, max: 6, adim: 0.05, d: 1, birim: "mm" }, L: { ad: ["Kutunun derinliği", "Depth of the box"], min: 5, max: 40, adim: 1, d: 20, birim: "cm" } },
   hazir: [[["1 mm", "1 mm"], {}], [["En net delik", "Sharpest hole"], { a: 0.35 }], [["Kocaman delik", "Huge hole"], { a: 6 }], [["Fazla küçük", "Too small"], { a: 0.05 }]],
   dugme: [[["En net deliği bul", "Find the sharpest"], (S) => S.ayarla({ a: Math.round(eniyi(S) * 20) / 20 }, false)]],

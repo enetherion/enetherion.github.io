@@ -4,7 +4,7 @@ function hesap(S) { const a = `${S.W | 0}.${S.H | 0}.${S.v.a}.${S.v.ll}`; if (a 
 const golge = (S) => { if (lam(S) < 0.02) { let g = 0; for (let i = 0; i < 24; i++) { const x = 1.7 + i * 0.03; g += lam(S) * 3 / 8 / Math.PI ** 2 * (1 / (x - S.v.a / 2) ** 2 + 1 / (x + S.v.a / 2) ** 2) / 24; } return Math.min(1, g); } const s = (q) => { const L = lam(S), n = 400; let a = 0, b = 0; for (let i = 0; i < n; i++) { const y = -S.v.a / 2 + S.v.a * (i + 0.5) / n, r = Math.hypot(3, q - y); a += Math.cos(2 * Math.PI * r / L) / Math.sqrt(r); b += Math.sin(2 * Math.PI * r / L) / Math.sqrt(r); } return a * a + b * b; }; let g = 0, o = 0; for (let i = 0; i < 24; i++) { g += s(1.7 + i * 0.03); o += s(-0.2 + i * 0.017); } return Math.min(1, g / o); };
 const alanH = (S) => S.H - 0; let sonG = 0, sonA = "";
 Deney({
-  id: "ses-kirinimi",
+  id: "ses-kirinimi", tut: ["ll", "a"],
   ayar: { ll: { ad: ["Dalga boyu", "Wavelength"], min: -6.3, max: 0.4, adim: 0.02, d: -0.1, bicim: (x, S) => { const l = 10 ** x; return l >= 1 ? S.f(l, 2) + " m" : l >= 0.01 ? S.f(l * 100, l < 0.1 ? 1 : 0) + " cm" : l >= 1e-3 ? S.f(l * 1000, 1) + " mm" : S.f(l * 1e6, l < 1e-5 ? 1 : 0) + " µm"; } }, a: { ad: ["Kapı aralığı", "Door gap"], min: 0.2, max: 2, adim: 0.05, d: 0.9, birim: "m" } },
   hazir: [[["Konuşma sesi", "Voice"], {}], [["Pes ses", "Low note"], { ll: 0.3 }], [["Islık", "Whistle"], { ll: -1 }], [["Işık", "Light"], { ll: -6.3 }]],
   dugme: [[["Ses yap", "Make it sound"], (S) => S.ayarla({ ll: -0.1 }, false)], [["Işık yap", "Make it light"], (S) => S.ayarla({ ll: -6.3 }, false)]],

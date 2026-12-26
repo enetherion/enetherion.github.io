@@ -40,7 +40,7 @@
 <script>
 let ev = 0; const RAD = Math.PI / 180, kir = (S) => { const s = Math.sin(S.v.aci * RAD) / S.v.n; return Math.abs(s) > 1 ? null : Math.asin(s); };
 Deney({
-  id: "negatif-kirilma",
+  id: "negatif-kirilma", tut: ["aci|d", "n"],
   ayar: { mod: { ad: ["Düzenek", "Setup"], d: "demet", sec: { demet: ["Tek demet", "Single beam"], mercek: ["Düz mercek", "Flat lens"] } }, n: { ad: ["Maddenin kırıcılığı", "Refractive index"], min: -2.5, max: 2.5, adim: 0.05, d: -1.3 }, aci: { ad: ["Geliş açısı", "Angle"], min: 0, max: 75, adim: 1, d: 38, birim: "°", goster: (v) => v.mod === "demet" }, d: { ad: ["Lambanın uzaklığı", "Lamp distance"], min: 5, max: 45, adim: 1, d: 22, birim: "cm", goster: (v) => v.mod === "mercek" } },
   hazir: [[["Ters kırılma", "Backwards"], {}], [["Sıradan cam", "Ordinary glass"], { n: 1.5 }], [["Düz mercek", "Flat lens"], { mod: "mercek", n: -1 }]],
   dugme: [[["Maddeyi değiştir", "Swap material"], (S) => S.ayarla({ n: -S.v.n }, false)], [["Düzeneği değiştir", "Change setup"], (S) => S.ayarla({ mod: S.v.mod === "demet" ? "mercek" : "demet" }, false)]],

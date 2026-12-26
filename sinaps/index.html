@@ -40,7 +40,7 @@
 <script>
 let K, N, R, ev = 0, V = -70, ate = [], iz, bek = 0, ap = -1, son = -9, Ca = 0;
 Deney({
-  id: "sinaps", h: 1 / 120,
+  id: "sinaps", tut: ["f"], h: 1 / 120,
   ayar: { f: { ad: ["Gelen sinyal sayısı", "Incoming signals"], min: 0, max: 8, adim: 0.5, d: 2.5, bicim: (x) => D.t(["", ""]) + D.f(x, 1) + D.t([" / s", " / s"]) }, tur: { ad: ["Kimyasal", "Chemical"], d: "uyar", sec: { uyar: ["Uyaran (glutamat)", "Exciting (glutamate)"], dur: ["Durduran (GABA)", "Calming (GABA)"] } }, geri: { ad: ["Geri toplama çalışsın", "Clean-up working"], d: true } },
   hazir: [[["Tek tek sinyal", "Single signals"], {}], [["Hızlı sinyaller", "Fast signals"], { f: 7 }], [["Durduran sinyal", "Calming signal"], { tur: "dur", f: 5 }]],
   dugme: [[["Sinyal yolla", "Send a signal"], () => { if (ap < 0) ap = 0; }], [["Uyar ↔ durdur", "Excite ↔ calm"], (S) => S.ayarla({ tur: S.v.tur === "uyar" ? "dur" : "uyar" }, false)]],

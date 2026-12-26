@@ -1,7 +1,7 @@
 let ev = 0; const MAD = { cdse: [1.74, 0.13, 0.45, 10.6, ["Kadmiyum selenür", "Cadmium selenide"]], inp: [1.34, 0.08, 0.6, 12.5, ["İndiyum fosfür", "Indium phosphide"]] }, HB = 0.0380998, Eg = (S, d = S.v.d) => { const [E, a, b, e] = MAD[S.v.mad], R = d / 2; return E + HB * Math.PI ** 2 / (R * R) * (1 / a + 1 / b) - 1.786 * 1.43996 / (e * R); }, lam = (S, d) => 1239.842 / Eg(S, d);
 const renk = (l) => { if (l < 380) return [120, 70, 220]; if (l > 760) return [90, 14, 14]; let r = 0, g = 0, b = 0; if (l < 440) { r = (440 - l) / 60 * 0.45; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; } else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else r = 1; const f = l > 700 ? 0.4 + 0.6 * (760 - l) / 60 : 1; return [r, g, b].map((v) => f * (30 + 225 * v ** 0.8)); };
 Deney({
-  id: "kuantum-noktalari",
+  id: "kuantum-noktalari", tut: ["d"],
   ayar: { d: { ad: ["Kristalin çapı", "Size of the crystal"], min: 2, max: 8, adim: 0.05, d: 4.6, birim: "nm" }, mad: { ad: ["Madde", "Material"], d: "cdse", sec: { cdse: MAD.cdse[4], inp: MAD.inp[4] } }, uv: { ad: ["Morötesi lamba", "UV lamp"], d: true } },
   hazir: [[["Yeşil", "Green"], {}], [["Kırmızı", "Red"], { d: 7.4 }], [["Mavi", "Blue"], { d: 3.6 }]],
   dugme: [[["Küçült", "Shrink"], (S) => S.ayarla({ d: Math.max(2, S.v.d - 0.5) }, false)], [["Büyüt", "Grow"], (S) => S.ayarla({ d: Math.min(8, S.v.d + 0.5) }, false)]],

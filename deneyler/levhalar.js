@@ -2,7 +2,7 @@
 const RC = 2.8, RM = 3.3, TERS = [[0, 0.77], [0.99, 1.07], [1.77, 1.95], [2.58, 3.6], [4.19, 5.24], [6.03, 7.14], [8.1, 9.1], [9.8, 11.06], [12, 13.2], [14, 15.2], [16, 17.2], [18, 19]], duz = (yas) => TERS.some(([a, b]) => yas >= a && yas < b), derin = (yas) => 2.5 + 0.35 * Math.sqrt(Math.max(0, yas)), dag = (kal) => (kal - 35) * (1 - RC / RM), kok = (h) => h * RC / (RM - RC), Mw = (A, D) => (Math.log10(3e10 * A * D) - 9.05) / 1.5;
 let t, dep, son, kay, gec, iz, sars, SCN = null, magma, pat; const v = (S) => S.v.hiz, kalin = (S) => 35 + Math.min(37, 35 * Math.max(0, 10 * v(S) * t - 120) / 260), olay = (S, x, y, m) => { dep.push({ x, y, m, t: 0 }); if (dep.length > 40) dep.shift(); son = m; };
 Deney({
-  id: "levhalar", h: 1 / 60,
+  id: "levhalar", tut: ["tur"], h: 1 / 60,
   ayar: { tur: { ad: ["Levhalar ne yapıyor?", "What are the plates doing?"], d: "dal", bastan: true, sec: { ayril: ["Ayrılıyor", "Pulling apart"], dal: ["Biri altına dalıyor", "One dives under"], carp: ["İki kıta çarpışıyor", "Two continents collide"], yan: ["Yana sürtüyor", "Sliding past"] } }, hiz: { ad: ["Hız (tırnak uzaması: 4)", "Speed (fingernails grow at 4)"], min: 1, max: 15, adim: 0.5, d: 7, birim: ["cm/yıl", "cm/yr"] } },
   hazir: [[["Japonya, And Dağları", "Japan, the Andes"], {}], [["Himalayalar", "Himalayas"], { tur: "carp", hiz: 5 }], [["Okyanusun ortası", "Mid-ocean ridge"], { tur: "ayril", hiz: 5 }], [["Kuzey Anadolu Fayı", "North Anatolian Fault"], { tur: "yan", hiz: 2.5 }]],
   dugme: [[["Zamanı ileri sar", "Skip ahead"], (S) => S.ilerle(5)]], ipucu: ["Zamanın akışını izle", "Watch time go by"],

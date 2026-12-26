@@ -2,7 +2,7 @@ const dag = () => { const a = P.map((p) => Math.atan2(p.y, p.x)); let x = 0, y =
 let P, Rm, ev = 0; const N = 170, GMP = 1; // gezegen yarıçapı 1, GM 1
 const rho = (S) => S.v.yog, rij = (S) => (2 / rho(S)) ** (1 / 3), akis = (S) => 2.44 / rho(S) ** (1 / 3); // ρ_uydu / ρ_gezegen
 Deney({
-  id: "roche-siniri", h: 1 / 60,
+  id: "roche-siniri", tut: ["d"], h: 1 / 60,
   ayar: { d: { ad: ["Gezegene uzaklığı", "Distance from the planet"], min: 1.25, max: 4, adim: 0.01, d: 1.62, birim: "R", bastan: true }, yog: { ad: ["Uydunun yoğunluğu", "Density of the moon"], min: 0.4, max: 3, adim: 0.05, d: 1, bicim: (x) => "× " + D.f(x, 2), bastan: true } },
   hazir: [[["Sınırın içinde", "Inside the limit"], {}], [["Güvenli uzaklık", "Safe distance"], { d: 3.3 }], [["Yoğun uydu", "Dense moon"], { yog: 3, d: 2.1 }]],
   dugme: [[["Yaklaştır", "Bring it closer"], (S) => S.ayarla({ d: Math.max(1.25, S.v.d - 0.4) })], [["Uzaklaştır", "Move it away"], (S) => S.ayarla({ d: Math.min(4, S.v.d + 0.6) })]],

@@ -1,7 +1,7 @@
 let A, B, on, son, kiv = 0, carp = false, bek = 0;
 const cm = (S) => (S.v.m1 * A.v + S.v.m2 * B.v) / (S.v.m1 + S.v.m2), gen = (m) => 0.5 + 0.2 * Math.cbrt(m), EK = (S, a, b) => 0.5 * S.v.m1 * a * a + 0.5 * S.v.m2 * b * b;
 Deney({
-  id: "carpisma", h: 1 / 1000,
+  id: "carpisma", tut: ["v1"], tutK: [0.8], h: 1 / 1000,
   ayar: { m1: { ad: ["Altın arabanın kütlesi", "Gold cart mass"], min: 0.5, max: 10, adim: 0.5, d: 2, birim: "kg", bastan: true }, v1: { ad: ["Altın arabanın hızı", "Gold cart speed"], min: -4, max: 4, adim: 0.1, d: 2, birim: "m/s", bastan: true }, m2: { ad: ["Mavi arabanın kütlesi", "Blue cart mass"], min: 0.5, max: 10, adim: 0.5, d: 2, birim: "kg", bastan: true }, v2: { ad: ["Mavi arabanın hızı", "Blue cart speed"], min: -4, max: 4, adim: 0.1, d: 0, birim: "m/s", bastan: true }, e: { ad: ["Esneklik (0: yapışır, 1: tam sekme)", "Bounciness (0 sticks, 1 perfect)"], min: 0, max: 1, adim: 0.05, d: 1, bastan: true } },
   hazir: [[["Eşit kütleler", "Equal masses"], {}], [["Ağır hafife", "Heavy hits light"], { m1: 8, m2: 1 }], [["Hafif ağıra", "Light hits heavy"], { m1: 1, m2: 8 }], [["Kafa kafaya", "Head on"], { v1: 2.5, v2: -2.5 }], [["Yapışan çarpışma", "They stick"], { e: 0 }], [["Kafa kafaya yapışma", "Head on, stick"], { v1: 3, v2: -3, e: 0 }]],
   ipucu: ["Arabaları hızla başlat, çarpışmayı izle", "Set the carts moving and watch"],

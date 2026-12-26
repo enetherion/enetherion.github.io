@@ -2,7 +2,7 @@ let P, iz, ev = 0, say, say0; const kk = (S) => 1.44 * 2 * S.v.Z / S.v.E; // en 
 const AL = 300, teta = (S, b) => 2 * Math.atan(kk(S) / 2 / b), YUK = (S) => (S.v.mod === "kek" ? 144000 : 0);
 const kuv = (S, x, y) => { const r = Math.hypot(x, y), R = 130, k = kk(S) / 2; if (S.v.mod === "kek") { const q = r < R ? (r / R) ** 3 * 0.02 : 0.02; return [k * q * x / r ** 3, k * q * y / r ** 3]; } return [k * x / r ** 3, k * y / r ** 3]; };
 Deney({
-  id: "rutherford", h: 1 / 120,
+  id: "rutherford", tut: ["E", "Z"], h: 1 / 120,
   ayar: { mod: { ad: ["Atomun içi", "Inside the atom"], d: "cek", sec: { cek: ["Küçük çekirdek", "Tiny nucleus"], kek: ["Üzümlü kek", "Plum pudding"] } }, E: { ad: ["Alfa parçacığının enerjisi", "Alpha energy"], min: 2, max: 10, adim: 0.1, d: 5, birim: "MeV" }, Z: { ad: ["Çekirdeğin yükü", "Charge of the nucleus"], min: 6, max: 92, adim: 1, d: 79, bicim: (x) => x + ({ 6: " C", 13: " Al", 29: " Cu", 47: " Ag", 79: " Au", 92: " U" }[x] || "") } },
   hazir: [[["Altın", "Gold"], {}], [["Üzümlü kek", "Plum pudding"], { mod: "kek" }], [["Hafif çekirdek", "Light nucleus"], { Z: 13 }], [["Hızlı parçacık", "Fast particles"], { E: 10 }]],
   dugme: [[["Modeli değiştir", "Switch the model"], (S) => S.ayarla({ mod: S.v.mod === "cek" ? "kek" : "cek" })]],

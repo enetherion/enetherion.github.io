@@ -1,7 +1,7 @@
 let P, ev = 0, say, tik = 0, IZ = []; const orn = (t) => { const q = say && say[t]; return q && q[1] > 4 ? "%" + D.f(100 * q[0] / q[1], 0) : "…"; }; const LV = { bos: [["Boş", "Nothing"], 0, 0], kagit: [["Kâğıt", "Paper"], 0.01, 0.0007], el: [["El", "Hand"], 2.5, 0.2], alu: [["Alüminyum", "Aluminium"], 0.5, 0.099], kursun: [["Kurşun", "Lead"], 5, 6.1] }; // kalınlık cm, gama için toplam μx (662 keV)
 const GEC = (S, t) => { const L = S.v.lev, k = S.v.kal; if (L === "bos") return 1; if (t === "a") return 0; if (t === "b") return { kagit: 0.97 ** k, el: 0.03 ** k, alu: 0.02 ** k, kursun: 0 }[L]; return Math.exp(-LV[L][2] * k); };
 Deney({
-  id: "alfa-beta-gama", h: 1 / 120,
+  id: "alfa-beta-gama", tut: ["lev", "kal"], h: 1 / 120,
   ayar: { lev: { ad: ["Araya ne koyalım?", "What to put in the way"], d: "kagit", sec: Object.fromEntries(Object.entries(LV).map(([k, q]) => [k, q[0]])) }, kal: { ad: ["Kaç kat?", "How many layers"], min: 1, max: 5, adim: 1, d: 1, bicim: (x) => "× " + x }, mik: { ad: ["Mıknatıs", "Magnet"], d: false } },
   hazir: [[["Kâğıt", "Paper"], {}], [["Alüminyum", "Aluminium"], { lev: "alu" }], [["Kurşun", "Lead"], { lev: "kursun" }], [["Mıknatısla ayır", "Split with a magnet"], { lev: "bos", mik: true }]],
   dugme: [[["Sıradaki engel", "Next barrier"], (S) => { const k = Object.keys(LV); S.ayarla({ lev: k[(k.indexOf(S.v.lev) + 1) % 5] }, false); say = { a: [0, 0], b: [0, 0], g: [0, 0] }; }]],

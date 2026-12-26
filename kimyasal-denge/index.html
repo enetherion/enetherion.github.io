@@ -41,7 +41,7 @@
 const bas = (S) => (1 + x) * N0 * 0.0831446 * (S.v.T + 273.15) / V;
 let x = 0.3, iz, ev = 0, V = 1, P = []; const K = (T) => Math.exp(-(57200 - 175.8 * T) / 8.314 / T), denge = (S, V_ = V) => { const T = S.v.T + 273.15, R = 0.0831446, k = K(T) * V_ / (R * T); let a = 0, b = 1; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (4 * m * m * N0 / (1 - m) > k) b = m; else a = m; } return (a + b) / 2; }, N0 = 0.04; // mol N2O4, litre
 Deney({
-  id: "kimyasal-denge", h: 1 / 60,
+  id: "kimyasal-denge", tut: ["V", "T"], h: 1 / 60,
   ayar: { V: { ad: ["Şırınganın hacmi", "Volume of the syringe"], min: 0.25, max: 2, adim: 0.01, d: 1.1, birim: "L" }, T: { ad: ["Sıcaklık", "Temperature"], min: -10, max: 90, adim: 1, d: 30, birim: "°C" } },
   hazir: [[["Oda sıcaklığı", "Room temperature"], {}], [["Sıkışık", "Squeezed"], { V: 0.3 }], [["Buzda", "On ice"], { T: -5 }], [["Sıcak suda", "In hot water"], { T: 80 }]],
   dugme: [[["Sıkıştır / bırak", "Squeeze / release"], (S) => S.ayarla({ V: S.v.V > 0.6 ? 0.35 : 1.6 }, false)], [["Isıt", "Heat"], (S) => S.ayarla({ T: Math.min(90, S.v.T + 25) }, false)], [["Soğut", "Cool"], (S) => S.ayarla({ T: Math.max(-10, S.v.T - 25) }, false)]],

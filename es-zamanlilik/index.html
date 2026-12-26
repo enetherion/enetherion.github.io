@@ -40,7 +40,7 @@
 <script>
 let t = -0.9; const L0 = 2, gm = (v) => 1 / Math.sqrt(1 - v * v);
 Deney({
-  id: "es-zamanlilik",
+  id: "es-zamanlilik", tut: ["v"],
   ayar: { v: { ad: ["Trenin hızı", "Speed of the train"], min: 0, max: 0.9, adim: 0.01, d: 0.5, bicim: (x) => "%" + D.f(x * 100, 0) + " c" }, yavas: { ad: ["Ağır çekim", "Slow motion"], d: false } },
   hazir: [[["Yarı ışık hızı", "Half light speed"], {}], [["Duran tren", "Train at rest"], { v: 0 }], [["Çok hızlı", "Very fast"], { v: 0.85 }]],
   dugme: [[["Yeniden çaktır", "Strike again"], () => { t = -0.9; }], [["Treni durdur", "Stop the train"], (S) => { t = -0.9; S.ayarla({ v: S.v.v ? 0 : 0.5 }, false); }]],

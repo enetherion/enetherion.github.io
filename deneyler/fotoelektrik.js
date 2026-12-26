@@ -1,7 +1,7 @@
 const MET = { cs: [2.14, ["Sezyum", "Caesium"], "#d8bd74"], na: [2.36, ["Sodyum", "Sodium"], "#c9ccd2"], ca: [2.87, ["Kalsiyum", "Calcium"], "#b9b4a6"], zn: [4.33, ["Çinko", "Zinc"], "#8f9aa6"], cu: [4.65, ["Bakır", "Copper"], "#c07a48"] }, HC = 1239.842; let fo, el, akim = 0, son, sf = 0; const E = (S) => HC / S.v.dal, Km = (S) => E(S) - MET[S.v.met][0], pay = (S) => { const K = Km(S); return K <= 0 ? 0 : S.v.ger >= 0 ? 1 : Math.max(0, 1 + S.v.ger / K); };
 const isikR = (S) => (S.v.dal < 380 ? [150, 110, 255] : S.dalga(S.v.dal).map((x) => Math.max(40, x)));
 Deney({
-  id: "fotoelektrik", h: 1 / 240,
+  id: "fotoelektrik", tut: ["-dal", "par"], h: 1 / 240,
   ayar: { dal: { ad: ["Işığın dalga boyu", "Wavelength of light"], min: 200, max: 750, adim: 5, d: 400, birim: "nm" }, par: { ad: ["Parlaklık", "Brightness"], min: 0, max: 100, adim: 1, d: 50, bicim: (x) => "%" + x }, met: { ad: ["Metal", "Metal"], d: "na", sec: { cs: MET.cs[1], na: MET.na[1], ca: MET.ca[1], zn: MET.zn[1], cu: MET.cu[1] } }, ger: { ad: ["Karşı gerilim", "Plate voltage"], min: -4, max: 2, adim: 0.05, d: 0, birim: "V" } },
   hazir: [[["Mor ışık", "Violet light"], {}], [["Parlak kırmızı", "Bright red"], { dal: 680, par: 100 }], [["Sönük morötesi", "Dim ultraviolet"], { dal: 250, par: 12 }], [["Çinko ve morötesi", "Zinc and UV"], { met: "zn", dal: 230 }], [["Elektronları durdur", "Stop the electrons"], { dal: 350, ger: -1.2 }]],
   ipucu: ["Önce rengi, sonra parlaklığı değiştir", "Change the colour first, then the brightness"],

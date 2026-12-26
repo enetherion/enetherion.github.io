@@ -1,7 +1,7 @@
 let hal, uc, patla, zaman = 0; const VS = 343;
 const aci = (S) => (S.v.m > 1 ? Math.asin(1 / S.v.m) * 180 / Math.PI : 90);
 Deney({
-  id: "ses-patlamasi", h: 1 / 240,
+  id: "ses-patlamasi", tut: ["m", "yuk"], h: 1 / 240,
   ayar: { m: { ad: ["Uçağın hızı (Mach)", "Plane speed (Mach)"], min: 0, max: 2.6, adim: 0.02, d: 1.4 }, yuk: { ad: ["Uçuş yüksekliği", "Altitude"], min: 1, max: 12, adim: 0.5, d: 5, birim: "km" }, koni: { ad: ["Koniyi göster", "Show the cone"], d: true } },
   hazir: [[["Sesten hızlı", "Supersonic"], {}], [["Yolcu uçağı", "Airliner"], { m: 0.84 }], [["Tam ses hızı", "Exactly Mach 1"], { m: 1 }], [["Concorde", "Concorde"], { m: 2.04, yuk: 12 }]],
   ipucu: ["Hızı 1'in altına ve üstüne getir, halkaları izle", "Take the speed below and above 1 and watch the rings"],

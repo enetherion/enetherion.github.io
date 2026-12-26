@@ -2,7 +2,7 @@ let ev = 0; const RO = 1.68e-8; const R = (S) => RO * 2 * S.v.km * 1000 / (S.v.a
 // kaynak gerilimi sabit: şehre ulaşan güç P, hat üstünde akım I: U·I = P + I²R
 const coz = (S) => { const u = U(S), r = R(S), D = u * u - 4 * r * P(S); if (D < 0) return null; const I = (u - Math.sqrt(D)) / 2 / r; return { I, k: I * I * r, o: I * I * r / (P(S) + I * I * r) }; };
 Deney({
-  id: "iletim-hatti",
+  id: "iletim-hatti", tut: ["km", "u"],
   ayar: { u: { ad: ["Hattın gerilimi", "Line voltage"], min: 3, max: 6, adim: 0.02, d: 4.5, bicim: (x, S) => (10 ** x >= 1e4 ? S.f(10 ** x / 1000, 0) : S.f(10 ** x / 1000, 1)) + " kV" }, km: { ad: ["Uzaklık", "Distance"], min: 5, max: 800, adim: 5, d: 100, birim: "km" }, p: { ad: ["Şehrin istediği güç", "Power the city needs"], min: 1, max: 300, adim: 1, d: 10, birim: "MW" }, a: { ad: ["Telin kalınlığı", "Wire thickness"], min: 50, max: 1000, adim: 10, d: 400, birim: "mm²" } },
   hazir: [[["Düşük gerilim", "Low voltage"], {}], [["Yüksek gerilim", "High voltage"], { u: 5.58 }], [["Olmayacak iş", "Impossible"], { u: 4 }], [["Uzak baraj", "Faraway dam"], { u: 5.88, km: 800, p: 300 }]],
   dugme: [[["400 kV'a çıkar", "Raise to 400 kV"], (S) => S.ayarla({ u: 5.6 }, false)], [["20 kV'a indir", "Drop to 20 kV"], (S) => S.ayarla({ u: 4.3 }, false)]],

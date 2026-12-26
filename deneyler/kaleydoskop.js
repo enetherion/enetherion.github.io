@@ -1,6 +1,6 @@
 let T, ev = 0, ac = 0, kan = null; const RK = ["#e5675a", "#e9b45a", "#6fbf8f", "#5aa8dc", "#a98be0", "#f1e3c0", "#d977a8", "#4fc0b5"];
 Deney({
-  id: "kaleydoskop", h: 1 / 120,
+  id: "kaleydoskop", tut: ["hiz|boy", "n"], h: 1 / 120,
   ayar: { mod: { ad: ["Alet", "Device"], d: "kal", sec: { kal: ["Kaleydoskop", "Kaleidoscope"], per: ["Periskop", "Periscope"] } }, n: { ad: ["Aynalar arası açı", "Angle between mirrors"], min: 2, max: 9, adim: 1, d: 4, bicim: (x, S) => S.f(180 / x, 0) + "°", goster: (v) => v.mod === "kal" }, hiz: { ad: ["Çevirme hızı", "Turning speed"], min: 0, max: 100, adim: 5, d: 30, bicim: (x) => "%" + x, goster: (v) => v.mod === "kal" }, boy: { ad: ["Borunun boyu", "Tube length"], min: 30, max: 120, adim: 5, d: 90, birim: "cm", goster: (v) => v.mod === "per" } },
   hazir: [[["Kaleydoskop", "Kaleidoscope"], {}], [["Periskop", "Periscope"], { mod: "per" }], [["Dar açı", "Narrow angle"], { n: 8 }]],
   dugme: [[["Salla", "Shake it"], (S) => S.bastan()], [["Alet değiştir", "Switch device"], (S) => S.ayarla({ mod: S.v.mod === "kal" ? "per" : "kal" }, false)]],

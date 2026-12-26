@@ -1,6 +1,6 @@
 let ev = 0, F; const RAD = Math.PI / 180, acik = (S) => [[0.24, S.v.a1, true], [0.5, S.v.a2, S.v.orta], [0.76, S.v.a3, true]].filter((q) => q[2]), zin = (S) => { let I = 1, a = null; const o = [[0, 1, null]]; for (const [x, t] of acik(S)) { I *= a === null ? 0.5 : Math.cos((t - a) * RAD) ** 2; a = t; o.push([x, I, a]); } return o; }, son = (S) => { const z = zin(S); return z[z.length - 1][1]; };
 Deney({
-  id: "kutuplanma",
+  id: "kutuplanma", tut: ["a2|a3"],
   ayar: { a1: { ad: ["Birinci filtre", "First filter"], min: 0, max: 180, adim: 1, d: 0, birim: "°" }, orta: { ad: ["Ortadaki filtre", "Middle filter"], d: true }, a2: { ad: ["Ortadakinin açısı", "Middle angle"], min: 0, max: 180, adim: 1, d: 45, birim: "°", goster: (v) => v.orta }, a3: { ad: ["Son filtre", "Last filter"], min: 0, max: 180, adim: 1, d: 90, birim: "°" } },
   hazir: [[["Üç filtre", "Three filters"], {}], [["İki dik filtre", "Two crossed filters"], { orta: false }], [["Hepsi aynı yönde", "All aligned"], { a2: 0, a3: 0 }]],
   dugme: [[["Ortadaki süzgeç", "Middle filter"], (S) => S.ayarla({ orta: !S.v.orta }, false)]],

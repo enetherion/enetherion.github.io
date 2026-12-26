@@ -42,7 +42,7 @@ let E, r, a, fz, iz, bit, tur, ev = 0; const MP = 938.272, Rk = 0.5, QMP = 9.578
 // bir yarım tur: aralıkta gerilim cos(faz) kadar iter
 const gec = (S) => { E = Math.max(0.02, E + S.v.v / 1000 * Math.cos(fz)); fz += Math.PI * (S.v.f / frek(S) * g(E) - 1); };
 Deney({
-  id: "siklotron", h: 1 / 240,
+  id: "siklotron", tut: ["f", "b"], tutK: [0.35, 0.4], h: 1 / 240,
   ayar: { b: { ad: ["Mıknatıs", "Magnet"], min: 0.5, max: 2, adim: 0.05, d: 1.5, birim: "T" }, v: { ad: ["Her geçişteki itme", "Push at each crossing"], min: 100, max: 1500, adim: 50, d: 700, birim: "kV" }, f: { ad: ["Gerilimin frekansı", "Voltage frequency"], min: 5, max: 32, adim: 0.05, d: 22.7, birim: "MHz" } },
   hazir: [[["Uyumlu", "In step"], {}], [["Uyumsuz", "Out of step"], { f: 21.5 }], [["Küçük itmeler", "Small pushes"], { v: 200, f: 22.85 }]],
   dugme: [[["Yeni proton", "New proton"], (S) => S.bastan()], [["Frekansı uydur", "Match the frequency"], (S) => S.ayarla({ f: Math.round(frek(S) * 0.993 * 20) / 20 })]],

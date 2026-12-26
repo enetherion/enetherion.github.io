@@ -40,7 +40,7 @@
 <script>
 let Y, ev = 0, us = 0; const QE = 1.602177e-19, MAD = { n: [-1, 1e22, ["n tipi silisyum", "n-type silicon"], "#4a5668"], p: [1, 1e22, ["p tipi silisyum", "p-type silicon"], "#5b4f66"], cu: [-1, 8.49e28, ["Bakır", "Copper"], "#8a4f2a"] }, VH = (S) => MAD[S.v.mal][0] * S.v.i / 1000 * S.v.b / (MAD[S.v.mal][1] * QE * S.v.t / 1000), bic = (v) => { const a = Math.abs(v); return a === 0 ? "0 V" : a > 0.1 ? D.f(v, 2) + " V" : a > 1e-4 ? D.f(v * 1000, 2) + " mV" : a > 1e-7 ? D.f(v * 1e6, 2) + " µV" : D.f(v * 1e9, 2) + " nV"; };
 Deney({
-  id: "hall-etkisi", h: 1 / 240,
+  id: "hall-etkisi", tut: ["i", "b"], h: 1 / 240,
   ayar: { mal: { ad: ["Şerit", "Strip"], d: "n", sec: { n: MAD.n[2], p: MAD.p[2], cu: MAD.cu[2] } }, b: { ad: ["Mıknatıs", "Magnet"], min: -1, max: 1, adim: 0.05, d: 0.5, birim: "T" }, i: { ad: ["Akım", "Current"], min: 0, max: 50, adim: 1, d: 20, birim: "mA" }, t: { ad: ["Şeridin kalınlığı", "Strip thickness"], min: 0.05, max: 1, adim: 0.05, d: 0.1, birim: "mm" } },
   hazir: [[["Elektronlar", "Electrons"], {}], [["Boşluklar", "Holes"], { mal: "p" }], [["Mıknatıs yok", "No magnet"], { b: 0 }], [["Bakır", "Copper"], { mal: "cu", b: 1, i: 50 }]],
   dugme: [[["Mıknatısı çevir", "Flip the magnet"], (S) => S.ayarla({ b: -S.v.b }, false)], [["Şeridi değiştir", "Change the strip"], (S) => S.ayarla({ mal: S.v.mal === "n" ? "p" : S.v.mal === "p" ? "cu" : "n" })]],

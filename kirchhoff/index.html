@@ -42,7 +42,7 @@
 let giz, ev = 0, coz_ = 0, puan = 0; const SEC = [10, 15, 20, 30, 40, 60, 80, 120], dev = (R1, R2, R3, U = 12) => { const p = R2 * R3 / (R2 + R3), I = U / (R1 + p), V = I * p; return { I, I2: V / R2, I3: V / R3, V, U1: I * R1 }; };
 const yeni = () => { const r = () => SEC[Math.random() * SEC.length | 0]; let a = r(), b = r(); while (b === a) b = r(); giz = [a, b]; coz_ = 0; }, he = (S) => dev(S.v.r1, giz[0], giz[1]), be = (S) => dev(S.v.r1, SEC[S.v.a], SEC[S.v.b]);
 Deney({
-  id: "kirchhoff",
+  id: "kirchhoff", tut: ["b", "a"],
   ayar: { a: { ad: ["Üst kolun direnci", "Resistor in the upper branch"], min: 0, max: 7, adim: 1, d: 3, bicim: (x) => SEC[x] + " Ω" }, b: { ad: ["Alt kolun direnci", "Resistor in the lower branch"], min: 0, max: 7, adim: 1, d: 3, bicim: (x) => SEC[x] + " Ω" }, r1: { ad: ["Öndeki direnç", "First resistor"], min: 5, max: 60, adim: 5, d: 20, birim: "Ω" }, goz: { ad: ["Toplamı göster", "Show the sums"], d: true } },
   hazir: [[["Bilmece", "Puzzle"], {}], [["Ön direnç küçük", "Small first resistor"], { r1: 5 }]],
   dugme: [[["Yeni bilmece", "New puzzle"], () => yeni()], [["Çözümü göster", "Show the answer"], (S) => { S.ayarla({ a: SEC.indexOf(giz[0]), b: SEC.indexOf(giz[1]) }, false); coz_ = 2; }]],

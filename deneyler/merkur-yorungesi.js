@@ -2,7 +2,7 @@ let iz, th, tur, dk; // u'' + u = 1/p + ε·p·u²  (p = a(1−e²)); ε = 3GM/(
 const EPS = 3 * 1476.625 / (5.790905e10 * (1 - 0.20563 ** 2)), yari = (e, p, x) => p / (1 + e * Math.cos(x));
 const coz = (e, ep, tamam) => { let u = 1 + e, w = 0, f = 0; const h = 1e-3, F = (u) => 1 - u + ep * u * u; let on = 0; for (let i = 0; i < 1e6; i++) { const k1 = w, l1 = F(u), k2 = w + h / 2 * l1, l2 = F(u + h / 2 * k1), k3 = w + h / 2 * l2, l3 = F(u + h / 2 * k2), k4 = w + h * l3, l4 = F(u + h * k3), w0 = w; u += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); w += h / 6 * (l1 + 2 * l2 + 2 * l3 + l4); f += h; if (w0 > 0 && w <= 0) { on++; if (on === tamam) return (f - h + h * w0 / (w0 - w)) / tamam - 2 * Math.PI; } } };
 Deney({
-  id: "merkur-yorungesi", h: 1 / 240,
+  id: "merkur-yorungesi", tut: ["e", "kat"], h: 1 / 240,
   ayar: { kat: { ad: ["Einstein etkisini büyüt", "Magnify Einstein's effect"], min: 0, max: 6, adim: 0.1, d: 5.8, bicim: (x) => (x ? "× " + D.f(Math.round(10 ** x), 0) : D.t(["Newton", "Newton"])) }, e: { ad: ["Yörüngenin basıklığı", "How stretched the orbit is"], min: 0.05, max: 0.7, adim: 0.01, d: 0.45 }, hiz: { ad: ["Hız", "Speed"], min: 0.2, max: 4, adim: 0.1, d: 1.6, birim: "×" } },
   hazir: [[["Büyütülmüş kayma", "Magnified drift"], {}], [["Newton", "Newton"], { kat: 0 }], [["Merkür'ün basıklığı", "Mercury's real shape"], { e: 0.21 }]],
   dugme: [[["Newton ↔ Einstein", "Newton ↔ Einstein"], (S) => { S.ayarla({ kat: S.v.kat ? 0 : 5.8 }, true); }], [["İzi temizle", "Clear the trail"], () => { iz = []; }]],

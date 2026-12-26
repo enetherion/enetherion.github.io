@@ -41,7 +41,7 @@
 const cz = (S) => S.v.tuz * I.filter((q) => !q.k).length / I.length;
 let I, Wt, ev = 0, coz_ = 0; const COZ = (T) => 35.65 + 0.0045 * T + 0.000328 * T * T, doy = (S) => COZ(S.v.T) * S.v.su / 100, r0 = 0.5;
 Deney({
-  id: "tuzun-cozunmesi", h: 1 / 60,
+  id: "tuzun-cozunmesi", tut: ["T", "tuz"], h: 1 / 60,
   ayar: { tuz: { ad: ["Tuz", "Salt"], min: 5, max: 80, adim: 1, d: 30, birim: "g", bastan: true }, su: { ad: ["Su", "Water"], min: 50, max: 200, adim: 10, d: 100, birim: "mL", bastan: true }, T: { ad: ["Suyun sıcaklığı", "Water temperature"], min: 0, max: 100, adim: 1, d: 25, birim: "°C" }, kar: { ad: ["Karıştır", "Stir"], d: false } },
   hazir: [[["Bir kaşık tuz", "A spoon of salt"], {}], [["Fazla tuz", "Too much salt"], { tuz: 70 }], [["Sıcak su", "Hot water"], { T: 90 }]],
   dugme: [[["Karıştır", "Stir"], (S) => S.ayarla({ kar: !S.v.kar }, false)], [["Yeni kristal", "New crystal"], (S) => S.bastan()]],

@@ -31,6 +31,7 @@
     S.f = (x, d = 2) => (Number.isFinite(x) ? (BIC[L + d] = BIC[L + d] || new Intl.NumberFormat(L === "tr" ? "tr-TR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d })).format(x).replace("-", "−") : "–");
     S.us = (x, d = 2) => { if (!x) return "0"; const e = Math.floor(Math.log10(Math.abs(x))); return S.f(x / 10 ** e, d) + "×10" + String(e).split("").map((h) => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"[h === "-" ? 0 : +h + 1]).join(""); };
     S.yaz = (s, x, y, o = {}) => {
+      if (L === "en" && s[0] === "%") s = s.replace(/^%([\d.,]+)$/, "$1%");
       c.save(); c.font = `${o.kal || 500} ${o.boy || 12}px ${o.font || YAZI}`; c.textBaseline = "middle"; const w = c.measureText(s).width, h = (o.boy || 12) + 8;
       const xx = o.hiza === "orta" ? x - w / 2 : o.hiza === "sag" ? x - w : x;
       const x2 = o.serbest ? xx : Math.max(4, Math.min(S.W - w - 4, xx));
@@ -115,7 +116,7 @@
     const degis = (k, x, el0) => { S.v[k] = x; if (el0 !== 1) hazirAd = null; if (A[k].bastan) S.bastan(); else T.degisti && T.degisti(S, k); guncelle.forEach((f) => f()); };
     S.ayarla = (o, bastan = true) => { for (const k in o) if (k in S.v) S.v[k] = o[k]; if (bastan) S.bastan(); guncelle.forEach((f) => f()); };
     S.bastan = () => { S.zaman = 0; birik = 0; T.kur && T.kur(S); };
-    let hazirAd = null, birik = 0, olcEl = [];
+    let hazirAd = null, birik = 0, olcEl = [], guncelleTutac = null;
     function kurPanel() {
       const u = UI[L]; panel.textContent = ""; guncelle = []; olcEl = []; document.documentElement.lang = L; document.title = t(K.ad) + " · Enetherion";
       panel.append(el("a", { class: "back", href: "../?lang=" + L }, u.back), el("h1", {}, t(K.ad)), el("p", { class: "tagline" }, t(K.oz)));
@@ -139,19 +140,39 @@
       if (T.bilgi) { const ab = el("div", { class: "about" }); for (const p of T.bilgi) ab.append(el("p", {}, t(p))); panel.append(el("div", { class: "section" }, u.hak), el("div", { class: "duzey" }, DUZEY[L][K.du]), ab); }
       const ayni = (window.DENEYLER || []).filter((d) => d.al === K.al && d.id !== K.id), sir = ayni.findIndex((d) => (window.DENEYLER.indexOf(d) > window.DENEYLER.indexOf(K))), one = [...ayni.slice(Math.max(0, sir)), ...ayni.slice(0, Math.max(0, sir))].slice(0, 3);
       if (one.length) { const n = el("nav", { class: "sirada" }); for (const d of one) n.append(el("a", { href: `/${d.id}/?lang=${L}` }, el("img", { src: `/kapak/${d.id}.webp`, alt: "", loading: "lazy", width: 96, height: 60 }), el("span", {}, t(d.ad)))); panel.append(el("div", { class: "section sirada" }, u.sirada), n); }
-      $("#hint").textContent = t(T.ipucu || ""); guncelle.forEach((f) => f()); olc();
+      $("#hint").textContent = t(T.ipucu || ""); guncelleTutac && guncelleTutac(); guncelle.forEach((f) => f()); olc();
     }
     const yuzde = (s) => (L === "en" ? s.replace(/^%(.+)$/, "$1%") : s);
     const olc = () => { for (const [e, f] of olcEl) { const s = D(yuzde(String(f(S)))); if (e.textContent !== s) e.textContent = s; } $("#bilgi").textContent = T.durum ? D(T.durum(S)) : ""; guncelle.forEach((f) => f()); };
 
     // ---------- dokunma
     const yer = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }; let bas = false;
-    cv.style.touchAction = T.surukle || T.bas ? "none" : "pan-y";
+    // Kendi dokunuşu olmayan deneyler: tut: ["yatayAyar", "dikeyAyar"]; "-ad" ters yön, "a|b" görünür olan ilki
+    const tutac = el("div", { class: "cekim" }), yon = (i) => { const s = T.tut && T.tut[i]; if (!s) return null; const ters = s[0] === "-" ? -1 : 1, k = s.replace("-", "").split("|").find(gor); return k ? { k, ters } : null; }; let cek = null, tutacT;
+    const tutacYaz = () => { if (!T.tut || cek) return; const p = [["↔", yon(0)], ["↕", yon(1)]].filter((q) => q[1]).map(([o, q]) => el("span", {}, o + " " + t(A[q.k].ad))); tutac.textContent = ""; tutac.append(...p); tutac.style.cssText = ""; };
+    if (T.tut) {
+      stage.append(tutac); cv.style.cursor = "grab"; tutacYaz(); guncelleTutac = tutacYaz; tutac.classList.add("gor"); tutacT = setTimeout(() => tutac.classList.remove("gor"), 9000);
+      const deger = (k) => (A[k].sec ? t(A[k].sec[S.v[k]]) : yuzde(bicim(A[k], S.v[k])));
+      T.bas = (S, p) => { cek = { p, e: 0 }; };
+      T.surukle = (S, p) => {
+        if (!cek) return; const dx = p.x - cek.p.x, dy = cek.p.y - p.y;
+        if (!cek.q) { if (Math.hypot(dx, dy) < 7) return; const x = yon(0), y = yon(1); cek.q = y && (!x || Math.abs(dy) > Math.abs(dx)) ? y : x; if (!cek.q) return; cek.dik = cek.q === y; T.tutBas && T.tutBas(S); cek.b = S.v[cek.q.k]; clearTimeout(tutacT); cv.style.cursor = "grabbing"; }
+        const { k, ters } = cek.q, a = A[k], o = (cek.dik ? dy / (S.H * 0.6) : dx / (S.W * 0.75)) * ters * ((T.tutK || [])[cek.dik ? 1 : 0] || 1);
+        if (a.sec) { const l = Object.keys(a.sec), i = Math.max(0, Math.min(l.length - 1, Math.round(l.indexOf(cek.b) + o * (l.length - 1)))); if (l[i] !== S.v[k]) degis(k, l[i]); }
+        else { const y = Math.max(a.min, Math.min(a.max, a.min + Math.round((cek.b + o * (a.max - a.min) - a.min) / a.adim) * a.adim)), z = +y.toFixed(6); if (z !== S.v[k]) degis(k, z); }
+        tutac.textContent = t(a.ad).replace(/\s*[?؟]$/, "") + ": " + deger(k); tutac.classList.add("gor", "deger"); const w = tutac.offsetWidth / 2 + 6; tutac.style.left = Math.max(w, Math.min(S.W - w, p.x)) + "px"; tutac.style.top = Math.max(8, p.y - 64) + "px"; tutac.style.bottom = "auto";
+      };
+      T.birak = () => { cek = null; cv.style.cursor = "grab"; clearTimeout(tutacT); tutacT = setTimeout(() => { tutac.classList.remove("gor", "deger"); }, 900); };
+    }
+    cv.style.touchAction = T.tut ? (T.tut[1] ? "none" : "pan-y") : T.surukle || T.bas ? "none" : "pan-y";
     cv.addEventListener("pointerdown", (e) => { bas = true; try { cv.setPointerCapture(e.pointerId); } catch {} T.bas && T.bas(S, yer(e), e); guncelle.forEach((f) => f()); });
     cv.addEventListener("pointermove", (e) => { const p = yer(e); S.fare = p; if (bas && T.surukle) { T.surukle(S, p, e); guncelle.forEach((f) => f()); } else T.uzerinde && T.uzerinde(S, p); });
     const bit = (e) => { if (!bas) return; bas = false; T.birak && T.birak(S, yer(e)); }; cv.addEventListener("pointerup", bit); cv.addEventListener("pointercancel", bit);
     cv.addEventListener("pointerleave", () => (S.fare = null));
     if (T.teker) cv.addEventListener("wheel", (e) => { e.preventDefault(); T.teker(S, yer(e), e.deltaY); }, { passive: false });
+
+    // Telefonda ipucu sahneyi örtmesin: ilk dokunuşta ya da 7 sn sonra çekilir
+    const ipucuGit = () => $("#hint").classList.add("git"); setTimeout(ipucuGit, 7000); cv.addEventListener("pointerdown", ipucuGit, { once: true });
 
     // ---------- döngü (sabit adım: sonuç ekran hızına bağlı değildir)
     function boy() { const d0 = Math.min(3, devicePixelRatio || 1), d = Math.max(Math.min(1, d0), d0 * (window.Cizim ? Cizim.kalite : 1)), r = stage.getBoundingClientRect(); S.W = r.width; S.H = r.height; S.dpr = d; S.tel = S.W < 560; cv.width = Math.round(S.W * d); cv.height = Math.round(S.H * d); c.setTransform(d, 0, 0, d, 0, 0); T.boy && T.boy(S); }

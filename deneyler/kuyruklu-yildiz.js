@@ -1,6 +1,6 @@
 let M = -0.0047 * 1.5, toz = [], ev = 0; const A0 = 17.834, ur = (S) => Math.hypot(...yer(1 - S.v.q / A0, M)) * A0; const E_ = (m, e) => { m = Math.atan2(Math.sin(m), Math.cos(m)); let x = Math.abs(m) < 0.4 ? Math.cbrt(6 * m) * 0.9 : m + e * Math.sin(m); for (let i = 0; i < 40; i++) { const d = (x - e * Math.sin(x) - m) / (1 - e * Math.cos(x)); x -= Math.max(-0.6, Math.min(0.6, d)); } return x; }, yer = (e, m) => { const x = E_(m, e); return [Math.cos(x) - e, Math.sqrt(1 - e * e) * Math.sin(x)]; }, KY = { halley: [["Halley", "Halley"], 17.834, 0.96714], encke: [["Encke", "Encke"], 2.215, 0.8483], hb: [["Hale-Bopp", "Hale–Bopp"], 177, 0.99498] };
 Deney({
-  id: "kuyruklu-yildiz",
+  id: "kuyruklu-yildiz", tut: ["q", "buz"],
   ayar: { q: { ad: ["Güneş'e en yakın geçişi", "Closest approach to the Sun"], min: 0.15, max: 1.5, adim: 0.01, d: 0.59, birim: "AB" }, buz: { ad: ["Buz ve toz miktarı", "Amount of ice and dust"], min: 0.2, max: 2, adim: 0.1, d: 1, birim: "×" }, hiz: { ad: ["Hız", "Speed"], min: 0.2, max: 3, adim: 0.1, d: 1, birim: "×" } },
   hazir: [[["Halley gibi", "Like Halley"], {}], [["Güneş'e çok yakın", "Close to the Sun"], { q: 0.2, buz: 1.6 }], [["Uzak geçiş", "Distant pass"], { q: 1.4 }]],
   dugme: [[["En yakın an", "Closest point"], () => { M = -0.12 / A0 ** 1.5; }], [["Baştan", "Start over"], () => { M = -1.5 / A0 ** 1.5; }]].slice(0, 1),

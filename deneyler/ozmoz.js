@@ -1,6 +1,6 @@
 let P, dh = 0, iz, ev = 0, gec = 0; const RT = (S) => 8.314 * (S.v.T + 273.15), son = (S) => (S.v.sag - S.v.sol) * RT(S) / 9.81 / 1000 * 100; // mmol/L → Pa → cm
 Deney({
-  id: "ozmoz", h: 1 / 60,
+  id: "ozmoz", tut: ["sag", "sol"], h: 1 / 60,
   ayar: { sag: { ad: ["Sağdaki şeker", "Sugar on the right"], min: 0, max: 1, adim: 0.01, d: 0.8, birim: "mmol/L" }, sol: { ad: ["Soldaki şeker", "Sugar on the left"], min: 0, max: 1, adim: 0.01, d: 0.1, birim: "mmol/L" }, T: { ad: ["Sıcaklık", "Temperature"], min: 5, max: 60, adim: 1, d: 25, birim: "°C" } },
   hazir: [[["Sağ taraf şekerli", "Sugar on the right"], {}], [["İki yan eşit", "Both sides equal"], { sag: 0.5, sol: 0.5 }], [["Sol taraf şekerli", "Sugar on the left"], { sag: 0.05, sol: 0.7 }]],
   dugme: [[["Şeker ekle", "Add sugar"], (S) => S.ayarla({ sag: Math.min(1, S.v.sag + 0.2) }, false)], [["Tarafları değiştir", "Swap the sides"], (S) => S.ayarla({ sag: S.v.sol, sol: S.v.sag }, false)]],

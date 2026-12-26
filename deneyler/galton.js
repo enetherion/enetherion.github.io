@@ -1,7 +1,7 @@
 let B, K, top_, sf = 0, mx = 1, son; const binom = (n, k, p) => { let l = 0; for (let i = 1; i <= k; i++) l += Math.log((n - k + i) / i); return Math.exp(l + k * Math.log(p) + (n - k) * Math.log(1 - p)); }; const at = (S) => { const y = []; let k = 0; for (let i = 0; i < S.v.sira; i++) { const r = Math.random() < S.v.p / 100 ? 1 : 0; k += r; y.push(r); } return { y, k }; };
 const ist = () => { let t = 0, s = 0; K.forEach((n, i) => { t += n * i; s += n * i * i; }); const o = top_ ? t / top_ : NaN; return { o, s: top_ ? Math.sqrt(Math.max(0, s / top_ - o * o)) : NaN }; };
 Deney({
-  id: "galton", h: 1 / 120,
+  id: "galton", tut: ["p", "hz"], h: 1 / 120,
   ayar: { sira: { ad: ["Çivi sırası", "Rows of pins"], min: 4, max: 16, adim: 1, d: 12, bastan: true }, p: { ad: ["Sağa sapma olasılığı", "Chance to go right"], min: 10, max: 90, adim: 1, d: 50, bicim: (x) => "%" + x, bastan: true }, hz: { ad: ["Dökülme hızı", "Pouring speed"], min: 1, max: 60, adim: 1, d: 12, bicim: (x, S) => x + S.t([" bilye/s", " balls/s"]) } },
   hazir: [[["Adil tahta", "Fair board"], {}], [["Sağa eğik", "Leaning right"], { p: 70 }], [["Az sıra", "Few rows"], { sira: 5 }], [["Bilye yağmuru", "Ball storm"], { hz: 60, sira: 16 }]],
   dugme: [[["500 bilye ekle", "Add 500 balls"], (S) => { for (let i = 0; i < 500; i++) { K[at(S).k]++; top_++; } }]], ipucu: ["Her bilye her çivide yazı tura atar", "Each ball flips a coin at every pin"],

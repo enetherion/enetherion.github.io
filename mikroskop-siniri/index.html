@@ -42,7 +42,7 @@ let gk = "", goz = null; const J1 = (x) => { let s = 0, n = 60; for (let i = 0; 
 const renk = (l) => (l < 380 ? [170, 120, 255] : l < 440 ? [120, 90, 255] : l < 490 ? [70, 150, 255] : l < 510 ? [60, 225, 200] : l < 580 ? [110, 235, 90] : l < 600 ? [250, 205, 70] : [255, 95, 70]); const CIS = [[10000, ["insan hücresi", "human cell"]], [2000, ["bakteri", "bacterium"]], [100, ["virüs", "virus"]], [2, ["DNA'nın kalınlığı", "DNA width"]]];
 const pr = (S, x) => { const k = 2 * Math.PI * S.v.na / lam(S), d = S.v.d / 2; return airy(k * (x - d)) + airy(k * (x + d)); }, cuk = (S) => { const o = pr(S, 0), t = Math.max(pr(S, S.v.d / 2), o); return 1 - o / t; };
 Deney({
-  id: "mikroskop-siniri",
+  id: "mikroskop-siniri", tut: ["d", "na"],
   ayar: { d: { ad: ["İki nokta arası", "Gap between dots"], min: 50, max: 1500, adim: 5, d: 320, birim: "nm" }, l: { ad: ["Işığın dalga boyu", "Wavelength"], min: 250, max: 700, adim: 5, d: 550, birim: "nm" }, na: { ad: ["Merceğin açıklığı", "Numerical aperture"], min: 0.1, max: 1.45, adim: 0.05, d: 0.95 } },
   hazir: [[["Zar zor ayrı", "Just apart"], {}], [["Tek nokta sanılır", "Looks like one"], { d: 200 }], [["Yağlı mercek", "Oil lens"], { d: 200, na: 1.45, l: 400 }], [["Okul mikroskobu", "School microscope"], { d: 1200, na: 0.25 }]],
   dugme: [[["Mora çevir", "Use violet light"], (S) => S.ayarla({ l: 400 }, false)], [["Yağ damlat", "Add oil"], (S) => S.ayarla({ na: 1.4 }, false)]],

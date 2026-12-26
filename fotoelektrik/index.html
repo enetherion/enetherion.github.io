@@ -5,40 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Photoelectric Effect · Enetherion</title>
+<meta name="description" content="Is it colour or brightness that frees electrons? Einstein's Nobel experiment. Işığın rengi mi parlaklığı mı elektronu koparır? Einstein'ın Nobel deneyi.">
+<meta property="og:title" content="Photoelectric Effect · Fotoelektrik Olay">
+<meta property="og:description" content="Is it colour or brightness that frees electrons? Einstein's Nobel experiment.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://enetherion.com/kapak/fotoelektrik.webp">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <link rel="stylesheet" href="/sosyal/deney.css">
 <link rel="stylesheet" href="/sosyal/tema.css">
-<!--META-->
-<meta name="description" content="Is it colour or brightness that frees electrons? Einstein's Nobel experiment. Işığın rengi mi parlaklığı mı elektronu koparır? Einstein'ın Nobel deneyi.">
-<link rel="alternate" hreflang="tr" href="https://enetherion.com/fotoelektrik/?lang=tr">
-<link rel="alternate" hreflang="en" href="https://enetherion.com/fotoelektrik/?lang=en">
-<link rel="alternate" hreflang="es" href="https://enetherion.com/fotoelektrik/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://enetherion.com/fotoelektrik/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://enetherion.com/fotoelektrik/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://enetherion.com/fotoelektrik/?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://enetherion.com/fotoelektrik/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://enetherion.com/fotoelektrik/">
-<script>(()=>{const l=/[?&]lang=(tr|en|es|pt|de|fr|ar)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/fotoelektrik/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
-<meta property="og:site_name" content="Enetherion">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://enetherion.com/fotoelektrik/">
-<meta property="og:title" content="Photoelectric Effect · Fotoelektrik Olay">
-<meta property="og:description" content="Is it colour or brightness that frees electrons? Einstein's Nobel experiment.">
-<meta property="og:image" content="https://enetherion.com/kapak/fotoelektrik.webp">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Photoelectric Effect","alternateName":"Fotoelektrik Olay","description":"Is it colour or brightness that frees electrons? Einstein's Nobel experiment.","url":"https://enetherion.com/fotoelektrik/","image":"https://enetherion.com/kapak/fotoelektrik.webp","inLanguage":["tr","en","es","pt","de","fr","ar"],"learningResourceType":"Interactive simulation","educationalLevel":"High school","about":"Atoms and quantum","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"}}</script>
-<script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=3" data-deney></script>
-<!--/META-->
 </head>
 <body>
-<!--NOS--><noscript><h1>Fotoelektrik Olay · Photoelectric Effect</h1><p>Işığın rengi mi parlaklığı mı elektronu koparır? Einstein'ın Nobel deneyi.</p><p>Is it colour or brightness that frees electrons? Einstein's Nobel experiment.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
 <script src="/sosyal/deneyler.js"></script>
 <script src="/sosyal/cizim.js"></script>
 <script src="/sosyal/deney.js"></script>
@@ -46,7 +24,7 @@
 const MET = { cs: [2.14, ["Sezyum", "Caesium"], "#d8bd74"], na: [2.36, ["Sodyum", "Sodium"], "#c9ccd2"], ca: [2.87, ["Kalsiyum", "Calcium"], "#b9b4a6"], zn: [4.33, ["Çinko", "Zinc"], "#8f9aa6"], cu: [4.65, ["Bakır", "Copper"], "#c07a48"] }, HC = 1239.842; let fo, el, akim = 0, son, sf = 0; const E = (S) => HC / S.v.dal, Km = (S) => E(S) - MET[S.v.met][0], pay = (S) => { const K = Km(S); return K <= 0 ? 0 : S.v.ger >= 0 ? 1 : Math.max(0, 1 + S.v.ger / K); };
 const isikR = (S) => (S.v.dal < 380 ? [150, 110, 255] : S.dalga(S.v.dal).map((x) => Math.max(40, x)));
 Deney({
-  id: "fotoelektrik", h: 1 / 240,
+  id: "fotoelektrik", tut: ["-dal", "par"], h: 1 / 240,
   ayar: { dal: { ad: ["Işığın dalga boyu", "Wavelength of light"], min: 200, max: 750, adim: 5, d: 400, birim: "nm" }, par: { ad: ["Parlaklık", "Brightness"], min: 0, max: 100, adim: 1, d: 50, bicim: (x) => "%" + x }, met: { ad: ["Metal", "Metal"], d: "na", sec: { cs: MET.cs[1], na: MET.na[1], ca: MET.ca[1], zn: MET.zn[1], cu: MET.cu[1] } }, ger: { ad: ["Karşı gerilim", "Plate voltage"], min: -4, max: 2, adim: 0.05, d: 0, birim: "V" } },
   hazir: [[["Mor ışık", "Violet light"], {}], [["Parlak kırmızı", "Bright red"], { dal: 680, par: 100 }], [["Sönük morötesi", "Dim ultraviolet"], { dal: 250, par: 12 }], [["Çinko ve morötesi", "Zinc and UV"], { met: "zn", dal: 230 }], [["Elektronları durdur", "Stop the electrons"], { dal: 350, ger: -1.2 }]],
   ipucu: ["Önce rengi, sonra parlaklığı değiştir", "Change the colour first, then the brightness"],

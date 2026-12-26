@@ -1,7 +1,7 @@
 let Rx = 47, ib = 0, hz = 0, ev = 0; const U = 9, Rg = 50, Vb = (S) => { // köprünün iki orta noktası arasındaki akım (düğüm gerilimi yöntemi)
   const { r1, r2, r3 } = S.v, g = 1 / Rg, a = 1 / r1 + 1 / r3 + g, b = 1 / r2 + 1 / Rx + g, D = a * b - g * g, A = (U / r1 * b + g * U / r2) / D, B = (U / r2 * a + g * U / r1) / D; return { A, B, Ig: (A - B) / Rg }; }, denge = (S) => Math.abs(Vb(S).Ig) < 1.2e-5;
 Deney({
-  id: "wheatstone", h: 1 / 120,
+  id: "wheatstone", tut: ["r3"], tutK: [0.5], h: 1 / 120,
   ayar: { r3: { ad: ["Ayarlı direnç", "Adjustable resistor"], min: 1, max: 300, adim: 1, d: 120, birim: "Ω" }, r1: { ad: ["Sol üst direnç", "Top left resistor"], min: 10, max: 200, adim: 10, d: 100, birim: "Ω" }, r2: { ad: ["Sağ üst direnç", "Top right resistor"], min: 10, max: 200, adim: 10, d: 100, birim: "Ω" } },
   hazir: [[["Dengesiz", "Unbalanced"], {}], [["Dengede", "Balanced"], { r3: 47 }]],
   dugme: [[["Yeni direnç", "New resistor"], (S) => { Rx = 5 + Math.floor(Math.random() * 250); S.ayarla({ r3: 150 }, false); }]],
