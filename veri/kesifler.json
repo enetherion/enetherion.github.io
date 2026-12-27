@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-27T05:06:56Z",
+"guncellendi": "2026-12-27T07:21:14Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "APOD: 2026 December 27: Geminid Meteors over the Mangyu Waterfall",
+"link": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
+"tarih": "2026-12-27T05:05:00Z",
+"kredi": "NASA",
+"sim": null,
+"alan": "uzay"
+},
 {
 "id": "openalex:W7241958927",
 "kaynak": "oa-asia",
