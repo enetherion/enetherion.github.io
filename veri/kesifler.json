@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-27T04:13:39Z",
+"guncellendi": "2026-12-27T05:06:56Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -19,7 +19,7 @@
 "ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
-"arxiv-gr": 0,
+"arxiv-gr": 15,
 "arxiv-matter": 15,
 "arxiv-particle": 15,
 "arxiv-phys": 15,
@@ -43,7 +43,7 @@
 "plos-climate": 20,
 "arxiv-ai": 15,
 "arxiv-math": 15,
-"arxiv-bio": 0,
+"arxiv-bio": 15,
 "arxiv-earth": 12,
 "arxiv-mat": 12,
 "oa-tr": 6,
@@ -5633,8 +5633,8 @@
 },
 {
 "id": "arxiv:2612.41271",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "And spacetime emerges as already being",
 "link": "https://arxiv.org/abs/2612.41271",
@@ -5643,7 +5643,7 @@
 "ozet": "Relativistic spacetime has incredible explanatory power and survived all experiments up to date. But when one tries to combine it with quantum theory, internal tensions of quantum theory seem to be amplified in the context of a block universe, eg. superpositions involving different spacetime geometries, the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "fizik"
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.41269",
@@ -6203,8 +6203,8 @@
 },
 {
 "id": "arxiv:2612.41144",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "Thermodynamic and dynamical instability of the Canfora-Maeda black hole",
 "link": "https://arxiv.org/abs/2612.41144",
