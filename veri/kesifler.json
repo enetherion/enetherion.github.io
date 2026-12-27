@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-27T13:12:30Z",
+"guncellendi": "2026-12-27T15:52:28Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-beavers-ancestral-language-finnish-hungarian.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Vanishing beavers may have helped spread the ancestral language of Finnish and Hungarian",
+"link": "https://phys.org/news/2026-12-beavers-ancestral-language-finnish-hungarian.html",
+"tarih": "2026-12-27T15:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-leisure-linked-depression-anxiety-ptsd.html",
 "kaynak": "medxpress",
@@ -14039,18 +14051,6 @@
 "kredi": "ScienceDaily",
 "sim": "karadelik",
 "alan": "kimya"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-hotter-cooler-temperatures-trees-leaf.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Hotter and cooler temperatures determine when trees leaf and bloom",
-"link": "https://phys.org/news/2026-12-hotter-cooler-temperatures-trees-leaf.html",
-"tarih": "2026-12-22T13:00:08Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261212075351.htm",
