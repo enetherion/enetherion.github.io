@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-27T01:25:24Z",
+"guncellendi": "2026-12-27T04:13:39Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -19,7 +19,7 @@
 "ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
-"arxiv-gr": 15,
+"arxiv-gr": 0,
 "arxiv-matter": 15,
 "arxiv-particle": 15,
 "arxiv-phys": 15,
@@ -43,7 +43,7 @@
 "plos-climate": 20,
 "arxiv-ai": 15,
 "arxiv-math": 15,
-"arxiv-bio": 15,
+"arxiv-bio": 0,
 "arxiv-earth": 12,
 "arxiv-mat": 12,
 "oa-tr": 6,
@@ -5633,8 +5633,8 @@
 },
 {
 "id": "arxiv:2612.41271",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
 "tur": "makale",
 "baslik": "And spacetime emerges as already being",
 "link": "https://arxiv.org/abs/2612.41271",
@@ -5643,7 +5643,7 @@
 "ozet": "Relativistic spacetime has incredible explanatory power and survived all experiments up to date. But when one tries to combine it with quantum theory, internal tensions of quantum theory seem to be amplified in the context of a block universe, eg. superpositions involving different spacetime geometries, the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "uzay"
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41269",
@@ -6203,8 +6203,8 @@
 },
 {
 "id": "arxiv:2612.41144",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
 "tur": "makale",
 "baslik": "Thermodynamic and dynamical instability of the Canfora-Maeda black hole",
 "link": "https://arxiv.org/abs/2612.41144",
@@ -8763,20 +8763,6 @@
 "ozet": "The LISA gravitational-wave mission, currently planned to launch in 2035, should detect several types of sources, including the inspirals of stellar-mass compact objects into massive black holes in galactic nuclei. These \"extreme-mass-ratio inspirals\", or EMRIs, should be observable out to redshift z sim 1. Developing…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik",
-"alan": "uzay"
-},
-{
-"id": "arxiv:2612.40250",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Tianwen-2 target (469219) Kamo'oalewa is most consistent with an enstatite achondrite",
-"link": "https://arxiv.org/abs/2612.40250",
-"yazar": "Matthew R. M. Izawa, Jessica M. Sunshine, Edward A. Cloutis +1",
-"tarih": "2026-12-24T03:43:46Z",
-"ozet": "(469219) Kamo'oalewa, the Tianwen-2 sample-return target, has been interpreted from telescopic data as lunar ejecta, a space-weathered primitive ordinary chondrite, or an enstatite-oldhamite assemblage, as found in enstatite achondrites (aubrites), from melted bodies with iron-poor silicates. We compared 1894…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "roket",
 "alan": "uzay"
 },
 {
@@ -12807,6 +12793,20 @@
 "link": "https://phys.org/news/2026-12-microplastics-sea-turtles-eggs-scientists.html",
 "tarih": "2026-12-23T17:20:01Z",
 "kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "arxiv:2612.39547",
+"kaynak": "arxiv-earth",
+"kaynak_ad": "arXiv · Atmosphere & Geophysics",
+"tur": "makale",
+"baslik": "OcMAE: Ocean Masked Autoencoders for Biogeochemistry Prediction",
+"link": "https://arxiv.org/abs/2612.39547",
+"yazar": "Zuchuan Li, Kaishan Song, Changyou Chen +3",
+"tarih": "2026-12-23T17:19:08Z",
+"ozet": "Learning from sparse labeled data remains a central challenge in machine learning. While large-scale pretraining has driven major advances in domains such as computer vision and natural language processing, its potential for scientific data remains largely unexplored. We introduce Ocean Masked Autoencoders (OcMAE), a…",
+"kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "yer"
 },
