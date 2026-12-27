@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-27T09:00:21Z",
+"guncellendi": "2026-12-27T11:54:36Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -15601,6 +15601,20 @@
 "alan": "uzay"
 },
 {
+"id": "noirlab:http://noirlab.edu/public/es/news/noirlab2632/",
+"kaynak": "noirlab",
+"kaynak_ad": "NOIRLab",
+"tur": "haber",
+"baslik": "Astrónomos descubren en Chile la galaxia con la composición química más prístina jamás observada",
+"link": "http://noirlab.edu/public/es/news/noirlab2632/",
+"tarih": "2026-12-16T16:00:00Z",
+"kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
+"ozet": "Un equipo internacional de astrónomos descubrió, con el telescopio Gemini Sur, en Chile, la galaxia químicamente más prístina jamás observada. Denominada UMP-DLA-1, esta galaxia está compuesta casi exclusivamente por hidrógeno y helio, elementos que se formaron durante el Big Bang. Es la primera galaxia conocida de…",
+"gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2632a.jpg",
+"sim": null,
+"alan": "uzay"
+},
+{
 "id": "quanta:https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
 "kaynak": "quanta",
 "kaynak_ad": "Quanta Magazine",
@@ -16260,6 +16274,20 @@
 "tarih": "2026-12-11T21:56:33Z",
 "kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
 "ozet": "NSF–DOE Vera C. Rubin Observatory was officially inaugurated today at its mountaintop site in Chile, celebrating a major milestone for the international effort behind the observatory and its decade-long survey of the southern sky. The celebration of recent successes includes the discovery of almost 50,000 new…",
+"gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2631a.jpg",
+"sim": null,
+"alan": "uzay"
+},
+{
+"id": "noirlab:http://noirlab.edu/public/es/news/noirlab2631/",
+"kaynak": "noirlab",
+"kaynak_ad": "NOIRLab",
+"tur": "haber",
+"baslik": "Chile celebra junto a DOE y NSF la inauguración del Observatorio Vera C. Rubin",
+"link": "http://noirlab.edu/public/es/news/noirlab2631/",
+"tarih": "2026-12-11T21:56:33Z",
+"kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
+"ozet": "El Observatorio Vera C. Rubin de NSF–DOE se inauguró oficialmente hoy en Cerro Pachón, Chile, marcando un hito para la colaboración internacional que hay detrás del observatorio y el inicio de una década de observaciones del cielo del hemisferio sur. Entre los éxitos recientes que se celebran destaca el descubrimiento…",
 "gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2631a.jpg",
 "sim": null,
 "alan": "uzay"
@@ -17178,6 +17206,20 @@
 "alan": "uzay"
 },
 {
+"id": "noirlab:http://noirlab.edu/public/es/news/noirlab2630/",
+"kaynak": "noirlab",
+"kaynak_ad": "NOIRLab",
+"tur": "haber",
+"baslik": "Más allá de la luz visible: Explorando el Universo oculto",
+"link": "http://noirlab.edu/public/es/news/noirlab2630/",
+"tarih": "2026-12-01T21:30:00Z",
+"kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
+"ozet": "El cielo nocturno esconde mucho más de lo que podemos ver a simple vista. Las estrellas nacen en medio de nubes de polvo, las explosiones estelares dejan fascinantes remanentes y las galaxias en colisión desencadenan la formación de nuevas estrellas. A partir de imágenes inéditas de NOIRLab de NSF, financiado por la…",
+"gorsel": "https://storage.noirlab.edu/media/archives/images/screen/exploring-the-hidden-universe.jpg",
+"sim": null,
+"alan": "uzay"
+},
+{
 "id": "saao:https://www.saao.ac.za/2026/12/01/whats-up-december-2026/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-december-2026",
 "kaynak": "saao",
 "kaynak_ad": "SAAO (South Africa)",
@@ -17538,6 +17580,20 @@
 "alan": "uzay"
 },
 {
+"id": "noirlab:http://noirlab.edu/public/es/news/noirlab2629/",
+"kaynak": "noirlab",
+"kaynak_ad": "NOIRLab",
+"tur": "haber",
+"baslik": "Cerro Tololo captura la nebulosa del Pez Betta nadando por el espacio",
+"link": "http://noirlab.edu/public/es/news/noirlab2629/",
+"tarih": "2026-11-23T16:00:00Z",
+"kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
+"ozet": "Delgadas cintas azules de materia estelar flotan en las profundidades del cosmos, evocando las ondulantes colas de los peces betta. Esta impresionante imagen ofrece la vista más nítida y detallada hasta ahora del remanente de supernova SNR G295.5+09.7. La imagen fue captada por la Cámara de Energía Oscura (DECam)…",
+"gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2629a.jpg",
+"sim": null,
+"alan": "uzay"
+},
+{
 "id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-135.html",
 "kaynak": "stsci",
 "kaynak_ad": "STScI (Hubble/Webb)",
@@ -17666,6 +17722,20 @@
 "alan": "uzay"
 },
 {
+"id": "noirlab:http://noirlab.edu/public/es/news/noirlab2628/",
+"kaynak": "noirlab",
+"kaynak_ad": "NOIRLab",
+"tur": "haber",
+"baslik": "Telescopios de NOIRLab registran el aumento de brillo de una supernova cercana",
+"link": "http://noirlab.edu/public/es/news/noirlab2628/",
+"tarih": "2026-11-12T21:23:32Z",
+"kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
+"ozet": "Nuevas y espectaculares imágenes obtenidas con la Cámara de Energía Oscura (DECam) y el Observatorio Internacional Gemini muestran a SN 2026ahvu, una supernova descubierta recientemente en la cercana galaxia espiral NGC 1433. Detectada en una etapa temprana y aún en camino hacia su brillo máximo, SN 2026ahvu ofrece a…",
+"gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2628a.jpg",
+"sim": null,
+"alan": "uzay"
+},
+{
 "id": "esa:https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe",
 "kaynak": "esa",
 "kaynak_ad": "ESA",
@@ -17702,6 +17772,20 @@
 "ozet": "The oldest pair of compact quasars ever observed has been found only 900 million years after the Big Bang. Scientists say there is no theoretical explanation for how the pair of actively feeding black holes grew so massive at such an early time in the history of the Universe. The pair of quasars has been given the…",
 "gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2627a.jpg",
 "sim": "karadelik",
+"alan": "uzay"
+},
+{
+"id": "noirlab:http://noirlab.edu/public/es/news/noirlab2627/",
+"kaynak": "noirlab",
+"kaynak_ad": "NOIRLab",
+"tur": "haber",
+"baslik": "Astrónomos descubren Nāpōwawāʻenakaulua, el par de cuásares más antiguo del Universo",
+"link": "http://noirlab.edu/public/es/news/noirlab2627/",
+"tarih": "2026-11-10T18:00:00Z",
+"kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
+"ozet": "Astrónomos descubrieron el par de cuásares compactos más antiguo jamás observado, tan sólo 900 millones de años después del Big Bang. Según los científicos, aún no existe una explicación teórica que permita entender cómo estos dos agujeros negros, en plena fase de alimentación, pudieron alcanzar masas tan grandes en…",
+"gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2627a.jpg",
+"sim": null,
 "alan": "uzay"
 },
 {
@@ -17812,6 +17896,20 @@
 "alan": "uzay"
 },
 {
+"id": "noirlab:http://noirlab.edu/public/es/news/noirlab2626/",
+"kaynak": "noirlab",
+"kaynak_ad": "NOIRLab",
+"tur": "haber",
+"baslik": "El Observatorio Rubin de NSF-DOE en Chile descubre su primer candidato a planeta enano en nuestro Sistema Solar",
+"link": "http://noirlab.edu/public/es/news/noirlab2626/",
+"tarih": "2026-10-27T18:45:00Z",
+"kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
+"ozet": "En los confines de nuestro Sistema Solar, más allá de la órbita de Plutón, el Observatorio Vera C. Rubin de NSF–DOE ha detectado a 2026 ED138, un objeto transneptuniano grande y brillante que los científicos han identificado como candidato a planeta enano. El Centro de Planetas Menores (MPC) de la Unión Astronómica…",
+"gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2626a.jpg",
+"sim": null,
+"alan": "uzay"
+},
+{
 "id": "eso:https://www.eso.org/public/news/eso2613/",
 "kaynak": "eso",
 "kaynak_ad": "ESO",
@@ -17850,6 +17948,20 @@
 "ozet": "Two years ago this month, NSF–DOE Vera C. Rubin Observatory’s engineering test camera, named the LSST Commissioning Camera (ComCam), began capturing images of the sky to prepare for the revolutionary Legacy Survey of Space and Time, which began earlier this year. This image featuring the head of the Seagull Nebula was…",
 "gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2625a.jpg",
 "sim": "gaz",
+"alan": "uzay"
+},
+{
+"id": "noirlab:http://noirlab.edu/public/es/news/noirlab2625/",
+"kaynak": "noirlab",
+"kaynak_ad": "NOIRLab",
+"tur": "haber",
+"baslik": "Desde los cielos de Chile: la Nebulosa de la Gaviota vista por el Observatorio Rubin",
+"link": "http://noirlab.edu/public/es/news/noirlab2625/",
+"tarih": "2026-10-22T16:00:00Z",
+"kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
+"ozet": "En octubre de 2024, la cámara de pruebas de ingeniería del Observatorio Vera C. Rubin de NSF–DOE, conocida como la Cámara de Puesta en Servicio de LSST (ComCam), comenzó a capturar imágenes del cielo como parte de los preparativos para la revolucionaria Investigación del Espacio-Tiempo como Legado para la posteridad…",
+"gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2625a.jpg",
+"sim": null,
 "alan": "uzay"
 },
 {
@@ -17929,6 +18041,20 @@
 "tarih": "2026-10-06T16:00:00Z",
 "kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
 "ozet": "The Gemini North telescope located on Maunakea in Hawai‘i has revealed the most detailed view yet of Pa 30, the likely remnant of the historic supernova seen in the year 1181. The new observations reveal that its famous “firework” filaments are not smooth streaks, but chains of tiny knots.",
+"gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2624a.jpg",
+"sim": null,
+"alan": "uzay"
+},
+{
+"id": "noirlab:http://noirlab.edu/public/es/news/noirlab2624/",
+"kaynak": "noirlab",
+"kaynak_ad": "NOIRLab",
+"tur": "haber",
+"baslik": "Gemini Norte revela los “nudos de perlas” ocultos en los restos de una supernova observada en 1181",
+"link": "http://noirlab.edu/public/es/news/noirlab2624/",
+"tarih": "2026-10-06T16:00:00Z",
+"kredi": "NOIRLab/NSF/AURA (CC BY 4.0)",
+"ozet": "El telescopio Gemini Norte, ubicado en Maunakea (Hawai‘i), ha obtenido la imagen más detallada hasta la fecha de Pa 30, el probable remanente de la histórica supernova observada en el año 1181. Las nuevas observaciones revelan que sus famosos filamentos con forma de “fuegos artificiales” no son franjas uniformes, sino…",
 "gorsel": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2624a.jpg",
 "sim": null,
 "alan": "uzay"
