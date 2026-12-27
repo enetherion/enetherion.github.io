@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-27T15:52:28Z",
+"guncellendi": "2026-12-27T16:54:40Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -71,6 +71,54 @@
 },
 "ogeler": [
 {
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261221080327.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Hardly anyone uses this surprisingly simple way to lower blood pressure",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221080327.htm",
+"tarih": "2026-12-27T16:03:59Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261215075915.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "The mummy’s curse may be real, but it’s not supernatural",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215075915.htm",
+"tarih": "2026-12-27T15:58:36Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-fossil:https://www.sciencedaily.com/releases/2026/12/261215075915.htm",
+"kaynak": "sd-fossil",
+"kaynak_ad": "ScienceDaily · Fossils & Ruins",
+"tur": "haber",
+"baslik": "The mummy’s curse may be real, but it’s not supernatural",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215075915.htm",
+"tarih": "2026-12-27T15:58:36Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tarih"
+},
+{
+"id": "sd-fossil:https://www.sciencedaily.com/releases/2026/12/261215010446.htm",
+"kaynak": "sd-fossil",
+"kaynak_ad": "ScienceDaily · Fossils & Ruins",
+"tur": "haber",
+"baslik": "Archaeologists uncover a 3,800-year-old burial mystery on Spain’s coast",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215010446.htm",
+"tarih": "2026-12-27T15:36:54Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tarih"
+},
+{
 "id": "physorg-earth:https://phys.org/news/2026-12-beavers-ancestral-language-finnish-hungarian.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -95,6 +143,18 @@
 "alan": "tip"
 },
 {
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261220235618.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "Human skin inspires an ingenious new coating that fights fire and repels water",
+"link": "https://www.sciencedaily.com/releases/2026/12/261220235618.htm",
+"tarih": "2026-12-27T11:04:16Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "kimya"
+},
+{
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -105,6 +165,42 @@
 "kredi": "NASA",
 "sim": null,
 "alan": "uzay"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261222011858.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Blocking just one protein supercharges the immune system against cancer",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222011858.htm",
+"tarih": "2026-12-27T01:41:20Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261220024143.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Autism’s many genetic causes may share a surprising biological connection",
+"link": "https://www.sciencedaily.com/releases/2026/12/261220024143.htm",
+"tarih": "2026-12-27T00:46:06Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261220024143.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "Autism’s many genetic causes may share a surprising biological connection",
+"link": "https://www.sciencedaily.com/releases/2026/12/261220024143.htm",
+"tarih": "2026-12-27T00:46:06Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
 },
 {
 "id": "openalex:W7241958927",
