@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-27T16:54:40Z",
+"guncellendi": "2026-12-27T20:53:44Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-sex-anemonefish-populations-extinction.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Sex change could protect anemonefish populations against extinction risk, study finds",
+"link": "https://phys.org/news/2026-12-sex-anemonefish-populations-extinction.html",
+"tarih": "2026-12-27T20:20:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261221080327.htm",
 "kaynak": "sd-health",
@@ -13882,18 +13894,6 @@
 "kredi": "Phys.org",
 "sim": "dalgalar",
 "alan": "yer"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-sociality-genetic-hyena-clans.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "How sociality shapes genetic structure among hyena clans",
-"link": "https://phys.org/news/2026-12-sociality-genetic-hyena-clans.html",
-"tarih": "2026-12-22T19:30:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-field-pesticide-exposure-heavier-toll.html",
