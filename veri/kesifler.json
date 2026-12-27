@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-27T11:54:36Z",
+"guncellendi": "2026-12-27T13:12:30Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-leisure-linked-depression-anxiety-ptsd.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Leisure-time exercise linked to lower risk of depression, anxiety and PTSD",
+"link": "https://medicalxpress.com/news/2026-12-leisure-linked-depression-anxiety-ptsd.html",
+"tarih": "2026-12-27T13:00:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
 "kaynak": "nasa",
@@ -12827,18 +12839,6 @@
 "baslik": "Smoking doesn't just cause lung cancer—it shapes which mutations help tumors grow",
 "link": "https://medicalxpress.com/news/2026-12-doesnt-lung-cancer-mutations-tumors.html",
 "tarih": "2026-12-23T21:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-higher-inflammation-marker-faster-cognitive.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Higher levels of inflammation marker associated with faster cognitive decline",
-"link": "https://medicalxpress.com/news/2026-12-higher-inflammation-marker-faster-cognitive.html",
-"tarih": "2026-12-23T21:00:01Z",
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
