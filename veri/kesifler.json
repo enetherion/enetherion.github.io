@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T16:06:27Z",
+"guncellendi": "2026-12-28T17:11:41Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -19,7 +19,7 @@
 "ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
-"arxiv-gr": 15,
+"arxiv-gr": 0,
 "arxiv-matter": 15,
 "arxiv-particle": 15,
 "arxiv-phys": 15,
@@ -71,6 +71,114 @@
 },
 "ogeler": [
 {
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261221234333.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "How just 20 minutes of meditation could help you make fewer mistakes",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221234333.htm",
+"tarih": "2026-12-28T17:07:57Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261221234333.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "How just 20 minutes of meditation could help you make fewer mistakes",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221234333.htm",
+"tarih": "2026-12-28T17:07:57Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-bioprinting-method-skeletal-muscle-tiny.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "New bioprinting method builds skeletal muscle models with tiny blood vessels",
+"link": "https://medicalxpress.com/news/2026-12-bioprinting-method-skeletal-muscle-tiny.html",
+"tarih": "2026-12-28T17:02:17Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-technology-enables-gut-bacteria-environmental.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "New technology enables gut bacteria to record environmental changes in their DNA",
+"link": "https://phys.org/news/2026-12-technology-enables-gut-bacteria-environmental.html",
+"tarih": "2026-12-28T17:00:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261222065127.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "Strange distortions in cosmic light could unmask dark matter",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222065127.htm",
+"tarih": "2026-12-28T16:53:48Z",
+"kredi": "ScienceDaily",
+"sim": "dalgalar",
+"alan": "kimya"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-dimensional-electron-diffraction-reveals-gas.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Three-dimensional electron diffraction reveals gas adsorption evolution of flexible zeolites",
+"link": "https://phys.org/news/2026-12-dimensional-electron-diffraction-reveals-gas.html",
+"tarih": "2026-12-28T16:40:01Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-scientists-nanoparticle-treatment-immune-cancer.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Scientists develop nanoparticle treatment to activate immune attack on cancer",
+"link": "https://medicalxpress.com/news/2026-12-scientists-nanoparticle-treatment-immune-cancer.html",
+"tarih": "2026-12-28T16:20:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-lipid-cell-membrane-receptor-quiet.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "A lipid in the cell membrane speeds up a receptor that helps quiet nerve cells",
+"link": "https://phys.org/news/2026-12-lipid-cell-membrane-receptor-quiet.html",
+"tarih": "2026-12-28T16:20:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-gamma-linolenic-acid-suppress-excessive.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Gamma-linolenic acid may help suppress excessive intestinal motility",
+"link": "https://medicalxpress.com/news/2026-12-gamma-linolenic-acid-suppress-excessive.html",
+"tarih": "2026-12-28T16:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-fda-blood-accuracy-alzheimer-diagnosis.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -107,6 +215,18 @@
 "alan": "biyoloji"
 },
 {
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261222065119.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "A common mineral may hold the key to shutting down gut inflammation",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222065119.htm",
+"tarih": "2026-12-28T15:23:23Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
 "id": "physorg-earth:https://phys.org/news/2026-12-rare-earth-elements-aluminum-refinery.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -130,6 +250,18 @@
 "ozet": "NGC 602, a star cluster in the Small Magellanic Cloud, is featured in this Dec. 18 image from NASA’s James Webb Space Telescope. This region likely began its star-formation journey 8 million years ago, when two shells of hydrogen gas crashed into one another. The first stars here began to shine 4 or 5 million […]",
 "sim": "gaz",
 "alan": "uzay"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261220235612.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Vitamin D could cut cancer deaths by 13%, but only for certain people",
+"link": "https://www.sciencedaily.com/releases/2026/12/261220235612.htm",
+"tarih": "2026-12-28T14:50:22Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-stages-seafloor-necessarily-hot.html",
@@ -180,6 +312,30 @@
 "alan": "yer"
 },
 {
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261221080453.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "A common eye health supplement could supercharge cancer treatments",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221080453.htm",
+"tarih": "2026-12-28T10:42:26Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-fossil:https://www.sciencedaily.com/releases/2026/12/261220235624.htm",
+"kaynak": "sd-fossil",
+"kaynak_ad": "ScienceDaily · Fossils & Ruins",
+"tur": "haber",
+"baslik": "Rare 140,000-year-old bone reveals new secrets of a mysterious human relative",
+"link": "https://www.sciencedaily.com/releases/2026/12/261220235624.htm",
+"tarih": "2026-12-28T09:53:23Z",
+"kredi": "ScienceDaily",
+"sim": "gorelilik",
+"alan": "tarih"
+},
+{
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -190,6 +346,30 @@
 "kredi": "NASA",
 "sim": "roket",
 "alan": "uzay"
+},
+{
+"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261223070414.htm",
+"kaynak": "sd-tech",
+"kaynak_ad": "ScienceDaily · Computers & Math",
+"tur": "haber",
+"baslik": "Scientists discover a strange form of magnetism that exists in just one dimension",
+"link": "https://www.sciencedaily.com/releases/2026/12/261223070414.htm",
+"tarih": "2026-12-28T01:38:02Z",
+"kredi": "ScienceDaily",
+"sim": "manyetizma",
+"alan": "teknoloji"
+},
+{
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261223070414.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "Scientists discover a strange form of magnetism that exists in just one dimension",
+"link": "https://www.sciencedaily.com/releases/2026/12/261223070414.htm",
+"tarih": "2026-12-28T01:38:02Z",
+"kredi": "ScienceDaily",
+"sim": "manyetizma",
+"alan": "kimya"
 },
 {
 "id": "openalex:W7254264492",
@@ -9639,8 +9819,8 @@
 },
 {
 "id": "arxiv:2612.41271",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
 "tur": "makale",
 "baslik": "And spacetime emerges as already being",
 "link": "https://arxiv.org/abs/2612.41271",
@@ -9649,7 +9829,7 @@
 "ozet": "Relativistic spacetime has incredible explanatory power and survived all experiments up to date. But when one tries to combine it with quantum theory, internal tensions of quantum theory seem to be amplified in the context of a block universe, eg. superpositions involving different spacetime geometries, the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "uzay"
+"alan": "fizik"
 },
 {
 "id": "arxiv:2612.41269",
@@ -10209,8 +10389,8 @@
 },
 {
 "id": "arxiv:2612.41144",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
 "tur": "makale",
 "baslik": "Thermodynamic and dynamical instability of the Canfora-Maeda black hole",
 "link": "https://arxiv.org/abs/2612.41144",
@@ -13049,42 +13229,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-childhood-appendectomy-linked-higher-subsequent.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Childhood appendectomy linked to higher risk for subsequent inflammatory bowel disease",
-"link": "https://medicalxpress.com/news/2026-12-childhood-appendectomy-linked-higher-subsequent.html",
-"tarih": "2026-12-23T22:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-sonographic-enthesitis-score-diagnosis-psoriatic.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Novel sonographic enthesitis score can support diagnosis of psoriatic arthritis",
-"link": "https://medicalxpress.com/news/2026-12-sonographic-enthesitis-score-diagnosis-psoriatic.html",
-"tarih": "2026-12-23T21:40:05Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-protein-buildup-neurodegenerative-diseases.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "One protein's buildup is associated with three neurodegenerative diseases",
-"link": "https://medicalxpress.com/news/2026-12-protein-buildup-neurodegenerative-diseases.html",
-"tarih": "2026-12-23T21:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-zebra-finches-brain-clock-songs.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -13920,30 +14064,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-centuries-unverified-scientists-nautiluses-pearls.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "After centuries of unverified claims, scientists finally confirm that nautiluses make pearls too",
-"link": "https://phys.org/news/2026-12-centuries-unverified-scientists-nautiluses-pearls.html",
-"tarih": "2026-12-22T20:40:08Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-story-germ-warfare-rabbits-australia.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "The little-known story of how germ warfare against rabbits in Australia backfired in Europe",
-"link": "https://phys.org/news/2026-12-story-germ-warfare-rabbits-australia.html",
-"tarih": "2026-12-22T20:40:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "nasa:https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -14593,18 +14713,6 @@
 "tarih": "2026-12-21T14:40:06Z",
 "kredi": "Phys.org",
 "sim": null,
-"alan": "kimya"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-material-retains-pollutants.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Why the same material retains more pollutants in some waters than in others",
-"link": "https://phys.org/news/2026-12-material-retains-pollutants.html",
-"tarih": "2026-12-21T13:30:01Z",
-"kredi": "Phys.org",
-"sim": "gaz",
 "alan": "kimya"
 },
 {
@@ -15520,30 +15628,6 @@
 "baslik": "Fluctuating blood pressure may be more dangerous than previously thought",
 "link": "https://www.sciencedaily.com/releases/2026/12/261214215242.htm",
 "tarih": "2026-12-17T13:07:29Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261215075914.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Vitamin B3 offers unexpected hope for children with a deadly genetic disease",
-"link": "https://www.sciencedaily.com/releases/2026/12/261215075914.htm",
-"tarih": "2026-12-17T12:58:10Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261215225742.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Your pet may not be the stress reliever you think it is",
-"link": "https://www.sciencedaily.com/releases/2026/12/261215225742.htm",
-"tarih": "2026-12-17T12:49:19Z",
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
