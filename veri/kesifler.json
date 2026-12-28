@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T19:13:48Z",
+"guncellendi": "2026-12-28T20:00:36Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,42 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-scientists-nickel-based-prussian-blue.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Scientists build a nickel-based Prussian blue analog once thought impossible",
+"link": "https://phys.org/news/2026-12-scientists-nickel-based-prussian-blue.html",
+"tarih": "2026-12-28T19:30:01Z",
+"kredi": "Phys.org",
+"sim": "elektrik",
+"alan": "kimya"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-bioink-stability-cellular-dynamics.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "New bioink balances printing stability and cellular dynamics",
+"link": "https://phys.org/news/2026-12-bioink-stability-cellular-dynamics.html",
+"tarih": "2026-12-28T19:20:01Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "biyoloji"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-bioink-stability-cellular-dynamics.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "New bioink balances printing stability and cellular dynamics",
+"link": "https://phys.org/news/2026-12-bioink-stability-cellular-dynamics.html",
+"tarih": "2026-12-28T19:20:01Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-antarctic-air-reveal-year-lag.html",
 "kaynak": "physorg-earth",
@@ -13990,18 +14026,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-nanoparticles-tumor-cells-cancer-immunotherapy.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Nanoparticles assemble inside tumor cells in new cancer immunotherapy approach",
-"link": "https://phys.org/news/2026-12-nanoparticles-tumor-cells-cancer-immunotherapy.html",
-"tarih": "2026-12-23T00:40:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-tornadoes-frequent-midcentury-high-emissions.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -14550,18 +14574,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-chem:https://phys.org/news/2026-12-silicone-oil-reliably-disposable-sensors.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Silicone oil may influence how reliably disposable sensors detect antibiotics",
-"link": "https://phys.org/news/2026-12-silicone-oil-reliably-disposable-sensors.html",
-"tarih": "2026-12-21T23:40:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "kimya"
-},
-{
 "id": "nasa:https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -14573,18 +14585,6 @@
 "ozet": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at approximately $160 million for…",
 "sim": "roket",
 "alan": "uzay"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-hours-ai-term-electrolyzers.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "First 100 hours of operation help AI predict long-term wear in electrolyzers",
-"link": "https://phys.org/news/2026-12-hours-ai-term-electrolyzers.html",
-"tarih": "2026-12-21T21:30:02Z",
-"kredi": "Phys.org",
-"sim": "elektrik",
-"alan": "kimya"
 },
 {
 "id": "nasa:https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
