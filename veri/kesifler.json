@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T11:10:07Z",
+"guncellendi": "2026-12-28T12:03:38Z",
 "kaynak_durumu": {
 "nasa": 9,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-fungus-zombie-ant-corpses.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "'The Last of Us' fungus: Zombie-ant corpses really do last",
+"link": "https://phys.org/news/2026-12-fungus-zombie-ant-corpses.html",
+"tarih": "2026-12-28T12:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-saltwater-gambia-crops.html",
 "kaynak": "physorg-earth",
@@ -13906,18 +13918,6 @@
 "ozet": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launched its next-generation Nancy Grace…",
 "sim": "roket",
 "alan": "uzay"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-farming-fungi-habitats-outer-space.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "How farming waste and fungi could help build habitats in outer space",
-"link": "https://phys.org/news/2026-12-farming-fungi-habitats-outer-space.html",
-"tarih": "2026-12-22T20:20:08Z",
-"kredi": "Phys.org",
-"sim": "roket",
-"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-farming-fungi-habitats-outer-space.html",
