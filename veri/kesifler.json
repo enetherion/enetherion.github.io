@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T07:54:59Z",
+"guncellendi": "2026-12-28T11:10:07Z",
 "kaynak_durumu": {
 "nasa": 9,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-saltwater-gambia-crops.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Creeping saltwater is killing Gambia's crops",
+"link": "https://phys.org/news/2026-12-saltwater-gambia-crops.html",
+"tarih": "2026-12-28T10:48:45Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
 "kaynak": "nasa",
@@ -14170,18 +14182,6 @@
 "tarih": "2026-12-22T14:20:01Z",
 "kredi": "Phys.org",
 "sim": "yorunge",
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-experimental-high-tide-outlook-months.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "New, experimental high-tide flooding outlook predicts up to 6 months ahead",
-"link": "https://phys.org/news/2026-12-experimental-high-tide-outlook-months.html",
-"tarih": "2026-12-22T13:40:04Z",
-"kredi": "Phys.org",
-"sim": null,
 "alan": "yer"
 },
 {
