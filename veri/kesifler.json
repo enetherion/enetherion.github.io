@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T20:00:36Z",
+"guncellendi": "2026-12-28T20:59:35Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-car-cell-therapy-insights-bone.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "CAR T-cell therapy: New insights into processes in the bone marrow",
+"link": "https://medicalxpress.com/news/2026-12-car-cell-therapy-insights-bone.html",
+"tarih": "2026-12-28T20:27:45Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-uncover-hostguest-amorphous-regions-polymer.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Researchers uncover host–guest structures in the amorphous regions of a polymer",
+"link": "https://phys.org/news/2026-12-uncover-hostguest-amorphous-regions-polymer.html",
+"tarih": "2026-12-28T20:00:01Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-scientists-nickel-based-prussian-blue.html",
 "kaynak": "physorg-chem",
@@ -13373,18 +13397,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-pediatric-gastroparesis-negatively-impacts-quality.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Pediatric gastroparesis negatively impacts quality of life",
-"link": "https://medicalxpress.com/news/2026-12-pediatric-gastroparesis-negatively-impacts-quality.html",
-"tarih": "2026-12-23T22:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-satellite-images-arctic-river-patterns.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -14560,18 +14572,6 @@
 "ozet": "Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Valle Grande” feature in our continued quest for discovery in Gale crater. It is winter on Mars, so we must consider the amount of power available in our planning.…",
 "sim": "yorunge",
 "alan": "uzay"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-advance-electric-ammonia-production-fertilizer.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "An advance in electric ammonia production could help cut fertilizer emissions",
-"link": "https://phys.org/news/2026-12-advance-electric-ammonia-production-fertilizer.html",
-"tarih": "2026-12-21T23:40:04Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "kimya"
 },
 {
 "id": "nasa:https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
