@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T01:33:14Z",
+"guncellendi": "2026-12-28T04:26:27Z",
 "kaynak_durumu": {
 "nasa": 10,
 "stsci": 20,
@@ -42,7 +42,7 @@
 "plos-comp": 20,
 "plos-climate": 20,
 "arxiv-ai": 15,
-"arxiv-math": 15,
+"arxiv-math": 0,
 "arxiv-bio": 15,
 "arxiv-earth": 12,
 "arxiv-mat": 12,
@@ -7677,8 +7677,8 @@
 },
 {
 "id": "arxiv:2612.41420",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
+"kaynak": "arxiv-ai",
+"kaynak_ad": "arXiv · AI & Machine Learning",
 "tur": "makale",
 "baslik": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
 "link": "https://arxiv.org/abs/2612.41420",
@@ -7687,7 +7687,7 @@
 "ozet": "We study the optimal anytime convergence rate of the last iterate of stochastic gradient descent for nonsmooth strongly convex functions with predetermined step sizes. We prove that the optimal dimension-free anytime rate is (log t)/t for both deterministic and stochastic subgradients.",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "matematik"
+"alan": "teknoloji"
 },
 {
 "id": "arxiv:2612.41419",
@@ -11722,20 +11722,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "arxiv:2612.40277",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
-"tur": "makale",
-"baslik": "Improving Attacks on Agents with Adversarial Decision Support",
-"link": "https://arxiv.org/abs/2612.40277",
-"yazar": "Roman Belaire, Ramayya Krishnan",
-"tarih": "2026-12-24T04:10:04Z",
-"ozet": "LLM-powered agents interact autonomously with the world by using software tools to understand and complete long-running tasks. To evaluate such agents and understand how they can be led to fail (for example, execute unsafe code or leak private information), a red team attacker must coordinate adversarial prompts with…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "arxiv:2612.40273",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -12790,6 +12776,18 @@
 "yer": "Astronomy and Astrophysics",
 "sim": "karadelik",
 "alan": "uzay"
+},
+{
+"id": "elife:https://elifesciences.org/articles/114123",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Correction: Meisosomes, folded membrane microdomains between the apical extracellular matrix and epidermis",
+"link": "https://elifesciences.org/articles/114123",
+"tarih": "2026-12-24T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-family-doctor-trenches.html",
