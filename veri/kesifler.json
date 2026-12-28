@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T12:03:38Z",
+"guncellendi": "2026-12-28T13:29:40Z",
 "kaynak_durumu": {
 "nasa": 9,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-stages-seafloor-necessarily-hot.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "The initial stages of seafloor spreading are not necessarily hot",
+"link": "https://phys.org/news/2026-12-stages-seafloor-necessarily-hot.html",
+"tarih": "2026-12-28T13:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-people-booze-holidays-hangovers.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "People booze more during the holidays and have the hangovers to show for it",
+"link": "https://medicalxpress.com/news/2026-12-people-booze-holidays-hangovers.html",
+"tarih": "2026-12-28T12:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-fungus-zombie-ant-corpses.html",
 "kaynak": "physorg-bio",
@@ -13036,18 +13060,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-doesnt-lung-cancer-mutations-tumors.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Smoking doesn't just cause lung cancer—it shapes which mutations help tumors grow",
-"link": "https://medicalxpress.com/news/2026-12-doesnt-lung-cancer-mutations-tumors.html",
-"tarih": "2026-12-23T21:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-cooling-captured-amines-ice-crystals.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -14170,18 +14182,6 @@
 "tarih": "2026-12-22T15:09:00Z",
 "kredi": "Phys.org",
 "sim": null,
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-carbon-earth-ice-ages.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Where did carbon go during Earth's ice ages?",
-"link": "https://phys.org/news/2026-12-carbon-earth-ice-ages.html",
-"tarih": "2026-12-22T14:20:01Z",
-"kredi": "Phys.org",
-"sim": "yorunge",
 "alan": "yer"
 },
 {
