@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T17:59:49Z",
+"guncellendi": "2026-12-28T19:13:48Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,102 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-antarctic-air-reveal-year-lag.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Antarctic air bubbles reveal a 500-year lag between temperature and CO₂ peaks during past warmings",
+"link": "https://phys.org/news/2026-12-antarctic-air-reveal-year-lag.html",
+"tarih": "2026-12-28T19:00:06Z",
+"kredi": "Phys.org",
+"sim": "ruzgar",
+"alan": "yer"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-simple-formula-dyes-absorb.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Color by numbers: A simple formula predicts how dyes absorb light",
+"link": "https://phys.org/news/2026-12-simple-formula-dyes-absorb.html",
+"tarih": "2026-12-28T18:40:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-trna-modification-atlas-reveals-stress.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "A complete tRNA modification atlas reveals stress responses in yeast mitochondria",
+"link": "https://phys.org/news/2026-12-trna-modification-atlas-reveals-stress.html",
+"tarih": "2026-12-28T18:20:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-trna-modification-atlas-reveals-stress.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "A complete tRNA modification atlas reveals stress responses in yeast mitochondria",
+"link": "https://phys.org/news/2026-12-trna-modification-atlas-reveals-stress.html",
+"tarih": "2026-12-28T18:20:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-global-library-captures-mosquito-species.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Open global sound library captures the buzz of 53 mosquito species",
+"link": "https://phys.org/news/2026-12-global-library-captures-mosquito-species.html",
+"tarih": "2026-12-28T18:20:01Z",
+"kredi": "Phys.org",
+"sim": "ses",
+"alan": "biyoloji"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-infrared-class-carbon-based-molecules.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "First infrared detection of class of carbon-based molecules offers new insights into the life cycle of stars",
+"link": "https://phys.org/news/2026-12-infrared-class-carbon-based-molecules.html",
+"tarih": "2026-12-28T18:00:06Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-house-airborne-chemicals-small.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Some house paints can release airborne 'forever chemicals,' small study finds",
+"link": "https://phys.org/news/2026-12-house-airborne-chemicals-small.html",
+"tarih": "2026-12-28T18:00:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-school-curb-cyberbullying-boost-mental.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "School phone bans help curb cyberbullying and boost mental health, principals say",
+"link": "https://medicalxpress.com/news/2026-12-school-curb-cyberbullying-boost-mental.html",
+"tarih": "2026-12-28T18:00:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-visualize-essential-cellular-machinery-recovers.html",
 "kaynak": "physorg-bio",
@@ -322,6 +418,62 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015025",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Ten simple rules for hosting more equitable academic job interviews",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015025",
+"tarih": "2026-12-28T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Sarah L. Sheffield, Rebecca Morris, Andrew J. Fraass +21",
+"ozet": "by Sarah L. Sheffield, Rebecca Morris, Andrew J. Fraass, Jennifer E. Bauer, Ananya Mallik, Nicole M. Gasparini, Julie C. Libarkin, Brendan M. Anderson, James C. Lamsdell, Michele L. Cooke, Adriane R. Lam, Katherine Ryker, Joy Buongiorno, Steven J. Jaret, Elisabeth Gallant, Vashan Wright, Nour Al-muhtasib, Karena H.…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-climate:https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0001113",
+"kaynak": "plos-climate",
+"kaynak_ad": "PLOS Climate",
+"tur": "makale",
+"baslik": "Evaluation of CMIP6 models against observed near-surface air temperature in South Africa",
+"link": "https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0001113",
+"tarih": "2026-12-28T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Philip Aondona, Oludolapo Olanrewaju, Felix Mora-Camino",
+"ozet": "by Philip Aondona, Oludolapo Olanrewaju, Felix Mora-Camino Climate change is a global challenge driving many nations to intensify monitoring and mitigating efforts in line with the 13th goal of the United Nations sustainable development goals (Climate Action). Climate models are principal in understanding and…",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "plos-climate:https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0001055",
+"kaynak": "plos-climate",
+"kaynak_ad": "PLOS Climate",
+"tur": "makale",
+"baslik": "Early warning signals of bifurcation-induced tipping points: A deep learning approach to direction and timing",
+"link": "https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0001055",
+"tarih": "2026-12-28T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Chris A. Boulton, Muhammed Fadera",
+"ozet": "by Chris A. Boulton, Muhammed Fadera The crossing of climate tipping points poses serious risk to life on Earth due to the impacts they cause, and their irreversibility. These systems generally exhibit critical slowing down on their approach to tipping point, or bifurcation, which can be detected by looking for…",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "plos-climate:https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0000937",
+"kaynak": "plos-climate",
+"kaynak_ad": "PLOS Climate",
+"tur": "makale",
+"baslik": "Finding what works in agrarian adaptation: Using adaptation benefits to structure a systematic assessment of CGIAR climate research evidence",
+"link": "https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0000937",
+"tarih": "2026-12-28T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Edward R. Carr, Aditi Mukherji",
+"ozet": "by Edward R. Carr, Aditi Mukherji Effective climate adaptation in agrarian settings is critical for the billions of people whose livelihoods depend on agriculture, yet evidence for what adaptation actions actually reduce climate risk remains fragmented and difficult to generalize. In this study we demonstrate the…",
+"sim": null,
+"alan": "yer"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-stages-seafloor-necessarily-hot.html",
@@ -10280,7 +10432,7 @@
 "tur": "makale",
 "baslik": "Axicon ray transfer matrices",
 "link": "https://arxiv.org/abs/2612.41184",
-"yazar": "Lukas Leczek, JÖrg Schmiedmayer, Rugway Wu",
+"yazar": "Lukas Leczek, Jörg Schmiedmayer, Rugway Wu",
 "tarih": "2026-12-24T16:04:14Z",
 "ozet": "More accurate ray transfer matrices for axicon lenses are derived, and the improvement is demonstrated by direct comparison to ray tracing results of the previous matrices as well as exact analytical calculations.",
 "kredi": "arXiv (CC0 metadata)",
@@ -13124,62 +13276,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.40173",
-"kaynak": "arxiv-bio",
-"kaynak_ad": "arXiv · Quantitative Biology",
-"tur": "makale",
-"baslik": "Endogenous negative controls resolve missing-control bias in human atlases",
-"link": "https://arxiv.org/abs/2612.40173",
-"yazar": "Kai Guo",
-"tarih": "2026-12-24T02:02:41Z",
-"ozet": "Translating human single-cell atlases into clinical medicine faces a pervasive paradox: most patient biopsies lack matched local healthy controls. Ethical barriers to biopsy, post-mortem biobank divergence and field cancerization in tumour-adjacent normal tissue force reliance on external atlases or foundation models…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "arxiv:2612.40163",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Trapped charge from ionizing radiation in silicon spin-qubit devices",
-"link": "https://arxiv.org/abs/2612.40163",
-"yazar": "Zackary White, Evan Wilson, Alexander V. Balatsky",
-"tarih": "2026-12-24T01:52:26Z",
-"ozet": "Ionizing radiation creates electron-hole pairs in the substrate of semiconductor quantum processors, and the charge that is trapped near the qubits shifts their operating points. We present a model of this charge channel for gate-defined silicon spin qubits. Geant4/G4CMP simulations follow every carrier from…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.40147",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Electrostatic Gating and Contact Effects on Band Alignment and Trion Transfer across Mixed-Dimensional Interfaces",
-"link": "https://arxiv.org/abs/2612.40147",
-"yazar": "Ufuk Erkilic, Nan Fang, Chee Fai Fong +2",
-"tarih": "2026-12-24T01:23:51Z",
-"ozet": "Mixed-dimensional heterostructures combining one-dimensional (1D) and two-dimensional (2D) materials provide a platform for engineering interfacial excitonic processes and optoelectronic properties. In carbon nanotube (CNT)/WSe_2 heterostructures, efficient exciton and trion transfer from WSe_2 to CNTs has been…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "fizik"
-},
-{
-"id": "arxiv:2612.40140",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Chiral brightness enhancement of circularly polarized luminescence by silicon metasurfaces",
-"link": "https://arxiv.org/abs/2612.40140",
-"yazar": "Tom T. C. Sistermans, Artemijs Krimovs, Robert Pal +1",
-"tarih": "2026-12-24T01:11:39Z",
-"ozet": "Reliable discrimination of molecular chirality is essential in biochemistry and pharmaceutical analysis, yet conventional chiroptical absorption methods suffer from low sensitivity, limiting their use to large molecular volumes and concentrations. Circularly polarized luminescence offers a potentially more sensitive…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "gaz",
-"alan": "fizik"
-},
-{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-family-doctor-trenches.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -13248,18 +13344,6 @@
 "baslik": "Pediatric gastroparesis negatively impacts quality of life",
 "link": "https://medicalxpress.com/news/2026-12-pediatric-gastroparesis-negatively-impacts-quality.html",
 "tarih": "2026-12-23T22:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-experimental-vaccine-stomach-cancer.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Experimental vaccine shows promise in protecting against stomach cancer",
-"link": "https://medicalxpress.com/news/2026-12-experimental-vaccine-stomach-cancer.html",
-"tarih": "2026-12-23T22:20:04Z",
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
@@ -13930,18 +14014,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-cognition-tractable-brain-compresses.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "To make cognition tractable, the brain compresses what it considers, study suggests",
-"link": "https://phys.org/news/2026-12-cognition-tractable-brain-compresses.html",
-"tarih": "2026-12-23T00:00:03Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-metal-free-phosphor-blue-microsecond.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13977,18 +14049,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-sensor-technology-ai-human-animal.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Using sensor technology and AI to protect human, animal and environmental health",
-"link": "https://phys.org/news/2026-12-sensor-technology-ai-human-animal.html",
-"tarih": "2026-12-22T22:20:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-rare-cyclone-pair-straddles-equator.html",
@@ -14242,30 +14302,6 @@
 "tarih": "2026-12-22T17:20:04Z",
 "kredi": "Phys.org",
 "sim": "ruzgar",
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-seismic-story-thousands-earthquakes-shook.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "The seismic story behind the thousands of earthquakes that shook Santorini in 2025",
-"link": "https://phys.org/news/2026-12-seismic-story-thousands-earthquakes-shook.html",
-"tarih": "2026-12-22T16:20:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-simulations-drones-typhoons.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Simulations identify how drones could help during typhoons",
-"link": "https://phys.org/news/2026-12-simulations-drones-typhoons.html",
-"tarih": "2026-12-22T16:00:06Z",
-"kredi": "Phys.org",
-"sim": null,
 "alan": "yer"
 },
 {
@@ -14603,30 +14639,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-chem:https://phys.org/news/2026-12-rna-enzyme-reverse-skew.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "When an RNA-building enzyme works in reverse, it can skew experiments",
-"link": "https://phys.org/news/2026-12-rna-enzyme-reverse-skew.html",
-"tarih": "2026-12-21T19:10:01Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "kimya"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-semiconductors-deform.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Light offers a new way to control how semiconductors deform",
-"link": "https://phys.org/news/2026-12-semiconductors-deform.html",
-"tarih": "2026-12-21T18:50:01Z",
-"kredi": "Phys.org",
-"sim": "devre",
-"alan": "kimya"
-},
-{
 "id": "noaa:https://www.noaa.gov/stories/new-experimental-noaa-high-tide-flooding-outlook-predicts-up-to-6-months-ahead-ext",
 "kaynak": "noaa",
 "kaynak_ad": "NOAA",
@@ -14676,18 +14688,6 @@
 "ozet": "Holiday week weather: Strong winter storm to bring arctic blast, travel troubles A car drives along a road during a winter storm on January 21, 2025, in Tallahassee, Florida (Image credit: M. Rodriguez/Getty Images) December 22, 2026 Weather this week will likely bring major holiday hassles to many Americans trying to…",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-future-moon-bases-ancient-pyramids.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Future moon bases could look like ancient pyramids",
-"link": "https://phys.org/news/2026-12-future-moon-bases-ancient-pyramids.html",
-"tarih": "2026-12-21T15:40:13Z",
-"kredi": "Phys.org",
-"sim": "roket",
-"alan": "kimya"
 },
 {
 "id": "nasa:https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
