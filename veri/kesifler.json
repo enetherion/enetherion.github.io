@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T21:56:57Z",
+"guncellendi": "2026-12-28T23:56:49Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-vision-problems-popular-masks.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Burns, vision problems reported with popular LED face masks",
+"link": "https://medicalxpress.com/news/2026-12-vision-problems-popular-masks.html",
+"tarih": "2026-12-28T23:20:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-blending-storm-motion-deep-short.html",
 "kaynak": "physorg-earth",
@@ -11385,18 +11397,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "uzay"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-qa-dry-january.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Q&A: What happens when you stop drinking for Dry January?",
-"link": "https://medicalxpress.com/news/2026-12-qa-dry-january.html",
-"tarih": "2026-12-24T12:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.40851",
