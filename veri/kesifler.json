@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-28T13:29:40Z",
+"guncellendi": "2026-12-28T16:06:27Z",
 "kaynak_durumu": {
-"nasa": 9,
+"nasa": 8,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -70,6 +70,67 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-fda-blood-accuracy-alzheimer-diagnosis.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "FDA-cleared blood test helps improve accuracy of Alzheimer's diagnosis",
+"link": "https://medicalxpress.com/news/2026-12-fda-blood-accuracy-alzheimer-diagnosis.html",
+"tarih": "2026-12-28T16:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-protein-early-human-embryonic.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Researchers identify protein switch in early human embryonic development",
+"link": "https://phys.org/news/2026-12-protein-early-human-embryonic.html",
+"tarih": "2026-12-28T16:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-game-hints-children-pattern-adultlike.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "A guessing game hints at when children's pattern predictions become more adultlike",
+"link": "https://phys.org/news/2026-12-game-hints-children-pattern-adultlike.html",
+"tarih": "2026-12-28T15:40:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-rare-earth-elements-aluminum-refinery.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "More than 70% of the rare earth elements in aluminum refinery waste may be recoverable",
+"link": "https://phys.org/news/2026-12-rare-earth-elements-aluminum-refinery.html",
+"tarih": "2026-12-28T15:20:02Z",
+"kredi": "Phys.org",
+"sim": "manyetizma",
+"alan": "yer"
+},
+{
+"id": "nasa:https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "Webb Telescope Brings Hidden Stars to Light",
+"link": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
+"tarih": "2026-12-28T15:13:01Z",
+"kredi": "NASA",
+"ozet": "NGC 602, a star cluster in the Small Magellanic Cloud, is featured in this Dec. 18 image from NASA’s James Webb Space Telescope. This region likely began its star-formation journey 8 million years ago, when two shells of hydrogen gas crashed into one another. The first stars here began to shine 4 or 5 million […]",
+"sim": "gaz",
+"alan": "uzay"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-stages-seafloor-necessarily-hot.html",
 "kaynak": "physorg-earth",
@@ -13036,18 +13097,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-astrocytes-stars-brain-metastases.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Astrocytes—rising stars in the fight against brain metastases",
-"link": "https://medicalxpress.com/news/2026-12-astrocytes-stars-brain-metastases.html",
-"tarih": "2026-12-23T21:20:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-friendly-amber.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -13895,30 +13944,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-enzyme-tags-proteins-toxic-clumps.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Enzyme that tags proteins may help clean up toxic clumps in Parkinson's disease",
-"link": "https://phys.org/news/2026-12-enzyme-tags-proteins-toxic-clumps.html",
-"tarih": "2026-12-22T20:30:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-brainless-sea-anemone-reveals-unexpected.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "'Brainless' sea anemone reveals unexpected neural complexity around its mouth",
-"link": "https://phys.org/news/2026-12-brainless-sea-anemone-reveals-unexpected.html",
-"tarih": "2026-12-22T20:30:02Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "nasa:https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -14171,18 +14196,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-el-nio-peak-january-stay.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "El Niño to peak in January, then stay strong: UN",
-"link": "https://phys.org/news/2026-12-el-nio-peak-january-stay.html",
-"tarih": "2026-12-22T15:09:00Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261213035426.htm",
