@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T20:59:35Z",
+"guncellendi": "2026-12-28T21:56:57Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,55 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-blending-storm-motion-deep-short.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Blending storm motion and deep learning to improve short-term rain forecasts for flood-prone basins",
+"link": "https://phys.org/news/2026-12-blending-storm-motion-deep-short.html",
+"tarih": "2026-12-28T21:20:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-prostate-cancer-mri-biopsy-stockholm.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Organized prostate cancer testing cuts MRI and biopsy waits by more than half in Stockholm",
+"link": "https://medicalxpress.com/news/2026-12-prostate-cancer-mri-biopsy-stockholm.html",
+"tarih": "2026-12-28T21:00:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-microscope-focuses-infrared-carbon-monoxide.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Microscope tip focuses infrared light to excite carbon monoxide one vibrational step at a time",
+"link": "https://phys.org/news/2026-12-microscope-focuses-infrared-carbon-monoxide.html",
+"tarih": "2026-12-28T21:00:01Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
+{
+"id": "nasa:https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+"link": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+"tarih": "2026-12-28T20:58:44Z",
+"kredi": "NASA",
+"ozet": "NASA will head into 2027 with 40% of the world’s nations working with the agency through the Artemis Accords to advance transparent, peaceful, responsible, and safe space exploration. With this growth, about two-thirds of the countries that are parties to the 1967 Outer Space Treaty also have signed the Artemis…",
+"sim": "roket",
+"alan": "uzay"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-car-cell-therapy-insights-bone.html",
 "kaynak": "medxpress",
@@ -13336,18 +13385,6 @@
 "alan": "fizik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-family-doctor-trenches.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Looking for a family doctor? Here are some tips from the trenches",
-"link": "https://medicalxpress.com/news/2026-12-family-doctor-trenches.html",
-"tarih": "2026-12-23T23:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-added-farm-fields-atmosphere-source.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -14329,18 +14366,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-noctilucent-clouds-possibly.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Noctilucent clouds possibly already observed in 1884",
-"link": "https://phys.org/news/2026-12-noctilucent-clouds-possibly.html",
-"tarih": "2026-12-22T17:20:04Z",
-"kredi": "Phys.org",
-"sim": "ruzgar",
-"alan": "yer"
-},
-{
 "id": "nasa:https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -14546,18 +14571,6 @@
 "tarih": "2026-12-22T00:20:01Z",
 "kredi": "Phys.org",
 "sim": "gaz",
-"alan": "kimya"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-glass-capillary-mini-lab-biomarkers.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "A glass capillary as a mini lab: Detecting biomarkers without complex specialized equipment",
-"link": "https://phys.org/news/2026-12-glass-capillary-mini-lab-biomarkers.html",
-"tarih": "2026-12-22T00:00:02Z",
-"kredi": "Phys.org",
-"sim": null,
 "alan": "kimya"
 },
 {
