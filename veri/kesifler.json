@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-28T04:26:27Z",
+"guncellendi": "2026-12-28T06:18:42Z",
 "kaynak_durumu": {
-"nasa": 10,
+"nasa": 9,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -42,7 +42,7 @@
 "plos-comp": 20,
 "plos-climate": 20,
 "arxiv-ai": 15,
-"arxiv-math": 0,
+"arxiv-math": 15,
 "arxiv-bio": 15,
 "arxiv-earth": 12,
 "arxiv-mat": 12,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
+"link": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
+"tarih": "2026-12-28T05:05:00Z",
+"kredi": "NASA",
+"sim": "roket",
+"alan": "uzay"
+},
 {
 "id": "openalex:W7254264492",
 "kaynak": "oa-asia",
@@ -7677,8 +7689,8 @@
 },
 {
 "id": "arxiv:2612.41420",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
 "tur": "makale",
 "baslik": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
 "link": "https://arxiv.org/abs/2612.41420",
@@ -7687,7 +7699,7 @@
 "ozet": "We study the optimal anytime convergence rate of the last iterate of stochastic gradient descent for nonsmooth strongly convex functions with predetermined step sizes. We prove that the optimal dimension-free anytime rate is (log t)/t for both deterministic and stochastic subgradients.",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "teknoloji"
+"alan": "matematik"
 },
 {
 "id": "arxiv:2612.41419",
