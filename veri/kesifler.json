@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-28T17:11:41Z",
+"guncellendi": "2026-12-28T17:59:49Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -19,7 +19,7 @@
 "ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
-"arxiv-gr": 0,
+"arxiv-gr": 15,
 "arxiv-matter": 15,
 "arxiv-particle": 15,
 "arxiv-phys": 15,
@@ -70,6 +70,66 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-visualize-essential-cellular-machinery-recovers.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Researchers visualize for the first time how essential cellular machinery recovers after stalling",
+"link": "https://phys.org/news/2026-12-visualize-essential-cellular-machinery-recovers.html",
+"tarih": "2026-12-28T17:40:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-scientists-uncover-natural-safety-mechanism.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Scientists uncover natural safety mechanism in cancer-fighting immune cells",
+"link": "https://medicalxpress.com/news/2026-12-scientists-uncover-natural-safety-mechanism.html",
+"tarih": "2026-12-28T17:40:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-membrane-insertable-peptide-tool-plasma.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Membrane-insertable peptide: A tool for manipulating plasma membrane lipid asymmetry",
+"link": "https://phys.org/news/2026-12-membrane-insertable-peptide-tool-plasma.html",
+"tarih": "2026-12-28T17:20:03Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "biyoloji"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-membrane-insertable-peptide-tool-plasma.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Membrane-insertable peptide: A tool for manipulating plasma membrane lipid asymmetry",
+"link": "https://phys.org/news/2026-12-membrane-insertable-peptide-tool-plasma.html",
+"tarih": "2026-12-28T17:20:03Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "kimya"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-reveals-reoviruses-hijack-host-autophagy.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "New study reveals how reoviruses hijack host autophagy to dismantle antiviral stress granules",
+"link": "https://phys.org/news/2026-12-reveals-reoviruses-hijack-host-autophagy.html",
+"tarih": "2026-12-28T17:13:00Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261221234333.htm",
 "kaynak": "sd-health",
@@ -9819,8 +9879,8 @@
 },
 {
 "id": "arxiv:2612.41271",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "And spacetime emerges as already being",
 "link": "https://arxiv.org/abs/2612.41271",
@@ -9829,7 +9889,7 @@
 "ozet": "Relativistic spacetime has incredible explanatory power and survived all experiments up to date. But when one tries to combine it with quantum theory, internal tensions of quantum theory seem to be amplified in the context of a block universe, eg. superpositions involving different spacetime geometries, the…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
-"alan": "fizik"
+"alan": "uzay"
 },
 {
 "id": "arxiv:2612.41269",
@@ -10389,8 +10449,8 @@
 },
 {
 "id": "arxiv:2612.41144",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
+"kaynak": "arxiv-gr",
+"kaynak_ad": "arXiv · Gravity & Cosmology",
 "tur": "makale",
 "baslik": "Thermodynamic and dynamical instability of the Canfora-Maeda black hole",
 "link": "https://arxiv.org/abs/2612.41144",
@@ -13217,18 +13277,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-atomic-scale-images-brain-receptor.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Atomic-scale images map a brain receptor that could guide the search for addiction treatments",
-"link": "https://medicalxpress.com/news/2026-12-atomic-scale-images-brain-receptor.html",
-"tarih": "2026-12-23T22:00:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-zebra-finches-brain-clock-songs.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -13955,18 +14003,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-viruses-method-infects-freshwater-microbial.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Catching viruses in the act: New method maps who infects whom in freshwater microbial communities",
-"link": "https://phys.org/news/2026-12-viruses-method-infects-freshwater-microbial.html",
-"tarih": "2026-12-22T22:10:02Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-phase-century-energy-efficient.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13990,18 +14026,6 @@
 "ozet": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops, which help regulate temperatures…",
 "sim": "roket",
 "alan": "uzay"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-viruses-crispr-trigger-hidden-defense.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Viruses that switch off CRISPR trigger a hidden defense in bacteria",
-"link": "https://phys.org/news/2026-12-viruses-crispr-trigger-hidden-defense.html",
-"tarih": "2026-12-22T21:50:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-events-year-advance.html",
@@ -14050,18 +14074,6 @@
 "kredi": "Phys.org",
 "sim": "ses",
 "alan": "yer"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-cat-purring-math.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "What makes a cat keep purring—math may have the answer",
-"link": "https://phys.org/news/2026-12-cat-purring-math.html",
-"tarih": "2026-12-22T21:00:01Z",
-"kredi": "Phys.org",
-"sim": "ses",
-"alan": "biyoloji"
 },
 {
 "id": "nasa:https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
@@ -14702,18 +14714,6 @@
 "ozet": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
 "sim": "yorunge",
 "alan": "uzay"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-routes-diamond-cubic-boron-nitride.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "New routes proposed for growing diamond and cubic boron nitride wires",
-"link": "https://phys.org/news/2026-12-routes-diamond-cubic-boron-nitride.html",
-"tarih": "2026-12-21T14:40:06Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "kimya"
 },
 {
 "id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261218015837.htm",
