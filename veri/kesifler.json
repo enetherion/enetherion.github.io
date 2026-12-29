@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T16:05:32Z",
+"guncellendi": "2026-12-29T17:06:55Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,79 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-4d-polarization-holography-redefining-ecological.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Researchers develop 4D polarization holography, redefining ecological risk assessment of nanoplastics",
+"link": "https://phys.org/news/2026-12-4d-polarization-holography-redefining-ecological.html",
+"tarih": "2026-12-29T17:00:03Z",
+"kredi": "Phys.org",
+"sim": "elektrik",
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-4d-polarization-holography-redefining-ecological.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Researchers develop 4D polarization holography, redefining ecological risk assessment of nanoplastics",
+"link": "https://phys.org/news/2026-12-4d-polarization-holography-redefining-ecological.html",
+"tarih": "2026-12-29T17:00:03Z",
+"kredi": "Phys.org",
+"sim": "elektrik",
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-chemistry-shortcut-personalized-mrna-cancer.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "A chemistry shortcut toward personalized mRNA cancer vaccines",
+"link": "https://medicalxpress.com/news/2026-12-chemistry-shortcut-personalized-mrna-cancer.html",
+"tarih": "2026-12-29T17:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261220230338.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Popular sugar substitute linked to brain cell damage and increased stroke risk",
+"link": "https://www.sciencedaily.com/releases/2026/12/261220230338.htm",
+"tarih": "2026-12-29T16:28:00Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "noaa:https://www.noaa.gov/stories/noaas-most-stunning-satellite-images-of-2026-ext",
+"kaynak": "noaa",
+"kaynak_ad": "NOAA",
+"tur": "haber",
+"baslik": "OUT OF THIS WORLD: NOAA's most stunning satellite images of 2026",
+"link": "https://www.noaa.gov/stories/noaas-most-stunning-satellite-images-of-2026-ext",
+"tarih": "2026-12-29T16:26:57Z",
+"kredi": "NOAA",
+"ozet": "OUT OF THIS WORLD: NOAA's most stunning satellite images of 2026 A photo collage of some of NOAA’s most stunning satellite images from 2026. (Image credit: NOAA Satellites) Download Image December 29, 2026 Satellites space satellite images satellites 0 Off",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-aircraft-emissions-sulfur-aerosol-footprint.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Aircraft emissions leave a growing sulfur and aerosol footprint in the stratosphere",
+"link": "https://phys.org/news/2026-12-aircraft-emissions-sulfur-aerosol-footprint.html",
+"tarih": "2026-12-29T16:20:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-blood-stem-cell-discovery-insights.html",
 "kaynak": "medxpress",
@@ -142,6 +215,30 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261219225150.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Velociraptor was hiding three new dinosaur species in plain sight",
+"link": "https://www.sciencedaily.com/releases/2026/12/261219225150.htm",
+"tarih": "2026-12-29T15:02:37Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-fossil:https://www.sciencedaily.com/releases/2026/12/261219225150.htm",
+"kaynak": "sd-fossil",
+"kaynak_ad": "ScienceDaily · Fossils & Ruins",
+"tur": "haber",
+"baslik": "Velociraptor was hiding three new dinosaur species in plain sight",
+"link": "https://www.sciencedaily.com/releases/2026/12/261219225150.htm",
+"tarih": "2026-12-29T15:02:37Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tarih"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-solar-affects-earth-upper-atmosphere.html",
@@ -432,6 +529,18 @@
 "alan": "tip"
 },
 {
+"id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261221234750.htm",
+"kaynak": "sd-earth",
+"kaynak_ad": "ScienceDaily · Earth & Climate",
+"tur": "haber",
+"baslik": "The Earth didn’t just crack, it curved. And it was caught on camera",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221234750.htm",
+"tarih": "2026-12-29T12:31:37Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "yer"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-ai-fat-heart-uncover-cardiovascular.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -514,6 +623,54 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261229020631.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Scientists discover a hidden weakness in drug-resistant breast cancer",
+"link": "https://www.sciencedaily.com/releases/2026/12/261229020631.htm",
+"tarih": "2026-12-29T09:46:34Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261229020623.htm",
+"kaynak": "sd-tech",
+"kaynak_ad": "ScienceDaily · Computers & Math",
+"tur": "haber",
+"baslik": "Even a broken link can trigger a dangerous AI “meltdown”",
+"link": "https://www.sciencedaily.com/releases/2026/12/261229020623.htm",
+"tarih": "2026-12-29T08:02:30Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261219225159.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "After decades of unity, the world’s largest chimpanzee community descends into violence",
+"link": "https://www.sciencedaily.com/releases/2026/12/261219225159.htm",
+"tarih": "2026-12-29T06:46:46Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261219011217.htm",
+"kaynak": "sd-tech",
+"kaynak_ad": "ScienceDaily · Computers & Math",
+"tur": "haber",
+"baslik": "A simple trick could overcome one of the biggest barriers to the quantum internet",
+"link": "https://www.sciencedaily.com/releases/2026/12/261219011217.htm",
+"tarih": "2026-12-29T06:13:07Z",
+"kredi": "ScienceDaily",
+"sim": "kuantum",
+"alan": "teknoloji"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
@@ -12822,18 +12979,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-fda-authorizes-screen-urine-xylazine.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "FDA authorizes 2 tests to screen urine for xylazine",
-"link": "https://medicalxpress.com/news/2026-12-fda-authorizes-screen-urine-xylazine.html",
-"tarih": "2026-12-24T19:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-custom-protein-scaffolds-crystal-growth.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13610,18 +13755,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-festive-mistletoe-largest-genome.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Let it grow, let it grow, let it grow: Mistletoe genome claims Guinness World Records title",
-"link": "https://phys.org/news/2026-12-festive-mistletoe-largest-genome.html",
-"tarih": "2026-12-23T14:45:30Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-smart-combinations-farming-resilient-climate.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -13804,18 +13937,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-net-energy-greenhouse-concept-sustainable.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Testing a net-zero energy greenhouse concept for more sustainable agriculture",
-"link": "https://phys.org/news/2026-12-net-energy-greenhouse-concept-sustainable.html",
-"tarih": "2026-12-23T03:40:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-aluminum-catalyst-unusually-chains-recyclable.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13850,18 +13971,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-tornadoes-frequent-midcentury-high-emissions.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "U.S. tornadoes could become 30% more frequent by midcentury under high emissions",
-"link": "https://phys.org/news/2026-12-tornadoes-frequent-midcentury-high-emissions.html",
-"tarih": "2026-12-23T00:20:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-metal-free-phosphor-blue-microsecond.html",
@@ -15265,30 +15374,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261213035423.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Antibiotic use from childhood linked to higher odds of IBS in young adulthood",
-"link": "https://www.sciencedaily.com/releases/2026/12/261213035423.htm",
-"tarih": "2026-12-18T00:41:36Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261214215242.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Fluctuating blood pressure may be more dangerous than previously thought",
-"link": "https://www.sciencedaily.com/releases/2026/12/261214215242.htm",
-"tarih": "2026-12-17T13:07:29Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261215225742.htm",
