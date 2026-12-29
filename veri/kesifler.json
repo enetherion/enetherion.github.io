@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T21:57:46Z",
+"guncellendi": "2026-12-29T23:52:57Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,66 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-ai-method-scans-3d-manual.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "New AI method turns rock scans into 3D models with less manual work",
+"link": "https://phys.org/news/2026-12-ai-method-scans-3d-manual.html",
+"tarih": "2026-12-29T23:40:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-rsv-vaccine-effectiveness-wanes-seasons.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "RSV vaccine effectiveness wanes but still provides protection over 2 seasons",
+"link": "https://medicalxpress.com/news/2026-12-rsv-vaccine-effectiveness-wanes-seasons.html",
+"tarih": "2026-12-29T23:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261229020627.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "The zombie fungus that inspired “The Last of Us” has a disturbing new secret",
+"link": "https://www.sciencedaily.com/releases/2026/12/261229020627.htm",
+"tarih": "2026-12-29T23:18:10Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261222034215.htm",
+"kaynak": "sd-tech",
+"kaynak_ad": "ScienceDaily · Computers & Math",
+"tur": "haber",
+"baslik": "The “impossible” LED breakthrough that could change everything",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222034215.htm",
+"tarih": "2026-12-29T23:07:29Z",
+"kredi": "ScienceDaily",
+"sim": "gaz",
+"alan": "teknoloji"
+},
+{
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261222034215.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "The “impossible” LED breakthrough that could change everything",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222034215.htm",
+"tarih": "2026-12-29T23:07:29Z",
+"kredi": "ScienceDaily",
+"sim": "gaz",
+"alan": "kimya"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-climate-reshapes-soil-carbon-composition.html",
 "kaynak": "physorg-bio",
@@ -12888,18 +12948,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-disrupted-tdp-protein-interactions-trigger.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Disrupted TDP-43 protein interactions trigger ALS-like changes in mice",
-"link": "https://medicalxpress.com/news/2026-12-disrupted-tdp-protein-interactions-trigger.html",
-"tarih": "2026-12-25T15:10:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261219011215.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -13830,18 +13878,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Pakistan's expanding urban sprawl threatens sea turtle nests",
-"link": "https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
-"tarih": "2026-12-23T12:00:06Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261222034052.htm",
