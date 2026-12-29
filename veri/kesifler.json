@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T17:06:55Z",
+"guncellendi": "2026-12-29T17:59:59Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -2433,6 +2433,32 @@
 "link": "https://elifesciences.org/articles/114117",
 "tarih": "2026-12-29T00:00:00Z",
 "kredi": "eLife (CC BY 4.0)",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "elife:https://elifesciences.org/articles/108403",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "A retrospective analysis of 400 publications reveals patterns of irreplicability across an entire life sciences research field",
+"link": "https://elifesciences.org/articles/108403",
+"tarih": "2026-12-29T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "The ReproSci project is an expert assessment of the conceptual replicability of 400 papers published between 1959 and 2011 in the field of Drosophila immunity. 61% of claims were verified, while only 7% were not replicable, a replicability rate higher than previous assessments. Notably, 24% of claims had never been…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "elife:https://elifesciences.org/articles/108404",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Assessing the replicability of scientific claims in Drosophila immunity through an analysis of 400 publications",
+"link": "https://elifesciences.org/articles/108404",
+"tarih": "2026-12-29T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "Drosophila immunity has been the focus of intense study and has impacted other research fields, including innate immunity and agriculturally or epidemiologically relevant investigations of insect pests and vectors. We have performed a reproducibility project that analyzes the conceptual replicability of claims from…",
 "sim": null,
 "alan": "biyoloji"
 },
@@ -12748,42 +12774,6 @@
 ],
 "yer": "Water Quality Research Journal",
 "sim": "gorelilik",
-"alan": "yer"
-},
-{
-"id": "openalex:W7254264593",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Comparing Sensor Configuration and Machine Learning Algorithms for Interpretable Sugarcane Mapping in Lower Northern Thailand",
-"link": "https://doi.org/10.52939/ijg.v22i12(a).5339",
-"yazar": "D. Shang, C. Umponstira, K. Iamsaard +3",
-"tarih": "2026-12-26T00:00:00Z",
-"ozet": "Accurate sugarcane mapping is important for agricultural management and environmental monitoring, yet classification remains challenging in heterogeneous tropical landscapes where crops exhibit overlapping spectral characteristics. Systematic evaluations that distinguish the effects of sensor configuration from…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TH"
-],
-"yer": "International Journal of Geoinformatics",
-"sim": "optik",
-"alan": "yer"
-},
-{
-"id": "openalex:W7254298062",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Mapping Flood Inundation Dynamics in the Downstream Ba River Floodplain, Phu Yen Province, Vietnam, Using Multi-Temporal Sentinel-2 Imagery",
-"link": "https://doi.org/10.52939/ijg.v22i12(a).5335",
-"yazar": "A.T.T. Phan, X.H.N. Tran, T.T. Le",
-"tarih": "2026-12-26T00:00:00Z",
-"ozet": "The lower Ba River floodplain in Phu Yen Province, Vietnam, contains agricultural land and settlements along the Da Rang River. Overbank flooding can inundate both, and water may remain in low-lying areas after river levels fall. This study mapped flood expansion, recession, and remaining surface water using…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"VN"
-],
-"yer": "International Journal of Geoinformatics",
-"sim": null,
 "alan": "yer"
 },
 {
