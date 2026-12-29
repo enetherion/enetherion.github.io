@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T15:06:33Z",
+"guncellendi": "2026-12-29T16:05:32Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,79 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-blood-stem-cell-discovery-insights.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Blood stem cell discovery offers new insights into childhood blood diseases",
+"link": "https://medicalxpress.com/news/2026-12-blood-stem-cell-discovery-insights.html",
+"tarih": "2026-12-29T16:00:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-age-macular-degeneration-linked-broader.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Age-related macular degeneration linked with broader changes in immunity",
+"link": "https://medicalxpress.com/news/2026-12-age-macular-degeneration-linked-broader.html",
+"tarih": "2026-12-29T16:00:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-ai-maize-leaf-diseases-pests.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "AI model spots maize leaf diseases and pests from field photos",
+"link": "https://phys.org/news/2026-12-ai-maize-leaf-diseases-pests.html",
+"tarih": "2026-12-29T16:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-revealing-hidden-electronic-redistribution-nickel.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Revealing the hidden electronic redistribution behind nickel-catalyzed urea oxidation",
+"link": "https://phys.org/news/2026-12-revealing-hidden-electronic-redistribution-nickel.html",
+"tarih": "2026-12-29T15:40:04Z",
+"kredi": "Phys.org",
+"sim": "devre",
+"alan": "kimya"
+},
+{
+"id": "nasa:https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "Dramatic, Colorful Scene in Orion A",
+"link": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
+"tarih": "2026-12-29T15:23:02Z",
+"kredi": "NASA",
+"ozet": "Orion A, a giant cloud of interstellar gas and dust, is featured in this image released on Dec. 16, 2026. Clouds like this are ideal locations for star formation. X-rays from the Chandra X-ray Observatory and ESA’s (European Space Agency) XMM-Newton (pink and purple) reveal young stars that send bursts of X-rays and…",
+"sim": "gaz",
+"alan": "uzay"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-link-brain-depression-classification.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Researchers teach AI to link brain structure and activity, improving depression classification",
+"link": "https://medicalxpress.com/news/2026-12-ai-link-brain-depression-classification.html",
+"tarih": "2026-12-29T15:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-solar-affects-earth-upper-atmosphere.html",
 "kaynak": "physorg-earth",
@@ -2193,6 +2266,18 @@
 "sim": null,
 "alan": "teknoloji",
 "oa": "https://arxiv.org/pdf/2603.15987"
+},
+{
+"id": "elife:https://elifesciences.org/articles/114117",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Correction: Mechanical instability and interfacial energy drive biofilm morphogenesis",
+"link": "https://elifesciences.org/articles/114117",
+"tarih": "2026-12-29T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-vision-problems-popular-masks.html",
@@ -12545,22 +12630,6 @@
 "alan": "yer"
 },
 {
-"id": "openalex:W7253872573",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "[T-125] Autonomy as Protection against Closure",
-"link": "https://doi.org/10.5281/zenodo.25494999",
-"yazar": "Erystela Thevale",
-"tarih": "2026-12-26T00:00:00Z",
-"ozet": "We define autonomy as protection against closure and describe the requirements for a general-purpose learning system. Files:- T-125_en_combined.pdf: English main text and supplementary material in a single file, with line numbers (recommended for reviewers)- T-125_core_en.pdf / T-125_core_ja.pdf: Main text…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-brighter-night-neighborhood-linked-faster.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -12775,42 +12844,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-nerve-implant-triggers-urination-rats.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Nerve implant triggers urination in rats with spinal cord injuries",
-"link": "https://medicalxpress.com/news/2026-12-nerve-implant-triggers-urination-rats.html",
-"tarih": "2026-12-24T19:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-chatbots-abandon-safe-medical.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "AI chatbots abandon safe medical advice when facing patient resistance",
-"link": "https://medicalxpress.com/news/2026-12-ai-chatbots-abandon-safe-medical.html",
-"tarih": "2026-12-24T19:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-mental-health.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "How to take care of your mental health",
-"link": "https://medicalxpress.com/news/2026-12-mental-health.html",
-"tarih": "2026-12-24T18:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-parasite-rewrites-protein-production.html",
@@ -13601,18 +13634,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-male-birds-spy-neighbors.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Cheated male birds spy on their neighbors more often",
-"link": "https://phys.org/news/2026-12-male-birds-spy-neighbors.html",
-"tarih": "2026-12-23T14:20:06Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-combine-antibiotic-metals-track-drug.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -14073,18 +14094,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "beyin"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-white-cooler-summer.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Do white clothes actually keep us cooler in summer? Not always",
-"link": "https://phys.org/news/2026-12-white-cooler-summer.html",
-"tarih": "2026-12-22T15:20:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "kimya"
 },
 {
 "id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261213035426.htm",
