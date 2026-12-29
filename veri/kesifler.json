@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T12:00:19Z",
+"guncellendi": "2026-12-29T13:23:23Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,126 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-shoulder-arthritis-rays-adults-pain.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Shoulder arthritis is often found on X-rays even in adults without pain",
+"link": "https://medicalxpress.com/news/2026-12-shoulder-arthritis-rays-adults-pain.html",
+"tarih": "2026-12-29T13:20:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-pink-chemistry-christmas-ham.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Why is it pink, and why does it smell like that? The chemistry of Christmas ham",
+"link": "https://phys.org/news/2026-12-pink-chemistry-christmas-ham.html",
+"tarih": "2026-12-29T13:20:02Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-insulin-resistance-transition-menopause.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Insulin resistance accelerates during the transition into menopause, new study shows",
+"link": "https://medicalxpress.com/news/2026-12-insulin-resistance-transition-menopause.html",
+"tarih": "2026-12-29T13:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-plastic-wildlife-lake-reveals.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Floating plastic may be a breeding trap for some wildlife, lake experiment reveals",
+"link": "https://phys.org/news/2026-12-plastic-wildlife-lake-reveals.html",
+"tarih": "2026-12-29T13:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-plastic-wildlife-lake-reveals.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Floating plastic may be a breeding trap for some wildlife, lake experiment reveals",
+"link": "https://phys.org/news/2026-12-plastic-wildlife-lake-reveals.html",
+"tarih": "2026-12-29T13:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-reveals-jcmir156-role-architecture-seed.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Study reveals JcmiR156's role in regulating plant architecture and seed yield in 'promising biodiesel feedstock'",
+"link": "https://phys.org/news/2026-12-reveals-jcmir156-role-architecture-seed.html",
+"tarih": "2026-12-29T12:40:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-preclinical-explores-drug-obesity-atrial.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Preclinical study explores a drug target for obesity-related atrial fibrillation",
+"link": "https://medicalxpress.com/news/2026-12-preclinical-explores-drug-obesity-atrial.html",
+"tarih": "2026-12-29T12:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-fat-heart-uncover-cardiovascular.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "AI measures fat around the heart to uncover signs of cardiovascular risk",
+"link": "https://medicalxpress.com/news/2026-12-ai-fat-heart-uncover-cardiovascular.html",
+"tarih": "2026-12-29T12:20:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-mouse-brain-unveils-specialized-circuits.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Mouse brain map unveils connections between specialized circuits",
+"link": "https://medicalxpress.com/news/2026-12-mouse-brain-unveils-specialized-circuits.html",
+"tarih": "2026-12-29T12:20:01Z",
+"kredi": "Medical Xpress",
+"sim": "devre",
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-tool-older-adults-protein-intake.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "New tool assesses older adults' protein intake",
+"link": "https://medicalxpress.com/news/2026-12-tool-older-adults-protein-intake.html",
+"tarih": "2026-12-29T12:00:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-cannabis-linked-psychosis-distinct-pattern.html",
 "kaynak": "medxpress",
@@ -12741,54 +12861,6 @@
 "alan": "kimya"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-heard-app-dj-vu.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Heard this one before? New app predicts déjà vu",
-"link": "https://medicalxpress.com/news/2026-12-heard-app-dj-vu.html",
-"tarih": "2026-12-24T14:20:03Z",
-"kredi": "Medical Xpress",
-"sim": "roket",
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-pupil-size-lapses-older-adults.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Pupil size can help predict listening lapses in older adults",
-"link": "https://medicalxpress.com/news/2026-12-pupil-size-lapses-older-adults.html",
-"tarih": "2026-12-24T14:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-australians-poo-saliva-dna.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Too many Australians may be avoiding their 'poo test'—a new saliva DNA test could change that",
-"link": "https://medicalxpress.com/news/2026-12-australians-poo-saliva-dna.html",
-"tarih": "2026-12-24T14:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-multicomponent-workplace-physical.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Development of a low-cost, multicomponent workplace program to promote physical activity",
-"link": "https://medicalxpress.com/news/2026-12-multicomponent-workplace-physical.html",
-"tarih": "2026-12-24T13:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-age-predictor-success-guinea-baboons.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -12799,30 +12871,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-gift-volunteering-ways.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "The gift of volunteering goes two ways",
-"link": "https://medicalxpress.com/news/2026-12-gift-volunteering-ways.html",
-"tarih": "2026-12-24T13:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-affects-mood-energy-architecture-brain.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Building design affects our mood and energy—what architecture can learn from brain science",
-"link": "https://medicalxpress.com/news/2026-12-affects-mood-energy-architecture-brain.html",
-"tarih": "2026-12-24T13:00:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-gallium-oxide-detector-energy-resolution.html",
@@ -13541,18 +13589,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Pakistan's expanding urban sprawl threatens sea turtle nests",
-"link": "https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
-"tarih": "2026-12-23T12:00:06Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-pakistan-urban-sprawl-threatens-sea.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -13563,18 +13599,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-fish-biologists-tiny-endangered-species.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Fish responders: How biologists saved a tiny endangered species after the Palisades Fire",
-"link": "https://phys.org/news/2026-12-fish-biologists-tiny-endangered-species.html",
-"tarih": "2026-12-23T12:00:03Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261222034052.htm",
@@ -13906,18 +13930,6 @@
 "alan": "yer"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-field-pesticide-exposure-heavier-toll.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Field experiment pinpoints when pesticide exposure takes a heavier toll on bumblebee colonies",
-"link": "https://phys.org/news/2026-12-field-pesticide-exposure-heavier-toll.html",
-"tarih": "2026-12-22T19:20:06Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261216074042.htm",
 "kaynak": "sd-matter",
 "kaynak_ad": "ScienceDaily · Matter & Energy",
@@ -14195,18 +14207,6 @@
 "tarih": "2026-12-22T00:20:05Z",
 "kredi": "Phys.org",
 "sim": null,
-"alan": "kimya"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-elements-idle-surface-atomically-thin.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Mixing two elements activates the idle surface of an atomically thin catalyst",
-"link": "https://phys.org/news/2026-12-elements-idle-surface-atomically-thin.html",
-"tarih": "2026-12-22T00:20:01Z",
-"kredi": "Phys.org",
-"sim": "gaz",
 "alan": "kimya"
 },
 {
