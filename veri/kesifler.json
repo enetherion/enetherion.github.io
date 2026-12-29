@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T20:08:43Z",
+"guncellendi": "2026-12-29T21:57:46Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,55 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-climate-reshapes-soil-carbon-composition.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Climate warming reshapes soil organic carbon composition, global study finds",
+"link": "https://phys.org/news/2026-12-climate-reshapes-soil-carbon-composition.html",
+"tarih": "2026-12-29T21:40:01Z",
+"kredi": "Phys.org",
+"sim": "gorelilik",
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-climate-reshapes-soil-carbon-composition.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Climate warming reshapes soil organic carbon composition, global study finds",
+"link": "https://phys.org/news/2026-12-climate-reshapes-soil-carbon-composition.html",
+"tarih": "2026-12-29T21:40:01Z",
+"kredi": "Phys.org",
+"sim": "gorelilik",
+"alan": "yer"
+},
+{
+"id": "nasa:https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "NASA Awards Program Analysis, Support Services Contract",
+"link": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+"tarih": "2026-12-29T21:05:59Z",
+"kredi": "NASA",
+"ozet": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with cost-plus-fixed-fee task orders has a minimum ordering value of $1 million and a maximum ordering value of $495 million. The…",
+"sim": null,
+"alan": "uzay"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-hours.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Still tired after 10 hours of sleep? Here's what could be behind it",
+"link": "https://medicalxpress.com/news/2026-12-hours.html",
+"tarih": "2026-12-29T21:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-women-small-men-people-sizes.html",
 "kaynak": "medxpress",
@@ -12851,18 +12900,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-crispr-gene-years-relief-severe.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "CRISPR gene editing delivers years of relief from severe sickle cell crises",
-"link": "https://medicalxpress.com/news/2026-12-crispr-gene-years-relief-severe.html",
-"tarih": "2026-12-25T13:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261219011215.htm",
 "kaynak": "sd-health",
 "kaynak_ad": "ScienceDaily · Health",
@@ -13711,18 +13748,6 @@
 "alan": "teknoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-artificial-hedges-bees-pollinate.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Artificial hedges can help bees pollinate flowers",
-"link": "https://phys.org/news/2026-12-artificial-hedges-bees-pollinate.html",
-"tarih": "2026-12-23T15:00:08Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-tides-dec-pacific-coast.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -13867,18 +13892,6 @@
 "kredi": "ESA",
 "sim": "yorunge",
 "alan": "uzay"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "El Niño–linked drought robbing Mozambican farmers of livelihoods",
-"link": "https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
-"tarih": "2026-12-23T07:20:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
