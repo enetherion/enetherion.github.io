@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T19:16:55Z",
+"guncellendi": "2026-12-29T20:08:43Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-women-small-men-people-sizes.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Women aren't 'small men,' and people come in all sizes. So why does medicine use a 70kg male 'reference body'?",
+"link": "https://medicalxpress.com/news/2026-12-women-small-men-people-sizes.html",
+"tarih": "2026-12-29T19:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-historic-breakthrough-years-telescopes-sweden.html",
 "kaynak": "physorg-earth",
@@ -12873,18 +12885,6 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-china-lab-mers-cases.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "China shares lab findings on MERS cases: WHO",
-"link": "https://medicalxpress.com/news/2026-12-china-lab-mers-cases.html",
-"tarih": "2026-12-25T11:50:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-expert-venezuela-twin-quakes.html",
