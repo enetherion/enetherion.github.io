@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T11:07:34Z",
+"guncellendi": "2026-12-29T12:00:19Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-cannabis-linked-psychosis-distinct-pattern.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Cannabis-linked psychosis shows a distinct pattern of symptoms",
+"link": "https://medicalxpress.com/news/2026-12-cannabis-linked-psychosis-distinct-pattern.html",
+"tarih": "2026-12-29T11:20:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-body.html",
 "kaynak": "medxpress",
@@ -12808,18 +12820,6 @@
 "baslik": "Building design affects our mood and energy—what architecture can learn from brain science",
 "link": "https://medicalxpress.com/news/2026-12-affects-mood-energy-architecture-brain.html",
 "tarih": "2026-12-24T13:00:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-gut-bacteria-linked-cognitive-function.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Gut bacteria linked to cognitive function in Okinawa's older adults",
-"link": "https://medicalxpress.com/news/2026-12-gut-bacteria-linked-cognitive-function.html",
-"tarih": "2026-12-24T12:40:03Z",
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
