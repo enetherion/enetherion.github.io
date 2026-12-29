@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T17:59:59Z",
+"guncellendi": "2026-12-29T19:16:55Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-historic-breakthrough-years-telescopes-sweden.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Historic breakthrough: 40 years ago, telescopes in Sweden and the US proved that Earth's tectonic plates are moving",
+"link": "https://phys.org/news/2026-12-historic-breakthrough-years-telescopes-sweden.html",
+"tarih": "2026-12-29T18:40:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-brain-proteins-clues-alcohol-disorder.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Brain proteins provide new clues about alcohol use disorder",
+"link": "https://medicalxpress.com/news/2026-12-brain-proteins-clues-alcohol-disorder.html",
+"tarih": "2026-12-29T18:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-4d-polarization-holography-redefining-ecological.html",
 "kaynak": "physorg-bio",
@@ -417,6 +441,76 @@
 "link": "https://phys.org/news/2026-12-history-humble-pie-thrown-medieval.html",
 "tarih": "2026-12-29T14:00:01Z",
 "kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015039",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Air travel and commuting data improve epidemic onset forecasts of fast-spreading pathogens in a continental scale model",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015039",
+"tarih": "2026-12-29T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Matteo Perini, Teresa K. Yamana, Jeffrey Shaman",
+"ozet": "by Matteo Perini, Teresa K. Yamana, Jeffrey Shaman For mathematical models of infectious disease, predictive skill depends on the fidelity and specificity of model representation of processes affecting transmission, including human mobility. We previously developed an SEIR-EAKF metapopulation model for simulation of…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015031",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Harnessing the power of small big data with machine learning to advance the 3Rs of animal research",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015031",
+"tarih": "2026-12-29T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Jessica A. Belser, Troy J. Kieran, Taronna R. Maines",
+"ozet": "by Jessica A. Belser, Troy J. Kieran, Taronna R. Maines Machine learning represents a promising but underutilized opportunity to support the 3Rs (reduction, refinement, and replacement) governing animal research. We discuss how previously conducted in vivo studies may be leveraged to both improve the rigor of past…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014986",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Retinotopic scaffolding of high-level vision",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014986",
+"tarih": "2026-12-29T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Nicholas M. Blauch, Marlene Behrmann, David C. Plaut",
+"ozet": "by Nicholas M. Blauch, Marlene Behrmann, David C. Plaut Functional specialization within high-level vision is reflected in the topographic organization of the ventral temporal cortex (VTC). The presence and consistent locations of small areas that respond selectively to particular visual categories – such as faces and…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-climate:https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0001122",
+"kaynak": "plos-climate",
+"kaynak_ad": "PLOS Climate",
+"tur": "makale",
+"baslik": "Moving academia towards its safe and just space: Reflections on activating scientists",
+"link": "https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0001122",
+"tarih": "2026-12-29T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Anne E. Urai, Clare Kelly",
+"ozet": "by Anne E. Urai, Clare Kelly Universities have immense potential to lead transformative climate action, yet they are largely failing to do so. We previously identified academic culture—with its focus on commercialization, metrics, and competitiveness—as an impediment to academic climate action. Building on Kate…",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "plos-climate:https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0000959",
+"kaynak": "plos-climate",
+"kaynak_ad": "PLOS Climate",
+"tur": "makale",
+"baslik": "Beyond denial: Attitudinal barriers to climate mitigation in academia",
+"link": "https://journals.plos.org/climate/article?id=10.1371/journal.pclm.0000959",
+"tarih": "2026-12-29T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Tamara Ben-Ari, Julien Troiville, Lydiane Agier",
+"ozet": "by Tamara Ben-Ari, Julien Troiville, Lydiane Agier Despite widespread awareness and concern about the climate crisis in academia, mitigation policies in universities and research institutions remain limited. Using a national survey of 4,688 academics and research personnel in France, we examine this gap through four…",
 "sim": null,
 "alan": "yer"
 },
@@ -12685,98 +12779,6 @@
 "oa": "https://czasopisma.umlub.pl/curipms/article/download/3327/3343"
 },
 {
-"id": "openalex:W7254307586",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "Structural Lineament Analysis of the Tanger-Tetouan Internal Rif (Morocco) using Landsat Imagery: Insights into Brittle Deformation Patterns",
-"link": "https://doi.org/10.52939/ijg.v22i12(a).5337",
-"yazar": "M. Moussa, L. Boudad, S. Mouljebouj +2",
-"tarih": "2026-12-26T00:00:00Z",
-"ozet": "The Tanger–Tetouan Internal Rif of northern Morocco is characterized by complex lithotectonic assemblages and a regional network of linear features observable in satellite imagery. This study examines lineament orientations and their apparent spatial distribution using a reported Landsat 8 OLI processing workflow…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MA"
-],
-"yer": "International Journal of Geoinformatics",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "openalex:W4413243326",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Heavy metals in urban tap water of Chittagong City Corporation: levels, sources, and human health risk assessment",
-"link": "https://doi.org/10.2166/ws.2026.236",
-"yazar": "M. Safiur Rahman, M. Safiur Rahman, Farooq Ahmed Khan +6",
-"tarih": "2026-12-26T00:00:00Z",
-"ozet": "Rapid urbanization and industrial expansion in Chittagong City, Bangladesh, have raised concerns about the safety of municipal water supplies, particularly heavy metal contamination. This study assessed concentrations of twenty heavy metals (As, Cr, Cu, Fe, Mn, Ni, Pb, Zn, Ag, Al, B, Ba, Co, Mo, Sb, Se, Sn, Sr, Ti…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"BD"
-],
-"yer": "Water Science & Technology Water Supply",
-"sim": "gaz",
-"alan": "yer",
-"oa": "https://doi.org/10.2139/ssrn.5383581"
-},
-{
-"id": "openalex:W7251535544",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Edukasi Pemilahan Sampah Organik dan Nonorganik melalui Bank Sampah SDN 2 Mantang",
-"link": "https://openalex.org/W7251535544",
-"yazar": "Isnaini, Lilis Regina Putri Putri, Erni Yulianti +3",
-"tarih": "2026-12-26T00:00:00Z",
-"ozet": "Waste is one of the environmental problems that needs attention from an early age, particularly through environmental education in elementary schools. Limited understanding of the differences between organic and inorganic waste may cause improper waste management and potentially lead to environmental pollution.…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID"
-],
-"yer": "Kamane: Jurnal Pengabdian Masyarakat",
-"sim": null,
-"alan": "yer",
-"oa": "https://sangiangglobalnusantara.or.id/KJPM/article/download/204/149"
-},
-{
-"id": "openalex:W7254247756",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "GIS-Based Mapping and Topological Quality Control of Irrigation Networks in Fergana Region, Uzbekistan",
-"link": "https://doi.org/10.52939/ijg.v22i12(a).5345",
-"yazar": "D. Mamanazarova, S. Mirzaakhmedov, K. Khakimova +4",
-"tarih": "2026-12-26T00:00:00Z",
-"ozet": "Irrigation network geodatabases are increasingly compiled from imagery, field surveys and agency records, but their topological quality is rarely measured. Published irrigation geodatabase studies usually report network length and feature counts, while connectivity errors are corrected during editing without being…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"UZ"
-],
-"yer": "International Journal of Geoinformatics",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "openalex:W7254254049",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "The aesthetic-toxicological paradox of urban rainwater harvesting: health risks and citizens' perceptions",
-"link": "https://doi.org/10.2166/wqrj.2026.305",
-"yazar": "Prajwal Acharya, Preju Khanal, Bijay Kumar Thapa +2",
-"tarih": "2026-12-26T00:00:00Z",
-"ozet": "Diagram links direct, stored and treated rainwater with WQI, microbial findings, child and adult health risks, adoption barriers and proposed management measures. This study assessed harvested rainwater in Kathmandu Valley using an integrated approach of water quality assessment, human health risk assessment (HHRA)…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"NP"
-],
-"yer": "Water Quality Research Journal",
-"sim": "gorelilik",
-"alan": "yer"
-},
-{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-brighter-night-neighborhood-linked-faster.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -12953,18 +12955,6 @@
 "link": "https://www.sciencedaily.com/releases/2026/12/261214215235.htm",
 "tarih": "2026-12-25T03:27:26Z",
 "kredi": "ScienceDaily",
-"sim": "gaz",
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-workout-breast-richer-molecules-newborn.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A workout could make breast milk richer in molecules that support newborn metabolism",
-"link": "https://medicalxpress.com/news/2026-12-workout-breast-richer-molecules-newborn.html",
-"tarih": "2026-12-24T20:20:03Z",
-"kredi": "Medical Xpress",
 "sim": "gaz",
 "alan": "tip"
 },
@@ -13886,18 +13876,6 @@
 "baslik": "El Niño–linked drought robbing Mozambican farmers of livelihoods",
 "link": "https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
 "tarih": "2026-12-23T07:20:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-dead-peru-mudslide-linked-el.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "At least 31 dead in new Peru mudslide linked to El Niño",
-"link": "https://phys.org/news/2026-12-dead-peru-mudslide-linked-el.html",
-"tarih": "2026-12-23T06:50:01Z",
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
