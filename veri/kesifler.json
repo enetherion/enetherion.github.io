@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-29T13:23:23Z",
+"guncellendi": "2026-12-29T15:06:33Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,210 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-solar-affects-earth-upper-atmosphere.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "How solar radiation affects the Earth's upper atmosphere and satellite movement",
+"link": "https://phys.org/news/2026-12-solar-affects-earth-upper-atmosphere.html",
+"tarih": "2026-12-29T15:00:06Z",
+"kredi": "Phys.org",
+"sim": "ruzgar",
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-unusual-ways-die-early-modern.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "10 unusual ways to die in early modern London—and what they reveal about how people explained death",
+"link": "https://medicalxpress.com/news/2026-12-unusual-ways-die-early-modern.html",
+"tarih": "2026-12-29T15:00:03Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-video-game-neuroscientists-brain-area.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Using a video game, neuroscientists map every brain area we use to navigate the world",
+"link": "https://medicalxpress.com/news/2026-12-video-game-neuroscientists-brain-area.html",
+"tarih": "2026-12-29T14:40:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-method-cities-sources-neighborhood-air.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "New mapping method helps cities pinpoint sources of neighborhood air pollution",
+"link": "https://phys.org/news/2026-12-method-cities-sources-neighborhood-air.html",
+"tarih": "2026-12-29T14:40:05Z",
+"kredi": "Phys.org",
+"sim": "yorunge",
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-people-trauma-recovery.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Some people find new meaning after trauma, but it's not a test of recovery",
+"link": "https://medicalxpress.com/news/2026-12-people-trauma-recovery.html",
+"tarih": "2026-12-29T14:40:03Z",
+"kredi": "Medical Xpress",
+"sim": "gorelilik",
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-offshore-generators-ocean-electricity-beaches.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Offshore generators could turn ocean waves into electricity while helping beaches hold onto sand",
+"link": "https://phys.org/news/2026-12-offshore-generators-ocean-electricity-beaches.html",
+"tarih": "2026-12-29T14:40:01Z",
+"kredi": "Phys.org",
+"sim": "dalgalar",
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-root-microneedle-patch-stays-mouth.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Researchers develop root-inspired microneedle patch that stays attached, even inside the mouth",
+"link": "https://medicalxpress.com/news/2026-12-root-microneedle-patch-stays-mouth.html",
+"tarih": "2026-12-29T14:20:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-corncob-valuable-industrial-chemicals.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Corncob waste can produce valuable industrial chemicals",
+"link": "https://phys.org/news/2026-12-corncob-valuable-industrial-chemicals.html",
+"tarih": "2026-12-29T14:20:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-corncob-valuable-industrial-chemicals.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Corncob waste can produce valuable industrial chemicals",
+"link": "https://phys.org/news/2026-12-corncob-valuable-industrial-chemicals.html",
+"tarih": "2026-12-29T14:20:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-trackers-substitute-scores-health-goals.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Fitness trackers substitute scores for health goals—stressing users and undermining their judgment",
+"link": "https://medicalxpress.com/news/2026-12-trackers-substitute-scores-health-goals.html",
+"tarih": "2026-12-29T14:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-mechanism-severity-burkholderia-infections.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Researchers discover a novel mechanism that could reduce the severity of Burkholderia infections",
+"link": "https://medicalxpress.com/news/2026-12-mechanism-severity-burkholderia-infections.html",
+"tarih": "2026-12-29T14:00:10Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-reverse-aging-heart.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Is it possible to slow or reverse aging? When it comes to your heart, the answer is 'yes'",
+"link": "https://medicalxpress.com/news/2026-12-reverse-aging-heart.html",
+"tarih": "2026-12-29T14:00:08Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-sheep-blood-traditional-lime-mortars.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Waste sheep blood could give traditional lime mortars a water-resistant makeover",
+"link": "https://phys.org/news/2026-12-sheep-blood-traditional-lime-mortars.html",
+"tarih": "2026-12-29T14:00:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-sheep-blood-traditional-lime-mortars.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Waste sheep blood could give traditional lime mortars a water-resistant makeover",
+"link": "https://phys.org/news/2026-12-sheep-blood-traditional-lime-mortars.html",
+"tarih": "2026-12-29T14:00:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-history-humble-pie-thrown-medieval.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "The history of eating humble pie: Nothing got thrown away after a medieval Christmas feast",
+"link": "https://phys.org/news/2026-12-history-humble-pie-thrown-medieval.html",
+"tarih": "2026-12-29T14:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-strategy-treatment-resistance-breast-cancer.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Study identifies new strategy to overcome treatment resistance in breast cancer",
+"link": "https://medicalxpress.com/news/2026-12-strategy-treatment-resistance-breast-cancer.html",
+"tarih": "2026-12-29T13:40:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-dont-neurobiological-autism.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "What we know (and don't know) about the neurobiological origins of autism",
+"link": "https://medicalxpress.com/news/2026-12-dont-neurobiological-autism.html",
+"tarih": "2026-12-29T13:40:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-shoulder-arthritis-rays-adults-pain.html",
 "kaynak": "medxpress",
@@ -12645,30 +12849,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-mitochondrial-protein-rogue-rna-unwanted.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "A mitochondrial protein prevents rogue RNA from setting off an unwanted immune response",
-"link": "https://medicalxpress.com/news/2026-12-mitochondrial-protein-rogue-rna-unwanted.html",
-"tarih": "2026-12-24T17:40:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-synapse-reveals-hidden-architecture-brain.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Synapse map reveals the hidden architecture of the brain's signaling stations",
-"link": "https://medicalxpress.com/news/2026-12-synapse-reveals-hidden-architecture-brain.html",
-"tarih": "2026-12-24T17:20:04Z",
-"kredi": "Medical Xpress",
-"sim": "gaz",
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-molecular-sensor-similar-gas-molecules.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -12681,30 +12861,6 @@
 "alan": "kimya"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-brain-cell-obesity-drugs-nausea.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Brain cell map points to obesity drugs with fewer nausea-related side effects",
-"link": "https://medicalxpress.com/news/2026-12-brain-cell-obesity-drugs-nausea.html",
-"tarih": "2026-12-24T17:00:06Z",
-"kredi": "Medical Xpress",
-"sim": "gaz",
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-qa-oral-cancer-vaccines.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Q&A: The challenge of developing oral cancer vaccines",
-"link": "https://medicalxpress.com/news/2026-12-qa-oral-cancer-vaccines.html",
-"tarih": "2026-12-24T17:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-screens-storage-scenarios-faster-full.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -12715,30 +12871,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-hells-hard-cancer-cells-dna.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "HELLS is hard to miss as it helps cancer cells repair DNA damage",
-"link": "https://medicalxpress.com/news/2026-12-hells-hard-cancer-cells-dna.html",
-"tarih": "2026-12-24T16:20:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-window-human-brain-personalized-treatments.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "New window into the human brain could unlock personalized treatments for depression",
-"link": "https://medicalxpress.com/news/2026-12-window-human-brain-personalized-treatments.html",
-"tarih": "2026-12-24T16:00:08Z",
-"kredi": "Medical Xpress",
-"sim": "gaz",
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-bacteria-defenses-viruses-potential-hurdle.html",
@@ -12763,42 +12895,6 @@
 "kredi": "Phys.org",
 "sim": "ses",
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-mouse-reveals-immune-adverse-events.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Mouse model reveals systemic immune-related adverse events of radioimmunotherapy",
-"link": "https://medicalxpress.com/news/2026-12-mouse-reveals-immune-adverse-events.html",
-"tarih": "2026-12-24T16:00:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Genetic risk for depression consistently linked to heart and metabolic disease",
-"link": "https://medicalxpress.com/news/2026-12-genetic-depression-linked-heart-metabolic.html",
-"tarih": "2026-12-24T15:00:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-fruit-flies-explore-enzymes.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Using fruit flies to explore how enzymes may regulate sleep",
-"link": "https://medicalxpress.com/news/2026-12-fruit-flies-explore-enzymes.html",
-"tarih": "2026-12-24T15:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-human-brain-plasticity-maturation-unique.html",
@@ -13529,18 +13625,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-zealand-neighborhoods-hotter-planners-room.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "New Zealand neighborhoods are getting hotter: Planners must make room for trees and wildlife",
-"link": "https://phys.org/news/2026-12-zealand-neighborhoods-hotter-planners-room.html",
-"tarih": "2026-12-23T13:40:06Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-zealand-neighborhoods-hotter-planners-room.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -13784,30 +13868,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-contrail-predictor-global-flights.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "'Contrail predictor' could help reduce global warming from flights",
-"link": "https://phys.org/news/2026-12-contrail-predictor-global-flights.html",
-"tarih": "2026-12-22T22:20:08Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-rare-cyclone-pair-straddles-equator.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Rare cyclone pair straddles the equator, where tropical storms usually struggle to form",
-"link": "https://phys.org/news/2026-12-rare-cyclone-pair-straddles-equator.html",
-"tarih": "2026-12-22T22:10:04Z",
-"kredi": "Phys.org",
-"sim": "yorunge",
-"alan": "yer"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-phase-century-energy-efficient.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13833,18 +13893,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-events-year-advance.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Record-breaking heat events can be predicted up to a year in advance, new study shows",
-"link": "https://phys.org/news/2026-12-events-year-advance.html",
-"tarih": "2026-12-22T21:40:02Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-accurate-ai-protein-fragments-benchmark.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13855,30 +13903,6 @@
 "kredi": "Phys.org",
 "sim": "optik",
 "alan": "kimya"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-nepal-deadly-himalayan-valleys-unstable.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Nepal's deadly flood is a warning for Himalayan valleys below unstable slopes, scientists say",
-"link": "https://phys.org/news/2026-12-nepal-deadly-himalayan-valleys-unstable.html",
-"tarih": "2026-12-22T21:30:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-hidden-fashion-rental-circulation.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "The hidden work that keeps fashion rental in circulation",
-"link": "https://phys.org/news/2026-12-hidden-fashion-rental-circulation.html",
-"tarih": "2026-12-22T21:10:03Z",
-"kredi": "Phys.org",
-"sim": "ses",
-"alan": "yer"
 },
 {
 "id": "nasa:https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
@@ -13916,18 +13940,6 @@
 "kredi": "Phys.org",
 "sim": "roket",
 "alan": "kimya"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Using deep learning to determine substrate types in the Gulf of Alaska",
-"link": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
-"tarih": "2026-12-22T19:40:01Z",
-"kredi": "Phys.org",
-"sim": "dalgalar",
-"alan": "yer"
 },
 {
 "id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261216074042.htm",
@@ -14196,18 +14208,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "teknoloji"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-titanium-catalyst-polyester-bottles-reusable.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Titanium catalyst breaks down polyester in bottles and clothing into reusable chemicals",
-"link": "https://phys.org/news/2026-12-titanium-catalyst-polyester-bottles-reusable.html",
-"tarih": "2026-12-22T00:20:05Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "kimya"
 },
 {
 "id": "nasa:https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
