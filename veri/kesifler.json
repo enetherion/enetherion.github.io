@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-30T21:03:45Z",
+"guncellendi": "2026-12-30T21:58:44Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -55,19 +55,19 @@
 "oa-europe": 4,
 "oa-namerica": 5,
 "oa-med": 6,
-"oa-gen": 0,
-"oa-neuro": 0,
-"oa-psy": 0,
-"oa-chem": 0,
-"oa-mat": 0,
-"oa-earth": 0,
-"oa-env": 0,
-"oa-cs": 0,
-"oa-math": 0,
-"oa-agbio": 0,
-"oa-immuno": 0,
-"oa-energy": 0,
-"oa-eng": 0
+"oa-gen": 6,
+"oa-neuro": 6,
+"oa-psy": 6,
+"oa-chem": 6,
+"oa-mat": 6,
+"oa-earth": 6,
+"oa-env": 6,
+"oa-cs": 6,
+"oa-math": 6,
+"oa-agbio": 6,
+"oa-immuno": 6,
+"oa-energy": 6,
+"oa-eng": 6
 },
 "ogeler": [
 {
@@ -531,6 +531,19 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "nist:https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+"kaynak": "nist",
+"kaynak_ad": "NIST",
+"tur": "haber",
+"baslik": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+"link": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+"tarih": "2026-12-30T12:00:00Z",
+"kredi": "NIST",
+"ozet": "As noted in our recent Joint Statement, the U.S. government has determined that mathematical discoveries by US frontier SI labs have revealed novel findings that pose a risk to some traditional public key cryptography. Our assessment has not changed",
+"sim": "kuantum",
+"alan": "matematik"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-paraguay-river-locals-stay.html",
