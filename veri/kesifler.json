@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-30T15:07:18Z",
+"guncellendi": "2026-12-30T16:06:01Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-rare-eye-glp-linked-common.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Rare 'eye stroke' behind GLP-1 warning linked to common eye trait",
+"link": "https://medicalxpress.com/news/2026-12-rare-eye-glp-linked-common.html",
+"tarih": "2026-12-30T16:00:01Z",
+"kredi": "Medical Xpress",
+"sim": "optik",
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-bellbird-gum-tree-amazingly.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Can a bellbird really kill a gum tree? Amazingly, the answer is 'yes' (with some help)",
+"link": "https://phys.org/news/2026-12-bellbird-gum-tree-amazingly.html",
+"tarih": "2026-12-30T15:20:02Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-climate-complicating-world-poorest.html",
 "kaynak": "physorg-earth",
@@ -11578,18 +11602,6 @@
 "alan": "fizik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-bioprinting-method-skeletal-muscle-tiny.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "New bioprinting method builds skeletal muscle models with tiny blood vessels",
-"link": "https://medicalxpress.com/news/2026-12-bioprinting-method-skeletal-muscle-tiny.html",
-"tarih": "2026-12-28T17:02:17Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-technology-enables-gut-bacteria-environmental.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -13618,18 +13630,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-zebra-finches-brain-clock-songs.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Zebra finches use the same brain clock to remember songs and sing them",
-"link": "https://phys.org/news/2026-12-zebra-finches-brain-clock-songs.html",
-"tarih": "2026-12-23T21:20:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-cooling-captured-amines-ice-crystals.html",
