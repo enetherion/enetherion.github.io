@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-30T13:20:01Z",
+"guncellendi": "2026-12-30T15:07:18Z",
 "kaynak_durumu": {
-"nasa": 0,
+"nasa": 7,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -70,6 +70,90 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-climate-complicating-world-poorest.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "How climate change is complicating lending to some of the world's poorest",
+"link": "https://phys.org/news/2026-12-climate-complicating-world-poorest.html",
+"tarih": "2026-12-30T14:40:04Z",
+"kredi": "Phys.org",
+"sim": "dalgalar",
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-dont-year-eve-unsafe-celebration.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Don't let New Year's Eve become an unsafe celebration",
+"link": "https://medicalxpress.com/news/2026-12-dont-year-eve-unsafe-celebration.html",
+"tarih": "2026-12-30T14:40:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-gravity-seafloor-volcanoes-ocean-worlds.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "Gravity shapes seafloor volcanoes on ocean worlds",
+"link": "https://phys.org/news/2026-12-gravity-seafloor-volcanoes-ocean-worlds.html",
+"tarih": "2026-12-30T14:20:01Z",
+"kredi": "Phys.org",
+"sim": "yorunge",
+"alan": "yer"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-smaller-soil-aggregates-microbial-biomass.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Researchers find smaller soil aggregates hold more microbial biomass but less necromass carbon",
+"link": "https://phys.org/news/2026-12-smaller-soil-aggregates-microbial-biomass.html",
+"tarih": "2026-12-30T14:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-doctors-habits-reveal-nuanced-story.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Doctors' phone habits reveal a more nuanced story about the effects of screen time",
+"link": "https://medicalxpress.com/news/2026-12-doctors-habits-reveal-nuanced-story.html",
+"tarih": "2026-12-30T13:40:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-patients-high-endoscopists-colorectal-cancer.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Patients of high-performing endoscopists have lower colorectal cancer risk",
+"link": "https://medicalxpress.com/news/2026-12-patients-high-endoscopists-colorectal-cancer.html",
+"tarih": "2026-12-30T13:20:07Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "A nearly century-old museum skin confirms Kenya's legendary spotted marozi was a lion",
+"link": "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html",
+"tarih": "2026-12-30T13:20:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-unrelenting-storms-slam-california.html",
 "kaynak": "physorg-earth",
@@ -3019,6 +3103,19 @@
 "sim": null,
 "alan": "teknoloji",
 "oa": "https://www.nature.com/articles/s41599-026-09549-y_reference.pdf"
+},
+{
+"id": "elife:https://elifesciences.org/articles/113705",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Social identity matters in mentoring",
+"link": "https://elifesciences.org/articles/113705",
+"tarih": "2026-12-30T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "While mentorship is widely recognized as a critical mechanism for supporting racially minoritized trainees in STEM, mentoring relationships can inadvertently reinforce rather than disrupt existing racial inequities. Academic societies, which hold unique influence over disciplinary norms, are particularly well…",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-ai-method-scans-3d-manual.html",
@@ -11599,18 +11696,6 @@
 "alan": "uzay"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-scientists-nanoparticle-treatment-immune-cancer.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Scientists develop nanoparticle treatment to activate immune attack on cancer",
-"link": "https://medicalxpress.com/news/2026-12-scientists-nanoparticle-treatment-immune-cancer.html",
-"tarih": "2026-12-28T16:20:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-lipid-cell-membrane-receptor-quiet.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -11621,18 +11706,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-gamma-linolenic-acid-suppress-excessive.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Gamma-linolenic acid may help suppress excessive intestinal motility",
-"link": "https://medicalxpress.com/news/2026-12-gamma-linolenic-acid-suppress-excessive.html",
-"tarih": "2026-12-28T16:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.45091",
@@ -11647,18 +11720,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
 "alan": "uzay"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-fda-blood-accuracy-alzheimer-diagnosis.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "FDA-cleared blood test helps improve accuracy of Alzheimer's diagnosis",
-"link": "https://medicalxpress.com/news/2026-12-fda-blood-accuracy-alzheimer-diagnosis.html",
-"tarih": "2026-12-28T16:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-protein-early-human-embryonic.html",
@@ -12666,24 +12727,6 @@
 "oa": "https://apsijournal.com/index.php/psyjournal/article/download/1709/1004"
 },
 {
-"id": "openalex:W7161035588",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "STRESS RESILIENCE AS AN INTEGRAL CHARACTERISTIC AND ITS PROTECTIVE FUNCTION IN THE PSYCHOLOGICAL WELL-BEING OF STUDENTS",
-"link": "https://doi.org/10.31108/1.2026.12.2.3",
-"yazar": "Тетяна Іванівна Мельничук",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The article theoretically substantiates the place of stress resistance within the structure of psychological well-being of educational staff and defines it as an integral, multicomponent personal characteristic that performs a protective (buffering) function in interaction with professional and social stressors under…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"UA"
-],
-"yer": "PSYCHOLOGICAL JOURNAL",
-"sim": null,
-"alan": "beyin"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-kea-parrots-dolphins-play-joy.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -13589,18 +13632,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-friendly-amber.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "'Bat-friendly' amber lighting may not be so bat-friendly after all",
-"link": "https://phys.org/news/2026-12-friendly-amber.html",
-"tarih": "2026-12-23T21:00:08Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-cooling-captured-amines-ice-crystals.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -13659,18 +13690,6 @@
 "kredi": "Phys.org",
 "sim": "optik",
 "alan": "kimya"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-uncovering-routine-sonication-preferentially-fragments.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Uncovering how routine sonication preferentially fragments disordered proteins in proteomics",
-"link": "https://phys.org/news/2026-12-uncovering-routine-sonication-preferentially-fragments.html",
-"tarih": "2026-12-23T18:00:06Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-uncovering-routine-sonication-preferentially-fragments.html",
@@ -13796,18 +13815,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-oceans-left-earth-mantle.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Tracing how vanished oceans left their mark in Earth's mantle",
-"link": "https://phys.org/news/2026-12-oceans-left-earth-mantle.html",
-"tarih": "2026-12-23T15:20:03Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "yer"
-},
-{
 "id": "quanta:https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/",
 "kaynak": "quanta",
 "kaynak_ad": "Quanta Magazine",
@@ -13818,18 +13825,6 @@
 "kredi": "Quanta Magazine",
 "sim": null,
 "alan": "teknoloji"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-tides-dec-pacific-coast.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Near-record tides predicted for Dec. 23–26 on the U.S. Pacific Coast",
-"link": "https://phys.org/news/2026-12-tides-dec-pacific-coast.html",
-"tarih": "2026-12-23T15:00:06Z",
-"kredi": "Phys.org",
-"sim": "roket",
-"alan": "yer"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-combine-antibiotic-metals-track-drug.html",
