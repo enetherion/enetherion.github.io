@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-30T11:58:25Z",
+"guncellendi": "2026-12-30T13:20:01Z",
 "kaynak_durumu": {
-"nasa": 7,
+"nasa": 0,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -70,6 +70,90 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-earth:https://phys.org/news/2026-12-unrelenting-storms-slam-california.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "'Unrelenting' storms set to slam California",
+"link": "https://phys.org/news/2026-12-unrelenting-storms-slam-california.html",
+"tarih": "2026-12-30T13:00:06Z",
+"kredi": "Phys.org",
+"sim": "ruzgar",
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-good-mental-health-worse.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Is AI good for our mental health, or is it making it worse?",
+"link": "https://medicalxpress.com/news/2026-12-ai-good-mental-health-worse.html",
+"tarih": "2026-12-30T13:00:04Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-framework-deployment-orchidfungal-symbioses-field.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Study proposes framework to guide deployment of orchid–fungal symbioses in the field",
+"link": "https://phys.org/news/2026-12-framework-deployment-orchidfungal-symbioses-field.html",
+"tarih": "2026-12-30T12:40:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-waist-circumference-decreased-users-weight.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Waist circumference decreased among users of a weight management app",
+"link": "https://medicalxpress.com/news/2026-12-waist-circumference-decreased-users-weight.html",
+"tarih": "2026-12-30T12:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-arctic-rapid.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Arctic plants may fail to keep up with rapid warming",
+"link": "https://phys.org/news/2026-12-arctic-rapid.html",
+"tarih": "2026-12-30T12:20:07Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-highlights-potential-hospital-closures-medical.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "New study highlights potential connection between hospital closures and medical debt",
+"link": "https://medicalxpress.com/news/2026-12-highlights-potential-hospital-closures-medical.html",
+"tarih": "2026-12-30T12:20:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-indigenous-cultural-approach-heart-health.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Indigenous cultural practices shape new approach to heart health",
+"link": "https://medicalxpress.com/news/2026-12-indigenous-cultural-approach-heart-health.html",
+"tarih": "2026-12-30T12:00:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-paraguay-river-locals-stay.html",
 "kaynak": "physorg-earth",
@@ -12152,18 +12236,6 @@
 "alan": "kimya"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-people-booze-holidays-hangovers.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "People booze more during the holidays and have the hangovers to show for it",
-"link": "https://medicalxpress.com/news/2026-12-people-booze-holidays-hangovers.html",
-"tarih": "2026-12-28T12:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.44742",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -12696,18 +12768,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-leisure-linked-depression-anxiety-ptsd.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Leisure-time exercise linked to lower risk of depression, anxiety and PTSD",
-"link": "https://medicalxpress.com/news/2026-12-leisure-linked-depression-anxiety-ptsd.html",
-"tarih": "2026-12-27T13:00:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261220235618.htm",
 "kaynak": "sd-matter",
 "kaynak_ad": "ScienceDaily · Matter & Energy",
@@ -12780,18 +12840,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-ebola-death-toll-dr-congo.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Ebola death toll in DR Congo tops 7,000",
-"link": "https://medicalxpress.com/news/2026-12-ebola-death-toll-dr-congo.html",
-"tarih": "2026-12-26T20:54:49Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-el-niolinked-landslides-ecuador.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -12802,18 +12850,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-biological-age-years-breakfast-bedtime.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Your biological age could change by years between breakfast and bedtime",
-"link": "https://medicalxpress.com/news/2026-12-biological-age-years-breakfast-bedtime.html",
-"tarih": "2026-12-26T20:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
@@ -13685,18 +13721,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-microplastics-sea-turtles-eggs-scientists.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Microplastics transfer from sea turtles to their eggs, scientists find",
-"link": "https://phys.org/news/2026-12-microplastics-sea-turtles-eggs-scientists.html",
-"tarih": "2026-12-23T17:20:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-microplastics-sea-turtles-eggs-scientists.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -13732,18 +13756,6 @@
 "ozet": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, MoonFall, is part of Phase 1 of Moon…",
 "sim": "roket",
 "alan": "uzay"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-ai-lymphoma-dogs.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "AI shows promise in diagnosing lymphoma in dogs",
-"link": "https://phys.org/news/2026-12-ai-lymphoma-dogs.html",
-"tarih": "2026-12-23T17:00:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-eco-friendly-responsive-dyes-hair.html",
@@ -13817,18 +13829,6 @@
 "tarih": "2026-12-23T15:00:06Z",
 "kredi": "Phys.org",
 "sim": "roket",
-"alan": "yer"
-},
-{
-"id": "physorg-earth:https://phys.org/news/2026-12-smart-combinations-farming-resilient-climate.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Smart plant combinations could make farming more resilient to climate change",
-"link": "https://phys.org/news/2026-12-smart-combinations-farming-resilient-climate.html",
-"tarih": "2026-12-23T14:40:01Z",
-"kredi": "Phys.org",
-"sim": null,
 "alan": "yer"
 },
 {
