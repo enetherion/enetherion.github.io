@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-30T17:59:19Z",
+"guncellendi": "2026-12-30T19:14:56Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-therapeutic-people-parkinson-disease.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "New study could help bring therapeutic singing to more people living with Parkinson's disease",
+"link": "https://medicalxpress.com/news/2026-12-therapeutic-people-parkinson-disease.html",
+"tarih": "2026-12-30T18:20:04Z",
+"kredi": "Medical Xpress",
+"sim": "ses",
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-simple-roots.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "A simple model could explain why some plant roots grow in waves",
+"link": "https://phys.org/news/2026-12-simple-roots.html",
+"tarih": "2026-12-30T18:20:01Z",
+"kredi": "Phys.org",
+"sim": "dalgalar",
+"alan": "biyoloji"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-physical-health-quality-life-linked.html",
 "kaynak": "medxpress",
@@ -260,6 +284,20 @@
 "link": "https://phys.org/news/2026-12-smaller-soil-aggregates-microbial-biomass.html",
 "tarih": "2026-12-30T14:00:01Z",
 "kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015026",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "SPIC: Spatial reconstruction of scRNA-seq data via cross-modal manifold alignment",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015026",
+"tarih": "2026-12-30T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Hua Fan, Sixuan Wang, Guanghua Zhou +3",
+"ozet": "by Hua Fan, Sixuan Wang, Guanghua Zhou, Quanhong Liu, Yang Zhou, Shuilin Jin Single-cell RNA sequencing (scRNA-seq) enables high-resolution dissection of cellular heterogeneity by capturing transcriptomic variation at the level of individual cells, facilitating the systematic identification of diverse cell types…",
 "sim": null,
 "alan": "biyoloji"
 },
@@ -11433,18 +11471,6 @@
 "alan": "yer"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-school-curb-cyberbullying-boost-mental.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "School phone bans help curb cyberbullying and boost mental health, principals say",
-"link": "https://medicalxpress.com/news/2026-12-school-curb-cyberbullying-boost-mental.html",
-"tarih": "2026-12-28T18:00:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.45265",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -12901,25 +12927,6 @@
 "alan": "beyin"
 },
 {
-"id": "openalex:W7161022328",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "EXISTENTIAL FULFILMENT AS A FACTOR OF PSYCHOLOGICAL ADAPTATION UNDER CONDITIONS OF WAR",
-"link": "https://doi.org/10.31108/1.2026.12.2.2",
-"yazar": "Yaryna Kaplunenko",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Prolonged stress, uncertainty, losses, and the necessity of continuous psychological adaptation accompany the full-scale war in Ukraine. Under such conditions, particular importance is attached to the study of internal personal resources that ensure resilience, preservation of meaning orientation, and the ability to…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"UA"
-],
-"yer": "PSYCHOLOGICAL JOURNAL",
-"sim": null,
-"alan": "beyin",
-"oa": "https://apsijournal.com/index.php/psyjournal/article/download/1709/1004"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-kea-parrots-dolphins-play-joy.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -13702,18 +13709,6 @@
 "kredi": "ScienceDaily",
 "sim": "optik",
 "alan": "kimya"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-arizona-host-rapid-response-sterile.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Arizona to host a rapid-response sterile fly facility to fight flesh-eating screwworm",
-"link": "https://phys.org/news/2026-12-arizona-host-rapid-response-sterile.html",
-"tarih": "2026-12-24T07:24:38Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218221310.htm",
