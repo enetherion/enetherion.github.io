@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-30T06:13:13Z",
+"guncellendi": "2026-12-30T09:08:28Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -51,9 +51,9 @@
 "oa-mideast": 6,
 "oa-africa": 6,
 "oa-latam": 5,
-"oa-oceania": 5,
-"oa-europe": 5,
-"oa-namerica": 4,
+"oa-oceania": 6,
+"oa-europe": 4,
+"oa-namerica": 5,
 "oa-med": 6,
 "oa-gen": 6,
 "oa-neuro": 6,
@@ -1675,6 +1675,1194 @@
 "yer": "Revista de Aplicaciones de la Ingeniería",
 "sim": null,
 "alan": "teknoloji"
+},
+{
+"id": "openalex:W7106258071",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Do z>6 quasars reside in protoclusters?",
+"link": "https://doi.org/10.1051/0004-6361/202557256",
+"yazar": "Fabio Fontanot, Roberto Decarli, Gabriella De Lucia +3",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "We discuss the properties of a sample of z>6 bright (bolometric luminosity L_ erg/s) quasars (QSOs) drawn from a realisation of the GAlaxy Evolution and Assembly ( predicts that z>6 bright QSOs are located in a variety of environments, and that secular processes such as disc instability are responsible for triggering…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CH",
+"CN",
+"IT"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": "karadelik",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7140300284",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Reinterpreting the puzzling properties of z>6 galaxies within a variable initial mass function framework.",
+"link": "https://doi.org/10.1051/0004-6361/202659965",
+"yazar": "Fabio Fontanot, Gabriella De Lucia, Lizhi Xie +6",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Recent results from the James Webb Space Telescope (JWST) report space densities for bright and massive galaxies at z>7 that far exceed expectations of theoretical models of galaxy formation, prompting a revision of our understanding of the physical processes leading to the assembly of the first luminous structures.…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CH",
+"CN",
+"IT",
+"MX"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": "gaz",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7160957193",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Color corrected costume color structure in Sun Wen’s Dream of the Red Chamber illustrations",
+"link": "https://doi.org/10.1038/s40494-026-03108-z",
+"yazar": "Juan Chai, Haitao Wang, Chun Zhu +2",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "This study analyzes costume color structures in Sun Wen’s illustrated Dream of the Red Chamber through a reproducible image-based workflow. Character regions were extracted from 203 digitized illustrations with character detection and the Segment Anything Model, producing 3,709 character samples. A paper-color…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Heritage Science",
+"sim": null,
+"alan": "fizik",
+"oa": "https://www.nature.com/articles/s40494-026-03108-z_reference.pdf"
+},
+{
+"id": "openalex:W7221640827",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "A unified multiscale framework for phase transitions in opinion dynamics: integrating interaction mechanisms, establishing an empirical phase criterion, and predicting cluster structures",
+"link": "https://doi.org/10.1057/s41599-026-09420-0",
+"yazar": "Xingwei Jing, Deyan Hu, Mei Xie +3",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Public discussions on digital platforms often evolve toward different end states, including convergence, polarisation, and the coexistence of multiple camps, even under similar levels of controversy. Existing research on opinion dynamics has examined interaction mechanisms, phase-transition boundaries, steady-state…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": "gaz",
+"alan": "fizik",
+"oa": "https://www.nature.com/articles/s41599-026-09420-0_reference.pdf"
+},
+{
+"id": "openalex:W7234340340",
+"kaynak": "oa-asia",
+"kaynak_ad": "Research · Asia",
+"tur": "makale",
+"baslik": "Quantifying historic district facade colour with digital images and the Natural Colour System",
+"link": "https://doi.org/10.1038/s40494-026-03128-9",
+"yazar": "Ning Zhang, Weiting Li",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Historic district facade colour is increasingly threatened by uncoordinated repainting, yet conservation practice still lacks quantitative baselines. We present a reproducible pipeline that extracts facade colours from calibrated photographs and converts them into Natural Colour System (NCS) notation. Fifty…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Heritage Science",
+"sim": null,
+"alan": "fizik",
+"oa": "https://www.nature.com/articles/s40494-026-03128-9_reference.pdf"
+},
+{
+"id": "openalex:W7203787873",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "A comprehensive cluster census of Orion. An application of the Significance Mode Analysis (SigMA) algorithm",
+"link": "https://doi.org/10.1051/0004-6361/202662594",
+"yazar": "Alena Rottensteiner, Sebastian Ratzenböck, J. Alves +3",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Precise astrometric surveys and modern clustering algorithms are working in tandem to transform our view of star-forming regions. By revealing a much richer substructure than previously accessible, they are paving the way to the reconstruction of star formation histories by accurately resolving and age-dating…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AT",
+"US"
+],
+"yer": "Astronomy and Astrophysics",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "openalex:W7255051996",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "A Sharp Algorithmic and Prediction Threshold for Multispecies Ising Spin Glasses",
+"link": "https://doi.org/10.5281/zenodo.25771198",
+"yazar": "Daniil Demin",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "We establish a single sharp energy-density threshold A for optimization and noisy prediction in finite multispecies Gaussian Ising spin glasses, allowing arbitrary finite mixtures of interaction orders 2 =1} A_n is given by a discrete-path Brownian sign-martingale variational formula, satisfies 0 <= A_n - A <= C…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"RU"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "openalex:W7171805115",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Modeling competing narratives in adaptive networks: how social pressure and network dynamics drive tipping and persistence",
+"link": "https://doi.org/10.1057/s41599-026-08287-5",
+"yazar": "Hsiu-Chi Lu, Hsuan‐Wei Lee",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Contested narratives on social media often spread in bursts: most remain localized, yet a few tip into rapid diffusion and reshape polarized network structure. We develop an agent-based model of competing narrative diffusion on an adaptive network to explain when such tipping dynamics occur. In the model, sharing…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": null,
+"alan": "fizik",
+"oa": "https://www.nature.com/articles/s41599-026-08287-5_reference.pdf"
+},
+{
+"id": "openalex:W7255038278",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "From Electric Charge to Universal Free Fall: The SP3 Dual-Mode Energy Accommodation Principle",
+"link": "https://doi.org/10.5281/zenodo.25772625",
+"yazar": "James E Beecham",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Nature differentiates positive and negative electric charge, yet electrically neutral matter fallsgravitationally. Further, light can transmit energy and momentum without net electric charge,and laser illumination can reorganize the magnetic response of matter. This paper proposes acommon physical explanation within…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "manyetizma",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7255055729",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "rom Electric Charge to Universal Free Fall: The SP3 Dual-Mode Energy Accommodation Principle",
+"link": "https://doi.org/10.5281/zenodo.25772502",
+"yazar": "James E Beecham",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Nature differentiates positive and negative electric charge, yet electrically neutral matter fallsgravitationally. Further, light can transmit energy and momentum without net electric charge,and laser illumination can reorganize the magnetic response of matter. This paper proposes acommon physical explanation within…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "manyetizma",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7255092910",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Why a multi-mass gravitational MIMO array does not beat one mass on a three-axis sensor: rank ceilings, a total-mass bound, a closed-form antenna gain, and where the bound breaks (Technical Note v3.0)",
+"link": "https://doi.org/10.5281/zenodo.25762063",
+"yazar": "Dongkeun Lee",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Technical note v3.0 (30 December 2026). Not peer reviewed, not submitted. Independent work; the author is not affiliated with the authors of the reference [1]. What changes when a gravitational communication link uses a multi-mass transmitter array and a gravimeter array (a gravitational MIMO channel) instead of one…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "optik",
+"alan": "fizik"
+},
+{
+"id": "openalex:W4408497566",
+"kaynak": "oa-med",
+"kaynak_ad": "Research · Medicine",
+"tur": "makale",
+"baslik": "A precision health approach to medication management in neurodevelopmental conditions: a model development and validation study using four international cohorts",
+"link": "https://doi.org/10.1038/s41398-026-04541-1",
+"yazar": "Marlee M. Vandewouw, Kamran Niroomand, Harshit Bokadia +15",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Psychotropic medications are commonly prescribed to children with neurodevelopmental conditions, but responses vary widely, prescribing is largely off-label, and the expertise required is concentrated in specialized programs. We developed artificial intelligence models to predict prescribing patterns of stimulants…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CA",
+"GB"
+],
+"yer": "Translational Psychiatry",
+"sim": "devre",
+"alan": "tip",
+"oa": "https://www.nature.com/articles/s41398-026-04541-1_reference.pdf"
+},
+{
+"id": "openalex:W4414282367",
+"kaynak": "oa-med",
+"kaynak_ad": "Research · Medicine",
+"tur": "makale",
+"baslik": "Genetic susceptibility and childhood adversity: Gene-environment interaction in attention-deficit/hyperactivity disorder",
+"link": "https://doi.org/10.1038/s41398-026-04618-x",
+"yazar": "Natalia Llonga, Judit Cabana‐Domínguez, Silvia Alemany +11",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Attention-Deficit/Hyperactivity Disorder (ADHD) is a highly heritable neurodevelopmental disorder influenced by complex gene-environment interactions. Although interest in such interactions has increased in recent years, previous studies have been conducted in case-control or population-based settings. In the present…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ES"
+],
+"yer": "Translational Psychiatry",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "openalex:W4414971133",
+"kaynak": "oa-med",
+"kaynak_ad": "Research · Medicine",
+"tur": "makale",
+"baslik": "Cornus officinalis alleviates inflammation and intestinal permeability in colitis via regulating EGFR/FOS–miR-103a–NF-κB axis",
+"link": "https://doi.org/10.1038/s41538-026-01309-1",
+"yazar": "Yan Li, Teng Hui, Xinhui Zhang +20",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Considering the ever-increasing incidence of ulcerative colitis (UC), seeking novel therapeutic targets and promising drugs is the top priorities. Here, we found that microRNA (miR)-103a was significantly decreased in the inflamed mucosa of UC patients, miR-103a-deficient intestinal epithelial cells (IECs) exhibited…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Science of Food",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "openalex:W4405384339",
+"kaynak": "oa-gen",
+"kaynak_ad": "Research · Genetics & Molecular Biology",
+"tur": "makale",
+"baslik": "Genome-scale metabolic reconstruction of Bos taurus and multi-omics analysis of Hanwoo muscle satellite cells to advance cultured meat production",
+"link": "https://doi.org/10.1038/s41538-026-01266-9",
+"yazar": "Junkyu Lee, Jaehyun Kim, H Bae +8",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Cultured meat has emerged as a sustainable alternative to conventional livestock farming, yet the metabolic biology of cattle ( Bos taurus ) muscle cells remains poorly understood. Here, we present BtaSBML2964, the first genome-scale metabolic model (GEM) of B. taurus , comprising 2,964 genes, 13,278 reactions, and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"KR",
+"US"
+],
+"yer": "npj Science of Food",
+"sim": null,
+"alan": "biyoloji",
+"oa": "https://www.nature.com/articles/s41538-026-01266-9_reference.pdf"
+},
+{
+"id": "openalex:W4415583764",
+"kaynak": "oa-gen",
+"kaynak_ad": "Research · Genetics & Molecular Biology",
+"tur": "makale",
+"baslik": "Thermal Inactivation Parameters of Salmonella in Lipid-Based Nutrient Supplements",
+"link": "https://doi.org/10.1038/s41538-026-01237-0",
+"yazar": "Mario Çobo, Robert C. Baker, Jonathan H. Sogin +5",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Thermal inactivation of Salmonella enterica (8-strain cocktail) was evaluated in three lipid-based nutrient supplement (LNS) formulations with low water activity (0.30 - 0.34): peanut-based (PB), chickpea-based (CP), and a high-fat/high-sugar worst-case (WC) matrix made using the PB product. Inoculated samples were…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IT",
+"US"
+],
+"yer": "npj Science of Food",
+"sim": "gaz",
+"alan": "biyoloji",
+"oa": "https://www.nature.com/articles/s41538-026-01237-0_reference.pdf"
+},
+{
+"id": "openalex:W7117535316",
+"kaynak": "oa-gen",
+"kaynak_ad": "Research · Genetics & Molecular Biology",
+"tur": "makale",
+"baslik": "Metagenomic gut flagellin signatures associate with sugar-sweetened beverage intake, age, and metabolic dysfunction-associated steatotic liver disease",
+"link": "https://doi.org/10.1038/s41538-026-01251-2",
+"yazar": "Boram Seo, Eun‐Ji Song, Ji‐Hee Shin +4",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Gut flagellins are classified as stimulators, silent variants, or evaders based on their interactions with Toll-like receptor 5 (TLR5). We quantified the genes encoding 122 characterised flagellins in 229 Korean metagenomes with dietary records (179 controls; 50 with metabolic dysfunction-associated steatotic liver…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"KR"
+],
+"yer": "npj Science of Food",
+"sim": null,
+"alan": "biyoloji",
+"oa": "https://www.nature.com/articles/s41538-026-01251-2_reference.pdf"
+},
+{
+"id": "openalex:W7124944340",
+"kaynak": "oa-gen",
+"kaynak_ad": "Research · Genetics & Molecular Biology",
+"tur": "makale",
+"baslik": "DNA methylation changes associated with antipsychotic serum concentrations in patients with psychosis",
+"link": "https://doi.org/10.1038/s41398-026-04567-5",
+"yazar": "Jonelle D. Villar, Anne-Kristin Stavrum, Letícia Spíndola +8",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Antipsychotic drugs (AP) are widely used to treat psychotic symptoms in schizophrenia (SCZ), bipolar disorder (BD), and major depressive disorder (MDD). However, despite over 70 years of clinical use, the pharmacological mechanisms underlying AP drug action remain incompletely understood. DNA methylation (DNAm) may…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NO",
+"US"
+],
+"yer": "Translational Psychiatry",
+"sim": null,
+"alan": "biyoloji",
+"oa": "https://www.nature.com/articles/s41398-026-04567-5_reference.pdf"
+},
+{
+"id": "openalex:W7125393611",
+"kaynak": "oa-gen",
+"kaynak_ad": "Research · Genetics & Molecular Biology",
+"tur": "makale",
+"baslik": "De novo design of protein binders targeting the human sweet taste receptor as potential sweet proteins",
+"link": "https://doi.org/10.1038/s41538-026-01202-x",
+"yazar": "Saisai Ding, Yi Zhang",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "There is growing interest in alternative sweeteners that reduce dietary sugar intake while maintaining desirable sensory properties. Natural sweet proteins offer high sweetness potency but are limited by natural diversity and challenges in production, stability, and formulation. In this study, we developed an…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "npj Science of Food",
+"sim": "gaz",
+"alan": "biyoloji",
+"oa": "https://www.nature.com/articles/s41538-026-01202-x_reference.pdf"
+},
+{
+"id": "openalex:W4390154342",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "Autism genes converge on excitatory neurogenesis, implicating RNA-binding proteins and microtubule biology",
+"link": "https://doi.org/10.1038/s41398-026-04313-x",
+"yazar": "Nawei Sun, Noam B. Teyssier, Belinda Wang +10",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Recent studies have identified over one hundred high-confidence (hc) autism spectrum disorder (ASD) genes. Systems biological and functional analyses on smaller subsets of these genes have consistently implicated excitatory neurogenesis. However, the extent to which the broader set of hcASD genes are involved in this…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Translational Psychiatry",
+"sim": "optik",
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41398-026-04313-x_reference.pdf"
+},
+{
+"id": "openalex:W4390722182",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "Generalisable functional imaging classifiers of schizophrenia have multifunctionality as trait, state, and staging biomarkers",
+"link": "https://doi.org/10.1038/s41398-026-04556-8",
+"yazar": "Takahiko Kawashima, Ayumu Yamashita, Yujiro Yoshihara +11",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Schizophrenia spectrum disorder (SSD) is one of the top causes of disease burden; similar to other psychiatric disorders, SSD lacks widely applicable and objective biomarkers. This study aimed to introduce a novel resting-state functional connectivity (rs-FC) magnetic resonance imaging (MRI) biomarker for diagnosing…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"JP",
+"TW",
+"US"
+],
+"yer": "Translational Psychiatry",
+"sim": "manyetizma",
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41398-026-04556-8_reference.pdf"
+},
+{
+"id": "openalex:W4412737724",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "Impaired experience-based attentional suppression in major depression: A neurophysiological and cognitive vulnerability marker",
+"link": "https://doi.org/10.1038/s41398-026-04677-0",
+"yazar": "Nan Qiu, Peiyang Li, Shaoqing Li +7",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Major Depressive Disorder (MDD) is a leading cause of disability worldwide. Core cognitive deficits, such as impaired selective attention, may contribute to its pathogenesis, yet their neurophysiological basis remains unclear. We here employed an additional-singleton paradigm and examined lateralized ERPs and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN",
+"HK"
+],
+"yer": "Translational Psychiatry",
+"sim": null,
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41398-026-04677-0_reference.pdf"
+},
+{
+"id": "openalex:W4414530188",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "The insertion of Neomycin cassette impairs maternal and social behaviors in Arc/Arg3.1 knock-out mice",
+"link": "https://doi.org/10.1038/s41398-026-04590-6",
+"yazar": "Ana Dudas, Emilia Caire, Abdurahman Hassan a Kuku +19",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "The Neomycin resistance cassette (Neo +) is commonly inserted in the genome of mice to generate knock-out (KO) models. The effect of gene deletion on social behaviors in mice is inconsistent across studies using Neo + and Neo - lines, particularly Arc/Arg3.1 KO models. In this study, we identified severe impairments…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"DE",
+"FR",
+"IN"
+],
+"yer": "Translational Psychiatry",
+"sim": null,
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41398-026-04590-6_reference.pdf"
+},
+{
+"id": "openalex:W4415408939",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "Autistic brain dynamics and responsivity to multi-target pharmaco-challenge with cannabidivarin (CBDV)",
+"link": "https://doi.org/10.1038/s41398-026-04557-7",
+"yazar": "Yan Ge, Charlotte Marie Pretzsch, Sunniva Fenn‐Moltu +9",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Autism is associated with differences in the functional connectivity of whole-brain networks, but results vary across studies. One reason for this is that conventional analyses average functional connectivity across the scan, ignoring potential group differences in dynamic (time-varying) brain fluctuations that may be…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"GB"
+],
+"yer": "Translational Psychiatry",
+"sim": null,
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41398-026-04557-7_reference.pdf"
+},
+{
+"id": "openalex:W7125467969",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "How balance, contour, symmetry, and complexity predict the perceived emotions in Chinese traditional music",
+"link": "https://doi.org/10.1057/s41599-026-09611-9",
+"yazar": "Heng Shen, Yishan Liu, Jiahao Li +3",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Understanding how musical structure shapes emotion perception remains a central question in music psychology, yet the role of mid-level structural features in Chinese traditional music is underexplored. This study investigated how balance, contour, symmetry, and complexity (BCSC framework) predict perceived emotions…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": "gaz",
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41599-026-09611-9_reference.pdf"
+},
+{
+"id": "openalex:W4396629171",
+"kaynak": "oa-psy",
+"kaynak_ad": "Research · Psychology",
+"tur": "makale",
+"baslik": "Intergenerational transmission of parental psychological control and its effect on adolescent school bullying victimization: the mediating role of hope",
+"link": "https://doi.org/10.1057/s41599-026-09937-4",
+"yazar": "Qi Zhang, Yijiang Song, Chengzhi Bai +1",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "School bullying is a prevalent issue affecting victims’ physical and mental health. Parental psychological control, including guilt induction, love withdrawal, and authority assertion, is a family risk factor that may undermine adolescents’ emotional autonomy and adjustment; however, its intergenerational associations…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": null,
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41599-026-09937-4.pdf"
+},
+{
+"id": "openalex:W4411449997",
+"kaynak": "oa-psy",
+"kaynak_ad": "Research · Psychology",
+"tur": "makale",
+"baslik": "Disaster preparedness and mental health: understanding psychological responses and support-system demands",
+"link": "https://doi.org/10.1057/s41599-026-09201-9",
+"yazar": "Carlos Rodrigo Garibay Rubio, Genta Nakano, Katsuya Yamori +6",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Disasters pose a formidable challenge for mental health support services in terms of resources and timely response. This study evaluated the effects of different types of events on the Mexico City population during the first year of the COVID-19 pandemic, under the assumption that high-resolution time-scale data…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"JP",
+"MX"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": null,
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41599-026-09201-9_reference.pdf"
+},
+{
+"id": "openalex:W4411754716",
+"kaynak": "oa-psy",
+"kaynak_ad": "Research · Psychology",
+"tur": "makale",
+"baslik": "Early life stress modulates behavioral sensitivity to alcohol and promotes escalation of alcohol drinking",
+"link": "https://doi.org/10.1038/s41398-026-04607-0",
+"yazar": "Allison R. Morningstar, Olivia S. R. Ledbury, Angeline C. Yu +7",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Adverse childhood experiences significantly increase the risk of developing alcohol use disorder (AUD) in adulthood. We used a model of combined limited bedding/nesting and maternal separation (LBN+MS) in C57BL/6J background mice to investigate how early life stress (ELS) modulates behavioral sensitivity to alcohol…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Translational Psychiatry",
+"sim": null,
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41398-026-04607-0_reference.pdf"
+},
+{
+"id": "openalex:W4411975309",
+"kaynak": "oa-psy",
+"kaynak_ad": "Research · Psychology",
+"tur": "makale",
+"baslik": "Evaluating the effect of a commercial video game on pro-environmental behaviour and its determinants: a pre-post survey study",
+"link": "https://doi.org/10.1057/s41599-026-09437-5",
+"yazar": "Amy Rodger, Clayton Whittle, Trevin York",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Video games reach billions of people worldwide and may offer a scalable opportunity to engage players in climate and environmental action. However, little empirical research has assessed whether video games can influence the pro-environmental behavioural determinants or actions they aim to promote. To address this…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"GB"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": null,
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41599-026-09437-5_reference.pdf"
+},
+{
+"id": "openalex:W4413835001",
+"kaynak": "oa-psy",
+"kaynak_ad": "Research · Psychology",
+"tur": "makale",
+"baslik": "Intergenerational effects of maternal and paternal childhood maltreatment on offspring cortical gyrification: parent-of-origin patterns in sex-stratified analyses from the TRIO study",
+"link": "https://doi.org/10.1038/s41398-026-04708-w",
+"yazar": "Ryo Yamaguchi, Izumi Yokota Matsudaira, Yasuyuki Taki",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "The effects of parental childhood maltreatment (CM) can be transmitted across generations; however, whether and how these intergenerational effects differ by offspring sex remain poorly understood. To better understand how parental adversity is passed on to offspring, we investigated the impact of maternal and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"JP"
+],
+"yer": "Translational Psychiatry",
+"sim": "gorelilik",
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41398-026-04708-w_reference.pdf"
+},
+{
+"id": "openalex:W4414157920",
+"kaynak": "oa-psy",
+"kaynak_ad": "Research · Psychology",
+"tur": "makale",
+"baslik": "Brain and hormonal alterations of early trauma linked to binge-like eating",
+"link": "https://doi.org/10.1038/s41398-026-04592-4",
+"yazar": "Perla Ontiveros‐Ángel, Timothy B. Simon, Julio Sierra +9",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Binge eating is a common condition that increases the risk of obesity and metabolic diseases, yet its neurobiological roots remain poorly understood. Here, we show that intermittent access to a high-fat diet induces binge-like episodes in rats of both sexes, and that adolescent trauma further potentiates binge-like…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ES",
+"US"
+],
+"yer": "Translational Psychiatry",
+"sim": null,
+"alan": "beyin",
+"oa": "https://www.nature.com/articles/s41398-026-04592-4_reference.pdf"
+},
+{
+"id": "openalex:W7213610476",
+"kaynak": "oa-chem",
+"kaynak_ad": "Research · Chemistry",
+"tur": "makale",
+"baslik": "Machine learning-assisted detection of Sudan I in chili powder using FT-IR coupled with magnetic molecular imprinting extraction",
+"link": "https://doi.org/10.1038/s41538-026-01155-1",
+"yazar": "Yichen Zhang, Zihan Chen, Paolo Saul Coghi +6",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "This study presents a rapid and selective analytical method for the quantification of Sudan I in chili powder by integrating magnetic molecularly imprinted solid-phase extraction (MISPE) with machine learning (ML)-assisted Fourier transform infrared (FTIR) spectroscopy. The key methodological innovation lies in a…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN",
+"MO",
+"US"
+],
+"yer": "npj Science of Food",
+"sim": "manyetizma",
+"alan": "kimya",
+"oa": "https://www.nature.com/articles/s41538-026-01155-1_reference.pdf"
+},
+{
+"id": "openalex:W7213929026",
+"kaynak": "oa-chem",
+"kaynak_ad": "Research · Chemistry",
+"tur": "makale",
+"baslik": "Revealing differences in key aroma compounds of two sesame oils using GC-GC-TOF-MS, molecular sensory science",
+"link": "https://doi.org/10.1038/s41538-026-01137-3",
+"yazar": "Liang Feng, Wenyi Yan, Mengying Liu +10",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "This study utilized an integrated analytical approach, combining comprehensive two-dimensional gas chromatography time of flight mass spectrometry (GC-GC-TOF-MS) and molecular sensory science to explore the key aroma compounds in two different sesame oils (white sesame oil, WSO; black sesame oil, BSO). A total of 212…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Science of Food",
+"sim": "gaz",
+"alan": "kimya",
+"oa": "https://www.nature.com/articles/s41538-026-01137-3_reference.pdf"
+},
+{
+"id": "openalex:W7213985258",
+"kaynak": "oa-chem",
+"kaynak_ad": "Research · Chemistry",
+"tur": "makale",
+"baslik": "Selective recovery of Ginkgo biloba flavonoids and simultaneous removal of ginkgolic acids via deep eutectic solvent‑based liquid‑liquid extraction",
+"link": "https://doi.org/10.1038/s41538-026-01176-w",
+"yazar": "Huixin You, Dongting Huang, Hejie Han +4",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "This study develops a green and efficient two-phase deep eutectic solvents (DESs) liquid–liquid extraction (LLE) method, utilizing hydrophilic DESs for Ginkgo biloba flavonoids (GBFs) extraction and hydrophobic DESs for G. biloba acid (GAs) removal from Ginkgo leaf. Initially, COSMOtherm software was employed to…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Science of Food",
+"sim": "gaz",
+"alan": "kimya",
+"oa": "https://www.nature.com/articles/s41538-026-01176-w_reference.pdf"
+},
+{
+"id": "openalex:W7222987531",
+"kaynak": "oa-chem",
+"kaynak_ad": "Research · Chemistry",
+"tur": "makale",
+"baslik": "α-Tocopherol-dependent occurrence of linoleic acid 11-hydroperoxide in triacylglycerol: what it signifies in food oxidation and quality",
+"link": "https://doi.org/10.1038/s41538-026-01200-z",
+"yazar": "Yuki Kadono, Shunji Kato, Ibuki Kusumoto +1",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Although α-tocopherol (α-Toc) suppresses lipid oxidation overall, during linoleic acid oxidation it can paradoxically facilitate the formation of a unique hydroperoxide isomer bearing a hydroperoxyl group at the C11-position. Whether this isomer occurs in real foods and what it signifies in food oxidation and quality…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"JP"
+],
+"yer": "npj Science of Food",
+"sim": "gaz",
+"alan": "kimya",
+"oa": "https://www.nature.com/articles/s41538-026-01200-z_reference.pdf"
+},
+{
+"id": "openalex:W7204806584",
+"kaynak": "oa-mat",
+"kaynak_ad": "Research · Materials",
+"tur": "makale",
+"baslik": "Exact branch-transfer criterion for common-mode Thomson heat cancellation in thermoelectric couples",
+"link": "https://doi.org/10.1088/0256-307x/44/1/010801",
+"yazar": "Peng Kang, Da Wan, Shulin Bai +7",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Equal changes in the Seebeck coefficients of p- and n-type thermoelectric legs leave their difference unchanged, but can still change the heat extracted at the cold side. We derive an exact branch-transfer criterion for cancellation of the first-order cold-side heat response. A cold-side collection measure combines…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Chinese Physics Letters",
+"sim": "gaz",
+"alan": "kimya",
+"oa": "https://arxiv.org/pdf/2608.27519"
+},
+{
+"id": "openalex:W7213169726",
+"kaynak": "oa-mat",
+"kaynak_ad": "Research · Materials",
+"tur": "makale",
+"baslik": "Hairy root-derived nanovesicles from Cannabis sativa: Sustainable bioactive nanomaterials with immunomodulatory and anti-tumor potential",
+"link": "https://doi.org/10.1038/s41538-026-01158-y",
+"yazar": "Yun Hye Kim, Hyeon Jin Lee, Hyoung‐Geun Kim +6",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Cannabis sativa L. ( C. sativa ) hairy root systems have attracted considerable attention as robust platforms for secondary metabolite production and plant biotechnology. However, the biological properties and functional potential of nanovesicles derived from these systems remain largely unexplored. In this study, we…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"KR"
+],
+"yer": "npj Science of Food",
+"sim": "gaz",
+"alan": "kimya",
+"oa": "https://www.nature.com/articles/s41538-026-01158-y_reference.pdf"
+},
+{
+"id": "openalex:W7153058934",
+"kaynak": "oa-earth",
+"kaynak_ad": "Research · Earth & Planetary",
+"tur": "makale",
+"baslik": "Digital deconstruction of architectural styles influenced by multiculturalism: a case study of Gulangyu",
+"link": "https://doi.org/10.1038/s40494-026-03236-6",
+"yazar": "Na Zhang, Yunqian Li, Yuan Li +2",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "This study examines visual classification of façade patterns in Gulangyu, a multicultural historic district. We propose a typology–AI framework that uses an L–F–V taxonomy to organize eight predefined style categories, compares four image classifiers (ConvNeXt-Tiny, DenseNet-121, ResNet-50, and ViT-B/16), and maps the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Heritage Science",
+"sim": "gaz",
+"alan": "yer",
+"oa": "https://www.nature.com/articles/s40494-026-03236-6_reference.pdf"
+},
+{
+"id": "openalex:W7163019304",
+"kaynak": "oa-earth",
+"kaynak_ad": "Research · Earth & Planetary",
+"tur": "makale",
+"baslik": "Closed set analogue retrieval of near term apparent resistivity change at the Yungang Grottoes",
+"link": "https://doi.org/10.1038/s40494-026-03157-4",
+"yazar": "Xitao Wang, Qingsheng Wen, Zeyun Gao +3",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Apparent-resistivity changes provide an indirect, moisture-sensitive indicator for stone heritage. We formulate near-term change assessment at the Yungang Grottoes as closed-set analogue retrieval, ranking observed difference fields from current fields with optional microclimate conditioning. Five query models were…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Heritage Science",
+"sim": "cift-sarkac",
+"alan": "yer",
+"oa": "https://www.nature.com/articles/s40494-026-03157-4_reference.pdf"
+},
+{
+"id": "openalex:W7170728920",
+"kaynak": "oa-earth",
+"kaynak_ad": "Research · Earth & Planetary",
+"tur": "makale",
+"baslik": "Mechanical and compositional characterization of ancient Yemeni Qadhad mortar for sustainable heritage conservation",
+"link": "https://doi.org/10.1038/s40494-026-03063-9",
+"yazar": "M. A. Algorafi, Ahmed Hasan Alwathaf, Sarhan Al-Gawi +1",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Ancient Yemeni Qadhad is a lime-based traditional mortar used in water-retaining and masonry structures, yet quantitative data on its mechanical performance and original binder-to-aggregate proportions remain limited. This study extends multi-analytical characterization by quantifying compressive strength and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"JO",
+"YE"
+],
+"yer": "npj Heritage Science",
+"sim": null,
+"alan": "yer",
+"oa": "https://www.nature.com/articles/s40494-026-03063-9_reference.pdf"
+},
+{
+"id": "openalex:W7172007472",
+"kaynak": "oa-earth",
+"kaynak_ad": "Research · Earth & Planetary",
+"tur": "makale",
+"baslik": "Lightweight transfer learning for weathering pattern recognition in stone cultural heritage: validation at Yungang Grottoes",
+"link": "https://doi.org/10.1038/s40494-026-02825-9",
+"yazar": "Yuan Cheng, Haomin Yu, Jiamei Xue +2",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Accurate identification of weathering patterns is crucial for monitoring and preserving stone cultural heritage. While computer vision techniques offer promising solutions for weathering pattern identification, practical challenges exist in field applications, particularly regarding model deployment efficiency and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN",
+"GB"
+],
+"yer": "npj Heritage Science",
+"sim": null,
+"alan": "yer",
+"oa": "https://www.nature.com/articles/s40494-026-02825-9_reference.pdf"
+},
+{
+"id": "openalex:W7214113366",
+"kaynak": "oa-earth",
+"kaynak_ad": "Research · Earth & Planetary",
+"tur": "makale",
+"baslik": "Digital preservation of gothic choir stalls through a photogrammetry and Cnc-based approach",
+"link": "https://doi.org/10.1038/s40494-026-02905-w",
+"yazar": "Carles Pàmies, Isidro Navarro, Alberto Sánchez Riera",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "This paper investigates the method of utilizing CNC (Computer Numerical Control) technology to create three-dimensional models from photogrammetric images of selected Gothic choir stall components. Due to its ability to provide thorough recording of historical items and architecture, photogrammetry has emerged as a…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ES"
+],
+"yer": "npj Heritage Science",
+"sim": null,
+"alan": "yer",
+"oa": "https://www.nature.com/articles/s40494-026-02905-w_reference.pdf"
+},
+{
+"id": "openalex:W4416458993",
+"kaynak": "oa-env",
+"kaynak_ad": "Research · Environment & Climate",
+"tur": "makale",
+"baslik": "The dual challenges of urbanization and ecological protection: a new path for optimizing ecological patterns in semi-humid areas",
+"link": "https://doi.org/10.1057/s41599-026-09857-3",
+"yazar": "Yipeng Ge, Qizheng Gan, Shubo Chen +3",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Ecological security patterns (ESPs) in semi-humid historical cities are increasingly challenged by rapid urbanization, ecological fragmentation, and uneven water resource distribution. However, the spatial relationships among these factors and their combined influence on ESPs remain insufficiently understood. Taking…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": null,
+"alan": "yer",
+"oa": "https://www.nature.com/articles/s41599-026-09857-3.pdf"
+},
+{
+"id": "openalex:W4416785381",
+"kaynak": "oa-env",
+"kaynak_ad": "Research · Environment & Climate",
+"tur": "makale",
+"baslik": "Convergence in access to clean cooking fuels across selected African economies: implications for health and environmental sustainability",
+"link": "https://doi.org/10.1057/s41599-026-09673-9",
+"yazar": "Simeon Olanrewaju Olatunde, Abdulkareem Alhassan",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "This study investigates convergence in access to clean cooking fuels across twelve African economies over the period 2000–2022, applying Phillips and Sul’s (2007) club convergence framework to World Bank World Development Indicators data. In this framework, the null hypothesis of convergence is not rejected when the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NG"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": "gaz",
+"alan": "yer",
+"oa": "https://www.nature.com/articles/s41599-026-09673-9_reference.pdf"
+},
+{
+"id": "openalex:W3216698453",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "Unsupervised statistical learning for die analysis in ancient numismatics",
+"link": "https://doi.org/10.1038/s40494-026-03087-1",
+"yazar": "Andreas Heinecke, Emanuel Mayer, Abhinav Natarajan +1",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Die analysis is an essential numismatic method and an important tool of ancient economic history. Yet, manual die studies are too labor-intensive to comprehensively study large coinages. We propose an unsupervised computational framework that reduces the required time investment by orders of magnitude. To cluster…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU",
+"GB",
+"SG"
+],
+"yer": "npj Heritage Science",
+"sim": null,
+"alan": "teknoloji",
+"oa": "https://www.nature.com/articles/s40494-026-03087-1_reference.pdf"
+},
+{
+"id": "openalex:W4414938177",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "“Account suspension. Verify now”: using systemic-functional linguistics to improve phishing text advisories for vulnerable groups",
+"link": "https://doi.org/10.1057/s41599-026-09540-7",
+"yazar": "Desiree Kawabata",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Digital scams are a reality of a connected society, and vulnerable populations, particularly the elderly and individuals from non-English speaking (NESB) backgrounds, face significant risks. These groups often struggle to recognise scam tactics due to technological and language barriers, rendering them susceptible to…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": null,
+"alan": "teknoloji",
+"oa": "https://www.nature.com/articles/s41599-026-09540-7_reference.pdf"
+},
+{
+"id": "openalex:W4416771274",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "From Beijing to Paris: evolution of public engagement, sentiment, and toxicity in Olympic discussions on Reddit",
+"link": "https://doi.org/10.1057/s41599-026-09567-w",
+"yazar": "Xinying Ya, Jia-cheng Li",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "This study presents a comprehensive longitudinal analysis of Olympic discourse evolution on Reddit across five consecutive Summer Games (2008-2024). Through computational analysis of 472,128 posts and 12 million comments, the research uncovers evolving patterns in public engagement, sentiment dynamics, and online…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "openalex:W4417324113",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "Social simulations with large language model risk Utopian illusion",
+"link": "https://doi.org/10.1057/s41599-026-09282-6",
+"yazar": "Ning Bian, Xianpei Han, Hongyu Lin +2",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Reliable simulation of human behaviour is essential for explaining, predicting, and intervening in our society. Recent advances in large language models (LLMs) have shown promise in emulating human behaviours, interactions, and decision-making, offering a powerful new lens for social science studies. However, the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": "optik",
+"alan": "teknoloji",
+"oa": "https://www.nature.com/articles/s41599-026-09282-6_reference.pdf"
+},
+{
+"id": "openalex:W7117264656",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "Adaptive Perception and Filtering Decoding for Mural-Sketch-Extraction Diffusion Models",
+"link": "https://doi.org/10.1038/s40494-026-03067-5",
+"yazar": "Bin Tian, An Guo, Xiaobin Deng +3",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Mural sketch extraction is essential for the digital preservation of Dunhuang murals. However, extracting fine-grained line drawings from degraded murals presents significant challenges. Cracks, stains, pigment loss, and dense textures generate pseudo-edges. We hereby propose APF-MSDM, a latent diffusion framework…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Heritage Science",
+"sim": "gaz",
+"alan": "teknoloji",
+"oa": "https://www.nature.com/articles/s40494-026-03067-5_reference.pdf"
+},
+{
+"id": "openalex:W7154002042",
+"kaynak": "oa-math",
+"kaynak_ad": "Research · Mathematics",
+"tur": "makale",
+"baslik": "Geometric properties of certain entire functions associated with the Rogers–Szegő and Stieltjes–Wigert polynomials",
+"link": "https://doi.org/10.1186/s13660-026-03545-1",
+"yazar": "Evrim Toklu",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "In this paper, we investigate the geometric properties of two families of entire functions which are closely related to the Rogers–Szegő and Stieltjes–Wigert polynomials. Using their Laguerre–Pólya class structure and Hadamard factorizations, we determine the radii of starlikeness and convexity of order $\\beta \\in…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR"
+],
+"yer": "Journal of Inequalities and Applications",
+"sim": null,
+"alan": "matematik"
+},
+{
+"id": "openalex:W7197052949",
+"kaynak": "oa-math",
+"kaynak_ad": "Research · Mathematics",
+"tur": "makale",
+"baslik": "Optimized bounds for the product and the ratios of modified Bessel functions",
+"link": "https://doi.org/10.1186/s13660-026-03569-7",
+"yazar": "Javier Segura, Soichiro SUZUKI",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "New sharp bounds for the product and the ratios of modified Bessel functions are presented. Most bounds for the product are derived as direct consequences of previously established bounds for the ratios of consecutive orders, except for the lower bound \\(I_{\\nu }(x)K_{\\nu }(x) > \\frac{1}{2}(x^{2} + \\nu ^{2} +…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ES",
+"JP"
+],
+"yer": "Journal of Inequalities and Applications",
+"sim": null,
+"alan": "matematik"
+},
+{
+"id": "openalex:W7223010548",
+"kaynak": "oa-math",
+"kaynak_ad": "Research · Mathematics",
+"tur": "makale",
+"baslik": "Monotonicity properties of ratios involving confluent hypergeometric functions of the first kind",
+"link": "https://doi.org/10.1186/s13660-026-03538-0",
+"yazar": "Bo-Wen Li, Jing-Feng Tian",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "In this paper, we establish several new monotonicity properties of the functions \\(x \\mapsto \\frac{M(a,b;x)}{M(c,d;x)}\\) and \\(x \\mapsto \\frac{\\sum _{i=1}^{m} M(a_{i},b_{i};x)}{\\sum _{j=1}^{m} M(c_{j},d_{j};x)}\\) under suitable conditions on the parameters, where \\(M(a,b;x)\\) denotes the confluent hypergeometric…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Journal of Inequalities and Applications",
+"sim": null,
+"alan": "matematik"
+},
+{
+"id": "openalex:W7225347790",
+"kaynak": "oa-math",
+"kaynak_ad": "Research · Mathematics",
+"tur": "makale",
+"baslik": "A Darbo-type best proximity point theorem for proximal condensing multifunctions",
+"link": "https://doi.org/10.1186/s13660-026-03558-w",
+"yazar": "Moosa Gabeleh, Manuel De la Sen",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "In this paper, we study best proximity point problems for set-valued mappings in strictly convex Banach spaces. First, we establish an existence theorem for best proximity points of upper semicontinuous compact-valued multifunctions defined on compact convex pairs in strictly convex Banach spaces. This result is then…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ES",
+"IR"
+],
+"yer": "Journal of Inequalities and Applications",
+"sim": null,
+"alan": "matematik"
+},
+{
+"id": "openalex:W7225650968",
+"kaynak": "oa-math",
+"kaynak_ad": "Research · Mathematics",
+"tur": "makale",
+"baslik": "Quantum integral Berwald and related inequalities",
+"link": "https://doi.org/10.1186/s13660-026-03557-x",
+"yazar": "Chun Tong, Jingwei Han, Jiao Yu",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "We establish quantum-integral analogues of Berwald-type inequalities on finite intervals. Starting from a generalized q -Favard inequality for nonnegative, nondecreasing functions whose \\(1/k\\) -th power is concave, we derive a q -Berwald inequality and weighted and product-type extensions. The arguments use integral…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "Journal of Inequalities and Applications",
+"sim": "kuantum",
+"alan": "matematik"
+},
+{
+"id": "openalex:W7238848352",
+"kaynak": "oa-math",
+"kaynak_ad": "Research · Mathematics",
+"tur": "makale",
+"baslik": "Study of higher-order power hyponormality of operator tuples in semi-Hilbertian space",
+"link": "https://doi.org/10.1186/s13660-026-03560-2",
+"yazar": "Sid Ahmed Ould Ahmed Mahmoud, Ali Hamzah Alibrahim",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "In this paper, we introduce and investigate a new class of multivariable operators, namely \\((n_{1},\\ldots ,n_{m})\\) - A -hyponormal tuples, acting on semi-Hilbertian spaces. This class extends several well-known notions in operator theory, including joint normal, joint hyponormal, and A -hyponormal tuples. We…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"SA"
+],
+"yer": "Journal of Inequalities and Applications",
+"sim": null,
+"alan": "matematik"
+},
+{
+"id": "openalex:W7117695617",
+"kaynak": "oa-agbio",
+"kaynak_ad": "Research · Biology & Ecology",
+"tur": "makale",
+"baslik": "Predicting Mycotoxin Contamination in Irish Oats Using Deep and Transfer Learning",
+"link": "https://doi.org/10.1038/s41538-026-01208-5",
+"yazar": "Alan Inglis, Fiona M. Doohan, Subramani Natarajan +13",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Mycotoxin contamination poses a significant risk to cereal crop quality, food safety, and agricultural productivity. Accurate prediction of mycotoxin levels can support early intervention strategies and reduce economic losses. This study investigates the use of neural networks and transfer learning models to predict…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"GB",
+"IE"
+],
+"yer": "npj Science of Food",
+"sim": null,
+"alan": "biyoloji",
+"oa": "https://www.nature.com/articles/s41538-026-01208-5_reference.pdf"
+},
+{
+"id": "openalex:W7140528377",
+"kaynak": "oa-agbio",
+"kaynak_ad": "Research · Biology & Ecology",
+"tur": "makale",
+"baslik": "Surface assembling of individual probiotics with pH-responsive epigallocatechin gallate nanoparticles against DSS-induced colitis",
+"link": "https://doi.org/10.1038/s41538-026-01142-6",
+"yazar": "Suqing Lan, Jike Shuai, Ziyang Deng +6",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Probiotics are promising candidates for treating inflammatory bowel diseases, but their efficacy is primarily restricted by the adverse gastrointestinal conditions that limit their viability and therapeutic efficacy. In light of the high bioactivity and strong absorption onto mucus layer and bacterial surface of…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Science of Food",
+"sim": "kuantum",
+"alan": "biyoloji",
+"oa": "https://www.nature.com/articles/s41538-026-01142-6_reference.pdf"
+},
+{
+"id": "openalex:W7224923944",
+"kaynak": "oa-immuno",
+"kaynak_ad": "Research · Immunology & Microbiology",
+"tur": "makale",
+"baslik": "Trifluoromethylpyrimidine‑thiosemicarbazide derivatives as novel multifunctional food preservatives for enhancing storage stability of roxburgh rose juice",
+"link": "https://doi.org/10.1038/s41538-026-01213-8",
+"yazar": "Pei Li, Shijing Tang, Wenmin Pan +1",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "In this work, two predominant gas-generating spoilage fungi (labeled as CQ2 and CQ5) were isolated from deteriorated roxburgh rose ( Rosa roxburghii Tratt) juice and identified as Pichia nanzhaoensis and Arxiozyma slooffiae , respectively. Meanwhile, a series of novel trifluoromethylpyrimidine derivatives bearing a…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Science of Food",
+"sim": "gaz",
+"alan": "tip",
+"oa": "https://www.nature.com/articles/s41538-026-01213-8_reference.pdf"
+},
+{
+"id": "openalex:W7225986392",
+"kaynak": "oa-immuno",
+"kaynak_ad": "Research · Immunology & Microbiology",
+"tur": "makale",
+"baslik": "Deep learning-based discovery of an antimicrobial peptide from Tenebrio molitor active against Gram-positive and Gram-negative bacteria",
+"link": "https://doi.org/10.1038/s41538-026-01214-7",
+"yazar": "Mingfeng Xu, Xinhui Zhou, Fei Pan +6",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Yellow mealworm ( Tenebrio molitor ) is an EU-approved novel food and a promising source of edible protein, yet its potential to release antimicrobial peptides (AMPs) upon gastrointestinal digestion remains largely unexplored. In this study, we employed a deep learning (DL)-driven approach to systematically mine the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN"
+],
+"yer": "npj Science of Food",
+"sim": "gaz",
+"alan": "tip",
+"oa": "https://www.nature.com/articles/s41538-026-01214-7_reference.pdf"
+},
+{
+"id": "openalex:W7251702425",
+"kaynak": "oa-immuno",
+"kaynak_ad": "Research · Immunology & Microbiology",
+"tur": "makale",
+"baslik": "Valorization of spent coffee grounds to produce highly pure mannobiose and mannotriose using combined physical and enzymatic treatments",
+"link": "https://doi.org/10.1038/s41538-026-01255-y",
+"yazar": "Dong‐Ho Seo, Chang-Hyeon Park, Yoon-Ji Jeong +3",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Spent coffee grounds (SCG) are rich in galactomannan, offering potential for functional mannooligosaccharide (MOS) production. This study optimized MOS extraction from SCG via physical pretreatments and enzymatic hydrolysis. Among extrusion, cryogenic milling, ultrasonication, and subcritical-water hydrolysis…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"KR"
+],
+"yer": "npj Science of Food",
+"sim": null,
+"alan": "tip",
+"oa": "https://www.nature.com/articles/s41538-026-01255-y_reference.pdf"
+},
+{
+"id": "openalex:W7171641388",
+"kaynak": "oa-energy",
+"kaynak_ad": "Research · Energy",
+"tur": "makale",
+"baslik": "Aerosol-made propylsulfonic acid-functionalized silica for esterification reaction",
+"link": "https://doi.org/10.1016/j.mtchem.2026.104275",
+"yazar": "Lucie Leonová, Giovanni Pampararo, Vít Vykoukal +2",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Biodiesel is a sustainable alternative to a conventional diesel derived from fossil resources. However, its production from waste frying oils requires an esterification step due to high free fatty acid content. Although homogeneous acid catalysts efficiently promote esterification, available heterogeneous catalysts…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BE",
+"CZ"
+],
+"yer": "Materials Today Chemistry",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "openalex:W7129034921",
+"kaynak": "oa-eng",
+"kaynak_ad": "Research · Engineering",
+"tur": "makale",
+"baslik": "Workforce reskilling and training-finance optimization for Laem Chabang Port Phase 3: a scenario-based MILP framework",
+"link": "https://doi.org/10.1057/s41599-026-09549-y",
+"yazar": "Taisith Kruasom, Sumalee Ngeoywijit, Jarun Bootdachi",
+"tarih": "2026-12-30T00:00:00Z",
+"ozet": "Laem Chabang Port Phase 3 is intended to increase container-handling capacity from approximately 11 to 18 million TEU while strengthening rail connectivity within Thailand’s Eastern Economic Corridor. This study develops a scenario-based decision-support framework that links throughput and rail-share assumptions to…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TH"
+],
+"yer": "Humanities and Social Sciences Communications",
+"sim": null,
+"alan": "teknoloji",
+"oa": "https://www.nature.com/articles/s41599-026-09549-y_reference.pdf"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-ai-method-scans-3d-manual.html",
@@ -8260,6 +9448,560 @@
 "alan": "biyoloji"
 },
 {
+"id": "openalex:W7164847755",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Majorana Neutrinos in Sandwich Wave Spacetimes: Flavor Modulation and Helicity Transitions",
+"link": "https://doi.org/10.1088/1361-6382/aed3b6",
+"yazar": "Yorgo Şenikoğlu",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We present the propagation of massive Majorana neutrinos crossing an exact gravitational sandwich wave background. By employing a Takagi factorization to decouple the matrix field equations, We show that the localized pulse breaks the kinematic alignment of the mass eigenstates as they propagate through the wave zone…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR"
+],
+"yer": "Classical and Quantum Gravity",
+"sim": "gorelilik",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2606.14180"
+},
+{
+"id": "openalex:W7204869461",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Statistical properties of a fluctuation-driven nanomechanical Duffing resonator",
+"link": "https://doi.org/10.1103/kr1z-mwy7",
+"yazar": "Monan Ma, Nathan Welles, Johnathon Barbish +5",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We investigate the fluctuating nonlinear dynamics of multiple modes of a nanomechanical doubly clamped beam resonator. Each mode is driven by Gaussian force noise centered around the resonance; the mode response is monitored while the force magnitude is increased, inducing a transition from harmonic to the nonlinear…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR",
+"US"
+],
+"yer": "Physical Review Applied",
+"sim": "gaz",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2608.28731"
+},
+{
+"id": "openalex:W7214886577",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "The Logos Framework: Temporally Relative Order and Residual Disorder in Finite Observations",
+"link": "https://doi.org/10.68469/ch2f0258",
+"yazar": "Orkid Coskuner‐Weber, Semih Alpsoy, Vladimir N. Uversky +1",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Order and disorder are described through entropy, randomness, uncertainty, and noise, yet these concepts do not explain how observers classify patterns under finite, resolution dependent observations. We propose the Logos framework as a conceptual and formal account of temporally relative order and residual disorder.…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR",
+"US"
+],
+"yer": "MetaScientia: Journal of the History and Philosophy of Science",
+"sim": "gorelilik",
+"alan": "fizik",
+"oa": "https://metasciencehps.org/index.php/science/article/download/60/75"
+},
+{
+"id": "openalex:W7220912759",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Bogoliubov–de Gennes spectrum, steady Cherenkov emission and recoil of solitons with third-order dispersion",
+"link": "https://doi.org/10.1088/1402-4896/aed0ea",
+"yazar": "Hasan N. Oğuz",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Third-order dispersion turns the fundamental soliton of the nonlinear Schrödinger equation, which underlies optical analogues of event horizons in fibres, into a weakly radiating solitary wave. We study its linearization, its radiation and its recoil. The Bogoliubov–de Gennes problem must be posed about the stationary…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR"
+],
+"yer": "Physica Scripta",
+"sim": "roket",
+"alan": "fizik",
+"oa": "https://iopscience.iop.org/article/10.1088/1402-4896/aed0ea/pdf"
+},
+{
+"id": "openalex:W7248761705",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Semi-classical tunneling limits in semi-relativistic QM and PQM within a unified stochastic formulation",
+"link": "https://doi.org/10.1088/1751-8121/aecbdb",
+"yazar": "Kazım Gökhan Atman, Adrian Baule",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We extend the stochastic mechanics approach of quantum mechanics to incorporate infinitely divisible Lévy processes without drift. By utilizing the Martin–Siggia–Rose–Janssen–de Dominicis formalism, a path integral expression is derived, where physical potentials are introduced as functional phase weights…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"GB",
+"TR"
+],
+"yer": "Journal of Physics A: Mathematical and Theoretical",
+"sim": "gorelilik",
+"alan": "fizik",
+"oa": "https://iopscience.iop.org/article/10.1088/1751-8121/aecbdb/pdf"
+},
+{
+"id": "openalex:W4415101320",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Fundamental Limits for Thermodynamic Control with Quantum Feedback",
+"link": "https://doi.org/10.1103/x67n-33gr",
+"yazar": "Kaiyuan Ji, Gilad Gour, Mark M. Wilde",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "The study of feedback control inspired by Maxwell’s demon has yielded fundamental insights into the relationship between thermodynamics and information. However, its fully quantum formulation, where the controller holds quantum side information that cannot be treated as a classical record, remains incomplete. In this…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IL",
+"US"
+],
+"yer": "Physical Review Letters",
+"sim": "kuantum",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2503.09012"
+},
+{
+"id": "openalex:W7161813329",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Quantum Viterbi Decoding Algorithm: Optimal Trajectories and Coherence Advantage",
+"link": "https://doi.org/10.1002/qute.70574",
+"yazar": "Luigi Accardi, Abdessatar Souissi, El Gheteb Soueidi +2",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We introduce a quantum Viterbi decoding algorithm for hidden quantum Markov models (HQMMs), formulated in the operator‐algebraic framework of quantum Markov chains. Given a sequence of observed outcomes, the aim is to identify hidden quantum trajectories that maximize a joint decoding functional extending the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AE",
+"IT",
+"MR",
+"SA"
+],
+"yer": "Advanced Quantum Technologies",
+"sim": "kuantum",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2605.18912"
+},
+{
+"id": "openalex:W7164543865",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "First Measurement of Sub-GeV ν μ Charged-Current Coherent Pion Production on Argon in MicroBooNE",
+"link": "https://doi.org/10.1103/8g3v-qg33",
+"yazar": "P. Abratenko, D. Andrade Aldana, J. Asaadi +97",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We report a measurement of the charged-current coherent pion production cross section on argon using the MicroBooNE liquid argon time projection chamber exposed to the Booster Neutrino Beam at Fermilab. The measurement uses the MicroBooNE data set corresponding to 1.26 × 10 21 protons on target with a mean neutrino…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CH",
+"CN",
+"ES",
+"GB",
+"IL",
+"US"
+],
+"yer": "Physical Review Letters",
+"sim": "dalgalar",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7169886747",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Probing primordial cosmology through BBN observational constraints under extended gravitational dynamics",
+"link": "https://doi.org/10.1142/s0219887827500733",
+"yazar": "Abdul Malik Sultan, Manahil Ali, Muhammad Israr Aslam +1",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "In this paper, we investigate the cosmological consequences of a recently developed [Formula: see text] gravitational framework, in which the action is formulated as a general function of the Ricci scalar [Formula: see text], the Gauss–Bonnet invariant [Formula: see text], and the trace of the energy–momentum tensor…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AZ",
+"PK",
+"SA"
+],
+"yer": "International Journal of Geometric Methods in Modern Physics",
+"sim": null,
+"alan": "uzay",
+"oa": "https://arxiv.org/pdf/2607.17252"
+},
+{
+"id": "openalex:W4404091858",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Статистический подход к черным дырам в рамках программы Swampland",
+"link": "https://doi.org/10.4213/tmf11098",
+"yazar": "Saad Eddine Baddis, Adil Belhaj, Hajar Belmahi",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Для решения некоторых вопросов, связанных с черными дырами (в частности, проблемы остатков черной дыры), предложено статистическое описание, которое основано на гипотезе слабой гравитации в рамках программы Swampland (“болото” физических теорий). Выведено неравенство, продиктованное принципом Паули для сферы Ферми…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"MA"
+],
+"yer": "Теоретическая и математическая физика",
+"sim": null,
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2410.15830"
+},
+{
+"id": "openalex:W7242014132",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Superstatistical dynamics of freestanding graphene membranes",
+"link": "https://doi.org/10.1103/ys9c-95bv",
+"yazar": "Kamel Ourabah, Paul M. Thibado",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Freestanding graphene membranes combine three striking signatures: strongly non-Gaussian velocity fluctuations, negative velocity correlations, and rare excursions associated with mirror buckling. No single dynamical mechanism has yet connected these observations. We propose that they arise from an underdamped…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"DZ",
+"US"
+],
+"yer": "Physical review. E",
+"sim": "optik",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7242143213",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Self-consistent calculation of exciton binding energy and radiative decay time in CdSe/ZnTe type-II core/shell quantum dots",
+"link": "https://doi.org/10.1088/1361-6463/aeceab",
+"yazar": "M. Kria, A. Radu, E. Feddi",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "The difficulty in accurately calculating the recombination energy of electron/hole pairs confined in nanostructures is notorious. The main reason is the multi-dimensional spatial character of the excitonic interaction Hamiltonian. In this study we address the exciton problem in spherical core/shell quantum dots using…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"MA",
+"RO"
+],
+"yer": "Journal of Physics D: Applied Physics",
+"sim": "kuantum",
+"alan": "fizik",
+"oa": "https://iopscience.iop.org/article/10.1088/1361-6463/aeceab/pdf"
+},
+{
+"id": "openalex:W7242481943",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Multinucleon transfer products of the reactions Cu 65 + Bi 209 and Ca 48 + Bi 209",
+"link": "https://doi.org/10.1103/k9ct-wqs2",
+"yazar": "Wouter Niels Landsman, Juha Uusitalo, Jan Sarén +18",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "In this article, the results of a multinucleon-transfer experiment performed with the gas-filled separator RITU at the University of Jyväskylä are presented. During the experiment the collision systems Cu + Bi and Ca + Bi were studied in direct kinematics at energies around the Bass interaction barrier. The separator…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"FI",
+"HR",
+"NL",
+"ZA"
+],
+"yer": "Physical Review C",
+"sim": "gaz",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7252817372",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "MIGHTEE polarization Data Release 1: A deep 1-GHz survey of extragalactic and Galactic polarization",
+"link": "https://doi.org/10.1093/mnras/stag2467",
+"yazar": "A. R. Taylor, S. Sekhar, L. Heino +6",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We present the polarization Data Release 1 of the MeerKAT International GHz Tiered Extragalactic Exploration (MIGHTEE) survey in the XMM-LSS and COSMOS fields. We performed Rotation Measure synthesis over 886–1510 MHz for 117 669 continuum components across 18.77 deg2, reaching a noise level of approximately 2 μJy…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CA",
+"DE",
+"GB",
+"IT",
+"US",
+"ZA"
+],
+"yer": "Monthly Notices of the Royal Astronomical Society",
+"sim": "manyetizma",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7255052270",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Dual Theory of Gravitation: Cosmology",
+"link": "https://doi.org/10.5281/zenodo.25750983",
+"yazar": "Ahmida Bendjoudi",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Spacetime is conserved, $dU=0$. Normal and dual faces are varied separately, each with its own variables and parameters, synchronized by one unified parameter $s$. The effective metric is sum, $ds_{\\rm eff}^2=ds_n^2+ds_d^2$, dual signature opposite normal. Angular sector is shared, $R_{\\rm eff}^2=r^2-R_d^2$.…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"DZ"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "gorelilik",
+"alan": "fizik"
+},
+{
+"id": "openalex:W4407696121",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "Temporal structures of the x-ray photoemission problem",
+"link": "https://doi.org/10.1103/8zb6-dmy3",
+"yazar": "Felipe D. Picoli, Gustavo Diniz, M. P. Lenzarini +2",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Theoretical studies of X-ray photoemission from simple metals have traditionally focused on the frequency domain, aiming to reproduce experimental spectra. Here, we investigate the same problem in the time domain in search of physical insight and methodological advances. Our study of the time-dependent photoemission…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR",
+"CZ",
+"GB"
+],
+"yer": "Physical review. B./Physical review. B",
+"sim": "optik",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2502.11317"
+},
+{
+"id": "openalex:W7140210741",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "Dressed-state master equation for two strongly coupled two-level atoms with long-lived entanglement",
+"link": "https://doi.org/10.1103/8m6p-scsl",
+"yazar": "Artemisa Villalobos-Ramirez, Juan Mauricio Torres",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We derive a dressed-state master equation in Lindblad form for two strongly coupled two-level atoms. The resulting decay dynamics are governed by Lindblad operators that couple different dressed states. We show that the eigenvalues and eigenvectors of the Liouvillian can be obtained in a compact form, since each…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"MX"
+],
+"yer": "Physical Review A",
+"sim": "kuantum",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2603.22238"
+},
+{
+"id": "openalex:W7160280793",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "Energy-space quantum walks: Thermalization without Gibbs-state convergence",
+"link": "https://doi.org/10.1103/gb3v-l4xl",
+"yazar": "Alana Spak dos Santos, Renato Moreira Angelo",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We introduce energy-space quantum walks as a class of quantum dynamics that embeds stochastic motion across energy eigenstates while retaining microscopic quantum degrees of freedom beyond the population description. At the classical level, a birth–death–lazy walk with level-dependent transition probabilities…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Physical Review A",
+"sim": "kuantum",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2605.15339"
+},
+{
+"id": "openalex:W7161062871",
+"kaynak": "oa-latam",
+"kaynak_ad": "Research · Latin America",
+"tur": "makale",
+"baslik": "A física quântica e o realismo não-local de não-indivíduos",
+"link": "https://doi.org/10.20873/rpvn11n3-72",
+"yazar": "Décio Krause",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Apresentamos um ponto de vista ‘não extremista’ (ver a citação da epígrafe) sobre o realismo na física quântica. Nossa tese é que a teoria quântica não descreve unicamente fenômenos observáveis, o que nos afasta do anti-realismo extremo, mas também não descreve necessariamente algo existente (em sentido forte…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Perspectivas",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "openalex:W7166702510",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Interband coherence effects in disordered crystals: Beyond the noncrossing approximation",
+"link": "https://doi.org/10.1103/vnhw-vymm",
+"yazar": "Zhanning Wang, James H. Cullen, Roberto Raimondi +1",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We develop a quantum kinetic theory for Bloch electrons driven by a uniform dc electric field, extending the non-equilibrium density matrix formalism beyond the non-crossing approximation. Such a procedure is necessary in order to capture correctly steady-state contributions nominally of zeroth order in the disorder…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU",
+"IT"
+],
+"yer": "Physical review. B./Physical review. B",
+"sim": "yorunge",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2606.28809"
+},
+{
+"id": "openalex:W7204235498",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Boson sampling: From theory to postclassical computation",
+"link": "https://doi.org/10.1103/6rzr-tv7w",
+"yazar": "Zu-En Su, Yu-Hao Deng, Chao Chen +9",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Quantum sampling algorithms provide a rigorous framework for demonstrating computational capabilities beyond the reach of classical systems. Boson sampling, a prominent nonuniversal model for noisy intermediate-scale quantum hardware, has transitioned from theoretical proposals to physical implementation. Since the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU",
+"CN",
+"DE",
+"IL",
+"US"
+],
+"yer": "Reviews of Modern Physics",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7223967273",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "The Coherent State Projection Eigenvalue Theorem",
+"link": "https://doi.org/10.3390/mmphys0004683456",
+"yazar": "Peter D. Drummond, M. D. Reid",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Recent papers have developed a cyclic symmetry projected extension for coherent state representations of bosonic Hilbert space. This extension can greatly reduce sampling errors in phase-space simulations of bosonic quantum systems that have symmetries. Here we prove an eigenvalue theorem for the continuum limit of…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU"
+],
+"yer": "Modern Mathematical Physics",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7252632679",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Distinguishing kilonova- and supernova-associated gamma-ray bursts using burst and host galaxy properties",
+"link": "https://doi.org/10.1017/pasa.2026.10292",
+"yazar": "Cassidy Mihalenko, K. Siellez, Jeff Cooke",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "It has been traditionally believed that kilonovae (KNe) generate short gamma-ray bursts (SGRBs), including events with extended emission, while supernovae (SNe) are associated with long GRBs (LGRBs). However, recent detections of KN candidates associated with LGRBs, as well as a supernova associated with an SGRB…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU"
+],
+"yer": "Publications of the Astronomical Society of Australia",
+"sim": null,
+"alan": "uzay",
+"oa": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EDAAEC33EF38A09B42EC89A4347AA398/S1323358026102926a.pdf/div-class-title-distinguishing-kilonova-and-supernova-associated-gamma-ray-bursts-using-burst-and-host-galaxy-properties-div.pdf"
+},
+{
+"id": "openalex:W7253890762",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Loss-aware design of broadband acoustic metasurfaces",
+"link": "https://doi.org/10.1088/1402-4896/aed18d",
+"yazar": "Dingcheng Yang, Yankei Chiang, David Anthony Powell",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Acoustic metasurfaces based on side-coupled Helmholtz resonators are a promising design approach for many acoustic wave manipulation tasks. While analytical design techniques show how to achieve transmission with 100% amplitude and arbitrary phase response, restrictions on the resonator’s size and the unavoidable…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU"
+],
+"yer": "Physica Scripta",
+"sim": "optik",
+"alan": "fizik",
+"oa": "https://iopscience.iop.org/article/10.1088/1402-4896/aed18d/pdf"
+},
+{
+"id": "openalex:W7255058442",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Ultra-Light Wave Lensing and Running-Vacuum Modified Gravity : A Commentary Note in Relational Spectral Geometry on \" Gravitational Lensing Predictions from Wave Simulations of Fuzzy Dark Matter\" Zhou et al ( 2026) DOI 10.3847/2041-8213/ae9a9e",
+"link": "https://doi.org/10.5281/zenodo.25759669",
+"yazar": "John Louis Daniels",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "ULTRA-LIGHT WAVE LENSING AND RUNNING-VACUUM MODIFIED GRAVITY:A Commentary Note on Zhou et al. (2026) in Relational Spectral Geometry Research Commentary & Continuation Note — Extending:• Foundation Stone 4 (Version 2): \"Structural Synthesis, Emergent Energetics, and Gravitational Boundaries in Relational Spectral…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU"
+],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": "optik",
+"alan": "fizik"
+},
+{
+"id": "openalex:W3137550455",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "The giant in random graphs is almost local",
+"link": "https://doi.org/10.1017/apr.2026.10077",
+"yazar": "Remco van der Hofstad",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "Local convergence techniques have become a key method to study sparse random graphs; however, convergence of many random graph properties does not directly follow from local convergence. A notable, and important, such random graph property is the size and uniqueness of the giant component. We provide a simple…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NL"
+],
+"yer": "Advances in Applied Probability",
+"sim": null,
+"alan": "fizik",
+"oa": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FF1EB094C0A9E0A4CF82B94B91A156BD/S0001867826100779a.pdf/div-class-title-the-giant-in-random-graphs-is-almost-local-div.pdf"
+},
+{
+"id": "openalex:W4381714243",
+"kaynak": "oa-europe",
+"kaynak_ad": "Research · Europe",
+"tur": "makale",
+"baslik": "Elusive Phase Transition in the Replica Limit of Monitored Systems",
+"link": "https://doi.org/10.1103/grg5-29g1",
+"yazar": "Guido Giachetti, Andrea De Luca",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We study an exactly solvable model of monitored dynamics in a system of N spin- 1 / 2 particles with pairwise all-to-all noisy interactions, where each spin is continuously weakly measured along a random direction. Using the replica trick to incorporate the Born-rule weighting of measurement outcomes, we obtain an…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"FR"
+],
+"yer": "Physical Review Letters",
+"sim": null,
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2306.12166"
+},
+{
+"id": "openalex:W4388787674",
+"kaynak": "oa-namerica",
+"kaynak_ad": "Research · North America",
+"tur": "makale",
+"baslik": "Mori–Zwanzig Mode Decomposition",
+"link": "https://doi.org/10.2514/1.j066440",
+"yazar": "Michael Woodward, Yen Ting Lin, Christoph Hader +2",
+"tarih": "2026-12-29T00:00:00Z",
+"ozet": "We introduce Mori–Zwanzig mode decomposition (MZMD), a data-driven modal analysis and reduced-order modeling framework that augments dynamic mode decomposition (DMD) with memory closures derived from the Mori–Zwanzig (MZ) formalism. We learn memory kernels that quantify the influence of unresolved observables on…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "AIAA Journal",
+"sim": "gorelilik",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2311.09524"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-vision-problems-popular-masks.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -10796,1657 +12538,6 @@
 "yer": "PSYCHOLOGICAL JOURNAL",
 "sim": null,
 "alan": "beyin"
-},
-{
-"id": "openalex:W7161035783",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "USE OF GAMES AND GAME TECHNIQUES IN CORRECTIONAL AND DEVELOPMENTAL WORK WITH PRESCHOOL CHILDREN WITH SPEECH DISORDERS",
-"link": "https://doi.org/10.31108/1.2026.12.2.4",
-"yazar": "Khrystyna Saiko, Viktoriia Yavorska",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The article examines the effectiveness of using games and game techniques in correctional and developmental work with preschool children with speech disorders. The relevance of the study is determined by the increasing number of children with speech impairments accompanied not only by communication difficulties but…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"UA"
-],
-"yer": "PSYCHOLOGICAL JOURNAL",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7168345693",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "Investigation of relationship between computer games and sleep habits in 10-12 years old Elementary School Boys in Ahvaz",
-"link": "https://doi.org/10.55522/jmpas.v6i6.0152",
-"yazar": "Forough Riahi, Ashraf Tashakori, Effat Amouzadeh",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Sleeping disorders are one of the most dangerous disorders and its treatment is also expensive. Considering children and adolescents’ conditions nowadays and improvements in technology, attention to sleep hygiene is vital. In this study, we aimed to measure computer games’ influences on sleeping habits of boys in…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Journal of medical pharmaceutical and allied sciences",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7237337396",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "Hubungan Body Image Dengan Kecemasan Sosial Pada Remaja Kelas X Di SMKN 9 Kota Tangerang",
-"link": "https://doi.org/10.59435/jurdikes.v4i2.800",
-"yazar": "Fitri Dwi Nurfadhilah, Siti Rochmani, Ida Faridah",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Latar Belakang: Kecemasan sosial disebut sebagai permasalahan kondisi kejiwaan dan banyak remaja terhambat dalam berinteraksi serta menyesuaikan diri dengan lingkungan. Salah satu faktor yang berperan terhadap munculnya kecemasan sosial adalah body image, yaitu ketika individu memiliki persepsi pada bentuk serta cara…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID"
-],
-"yer": "Jurnal Dunia Ilmu Kesehatan (JURDIKES)",
-"sim": null,
-"alan": "beyin",
-"oa": "https://jurnal.padangtekno.com/index.php/jurdikes/article/download/800/601"
-},
-{
-"id": "openalex:W7242402530",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "Mecanismos de reacción macromoleculares",
-"link": "https://doi.org/10.56604/qfla2026521320",
-"yazar": "Agustín Martínez Ruvalcaba, Martha Isabel Alonzo-Rodríguez, Aislinn Itzel Morales-Vargas +1",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Este artículo analiza cómo los mecanismos de reacción macromolecular dictan la estructura molecular y, consecuentemente, determinan las propiedades finales de los materiales. Se examinan las principales rutas de síntesis: la polimerización por crecimiento de cadena (radicalaria, catiónica, aniónica y por…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Quimiofilia",
-"sim": "gaz",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7252353894",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "COMPARATIVE MINERALOGICAL AND STRUCTURAL CHARACTERIZATION OF Ca-HEULANDITE AND Ca-CLINOPTILOLITE FROM SERBIA",
-"link": "https://doi.org/10.46763/geol26402149rm",
-"yazar": "Ana S. Radosavljević-Mihajlović, Anja Vieira Došen, Slavica R. Mihajlović +3",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Caheulandite from Beočin and Caclinoptilolite from Igroš (Serbia) were compared using chemical analysis, scanning electron microscopy with energydispersive Xray spectroscopy, powder Xray diffraction, Rietveld refinement and cationexchange measurements. Both tuffs are associated with volcanic ash alteration in marine…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RS",
-"US"
-],
-"yer": "Geologica Macedonica",
-"sim": "optik",
-"alan": "kimya",
-"oa": "https://js.ugd.edu.mk/index.php/GEOLMAC/article/download/8628/6446"
-},
-{
-"id": "openalex:W7254792516",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "Two new 2D cadmium(II) coordination polymers assembled from 3,4-ethylenedioxythiophene-2,5-dicarboxylate and N-containing ligands",
-"link": "https://doi.org/10.1515/znb-2026-0036",
-"yazar": "Miao Guo, Jing Lv, Guo-Xiang Li",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Two new coordination polymers, formulated as {[Cd(L)(pmid)(H 2 O)]·H 2 O] n (1), {[Cd(L)(dps)(H 2 O)]·H 2 O} n (2) (H 2 L = 3,4-ethylenedioxythiophene-2,5-dicarboxylic acid, pmid = 1-(4-pyridylmethyl)imidazole and dps = di(pyridin-4-yl)sulfane) have been solvothermally synthesized and structurally characterized. X-ray…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Zeitschrift für Naturforschung B",
-"sim": "dalgalar",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7253143141",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Optimization of the curing mode of thick-walled aviation products made of composite material",
-"link": "https://doi.org/10.31772/2712-8970-2026-27-4-742-754",
-"yazar": "Leonid P. Shabalin, Evgeniy A. Puzyretskiy",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The purpose of the study is to develop and experimentally test a comprehensive methodology for designing a safe technological cycle for curing thick-walled aviation products made from polymer composite materials. The relevance of the work is caused by the need to minimize heat generation, which in massive parts with a…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "Siberian Aerospace Journal",
-"sim": "gaz",
-"alan": "kimya",
-"oa": "https://journals.eco-vector.com/2712-8970/article/download/721619/230536"
-},
-{
-"id": "openalex:W7253766037",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Effect of binary flux NaCl–KCl in citrate sol-gel process on particle agglomeration during synthesis of CeO2-stabilized ZrO2",
-"link": "https://doi.org/10.31772/2712-8970-2026-27-4-729-741",
-"yazar": "Leonid Yu. Fedorov, Yu. Yu. Loginov, Igor V. Karpov +2",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Stabilized zirconium dioxide-based materials are widely used in the aerospace industry to create reliable, energy-efficient power sources for drones, and to manufacture heat-resistant coatings for rocket and space technology and jet engines. The aim of this work was to comparatively study the effect of the binary flux…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "Siberian Aerospace Journal",
-"sim": "gorelilik",
-"alan": "kimya",
-"oa": "https://journals.eco-vector.com/2712-8970/article/download/721618/230535"
-},
-{
-"id": "openalex:W7253871998",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Pressure and temperature estimation of garnet formation using machine learning methods",
-"link": "https://doi.org/10.17721/1728-2713.115.08",
-"yazar": "Oleg V. Semeniv, O.V. Pavliuk",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Background. The article is devoted to the development and comparative analysis of machine learning models for estimating the pressure–temperature (P–T) conditions of garnet formation based on its chemical composition. Determination of P–T parameters is a fundamental task of modern petrology, as these indicators serve…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"UA"
-],
-"yer": "Visnyk of Taras Shevchenko National University of Kyiv. Geology",
-"sim": "gaz",
-"alan": "kimya",
-"oa": "https://geology.bulletin.knu.ua/article/download/9833/9776"
-},
-{
-"id": "openalex:W7254286337",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Machine learning-based trade-off study of Co–Ni-based superalloys at elevated temperatures",
-"link": "https://doi.org/10.1680/jemmr.26.00067",
-"yazar": "A. Packia Antony Amalan, Antony Alex Raja K, S Karthik +3",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The present work aims to predict the yield strength (YS) of cobalt (Co)- and nickel (Ni)-based superalloys under extreme ambient conditions (1000°C to 1400°C). Superalloys are primarily employed for space vehicles, gas turbines, and jet engines. Cobalt and nickel exhibit superior mechanical strength and thermal…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "Emerging Materials Research",
-"sim": "gaz",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7254330917",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Effect of aging induced precipitates on the corrosion behavior and passive film characteristics of a high Ti Ni-Fe-Cr alloy",
-"link": "https://doi.org/10.1108/acmm-08-2026-3756",
-"yazar": "Weimin Qin, Zhi‐Hong Liu, Yan-ming Xia +4",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Purpose This study aims to investigate the effects of aging-induced precipitates on the microstructure, corrosion behavior and passive film characteristics of a newly developed high Ti Ni40Fe32Cr20Ti4Mo4 Ni-Fe-Cr based alloy. Design/methodology/approach Scanning electron microscopy, electron backscatter diffraction…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN"
-],
-"yer": "Anti-Corrosion Methods and Materials",
-"sim": "gorelilik",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7254781912",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Thermally Induced Microstructural Evolution and Mixed Conduction in the n-Type Organic Mixed Ionic–Electronic Conductor P(EO-NDIT2)",
-"link": "https://doi.org/10.1021/acs.macromol.6c02673",
-"yazar": "Qizhe Tang, Esther Johanna Schäfer, Isabelle E. Barwick +6",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Organic mixed ionic−electronic conductors (OMIECs) are the active materials in organic electrochemical transistors (OECTs), and recent studies have begun to link their microstructure to mixed conduction. However, systematic studies on how thermally induced changes in crystallinity, polymorphism, and molecular…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"AU",
-"CN",
-"DE",
-"IL"
-],
-"yer": "Macromolecules",
-"sim": "gaz",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7171722707",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "New Data on the Gagvi Gold Deposit",
-"link": "https://doi.org/10.36073/2025/2026-1/40-47",
-"yazar": "David I. Bluashvili, Tornike Lipartia, Nino Japaridze +5",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The present study focuses on the quantitative and qualitative assessment of mineral resources of the Gagvi gold deposit using modern geostatistical approaches. The research is based on an integrated methodology that includes detailed analysis of geological data, three-dimensional modeling, statistical and variogram…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"GE"
-],
-"yer": "Mining Journal",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "openalex:W7252334063",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "SPATIAL VALIDATION AND MULTIVARIATE MACHINE LEARNING FOR COPPER GRADE PREDICTION AT THE ILOVICA-ŠTUKA PORPHYRY Cu-Au DEPOSIT, NORTH MACEDONIA",
-"link": "https://doi.org/10.46763/geol2640289l",
-"yazar": "Mitko Ligovski, Patrick Forward",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Machine-learning (ML) grade models are usually validated on composites drawn at random from the same drill holes used for training. Using 9,053 three-metre composites of primary sulphide and Cu-bearing transitional material from 90 drill holes at the Ilovica-Štuka porphyry Cu-Au deposit, we scored ordinary kriging…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Geologica Macedonica",
-"sim": null,
-"alan": "yer",
-"oa": "https://js.ugd.edu.mk/index.php/GEOLMAC/article/download/8626/6448"
-},
-{
-"id": "openalex:W7252347873",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "FLUVIAL SEDIMENT DYNAMICS IN A BASEMENT COMPLEX TERRAIN: EVIDENCE FROM GRAIN-SIZE ANALYSIS IN OYO TOWN, SOUTHWESTERN NIGERIA",
-"link": "https://doi.org/10.46763/geol26402169a",
-"yazar": "Olajide Jonathan Adamolekun, Oluwaseun Adegboyega Abe",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "This study evaluates the grain size characteristics and depositional behavior of stream sediments from parts of Oyo town and adjoining areas, Southwestern Nigeria. Fifteen stream sediment samples collected from channels were analyzed by dry sieving. Grain size fractions, characteristic diameters, and statistical…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"NG"
-],
-"yer": "Geologica Macedonica",
-"sim": "gorelilik",
-"alan": "yer",
-"oa": "https://js.ugd.edu.mk/index.php/GEOLMAC/article/download/8629/6445"
-},
-{
-"id": "openalex:W7252358607",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "SPECIFIC ELEMENTS (U, Th and REY) IN COALS AND FLY ASH FROM COAL DEPOSITS AND COAL COMBUSTION POWER PLANTS IN THE REPUBLIC OF NORTH MACEDONIA",
-"link": "https://doi.org/10.46763/geol26402191t",
-"yazar": "Goran Tasev, Violeta Stefanova",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Although the most of the Republic of North Macedonia’s energy is derived from the combustion of coal in coal-combustion power plants (CCPP), when compared with the rest of the World, relatively limited information regarding the main radioactive elements (U and Th) and some specific elements of interest is available…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MK"
-],
-"yer": "Geologica Macedonica",
-"sim": "gorelilik",
-"alan": "yer",
-"oa": "https://js.ugd.edu.mk/index.php/GEOLMAC/article/download/8631/6443"
-},
-{
-"id": "openalex:W7252372962",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "TITANITE GEOCHRONOLOGY AND GEOCHEMISTRY OF THE ALINCI AND DUNJE PEGMATITES, NORTH MACEDONIA",
-"link": "https://doi.org/10.46763/geol26402115b",
-"yazar": "Marko Bermanec, Ivan Boev, Jesse B. Walters +3",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Titanites from the Alinci and Dunje pegmatites, North Macedonia, were investigated by major-and trace element composition, Zrin titanite thermometry and U–Pb geochronology. Alinci titanite is chemically homogeneous, with high concentrations of REE (up to 6200 µg g-1), Sr (up to 6600 µg g–1), Nb (up to 5800 µg g–1) and…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"AT",
-"MK",
-"RS"
-],
-"yer": "Geologica Macedonica",
-"sim": null,
-"alan": "yer",
-"oa": "https://js.ugd.edu.mk/index.php/GEOLMAC/article/download/8627/6447"
-},
-{
-"id": "openalex:W7253864812",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "Geological and geophysical study of fault-block tectonics in geoecological mapping",
-"link": "https://doi.org/10.17721/1728-2713.115.04",
-"yazar": "O. K. Tiapkin, А. А. Толкунов, P. I. Pigulevskiy +1",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Background. Fault systems control not only the transformation and differentiation of geological matter within fault zones and the formation of superimposed structures, but also the spatial distribution of present-day processes that may determine hazardous geoecological impacts. The aim of this study was to establish a…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"UA"
-],
-"yer": "Visnyk of Taras Shevchenko National University of Kyiv. Geology",
-"sim": null,
-"alan": "yer",
-"oa": "https://geology.bulletin.knu.ua/article/download/10663/9772"
-},
-{
-"id": "openalex:W7134807522",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Quantifying Embodied Carbon in South Sudan's Road Reconstruction: A Life Cycle Assessment for the 2021–2026 Period",
-"link": "https://doi.org/10.5281/zenodo.18933822",
-"yazar": "Chol Deng, James Akech, Nyamal Gatwech",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "{ \"background\": \"Road infrastructure reconstruction in post-conflict regions is a critical development activity, yet its associated embodied carbon emissions remain largely unquantified, particularly in fragile states with nascent environmental governance.\", \"purpose and objectives\": \"This study aims to quantify the…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"SS"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": null,
-"alan": "yer",
-"oa": "https://zenodo.org/records/18933823/files/zenodo.18933823.pdf"
-},
-{
-"id": "openalex:W7168369224",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Study of the soil DNA extraction and recovery procedures",
-"link": "https://doi.org/10.55522/jmpas.v6i6.0154",
-"yazar": "Hamid Kheyrodin",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The focus of DNA extraction methods has moved to rapid performance of molecular techniques, avoiding extensive purification. Amplification of DNA from soil is often inhibited by co-purified contaminants. The need for identification of soil microbial community mainly depends on direct extraction of DNA from soil, a…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Journal of medical pharmaceutical and allied sciences",
-"sim": "gaz",
-"alan": "yer"
-},
-{
-"id": "openalex:W7242748695",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Slik reduserer du flomskadene",
-"link": "https://openalex.org/W7242748695",
-"yazar": "Kathrine Nitter",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Er huset ditt skadet som følge av flom? Ikke fortvil, flere ting kan gjøres for å begrense skadeomfanget.",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "NVA (Nasjonalt vitenarkiv)",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "openalex:W7252378259",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "GEOCHEMICAL ASSESSMENT OF HEAVY METAL ACCUMULATION IN THE TOPSOIL OF KOSOVO",
-"link": "https://doi.org/10.46763/geol26402181k",
-"yazar": "Granit Fatmir Kastrati, Flamur Sopaj, Krste Tašev +3",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Heavy metals are ubiquitous materials that serve various industrial purposes and are therefore common pollutants. In this study, the concentrations of Cr, Cu, Ni, Pb, Zn, As, Cd, and Co were determined by inductively coupled plasmaatomic emission spectrometry and inductively coupled plasma mass spectrometry. The…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MK",
-"SI",
-"XK"
-],
-"yer": "Geologica Macedonica",
-"sim": "gaz",
-"alan": "yer",
-"oa": "https://js.ugd.edu.mk/index.php/GEOLMAC/article/download/8630/6444"
-},
-{
-"id": "openalex:W7252681370",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Wissen allein reicht nicht. Naturentfremdung und psychologische Barrieren",
-"link": "https://doi.org/10.14512/poe042026055",
-"yazar": "Svea Hörberg, Ann-Kathrin Kößler",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Um ins Handeln zu kommen, braucht es nicht nur Fakten zum Artenverlust und Appelle zum Umsteuern. Wichtiger sind eigene Naturerfahrungen und das Gefühl, gemeinsam etwas bewirken zu können. Dafür sind passende Gelegenheiten und neue Kommunikationsformen nötig.",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "politische ökologie",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "openalex:W7252688003",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Naturschutz neu erzählen. Warum alte Narrative nicht mehr tragen",
-"link": "https://doi.org/10.14512/poe042026018",
-"yazar": "Eick von Ruschkowski, Janine Sybertz",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Fachlich steht Naturschutz meist auf solidem Grund, in der Gesellschaft aber hat er ein Imageproblem. Er gilt als moralisierend und Fortschritt bremsend. Mehr Empathie, echte Teilhabe und Geschichten, die Mut machen, würden dem Naturschutz zu mehr Rückhalt verhelfen. Eine Einführung.",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "politische ökologie",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "openalex:W7164838862",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "Demographic patterns in cybersecurity culture: insights from a global organisation supporting safety-critical and critical infrastructure sectors",
-"link": "https://doi.org/10.1108/ics-06-2026-0386",
-"yazar": "Tita Alissa Bach, Amandine Kaiser",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Purpose This study aims to investigate demographic differences in cybersecurity culture (CSC) in a large global organisation supporting safety critical and critical infrastructure sectors to target CSC improvement. Design/methodology/approach A global CSC survey was administered to all internal and external employees…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"NO"
-],
-"yer": "Information and Computer Security",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://www.emerald.com/ics/article-pdf/doi/10.1108/ICS-06-2026-0386/12052289/ics-06-2026-0386en.pdf"
-},
-{
-"id": "openalex:W7247671723",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "Human Resource Management Framework in Establishing Information Confidentiality Protection Systems: Evidence from XYZ Company",
-"link": "https://doi.org/10.59431/ijer.v6i4.1115",
-"yazar": "Taryana Taryana",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "This study investigates Human Resource Management (HRM) frameworks in establishing information confidentiality protection systems at XYZ Company. Information confidentiality serves as a fundamental pillar of legal practice, regulated under the Advocate Code of Ethics and Law Number 27 of 2022 concerning Personal Data…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID"
-],
-"yer": "Indonesian Journal Economic Review (IJER)",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://journal.msti-indonesia.com/index.php/ijer/article/download/1115/907"
-},
-{
-"id": "openalex:W7253541902",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "Greedy-gradient routing algorithms for optimizing data flow distribution in heterogeneous communication networks",
-"link": "https://doi.org/10.31772/2712-8970-2026-27-4-603-621",
-"yazar": "Daniil A. Tausnev, Vladimir Edreev, Sergei Gorbunov +2",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Optimal distribution of information flows in modern heterogeneous communication networks integrating terrestrial, stratospheric, and space segments is a complex scientific and technical task requiring the development of effective models, algorithms, and software tools. The uneven distribution of traffic, limited…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "Siberian Aerospace Journal",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://journals.eco-vector.com/2712-8970/article/download/721602/230523"
-},
-{
-"id": "openalex:W7253944279",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "KVFuSE: Key-Value Full Schema Extractor",
-"link": "https://doi.org/10.3897/jucs.179333",
-"yazar": "Alexsandro Meurer Schneider, Denio Duarte, Geomar A. Schreiner +1",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The exponential growth in the volume of data generated on the Internet has created a demand for more flexible and scalable storage systems. NoSQL databases emerged as an alter-native to the relational model, with a schemaless nature that enables data storage without strict structure. Among them, the key-value model is…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"BR"
-],
-"yer": "JUCS - Journal of Universal Computer Science",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://lib.jucs.org/article/179333/download/pdf/"
-},
-{
-"id": "openalex:W7253967607",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "Privatësia diferenciale për mbrojtjen e të dhënave mjekësore: një implementim demonstrues në React",
-"link": "https://doi.org/10.68906/umsh.ekoinfo.5.568",
-"yazar": "Alban Aliaj",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Protecting medical data requires methods that preserve analytical value while limiting individual exposure. This article presents a demonstrative implementation of differential privacy in React, developed around a dataset of 1,000 patient records. The methodology combines a literature review, Laplace and Gaussian…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"AL"
-],
-"yer": "EkoInfo-Sistem",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://journals.umsh.edu.al/ekoinfo-sistem/article/download/568/567"
-},
-{
-"id": "openalex:W7254008363",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "CSC-YOLO: Enhanced YOLOv8 Algorithm for Small Traffic Sign Detection and Recognition",
-"link": "https://doi.org/10.3897/jucs.178469",
-"yazar": "Chih-Hsueh Lin, Taweelap Suwattanapunkul, Lung-Jen Wang",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The rise of autonomous vehicles highlights the need for effective accident prevention systems to overcome human limitations in vehicle control. This research proposes a novel technique, the CSC-YOLO network, which incorporates the Convolutional Block Attention Module (CBAM) into the backbone and modifies the object…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TW"
-],
-"yer": "JUCS - Journal of Universal Computer Science",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://lib.jucs.org/article/178469/download/pdf/"
-},
-{
-"id": "openalex:W4399198440",
-"kaynak": "oa-math",
-"kaynak_ad": "Research · Mathematics",
-"tur": "makale",
-"baslik": "A structure-preserving scheme for computing effective diffusivity and anomalous diffusion phenomena of random flows",
-"link": "https://doi.org/10.1051/m2an/2026106",
-"yazar": "Tan Zhang, Zhongjian Wang, Jack X. Xin +1",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "This paper studies the normal and anomalous diffusion behavior of particles moving in random flows using a structure-preserving scheme. We develop a novel method to compute the effective diffusivity for normal diffusive random flows and establish the power law between spatial and temporal variables for cases…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"HK",
-"SG",
-"US"
-],
-"yer": "ESAIM: Mathematical Modelling and Numerical Analysis",
-"sim": null,
-"alan": "matematik",
-"oa": "https://arxiv.org/pdf/2405.19003"
-},
-{
-"id": "openalex:W7254359248",
-"kaynak": "oa-math",
-"kaynak_ad": "Research · Mathematics",
-"tur": "makale",
-"baslik": "Modeling land-based pollutant discharge into coastal waters: a comparative fractional (2+1)-dimensional analysis with semi-analytical solutions",
-"link": "https://doi.org/10.1108/ec-02-2026-0238",
-"yazar": "Khalid K. Ali, Marwa Maneea",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Purpose The purpose of this study is to develop and analyze a fractional-order mathematical model for river pollution (RP) that captures memory-dependent transport and reaction processes. It aims to provide reliable semi-analytical solutions using the Controlled Picard Transform Method (CPTM) and Residual Power Series…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"EG",
-"IN",
-"OM"
-],
-"yer": "Engineering Computations",
-"sim": "gorelilik",
-"alan": "matematik"
-},
-{
-"id": "openalex:W7254486286",
-"kaynak": "oa-math",
-"kaynak_ad": "Research · Mathematics",
-"tur": "makale",
-"baslik": "Coupled dual-flux relaxation, nonlinear radiative transport and thermochemical wall feedback during reactive species capture in a rational Williamson stretching-sheet boundary layer",
-"link": "https://doi.org/10.1108/hff-10-2026-1728",
-"yazar": "Abdelraheem Mahmoud Aly, Munirah Aali Alotaibi, Metib Alghamdi",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Purpose This study aims to investigate how heat- and species-flux relaxation, nonlinear thermal radiation and saturating species capture jointly govern interfacial heat and mass transfer in a rational Williamson stretching-sheet boundary layer. Design/methodology/approach A locally reduced, seven-state boundary-value…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"SA"
-],
-"yer": "International Journal of Numerical Methods for Heat &amp Fluid Flow",
-"sim": "gorelilik",
-"alan": "matematik"
-},
-{
-"id": "openalex:W7254782344",
-"kaynak": "oa-math",
-"kaynak_ad": "Research · Mathematics",
-"tur": "makale",
-"baslik": "Application of the Urysohn Operator to Public Health in Mozambique: Malaria Surveillance, Cholera, Tuberculosis, HIV/AIDS, and Hospital Planning",
-"link": "https://doi.org/10.47363/jpma/2026(4)173",
-"yazar": "Manuel Joaquim Alves, Elena V Alves",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Public-health dynamics in Mozambique are shaped by memory, delay, spatial mobility, environmental persistence, treatment history, and health-system constraints. These mechanisms are only partly represented by classical compartmental differential equations. This article develops a unified nonlinear Urysohn-operator…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MZ"
-],
-"yer": "Journal of Physical Mathematics & its Applications",
-"sim": "optik",
-"alan": "matematik",
-"oa": "https://srcpublishers.com/physical-mathematics-its-applica/article/download/8764/9086/32242"
-},
-{
-"id": "openalex:W4406357077",
-"kaynak": "oa-agbio",
-"kaynak_ad": "Research · Biology & Ecology",
-"tur": "makale",
-"baslik": "Unveiling sustainability challenges in tropical apple farming: a multidimensional perspective from Batu City, Indonesia",
-"link": "https://doi.org/10.1108/jadee-06-2025-0247",
-"yazar": "Zainuri Hanif, Nor Aidillah Jamhari, Jangkung Handoyo Mulyo +15",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Purpose This study evaluated the sustainability of apple farming in Batu City by identifying key challenges and leverage points for improvement. Design/methodology/approach Using mixed methods, this study analysed data from 100 respondents across five villages. A sustainability index and expert insights were employed…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID"
-],
-"yer": "Journal of Agribusiness in Developing and Emerging Economies",
-"sim": null,
-"alan": "biyoloji",
-"oa": "https://doi.org/10.2139/ssrn.5075087"
-},
-{
-"id": "openalex:W7168430123",
-"kaynak": "oa-agbio",
-"kaynak_ad": "Research · Biology & Ecology",
-"tur": "makale",
-"baslik": "Indian food and spices as a cancer remedy",
-"link": "https://doi.org/10.55522/jmpas.v6i6.0157",
-"yazar": "Bhaumik Thakar, Alka Agarwal, Rakesh M Rawal",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Due to the widespread esteem and deliberate supremacy of modern medicine in today’s swift society, till date natural medicine has been criticized for being backwards and unreliable. But the truth is that in name of ease, our swift society has gifted us many life-threatening diseases like cancer. Apart from the western…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Journal of medical pharmaceutical and allied sciences",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7236729138",
-"kaynak": "oa-agbio",
-"kaynak_ad": "Research · Biology & Ecology",
-"tur": "makale",
-"baslik": "Fat Content and Oven Humidity Impact Salmonella Lethality on the Surface of Impingement-Cooked Pork Patties",
-"link": "https://doi.org/10.22175/mmb.25998",
-"yazar": "Jordan J. Nehls, Jessica A. Brown, Persephone Valentine +4",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Meat and poultry products cooked using high-temperature, short-duration processes, such as impingement oven processes, pose a potential food safety risk due to inconsistent pathogen lethality on the product surface. Therefore, the objective of this study was to investigate the impact of product fat content and oven…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"US"
-],
-"yer": "Meat and Muscle Biology",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7252749595",
-"kaynak": "oa-agbio",
-"kaynak_ad": "Research · Biology & Ecology",
-"tur": "makale",
-"baslik": "Von alten Lagern und neuen Allianzen. Naturschutz und Landwirtschaft",
-"link": "https://doi.org/10.14512/poe042026084",
-"yazar": "Sebastian König, Patrick Müller, Myriam Rapior",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Umweltverbände und Agrarbetriebe gelten gemeinhin als natürliche Gegner. Dabei haben beide Seiten längst bewiesen, dass eine gemeinsame Erzählung für mehr Klima- und Biodiversitätsschutz möglich ist. Das Problem ist oft nicht der fehlende Wille, sondern die fehlende politische Verlässlichkeit bei der Umsetzung.",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "politische ökologie",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7253940311",
-"kaynak": "oa-agbio",
-"kaynak_ad": "Research · Biology & Ecology",
-"tur": "makale",
-"baslik": "FIELD EVALUATION OF GROWTH, YIELD COMPONENTS, AND SEED COMPOSITION IN TWO HIGH-OLEIC SOYBEAN LINES DERIVED FROM ĐT26",
-"link": "https://doi.org/10.71254/h3m3jq10",
-"yazar": "Phát Đỗ Tiến",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Two previously characterized high-oleic soybean (Glycine max) lines, ĐT26_HO_Line3.1-a and ĐT26_HO_Line2.1, were evaluated alongside their parental cultivar ĐT26 in a field trial in Hanoi, Vietnam, in spring 2025. The trial used a randomized complete block design with three blocks. We measured plant morphology…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Vietnam Journal of Agriculture and Environment",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7253940603",
-"kaynak": "oa-agbio",
-"kaynak_ad": "Research · Biology & Ecology",
-"tur": "makale",
-"baslik": "SOIL BEHAVIOR IN IRRIGATED RICE AGROECOSYSTEM UNDER TWO MANAGEMENT SYSTEMS",
-"link": "https://doi.org/10.71254/hjfb2g22",
-"yazar": "Quat Nguyen Ngoc",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The practice of cultivating thousands of hectares in different parts of the world has demonstrated that the concepts and principles of Conservation Agriculture (CA) are internationally valid. However, in irrigated rice systems, studies are scarce, and there is significant variability in their effect depending on the…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Vietnam Journal of Agriculture and Environment",
-"sim": "gorelilik",
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W4385229310",
-"kaynak": "oa-immuno",
-"kaynak_ad": "Research · Immunology & Microbiology",
-"tur": "makale",
-"baslik": "Multivalent Antigen Display on Nanoparticles Diversifies B Cell Responses",
-"link": "https://doi.org/10.5281/zenodo.7895250",
-"yazar": "Sebastian Ols, Klara Lenart, Rodrigo Arcoverde Cerveira +24",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Nanoparticles for multivalent display and delivery of vaccine antigens have emerged as a promising avenue for enhancing B cell responses to protein subunit vaccines. Here, we evaluated B cell responses in rhesus macaques immunized with prefusion stabilized Respiratory Syncytial Virus (RSV) F glycoprotein trimer…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "openalex:W7254632646",
-"kaynak": "oa-energy",
-"kaynak_ad": "Research · Energy",
-"tur": "makale",
-"baslik": "Study on Mechanical Property Changes and Structural Evolution of Coal Molecular Unit Cells under Methane Adsorption",
-"link": "https://doi.org/10.1021/acs.energyfuels.6c06437",
-"yazar": "Junqing Meng, Bingzhao Chen, Qitu A +4",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Changes in the mechanical properties of coal following methane adsorption and the structural evolution of coal molecular unit cells are key scientific issues for understanding coal and gas outbursts. In this study, experimental methods, molecular simulations, and pore structure reconstruction were combined to…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN"
-],
-"yer": "Energy & Fuels",
-"sim": "gaz",
-"alan": "teknoloji"
-},
-{
-"id": "openalex:W7167804348",
-"kaynak": "oa-eng",
-"kaynak_ad": "Research · Engineering",
-"tur": "makale",
-"baslik": "Longitudinal Modeling of Pitching Workload and Countermovement Jump Performance as Determinants of Fastball Velocity and Consistency in Collegiate Baseball Pitchers",
-"link": "https://doi.org/10.1519/jsc.0000000000005602",
-"yazar": "Adam A. Burke, Noelle D. Saine, Erica L. King +5",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Burke, AA, Saine, ND, King, EL, Fields, JB, Jagim, AR, Miller, AD, Green, BC, and Jones, MT. Longitudinal modeling of pitching workload and countermovement jump performance as determinants of fastball velocity and consistency in collegiate baseball pitchers. J Strength Cond Res 41(2): 248-255, 2027-Maintenance of…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"US"
-],
-"yer": "The Journal of Strength and Conditioning Research",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "openalex:W7240855560",
-"kaynak": "oa-eng",
-"kaynak_ad": "Research · Engineering",
-"tur": "makale",
-"baslik": "Surrogate-assisted back-analysis for real-time implementation of the observational method in deep excavations",
-"link": "https://doi.org/10.1680/jgeen.26.00142",
-"yazar": "Yunxiang Yang, David Taborda, Agustín Ruiz López +3",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Effective implementation of the observational method (OM) in deep excavations requires monitoring data to update ground model parameters for stage-ahead predictions during construction. This remains difficult because repeated inverse analysis using high-fidelity staged finite-element (FE) models may be computationally…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"GB",
-"PT"
-],
-"yer": "Proceedings of the Institution of Civil Engineers - Geotechnical Engineering",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://spiral.imperial.ac.uk/handle/10044/1/155333"
-},
-{
-"id": "openalex:W7249867041",
-"kaynak": "oa-eng",
-"kaynak_ad": "Research · Engineering",
-"tur": "makale",
-"baslik": "Price Value, Charging Infrastructure Readiness, and Brand Image on Electric Vehicle Purchase Intention: The Moderating Role of Consumer Innovativeness",
-"link": "https://doi.org/10.59431/ijer.v6i4.1107",
-"yazar": "Hafish Sadiq",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Electric vehicle (EV) sales in Indonesia are accelerating; however, purchase decisions remain constrained by concerns regarding price fairness, charging infrastructure readiness, and manufacturer credibility. This study examines how price value, charging infrastructure readiness, and brand image influence EV purchase…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID"
-],
-"yer": "Indonesian Journal Economic Review (IJER)",
-"sim": "elektrik",
-"alan": "teknoloji",
-"oa": "https://journal.msti-indonesia.com/index.php/ijer/article/download/1107/912"
-},
-{
-"id": "openalex:W7253156164",
-"kaynak": "oa-eng",
-"kaynak_ad": "Research · Engineering",
-"tur": "makale",
-"baslik": "Assessment of energy efficiency of a hybrid turboprop power plant for a regional aircraft considering the flight cycle",
-"link": "https://doi.org/10.31772/2712-8970-2026-27-4-669-683",
-"yazar": "Evgeny Filinov, Andrey Yu. Tkachenko, Vladislav Radomsky",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Under the tightening of international environmental requirements for civil aviation and the implementation of initiatives to reduce specific greenhouse gas emissions, the transition to hybrid propulsion systems for regional aircraft is becoming particularly relevant. This paper proposes an approach to the integrated…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "Siberian Aerospace Journal",
-"sim": "gaz",
-"alan": "teknoloji",
-"oa": "https://journals.eco-vector.com/2712-8970/article/download/721613/230529"
-},
-{
-"id": "openalex:W7253202680",
-"kaynak": "oa-eng",
-"kaynak_ad": "Research · Engineering",
-"tur": "makale",
-"baslik": "Comparison of applicability regions for the extremal shift method and a pd controller in spacecraft mutual pointing",
-"link": "https://doi.org/10.31772/2712-8970-2026-27-4-697-710",
-"yazar": "Ruslan T. Yaganov, Ivan A. Samylovskiy",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The aim of this study is to compare the applicability regions of two attitude control laws for mutual spacecraft pointing near the time of closest approach. A relay control law based on N. N. Krasovskii’s extremal shift method and a constrained proportional-derivative controller are considered. Both laws use the same…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "Siberian Aerospace Journal",
-"sim": "gorelilik",
-"alan": "teknoloji",
-"oa": "https://journals.eco-vector.com/2712-8970/article/download/721615/230531"
-},
-{
-"id": "openalex:W7253214246",
-"kaynak": "oa-eng",
-"kaynak_ad": "Research · Engineering",
-"tur": "makale",
-"baslik": "Mathematical modeling of the performance characteristics of radial plain bearings: the influence of design and operational factors",
-"link": "https://doi.org/10.31772/2712-8970-2026-27-4-721-728",
-"yazar": "Olga I. Rabetskaya, Alexander E. Mityaev, I. V. Kudryavtsev +2",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The article discusses the theoretical foundations and numerical models of hydrodynamic lubrication of a radial sliding bearing. Based on the Reynolds equation and the heat balance, the distribution of pressure, lubricant layer thickness, and load-bearing characteristics in stationary and non-stationary modes is…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "Siberian Aerospace Journal",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://journals.eco-vector.com/2712-8970/article/download/721617/230534"
-},
-{
-"id": "openalex:W4416092050",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Fermi lune and non-reciprocal transport in rhombohedral multilayer graphene",
-"link": "https://doi.org/10.1088/0256-307x/44/2/020720",
-"yazar": "Min Li, Qingxin Li, Xin Lü +7",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We develop a microscopic theory of Fermi-lune metals in rhombohedral multilayer graphene and investigate their non-reciprocal longitudinal transport. We show that tuning the layer number and displacement field drives Lifshitz transitions from circular to annular non-interacting Fermi surfaces accompanied by…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN",
-"JP"
-],
-"yer": "Chinese Physics Letters",
-"sim": "yorunge",
-"alan": "fizik",
-"oa": "https://arxiv.org/pdf/2505.05414"
-},
-{
-"id": "openalex:W7254215979",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Stability and phase radiation from spiral waves in the plane",
-"link": "https://doi.org/10.33774/coe-2026-gxrcj",
-"yazar": "Song Qinuo",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We give sufficient conditions for nonlinear orbital stability of one-armed spiral waves in reaction--diffusion systems on \\(\\mathbb R^2\\). The hypotheses concern the far-field expansion of the spiral, the Bloch spectrum of the periodic wave train it emits, and the eigenvalues of the linearization about the spiral in…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN"
-],
-"yer": "",
-"sim": "yorunge",
-"alan": "fizik",
-"oa": "https://zenodo.org/records/24376628/files/spiral_waves%20(4).pdf"
-},
-{
-"id": "openalex:W7254829825",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Simpul Hopf dan geometri spinor dalam optika geometri dua modus",
-"link": "https://doi.org/10.5281/zenodo.25701334",
-"yazar": "Miftachul Hadi",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Struktur topologis Hopf dibangun dari spinor polarisasi dua modus dalam optika geometri. Normalisasi amplitudo kompleks transversal menghasilkan ruang keadaan $S^3$, yang melalui identifikasi fase keseluruhan dipetakan ke bola Poincaré $S^2$. Dari spinor didefinisikan koneksi $U(1)$ dan kelengkungannya. Suatu…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": null,
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254830195",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Waiting Times and Directional Correlations of Vacancy Hops in Active Brownian Crystals",
-"link": "https://doi.org/10.7566/jpsj.96.023001",
-"yazar": "Hiroto Tomida, Yoshihiro Yamazaki",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We study how activity affects vacancy transport in a two-dimensional active Brownian crystal. Varying the relative weight of thermal and active noise while holding the vacancy-hop rate nearly fixed, we compare the waiting times between hops and how the directions of successive hops are correlated. The waiting-time…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"JP"
-],
-"yer": "Journal of the Physical Society of Japan",
-"sim": "gorelilik",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254835353",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Sharp Plancherel–Schur Subcritical Stability, Supercritical Fermi-Golden-Rule Thermalization, and Scaling Laws in the Quantum Avalanche Model",
-"link": "https://doi.org/10.5281/zenodo.25700613",
-"yazar": "Yitzchak Shmalo",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Many-body localization competes against thermalization seeded by rare ergodic inclusions through the quantum avalanche mechanism. We prove five results for the finite-bath quantum avalanche model at the De Roeck–Huveneers boundary threshold αc(q) = q−1/2. First, for a random on-site field with bounded density, a…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IL"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254838527",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Exact Finite-Size Laws for Replica Wormhole Entropies, Petz Island Recovery, Coupled TFD Phase Transitions, and Size-Winding Teleportation",
-"link": "https://doi.org/10.5281/zenodo.25701264",
-"yazar": "Yitzchak Shmalo",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Replica wormholes and coupled two-sided black holes motivate tractable random-matrix, isometric-coding, and spin-chain models of black hole entropy and quantum teleportation. We establish five results across these models. First, in the West Coast replica-wormhole ensemble, we prove the non-asymptotic Schwinger–Dyson…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IL"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": "karadelik",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254842994",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Random tripartite states with no one-way key from a single copy",
-"link": "https://doi.org/10.5281/zenodo.25701596",
-"yazar": "Yitzchak Shmalo",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "In a random pure state ψ of three systems A, B, C of dimensions a, b, c with c much smaller than ab, the systems A and B are strongly correlated. We prove that nevertheless, if c≥ Kd√ln d with d=max(a,b), a measurement on one copy of ψ_(AB) and communication in one direction give no secret key and no entanglement. The…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IL"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254843665",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Exact Darboux Ladders for Relativistic Tidal Love Numbers, Reflective Compactness Scaling, Horizon Tidal Heating, and Inspiral Dephasing",
-"link": "https://doi.org/10.5281/zenodo.25700709",
-"yazar": "Yitzchak Shmalo",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Static tidal Love numbers of four-dimensional black holes vanish identically, whereas higher-dimensional black holes, material stars, and horizonless compact objects exhibit rich conservative and dissipative tidal responses. We prove five analytical results. First, exact first-order Darboux ladders and hypergeometric…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IL"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": "karadelik",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254844384",
-"kaynak": "oa-europe",
-"kaynak_ad": "Research · Europe",
-"tur": "makale",
-"baslik": "The relevance of memory and learning in language competition",
-"link": "https://doi.org/10.5281/zenodo.25700314",
-"yazar": "Els Heinsalu, Stefano Scialla, Michail Tamm +1",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We discuss how the inclusion of elements reflecting language learning and retention and the underlying memory processes into the language shift dynamics changes the outcome of language competition. Including memory represents a relevant difference in designing the models, leading to significant consequences on the…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"EE",
-"IT"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": null,
-"alan": "fizik"
-},
-{
-"id": "openalex:W7221831550",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "Lipid Changes due to Low O -GlcNAc and the Downstream Consequences",
-"link": "https://doi.org/10.1021/acschembio.6c00698",
-"yazar": "George Q. Fei, Victoria M. Marando, Kellen L. Olszewski +5",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "O-GlcNAc transferase (OGT) is an essential mammalian glycosyltransferase that installs O-GlcNAc onto thousands of cytosolic and nuclear proteins. Dysregulated glycosylation by OGT is associated with disease states, including cancer and neurodegeneration. However, cellular consequences of acute loss of O-GlcNAc remain…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"US"
-],
-"yer": "ACS Chemical Biology",
-"sim": "gaz",
-"alan": "biyoloji",
-"oa": "https://www.biorxiv.org/content/biorxiv/early/2026/10/14/2026.10.13.758586.full.pdf"
-},
-{
-"id": "openalex:W7254838316",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "ĐÁNH GIÁ HIỆU QUẢ ĐIỀU TRỊ TÂN BỔ TRỢ UNG THƯ VÚ TẠI BỆNH VIỆN QUÂN Y 103",
-"link": "https://doi.org/10.56535/jmpm.v51i12.2221",
-"yazar": "Anh Hải Vũ, Thị Thanh Dung Hồ, Viết Hoành Hồ +1",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Mục tiêu: Đánh giá hiệu quả và tính an toàn của điều trị tân bổ trợ ung thư vú (UTV). Phương pháp nghiên cứu: Nghiên cứu mô tả kết hợp hồi cứu và tiến cứu trên 52 bệnh nhân (BN) nữ UTV giai đoạn II - III được điều trị tại Bệnh viện Quân y 103 từ năm 2022 - 2026. Kết quả: Tuổi trung bình của BN là 55,3 (35 - 81). Tỷ lệ…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "VietNam Military Medical Unisversity",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7254847286",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "NGHIÊN CỨU MỐI LIÊN QUAN GIỮA BIỂU HIỆN GENE ASCL1 VỚI MỘT SỐ CHỈ SỐ HUYẾT HỌC Ở BỆNH NHÂN NHIỄM ĐỘC TRINITROTOLUEN NGHỀ NGHIỆP",
-"link": "https://doi.org/10.56535/jmpm.v51i12.2188",
-"yazar": "Tien Sang Trieu, Hoàng Hiệp Nguyễn, Văn Bằng Nguyễn +2",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Mục tiêu: Phân tích mối liên quan giữa biểu hiện gene ASCL1 với nguy cơ nhiễm độc 2,4,6-trinitrotoluen (TNT) nghề nghiệp và một số chỉ số huyết học. Phương pháp nghiên cứu: Nghiên cứu mô tả cắt ngang trên 200 công nhân (CN) có tiếp xúc nghề nghiệp với TNT, bao gồm 100 CN được chẩn đoán nhiễm độc TNT (nhóm bệnh) và 100…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "VietNam Military Medical Unisversity",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7254847545",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "From Flask to Fermenter: Quantitative Gains, Scale-Up Hurdles and Market Routes for Fermentation-Derived Nutraceuticals Beyond Plant Extracts",
-"link": "https://doi.org/10.5281/zenodo.25695611",
-"yazar": "Dibyajyoti Dwari, Subhalaxmi Sahoo",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "For decades the nutraceutical shelf has been stocked largely by plant extraction: grind, solvent, concentrate, standardise. That model is under strain from crop variability, land and water pressure, and demand for compounds that plants make in vanishingly small amounts. Microbial fermentation offers a different route…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7254849036",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "FMR1de novo nonsense mutations in two Chinese male patients with fragile X syndrome: a case report",
-"link": "https://doi.org/10.3389/fgene.2026.1954335",
-"yazar": "Jin Xue, Hua Wang, Xinghan Wu +7",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Fragile X syndrome (FXS) is the most common monogenic cause of hereditary intellectual disability and autism spectrum disorder. Approximately 99% of cases are caused by CGG repeat expansion in the FMR1 gene, while the remaining cases are attributable to other types of mutations. In this study, we report two male…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN"
-],
-"yer": "Frontiers in Genetics",
-"sim": "gaz",
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7254845363",
-"kaynak": "oa-neuro",
-"kaynak_ad": "Research · Neuroscience",
-"tur": "makale",
-"baslik": "Reward–risk decision dynamics in subthreshold depression: Behavioral alterations and task-evoked neural responses",
-"link": "https://doi.org/10.31234/3v2q8_v1",
-"yazar": "Dipayan Roy, Bhoomika R. Kar",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Background: Subthreshold depression (StD) is associated with alterations in reward processing and cognitive control, but its relationship with risky decision-making remains unclear. Our study examined how depressive symptom severity relates to reward pursuit, risk sensitivity, feedback-based adjustment, and their…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "",
-"sim": "gorelilik",
-"alan": "beyin"
-},
-{
-"id": "openalex:W7254847257",
-"kaynak": "oa-neuro",
-"kaynak_ad": "Research · Neuroscience",
-"tur": "makale",
-"baslik": "PENGARUH TERAPI SENSORI INTEGRASI TERHADAP PENINGKATAN KEMANDIRIAN AKTIVITAS FUNGSIONAL ANAK DENGAN AUTISME",
-"link": "https://doi.org/10.56710/wiyata.v13i2.1209",
-"yazar": "Nuri putri ayu, Afrida Yesi, Mauliddya Rahmadina +1",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Latar belakang: Autisme merupakan masalah perkembangan saraf dengan prevalensi 112 ribu jiwa rentang usia 5–19 tahun berdasarkan data dari Badan Pusat Statistik tahun 2010, yang dapat disertai ketidakmandirian dalam aktivitas fungsional. Kemandirian aktivitas fungsional menjadi salah satu sasaran intervensi pada anak…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Jurnal Wiyata: Penelitian Sains dan Kesehatan",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7254833951",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "A COMPARATIVE STUDY OF LDA, SVC, AND CNN IN RAMAN SPECTROSCOPY ANALYSIS OF INFANT FORMULA PRODUCTS",
-"link": "https://doi.org/10.62985/j.huit_ojs.vol26.no6.783",
-"yazar": "Thanh-An Ngo, Bui Thu Ha, Bui Thi Phuong Quynh",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The application and development of machine learning methods in the analysis of spectral data of infant formula products have become increasingly important for quality control and product classification. In this study, Linear Discriminant Analysis (LDA), Support Vector Classifier (SVC) with a linear kernel, and…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"VN"
-],
-"yer": "Tạp chí Khoa học Đại học Công Thương",
-"sim": "optik",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7254836895",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "EDS-Supervised Concept Chains for Estimating Water Chemistry from SEM Images of Dried Droplets",
-"link": "https://doi.org/10.26599/air.2026.9150019",
-"yazar": "Xiaoyan Li, Cuicui Jiang, Rumei Yang +2",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "A network estimates three salt concentrations from one scanning electron microscopy (SEM) image of a dried droplet through checkable intermediate outputs (outline, elemental maps, crystals, phases), supervised in training only by energy-dispersive X-ray spectroscopy (EDS) maps and AI-made masks. On 625 droplets, R2…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "CAAI Artificial Intelligence Research",
-"sim": "optik",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7254848551",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "Mechanistic Insights into Heavy Oil Emulsification Using Robust Lipid-Based Gemini Surfactants: Experiments and Molecular Dynamics Simulations",
-"link": "https://doi.org/10.1021/acs.energyfuels.6c05144",
-"yazar": "Mingyu Li, Jun Zhao, Tingjun Liao +5",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "To address the dual challenges of high temperature and salinity in bulk-phase heavy-oil emulsification and viscosity reduction, this study introduces two lipid-based Gemini betaine surfactants (GHB18 and GHB22). Their superior emulsification and viscosity-reduction mechanisms are comprehensively interrogated through…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN"
-],
-"yer": "Energy & Fuels",
-"sim": "gaz",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7103977110",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Convergence Analysis of Positivity-Preserving Finite Difference Scheme for the Flory-Huggins-Cahn-Hilliard Equation with Dynamical Boundary Condition",
-"link": "https://doi.org/10.4208/csiam-am.26-254945",
-"yazar": "Yunzhuo Guo, Cheng Wang, Zhengru Zhang",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The Cahn-Hilliard equation has a wide range of applications in many areas of physics and chemistry. To describe the short-range interaction between the solution and the boundary, scientists have constructed dynamical boundary conditions by introducing boundary energy. In this work, the dynamical boundary condition is…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN",
-"HK",
-"US"
-],
-"yer": "CSIAM Transactions on Applied Mathematics",
-"sim": "cift-sarkac",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7220988468",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Ferroaxial Electronic Response to Local Lattice Rotation",
-"link": "https://doi.org/10.7566/jpsj.96.023601",
-"yazar": "Ken Uchino, Yuuki Ogawa, Satoru Hayami",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We theoretically investigate electronic responses to lattice deformation in a ferroaxial system using a tight-binding model on a two-dimensional square lattice within a phenomenological relaxation-time approximation. While conventional elastic responses are commonly discussed in terms of symmetric strain, the…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"JP"
-],
-"yer": "Journal of the Physical Society of Japan",
-"sim": "devre",
-"alan": "kimya",
-"oa": "https://arxiv.org/pdf/2610.07801"
-},
-{
-"id": "openalex:W4405549822",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "The Role of X (Twitter) Sentiment in the Analysis of Housing Prices in Turkey",
-"link": "https://doi.org/10.30711/utead.1914874",
-"yazar": "Hidayet Duzcu, Rüstem YANAR",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The housing market is a key indicator of economic stability and individuals’ financial conditions. Understanding house price dynamics is essential for both individuals and policymakers. While traditional economic indicators are widely used, social media platforms provide emerging data sources. This study explores the…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TR"
-],
-"yer": "Uluslararası Ticaret ve Ekonomi Araştırmaları Dergisi",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "openalex:W7163412593",
-"kaynak": "oa-math",
-"kaynak_ad": "Research · Mathematics",
-"tur": "makale",
-"baslik": "On the geometry of noncollapsed polarized cscK surfaces",
-"link": "https://doi.org/10.1017/fmp.2026.10045",
-"yazar": "Junsheng Zhang, Keshu Zhou",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We show that the Gromov–Hausdorff convergence of noncollapsed polarized constant scalar curvature Kähler (cscK) surfaces can be realized as convergence in a Hilbert scheme. We also derive uniform estimates of Bergman kernels on the effective regular set. As an application, we establish the Zariski openness of cscK…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"US"
-],
-"yer": "Forum of Mathematics, Pi",
-"sim": null,
-"alan": "matematik"
-},
-{
-"id": "openalex:W7253952680",
-"kaynak": "oa-math",
-"kaynak_ad": "Research · Mathematics",
-"tur": "makale",
-"baslik": "The exact blow-up rate for nonnegative solutions of the energy critical heat equation",
-"link": "https://doi.org/10.33774/coe-2026-w2gt2",
-"yazar": "Song Qinuo",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We consider the Cauchy problem for the energy critical heat equation where , is nonnegative and is the maximal existence time of the mild solution . In 2000, Filippas, Herrero and Vel\\'azquez asked whether solutions with can exhibit type~II blow-up, that is, whether can be unbounded as . Wang and Wei ruled out this…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN"
-],
-"yer": "",
-"sim": null,
-"alan": "matematik",
-"oa": "https://zenodo.org/records/25521336/files/The_exact_blow_up_rate_for_the_energy_critical_heat_equation__3_.pdf"
-},
-{
-"id": "openalex:W7254828850",
-"kaynak": "oa-energy",
-"kaynak_ad": "Research · Energy",
-"tur": "makale",
-"baslik": "Formulation of Plant-Based Surfactants from Palm Oil for Chemical EOR Injection Applications in Low-Salinity Reservoir",
-"link": "https://doi.org/10.29017/scog.v49i4.2118",
-"yazar": "Adrian Aufa Rachman, Ilham Ardatul Putra, Edgie Yuda Kaesti +2",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "An aging low-salinity oil reservoir experiences declining production, requiring the implementation of Chemical Enhanced Oil Recovery (CEOR) to improve oil recovery performance. This study evaluates the effectiveness of a PEG-400-Oleate surfactant synthesized from palm oil as a renewable feedstock under low-salinity…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Scientific Contributions Oil and Gas",
-"sim": "ruzgar",
-"alan": "teknoloji"
-},
-{
-"id": "openalex:W7254830671",
-"kaynak": "oa-energy",
-"kaynak_ad": "Research · Energy",
-"tur": "makale",
-"baslik": "Core−Shell Microcapsule Polymers with Controlled Shell-Breaking Release for Enhanced Shear Resistance and Oil Displacement Efficiency in Polymer Flooding",
-"link": "https://doi.org/10.1021/acs.energyfuels.6c05404",
-"yazar": "Yu Chen, Baofeng Hou, Zhiyuan Tang +6",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Core−shell microcapsules with polyurethane as the shell and partially hydrolyzed polyacrylamide (HPAM) as the core were successfully fabricated via inverse emulsion dispersion combined with in situ polymerization. Following systematic characterization of the chemical structure, particle size distribution, and thermal…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN"
-],
-"yer": "Energy & Fuels",
-"sim": "manyetizma",
-"alan": "teknoloji"
-},
-{
-"id": "openalex:W7254843076",
-"kaynak": "oa-energy",
-"kaynak_ad": "Research · Energy",
-"tur": "makale",
-"baslik": "Газовый котел наружного размещения: купить в России",
-"link": "https://doi.org/10.5281/zenodo.25701611",
-"yazar": "Pavel Orlov",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Газовый котел наружного размещения: купить в России — независимый обзор характеристик, цен и условий выбора. Источник данных и полная версия: котел наружного размещения цена — полный обзор",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "openalex:W7254843115",
-"kaynak": "oa-energy",
-"kaynak_ad": "Research · Energy",
-"tur": "makale",
-"baslik": "Impacts of Ground Reference Uncertainty and Time-Averaging Scale on Satellite Insolation Validation: Focusing on the GK-2A DSR Product",
-"link": "https://doi.org/10.9798/kosham.2026.26.6.69",
-"yazar": "Jongjin Baik, Seoyeong Ku, Seunghyun Hwang +3",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The validation statistics of satellite-derived insolation products can vary substantially, depending on the configuration of the ground observation network and temporal aggregation scale. In this study, we validated the surface downward shortwave radiation (DSR) product of the Geostationary Korea Multi-Purpose…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"KR"
-],
-"yer": "Korean Society of Hazard Mitigation",
-"sim": null,
-"alan": "teknoloji"
-},
-{
-"id": "openalex:W7254844256",
-"kaynak": "oa-energy",
-"kaynak_ad": "Research · Energy",
-"tur": "makale",
-"baslik": "Analytical model for EAHE and EAT cross-check",
-"link": "https://doi.org/10.5281/zenodo.25700753",
-"yazar": "Mazin ali Mahmood Mahmood, Keng Wai Chan",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Python script implementing a thermal resistance network (effectiveness-NTU) model used as a supplementary cross-check of CFD results for a PVC earth-air tunnel (EAT) and a copper earth-air heat exchanger (EAHE) under Iraqi peak-summer conditions. It covers the pipe material swap comparison and the sensitivity of the…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MY"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": "kuantum",
-"alan": "teknoloji"
-},
-{
-"id": "openalex:W7254874530",
-"kaynak": "oa-tr",
-"kaynak_ad": "Research · Türkiye",
-"tur": "makale",
-"baslik": "The Eclipse Timing Puzzle of DW UMa: Unstable Multi-Companion Models and a Magnetic-Activity Interpretation",
-"link": "https://doi.org/10.1093/mnras/stag2494",
-"yazar": "E. Sertkan, Özgür Baştürk, Ekrem Murat Esmer +2",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We present a comprehensive eclipse timing variation analysis of the SW Sextantis-type cataclysmic variable DW Ursae Majoris, utilizing a dataset of 924 primary minimum times spanning over four decades. The dataset combines archival literature times with new ground-based photometry and TESS short-cadence observations.…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TR",
-"US"
-],
-"yer": "Monthly Notices of the Royal Astronomical Society",
-"sim": "yorunge",
-"alan": "uzay"
-},
-{
-"id": "openalex:W7254885607",
-"kaynak": "oa-tr",
-"kaynak_ad": "Research · Türkiye",
-"tur": "makale",
-"baslik": "Concentration-driven spin selectivity and magnetic phase competition in co-substituted InSb nanosheets",
-"link": "https://doi.org/10.61640/ujeas.2026.1215",
-"yazar": "Vusala Irshad Eminova, R.R. Pashayeva, I. G. Afandiyeva +5",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Cobalt substitution is examined as a route for controlling spin-selective transport in a two-dimensional InSb nanosheet. Spin-polarized density-functional calculations were performed with the PBE approximation for structural relaxation and the HSE06 hybrid functional for refinement of the electronic spectrum. The…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"AZ",
-"TR"
-],
-"yer": "UNEC journal of engineering and applied sciences",
-"sim": "manyetizma",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254890212",
-"kaynak": "oa-tr",
-"kaynak_ad": "Research · Türkiye",
-"tur": "makale",
-"baslik": "Sum of Cubes of Three Consecutive Jacobsthal Numbers as Difference of Two Repdigits",
-"link": "https://doi.org/10.46810/tdfd.1808425",
-"yazar": "Zekiye Pinar Cihan, İlker İnam",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Let {T_n }_(n≥0) be a sequence of the sum of cubes of three consecutive Jacobsthal numbers, where T_n □(:=) J_n^3+J_(n+1)^3+J_(n+2)^3 with T_0=2 and T_1=29. In this paper, we show that there are only two trivial cases of T_n can be written as a difference of two repdigits…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TR"
-],
-"yer": "Türk Doğa ve Fen Dergisi",
-"sim": null,
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254897228",
-"kaynak": "oa-tr",
-"kaynak_ad": "Research · Türkiye",
-"tur": "makale",
-"baslik": "Revealing hidden wave patterns: analytical and physical exploration of the Boussinesq equation",
-"link": "https://doi.org/10.61640/ujeas.2026.1216",
-"yazar": "Muhammad Abubakar Isah, Doǧan Kaya, Asıf Yokuş",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Ocean waves, plasma oscillations, biological patterns, and light transmission in optical fibers are just a few of the complex wave phenomena that are modeled using nonlinear partial differential equations in physics, engineering, and life sciences. The Boussinesq equation, which balances weak nonlinearity and…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"TR"
-],
-"yer": "UNEC journal of engineering and applied sciences",
-"sim": "gaz",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254899812",
-"kaynak": "oa-tr",
-"kaynak_ad": "Research · Türkiye",
-"tur": "makale",
-"baslik": "Spectral geometry of fractional Ginzburg–Landau dynamics: Nonlocal superconductivity and chaotic phase transitions",
-"link": "https://doi.org/10.1016/j.rico.2026.100927",
-"yazar": "Kolade Matthew Owolabi, Maggie Aphane, Claude Rodrigue B. Moutsinga",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "The analysis establishes that fractional temporal memory, fractional spatial diffusion, and nonlocal coupling substantially modify the stability and pattern-selection mechanisms of the complex Ginzburg–Landau system. The linearized spectral analysis shows that the fractional spatial exponent s changes the dispersion…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"NG",
-"TR",
-"ZA"
-],
-"yer": "Results in Control and Optimization",
-"sim": "ruzgar",
-"alan": "fizik",
-"oa": "https://www.sciencedirect.com/science/article/pii/S2666720726002808/pdf"
-},
-{
-"id": "openalex:W4407683964",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Impact of lattice gluon datasets on CTEQ-TEA global PDFs",
-"link": "https://doi.org/10.1103/gkhl-4j4k",
-"yazar": "Alim Ablat, William Good, Sayipjamal Dulat +4",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We investigate the potential impact of the gluon parton results from lattice QCD on the global parton distribution function analysis within the Coordinated Theoretical-Experimental Project on QCD (CTEQ-TEA) framework. The dependence on PDF parametrization is explored using the CT18As variant, incorporating the ATLAS…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN",
-"US"
-],
-"yer": "Physical Review D",
-"sim": null,
-"alan": "fizik"
-},
-{
-"id": "openalex:W4415016261",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Local equilibrium Wigner function for spin- 1 / 2 particles",
-"link": "https://doi.org/10.1103/trvt-9nkt",
-"yazar": "Samapan Bhadury, Zbigniew Drogosz, Wojciech Florkowski +2",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Formal connections between the spin density matrix and the Wigner function for spin- ½ particles forming a relativistic gas are explored within the semiclassical approximation. The general structures of both quantities are determined, suggesting that the form of the local equilibrium Wigner function used heretofore…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN",
-"JP",
-"PL"
-],
-"yer": "Physical Review D",
-"sim": "gorelilik",
-"alan": "fizik"
-},
-{
-"id": "openalex:W4415156414",
-"kaynak": "oa-namerica",
-"kaynak_ad": "Research · North America",
-"tur": "makale",
-"baslik": "Extracting meson distribution amplitudes from nonlocal Euclidean correlations at next-to-next-to-leading order",
-"link": "https://doi.org/10.1103/7drg-3wm3",
-"yazar": "Yao Ji, Fei Yao, Jian-Hui Zhang",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We present the first complete result for the next-to-next-to-leading order (NNLO) hard matching kernel indispensable for a precision extraction of light meson distribution amplitudes from lattice calculations of equal-time nonlocal Euclidean correlation functions. The results are given in both coordinate and momentum…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN",
-"DE",
-"HK",
-"US"
-],
-"yer": "Physical Review D",
-"sim": null,
-"alan": "fizik"
-},
-{
-"id": "openalex:W4415253919",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Third-order quantum phase transitions of bosonic non-Abelian fractional quantum Hall states",
-"link": "https://doi.org/10.1103/l9z5-wh9t",
-"yazar": "Kai-Wen Huang, Xinggang Hou, Ying-Hai Wu",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We study phase transitions in bilayer and trilayer bosonic quantum Hall systems. In the absence of interlayer tunneling and interaction, each layer is chosen to have filling factor ν = 1 / 2 or 1 to realize the Laughlin state or the Moore-Read state. By tuning interlayer tunneling and/or interaction, multiple phases…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN"
-],
-"yer": "Physical review. B./Physical review. B",
-"sim": "kuantum",
-"alan": "fizik",
-"oa": "https://arxiv.org/pdf/2509.17113"
-},
-{
-"id": "openalex:W7117313461",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "Radiological risk assessment of welding electrodes: a statistical and material-based analysis of naturally occurring radioactive material (NORM) content",
-"link": "https://doi.org/10.1093/jrr/rrag076",
-"yazar": "S. Fares, Ahmad Hassan Korna, Badriah A. Alshahrani +1",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "This study presents a comprehensive radiological risk assessment of Shielded Metal Arc Welding electrodes, shifting the methodological focus from external hazard indices to the critical occupational pathway of internal dose via inhalation. The activity concentrations of 238U, 232Th, and 40K were quantified in n = 10…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"EG",
-"IQ",
-"SA"
-],
-"yer": "Journal of Radiation Research",
-"sim": "ruzgar",
-"alan": "fizik"
-},
-{
-"id": "openalex:W4417084819",
-"kaynak": "oa-africa",
-"kaynak_ad": "Research · Africa",
-"tur": "makale",
-"baslik": "Machine learning automorphic forms for black holes",
-"link": "https://doi.org/10.1103/tzj3-xf83",
-"yazar": "Vishnu Jejjala, Suresh Nampuri, Dumisani Nxumalo +2",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Modular, Jacobi, and mock-modular forms serve as generating functions for Bogomol’nyi-Prasad-Sommerfield black hole degeneracies. By training feedforward neural networks on Fourier coefficients of automorphic forms derived from the Dedekind η function, Eisenstein series, and Jacobi θ functions, we demonstrate that…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"PL",
-"PT",
-"ZA"
-],
-"yer": "Physical Review D",
-"sim": "karadelik",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7221104330",
-"kaynak": "oa-africa",
-"kaynak_ad": "Research · Africa",
-"tur": "makale",
-"baslik": "NGC 4936: abundant multi-phase medium in the central weak X-ray cool core and optically dark H i clouds in the group",
-"link": "https://doi.org/10.1017/pasa.2026.10291",
-"yazar": "Prathamesh D Tamhane, Ming Sun, Hao Chen +6",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "We present a multiwavelength analysis of NGC 4936, the central galaxy of a weak cool-core galaxy group hosting an unusually large cold/warm gas reservoir. The galaxy hosts ∼ 2 × 10 8 M ⊙ of molecular gas in a rotating disk of radius ∼ 1 kpc. MeerKAT observations do not detect H i in NGC 4936, placing a 3σ upper limit…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN",
-"IT",
-"US",
-"ZA"
-],
-"yer": "Publications of the Astronomical Society of Australia",
-"sim": "gaz",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7225112863",
-"kaynak": "oa-africa",
-"kaynak_ad": "Research · Africa",
-"tur": "makale",
-"baslik": "Sudden disappearance of a bright exciton in solid helium",
-"link": "https://doi.org/10.1103/z9ks-9kyk",
-"yazar": "Fatema Mohamed, Lucia Reining, Matteo Gatti",
-"tarih": "2026-12-28T00:00:00Z",
-"ozet": "Excitons, bound electron-hole pairs, are investigated extensively in optical spectra, where their wave vector is considered to be vanishing. Excitonic spectra as a function of wave vector are much less explored, both theoretically and with measurements of the loss function. Here, we uncover a striking angular…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"BE",
-"FR",
-"SD"
-],
-"yer": "Physical review. B./Physical review. B",
-"sim": "optik",
-"alan": "fizik"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-kea-parrots-dolphins-play-joy.html",
