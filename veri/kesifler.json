@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-30T20:11:45Z",
+"guncellendi": "2026-12-30T21:03:45Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -46,15 +46,15 @@
 "arxiv-bio": 15,
 "arxiv-earth": 12,
 "arxiv-mat": 12,
-"oa-tr": 0,
-"oa-asia": 0,
-"oa-mideast": 0,
-"oa-africa": 0,
-"oa-latam": 0,
-"oa-oceania": 0,
-"oa-europe": 0,
-"oa-namerica": 0,
-"oa-med": 0,
+"oa-tr": 6,
+"oa-asia": 6,
+"oa-mideast": 6,
+"oa-africa": 6,
+"oa-latam": 5,
+"oa-oceania": 6,
+"oa-europe": 4,
+"oa-namerica": 5,
+"oa-med": 6,
 "oa-gen": 0,
 "oa-neuro": 0,
 "oa-psy": 0,
@@ -70,6 +70,19 @@
 "oa-eng": 0
 },
 "ogeler": [
+{
+"id": "nasa:https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "2026 NASA Engineering & Safety Center Honor Awards",
+"link": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
+"tarih": "2026-12-30T20:20:27Z",
+"kredi": "NASA",
+"ozet": "NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making. Susana P. Douglas In recognition of visionary leadership advancing NESC commercial parts assessments and…",
+"sim": "gaz",
+"alan": "uzay"
+},
 {
 "id": "nasa:https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
 "kaynak": "nasa",
@@ -15191,19 +15204,6 @@
 "tarih": "2026-12-18T17:10:13Z",
 "kredi": "NASA",
 "ozet": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026. Image credit: NASA",
-"sim": "roket",
-"alan": "uzay"
-},
-{
-"id": "nasa:https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
-"kaynak": "nasa",
-"kaynak_ad": "NASA",
-"tur": "haber",
-"baslik": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
-"link": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
-"tarih": "2026-12-18T16:56:28Z",
-"kredi": "NASA",
-"ozet": "Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the…",
 "sim": "roket",
 "alan": "uzay"
 },
