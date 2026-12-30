@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-30T09:08:28Z",
+"guncellendi": "2026-12-30T11:01:42Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -70,6 +70,54 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-doctor-prescription-drug-ads-airwaves.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Ask your doctor: How prescription drug ads took over the US airwaves",
+"link": "https://medicalxpress.com/news/2026-12-doctor-prescription-drug-ads-airwaves.html",
+"tarih": "2026-12-30T11:00:06Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-jaguar-arizona-species.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Another jaguar spotted in Arizona, raising hope for species in US",
+"link": "https://phys.org/news/2026-12-jaguar-arizona-species.html",
+"tarih": "2026-12-30T11:00:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-measles-surges-cases.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Measles surges toward 10,000 US cases",
+"link": "https://medicalxpress.com/news/2026-12-measles-surges-cases.html",
+"tarih": "2026-12-30T10:39:33Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Beetles, spiders and flies, oh my. Scientists find 2,000 critter species sharing our homes",
+"link": "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html",
+"tarih": "2026-12-30T10:38:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
 "kaynak": "nasa",
@@ -12768,18 +12816,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-parents-children.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "How long parents sleep predicts how long their children later sleep, study finds",
-"link": "https://medicalxpress.com/news/2026-12-parents-children.html",
-"tarih": "2026-12-26T13:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-bio:https://phys.org/news/2026-12-honeybees-cooling-behavior-workers-impaired.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -12886,18 +12922,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "tarih"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-brighter-night-neighborhood-linked-faster.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Brighter night lights in the neighborhood linked to faster brain aging",
-"link": "https://medicalxpress.com/news/2026-12-brighter-night-neighborhood-linked-faster.html",
-"tarih": "2026-12-25T18:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-mouse-brain-clearer-picture-mammalian.html",
@@ -13693,30 +13717,6 @@
 "baslik": "AI shows promise in diagnosing lymphoma in dogs",
 "link": "https://phys.org/news/2026-12-ai-lymphoma-dogs.html",
 "tarih": "2026-12-23T17:00:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-drought-tolerant-variants-amazonian-cacao.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Drought-tolerant variants discovered in Amazonian cacao trees",
-"link": "https://phys.org/news/2026-12-drought-tolerant-variants-amazonian-cacao.html",
-"tarih": "2026-12-23T16:40:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-insight-fungal-tolerance-crop-disease.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "New insight into fungal tolerance points to better crop disease control",
-"link": "https://phys.org/news/2026-12-insight-fungal-tolerance-crop-disease.html",
-"tarih": "2026-12-23T16:20:06Z",
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
