@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-30T05:21:54Z",
+"guncellendi": "2026-12-30T06:13:13Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -42,7 +42,7 @@
 "plos-comp": 20,
 "plos-climate": 20,
 "arxiv-ai": 15,
-"arxiv-math": 0,
+"arxiv-math": 15,
 "arxiv-bio": 15,
 "arxiv-earth": 12,
 "arxiv-mat": 12,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "APOD: 2026 December 30 – Geminids Above the Road to a New Year",
+"link": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
+"tarih": "2026-12-30T05:05:00Z",
+"kredi": "NASA",
+"sim": null,
+"alan": "uzay"
+},
 {
 "id": "openalex:W7211971965",
 "kaynak": "oa-asia",
@@ -1814,6 +1826,20 @@
 "alan": "kimya"
 },
 {
+"id": "arxiv:2612.47184",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
+"tur": "makale",
+"baslik": "Predictive Information Beyond Output Statistics",
+"link": "https://arxiv.org/abs/2612.47184",
+"yazar": "Hon Wai Lau",
+"tarih": "2026-12-29T18:59:28Z",
+"ozet": "In many physical systems, we can reduce our uncertainty about future observations by observing past outputs. This reduction is measured by the mutual information between past and future observations, known as predictive information. How much additional predictive information would we gain by recording the inputs…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "fizik"
+},
+{
 "id": "arxiv:2612.47183",
 "kaynak": "arxiv-quant",
 "kaynak_ad": "arXiv · Quantum",
@@ -1856,6 +1882,20 @@
 "alan": "teknoloji"
 },
 {
+"id": "arxiv:2612.47175",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Full-path overlap for directed polymers in strong disorder",
+"link": "https://arxiv.org/abs/2612.47175",
+"yazar": "Zi'an Li, Rongfeng Sun, Ran Wei +1",
+"tarih": "2026-12-29T18:55:30Z",
+"ozet": "The directed polymer model is a disordered system in which a Gibbs change of measure for a random walk favours paths that collect large values from an i.i.d. space-time random environment. The model undergoes a transition from a weak disorder phase with diffusive paths to a strong disorder phase, where paths are…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
 "id": "arxiv:2612.47174",
 "kaynak": "arxiv-bio",
 "kaynak_ad": "arXiv · Quantitative Biology",
@@ -1871,8 +1911,8 @@
 },
 {
 "id": "arxiv:2612.47173",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
 "tur": "makale",
 "baslik": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
 "link": "https://arxiv.org/abs/2612.47173",
@@ -1881,7 +1921,7 @@
 "ozet": "For a finite training set, the exact field of conditional flow matching, which networks approximate, memorises: its deterministic flow returns training examples almost surely. Which modifications of this field, by label noise, classifier-free guidance or compositional generation, move its endpoints off the training…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "teknoloji"
+"alan": "matematik"
 },
 {
 "id": "arxiv:2612.47172",
@@ -1926,6 +1966,20 @@
 "alan": "teknoloji"
 },
 {
+"id": "arxiv:2612.47168",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "On the First Return Time of the Linearly Edge Reinforced Random Walk",
+"link": "https://arxiv.org/abs/2612.47168",
+"yazar": "Riddhipratim Basu, Abhishek Dhar, Gady Kozma +1",
+"tarih": "2026-12-29T18:52:34Z",
+"ozet": "For the linearly edge reinforced random walk on mathbb{Z}^d, we study the tail of the first return time distribution. We show that on mathbb{Z}, the probability of no return to the starting point by time n decays as Θ(n^{-1/2}), with the exponent independent of the initial edge weight a>0. It is well known that the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
 "id": "arxiv:2612.47167",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -1954,6 +2008,20 @@
 "alan": "teknoloji"
 },
 {
+"id": "arxiv:2612.47162",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "A formula for determining where chaotic trajectories rarely visit: theory and examples",
+"link": "https://arxiv.org/abs/2612.47162",
+"yazar": "Yoshitaka Saiki, James A. Yorke",
+"tarih": "2026-12-29T18:51:14Z",
+"ozet": "Some regions of chaotic attractors are visited so rarely that simulations greatly underestimate their extent. The pointwise dimension (PWD) of a point describes how the fraction of time spent near the point scales as its neighborhood shrinks. We explain the rarity through \"cold\" points, fixed points whose PWD exceeds…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": "cift-sarkac",
+"alan": "matematik"
+},
+{
 "id": "arxiv:2612.47157",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -1969,8 +2037,8 @@
 },
 {
 "id": "arxiv:2612.47155",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Page entanglement without ergodicity: exact results for sparse and multifractal random states",
 "link": "https://arxiv.org/abs/2612.47155",
@@ -1980,6 +2048,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.47154",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Optimal widths of simultaneous confidence intervals for high-dimensional means",
+"link": "https://arxiv.org/abs/2612.47154",
+"yazar": "Zi-Yao Su",
+"tarih": "2026-12-29T18:47:45Z",
+"ozet": "Strong correlations can substantially reduce the width of simultaneous confidence intervals for d means. We ask how much of this reduction can be achieved from n independent observations when the covariance matrix is unknown and the observations need not be Gaussian. Each population has its own Gaussian benchmark. In…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
 },
 {
 "id": "arxiv:2612.47153",
@@ -2011,8 +2093,8 @@
 },
 {
 "id": "arxiv:2612.47148",
-"kaynak": "arxiv-ai",
-"kaynak_ad": "arXiv · AI & Machine Learning",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
 "tur": "makale",
 "baslik": "Which Noise Levels Matter in Diffusion on Discrete Data? Learning and Sampling via Log-Sobolev Inequalities",
 "link": "https://arxiv.org/abs/2612.47148",
@@ -2021,7 +2103,7 @@
 "ozet": "Diffusion models denoise data across many noise levels. Which levels must be learned accurately, and how do errors at different levels affect generation? We answer both questions for discrete sequences satisfying a discrete log-Sobolev inequality (LSI) with constant C. When scores come from a single model law, we…",
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
-"alan": "teknoloji"
+"alan": "matematik"
 },
 {
 "id": "arxiv:2612.47147",
@@ -2050,6 +2132,34 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.47143",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Counting elliptic curves over $\\mathbb{Q}$ with prescribed torsion by discriminant and conductor",
+"link": "https://arxiv.org/abs/2612.47143",
+"yazar": "Adrian Barquero-Sanchez",
+"tarih": "2026-12-29T18:42:56Z",
+"ozet": "By Mazur's theorem, there are precisely fifteen possible isomorphism types for the rational torsion subgroup of an elliptic curve over mathbb{Q}. For each such group G and each sign σ=pm1, we count mathbb{Q}-isomorphism classes of elliptic curves E/mathbb{Q} with E(mathbb{Q})_{tors}simeq G and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
+"id": "arxiv:2612.47142",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Uniform functional inequalities, Wasserstein and entropic contraction for Langevin diffusion without global dissipativity",
+"link": "https://arxiv.org/abs/2612.47142",
+"yazar": "Yulong Lu",
+"tarih": "2026-12-29T18:41:57Z",
+"ozet": "We study the overdamped Langevin diffusion on mathbb{R}^d whose potential is uniformly semiconvex and whose drift need not be globally dissipative but is dissipative for sufficiently separated pairs of points. At every fixed positive temperature, we prove that its transition laws satisfy dimension-free Poincaré and…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
 },
 {
 "id": "arxiv:2612.47141",
@@ -2162,6 +2272,20 @@
 "alan": "uzay"
 },
 {
+"id": "arxiv:2612.47124",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Dynamic Programming Principle and Viscosity Solutions of Hamilton-Jacobi-Bellman Equations for Sub-Diffusions",
+"link": "https://arxiv.org/abs/2612.47124",
+"yazar": "Shuaiqi Zhang, Zhen-Qing Chen",
+"tarih": "2026-12-29T18:29:55Z",
+"ozet": "We study optimal control of stochastic differential equations driven by the sub-diffusion B_{L_t}, where B is a Brownian motion in {mathbb R}^m and L is the inverse of an independent subordinator S that is not a compound Poisson process. Such a system has two clocks: the physical clock mathrm dt and the operational…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
 "id": "arxiv:2612.47121",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -2174,6 +2298,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "teknoloji"
+},
+{
+"id": "arxiv:2612.47120",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Global solutions of time-fractional Navier-Stokes equations in three, four and five dimensions",
+"link": "https://arxiv.org/abs/2612.47120",
+"yazar": "Hassan Allouba",
+"tarih": "2026-12-29T18:27:29Z",
+"ozet": "We use our Brownian-time approach to study the incompressible time-fractional Navier-Stokes partial integro-differential equation (PIDE). At order 1/2 the Brownian-time Brownian motion density occurs in the integrals for both the initial velocity and convection. For 0 0, no selection of weakly continuous unforced…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
 },
 {
 "id": "arxiv:2612.47119",
@@ -2218,6 +2356,20 @@
 "alan": "fizik"
 },
 {
+"id": "arxiv:2612.47111",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Widening Mathematics: On the Two Foci of Mathematics in the Age of AI",
+"link": "https://arxiv.org/abs/2612.47111",
+"yazar": "Raffaele Marco Carbone, Marco D'Ambra",
+"tarih": "2026-12-29T18:23:06Z",
+"ozet": "It seems that a new pattern has been settling in mathematics: results obtained with AI models are announced together with a formal version for proof assistants, while academics and experts struggle reading the proofs and understanding them. Terence Tao describes this as a transition from scarcity to abundance of…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
 "id": "arxiv:2612.47107",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -2247,8 +2399,8 @@
 },
 {
 "id": "arxiv:2612.47104",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
+"kaynak": "arxiv-matter",
+"kaynak_ad": "arXiv · Matter",
 "tur": "makale",
 "baslik": "Phase-space description of Landau levels in an elastic medium with a disclination",
 "link": "https://arxiv.org/abs/2612.47104",
@@ -2258,6 +2410,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "manyetizma",
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.47102",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Contact foliations without compact leaves",
+"link": "https://arxiv.org/abs/2612.47102",
+"yazar": "Douglas Finamore",
+"tarih": "2026-12-29T18:17:31Z",
+"ozet": "We construct an explicit family of parabolic 2-contact structures on the 4-torus whose contact foliations have no compact leaf, thus providing a counterexample to the strong generalised Weinstein conjecture in the class of q-contact structures. We also give counterexamples in every dimension 2n+q with n geq 1 and q…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
 },
 {
 "id": "arxiv:2612.47101",
@@ -2274,6 +2440,34 @@
 "alan": "fizik"
 },
 {
+"id": "arxiv:2612.47098",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "The local overlap law for the Edwards-Anderson model in high dimension",
+"link": "https://arxiv.org/abs/2612.47098",
+"yazar": "P. M. Aronow, Patrick Lopatto, Enzo Marinari +1",
+"tarih": "2026-12-29T18:16:16Z",
+"ozet": "We consider the Edwards-Anderson spin glass with a Gaussian external field on both mathbb{Z}^d and the discrete torus. We show that at every positive temperature, the overlaps in a finite subset of the sites converge as d to infty to the Ruelle probability cascade given by the Parisi measure of the…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
+"id": "arxiv:2612.47092",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Global Solutions of the Multidimensional Kuramoto-Sivashinsky-Burgers Equation Beyond the Energy-Critical Dimension: The Brownian-Time Approach in Dimensions One through Fifteen",
+"link": "https://arxiv.org/abs/2612.47092",
+"yazar": "Hassan Allouba",
+"tarih": "2026-12-29T18:14:42Z",
+"ozet": "We use our Brownian-time approach in two ways to study the scalar Kuramoto--Sivashinsky--Burgers PDE on mathbb R^d, 1le dle15. We assume no smallness of the data, spatial compactness or special geometric relation among the coordinates. Using our L-KS kernel obtained via our imaginary-Brownian-time-Brownian-angle…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
+},
+{
 "id": "arxiv:2612.47090",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -2286,6 +2480,20 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "fizik"
+},
+{
+"id": "arxiv:2612.47089",
+"kaynak": "arxiv-math",
+"kaynak_ad": "arXiv · Mathematics",
+"tur": "makale",
+"baslik": "Approximation and power gains on weighted projective lines",
+"link": "https://arxiv.org/abs/2612.47089",
+"yazar": "SSajad Salami",
+"tarih": "2026-12-29T18:11:00Z",
+"ozet": "Let mathfrak{q}=(q_0,q_1) be coprime weights, L=q_0q_1, and F=r_1x_0^{q_1}-r_0x_1^{q_0} for coprime integers x_0,x_1 and a rational target [r_0:r_1]. For r_0=r_1=1, the inequality |F|gg|mathbf{x}|_{mathfrak{q}}^{L-q_0-q_1-ε} on integral points of the weighted projective line mathbb{P}^1_{mathfrak{q}} is the coprime…",
+"kredi": "arXiv (CC0 metadata)",
+"sim": null,
+"alan": "matematik"
 },
 {
 "id": "arxiv:2612.47088",
@@ -8891,20 +9099,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "arxiv:2612.45288",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Mathematics in the age of artificial arvicolae",
-"link": "https://arxiv.org/abs/2612.45288",
-"yazar": "Ivan Di Liberti",
-"tarih": "2026-12-28T18:11:31Z",
-"ozet": "We peek at the current interactions between mathematics and LLMs. After framing the current state of affairs we comment on their relevance and impact on the subject and its underlying community.",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
 "id": "arxiv:2612.45287",
 "kaynak": "arxiv-particle",
 "kaynak_ad": "arXiv · Particles & Nuclei",
@@ -8959,20 +9153,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "fizik"
-},
-{
-"id": "arxiv:2612.45281",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Even and Eventual Universality of Diagonal Quadratic Forms over Integral Matrix Rings",
-"link": "https://arxiv.org/abs/2612.45281",
-"yazar": "Hongjian Li, Weilin Zhang",
-"tarih": "2026-12-28T18:06:12Z",
-"ozet": "We characterize the integral diagonal quadratic forms that represent every integral matrix of some order nge2. At least three coefficients must be nonzero modulo four, and the remaining coefficients after any one deletion must have greatest common divisor one. These conditions suffice for universality in every even…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
 },
 {
 "id": "arxiv:2612.45278",
@@ -9095,20 +9275,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.45249",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "A moment box for the planar three-body problem",
-"link": "https://arxiv.org/abs/2612.45249",
-"yazar": "Alexei Tsygvintsev",
-"tarih": "2026-12-28T17:51:24Z",
-"ozet": "The planar Newtonian equal-mass three-body problem is considered. In the nonzero total angular momentum case, we obtain a necessary condition for the existence of a complete, bounded motion without positional syzygies. Namely, if a,b,c stand for the individual angular momenta of the three bodies, this condition reads…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
 "id": "arxiv:2612.45247",
 "kaynak": "arxiv-earth",
 "kaynak_ad": "arXiv · Atmosphere & Geophysics",
@@ -9135,20 +9301,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "arxiv:2612.45241",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Four Weighted Squares of Integral Matrices",
-"link": "https://arxiv.org/abs/2612.45241",
-"yazar": "Hongjian Li, Weilin Zhang",
-"tarih": "2026-12-28T17:48:29Z",
-"ozet": "For nge2, let f(n) be the least positive integer m such that every diagonal form sum_{i=1}^m a_iX_i^2 with pairwise coprime integer coefficients represents every matrix in M_n(mathbb{Z}). We prove that f(n)=4 for all nge2. The target I_n+2E_{11} gives the lower bound in every order since it cannot be written as…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
 },
 {
 "id": "arxiv:2612.45240",
@@ -9287,20 +9439,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.45192",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Self-quotients of complex elliptic curves of square-free degree and the distribution of class-number corrections",
-"link": "https://arxiv.org/abs/2612.45192",
-"yazar": "Radu Gaba",
-"tarih": "2026-12-28T17:25:14Z",
-"ozet": "We count isomorphism classes of complex elliptic curves admitting a self-quotient of square-free degree mq, where q is prime. The Kronecker-Hurwitz sum counts kernels with multiplicity. We recover the number of distinct curves by separating conjugation-fixed ideals and repeated classes of ideals of norm m. The latter…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
 "id": "arxiv:2612.45190",
 "kaynak": "arxiv-particle",
 "kaynak_ad": "arXiv · Particles & Nuclei",
@@ -9315,20 +9453,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.45189",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "The N -body problem with arbitrary masses: invariant tori via a nested critical point framework",
-"link": "https://arxiv.org/abs/2612.45189",
-"yazar": "Yuxuan Qin, Yong Li",
-"tarih": "2026-12-28T17:24:09Z",
-"ozet": "We prove the existence of infinitely many high-dimensional real-analytic invariant tori in the N-body problem (Ngeqslant3) for arbitrary positive masses and every prescribed Diophantine frequency vector of the corresponding torus dimension. We treat the Newtonian potential -r^{-1}, the homogeneous strong-force…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
 "id": "arxiv:2612.45188",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -9341,20 +9465,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "fizik"
-},
-{
-"id": "arxiv:2612.45187",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Limit Points of Normalised Prime Gaps Under the Elliott-Halberstam Conjecture",
-"link": "https://arxiv.org/abs/2612.45187",
-"yazar": "Cheuk Fung Lau",
-"tarih": "2026-12-28T17:23:46Z",
-"ozet": "Assume the Elliott-Halberstam conjecture. For 0 le a<b and all sufficiently large X, a positive proportion of primes p in (X,2X] satisfy alog p < p^+-p< blog p, where p^+ is the next prime after p. Therefore, every non-negative real number is a limit point of the normalised gaps between consecutive primes, answering a…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
 },
 {
 "id": "arxiv:2612.45181",
@@ -9393,20 +9503,6 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "kimya"
-},
-{
-"id": "arxiv:2612.45174",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "On prime-order subgroups of automorphism groups of Severi--Brauer varieties",
-"link": "https://arxiv.org/abs/2612.45174",
-"yazar": "Biswanath Samanta",
-"tarih": "2026-12-28T17:16:25Z",
-"ozet": "Let p be an odd prime and k be a global field of characteristic different from p. For a non-trivial Severi--Brauer variety V of degree p over k, we give a necessary and sufficient condition for every non-trivial finite subgroup of operatorname{Aut}(V) to be isomorphic to mathbb{Z}/pmathbb{Z}. We express this condition…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-reveals-reoviruses-hijack-host-autophagy.html",
@@ -9459,20 +9555,6 @@
 "alan": "beyin"
 },
 {
-"id": "arxiv:2612.45160",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Secondary terms in counting cubic fields ordered by generalized discriminants",
-"link": "https://arxiv.org/abs/2612.45160",
-"yazar": "Tatsuya Yamada",
-"tarih": "2026-12-28T17:05:54Z",
-"ozet": "We improve the error term in Shankar and Thorne's count of cubic fields ordered by generalized discriminants. This yields new secondary terms in two ranges of the ordering parameter. We also improve the dependence of the error term on the prescribed local conditions. As applications, we obtain secondary terms for…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
 "id": "arxiv:2612.44026",
 "kaynak": "arxiv-gr",
 "kaynak_ad": "arXiv · Gravity & Cosmology",
@@ -9511,34 +9593,6 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
-},
-{
-"id": "arxiv:2612.45154",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Mixed moment of quadratic twists of modular $L$-functions",
-"link": "https://arxiv.org/abs/2612.45154",
-"yazar": "Tong Wei, Shuai Zhai",
-"tarih": "2026-12-28T17:01:40Z",
-"ozet": "Let f and g be distinct newforms. We obtain an upper bound for the mixed first moment of quadratic twists of their L-functions, and improve the error term in Li's asymptotic formula for the second moment to O(X). When f and g correspond to two non-isogenous elliptic curves over mathbb{Q}, we use divisibility…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
-"id": "arxiv:2612.45153",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "A $q$-deformation of the $z$-measure and the $q$-Painlevé VI equation",
-"link": "https://arxiv.org/abs/2612.45153",
-"yazar": "Taro Kimura",
-"tarih": "2026-12-28T17:01:04Z",
-"ozet": "We study a q-deformation of the z-measure on partitions, defined as a specialization of the Schur measure with two complex parameters. We show that its correlation functions are given by determinants of a kernel, which is written in terms of the basic hypergeometric series. We then show that its gap probabilities are…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-technology-enables-gut-bacteria-environmental.html",
@@ -9619,20 +9673,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.45123",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Sampling from the antiferromagnetic Potts model via masked diffusions and belief propagation",
-"link": "https://arxiv.org/abs/2612.45123",
-"yazar": "Brice Huang, Rupert Li, Andrea Montanari",
-"tarih": "2026-12-28T16:39:06Z",
-"ozet": "Masked diffusions provide a general scheme for sampling high-dimensional discrete distributions, using an oracle that approximates the conditional distribution of each coordinate given previously sampled coordinates. We apply this approach to the problem of sampling low-temperature configurations of the q-state…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
 "id": "arxiv:2612.45120",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -9659,34 +9699,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "karadelik",
 "alan": "uzay"
-},
-{
-"id": "arxiv:2612.45111",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Nested critical point theory",
-"link": "https://arxiv.org/abs/2612.45111",
-"yazar": "Yuxuan Qin, Yong Li",
-"tarih": "2026-12-28T16:32:34Z",
-"ozet": "We establish a critical point theory for C^1 functionals on nested scales of Banach spaces with loss of regularity. We select almost critical points independently at each level. On prescribed regions we choose weights Q_n so that Q_n(u)|J_n'(u)| bounds both the norm of the correction between levels and the auxiliary…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
-},
-{
-"id": "arxiv:2612.45101",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "Realizing $\\lfloor d/2\\rfloor-1$ Ergodic Measures in Minimal Exchanges of $d$ Intervals with Flips",
-"link": "https://arxiv.org/abs/2612.45101",
-"yazar": "Aleksei Kobzev",
-"tarih": "2026-12-28T16:24:34Z",
-"ozet": "For each nge3 we construct minimal interval exchange transformations with flips on 2n and on 2n+1 intervals with exactly n-1 ergodic invariant probability measures. In the even case we distinguish the measures by estimating the frequencies of visits to selected intervals. The odd case follows by taking a first return…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-scientists-nanoparticle-treatment-immune-cancer.html",
@@ -9737,20 +9749,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "gorelilik",
 "alan": "uzay"
-},
-{
-"id": "arxiv:2612.45083",
-"kaynak": "arxiv-math",
-"kaynak_ad": "arXiv · Mathematics",
-"tur": "makale",
-"baslik": "An Exposition on Stein's $L^p$ Inequality for the Vector of Riesz Transforms",
-"link": "https://arxiv.org/abs/2612.45083",
-"yazar": "Rodrigo Bañuelos, Adam Osękowski",
-"tarih": "2026-12-28T16:12:05Z",
-"ozet": "Each Riesz transform on mathbb{R}^d has the same L^p norm as the Hilbert transform on the line. What about the Euclidean length of the vector of all d transforms? We review several proofs of Stein's dimension-free inequality and study its best constant S_d(p) for real-valued functions. We prove that S_d(p) strictly…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "matematik"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-fda-blood-accuracy-alzheimer-diagnosis.html",
@@ -10118,20 +10116,6 @@
 "alan": "kimya"
 },
 {
-"id": "arxiv:2612.44899",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Th under pressure: effects of electronic correlation on superconductivity",
-"link": "https://arxiv.org/abs/2612.44899",
-"yazar": "Alberto González-Manzano, Rolf Heid, Omar De la Peña-Seaman",
-"tarih": "2026-12-28T14:20:00Z",
-"ozet": "The structural, electronic, lattice dynamical, electron-phonon coupling and superconducting properties of thorium under applied pressure have been investigated within the framework of density functional perturbation theory. Spin-orbit coupling and electron-electron correlation effects, implemented through the DFT+U…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "yorunge",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.44880",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -10214,20 +10198,6 @@
 "ozet": "by Edward R. Carr, Aditi Mukherji Effective climate adaptation in agrarian settings is critical for the billions of people whose livelihoods depend on agriculture, yet evidence for what adaptation actions actually reduce climate risk remains fragmented and difficult to generalize. In this study we demonstrate the…",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "arxiv:2612.44871",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Dual electrodynamics of altermagnetic vortices",
-"link": "https://arxiv.org/abs/2612.44871",
-"yazar": "Ji Zou",
-"tarih": "2026-12-28T13:56:38Z",
-"ozet": "We develop a nonlinear dual electrodynamics of vortices in a two-dimensional easy-plane d-wave altermagnet. We show that a stationary vortex maps onto an electric charge with an attached quadrupole of magnetic flux. The winding number of the Néel vector determines the dual electric charge, while the out-of-plane…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "manyetizma",
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.44866",
@@ -10338,20 +10308,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "arxiv:2612.44784",
-"kaynak": "arxiv-matter",
-"kaynak_ad": "arXiv · Matter",
-"tur": "makale",
-"baslik": "Origin and Signatures of the Josephson Diode Effect in van der Waals Josephson Junctions with Bilayer Interfacial Magnetization",
-"link": "https://arxiv.org/abs/2612.44784",
-"yazar": "Cheong-Eung Ahn, Seung-Hyun Shin, Gil-Ho Lee +1",
-"tarih": "2026-12-28T12:48:08Z",
-"ozet": "Despite the competition between ferromagnetism and spin-singlet superconductivity, materials such as FeTe_{0.55}Se_{0.45} have been suggested to support both bulk superconductivity and surface ferromagnetism. When such materials are used to form van der Waals Josephson junctions, bilayer interfacial magnetization may…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "manyetizma",
-"alan": "fizik"
 },
 {
 "id": "arxiv:2612.44749",
@@ -12410,6 +12366,87 @@
 "sim": "kuantum",
 "alan": "fizik",
 "oa": "https://arxiv.org/pdf/2509.17113"
+},
+{
+"id": "openalex:W7117313461",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Radiological risk assessment of welding electrodes: a statistical and material-based analysis of naturally occurring radioactive material (NORM) content",
+"link": "https://doi.org/10.1093/jrr/rrag076",
+"yazar": "S. Fares, Ahmad Hassan Korna, Badriah A. Alshahrani +1",
+"tarih": "2026-12-28T00:00:00Z",
+"ozet": "This study presents a comprehensive radiological risk assessment of Shielded Metal Arc Welding electrodes, shifting the methodological focus from external hazard indices to the critical occupational pathway of internal dose via inhalation. The activity concentrations of 238U, 232Th, and 40K were quantified in n = 10…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"EG",
+"IQ",
+"SA"
+],
+"yer": "Journal of Radiation Research",
+"sim": "ruzgar",
+"alan": "fizik"
+},
+{
+"id": "openalex:W4417084819",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Machine learning automorphic forms for black holes",
+"link": "https://doi.org/10.1103/tzj3-xf83",
+"yazar": "Vishnu Jejjala, Suresh Nampuri, Dumisani Nxumalo +2",
+"tarih": "2026-12-28T00:00:00Z",
+"ozet": "Modular, Jacobi, and mock-modular forms serve as generating functions for Bogomol’nyi-Prasad-Sommerfield black hole degeneracies. By training feedforward neural networks on Fourier coefficients of automorphic forms derived from the Dedekind η function, Eisenstein series, and Jacobi θ functions, we demonstrate that…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"PL",
+"PT",
+"ZA"
+],
+"yer": "Physical Review D",
+"sim": "karadelik",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7221104330",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "NGC 4936: abundant multi-phase medium in the central weak X-ray cool core and optically dark H i clouds in the group",
+"link": "https://doi.org/10.1017/pasa.2026.10291",
+"yazar": "Prathamesh D Tamhane, Ming Sun, Hao Chen +6",
+"tarih": "2026-12-28T00:00:00Z",
+"ozet": "We present a multiwavelength analysis of NGC 4936, the central galaxy of a weak cool-core galaxy group hosting an unusually large cold/warm gas reservoir. The galaxy hosts ∼ 2 × 10 8 M ⊙ of molecular gas in a rotating disk of radius ∼ 1 kpc. MeerKAT observations do not detect H i in NGC 4936, placing a 3σ upper limit…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN",
+"IT",
+"US",
+"ZA"
+],
+"yer": "Publications of the Astronomical Society of Australia",
+"sim": "gaz",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7225112863",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Sudden disappearance of a bright exciton in solid helium",
+"link": "https://doi.org/10.1103/z9ks-9kyk",
+"yazar": "Fatema Mohamed, Lucia Reining, Matteo Gatti",
+"tarih": "2026-12-28T00:00:00Z",
+"ozet": "Excitons, bound electron-hole pairs, are investigated extensively in optical spectra, where their wave vector is considered to be vanishing. Excitonic spectra as a function of wave vector are much less explored, both theoretically and with measurements of the loss function. Here, we uncover a striking angular…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BE",
+"FR",
+"SD"
+],
+"yer": "Physical review. B./Physical review. B",
+"sim": "optik",
+"alan": "fizik"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-kea-parrots-dolphins-play-joy.html",
