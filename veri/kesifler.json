@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-30T16:06:01Z",
+"guncellendi": "2026-12-30T17:10:08Z",
 "kaynak_durumu": {
 "nasa": 7,
 "stsci": 20,
@@ -46,30 +46,79 @@
 "arxiv-bio": 15,
 "arxiv-earth": 12,
 "arxiv-mat": 12,
-"oa-tr": 6,
-"oa-asia": 6,
-"oa-mideast": 6,
-"oa-africa": 6,
-"oa-latam": 5,
-"oa-oceania": 6,
-"oa-europe": 4,
-"oa-namerica": 5,
-"oa-med": 6,
-"oa-gen": 6,
-"oa-neuro": 6,
-"oa-psy": 6,
-"oa-chem": 6,
-"oa-mat": 6,
-"oa-earth": 6,
-"oa-env": 6,
-"oa-cs": 6,
-"oa-math": 6,
-"oa-agbio": 6,
-"oa-immuno": 6,
-"oa-energy": 6,
-"oa-eng": 6
+"oa-tr": 0,
+"oa-asia": 0,
+"oa-mideast": 0,
+"oa-africa": 0,
+"oa-latam": 0,
+"oa-oceania": 0,
+"oa-europe": 0,
+"oa-namerica": 0,
+"oa-med": 0,
+"oa-gen": 0,
+"oa-neuro": 0,
+"oa-psy": 0,
+"oa-chem": 0,
+"oa-mat": 0,
+"oa-earth": 0,
+"oa-env": 0,
+"oa-cs": 0,
+"oa-math": 0,
+"oa-agbio": 0,
+"oa-immuno": 0,
+"oa-energy": 0,
+"oa-eng": 0
 },
 "ogeler": [
+{
+"id": "nasa:https://www.nasa.gov/image-article/snowy-chicago/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "Snowy Chicago",
+"link": "https://www.nasa.gov/image-article/snowy-chicago/",
+"tarih": "2026-12-30T16:33:12Z",
+"kredi": "NASA",
+"ozet": "A wintry landscape surrounds Chicago, Illinois, along the southern shoreline of Lake Michigan in this Dec. 16, 2026, photograph taken from the International Space Station as it orbited 259 miles above Earth. The Little Kankakee River (right) seemingly cracks through the snow-covered ground. Keep up with space station…",
+"sim": "roket",
+"alan": "uzay"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-walruses-tusks.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "How fights over mates may have given walruses their tusks",
+"link": "https://phys.org/news/2026-12-walruses-tusks.html",
+"tarih": "2026-12-30T16:20:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261219225148.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "The secret to exercise’s brain-protecting power may be hiding in your blood",
+"link": "https://www.sciencedaily.com/releases/2026/12/261219225148.htm",
+"tarih": "2026-12-30T16:10:10Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261219225148.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "The secret to exercise’s brain-protecting power may be hiding in your blood",
+"link": "https://www.sciencedaily.com/releases/2026/12/261219225148.htm",
+"tarih": "2026-12-30T16:10:10Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-rare-eye-glp-linked-common.html",
 "kaynak": "medxpress",
@@ -81,6 +130,42 @@
 "kredi": "Medical Xpress",
 "sim": "optik",
 "alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261230080907.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Life on Mars could be hiding just millimeters beneath the surface",
+"link": "https://www.sciencedaily.com/releases/2026/12/261230080907.htm",
+"tarih": "2026-12-30T15:49:22Z",
+"kredi": "ScienceDaily",
+"sim": "yorunge",
+"alan": "biyoloji"
+},
+{
+"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
+"kaynak": "sd-tech",
+"kaynak_ad": "ScienceDaily · Computers & Math",
+"tur": "haber",
+"baslik": "Tiny magnetic whirlwinds reveal hidden flaws in quantum devices",
+"link": "https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
+"tarih": "2026-12-30T15:20:12Z",
+"kredi": "ScienceDaily",
+"sim": "manyetizma",
+"alan": "teknoloji"
+},
+{
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "Tiny magnetic whirlwinds reveal hidden flaws in quantum devices",
+"link": "https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
+"tarih": "2026-12-30T15:20:12Z",
+"kredi": "ScienceDaily",
+"sim": "manyetizma",
+"alan": "kimya"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-bellbird-gum-tree-amazingly.html",
@@ -131,6 +216,30 @@
 "alan": "yer"
 },
 {
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261230080910.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Do New Year’s resolutions really work? Scientists have a surprising answer",
+"link": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm",
+"tarih": "2026-12-30T14:13:57Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261230080910.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "Do New Year’s resolutions really work? Scientists have a surprising answer",
+"link": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm",
+"tarih": "2026-12-30T14:13:57Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
+},
+{
 "id": "physorg-bio:https://phys.org/news/2026-12-smaller-soil-aggregates-microbial-biomass.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -141,6 +250,42 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "biyoloji"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261230080901.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Scientists discover how discarded strawberry leaves could help fight Parkinson’s",
+"link": "https://www.sciencedaily.com/releases/2026/12/261230080901.htm",
+"tarih": "2026-12-30T13:40:21Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261230080901.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Scientists discover how discarded strawberry leaves could help fight Parkinson’s",
+"link": "https://www.sciencedaily.com/releases/2026/12/261230080901.htm",
+"tarih": "2026-12-30T13:40:21Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261230080901.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "Scientists discover how discarded strawberry leaves could help fight Parkinson’s",
+"link": "https://www.sciencedaily.com/releases/2026/12/261230080901.htm",
+"tarih": "2026-12-30T13:40:21Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-doctors-habits-reveal-nuanced-story.html",
@@ -201,6 +346,30 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261229020635.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "A simple blood test catches 3 out of 4 Alzheimer’s diagnostic errors",
+"link": "https://www.sciencedaily.com/releases/2026/12/261229020635.htm",
+"tarih": "2026-12-30T12:56:44Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261229020635.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "A simple blood test catches 3 out of 4 Alzheimer’s diagnostic errors",
+"link": "https://www.sciencedaily.com/releases/2026/12/261229020635.htm",
+"tarih": "2026-12-30T12:56:44Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-framework-deployment-orchidfungal-symbioses-field.html",
@@ -273,6 +442,18 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261222034139.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "How low should your blood pressure go? Researchers make the case for going lower",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222034139.htm",
+"tarih": "2026-12-30T11:38:12Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-antarctica-ice-frozen-ocean.html",
@@ -13608,18 +13789,6 @@
 "alan": "uzay"
 },
 {
-"id": "physorg-bio:https://phys.org/news/2026-12-bobwhite-male-quail-individual-namesake.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "'Bobwhite!' Male quail put an individual twist on their namesake call",
-"link": "https://phys.org/news/2026-12-bobwhite-male-quail-individual-namesake.html",
-"tarih": "2026-12-23T22:40:03Z",
-"kredi": "Phys.org",
-"sim": "ses",
-"alan": "biyoloji"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-satellite-images-arctic-river-patterns.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -15056,18 +15225,6 @@
 "alan": "matematik"
 },
 {
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261216074037.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Scientists reveal the hidden cost of losing weight too quickly",
-"link": "https://www.sciencedaily.com/releases/2026/12/261216074037.htm",
-"tarih": "2026-12-18T13:09:37Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "stsci:https://www.stsci.edu/cms/render/live/en/sites/www/contents/news-releases/2026/news-2026-125.html",
 "kaynak": "stsci",
 "kaynak_ad": "STScI (Hubble/Webb)",
@@ -15107,18 +15264,6 @@
 "alan": "uzay"
 },
 {
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261215225746.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "AI could spot early signs of Alzheimer’s in under a minute",
-"link": "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",
-"tarih": "2026-12-18T12:53:19Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261215225746.htm",
 "kaynak": "sd-mind",
 "kaynak_ad": "ScienceDaily · Mind & Brain",
@@ -15153,18 +15298,6 @@
 "kredi": "ScienceDaily",
 "sim": "yorunge",
 "alan": "biyoloji"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261213004709.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Ancient Romans may have loved this mysterious plant into extinction",
-"link": "https://www.sciencedaily.com/releases/2026/12/261213004709.htm",
-"tarih": "2026-12-18T12:08:57Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261213004709.htm",
@@ -15266,18 +15399,6 @@
 "alan": "uzay"
 },
 {
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261213035442.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Your voice may reveal how fast your brain and body are aging",
-"link": "https://www.sciencedaily.com/releases/2026/12/261213035442.htm",
-"tarih": "2026-12-18T10:47:39Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261213035442.htm",
 "kaynak": "sd-mind",
 "kaynak_ad": "ScienceDaily · Mind & Brain",
@@ -15326,18 +15447,6 @@
 "ozet": "A pressurized hydrogen-rich material exhibits a record-high superconducting transition at water-freezing temperatures, as measured by three independent teams. [Physics 19, 182] Published Fri Dec 18, 2026",
 "sim": "devre",
 "alan": "fizik"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261215075919.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "A few days of high-fat eating could fuel inflammation for weeks",
-"link": "https://www.sciencedaily.com/releases/2026/12/261215075919.htm",
-"tarih": "2026-12-18T04:48:39Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261215075930.htm",
