@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-31T09:06:40Z",
+"guncellendi": "2026-12-31T11:58:56Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-playlist-advice.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Building your own exercise playlist is sound advice, research shows",
+"link": "https://medicalxpress.com/news/2026-12-playlist-advice.html",
+"tarih": "2026-12-31T11:13:12Z",
+"kredi": "Medical Xpress",
+"sim": "ses",
+"alan": "tip"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
 "kaynak": "nasa",
@@ -12593,18 +12605,6 @@
 "US"
 ],
 "yer": "Journal of Hospitality and Tourism Insights",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-vision-problems-popular-masks.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Burns, vision problems reported with popular LED face masks",
-"link": "https://medicalxpress.com/news/2026-12-vision-problems-popular-masks.html",
-"tarih": "2026-12-28T23:20:02Z",
-"kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
 },
