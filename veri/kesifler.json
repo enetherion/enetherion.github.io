@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-31T17:06:46Z",
+"guncellendi": "2026-12-31T17:59:20Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -71,6 +71,54 @@
 },
 "ogeler": [
 {
+"id": "physorg-earth:https://phys.org/news/2026-12-california-storms-rose-parade-delay.html",
+"kaynak": "physorg-earth",
+"kaynak_ad": "Phys.org · Earth",
+"tur": "haber",
+"baslik": "California storms force Rose Parade delay as worst yet to come",
+"link": "https://phys.org/news/2026-12-california-storms-rose-parade-delay.html",
+"tarih": "2026-12-31T17:40:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-eggs-survive-story-inch-gel.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Eggs survive a 4-story drop with less than half an inch of gel-soaked sponge",
+"link": "https://phys.org/news/2026-12-eggs-survive-story-inch-gel.html",
+"tarih": "2026-12-31T17:20:03Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-south-africa-zika-virus-vietnam.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "South Africa confirms Zika virus in traveler from Vietnam",
+"link": "https://medicalxpress.com/news/2026-12-south-africa-zika-virus-vietnam.html",
+"tarih": "2026-12-31T17:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261219011225.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Scientists identify nearly 500 chemicals in pesticides that may increase breast cancer risk",
+"link": "https://www.sciencedaily.com/releases/2026/12/261219011225.htm",
+"tarih": "2026-12-31T17:11:49Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-reveals-key-genes-human-spine.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -116,6 +164,30 @@
 "link": "https://medicalxpress.com/news/2026-12-brain-cooling-treatment-results-clinical.html",
 "tarih": "2026-12-31T15:20:01Z",
 "kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261216074032.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "This mysterious “blind snake” has been hiding in plain sight for over 120 years",
+"link": "https://www.sciencedaily.com/releases/2026/12/261216074032.htm",
+"tarih": "2026-12-31T14:48:01Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261230080903.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "A tiny chip reveals a hidden weakness in a rare kidney cancer",
+"link": "https://www.sciencedaily.com/releases/2026/12/261230080903.htm",
+"tarih": "2026-12-31T14:14:30Z",
+"kredi": "ScienceDaily",
 "sim": null,
 "alan": "tip"
 },
@@ -168,6 +240,66 @@
 "alan": "tip"
 },
 {
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261222011751.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Scientists unlock nature’s secret recipe for a rare cancer-fighting compound",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222011751.htm",
+"tarih": "2026-12-31T10:27:35Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261222011751.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Scientists unlock nature’s secret recipe for a rare cancer-fighting compound",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222011751.htm",
+"tarih": "2026-12-31T10:27:35Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261222065132.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Bizarre crocodiles ruled Australia for 50 million years. What happened to them?",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222065132.htm",
+"tarih": "2026-12-31T09:07:41Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-fossil:https://www.sciencedaily.com/releases/2026/12/261222065132.htm",
+"kaynak": "sd-fossil",
+"kaynak_ad": "ScienceDaily · Fossils & Ruins",
+"tur": "haber",
+"baslik": "Bizarre crocodiles ruled Australia for 50 million years. What happened to them?",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222065132.htm",
+"tarih": "2026-12-31T09:07:41Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tarih"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261212075354.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Scientists solve a 40-year mystery behind the molecular machine that keeps deadly parasites alive",
+"link": "https://www.sciencedaily.com/releases/2026/12/261212075354.htm",
+"tarih": "2026-12-31T06:33:56Z",
+"kredi": "ScienceDaily",
+"sim": "gaz",
+"alan": "biyoloji"
+},
+{
 "id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
 "kaynak": "nasa",
 "kaynak_ad": "NASA",
@@ -178,6 +310,30 @@
 "kredi": "NASA",
 "sim": "roket",
 "alan": "uzay"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261221080228.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "A grad student’s “crazy” idea led to a major breakthrough in aging research",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221080228.htm",
+"tarih": "2026-12-31T04:05:50Z",
+"kredi": "ScienceDaily",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261221080228.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "A grad student’s “crazy” idea led to a major breakthrough in aging research",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221080228.htm",
+"tarih": "2026-12-31T04:05:50Z",
+"kredi": "ScienceDaily",
+"sim": "gaz",
+"alan": "biyoloji"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-invasive-wildfires-chile.html",
@@ -4791,30 +4947,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "kuantum",
 "alan": "fizik"
-},
-{
-"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
-"kaynak": "sd-tech",
-"kaynak_ad": "ScienceDaily · Computers & Math",
-"tur": "haber",
-"baslik": "Tiny magnetic whirlwinds reveal hidden flaws in quantum devices",
-"link": "https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
-"tarih": "2026-12-30T15:20:12Z",
-"kredi": "ScienceDaily",
-"sim": "manyetizma",
-"alan": "teknoloji"
-},
-{
-"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
-"kaynak": "sd-matter",
-"kaynak_ad": "ScienceDaily · Matter & Energy",
-"tur": "haber",
-"baslik": "Tiny magnetic whirlwinds reveal hidden flaws in quantum devices",
-"link": "https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
-"tarih": "2026-12-30T15:20:12Z",
-"kredi": "ScienceDaily",
-"sim": "manyetizma",
-"alan": "kimya"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-bellbird-gum-tree-amazingly.html",
@@ -12222,18 +12354,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-ai-fat-heart-uncover-cardiovascular.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "AI measures fat around the heart to uncover signs of cardiovascular risk",
-"link": "https://medicalxpress.com/news/2026-12-ai-fat-heart-uncover-cardiovascular.html",
-"tarih": "2026-12-29T12:20:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.46436",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -12406,6 +12526,30 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "biyoloji"
+},
+{
+"id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
+"kaynak": "sd-tech",
+"kaynak_ad": "ScienceDaily · Computers & Math",
+"tur": "haber",
+"baslik": "Tiny magnetic whirlwinds reveal hidden flaws in quantum devices",
+"link": "https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
+"tarih": "2026-12-29T07:06:19Z",
+"kredi": "ScienceDaily",
+"sim": "manyetizma",
+"alan": "teknoloji"
+},
+{
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "Tiny magnetic whirlwinds reveal hidden flaws in quantum devices",
+"link": "https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
+"tarih": "2026-12-29T07:06:19Z",
+"kredi": "ScienceDaily",
+"sim": "manyetizma",
+"alan": "kimya"
 },
 {
 "id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261219225159.htm",
@@ -14021,18 +14165,6 @@
 "alan": "kimya"
 },
 {
-"id": "physorg-earth:https://phys.org/news/2026-12-trawling-complex-consequences-carbon.html",
-"kaynak": "physorg-earth",
-"kaynak_ad": "Phys.org · Earth",
-"tur": "haber",
-"baslik": "Trawling has complex consequences for the carbon cycle",
-"link": "https://phys.org/news/2026-12-trawling-complex-consequences-carbon.html",
-"tarih": "2026-12-23T18:00:02Z",
-"kredi": "Phys.org",
-"sim": "ruzgar",
-"alan": "yer"
-},
-{
 "id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261219011211.htm",
 "kaynak": "sd-matter",
 "kaynak_ad": "ScienceDaily · Matter & Energy",
@@ -14434,18 +14566,6 @@
 "tarih": "2026-12-22T18:30:01Z",
 "kredi": "Phys.org",
 "sim": "gaz",
-"alan": "kimya"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-chemists-ball-mill-amide-synthesis.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Chemists use a ball mill to make amide synthesis faster and more sustainable",
-"link": "https://phys.org/news/2026-12-chemists-ball-mill-amide-synthesis.html",
-"tarih": "2026-12-22T18:20:04Z",
-"kredi": "Phys.org",
-"sim": null,
 "alan": "kimya"
 },
 {
@@ -15067,18 +15187,6 @@
 "alan": "uzay"
 },
 {
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218015847.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Japanese scientists discover a powerful anti-aging compound in aged garlic",
-"link": "https://www.sciencedaily.com/releases/2026/12/261218015847.htm",
-"tarih": "2026-12-20T03:56:33Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261211205619.htm",
 "kaynak": "sd-tech",
 "kaynak_ad": "ScienceDaily · Computers & Math",
@@ -15089,18 +15197,6 @@
 "kredi": "ScienceDaily",
 "sim": "dalgalar",
 "alan": "teknoloji"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261217005702.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Why do some people develop an irregular heartbeat 40 years too early?",
-"link": "https://www.sciencedaily.com/releases/2026/12/261217005702.htm",
-"tarih": "2026-12-20T01:45:32Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261213035457.htm",
@@ -15115,18 +15211,6 @@
 "alan": "yer"
 },
 {
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261217201321.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Just three simple food swaps could make your meals healthier and up to 34% cheaper",
-"link": "https://www.sciencedaily.com/releases/2026/12/261217201321.htm",
-"tarih": "2026-12-19T14:54:13Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261217201321.htm",
 "kaynak": "sd-tech",
 "kaynak_ad": "ScienceDaily · Computers & Math",
@@ -15137,18 +15221,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "teknoloji"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261217201312.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "AI can predict your risk of death from just one photo of your face",
-"link": "https://www.sciencedaily.com/releases/2026/12/261217201312.htm",
-"tarih": "2026-12-19T14:42:02Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261217201312.htm",
