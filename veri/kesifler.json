@@ -1,7 +1,7 @@
 {
-"guncellendi": "2026-12-31T17:59:20Z",
+"guncellendi": "2026-12-31T19:05:47Z",
 "kaynak_durumu": {
-"nasa": 8,
+"nasa": 0,
 "stsci": 20,
 "eso": 10,
 "webb": 10,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-efficient-biofactories.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Turning plants into efficient biofactories",
+"link": "https://phys.org/news/2026-12-efficient-biofactories.html",
+"tarih": "2026-12-31T18:00:01Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-california-storms-rose-parade-delay.html",
 "kaynak": "physorg-earth",
@@ -13810,18 +13822,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "X-rays capture first atomic snapshot of key methane-making enzyme in its active state",
-"link": "https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html",
-"tarih": "2026-12-24T14:20:05Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html",
