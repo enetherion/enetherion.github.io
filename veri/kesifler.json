@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-31T11:58:56Z",
+"guncellendi": "2026-12-31T13:18:20Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-links-overlooked-rna-sequences-als.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Study links overlooked RNA sequences to ALS onset and progression",
+"link": "https://medicalxpress.com/news/2026-12-links-overlooked-rna-sequences-als.html",
+"tarih": "2026-12-31T12:40:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-playlist-advice.html",
 "kaynak": "medxpress",
@@ -12239,18 +12251,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-body.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Can your body warn you before you start making more mistakes?",
-"link": "https://medicalxpress.com/news/2026-12-body.html",
-"tarih": "2026-12-29T10:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "arxiv:2612.46350",
