@@ -1,9 +1,9 @@
 {
-"guncellendi": "2026-12-31T13:18:20Z",
+"guncellendi": "2026-12-31T14:19:53Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
-"eso": 10,
+"eso": 0,
 "webb": 10,
 "hubble": 10,
 "noirlab": 10,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-06-breast-cancer-ai-scans-medical.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Finding where breast cancer has spread: AI scans medical records to spot metastatic disease",
+"link": "https://medicalxpress.com/news/2026-06-breast-cancer-ai-scans-medical.html",
+"tarih": "2026-12-31T13:50:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-deep-bottomless-grooves-materials.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "How deep can it go? New model follows 'bottomless' grooves in freezing materials",
+"link": "https://phys.org/news/2026-12-deep-bottomless-grooves-materials.html",
+"tarih": "2026-12-31T13:20:02Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "kimya"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-links-overlooked-rna-sequences-als.html",
 "kaynak": "medxpress",
@@ -12227,18 +12251,6 @@
 "alan": "fizik"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-cannabis-linked-psychosis-distinct-pattern.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Cannabis-linked psychosis shows a distinct pattern of symptoms",
-"link": "https://medicalxpress.com/news/2026-12-cannabis-linked-psychosis-distinct-pattern.html",
-"tarih": "2026-12-29T11:20:02Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.46401",
 "kaynak": "arxiv-earth",
 "kaynak_ad": "arXiv · Atmosphere & Geophysics",
@@ -14419,18 +14431,6 @@
 "baslik": "Chemists use a ball mill to make amide synthesis faster and more sustainable",
 "link": "https://phys.org/news/2026-12-chemists-ball-mill-amide-synthesis.html",
 "tarih": "2026-12-22T18:20:04Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "kimya"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-ai-tool-filtering-false-brain.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Researchers develop DANCE, an AI tool for filtering out 'false signals' in the brain",
-"link": "https://phys.org/news/2026-12-ai-tool-filtering-false-brain.html",
-"tarih": "2026-12-22T18:00:05Z",
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
