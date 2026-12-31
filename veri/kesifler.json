@@ -1,9 +1,9 @@
 {
-"guncellendi": "2026-12-31T14:19:53Z",
+"guncellendi": "2026-12-31T16:03:49Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
-"eso": 0,
+"eso": 10,
 "webb": 10,
 "hubble": 10,
 "noirlab": 10,
@@ -70,6 +70,30 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-molecular-reveals-west-african-hijacks.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Molecular map reveals how a West African plant hijacks the biology of sweet taste",
+"link": "https://phys.org/news/2026-12-molecular-reveals-west-african-hijacks.html",
+"tarih": "2026-12-31T16:00:01Z",
+"kredi": "Phys.org",
+"sim": "gaz",
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-brain-cooling-treatment-results-clinical.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Brain cooling during stroke treatment shows mixed results in clinical trials",
+"link": "https://medicalxpress.com/news/2026-12-brain-cooling-treatment-results-clinical.html",
+"tarih": "2026-12-31T15:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-06-breast-cancer-ai-scans-medical.html",
 "kaynak": "medxpress",
@@ -12197,18 +12221,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-tool-older-adults-protein-intake.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "New tool assesses older adults' protein intake",
-"link": "https://medicalxpress.com/news/2026-12-tool-older-adults-protein-intake.html",
-"tarih": "2026-12-29T12:00:03Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.46436",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -13665,18 +13677,6 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "kimya"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-age-predictor-success-guinea-baboons.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Age beats rank as a predictor of mating success in Guinea baboons",
-"link": "https://phys.org/news/2026-12-age-predictor-success-guinea-baboons.html",
-"tarih": "2026-12-24T13:30:01Z",
-"kredi": "Phys.org",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-gallium-oxide-detector-energy-resolution.html",
