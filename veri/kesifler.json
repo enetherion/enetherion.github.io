@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-31T19:58:26Z",
+"guncellendi": "2026-12-31T20:57:24Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -327,6 +327,34 @@
 "ozet": "by Phaik Yeong Cheah, Renzo R. Guinto",
 "sim": null,
 "alan": "yer"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015048",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Inferring a novel insecticide resistance metric and exposure variability in mosquito bioassays across Africa",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015048",
+"tarih": "2026-12-31T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Adrian Denz, Mara D. Kont, Antoine Sanou +2",
+"ozet": "by Adrian Denz, Mara D. Kont, Antoine Sanou, Thomas S. Churcher, Ben Lambert Malaria claims approximately 500,000 lives each year, and insecticide-treated nets (ITNs), which kill mosquitoes that transmit the disease, remain the most effective intervention. However, resistance to pyrethroids, the primary insecticide…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014988",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "CancerText: A hypergraph enhanced framework for cancer subtyping prediction via semantic representation learning",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014988",
+"tarih": "2026-12-31T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Taixing Qiu, Senyu Tang, Jiaqi Deng +2",
+"ozet": "by Taixing Qiu, Senyu Tang, Jiaqi Deng, Jijun Tang, Xiaoyi Liu Accurate cancer subtyping is critical for precision oncology, yet existing deep learning methods often struggle to capture higher-order interactions within heterogeneous multi-omics data. To address this, we propose CancerText, a multimodal…",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-06-breast-cancer-ai-scans-medical.html",
@@ -12751,34 +12779,6 @@
 "kredi": "NASA",
 "sim": null,
 "alan": "uzay"
-},
-{
-"id": "arxiv:2612.45901",
-"kaynak": "arxiv-bio",
-"kaynak_ad": "arXiv · Quantitative Biology",
-"tur": "makale",
-"baslik": "Fast Algebraic Uniform Design and Data-Driven Inverse-Response Double Sampling for Tetrapeptide and Pentapeptide Property Prediction",
-"link": "https://arxiv.org/abs/2612.45901",
-"yazar": "Haojin Zhou, Jiaqi Wang",
-"tarih": "2026-12-29T04:16:43Z",
-"ozet": "Motivation: Peptides hold broad promise in drug discovery and materials science, yet predicting their physicochemical properties across vast sequence libraries remains a grand challenge. Viewing all peptides collectively as a physicochemical space embedded in a topological geometric space, we aim to comprehend its…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "arxiv:2612.45825",
-"kaynak": "arxiv-bio",
-"kaynak_ad": "arXiv · Quantitative Biology",
-"tur": "makale",
-"baslik": "TalkFold: Steering Pretrained Co-folding Models with Frontier Language Models",
-"link": "https://arxiv.org/abs/2612.45825",
-"yazar": "Taewon Kim, Hyosoon Jang, Sungsoo Ahn",
-"tarih": "2026-12-29T02:59:18Z",
-"ozet": "Co-folding models accurately predict biomolecular complexes, yet steering them requires residue-indexed restraints or task-specific training. We introduce TalkFold, allowing frontier large language models (LLMs) to control pretrained predictors from natural language without training. An LLM inspects an initial…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-ai-boost-early-grasshopper-plagues.html",
