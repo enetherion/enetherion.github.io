@@ -1,5 +1,5 @@
 {
-"guncellendi": "2026-12-31T16:03:49Z",
+"guncellendi": "2026-12-31T17:06:46Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -71,6 +71,18 @@
 },
 "ogeler": [
 {
+"id": "medxpress:https://medicalxpress.com/news/2026-12-reveals-key-genes-human-spine.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "New study reveals how key genes help shape the developing human spine",
+"link": "https://medicalxpress.com/news/2026-12-reveals-key-genes-human-spine.html",
+"tarih": "2026-12-31T17:00:02Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
 "id": "physorg-bio:https://phys.org/news/2026-12-molecular-reveals-west-african-hijacks.html",
 "kaynak": "physorg-bio",
 "kaynak_ad": "Phys.org · Biology",
@@ -81,6 +93,19 @@
 "kredi": "Phys.org",
 "sim": "gaz",
 "alan": "biyoloji"
+},
+{
+"id": "nasa:https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "Artemis III SLS Short Stack Rolls Out",
+"link": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+"tarih": "2026-12-31T15:38:20Z",
+"kredi": "NASA",
+"ozet": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA’s Kennedy Space Center in Florida. The short stack, consisting of the rocket’s core stage and twin solid rocket…",
+"sim": "roket",
+"alan": "uzay"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-brain-cooling-treatment-results-clinical.html",
@@ -12209,18 +12234,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-mouse-brain-unveils-specialized-circuits.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Mouse brain map unveils connections between specialized circuits",
-"link": "https://medicalxpress.com/news/2026-12-mouse-brain-unveils-specialized-circuits.html",
-"tarih": "2026-12-29T12:20:01Z",
-"kredi": "Medical Xpress",
-"sim": "devre",
-"alan": "tip"
-},
-{
 "id": "arxiv:2612.46436",
 "kaynak": "arxiv-matter",
 "kaynak_ad": "arXiv · Matter",
@@ -15256,19 +15269,6 @@
 "kredi": "NASA",
 "ozet": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration. Known as the Liquid Oxygen Flight Demonstration (LOXSAT), the payload will test multiple cryogenic, or super-cold, fluid management technologies in low Earth orbit…",
 "sim": "roket",
-"alan": "uzay"
-},
-{
-"id": "nasa:https://www.nasa.gov/aeronautics/quantum-communications-first/",
-"kaynak": "nasa",
-"kaynak_ad": "NASA",
-"tur": "haber",
-"baslik": "NASA Takes Quantum Communications to Skies",
-"link": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
-"tarih": "2026-12-18T19:22:10Z",
-"kredi": "NASA",
-"ozet": "In a first for U.S. researchers, NASA experts sent individual particles of light between an aircraft and a ground station, advancing research aimed to help create a future of secure, quantum communications. This research, recently conducted at NASA’s Glenn Research Center in Cleveland, marks an initial step toward…",
-"sim": "kuantum",
 "alan": "uzay"
 },
 {
