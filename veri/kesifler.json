@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-01T14:15:32Z",
+"guncellendi": "2027-01-01T15:07:56Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -71,6 +71,90 @@
 },
 "ogeler": [
 {
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218221248.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "A natural compound in green tea may help build muscle and fight fat",
+"link": "https://www.sciencedaily.com/releases/2026/12/261218221248.htm",
+"tarih": "2027-01-01T15:05:26Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261215075928.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "Avoiding these three risk factors could mean living 13 more years without dementia",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215075928.htm",
+"tarih": "2027-01-01T14:34:43Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261215075928.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "Avoiding these three risk factors could mean living 13 more years without dementia",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215075928.htm",
+"tarih": "2027-01-01T14:34:43Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-molecular-flexibility-good-cholesterol-clues.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "The molecular flexibility of 'good' cholesterol offers new clues about its function in familial hypercholesterolemia",
+"link": "https://medicalxpress.com/news/2026-12-molecular-flexibility-good-cholesterol-clues.html",
+"tarih": "2027-01-01T14:20:02Z",
+"kredi": "Medical Xpress",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261215075917.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "Why the world’s best coffee could taste worse in the future",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215075917.htm",
+"tarih": "2027-01-01T14:09:49Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261215075917.htm",
+"kaynak": "sd-earth",
+"kaynak_ad": "ScienceDaily · Earth & Climate",
+"tur": "haber",
+"baslik": "Why the world’s best coffee could taste worse in the future",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215075917.htm",
+"tarih": "2027-01-01T14:09:49Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261215010435.htm",
+"kaynak": "sd-matter",
+"kaynak_ad": "ScienceDaily · Matter & Energy",
+"tur": "haber",
+"baslik": "CERN may have just uncovered the hidden structure of empty space",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215010435.htm",
+"tarih": "2027-01-01T13:46:05Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "kimya"
+},
+{
 "id": "saao:https://www.saao.ac.za/2027/01/01/whats-up-january-2027/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-january-2027",
 "kaynak": "saao",
 "kaynak_ad": "SAAO (South Africa)",
@@ -94,6 +178,30 @@
 "kredi": "Phys.org",
 "sim": "elektrik",
 "alan": "kimya"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261222040400.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "For the first time, scientists pinpoint two types of brain cells linked to depression",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222040400.htm",
+"tarih": "2027-01-01T12:53:41Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261222040400.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "For the first time, scientists pinpoint two types of brain cells linked to depression",
+"link": "https://www.sciencedaily.com/releases/2026/12/261222040400.htm",
+"tarih": "2027-01-01T12:53:41Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
@@ -12668,18 +12776,6 @@
 "alan": "biyoloji"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-preclinical-explores-drug-obesity-atrial.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Preclinical study explores a drug target for obesity-related atrial fibrillation",
-"link": "https://medicalxpress.com/news/2026-12-preclinical-explores-drug-obesity-atrial.html",
-"tarih": "2026-12-29T12:40:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261221234750.htm",
 "kaynak": "sd-earth",
 "kaynak_ad": "ScienceDaily · Earth & Climate",
@@ -15101,18 +15197,6 @@
 "alan": "yer"
 },
 {
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261216062030.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Scientists may have found a way to stop Parkinson’s in its tracks",
-"link": "https://www.sciencedaily.com/releases/2026/12/261216062030.htm",
-"tarih": "2026-12-20T13:44:02Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261216062030.htm",
 "kaynak": "sd-mind",
 "kaynak_ad": "ScienceDaily · Mind & Brain",
@@ -15123,18 +15207,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "beyin"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218015846.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Beetroot juice linked to 70% fewer serious complications in high-risk pregnancies",
-"link": "https://www.sciencedaily.com/releases/2026/12/261218015846.htm",
-"tarih": "2026-12-20T13:24:00Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261218015830.htm",
@@ -15159,18 +15231,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261219011213.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "Two natural molecules could rival Ozempic with fewer side effects",
-"link": "https://www.sciencedaily.com/releases/2026/12/261219011213.htm",
-"tarih": "2026-12-20T12:06:44Z",
-"kredi": "ScienceDaily",
-"sim": "gaz",
-"alan": "tip"
 },
 {
 "id": "sd-tech:https://www.sciencedaily.com/releases/2026/12/261211205619.htm",
@@ -16376,18 +16436,6 @@
 "kredi": "ScienceDaily",
 "sim": "karadelik",
 "alan": "kimya"
-},
-{
-"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261210215129.htm",
-"kaynak": "sd-life",
-"kaynak_ad": "ScienceDaily · Plants & Animals",
-"tur": "haber",
-"baslik": "Restoring Britain’s lost rainforests could slash flood peaks by 40%",
-"link": "https://www.sciencedaily.com/releases/2026/12/261210215129.htm",
-"tarih": "2026-12-13T11:59:39Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261210215129.htm",
