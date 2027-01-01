@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-01T07:36:06Z",
+"guncellendi": "2027-01-01T09:07:46Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -9473,6 +9473,179 @@
 "alan": "teknoloji"
 },
 {
+"id": "openalex:W7212168944",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Probing the electromagnetic structure of heavy-light hybrid mesons with vector and axial-vector quantum numbers",
+"link": "https://doi.org/10.1103/xsmt-3xxl",
+"yazar": "Amir Amiri, Kazem Azizi, Parvin Eslami",
+"tarih": "2026-12-31T00:00:00Z",
+"ozet": "We investigate the electromagnetic properties of vector and axial-vector heavy-light hybrid mesons within the light cone QCD sum rules framework. These states are characterized by an explicit gluonic degree of freedom and are investigated using four different interpolating currents with distinct Dirac and gluonic…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IR",
+"TR"
+],
+"yer": "Physical Review D",
+"sim": "gorelilik",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7255367245",
+"kaynak": "oa-tr",
+"kaynak_ad": "Research · Türkiye",
+"tur": "makale",
+"baslik": "Soundscape research in tourism scholarship: A critical review and future research agenda",
+"link": "https://doi.org/10.31822/jomat.2026-11-3-545",
+"yazar": "Eşref Ay, Semra Günay, Hasan Evrim Arıcı +1",
+"tarih": "2026-12-31T00:00:00Z",
+"ozet": "This study provides a comprehensive account of the development of soundscape research in tourism based on 60 peer-reviewed journal articles. A systematic literature review was combined with bibliometric analysis. Articles were retrieved from the Web of Science (search completed on 16 December 2022) using…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"TR",
+"US"
+],
+"yer": "Journal of Multidisciplinary Academic Tourism",
+"sim": "ses",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7117251570",
+"kaynak": "oa-mideast",
+"kaynak_ad": "Research · Middle East",
+"tur": "makale",
+"baslik": "Learning Transitions of Topological Surface Codes",
+"link": "https://doi.org/10.1103/tv5x-scmc",
+"yazar": "Finn Eckstein, Bo Han, Simon Trebst +1",
+"tarih": "2026-12-31T00:00:00Z",
+"ozet": "For the surface code, topological quantum order allows one to encode logical quantum information in a robust, long-range entangled many-body quantum state. However, if an observer probes this quantum state by performing measurements on the underlying qubits, thereby collecting an ensemble of highly correlated…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CN",
+"DE",
+"IL"
+],
+"yer": "PRX Quantum",
+"sim": "kuantum",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7221885436",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Research of Signs of Star Formation in Three S0 Galaxies—Members of Isolated Pairs",
+"link": "https://doi.org/10.1088/1674-4527/aeb52e",
+"yazar": "Irina S. Proshina, Olga Sil’chenko, Alexei Y. Kniazev +1",
+"tarih": "2026-12-31T00:00:00Z",
+"ozet": "We obtained and analyzed long-slit spectra of three lenticular galaxies with optical rings: PGC 48114, ESO 234-011, and ESO 444-076. Ionized gas was detected in all of them. In PGC 48114, the excitation mechanism of the ionized gas differs along the ring, despite the consistent kinematics of the ionized gas and stars…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"RU",
+"ZA"
+],
+"yer": "Research in Astronomy and Astrophysics",
+"sim": "gaz",
+"alan": "uzay",
+"oa": "https://arxiv.org/pdf/2610.32826"
+},
+{
+"id": "openalex:W7255378363",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Sub‐Linear Terahertz Sensing Driven by Extreme Fringe Fields in 4‐nm Bowtie Nanogaps",
+"link": "https://doi.org/10.1002/lpor.72436",
+"yazar": "Hwanhee Kim, Sunghwan Kim, Dukhyung Lee +3",
+"tarih": "2026-12-31T00:00:00Z",
+"ozet": "Terahertz (THz) nanogaps have emerged as a compelling platform for label‐free molecular detection. However, efficient analyte access to ultranarrow gaps remains a practical challenge. Here, we present a wafer‐scale bowtie antenna array designed to combine approximately 4 nm gaps with strong electric‐field enhancement…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"KR",
+"MA"
+],
+"yer": "Laser & Photonics Review",
+"sim": "gaz",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7255409833",
+"kaynak": "oa-africa",
+"kaynak_ad": "Research · Africa",
+"tur": "makale",
+"baslik": "Chemical Scheme of AlN Formation from AlCl3/NH3: DFT Theoretical Study",
+"link": "https://doi.org/10.33435/tcandtc.1728037",
+"yazar": "Hamid Bouseber, Mustapha Cherkaoui",
+"tarih": "2026-12-31T00:00:00Z",
+"ozet": "In this study, we investigate the reaction mechanism of aluminum nitride (AlN) formation from aluminum trichloride (AlCl3) and ammonia (NH3) using density functional theory. Calculations performed at the B3LYP/6-311G(d,p) level and refined using CCSD(T) single-point energies, reveal a three-step mechanism involving…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"MA"
+],
+"yer": "Turkish Computational and Theoretical Chemistry",
+"sim": null,
+"alan": "fizik"
+},
+{
+"id": "openalex:W7255380168",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Energetic Neutral Atom Signatures of Large-scale Vortex Dynamics in the Heliosheath from IMAP",
+"link": "https://doi.org/10.3847/1538-4365/aea4a3",
+"yazar": "Eric J. Zirnstein, Eric R. Christian, G. B. Clark +10",
+"tarih": "2026-12-31T00:00:00Z",
+"ozet": "Several global energetic neutral atom (ENA) models predict narrow ENA emission “bands” at high latitudes, elongated in longitude, that are produced in large-scale plasma vortices, generated from (1) the Kelvin–Helmholtz instability (KHI) of the shear flow between the fast and slow solar wind (SW) just inside the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"NZ",
+"US"
+],
+"yer": "The Astrophysical Journal Supplement Series",
+"sim": "manyetizma",
+"alan": "fizik"
+},
+{
+"id": "openalex:W7255383968",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "Metalens‐Bonded Colloidal Quantum Dot Bound‐State‐in‐the‐Continuum Lasers on a Glass Platform for Beam Shaping",
+"link": "https://doi.org/10.1002/lpor.72437",
+"yazar": "Minsu Park, Hyeonjeong Kang, Jaehee Jung +4",
+"tarih": "2026-12-31T00:00:00Z",
+"ozet": "Controlling complex wavefronts from coherent sources is one of the important practical goals in flat optics. Although bound‐state‐in‐the‐continuum (BIC) lasers offer natively narrow emission lines, their native output is in donut‐shaped vectorial profiles, limiting their practical utility. Here, a visible colloidal…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU",
+"KR"
+],
+"yer": "Laser & Photonics Review",
+"sim": "kuantum",
+"alan": "fizik",
+"oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/lpor.72437"
+},
+{
+"id": "openalex:W7255436251",
+"kaynak": "oa-oceania",
+"kaynak_ad": "Research · Oceania",
+"tur": "makale",
+"baslik": "QU-MERGE: A Unitary Parallel Quantum State Preparation Algorithm",
+"link": "https://openalex.org/W7255436251",
+"yazar": "Archie Butterworth, Jens Renders, Jingbo B. Wang",
+"tarih": "2026-12-31T00:00:00Z",
+"ozet": "Preparing an amplitude-encoded quantum state is a costly input step for many quantum algorithms. Optimisation-based methods can find shallow preparation circuits for small states, but often stall on large datasets. This motivates splitting the data into segments, preparing each one separately and merging the results.…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"AU"
+],
+"yer": "arXiv",
+"sim": "kuantum",
+"alan": "fizik",
+"oa": "https://arxiv.org/pdf/2612.49524"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-adjuvant-chemo-cm-threshold-survival.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -11877,175 +12050,6 @@
 "sim": "gorelilik",
 "alan": "yer",
 "oa": "https://zenodo.org/records/18201909/files/Uma_Revis%C3%A3o_Sobre_Fungos_Muito_Resistentes_A_Radia%C3%A7%C3%A3o.pdf"
-},
-{
-"id": "openalex:W7121021177",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Applicability Of NBR And dNBR Indices In Assessment Of Pyrogenic Transformation And Post-Fire Forest Regeneration: Case Study Of Southeastern Siberia Coniferous Forests",
-"link": "https://doi.org/10.24057/2071-9388-2025-3963",
-"yazar": "Zhanna Atutova, Elena A. Rasputina",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study evaluated the reliability of the Normalised Burn Ratio (NBR) and its differenced variant (dNBR) for assessing burnt areas and post-fire forest recovery. The research was conducted in the pine forests of the Tunka Depression (Southwestern Cisbaikalia), focusing on areas affected by a 2010 wildfire. Field…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "GEOGRAPHY, ENVIRONMENT, SUSTAINABILITY",
-"sim": "optik",
-"alan": "yer",
-"oa": "https://ges.rgo.ru/jour/article/download/4455/856"
-},
-{
-"id": "openalex:W7121160850",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Projection Of Regional Climate Change For 2023–2064 In The Northern Part Of The Western Russian Arctic: A Support For Russian Railways",
-"link": "https://doi.org/10.24057/2071-9388-2025-4179",
-"yazar": "Andrey Gennadievich Kostianoy, A. A. Gvishiani, Sergey A. Lebedev +7",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Observed climate change has significantly impacted land transportation infrastructure, including roads, railways, bridges, seaport facilities, runways, and other components. It also affects traffic management and the efficiency of the transport system, influencing maintenance costs, travel safety, and traffic flow…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IT",
-"RU"
-],
-"yer": "GEOGRAPHY, ENVIRONMENT, SUSTAINABILITY",
-"sim": "ruzgar",
-"alan": "yer"
-},
-{
-"id": "openalex:W7121169389",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "The Chernobyl Signature in Western Abkhazia: Assessing 137Cs Deposition Variability and Applicability for evaluation sediment redistribution rates",
-"link": "https://doi.org/10.24057/2071-9388-2025-4097",
-"yazar": "N. V. Kuzmenkova, В. Н. Голосов, A. K. Fomina +4",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study presents the first documented evidence of radioactive contamination in Western Abkhazia linked to the Chernobyl Nuclear Power Plant accident. The data obtained show that the level of ¹³⁷Cs radioactive contamination in the study area ranged from 50 to 160 kBq/m² in 1986. This corresponds to contemporary…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "GEOGRAPHY, ENVIRONMENT, SUSTAINABILITY",
-"sim": "ruzgar",
-"alan": "yer",
-"oa": "https://ges.rgo.ru/jour/article/download/4462/863"
-},
-{
-"id": "openalex:W7121419281",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Snow Cover Pollution By Potentially Toxic Elements In Small And Medium-Sized Industrial Cities: Case Of Sverdlovsk Region, Russia",
-"link": "https://doi.org/10.24057/2071-9388-2025-3746",
-"yazar": "Andrew Shevchenko, Andrian Anatol’evich SELEZNEV, V. M. Glukhov +3",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study aims to develop and validate a method for assessing urban air pollution by analysing undisturbed snow cover in residential areas of small and medium-sized industrial cities in Sverdlovsk Region, Russia: Kachkanar, Serov, Verkhnyaya Pyshma, and Alapaevsk. Snow samples were collected in each city. The…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "GEOGRAPHY, ENVIRONMENT, SUSTAINABILITY",
-"sim": "ruzgar",
-"alan": "yer",
-"oa": "https://ges.rgo.ru/jour/article/download/4453/854"
-},
-{
-"id": "openalex:W7141226378",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Phytoremediation of soils polluted with non-recyclable plastic",
-"link": "https://doi.org/10.59463/rjvs.2025.4.08",
-"yazar": "Radu Radu Tănăsuică, Maria-Gabriela Oancea, Maria-Alexandra Iepan +8",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Laboratory experiments tested the ability of certain plants (beans and peas) to stimulate the degradation of low-density polyethylene (LDPE) in soil. It was demonstrated that the presence of LDPE strips in the soil did not have toxic effects on either plant species used. In the case of bean cultivation, it even…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RO"
-],
-"yer": "Romanian Journal of Veterinary Sciences",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "openalex:W7121114245",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "Comparative Analysis Of Machine Learning Algorithms For Land Use And Land Cover Mapping: Case Study Of Berrechid-Settat Region, Morocco",
-"link": "https://doi.org/10.24057/2071-9388-2025-3980",
-"yazar": "Youssef Laalaoui, Naïma El Assaoui, Oumaima Ouahine",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study analyses the spatiotemporal dynamics of Land Use and Land Cover (LULC) in the Berrechid-Settat area of Morocco throughout three reference years: 2010, 2015, and 2023. Satellite images from Landsat 7 (ETM+) and Landsat 8 OLI were processed using the Google Earth Engine (GEE) platform to facilitate quick…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MA"
-],
-"yer": "GEOGRAPHY, ENVIRONMENT, SUSTAINABILITY",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://ges.rgo.ru/jour/article/download/4465/866"
-},
-{
-"id": "openalex:W7121505105",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "Majority Filter For Enhancing Pixel-Based Random Forest Land Cover Classification In Sukajaya District, Bogor Regency",
-"link": "https://doi.org/10.24057/2071-9388-2025-4183",
-"yazar": "Fathan Aldi Rivai, Boedi Tjahjono, Khursatul Munibah +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "High-quality land cover data are essential for environmental policy, spatial planning, and ecosystem monitoring. However, pixel-based classification methods, while widely used due to their practicality, often suffer from salt-and-pepper noise, which undermines map reliability. This study aimed to integrate Random…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CZ",
-"ID"
-],
-"yer": "GEOGRAPHY, ENVIRONMENT, SUSTAINABILITY",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://ges.rgo.ru/jour/article/download/4467/867"
-},
-{
-"id": "openalex:W7133182849",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "Lifelong Learning in AI: A Fuzzy Logic-Based Approach to Knowledge Retention",
-"link": "https://doi.org/10.33425/3066-1226.1183",
-"yazar": "Koneti Krishnaiah, Kasi Sailaja, Sivaiah Tata",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Lifelong learning in AI aims to enable systems to continuously acquire and adapt knowledge over timewithout forgetting previously learned information. This study explores the effectiveness of integratingfuzzy logic into lifelong learning frameworks and compares it with traditional methods such as neuralnetworks and…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "Global Journal of Engineering Innovations and Interdisciplinary Research",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://sciencexcel.com/articles/NN6SqIvl30RBuTV2UQFT1yh99kcCf2ncEGBjbJbx.pdf"
-},
-{
-"id": "openalex:W7133190620",
-"kaynak": "oa-cs",
-"kaynak_ad": "Research · Computer Science & AI",
-"tur": "makale",
-"baslik": "Evaluating Continual Learning Techniques in Edge AI for Real-Time Applications",
-"link": "https://doi.org/10.33425/3066-1226.1184",
-"yazar": "Farheen Sultana, Mohd Zabih, Janardhan Golla",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This research investigates the efficacy of various continual learning techniques—Elastic WeightConsolidation (EWC), Experience Replay, and Knowledge Distillation—within the framework of EdgeAI for real-time applications. Continual learning, crucial for adapting AI models to new data whilepreserving previously acquired…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Global Journal of Engineering Innovations and Interdisciplinary Research",
-"sim": null,
-"alan": "teknoloji",
-"oa": "https://sciencexcel.com/articles/zfQQlWhvVxDnjNBbqgWNqqpUZC1Vdsf9KAdBbY1T.pdf"
 },
 {
 "id": "physorg-earth:https://phys.org/news/2026-12-ai-method-scans-3d-manual.html",
