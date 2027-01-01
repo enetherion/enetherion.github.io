@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-01T09:07:46Z",
+"guncellendi": "2027-01-01T14:15:32Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -15,7 +15,7 @@
 "kek": 1,
 "icrar": 8,
 "alma": 9,
-"saao": 8,
+"saao": 9,
 "ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
@@ -70,6 +70,31 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "saao:https://www.saao.ac.za/2027/01/01/whats-up-january-2027/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-january-2027",
+"kaynak": "saao",
+"kaynak_ad": "SAAO (South Africa)",
+"tur": "haber",
+"baslik": "Whats Up – January 2027",
+"link": "https://www.saao.ac.za/2027/01/01/whats-up-january-2027/?utm_source=rss&utm_medium=rss&utm_campaign=whats-up-january-2027",
+"tarih": "2027-01-01T13:40:20Z",
+"kredi": "SAAO",
+"ozet": "The Whats Up contains information about the Moon, the planets, stars in the evening sky and meteor showers for the month, as well as some fun facts.",
+"sim": "roket",
+"alan": "uzay"
+},
+{
+"id": "physorg-chem:https://phys.org/news/2026-12-rethinking-ac-electrosynthesis-current-efficient.html",
+"kaynak": "physorg-chem",
+"kaynak_ad": "Phys.org · Chemistry",
+"tur": "haber",
+"baslik": "Rethinking AC electrosynthesis: Direct current can be just as selective and more efficient",
+"link": "https://phys.org/news/2026-12-rethinking-ac-electrosynthesis-current-efficient.html",
+"tarih": "2027-01-01T13:20:01Z",
+"kredi": "Phys.org",
+"sim": "elektrik",
+"alan": "kimya"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
 "kaynak": "nasa",
@@ -14540,18 +14565,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "physorg-chem:https://phys.org/news/2026-12-synthetic-molecule-proteins-gene-friedreich.html",
-"kaynak": "physorg-chem",
-"kaynak_ad": "Phys.org · Chemistry",
-"tur": "haber",
-"baslik": "Synthetic molecule recruits proteins to help restore gene expression in Friedreich's ataxia",
-"link": "https://phys.org/news/2026-12-synthetic-molecule-proteins-gene-friedreich.html",
-"tarih": "2026-12-22T18:30:01Z",
-"kredi": "Phys.org",
-"sim": "gaz",
-"alan": "kimya"
 },
 {
 "id": "nasa:https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
