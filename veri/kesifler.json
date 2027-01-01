@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-01T15:07:56Z",
+"guncellendi": "2027-01-01T19:08:53Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,54 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-calcifications-body-tissues-driven-universal.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Calcifications in body tissues driven by universal pathology",
+"link": "https://medicalxpress.com/news/2026-12-calcifications-body-tissues-driven-universal.html",
+"tarih": "2027-01-01T19:00:08Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-common-bacteria-mess-biological-clocks.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "Common bacteria can mess with the timing of biological clocks, new study finds",
+"link": "https://phys.org/news/2026-12-common-bacteria-mess-biological-clocks.html",
+"tarih": "2027-01-01T19:00:06Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "physorg-bio:https://phys.org/news/2026-12-imaging-technology-genes-soybean-roots.html",
+"kaynak": "physorg-bio",
+"kaynak_ad": "Phys.org · Biology",
+"tur": "haber",
+"baslik": "New imaging technology spots genes that shape soybean roots",
+"link": "https://phys.org/news/2026-12-imaging-technology-genes-soybean-roots.html",
+"tarih": "2027-01-01T19:00:04Z",
+"kredi": "Phys.org",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-cancer-vaccine.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Timing is everything in new cancer vaccine design",
+"link": "https://medicalxpress.com/news/2026-12-cancer-vaccine.html",
+"tarih": "2027-01-01T19:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218221248.htm",
 "kaynak": "sd-health",
@@ -12704,18 +12752,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-shoulder-arthritis-rays-adults-pain.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Shoulder arthritis is often found on X-rays even in adults without pain",
-"link": "https://medicalxpress.com/news/2026-12-shoulder-arthritis-rays-adults-pain.html",
-"tarih": "2026-12-29T13:20:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-pink-chemistry-christmas-ham.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -12726,18 +12762,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "kimya"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-insulin-resistance-transition-menopause.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Insulin resistance accelerates during the transition into menopause, new study shows",
-"link": "https://medicalxpress.com/news/2026-12-insulin-resistance-transition-menopause.html",
-"tarih": "2026-12-29T13:00:04Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-bio:https://phys.org/news/2026-12-plastic-wildlife-lake-reveals.html",
@@ -13879,30 +13903,6 @@
 "tarih": "2026-12-24T16:00:06Z",
 "kredi": "Phys.org",
 "sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-mosquitoes-dont-humans-reveal-smaller.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "Mosquitoes that don't bite humans reveal a smaller hearing gap between males and females",
-"link": "https://phys.org/news/2026-12-mosquitoes-dont-humans-reveal-smaller.html",
-"tarih": "2026-12-24T16:00:04Z",
-"kredi": "Phys.org",
-"sim": "ses",
-"alan": "biyoloji"
-},
-{
-"id": "physorg-bio:https://phys.org/news/2026-12-human-brain-plasticity-maturation-unique.html",
-"kaynak": "physorg-bio",
-"kaynak_ad": "Phys.org · Biology",
-"tur": "haber",
-"baslik": "What makes human brain plasticity and maturation unique?",
-"link": "https://phys.org/news/2026-12-human-brain-plasticity-maturation-unique.html",
-"tarih": "2026-12-24T14:40:01Z",
-"kredi": "Phys.org",
-"sim": "gorelilik",
 "alan": "biyoloji"
 },
 {
