@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-01T19:08:53Z",
+"guncellendi": "2027-01-01T20:57:32Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2027-01-law-free-generation-uk.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Law creating 'smoke-free generation' enters into force in UK",
+"link": "https://medicalxpress.com/news/2027-01-law-free-generation-uk.html",
+"tarih": "2027-01-01T20:25:20Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-calcifications-body-tissues-driven-universal.html",
 "kaynak": "medxpress",
@@ -12735,18 +12747,6 @@
 "baslik": "Study identifies new strategy to overcome treatment resistance in breast cancer",
 "link": "https://medicalxpress.com/news/2026-12-strategy-treatment-resistance-breast-cancer.html",
 "tarih": "2026-12-29T13:40:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-dont-neurobiological-autism.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "What we know (and don't know) about the neurobiological origins of autism",
-"link": "https://medicalxpress.com/news/2026-12-dont-neurobiological-autism.html",
-"tarih": "2026-12-29T13:40:04Z",
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
