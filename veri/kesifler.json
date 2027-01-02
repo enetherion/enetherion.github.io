@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-01T20:57:32Z",
+"guncellendi": "2027-01-02T01:23:33Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,956 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218221253.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "A natural molecule could help you lose weight without losing the joy of eating",
+"link": "https://www.sciencedaily.com/releases/2026/12/261218221253.htm",
+"tarih": "2027-01-02T01:02:57Z",
+"kredi": "ScienceDaily",
+"sim": "gaz",
+"alan": "tip"
+},
+{
+"id": "openalex:W7165965710",
+"kaynak": "oa-med",
+"kaynak_ad": "Research · Medicine",
+"tur": "makale",
+"baslik": "ALTERAÇÕES EM FÍGADO DE CAMUNDONGOS EXPOSTOS A FUMAÇA DO NARGUILÉ E CIGARRO ELETRÔNICO POR 90 DIAS",
+"link": "https://doi.org/10.22409/tqf0fg35",
+"yazar": "Eduardo Padilha Correa Filho, Sarah Freygang Mendes Pilati, Isadora Reis De Souza +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The use of waterpipes and e-cigarettes, marketed as less harmful alternatives, has raised health concerns. Waterpipe smoke releases over 4,800 identified chemicals, including toxic substances. E-cigarettes, too, contain harmful elements like formaldehyde and heavy metals. In this way, both can be detrimental to the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Revista Fluminense de Odontologia",
+"sim": "devre",
+"alan": "tip",
+"oa": "https://periodicos.uff.br/ijosd/article/download/67267/40904"
+},
+{
+"id": "openalex:W7225380455",
+"kaynak": "oa-med",
+"kaynak_ad": "Research · Medicine",
+"tur": "makale",
+"baslik": "Confounds in Functional Magnetic Resonance Imaging—Part III: Auxiliary Data",
+"link": "https://doi.org/10.1162/jocn.a.2736",
+"yazar": "Ben A. Inglis, Mark T. D’Esposito",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "In the first part of this series, we reviewed the pathways that bring about confounding nuisance signals in fMRI. Then, in the second part, we considered how human factors can modify these pathways. In this, the third and final part, we review auxiliary data that may allow researchers to identify and perhaps correct…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Journal of Cognitive Neuroscience",
+"sim": "manyetizma",
+"alan": "tip"
+},
+{
+"id": "openalex:W7247650542",
+"kaynak": "oa-med",
+"kaynak_ad": "Research · Medicine",
+"tur": "makale",
+"baslik": "Promoting Anti-Inflammatory and Diabetic Wound Healing through the Application of Formulated Andaliman Nanoparticles (Zanthoxylum acanthopodium DC.)",
+"link": "https://doi.org/10.4308/hjb.34.1.11-21",
+"yazar": "Sri Widia Ningsih, Nadroh Br Sitepu, Ernoviya +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Diabetes-related hyperglycemia can prolong local inflammation and interfere with wound repair. Andaliman (Zanthoxylum acanthopodium DC.) is a possible source of anti-inflammatory constituents, and a nanoemulsion may facilitate their delivery to wounded tissue. We prepared a nanoemulsion from andaliman ethanol extract…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "gaz",
+"alan": "tip",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/64854/34811"
+},
+{
+"id": "openalex:W7252434550",
+"kaynak": "oa-med",
+"kaynak_ad": "Research · Medicine",
+"tur": "makale",
+"baslik": "The Mycobiome Associated with Oral Cancers First Case-Control Study from Iraq Using High Throughput Sequencing",
+"link": "https://doi.org/10.4308/hjb.34.1.95-113",
+"yazar": "Shatha Ghani Abbas, Rajaa A. A. Al Anbagi",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "A complex array of microbes constitutes the human oral cavity, mostly including bacteria and fungi. Under normal circumstances, these microorganisms maintain oral health thought fungi mutual interacts in this microenvironment. However, there are many hidden and forgotten players in the oral mycobiome that have been…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IQ"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": null,
+"alan": "tip",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/72869/34910"
+},
+{
+"id": "openalex:W7253514673",
+"kaynak": "oa-med",
+"kaynak_ad": "Research · Medicine",
+"tur": "makale",
+"baslik": "Ethanolic Extract of Citrullus lanatus (Red Watermelon) Mesocarp Reduces Body Weight and Fasting Blood Glucose by Regulating AMPK and Malondialdehyde in a Type 2 Diabetic Rat Model",
+"link": "https://doi.org/10.4308/hjb.34.1.181-194",
+"yazar": "Melinda Fauziah, Agung Susanto, Ratih Dewi Yudhani +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Type 2 diabetes mellitus (T2DM) is a chronic metabolic disorder characterized by persistent hyperglycemia, oxidative stress, and decreased activity of adenosine monophosphate-activated protein kinase (AMPK). Long-term pharmacological therapy, such as metformin, may cause side effects, thus requiring natural-based…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": null,
+"alan": "tip",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/71306/34950"
+},
+{
+"id": "openalex:W7253955989",
+"kaynak": "oa-med",
+"kaynak_ad": "Research · Medicine",
+"tur": "makale",
+"baslik": "Molecular Characterization of Hemagglutinin Gene H5N1 Avian Influenza Viruses Circulating in Indonesian Commercial Poultry During 2023–2024",
+"link": "https://doi.org/10.4308/hjb.34.1.230-243",
+"yazar": "Aditya Ahkami Pratomo, Yuli Purwandari Kristianingrum, Michael Haryadi Wibowo",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The Avian Influenza (AI) virus poses a major threat to animal and public health due to its sporadic and rapid evolutionary nature. This study aims to molecularly characterize fragments of the Hemagglutinin (HA) gene of the H5N1 virus from Indonesia, isolated in 2023–2024, through phylogenetic analysis and amino acid…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "gaz",
+"alan": "tip",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/74335/34956"
+},
+{
+"id": "openalex:W7254002603",
+"kaynak": "oa-gen",
+"kaynak_ad": "Research · Genetics & Molecular Biology",
+"tur": "makale",
+"baslik": "Partial Purification Enzyme and Cellulase-Encoding Gene Detection from Gold Mine Soil Bacterial Isolate",
+"link": "https://doi.org/10.4308/hjb.34.1.221-229",
+"yazar": "Fatmila Amirah Radwa, Nisa Rachmania Mubarik, Popi Asri Kurniatin",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Enzymatic approaches utilizing cellulase as a biocatalyst in the degradation of organic waste represent a sustainable and environmentally friendly strategy. Exploratory efforts were conducted to isolate cellulolytic bacteria from marginal areas to determine their hydrolytic performance. This study aimed to purify…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "gaz",
+"alan": "biyoloji",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/74334/34954"
+},
+{
+"id": "openalex:W7202170586",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "The Effect of Perceptually Challenging Conditions on Speech and Sign Language Perception",
+"link": "https://doi.org/10.1162/jocn.a.2723",
+"yazar": "Cristina Tobías Figuerola, Carine Signoret, Emil Holmer +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Language is often processed in perceptually challenging conditions. Although the neural correlates of speech processing in such conditions have been well studied, this is not the case for sign language. Thus, it is unknown whether the neural mechanisms involved in this process are comparable across language…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"SE"
+],
+"yer": "Journal of Cognitive Neuroscience",
+"sim": "gorelilik",
+"alan": "beyin",
+"oa": "https://doi.org/10.18112/openneuro.ds008600.v1.0.1"
+},
+{
+"id": "openalex:W7214597671",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "Patterns of Alpha-band Power Reflect Prioritization of the Most Recently Encoded Location in a Working Memory Sequence",
+"link": "https://doi.org/10.1162/jocn.a.2724",
+"yazar": "Sage Bendickson, Nicholas Schmitz, Alexis McCraw +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Space and time play a critical role in working memory formation and maintenance relative to other object features. Particularly, covert spatial attention spontaneously tracks object locations in working memory and is thought to enable feature binding at those location markers. However, whether object locations are…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"US"
+],
+"yer": "Journal of Cognitive Neuroscience",
+"sim": "gorelilik",
+"alan": "beyin"
+},
+{
+"id": "openalex:W7214684092",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "Awareness-dependent Attentional Templates: Neural Mechanism Differentiation Driven by Visual Working Memory Load",
+"link": "https://doi.org/10.1162/jocn.a.2725",
+"yazar": "Yifan Zhang, Yueling Sun, Yaochun Cai +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Visual working memory (VWM) guides attention via internal attentional templates, but whether this relies on a \"single\" or \"multiple\" templates and how awareness and VWM load regulate its neural mechanisms remain unclear. This study used a VWM-guided visual search paradigm with backward masking (awareness manipulation)…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"CA",
+"CN"
+],
+"yer": "Journal of Cognitive Neuroscience",
+"sim": "dalgalar",
+"alan": "beyin"
+},
+{
+"id": "openalex:W7220696059",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "The Precision Hierarchy Hypothesis: A Unifying Framework to Explain Opposing Serial Effects",
+"link": "https://doi.org/10.1162/jocn.a.2729",
+"yazar": "Carina Ufer, Helen Blank",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Serial dependence, the phenomenon where current perception is biased toward the previous stimulus, has been interpreted as a mechanism for perceptual stability, smoothing variability in sensory input. However, analyses that include both the previous stimulus and previous response unmasked repulsive effects at the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"DE"
+],
+"yer": "Journal of Cognitive Neuroscience",
+"sim": null,
+"alan": "beyin",
+"oa": "https://doi.org/10.31234/osf.io/7ckfw_v1"
+},
+{
+"id": "openalex:W7220718099",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "Neural Representations of Perceptual Reorganization in the Musical Scale Illusion",
+"link": "https://doi.org/10.1162/jocn.a.2727",
+"yazar": "Ahyeon Choi, Jusung Ham, Kyogu Lee +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The auditory system organizes complex acoustic input into coherent perceptual streams, yet how neural responses relate to physical stimulus structure and reported perception when the two diverge remains unclear. We investigated perceptual reorganization using the scale illusion, in which interleaved tone sequences…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"KR",
+"US"
+],
+"yer": "Journal of Cognitive Neuroscience",
+"sim": "gorelilik",
+"alan": "beyin"
+},
+{
+"id": "openalex:W7223116422",
+"kaynak": "oa-neuro",
+"kaynak_ad": "Research · Neuroscience",
+"tur": "makale",
+"baslik": "Spatial Memory Guides Attention before Object Recognition: Evidence from Lateralized N1pc Responses",
+"link": "https://doi.org/10.1162/jocn.a.2732",
+"yazar": "Chengyu Fan, Markus Conci, Hermann J. Müller +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Visual search is facilitated when targets reappear within invariant distractor layouts (contextual cueing). Although contextual cueing can bias attention within 150 msec, it remains unclear whether this guidance relies on global spatial configuration or requires object identity. We recorded ERPs while participants…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"DE"
+],
+"yer": "Journal of Cognitive Neuroscience",
+"sim": null,
+"alan": "beyin"
+},
+{
+"id": "openalex:W7220726745",
+"kaynak": "oa-psy",
+"kaynak_ad": "Research · Psychology",
+"tur": "makale",
+"baslik": "Auditory Cues Guide Predictive Gaze Orienting during Navigation in Virtual Reality",
+"link": "https://doi.org/10.1162/jocn.a.2728",
+"yazar": "Vasiliki Kondyli, Marcin Leszczyński",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Natural vision is an active, predictive process guided by expectations about when and where information will appear. Yet how gaze is shaped in dynamic, multisensory environments remains poorly understood. Using immersive virtual reality with eye tracking, we examined gaze behavior during naturalistic navigation.…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"PL",
+"SE",
+"US"
+],
+"yer": "Journal of Cognitive Neuroscience",
+"sim": null,
+"alan": "beyin",
+"oa": "https://direct.mit.edu/jocn/article-pdf/doi/10.1162/JOCN.a.2728/2631483/jocn.a.2728.pdf"
+},
+{
+"id": "openalex:W7255386918",
+"kaynak": "oa-psy",
+"kaynak_ad": "Research · Psychology",
+"tur": "makale",
+"baslik": "Gambaran Beban Akademik dan Respons Psikologis Mahasiswa UNS",
+"link": "https://doi.org/10.63822/jisoh.v3i1.6460",
+"yazar": "Muhammad Zilal Renji Maheswara, Nadhif Fadillah Simanjuntak, Nathaniel Alvaro Aryasatya",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Penelitian ini bertujuan untuk menggambarkan beban akademik dan respons psikologis mahasiswa Universitas Sebelas Maret (UNS), serta mengidentifikasi tuntutan akademik yang paling banyak dirasakan sebagai sumber tekanan. Penelitian menggunakan pendekatan kuantitatif dengan desain deskriptif. Data dikumpulkan melalui…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "Jurnal Ilmu Sosial dan Humaniora",
+"sim": null,
+"alan": "beyin",
+"oa": "https://indojurnal.com/index.php/jisoh/article/view/6460"
+},
+{
+"id": "openalex:W7225594767",
+"kaynak": "oa-earth",
+"kaynak_ad": "Research · Earth & Planetary",
+"tur": "makale",
+"baslik": "Coastal Erosion Prediction at Oesapa Beach, Kupang City, Using Backpropagation and Fuzzy Time Series",
+"link": "https://doi.org/10.62671/perfect.v4i1.356",
+"yazar": "Mohamad Iqbal Ulumando",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Coastal erosion is a significant environmental problem that threatens shoreline stability, coastal infrastructure, and community livelihoods. This study aims to predict coastal erosion at Oesapa Beach, Kupang City, by comparing the Backpropagation algorithm and Fuzzy Time Series (FTS) using three environmental…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [],
+"yer": "Perfect: Journal of Smart Algorithms",
+"sim": "ruzgar",
+"alan": "yer",
+"oa": "https://journal.dcircle.org/index.php/perfect/article/download/356/261"
+},
+{
+"id": "openalex:W7233752933",
+"kaynak": "oa-earth",
+"kaynak_ad": "Research · Earth & Planetary",
+"tur": "makale",
+"baslik": "Monitoring of PM2.5 and PM10 particulate matter concentrations in an urban area of Southern Amazonas, Brazil",
+"link": "https://doi.org/10.67790/rbciamb.027.2936",
+"yazar": "A. S. Carneiro, Jorge Almeida de Menezes, Carlos Barbosa Pessoa +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Humaitá, no Sul do Amazonas, enfrenta crescentes pressões ambientais associadas à expansão da fronteira agrícola, ao desmatamento e à intensificação das queimadas. Este estudo analisou a variabilidade sazonal do MP2.5 e MP10 entre 2023 e 2024, utilizando dados da primeira estação automática de monitoramento da região…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Revista Brasileira de Ciências Ambientais",
+"sim": null,
+"alan": "yer",
+"oa": "https://www.rbciamb.com.br/Publicacoes_RBCIAMB/article/download/2936/1435"
+},
+{
+"id": "openalex:W7254147451",
+"kaynak": "oa-earth",
+"kaynak_ad": "Research · Earth & Planetary",
+"tur": "makale",
+"baslik": "Demonstration of the Effect of Asymmetric Submerged Structures in Triangular and Square Configurations on Wave Reflection",
+"link": "https://doi.org/10.52088/ijesty.v7i1.2044",
+"yazar": "Erni Rante Bungin, Ary Kusuma, Setiyawan Setiyawan +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Submerged breakwaters modify wave reflection and transmission through interactions between structural geometry and incident-wave conditions. This study compares, descriptively, the reflection (Kr) and transmission (Kt) coefficients of square (MP) and triangular (MS) submerged-structure arrangements at nominal spans of…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "International Journal of Engineering, Science and Information Technology",
+"sim": "dalgalar",
+"alan": "yer"
+},
+{
+"id": "openalex:W4406281808",
+"kaynak": "oa-env",
+"kaynak_ad": "Research · Environment & Climate",
+"tur": "makale",
+"baslik": "Anthropogenic marine litter at the Maracá-Jipioca Ecological Station, Brazilian Amazon coast",
+"link": "https://doi.org/10.67790/rbciamb.027.3176",
+"yazar": "José Elio Cardoso dos Santos, Danusa da Silveira Machado, Alison Pereira de Magalhães +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Ambientes costeiros estão cada vez mais ameaçados pelo lixo antropogênico marinho (LAM), especialmente resíduos plásticos, que podem causar danos ecológicos significativos e comprometer os serviços ecossistêmicos. Este estudo teve como objetivo quantificar e classificar o LAM e avaliar seus impactos ambientais na…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Revista Brasileira de Ciências Ambientais",
+"sim": null,
+"alan": "yer",
+"oa": "https://www.rbciamb.com.br/Publicacoes_RBCIAMB/article/download/3176/1439"
+},
+{
+"id": "openalex:W7225896845",
+"kaynak": "oa-env",
+"kaynak_ad": "Research · Environment & Climate",
+"tur": "makale",
+"baslik": "Zinc phytostabilization potential of the native species Lantana fucata",
+"link": "https://doi.org/10.67790/rbciamb.027.2924",
+"yazar": "Manoela Lorentzen Harms, Nataly de Moura Schinvelski, Carla Maria Garlet de Pelegrin +3",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "A contaminação do solo por metais representa um risco ao ambiente. Embora o zinco (Zn) seja um micronutriente essencial, ele pode bioacumular-se nos organismos vivos, além de apresentar persistência ambiental. Assim, a fitorremediação, enquanto técnica de remediação ambiental, surge como uma alternativa sustentável…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Revista Brasileira de Ciências Ambientais",
+"sim": null,
+"alan": "yer",
+"oa": "https://www.rbciamb.com.br/Publicacoes_RBCIAMB/article/download/2924/1431"
+},
+{
+"id": "openalex:W7252392283",
+"kaynak": "oa-env",
+"kaynak_ad": "Research · Environment & Climate",
+"tur": "makale",
+"baslik": "Institutional arrangements and territorial organization of protected areas in the Atlantic Forest of southern Bahia, Brazil",
+"link": "https://doi.org/10.67790/rbciamb.027.3067",
+"yazar": "Elfany Reis do Nascimento Lopes, Igor Emiliano Gomes Pinheiro, João Marcos Brito de Freitas",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "This study examines the institutional arrangements and territorial organization of protected areas (PAs) in the Atlantic Forest of southern Bahia, Brazil, by combining spatial analysis with statistical modeling of the recorded presence of management instruments. A georeferenced database of 136 PAs was compiled, with…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Revista Brasileira de Ciências Ambientais",
+"sim": null,
+"alan": "yer",
+"oa": "https://www.rbciamb.com.br/Publicacoes_RBCIAMB/article/download/3067/1450"
+},
+{
+"id": "openalex:W7253034624",
+"kaynak": "oa-env",
+"kaynak_ad": "Research · Environment & Climate",
+"tur": "makale",
+"baslik": "Evaluation of The Biodegradation Ability of HDPE, LDPE, and Oxium Plastics using Microbial Isolates from Cipayung and Nambo Landfills",
+"link": "https://doi.org/10.4308/hjb.34.1.159-171",
+"yazar": "Sarah Aprilia, Nisa Rachmania Mubarik, Antonius Suwanto +3",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "This study aimed to identify and characterize potential plastic-degrading microorganisms capable of degrading high-density polyethylene (HDPE), low-density polyethylene (LDPE), and oxium plastics. Bacterial and fungal isolates were obtained from landfill soil samples collected at the Cipayung and Nambo landfills in…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "gaz",
+"alan": "yer",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/70470/34947"
+},
+{
+"id": "openalex:W7253980102",
+"kaynak": "oa-env",
+"kaynak_ad": "Research · Environment & Climate",
+"tur": "makale",
+"baslik": "Microplastics Contamination Assessment in Mactra grandis and Saccostrea cucullata from Maccini Baji Village, Takalar, South Sulawesi, Indonesia",
+"link": "https://doi.org/10.4308/hjb.34.1.195-207",
+"yazar": "Wulan Purnamasari, Magdalena Litaay, Ambeng Ambeng +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Microplastic contamination in edible bivalves presents an important ecological and seafood safety concern because these filter-feeding organisms ingest suspended particles from coastal waters. This study investigated the biometric characteristics of the clam Mactra grandis (Gmelin, 1791) and oyster Saccostrea…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "optik",
+"alan": "yer",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/73358/34951"
+},
+{
+"id": "openalex:W7254180095",
+"kaynak": "oa-env",
+"kaynak_ad": "Research · Environment & Climate",
+"tur": "makale",
+"baslik": "Development and Cross-Basin Verification of Snyder Synthetic Unit Hydrograph Parameters Using Nonlinear Regression: A Parameter-Wise Assessment",
+"link": "https://doi.org/10.52088/ijesty.v7i1.2104",
+"yazar": "Riman Riman, Abdul Halim",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "This study addresses the difficulty of estimating Snyder synthetic unit hydrograph (SUH) parameters when hydrological observations are limited, and relationships developed in one basin may not transfer reliably to another. Separate nonlinear regression (NLR) equations were developed for time to peak (Tp), peak…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "International Journal of Engineering, Science and Information Technology",
+"sim": "cift-sarkac",
+"alan": "yer"
+},
+{
+"id": "openalex:W7225575970",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "New Model for Analyzing Network Attacks to Protect Educational System Networks",
+"link": "https://doi.org/10.62671/perfect.v4i1.335",
+"yazar": "Hayder Adnan Al Jasim, Karrar Falah Al-Tayyar",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Digital transformation has increased the dependence of educational institutions on reliable computer networks and secure information services. In Iraq, this development strengthens the need to protect institutional resources against malicious traffic while maintaining access for legitimate users. The problem addressed…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"IQ"
+],
+"yer": "Perfect: Journal of Smart Algorithms",
+"sim": null,
+"alan": "teknoloji",
+"oa": "https://journal.dcircle.org/index.php/perfect/article/download/335/257"
+},
+{
+"id": "openalex:W7254159865",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "Taxonomy and Comparative Analysis of Dual-Use Offensive AI Frameworks: A Case Study of ARTEX, CyberStrikeAI, PentAGI, HexStrike AI, and RedAmon",
+"link": "https://doi.org/10.52088/ijesty.v7i1.2151",
+"yazar": "Tri Yusnanto, Fatkhurrochman Fatkhurrochman, Muhammad Abdul Muin",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The emergence of autonomous, AI-powered offensive security frameworks has significantly reshaped the cyber threat landscape since mid-2026. Among the most prominent is ARTEX, an open-source command-and-control (C2) platform linked to attacks on global financial institutions, including incidents affecting the Binance…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "International Journal of Engineering, Science and Information Technology",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "openalex:W7254167690",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "Analysis of Elementary School Students' Reading Ability Using K-Means and Decision Tree Algorithms",
+"link": "https://doi.org/10.52088/ijesty.v7i1.1978",
+"yazar": "Novhirtamely Kahar, Sukma Puspitorini, Irma Suana +3",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Reading ability is a fundamental skill for elementary school students because it supports their understanding of learning materials. However, differences in reading performance are not always identified objectively through manual assessment. This study analyses students' reading abilities using K-Means clustering and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "International Journal of Engineering, Science and Information Technology",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "openalex:W7254864672",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "Pengembangan Purwarupa Asistif Pengenalan Rupiah Berbasis Video Menggunakan YOLOv8n dan EfficientNet-B0 bagi Pengguna Low Vision",
+"link": "https://doi.org/10.5281/zenodo.25725446",
+"yazar": "Budi Nur Rahman, Rini Nuraini",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Penyandang low vision kesulitan membedakan tujuh pecahan Rupiah TE 2022 dalam kondisi genggam. Penelitian ini mengembangkan dan mengevaluasi purwarupa asistif berbasis video pada Flask yang memadukan detektor ROI YOLOv8n beku dan pengklasifikasi EfficientNet-B0 Rect-384, dilengkapi koreksi orientasi otomatis, quality…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [],
+"yer": "SITEKNIK: Sistem Informasi, Teknik dan Teknologi Terapan",
+"sim": null,
+"alan": "teknoloji",
+"oa": "https://rampublisher.com/index.php/SITEKNIK/article/view/322"
+},
+{
+"id": "openalex:W7254898412",
+"kaynak": "oa-cs",
+"kaynak_ad": "Research · Computer Science & AI",
+"tur": "makale",
+"baslik": "[T-099] Principle of Memory Storage Structure in the Cognitive Layer",
+"link": "https://doi.org/10.5281/zenodo.25722409",
+"yazar": "Erystela Thevale",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "This theory describes the storage structure of memory within the cognitive layer. Memory is defined as a dynamic structure that is distributed and reconstructed via association keys upon retrieval. Files:- T-099_en_combined.pdf: English main text and supplementary material in a single file, with line numbers…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [],
+"yer": "Zenodo (CERN European Organization for Nuclear Research)",
+"sim": null,
+"alan": "teknoloji"
+},
+{
+"id": "openalex:W7255403212",
+"kaynak": "oa-math",
+"kaynak_ad": "Research · Mathematics",
+"tur": "makale",
+"baslik": "Penerapan Konsep Fungsi Linear dalam Menganalisis Pengeluaran Kuota Internet Masyarakat Aceh Utara",
+"link": "https://doi.org/10.63822/jejakdigital.v3i1.6468",
+"yazar": "Syariful Anam Bil Qisthy, Haris Mukti Siregar, M. Alfikri Shidiq +3",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Penggunaan internet yang semakin meningkat menjadikan pembelian kuota data sebagai salah satu pengeluaran rutin masyarakat yang perlu direncanakan. Penelitian ini bertujuan menganalisis hubungan antara jumlah kuota internet dan biaya pembelian kuota masyarakat di Aceh Utara melalui pemodelan fungsi linear. Penelitian…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "Jejak digital: Jurnal Ilmiah Multidisiplin",
+"sim": null,
+"alan": "matematik",
+"oa": "https://indojurnal.com/index.php/jejakdigital/article/view/6468"
+},
+{
+"id": "openalex:W7250107248",
+"kaynak": "oa-agbio",
+"kaynak_ad": "Research · Biology & Ecology",
+"tur": "makale",
+"baslik": "Computational and Experimental Evidence of the Antibacterial Effect of Stingless Bee Propolis Against Helicobacter pylori",
+"link": "https://doi.org/10.4308/hjb.34.1.51-66",
+"yazar": "Fandy Albert Gunawan Gosal, Trina Ekawati Tallei, Christina Leta Salaki +3",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Helicobacter pylori is a major human pathogen associated with gastritis, ulcers, and gastric cancer. The rise of antibiotic-resistant strains highlights the need for new therapeutic options. This study aimed to investigate the anti-H. pylori potential of stingless bee propolis using integrated in silico and in vitro…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID",
+"KR"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "gaz",
+"alan": "biyoloji",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/69110/34844"
+},
+{
+"id": "openalex:W7251322967",
+"kaynak": "oa-agbio",
+"kaynak_ad": "Research · Biology & Ecology",
+"tur": "makale",
+"baslik": "Collaborative governance, shared value, and territory in the Amazonian bioeconomy: an integrated analytical model",
+"link": "https://doi.org/10.67790/rbciamb.027.3150",
+"yazar": "Thaís Diniz Reis Drumond, Carlos Alberto Franco Costa, Sônia Marise Salles Carvalho +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Forest-based bioeconomies in tropical regions have long struggled to reconcile their biological and sociocultural wealth with the institutional capacity required to sustain collaborative governance and retain value locally. A theoretical gap remains: collaborative governance, value creation and appropriation, and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Revista Brasileira de Ciências Ambientais",
+"sim": null,
+"alan": "biyoloji",
+"oa": "https://www.rbciamb.com.br/Publicacoes_RBCIAMB/article/download/3150/1448"
+},
+{
+"id": "openalex:W7252427325",
+"kaynak": "oa-agbio",
+"kaynak_ad": "Research · Biology & Ecology",
+"tur": "makale",
+"baslik": "Antibacterial Activity and Acute Toxicity of Decolorized and Undecolorized Ethanolic Extracts of Leea aequata L. Leaves",
+"link": "https://doi.org/10.4308/hjb.34.1.86-94",
+"yazar": "Purwaniati Purwaniati, Maria Immaculata Iwo, Rahmana Emran Kartasasmita +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Leea aequata L. is a medicinal plant species used in various traditional medicines and for product preservation. Indigenous people in Kuta village, Indonesia, use the dried leaves to preserve palm sap, the raw material for palm sugar. Research has shown that L. aequata extract has antimicrobial properties and acts as…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": null,
+"alan": "biyoloji",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/72569/34897"
+},
+{
+"id": "openalex:W7252546941",
+"kaynak": "oa-agbio",
+"kaynak_ad": "Research · Biology & Ecology",
+"tur": "makale",
+"baslik": "Integration of Barrier Crops, Endophytic Entomopathogenic Fungus and Plant-Based Extracts to Manage Insect-transmitted Viruses on Yardlong Bean",
+"link": "https://doi.org/10.4308/hjb.34.1.114-126",
+"yazar": "Mia I Gusti Ayu Eka Sukma Dewi, Efi Toding Tondok, Sugeng Santoso +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The study aimed to test the effectiveness of barrier crops, including endophytic entomopathogenic fungus Lecanicillium lecanii PTN10, bougainvillea, and moringa leaf extracts in controlling insect-borne viruses on yardlong beans. The subplot treatments were in the main plot without (M0) and surrounded by maize, a…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": null,
+"alan": "biyoloji",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/69580/34918"
+},
+{
+"id": "openalex:W7252713202",
+"kaynak": "oa-agbio",
+"kaynak_ad": "Research · Biology & Ecology",
+"tur": "makale",
+"baslik": "Anti-Inflammatory and Cytoprotective Activities of an LAB-Derived Postbiotic Complex with Chamomilla recutita Flower Extract (L-Biome) in In Vitro Cell Models",
+"link": "https://doi.org/10.4308/hjb.34.1.140-147",
+"yazar": "Yulia Rahmah, Anastasia Noeng, Dina Octaviani Putri +7",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Sensitive skin is characterized by abnormal sensory responses resulting from impaired skin barrier function and is often associated with inflammatory skin conditions. Inflammatory processes and oxidative stress have also been implicated in scalp discomfort and hair follicle dysfunction. This study evaluated a…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [],
+"yer": "HAYATI Journal of Biosciences",
+"sim": null,
+"alan": "biyoloji",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/69387/34932"
+},
+{
+"id": "openalex:W7253664320",
+"kaynak": "oa-agbio",
+"kaynak_ad": "Research · Biology & Ecology",
+"tur": "makale",
+"baslik": "Gonadal Tissue Organization and Pearl Sac Development under Different Grafting Histories in Pinctada maxima",
+"link": "https://doi.org/10.4308/hjb.34.1.148-158",
+"yazar": "Nestiyanto Hadi, Noverita Dian Takarina, Luthfiralda Sjahfirdi +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "South Sea pearl aquaculture in Lombok, Indonesia, relies on gonadal grafting of the silver-lipped pearl oyster Pinctada maxima. This surgical procedure may cause tissue trauma, inflammatory responses, and post-operative mortality. In commercial practice, repeated grafting is sometimes applied to maximize pearl…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "gorelilik",
+"alan": "biyoloji",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/72085/34946"
+},
+{
+"id": "openalex:W7242585101",
+"kaynak": "oa-immuno",
+"kaynak_ad": "Research · Immunology & Microbiology",
+"tur": "makale",
+"baslik": "Biological Insights into Leaf-Associated Endophytic Fungi of Mangrove Sonneratia caseolaris from West Sumatra: Molecular Characterization and Antioxidant Potential",
+"link": "https://doi.org/10.4308/hjb.34.1.22-37",
+"yazar": "Miftahul Jannah, Anthoni Agustien, Chairul Chairul +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Sonneratia caseolaris, a true mangrove species, serves as a host plant for endophytic microorganisms that may produce active secondary metabolites, including antioxidant compounds. This study explores the diversity and community structure of endophytic fungi associated with the leaf tissues of Sonneratia caseolaris…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "gaz",
+"alan": "tip",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/68891/34817"
+},
+{
+"id": "openalex:W7249551562",
+"kaynak": "oa-immuno",
+"kaynak_ad": "Research · Immunology & Microbiology",
+"tur": "makale",
+"baslik": "Optimizing Fermentation for Efficient Xylitol Conversion from Sugarcane Trash by Meyerozyma guilliermondii InaCCY65",
+"link": "https://doi.org/10.4308/hjb.34.1.38-50",
+"yazar": "Ahmad Thontowi, Atit Kanti, Sri Listiyowati +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Factors such as lignocellulosic inhibitors, substrate concentration, and inoculum conditions significantly affect industrial xylitol production through microbial conversion processes. This study assesses physiological priming and \"biological buffering\" methods to boost stress resilience in Meyerozyma guilliermondii…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": null,
+"alan": "tip",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/71918/34842"
+},
+{
+"id": "openalex:W7249611107",
+"kaynak": "oa-immuno",
+"kaynak_ad": "Research · Immunology & Microbiology",
+"tur": "makale",
+"baslik": "Integrated Genomic and Metabolomic Analysis Reveals the Antifungal Potential of Streptomyces sp. NTB 42 from the Maize Rhizosphere",
+"link": "https://doi.org/10.4308/hjb.34.1.67-85",
+"yazar": "Andi Annisa Septiana, Arifatul Umayah, Rika Indri Astuti +3",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Rhizosphere actinomycetes are a source of bioactive secondary metabolites with potential as biological control agents against phytopathogenic fungi. This study evaluated the antifungal activity of actinomycete isolates from the maize rhizosphere in West Nusa Tenggara against Fusarium oxysporum and Rhizoctonia solani…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "gaz",
+"alan": "tip",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/73495/34873"
+},
+{
+"id": "openalex:W7252703654",
+"kaynak": "oa-immuno",
+"kaynak_ad": "Research · Immunology & Microbiology",
+"tur": "makale",
+"baslik": "Isolation and Screening of Lactic Acid Bacteria from Wild Indonesian Shortfin Eel, Anguilla bicolor bicolor (McClelland, 1844) for Probiotic Candidates",
+"link": "https://doi.org/10.4308/hjb.34.1.127-139",
+"yazar": "Siti Lusi Arum Sari, Rian Aditya, Agung Budiharjo +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The Indonesian shortfin eel, Anguilla bicolor bicolor (McClelland, 1844), is an economically important aquaculture species with an increasing market demand. However, susceptibility to disease and inefficient feed utilization remain the major challenges in eel farming, highlighting the need for effective probiotic…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "HAYATI Journal of Biosciences",
+"sim": "optik",
+"alan": "tip",
+"oa": "https://journal.ipb.ac.id/hayati/article/download/73466/34931"
+},
+{
+"id": "openalex:W7222846076",
+"kaynak": "oa-energy",
+"kaynak_ad": "Research · Energy",
+"tur": "makale",
+"baslik": "Kinetic Analysis of the Combustion Reaction of Sub-Bituminous Coal Blended with Empty Fruit Bunch (EFB) Waste",
+"link": "https://doi.org/10.68252/seete.17",
+"yazar": "Akhmad Faruq Alhikami, Nurcholis Majid, Ena Marlina +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "This study evaluated the effect of blending ratios of sub-bituminous coal and Empty Fruit Bunch (EFB) biomass on the activation energy (Eₐ) of the combustion process using Thermogravimetric Analysis (TGA) and the Coats–Redfern kinetic approach. The fuel samples consisted of 100% coal, 80% coal–20% EFB, and 60%…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"FR",
+"ID"
+],
+"yer": "Scientific Experiences in Energy and Thermal Engineering",
+"sim": "gaz",
+"alan": "teknoloji",
+"oa": "https://journal.aisindonesia.id/index.php/seete/article/download/17/10"
+},
+{
+"id": "openalex:W7223052808",
+"kaynak": "oa-energy",
+"kaynak_ad": "Research · Energy",
+"tur": "makale",
+"baslik": "Comparative Study of a Biomass-Derived Activated Carbon Catalyst and a Synthetic Silica–Alumina Catalyst on the Heat Transfer Rate Characteristics of Coconut Oil Droplet Combustion",
+"link": "https://doi.org/10.68252/seete.15",
+"yazar": "Helen Riupassa, Apner Bless, Hendry Y. Nanlohy +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "This study compares the effect of a biomass-derived catalyst (areca-husk activated carbon, hereafter termed the biocatalyst) and a synthetic catalyst (silica–alumina) on the combustion characteristics and heat transfer rate of crude coconut oil (CCO) droplets, a renewable fuel that is difficult to burn because of its…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID",
+"TR"
+],
+"yer": "Scientific Experiences in Energy and Thermal Engineering",
+"sim": null,
+"alan": "teknoloji",
+"oa": "https://journal.aisindonesia.id/index.php/seete/article/download/15/13"
+},
+{
+"id": "openalex:W7223682559",
+"kaynak": "oa-energy",
+"kaynak_ad": "Research · Energy",
+"tur": "makale",
+"baslik": "Seasonal Water-Flow Risk and Business Sustainability in a Mini-Scale Hydropower Enterprise: Evidence from Central Java, Indonesia",
+"link": "https://doi.org/10.68252/sebe.21",
+"yazar": "Muji Setiyo, Wawan Sadtyo Nugroho, Yun Arifatul Fatimah +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Fixed-tariff power purchase agreements (PPAs) give small-scale mini-hydropower plant (MHP) entrepreneurs in Indonesia price certainty, but not certainty over the volume of electricity they can sell. This study assesses the production and revenue vulnerability of an MHP enterprise to streamflow variability through a…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID",
+"US"
+],
+"yer": "Scientific Experiences in Business and Entrepreneurship",
+"sim": "elektrik",
+"alan": "teknoloji",
+"oa": "https://journal.aisindonesia.id/index.php/sebe/article/download/21/14"
+},
+{
+"id": "openalex:W7237341942",
+"kaynak": "oa-energy",
+"kaynak_ad": "Research · Energy",
+"tur": "makale",
+"baslik": "Competitive advantage in biodiesel production: conversion of glycerol and phospholipid-rich gum into value-added streams",
+"link": "https://doi.org/10.67790/rbciamb.027.3235",
+"yazar": "Rodney Helder Miotti Junior, Emily Vivanco, Diego Yamir Ocán-Torres +6",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The rapid expansion of biodiesel production has reinforced its relevance in low-carbon energy transitions while exposing a critical structural limitation associated with high production costs and narrow profit margins. Under these conditions, the effective utilization of by-products such as crude glycerol…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"BR"
+],
+"yer": "Revista Brasileira de Ciências Ambientais",
+"sim": null,
+"alan": "teknoloji",
+"oa": "https://www.rbciamb.com.br/Publicacoes_RBCIAMB/article/download/3235/1442"
+},
+{
+"id": "openalex:W7215051541",
+"kaynak": "oa-eng",
+"kaynak_ad": "Research · Engineering",
+"tur": "makale",
+"baslik": "Design and Performance Evaluation of a Semi-Automatic Milk Pie Dough Forming Machine for Small-Scale Food Production",
+"link": "https://doi.org/10.68252/seat.11",
+"yazar": "Sugiyanto, Erni Widiastuti, Yitno Puguh Martomo +1",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The manual dough-forming process remains a productivity constraint in small-scale milk pie production due to repetitive pressing activities and high dependence on operator performance. This work aimed to design, develop, and evaluate a semi-automatic milk pie dough-forming machine to improve production capacity and…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "Scientific Experiences in Applied Technology",
+"sim": "elektrik",
+"alan": "teknoloji",
+"oa": "https://journal.aisindonesia.id/index.php/seat/article/download/11/5"
+},
+{
+"id": "openalex:W7221682249",
+"kaynak": "oa-eng",
+"kaynak_ad": "Research · Engineering",
+"tur": "makale",
+"baslik": "Performance and Energy Consumption Evaluation of a Yamaha 5TL Converted to BLDC Electric Propulsion",
+"link": "https://doi.org/10.68252/seat.16",
+"yazar": "Farras Lutfi Adi, Listiyan Tri Kristanto Kristanto, Muji Setiyo +3",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The growing interest in electric vehicles has encouraged the conversion of conventional internal-combustion motorcycles into battery-electric motorcycles as a way to extend the service life of existing vehicles while reducing dependence on fossil fuel. This study converts a Yamaha 5TL motorcycle, originally equipped…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID",
+"IN"
+],
+"yer": "Scientific Experiences in Applied Technology",
+"sim": "devre",
+"alan": "teknoloji",
+"oa": "https://journal.aisindonesia.id/index.php/seat/article/download/16/9"
+},
+{
+"id": "openalex:W7224625140",
+"kaynak": "oa-eng",
+"kaynak_ad": "Research · Engineering",
+"tur": "makale",
+"baslik": "Utilization of the Refrigeration Effect from LPG Expansion for a Refrigerated Display Cabinet (RDC): An Experimental Study of a Half-Cycle System",
+"link": "https://doi.org/10.68252/seete.23",
+"yazar": "Muhammad Latifur Rochman, Muhammad Galang Azrul Kurniawan, Kiswantoro +5",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Energy demand for commercial refrigeration continues to rise alongside the global transition toward environmentally benign natural refrigerants, while conventional cooling systems for refrigerated display cabinets (RDCs) remain heavily dependent on electricity and synthetic refrigerants. This study investigates the…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID",
+"US"
+],
+"yer": "Scientific Experiences in Energy and Thermal Engineering",
+"sim": "gaz",
+"alan": "teknoloji",
+"oa": "https://journal.aisindonesia.id/index.php/seete/article/download/23/15"
+},
+{
+"id": "openalex:W7250381415",
+"kaynak": "oa-eng",
+"kaynak_ad": "Research · Engineering",
+"tur": "makale",
+"baslik": "RESCUE-LINK: Field Characterization of Two-Node LoRa Telemetry under Static and Obstructed Mobile Conditions",
+"link": "https://doi.org/10.5281/zenodo.25093277",
+"yazar": "David Sam Limbong, Devon Maulana Alfaridzy, Rifa Permata Ramadhani +3",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Independent local telemetry is relevant when commercial communication networks become unavailable, yet a direct radio link must be evaluated under both unobstructed and obstructed conditions. This paper characterizes RESCUE-LINK, a two-node SX1262 LoRa point-to-point prototype, using received signal strength indicator…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [],
+"yer": "SITEKNIK: Sistem Informasi, Teknik dan Teknologi Terapan",
+"sim": null,
+"alan": "teknoloji",
+"oa": "https://rampublisher.com/index.php/SITEKNIK/article/view/315"
+},
+{
+"id": "openalex:W7254155494",
+"kaynak": "oa-eng",
+"kaynak_ad": "Research · Engineering",
+"tur": "makale",
+"baslik": "Influence of Recycled Ceramic Fine Aggregate Particle Size on the Mechanical and Physical Properties of Coarse-Aggregate-Free Concrete",
+"link": "https://doi.org/10.52088/ijesty.v7i1.2067",
+"yazar": "Muhammad Zacky Ardhyan, Yulius Rief Alkhaly, Wan Alamsyah +2",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "Recycled ceramic fine aggregate offers an alternative for reusing construction waste, although the influence of particle size on concrete without coarse aggregate requires further investigation. This study compared natural-sand concrete (AN) with three complete ceramic fine-aggregate replacements: AK (4.75), AK…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "International Journal of Engineering, Science and Information Technology",
+"sim": "gorelilik",
+"alan": "teknoloji"
+},
+{
+"id": "openalex:W7254155713",
+"kaynak": "oa-eng",
+"kaynak_ad": "Research · Engineering",
+"tur": "makale",
+"baslik": "Residual Strength Degradation of Q460 High-Strength Steel after Fire Exposure: A Review and Comparative Data Synthesis",
+"link": "https://doi.org/10.52088/ijesty.v7i1.1936",
+"yazar": "Zel Citra, Yosie Malinda, Paksi Dwiyanto Wibowo",
+"tarih": "2027-01-02T00:00:00Z",
+"ozet": "The residual mechanical properties are very important for the post-fire evaluation of high-strength steel structures. Q460 steel is widely used in high-rise and long-span structures. The reported residual strength behaviour in the existing studies differs, which may be due to differences in specimen thickness, heating…",
+"kredi": "OpenAlex (CC0 metadata)",
+"ulkeler": [
+"ID"
+],
+"yer": "International Journal of Engineering, Science and Information Technology",
+"sim": "gorelilik",
+"alan": "teknoloji"
+},
 {
 "id": "medxpress:https://medicalxpress.com/news/2027-01-law-free-generation-uk.html",
 "kaynak": "medxpress",
@@ -11336,915 +12286,6 @@
 "alan": "yer"
 },
 {
-"id": "arxiv:2612.47573",
-"kaynak": "arxiv-earth",
-"kaynak_ad": "arXiv · Atmosphere & Geophysics",
-"tur": "makale",
-"baslik": "Graph-Based Pair Selection for SBAS InSAR Time Series",
-"link": "https://arxiv.org/abs/2612.47573",
-"yazar": "Bertrand Rouet-Leduc, Claudia Hulbert",
-"tarih": "2026-12-30T01:52:43Z",
-"ozet": "Interferometric synthetic aperture radar (InSAR) measures ground deformation with millimeter precision, but turning image archives into deformation time series is limited mainly by processing cost: every interferogram must be formed, filtered, and unwrapped, and a 150-image archive already contains over 11,000…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "optik",
-"alan": "yer"
-},
-{
-"id": "arxiv:2612.47530",
-"kaynak": "arxiv-earth",
-"kaynak_ad": "arXiv · Atmosphere & Geophysics",
-"tur": "makale",
-"baslik": "Where Does Neural Ocean Emulator Error Live? A Depth-Resolved Decomposition",
-"link": "https://arxiv.org/abs/2612.47530",
-"yazar": "Manjaree Binjolkar, Mayuree Binjolkar",
-"tarih": "2026-12-30T00:50:48Z",
-"ozet": "Neural ocean emulators can generate large ensembles for climate studies at a fraction of the cost of numerical models, but their skill degrades with depth over multi-year rollouts. Prior work on the Samudra emulators identifies two failure modes, variance collapse and imprinting artifacts, without quantifying their…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": null,
-"alan": "yer"
-},
-{
-"id": "openalex:W7211971965",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Analysis of Multi-Dimensional Nonlinear Mathematical Physics Equations Traveling Wave Solutions and Initial Edge Value Problems",
-"link": "https://doi.org/10.66833/eia-2026-0003",
-"yazar": "Tao Wang, Gan Yang, Jin Yang +2",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Exploring the traveling wave solutions of mathematical physics equations and their boundary problems is an important work in mathematical physics research. In this paper, three types of representative multidimensional nonlinear equations are selected, and the traveling wave solutions of the equations under different…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CN"
-],
-"yer": "Engineering and Its Applications",
-"sim": "dalgalar",
-"alan": "fizik",
-"oa": "https://cervantes.erdospublish.org/archive/2026/eia.2026.3.issue-1/EIA.2026.1.00003/Analysis_of_Multi-Dimensional_Nonlinear_Mathematical_Physics_Equations_Traveling_Wave_Solutions_and_Initial_Edge_Value_Problems.pdf"
-},
-{
-"id": "openalex:W7248857854",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Quantum Key Distribution Integration Framework for Securing Future Internet Backbone Communication Links",
-"link": "https://doi.org/10.58346/jowua.2026.i4.175",
-"yazar": "Pooja Ashok Shelar, Parul Yadav, Nithya Muthu +4",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "The Internet backbone infrastructure is rapidly evolving, and the threat of quantum computing puts additional pressure on the need for secure, scalable, and quantum-safe communication networks. The Quantum Key Distribution Integration Framework (QKD-BIF) is proposed in this paper as a hybrid architecture that combines…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7249639594",
-"kaynak": "oa-asia",
-"kaynak_ad": "Research · Asia",
-"tur": "makale",
-"baslik": "Adaptive Quantum Secure Satellite Image Transmission Using Deep Reinforcement Learning and Post Quantum Cryptographic Optimization",
-"link": "https://doi.org/10.58346/jowua.2026.i4.143",
-"yazar": "N D Veena, M. D. Anithadevi, Kantharaju +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "As the number of Earth observation satellites has grown over the years, so has the need for adaptive security mechanisms to safeguard image transmissions from the emerging challenges of cyber threats and future quantum computing threats. Traditional fixed encryption methods can offer effective security but can lead to…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
-"id": "openalex:W7254865488",
-"kaynak": "oa-mideast",
-"kaynak_ad": "Research · Middle East",
-"tur": "makale",
-"baslik": "إسهامات العلماء في تطوير علم الفلك: عن طريق الرصد والتقويم والازياج",
-"link": "https://doi.org/10.65074/bzecsd53",
-"yazar": "مثنى حمد, سعد عبد الحليم",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "جاء اختيارنا للموضوع (اسهامات العلماء في علم الفلك عن طريق الرصد والتقويم والازياج)، الذي بيَّنا فيه تعريف علم الفلك لغةً واصطلاحاً فضلاً عن سيرة كل من محمد بن موسى الخوارزمي، وحبش الحاسب، والبتاني ثم تطرقنا فيه إلى أبرز الإسهامات العلمية عن طريق الرصد والتقويم والازياج، إذ انتقل الفلكيون من مرحلة النظرية الفلسفية إلى…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IQ"
-],
-"yer": "مجلة دراسات في التاريخ والآثار",
-"sim": null,
-"alan": "fizik",
-"oa": "https://jcoart.uobaghdad.edu.iq/index.php/2075-3047/article/download/2088/1589"
-},
-{
-"id": "openalex:W7225254289",
-"kaynak": "oa-latam",
-"kaynak_ad": "Research · Latin America",
-"tur": "makale",
-"baslik": "Noise levels and social perception on bus rapid transit Mi Macro Calzada in Guadalajara, Jalisco, Mexico",
-"link": "https://doi.org/10.35429/jurre.2026.10.16.1.1.10",
-"yazar": "María Azucena Arellano Avelar, Martha Georgina Orozco Medina, Arturo Figueroa-Montaño +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Noise is a significant urban environmental stressor for public health, particularly in areas with heavy traffic. The objective of this study was to assess noise levels along the Mi Macro Calzada Bus Rapid Transit [BRT] corridor and to characterize perceptions of the environmental quality of the surrounding area.…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Journal Urban-Rural and Regional Economy",
-"sim": "ses",
-"alan": "fizik"
-},
-{
-"id": "openalex:W4297053052",
-"kaynak": "oa-med",
-"kaynak_ad": "Research · Medicine",
-"tur": "makale",
-"baslik": "Prevalence and severity of depression in older adults",
-"link": "https://doi.org/10.35429/ejrs.2022.15.8.1.7",
-"yazar": "Betty Sarabia-Alcocer, Lopez‐Gutierrez Tomas, Baldemar Aké-Canché",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Depression is one of the most common problems among older adults and is caused by multiple social and cultural factors. The objective of this research is to determine the prevalence and severity of depression in older adults, for which the Yesavage Brief Depression Scale was used to detect the severity of depression.…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "ECORFAN Journal Republic of El Salvador",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "openalex:W4410089384",
-"kaynak": "oa-med",
-"kaynak_ad": "Research · Medicine",
-"tur": "makale",
-"baslik": "Batería de herramientas para la caracterización de los peligros inherentes a la exposición a radiación ionizante en médicos nucleares en Colombia",
-"link": "https://doi.org/10.18270/wpst.n5.18",
-"yazar": "Juan Sebastián Guzmán Fonseca, L Ibáñez, L. Navarrete +5",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Las radiaciones ionizantes son formas de energía liberadas por átomos en forma de ondas electromagnéticas (rayos X o gamma) o partículas (alfa, beta), capaces de ionizar átomos o moléculas al remover electrones de ellos, lo que puede causar daño a las células y al adn. Este tipo de radiación es ampliamente utilizado…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CO"
-],
-"yer": "Investigaciones en salud y trabajo",
-"sim": null,
-"alan": "tip",
-"oa": "https://repositorio.unbosque.edu.co/bitstreams/5401b2d4-65e3-4738-8752-cea07ac561a0/download"
-},
-{
-"id": "openalex:W4410090467",
-"kaynak": "oa-med",
-"kaynak_ad": "Research · Medicine",
-"tur": "makale",
-"baslik": "Implementación de la realidad virtual para el entrenamiento de trabajadores en escenarios productivos",
-"link": "https://doi.org/10.18270/wpst.n5.17",
-"yazar": "Diana Carolina Garzón Leal, Angie Alejandra Castelblanco R., Sofia Garzón Cabrera +4",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Los accidentes laborales son uno de los mayores problemas de la industria, ya que producen consecuencias tanto en la integridad física, mental y social de los trabajadores, así como en la productividad de las empresas (1). La Organización Internacional del Trabajo (oit) y la Organización Mundial de la Salud (oms), en…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"CO"
-],
-"yer": "Investigaciones en salud y trabajo",
-"sim": null,
-"alan": "tip",
-"oa": "https://repositorio.unbosque.edu.co/bitstreams/3ce504d6-b28b-42f4-96a6-61ab8b92f852/download"
-},
-{
-"id": "openalex:W7117898103",
-"kaynak": "oa-med",
-"kaynak_ad": "Research · Medicine",
-"tur": "makale",
-"baslik": "Antileishmanial and Antibacterial Activities of Aminobenzothiazole Sulfonamides",
-"link": "https://doi.org/10.71454/pa.004.06.0309",
-"yazar": "Syeda Khair-ul-Bariyah, Hidayat Ullah Khan, Shahnaz Khan +5",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Leishmaniasis and multidrug-resistant (MDR) bacterial infections remain major global health challenges due to drug toxicity and increasing antimicrobial resistance. In this study, a library of previously synthesized N-sulfonylated and N-alkylated aminobenzothiazole derivatives (19–39) was evaluated for antileishmanial…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"PK"
-],
-"yer": "Planta Animalia",
-"sim": null,
-"alan": "tip",
-"oa": "https://plantanimalia.com/index.php/journal/article/download/304/341"
-},
-{
-"id": "openalex:W7141129068",
-"kaynak": "oa-med",
-"kaynak_ad": "Research · Medicine",
-"tur": "makale",
-"baslik": "Phytochemical profile and main bioactive constituents of the plant Nigella sativa L.",
-"link": "https://doi.org/10.59463/rjvs.2025.4.25",
-"yazar": "Răzvan Ionuț Iacob, Romeo Teodor Cristina, Larisa Maria Ardelean +2",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Nigella sativa L. (black cumin) is an annual species of the family Ranunculaceae, traditionally used in the Middle East, North Africa and South Asia both as a spice and as a medicinal remedy for respiratory, digestive and metabolic disorders. The seeds have a high content of fixed oil (approximately 26–40 percent)…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RO"
-],
-"yer": "Romanian Journal of Veterinary Sciences",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "openalex:W7141137818",
-"kaynak": "oa-med",
-"kaynak_ad": "Research · Medicine",
-"tur": "makale",
-"baslik": "From plant to gut: ussing chamber as a method for studying natural SGLT1 inhibitors in murine models",
-"link": "https://doi.org/10.59463/rjvs.2025.4.30",
-"yazar": "Diana Petra Matei, Alina Dușanca Ghișe, Eugenia Dumitrescu",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Natural compounds have emerged as promising modulators of the gut function, offering therapeutic potential in conditions ranging from inflammatory bowel disease to metabolic disorders like diabetes and obesity. Murine models, particularly mice and rats, serve as indispensable tools for evaluating the physiological…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RO"
-],
-"yer": "Romanian Journal of Veterinary Sciences",
-"sim": "gaz",
-"alan": "tip"
-},
-{
-"id": "openalex:W7121399913",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "Environmental Controls Of Photosynthetic Parameters In Four Dominant Boreal Tree Species: Contrasting Responses Of Deciduous Angiosperms And Evergreen Gymnosperms",
-"link": "https://doi.org/10.24057/2071-9388-2025-4190",
-"yazar": "Владислава Борисовна Придача, Alexander Olchev",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Boreal forests play a crucial role in maintaining the global ecological balance, acting as significant carbon sinks and mitigating the effects of climate change. This study examined how temperature affects photosynthesis in four boreal tree species – Pinus sylvestris, Betula pendula, Populus tremula, and Alnus incana…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"RU"
-],
-"yer": "GEOGRAPHY, ENVIRONMENT, SUSTAINABILITY",
-"sim": "elektrik",
-"alan": "biyoloji",
-"oa": "https://ges.rgo.ru/jour/article/download/4459/860"
-},
-{
-"id": "openalex:W7141457706",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "PCR-Based Detection of Horse Meat in Commercially Processed Meat Products",
-"link": "https://doi.org/10.59463/rjvs.2025.4.34",
-"yazar": "Oana Maria Boldura, Daiana Cocoș, Dorin Alexandru Vizitiu +2",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "The intentional or accidental adulteration of meat products with undeclared animal species continues to pose significant concerns regarding consumer trust, food safety, and regulatory compliance. Conventional detection methods are often based on organoleptic or biochemical assessments, which lack the sensitivity and…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"PL"
-],
-"yer": "Romanian Journal of Veterinary Sciences",
-"sim": "gaz",
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7141515403",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "A case report: bilateral transverse hemimelia of the hind limbs in a lamb",
-"link": "https://doi.org/10.59463/rjvs.2025.4.27",
-"yazar": "Anca Tămaș, Georgios Batikas, Simona Marc +2",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This case report describes a congenital limb defect observed in a crossbred lamb presenting hemimelia, defined as a congenital agenesis of the distal part of the limb, a condition previously reported in several animal species as well as in humans. This malformation belongs to the group of congenital limb reduction…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"GR",
-"RO"
-],
-"yer": "Romanian Journal of Veterinary Sciences",
-"sim": null,
-"alan": "biyoloji"
-},
-{
-"id": "openalex:W7240235049",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "Biochemical Interplay Between Oxidative Stress, Mitochondrial Dysfunction, and Cellular Senescence: Molecular Mechanisms and Therapeutic Targets",
-"link": "https://doi.org/10.66892/cjmhp/v4i4/4.4.01",
-"yazar": "Athmar Jawad Ahmed",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Cellular senescence represents a type of stress response, which is also characterized by witnessing stable arrest of cell-cycle, damage to macromolecules and cells' alteration in their secretory and metabolic functions. Oxidative stress and mitochondrial dysfunction are tightly coupled and may reinforce each other and…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IQ"
-],
-"yer": "Clinical Journal for Medicine, Health and Pharmacy",
-"sim": "gaz",
-"alan": "biyoloji",
-"oa": "https://cjmhp.com/index.php/journal/article/download/4.4.01/182/327"
-},
-{
-"id": "openalex:W7241945260",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "Genetic insights: Dermatoglyphics as a marker for periodontitis susceptibility - A cross-sectional observational study",
-"link": "https://doi.org/10.6026/973206300229021",
-"yazar": "Akhrienuo Kiso",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Dermatoglyphic patterns are genetically determined and may be associated with hereditary systemic and oral conditions. Therefore, it is of interest to evaluate the fingerprint patterns in 200 subjects, including 100 with chronic periodontitis and 100 periodontally healthy controls, using the ink method. Whorl patterns…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Bioinformation",
-"sim": null,
-"alan": "biyoloji",
-"oa": "https://www.bioinformation.net/022/973206300229021.pdf"
-},
-{
-"id": "openalex:W7242005311",
-"kaynak": "oa-gen",
-"kaynak_ad": "Research · Genetics & Molecular Biology",
-"tur": "makale",
-"baslik": "Relating histopathological grading with immunohistochemical expression of Ki-67 in breast carcinoma",
-"link": "https://doi.org/10.6026/973206300229110",
-"yazar": "Vivek Kumar Roy",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Breast carcinoma exhibits considerable histopathological and proliferative heterogeneity. Therefore, it is of interest to evaluate the association between histopathological grade and Ki-67 expression in breast carcinoma. A cross-sectional observational study included 100 cases graded using the Nottingham modification…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "Bioinformation",
-"sim": null,
-"alan": "biyoloji",
-"oa": "https://www.bioinformation.net/022/973206300229110.pdf"
-},
-{
-"id": "openalex:W7168392295",
-"kaynak": "oa-neuro",
-"kaynak_ad": "Research · Neuroscience",
-"tur": "makale",
-"baslik": "Comparison of the effects of AI-generated music on emotional responses, aesthetic enjoyment, and perceived quality between musicians and non-musicians",
-"link": "https://doi.org/10.5281/zenodo.21377743",
-"yazar": "Seyhan Canyakan",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study investigates how emotional responses, aesthetic enjoyment, and perceived quality elicited by artificial intelligence (AI)-generated music differ between musicians and non-musicians using a mixed-methods research design. To conceptualize the effects of technological mediation on musical experience, the study…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Journal of Music Theory and Transcultural Music Studies",
-"sim": "ses",
-"alan": "beyin",
-"oa": "https://jmttms.com/index.php/jmmtms/article/download/47/41"
-},
-{
-"id": "openalex:W7171809546",
-"kaynak": "oa-neuro",
-"kaynak_ad": "Research · Neuroscience",
-"tur": "makale",
-"baslik": "Neuromyths in school education: Persistence of the learning styles myth and challenges for evidence-based teacher training",
-"link": "https://doi.org/10.35429/johs.2026.13.32.3.1.7",
-"yazar": "Martha Alicia Rivas-Caamal, José Wilber Naal-Pech, Néstor Vega-Juarez +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Neuromyths are false beliefs about the brain that negatively impact education. This qualitative and descriptive-analytical article reviews six studies published between 2022 and 2025. The results reveal a high prevalence of the learning styles neuromyth among teachers, who frequently associate it with differentiation…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Revista de Ciencias de la Salud",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7242338333",
-"kaynak": "oa-neuro",
-"kaynak_ad": "Research · Neuroscience",
-"tur": "makale",
-"baslik": "Explainable Autism Spectrum Disorder Classification from Electroencephalography Using Wavelet Spectrograms and Convolutional Neural Networks",
-"link": "https://doi.org/10.35882/jteknokes.v19i4.176",
-"yazar": "Muhammad Zaki, Yunidar Yunidar, Melinda Melinda +4",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Autism Spectrum Disorder (ASD) is a neurodevelopmental condition characterized by impairments in social communication and restricted or repetitive behaviors, while diagnosis remains largely dependent on behavioral assessment that may be time-consuming, subjective, and less accessible in resource-limited settings. This…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID"
-],
-"yer": "Jurnal Teknokes",
-"sim": "optik",
-"alan": "beyin",
-"oa": "https://teknokes.org/index.php/teknokes/article/download/176/146"
-},
-{
-"id": "openalex:W7248816720",
-"kaynak": "oa-neuro",
-"kaynak_ad": "Research · Neuroscience",
-"tur": "makale",
-"baslik": "An Intelligent Deep Decision System for Multiple-Brain Disease Detection Using AI-Stream Learning",
-"link": "https://doi.org/10.58346/jowua.2026.i4.065",
-"yazar": "Madhavi Garimella, P. Vidya Sagar",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Parkinson’s disease (PD), Alzheimer’s disease (AD) and Huntington’s disease (HD) are progressive neurodegenerative disorders whose early signatures in the electroencephalogram (EEG) are subtle, non-stationary and easily masked by noise. Existing EEG classifiers are usually trained for a single disorder, evaluated with…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications",
-"sim": "optik",
-"alan": "beyin"
-},
-{
-"id": "openalex:W7249482657",
-"kaynak": "oa-neuro",
-"kaynak_ad": "Research · Neuroscience",
-"tur": "makale",
-"baslik": "Transfer Learning Aided LeNet With CEEMDAN Decomposed EEG Signal for Reliable ADHD Classification",
-"link": "https://doi.org/10.58346/jowua.2026.i4.233",
-"yazar": "T.N. Sindhu, S. R. Sujatha",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "The automation of an attention deficit hyperactivity disorder (ADHD) identification is critical for designing the tools that helps healthcare professionals in diagnosis the disorder. Recently, the ADHD detection through EEG signals has gained important attention due to its potential as a fast method for identifying as…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications",
-"sim": "gaz",
-"alan": "beyin"
-},
-{
-"id": "openalex:W7249943697",
-"kaynak": "oa-neuro",
-"kaynak_ad": "Research · Neuroscience",
-"tur": "makale",
-"baslik": "Adaptive Artificial Intelligence Framework for Neuromarketing-Based Consumer Behaviour Analysis in Digital Commerce",
-"link": "https://doi.org/10.58346/jowua.2026.i4.198",
-"yazar": "S.R. Karthick, Ramaswamy Velmurugan, M. Suryakumar +4",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Consumer interest is usually measured by digital-commerce platforms through clickstreams, browsing history, and purchase behavior, but these explicit cues ignore the implicit cues that occur before making the purchase decision, and predictive models based on them perform poorly in case of changes in device type…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications",
-"sim": null,
-"alan": "beyin",
-"oa": "https://jowua.com/wp-content/uploads/2026/12/2026.I4.198.pdf"
-},
-{
-"id": "openalex:W7119009937",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "IMPLEMENTASI MODUL CITRA DALAM PRAKTIK KEPERAWATAN ANAK UNTUK MENURUNKAN KECEMASAN ANAK PRASEKOLAH YANG MENJALANI RAWAT INAP DI RUMAH SAKIT",
-"link": "https://doi.org/10.33862/yprerx11",
-"yazar": "Citra Suraya, Aris Citra Wisuda, Tukimin Bin Sansuwito +6",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Anxiety in preschool children during hospitalization can affect their psychological well-being, cooperation during procedures, and recovery process. This community service program aimed to implement the CITRA Module (Communication Through Interactive Therapeutic and Reflective Storytelling Approach) in nursing…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID",
-"MY"
-],
-"yer": "Jurnal Pengabdian Kepada Masyarakat Citra Delima",
-"sim": null,
-"alan": "beyin",
-"oa": "https://jurnalilmiah.ici.ac.id/index.php/JP/article/download/694/251"
-},
-{
-"id": "openalex:W7143369976",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "Impact of COVID-19 on the Emotional and Cognitive Processes of Young Children: An Integrative Review",
-"link": "https://doi.org/10.35429/jhew.2026.10.17.2.1.8",
-"yazar": "Carmen Diaz-Bolon, Yaitla Aitza Reyes-Osorio, Zinath Javier-Gerònimo",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "The COVID-19 pandemic profoundly affected young children, particularly those attending kindergarten, a stage characterized by rapid emotional and cognitive development. This article analyzes the impact of COVID-19 on the emotional and cognitive processes of young children, emphasizing the effects of prolonged…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Journal Health Education and Welfare",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7154253096",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "HUBUNGAN SELF DISCLOSURE DENGAN RESILIENSI PADA REMAJA DI PANTI ASUHAN DAARUT TAQWA IHSANIYYA YOGYAKARTA",
-"link": "https://doi.org/10.14710/empati.2025.51000",
-"yazar": "Ghina Imtinan, Mutia Aini Ahmad",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Pokok permasalahan dalam jurnal inii adalah mengenai kondisi remaja di Panti Asuhan Daarut Taqwa Ihsaniyya Yogyakarta yang menghadapi berbagai tantangan psikologis dan penyesuaian diri setelah kehilangan orang tua atau harus tinggal di Panti Asuhan. Keadaan remaja di Panti Asuhan menunjukkan bahwa beberapa remaja…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID"
-],
-"yer": "Jurnal EMPATI",
-"sim": null,
-"alan": "beyin",
-"oa": "https://ejournal3.undip.ac.id/index.php/empati/article/download/51000/35290"
-},
-{
-"id": "openalex:W7167047115",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "Comparative analysis of the development of oral language as a cognitive process constitutive of learning in child cohorts exposed to COVID-19 lockdown",
-"link": "https://doi.org/10.35429/jsem.2026.13.30.1.1.11",
-"yazar": "Carmen Diaz-Bolon, Laura Vidal Reyes, Yaitla Aitza Reyes-Osorio",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study analyzes oral language development as a constitutive cognitive process of learning in child cohorts exposed to COVID-19 confinement. A mixed-method, comparative, and correlational approach is proposed with a sample of 60 children distributed across three cohorts: pre-, during-, and post-pandemic. Exposure…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Journal of Systems and Educational Management",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7167099145",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "Association between neurological risk factors and language delays",
-"link": "https://doi.org/10.35429/ejb.2026.13.23.3.1.10",
-"yazar": "Natalia Jimena Arambula-Reta, Elda Raquel Vázquez-Ríos, María Tereza Santiesteban-Contreras +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Language development is essential for child neurodevelopment, as it supports communication and learning. This study aimed to analyze the relationship between perinatal neurological risk factors and language delay in children aged 2 to 5 years and 11 months treated at the Regional Child Development Center [CEREDI] in…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX",
-"US"
-],
-"yer": "ECORFAN Journal Bolivia",
-"sim": null,
-"alan": "beyin"
-},
-{
-"id": "openalex:W7171785256",
-"kaynak": "oa-psy",
-"kaynak_ad": "Research · Psychology",
-"tur": "makale",
-"baslik": "Anarthric, aphasic language delay and its relationship with gestational age",
-"link": "https://doi.org/10.35429/ejrg.2026.12.20.1.1.8",
-"yazar": "Yareli Sheccid Páez-Navarrete, María Tereza Santiesteban-Contreras, Elda Raquel Vázquez-Ríos +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Language development is a fundamental process in child neurodevelopment, as it enables communication and cognitive development. Various biological factors can influence language acquisition and development, including gestational age at birth. The aim of this article is to analyze the relationship between anarthric or…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "ECORFAN Journal Republic of Guatemala",
-"sim": "optik",
-"alan": "beyin"
-},
-{
-"id": "openalex:W7167019138",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "Optimization of electrochemical lead detection in water: An integrated approach of voltammetric hardware and signal processing",
-"link": "https://doi.org/10.35429/jcsi.2026.12.27.3.1.14",
-"yazar": "Hermes Salazar-Casanova, Arturo Elfego Meneses-Flores, Luis Alberto Mendoza-San Juan",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Lead [Pb] contamination poses a public health challenge in the Huasteca region of Hidalgo due to limited monitoring. Therefore, this article presents a system for heavy metal detection, integrating low-cost hardware with a graphical user interface [GUI] using a device with a three-electrode cell [platinum, Ag/AgCl…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Journal of Computational Systems and ICTs",
-"sim": null,
-"alan": "kimya"
-},
-{
-"id": "openalex:W7246064732",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "Determination of nickel, copper, zinc, and chromium in cosmetic products using chitosan-silver nanoparticle adsorbent and atomic absorption spectrometry",
-"link": "https://doi.org/10.24200/amecj.v9.i04.1146",
-"yazar": "Hanan Jumaah Sabr, Shahla Jamal Shakkor",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study aimed to develop a sensitive analytical method to determine nickel, copper, zinc, and chromium in cosmetic products using chitosan-silver nanoparticle-assisted preconcentration followed by atomic absorption spectrometry. Cosmetic samples were digested with HNO₃/H₂O₂, and the target metal ions were adsorbed…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IQ"
-],
-"yer": "Analytical Methods in Environmental Chemistry Journal",
-"sim": "optik",
-"alan": "kimya",
-"oa": "https://www.amecj.com/article_246240_2e43af6dcd23da56bec97fa92abc4606.pdf"
-},
-{
-"id": "openalex:W7246071164",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "A novel azo ligand and its transition metal complexes: Synthesis, characterization, and analytical application for metal ion extraction",
-"link": "https://doi.org/10.24200/amecj.v9.i04.1132",
-"yazar": "Safaudeen Ali Hussain, Enaam Ismail Yousif",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study describes the synthesis of a new azo ligand derived from 4-hydroxyacetanilide and its transition-metal complexes. The ligand, (E)-N-(3-((4-acetylphenyl)diazenyl)-4-hydroxyphenyl)acetamide (HL), was synthesized by reacting 4-hydroxyacetanilide with 4-aminoacetophenone in stoichiometric ratios. The…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IQ"
-],
-"yer": "Analytical Methods in Environmental Chemistry Journal",
-"sim": "manyetizma",
-"alan": "kimya",
-"oa": "https://www.amecj.com/article_246243_35578345e2f4755767a60cb7e5b0f690.pdf"
-},
-{
-"id": "openalex:W7246520921",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "Fabrication of a novel NH4+ ion-selective electrode based on poly(tetrahydrofurfuryl acrylate) thin-film membranes for potentiometric ammonium analysis",
-"link": "https://doi.org/10.24200/amecj.v9.i04.1128",
-"yazar": "Sagir Alva, Arifo Syafiq, Rita Sundari +5",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "A novel solid-state ammonium ion-selective electrode (NH4+-ISE) based on a photocured poly(tetrahydrofurfuryl acrylate) (pTHFA) thin-film membrane has been developed for environmental monitoring. The pTHFA membrane was deposited onto an Ag/AgCl transducer fabricated by screen printing and rapid UV photopolymerization.…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"ID",
-"MY"
-],
-"yer": "Analytical Methods in Environmental Chemistry Journal",
-"sim": "dalgalar",
-"alan": "kimya",
-"oa": "https://www.amecj.com/article_246237_171cb075d82075513287be0ca385283f.pdf"
-},
-{
-"id": "openalex:W7246920516",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "Determination of Pd(II) using a Schiff base ligand: Synthesis, characterization, application to environmental samples by ionic liquid–based extraction, and antioxidant activity",
-"link": "https://doi.org/10.24200/amecj.v9.i04.1139",
-"yazar": "Ghusoon Faidhi Hameed, Zahraa Falah Khudair, Entidhar Kadhim Sahib +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study reports the design, synthesis, and comprehensive characterization of a novel Schiff base ligand (DPTH-SB) for palladium(II) extraction. The ligand was synthesized via a multi-step condensation approach and subsequently used to extract Pd(II) ions. We elucidated the structure using FT-IR, NMR (¹H and ¹³C)…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IQ"
-],
-"yer": "Analytical Methods in Environmental Chemistry Journal",
-"sim": "optik",
-"alan": "kimya",
-"oa": "https://www.amecj.com/article_246239_0b0e40a0b3cf37e860ef1162d03c5cda.pdf"
-},
-{
-"id": "openalex:W7246921678",
-"kaynak": "oa-chem",
-"kaynak_ad": "Research · Chemistry",
-"tur": "makale",
-"baslik": "A novel gentamicin-functionalized multi-walled carbon nanotube adsorbent for the microextraction and determination of mercury in water samples by CV-AAS",
-"link": "https://doi.org/10.24200/amecj.v9.i04.1147",
-"yazar": "Arwa Mahmood Hussien, Safana Ahmed Farhan, Shurooq Abdulfattah Hasan",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "A novel gentamicin-functionalized multi-walled carbon nanotube (G-MWCNT) adsorbent was synthesized for microextraction and determination of trace mercury in water and wastewater samples, followed by analysis by cold vapor atomic absorption spectrometry (CV-AAS). The synthesized adsorbent was characterized using FTIR…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IQ"
-],
-"yer": "Analytical Methods in Environmental Chemistry Journal",
-"sim": "gorelilik",
-"alan": "kimya",
-"oa": "https://www.amecj.com/article_245828_1704e8c3b428f5959949c4590ae06d0d.pdf"
-},
-{
-"id": "openalex:W7133201575",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Predictive Modeling of Material Properties Using Nanotechnology and Artificial Intelligence Techniques",
-"link": "https://doi.org/10.33425/3066-1226.1194",
-"yazar": "Anupama M, Santhosh G, Vidhya G +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Accurate prediction of material properties is essential for accelerating the development of advancedengineering materials, particularly those incorporating nanoscale features. Traditional experimentaland physics-based modeling approaches, while reliable, are often limited by high computational costand the complexity…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Global Journal of Engineering Innovations and Interdisciplinary Research",
-"sim": "cift-sarkac",
-"alan": "kimya",
-"oa": "https://sciencexcel.com/articles/VriKckDziSByRjmwS5RcK8qvYuSql1zKQtPrhBuu.pdf"
-},
-{
-"id": "openalex:W7143424842",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Evaluation of mechanical properties of starch-gelatin-sargassum polymers based on neural networks",
-"link": "https://doi.org/10.35429/jti.2026.13.31.3.1.8",
-"yazar": "Celia Massiel Hernández-Hernández, Víctor Alfredo Nolasco-Arizmendi, Sonia Hernández-González +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "In biodegradable polymer research, starch, gelatin, and Sargassum algae waste are gaining attention as a potential solution to mitigate the environmental impact of conventional plastics. This study, conducted at Universidad Tecnológica de Tula-Tepeji, evaluated the mechanical properties of a polymer composed of these…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Journal of Technology and Innovation",
-"sim": null,
-"alan": "kimya"
-},
-{
-"id": "openalex:W7163051382",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "An eco-friendly alternative solution to avoid environmental pollution and health damage from wastewater associated with traditional plastics",
-"link": "https://doi.org/10.35429/jnas.2026.13.30.2.1.14",
-"yazar": "Rosa Izquierdo, Jesús Terreros Mecalco, María Guadalupe Recillas +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Each year, more than 330 million tons of plastic are produced worldwide. The main consumers are the packaging industry [40%], construction [20%], and automotive [8%]. This generates large quantities of waste, of which less than 10% can be recycled, while the majority is dumped directly into the environment, causing…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX",
-"PE"
-],
-"yer": "Journal of Natural and Agricultural Sciences",
-"sim": null,
-"alan": "kimya"
-},
-{
-"id": "openalex:W7167055802",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Predictive performance assessment of single and multi-junction solar cells: a machine learning approach",
-"link": "https://doi.org/10.35429/jea.2026.13.34.2.1.8",
-"yazar": "Víctor Alfredo Nolasco-Arizmendi, Adriana Cortez-Martínez, Mario Antonio Ballesteros-Esparza +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "The photovoltaic landscape has diversified rapidly, yet a unified framework for quantitatively comparing and predicting device performance across material systems remains elusive; consequently, this study presents a machine learning-driven assessment of state-of-the-art solar cells, where performance metrics—including…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Revista de Aplicaciones de la Ingeniería",
-"sim": "devre",
-"alan": "kimya"
-},
-{
-"id": "openalex:W7219733075",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Quality control of specimens made of PP-Wood composite material using the hardness test",
-"link": "https://doi.org/10.35429/jme.2026.10.23.1.1.10",
-"yazar": "Jesús Vicente González Sosa, Enrique Ávila-Soler, Yadira Zavala Osorio +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "This study evaluates the surface hardness and durability of polypropylene [PP] and wood composites using the Shore D hardness test, for use in academic projects. Specimens were fabricated with different proportions of PP and wood, and their composition and physical characteristics were analyzed. The results indicate…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Revista de Ingeniería Mecánica",
-"sim": null,
-"alan": "kimya"
-},
-{
-"id": "openalex:W7251184255",
-"kaynak": "oa-mat",
-"kaynak_ad": "Research · Materials",
-"tur": "makale",
-"baslik": "Electrochemical optimization of the Thiosulfate-Ammonia-Cu[II] system for the recovery of gold and silver from smelting slags",
-"link": "https://doi.org/10.35429/jcpe.2026.13.32.2.1.10",
-"yazar": "E. Elorza-Rodríguez, Mercedes Salazar-Hernández, Carmen Salazar‐Hernández +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Electrochemical characterization by cyclic voltammetry was used to establish the optimum operating conditions of the thiosulfate-ammonia Cu[II] [TACu] system for the recovery of gold and silver from smelting slags generated during the processing of precious metal precipitates. The electrochemical response was…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "Revista de Energía Química y Física",
-"sim": null,
-"alan": "kimya"
-},
-{
-"id": "openalex:W7163061935",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "Trace Metals Levels in PM2.5 atmospheric particles in two urban sites of the Metropolitan Zone of Monterrey",
-"link": "https://doi.org/10.35429/eje.2026.13.23.3.1.10",
-"yazar": "Stephanie Martínez Morales, Julia Griselda Cerón Bretón, Rosa María Cerón Bretón +1",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Several epidemiological studies have linked mortality and morbidity to particulate matter suspended in the atmosphere. This research demonstrates the importance of conducting studies on the chemical characterization, spatiotemporal distribution, and source identification of fine particulate matter in urban…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"MX"
-],
-"yer": "ECORFAN Journal-Ecuador",
-"sim": "ruzgar",
-"alan": "yer"
-},
-{
-"id": "openalex:W7218463853",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "Decorrelation and Deformation: Sentinel-1 InSAR Analysis of the March 2025 Earthquake in Central Myanmar and along the Sagaing Fault",
-"link": "https://doi.org/10.59711/jims.12.110037",
-"yazar": "Charu Prabha R P, Dilsa Nasar, Murugesan Geetha Priya",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "A moment magnitude (Mw) 7.7 earthquake, as reported by the U.S. Geological Survey (USGS), struck central Myanmar on 28 March 2025. Its epicenter was situated near the Sagaing Fault, a major right-lateral strike-slip fault system that accommodates the relative motion between the Indian and Sunda plates. As one of…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"IN"
-],
-"yer": "Journal of Island and Marine Studies",
-"sim": "gorelilik",
-"alan": "yer",
-"oa": "https://islandandmarinestudies.press/wp-content/uploads/2026/10/10.59711jims.12.110037.pdf"
-},
-{
-"id": "openalex:W7233818289",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "Seasonal Variation in Seagrass Epiphyte Communities and their Contribution to Coastal Primary Productivity",
-"link": "https://doi.org/10.70102/aeef/v4i4/af260414",
-"yazar": "Jonas Keller, Sophie Wagner",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Seagrass ecosystems are significant coastal ecosystems where biodiversity, nutrient cycles, carbon sequestration, and primary production processes are carried out. Epiphytic communities living on seagrass leaves play a significant role in photosynthesis and ecological interactions in seagrass ecosystems. The biomass…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Aquatic Ecosystems and Environmental Frontiers",
-"sim": "gorelilik",
-"alan": "yer",
-"oa": "https://aquaticfrontiers.com/index.php/aqu/article/download/AF260414/300/688"
-},
-{
-"id": "openalex:W7234009614",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "Ecological Responses of Intertidal Microalgal Communities to Repeated Freshwater Inundation",
-"link": "https://doi.org/10.70102/aeef/v4i4/af260411",
-"yazar": "James Fletcher, Sophie Turner",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Intertidal ecosystems are characterized by frequent environmental changes caused by tidal dynamics, precipitation, river runoff, and coastal hydrology. Frequent inundations of fresh water constitute one of the environmental disturbances that change salinity, nutrient status, sediments, and physiological processes…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Aquatic Ecosystems and Environmental Frontiers",
-"sim": null,
-"alan": "yer",
-"oa": "https://aquaticfrontiers.com/index.php/aqu/article/download/AF260411/293/669"
-},
-{
-"id": "openalex:W7234098453",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "Ecological Consequences of Altered Water-Level Regulation on Wetland Plant Succession",
-"link": "https://doi.org/10.70102/aeef/v4i4/af260408",
-"yazar": "Lukas Müller, Anna Keller",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Wetlands represent highly variable ecosystems, where water level size, persistence, frequency, rate of changes and seasonality control plant colonization and community development. River regulation, reservoirs operation, water extraction, drainage and aquifer depletion may influence all these hydrological factors…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Aquatic Ecosystems and Environmental Frontiers",
-"sim": null,
-"alan": "yer",
-"oa": "https://aquaticfrontiers.com/index.php/aqu/article/download/AF260408/285/643"
-},
-{
-"id": "openalex:W7234103303",
-"kaynak": "oa-earth",
-"kaynak_ad": "Research · Earth & Planetary",
-"tur": "makale",
-"baslik": "Assessing the Influence of Ocean Acidification on Calcification Patterns in Non-Coral Marine Invertebrates",
-"link": "https://doi.org/10.70102/aeef/v4i4/af260416",
-"yazar": "Pieter Janssens, Emma Vermeulen",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Ocean acidification, which consists in the changes in carbonate chemistry of the seawater and in the reduction of calcium carbonate availability, is defined as one of the major challenges facing marine species nowadays. Although the topic of coral calcification received a lot of attention from scientists, it is…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [],
-"yer": "Aquatic Ecosystems and Environmental Frontiers",
-"sim": "ruzgar",
-"alan": "yer",
-"oa": "https://aquaticfrontiers.com/index.php/aqu/article/download/AF260416/303/697"
-},
-{
-"id": "openalex:W7119914786",
-"kaynak": "oa-env",
-"kaynak_ad": "Research · Environment & Climate",
-"tur": "makale",
-"baslik": "Uma Revisão Sobre Fungos Muito Resistentes À Radiação",
-"link": "https://doi.org/10.5281/zenodo.18201908",
-"yazar": "Anderson Lupo Nunes, Victor da Silva Cherfan, Hagnês Sá Siles",
-"tarih": "2026-12-30T00:00:00Z",
-"ozet": "Este trabalho apresenta uma revisão de estudos sobre fungos resistentes à radiação. A descoberta dessas espécies é relativamente recente, ocorrida entre meados e o final do século XX. Esses organismos destacam-se pela capacidade de crescer em direção a fontes emissoras de radiação, fenômeno denominado radiotropismo…",
-"kredi": "OpenAlex (CC0 metadata)",
-"ulkeler": [
-"BR"
-],
-"yer": "Zenodo (CERN European Organization for Nuclear Research)",
-"sim": "gorelilik",
-"alan": "yer",
-"oa": "https://zenodo.org/records/18201909/files/Uma_Revis%C3%A3o_Sobre_Fungos_Muito_Resistentes_A_Radia%C3%A7%C3%A3o.pdf"
-},
-{
 "id": "physorg-earth:https://phys.org/news/2026-12-ai-method-scans-3d-manual.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -15171,18 +15212,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "beyin"
-},
-{
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261219011221.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "A secret Cold War project uncovered a 416,000-year-old warning beneath Greenland’s ice",
-"link": "https://www.sciencedaily.com/releases/2026/12/261219011221.htm",
-"tarih": "2026-12-20T14:22:17Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261219011221.htm",
