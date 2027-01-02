@@ -1,12 +1,16 @@
 {
-  "surum": "0.13.2",
+  "surum": "0.14.0",
   "boyut": "63 MB",
   "tr": [
-    "Anında bildirim yeni telefonlarda kendiliğinden bağlanır",
-    "Bağlanamazsa sebebini ve çözümünü yazar"
+    "Günün sorusu: her gün bir tahmin, bir yanıt, bir deney",
+    "Arka arkaya kaç gün yanıtladığını gösteren seri",
+    "İstersen akşam 19.00'da sessiz hatırlatma",
+    "Deneyleri bağlantı olarak paylaşma"
   ],
   "en": [
-    "Instant notifications link on new phones by themselves",
-    "If they cannot, the app says why and what to do"
+    "Question of the day: one guess, one answer, one experiment",
+    "A streak that shows how many days in a row you answered",
+    "Optional silent reminder at 7 pm",
+    "Share experiments as links"
   ]
 }
