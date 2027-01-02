@@ -36,7 +36,7 @@
 <link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Question of the day","alternateName":"Günün sorusu","description":"One science question a day. Predict, keep your streak, then run the experiment and see the answer yourself.","url":"https://enetherion.com/soru/","inLanguage":["tr","en"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
 <script src="/sosyal/hata.js" defer></script>
-<script src="/sosyal/dil.js?v=6"></script>
+<script src="/sosyal/dil.js?v=7"></script>
 <!--/META-->
 </head>
 <body>
@@ -55,20 +55,20 @@
     en: { t: "Question of the day", ana: "Home", dogru: "Correct. ", yanlis: "The answer: ", ac: "Open the experiment and see", pay: "Share your result", kop: "Copied", oku: "Full explanation", seri: "days in a row", cev: "answered", dog: "correct", yarin: "A new question arrives at midnight.", gec: "Ones you missed", ders: "All questions", not: "Your answers are stored on this device only.", pm: (s) => "Enetherion question of the day, " + s, ps: (n) => n + (n === 1 ? " day" : " days") + " in a row" } };
   const el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const k in a) k === "class" ? (e.className = a[k]) : k.startsWith("on") ? (e[k] = a[k]) : e.setAttribute(k, a[k]); e.append(...c.filter((x) => x != null)); return e; };
   const gunNo = (g) => Math.floor(Date.UTC(g.getFullYear(), g.getMonth(), g.getDate()) / 864e5), gun = (k) => { const g = new Date(); g.setHours(12, 0, 0, 0); g.setDate(g.getDate() - k); return g; };
-  const oku = () => { try { const v = JSON.parse(localStorage.getItem("soru") || "{}"); return v && typeof v === "object" ? v : {}; } catch { return {}; } }; // { günNo: seçilen şık }
+  const oku = () => { try { const v = JSON.parse(localStorage.getItem("soru") || "{}"); return v && typeof v === "object" ? v : {}; } catch { return {}; } }; // { günNo: [seçilen şık, doğru mu, deney] }; ilk saatlerdeki kayıtlar yalnız şık numarasıydı
   const yaz = (v) => { try { localStorage.setItem("soru", JSON.stringify(v)); } catch {} };
   const ders = (id) => (lang === "tr" ? "/ders/" + id + "/" : "/learn/" + DERS_EN[id] + "/");
   function ciz() {
-    const i = lang === "tr" ? 0 : 1, u = T[lang], v = oku(), B = gun(0), n = gunNo(B), d = gununDeneyi(B), s = SORULAR[d.id], sec = v[n], yerel = lang === "tr" ? "tr-TR" : "en-GB";
+    const i = lang === "tr" ? 0 : 1, u = T[lang], v = oku(), B = gun(0), n = gunNo(B), y0 = v[n], d = (Array.isArray(y0) && DENEYLER.find((x) => x.id === y0[2])) || gununDeneyi(B), s = SORULAR[d.id], sec = Array.isArray(y0) ? y0[0] : y0, yerel = lang === "tr" ? "tr-TR" : "en-GB";
     document.documentElement.lang = lang; document.title = u.t + " · Enetherion";
     const tarih = B.toLocaleDateString(yerel, { day: "numeric", month: "long" });
     const dil = el("button", { id: "lang", class: "ghost", type: "button", onclick: () => { lang = lang === "tr" ? "en" : "tr"; q.set("lang", lang); history.replaceState(null, "", "?" + q); ciz(); } });
-    const dogruMu = (k) => v[gunNo(gun(k))] === SORULAR[gununDeneyi(gun(k)).id].d, var_ = (k) => v[gunNo(gun(k))] !== undefined;
+    const dg1 = (x, g) => (Array.isArray(x) ? !!x[1] : x === SORULAR[gununDeneyi(g).id].d), dogruMu = (k) => dg1(v[gunNo(gun(k))], gun(k)), var_ = (k) => v[gunNo(gun(k))] !== undefined;
     let seri = 0; for (let k = sec === undefined ? 1 : 0; var_(k); k++) seri++;
-    const hep = Object.keys(v).length, dg = Object.keys(v).filter((g) => { const t = new Date(g * 864e5), y = new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), 12); return v[g] === SORULAR[gununDeneyi(y).id].d; }).length;
+    const hep = Object.keys(v).length, dg = Object.keys(v).filter((g) => { const t = new Date(g * 864e5), y = new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), 12); return dg1(v[g], y); }).length;
     const cev = el("p", { class: "cev", "aria-live": "polite" });
     if (sec !== undefined) cev.append(el("b", {}, sec === s.d ? u.dogru : u.yanlis + s.c[s.d][i] + ". "), s.a[i]);
-    const siklar = s.c.map((x, j) => { const b = el("button", { type: "button", class: "sik" + (sec !== undefined && j === s.d ? " dogru" : sec === j ? " yanlis" : ""), onclick: () => { const w = oku(); if (w[n] !== undefined) return ciz(); w[n] = j; yaz(w); ciz(); M.querySelector(".cev").scrollIntoView({ block: "nearest", behavior: "smooth" }); } }, el("b", {}, "ABC"[j]), el("span", {}, x[i])); b.disabled = sec !== undefined; return b; });
+    const siklar = s.c.map((x, j) => { const b = el("button", { type: "button", class: "sik" + (sec !== undefined && j === s.d ? " dogru" : sec === j ? " yanlis" : ""), onclick: () => { const w = oku(); if (w[n] !== undefined) return ciz(); w[n] = [j, j === s.d ? 1 : 0, d.id]; yaz(w); ciz(); M.querySelector(".cev").scrollIntoView({ block: "nearest", behavior: "smooth" }); } }, el("b", {}, "ABC"[j]), el("span", {}, x[i])); b.disabled = sec !== undefined; return b; });
     const paylas = async (e) => { const b = e.currentTarget, kare = [6, 5, 4, 3, 2, 1, 0].map((k) => (!var_(k) ? "⬜" : dogruMu(k) ? "🟩" : "🟥")).join(""), m = u.pm(tarih) + "\n" + kare + "\n" + u.ps(seri), url = "https://enetherion.com/soru/?lang=" + lang;
       if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ text: m, url }); } catch {} return; }
       try { await navigator.clipboard.writeText(m + "\n" + url); b.textContent = u.kop; setTimeout(() => (b.textContent = u.pay), 1800); } catch { prompt("", m + "\n" + url); } };

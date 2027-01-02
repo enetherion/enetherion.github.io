@@ -12,6 +12,7 @@
   css.textContent = `.cz{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:620px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
     background:#0d1220;color:#e6e9ef;border:1px solid #1e2636;border-radius:12px;padding:10px 14px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)}
     .cz p{margin:0;flex:1 1 260px}.cz a{color:#e9b45a}.cz button{background:#f1f0ec;color:#0a0b0d;border:0;border-radius:6px;padding:7px 16px;font-weight:600;cursor:pointer}
+    @media(max-width:560px){.cz p{flex-basis:100%}.cz button{flex:1 1 0}}
     .lgl{text-align:center;font:12.5px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#8b93a7;padding:18px 10px 26px}.lgl a{color:#8b93a7;margin:0 8px}`;
   document.head.append(css);
   function draw() {

@@ -22,7 +22,7 @@
       if (/^[a-z0-9_.]{2,30}$/i.test(u2 || "")) return { tur: "kisi", v: u2, yol: "/topluluk/?u=" + u2 };
       return null;
     }
-    const s = y.match(/^\/([a-z][a-z-]{1,39})\/$/), dn = s && (window.DENEYLER || []).find((z) => z.id === s[1]);
+    const s = y.match(/^\/(?:ders\/)?([a-z][a-z-]{1,39})\/$/), dn = s && (window.DENEYLER || []).find((z) => z.id === s[1]);
     return dn ? { tur: "sim", v: dn.id, ad: dn.ad, yol: y + x.search } : null;
   }
   const bul = (m) => [...String(m || "").matchAll(/https?:\/\/[^\s<>"']+/g)].map((z) => ({ i: z.index, u: kirp(z[0]) })).filter((z) => { try { return !!new URL(z.u).hostname; } catch { return false; } });
