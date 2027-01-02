@@ -10,6 +10,11 @@
   if (standalone) html.classList.add("app");
   if (phone) html.classList.add("phone");
   const L = () => ((html.lang || "").startsWith("tr") ? "tr" : "en");
+  // Başka sitede çerçeve içinde gösterim (?gom=1, kodu ders sayfalarından alınır): yalnız deney kalır
+  if (/[?&]gom=1/.test(location.search)) {
+    html.classList.add("gom"); const s = document.createElement("style"); s.textContent = ".gom .cz,.gom .anav,.gom .lgl,.gom nav.sirada,.gom .siradaB,.gom #communityShare{display:none!important}"; document.head.append(s);
+    addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a"); if (a) { a.target = "_blank"; a.rel = "noopener"; if (a.classList.contains("back")) a.href = "https://enetherion.com" + location.pathname + "?lang=" + L(); } }, true);
+  }
 
   // Dokunmatikte basılı tutunca tarayıcının "yeni sekmede aç / bağlantıyı kopyala" menüsü çıkmasın (yazı kutuları hariç)
   if (matchMedia("(pointer: coarse)").matches) addEventListener("contextmenu", (e) => { if (!e.target.closest?.("input,textarea,[contenteditable]")) e.preventDefault(); });

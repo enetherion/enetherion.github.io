@@ -77,3 +77,11 @@ window.paylasKur = function () {
   };
 };
 window.paylasKur();
+// Konunun ders sayfasına bağlantı ("Nasıl çalışır?" bölümünün altında). İlk deneyler katalogu yüklemediği için adresleri burada durur.
+(function dersBag() {
+  const ILK = {"cift-sarkac":"double-pendulum","yorunge":"gravity-sandbox","dalgalar":"wave-tank","elektrik":"electric-field-lab","gaz":"gas-box","optik":"light-table","kuantum":"quantum-tunnel","gorelilik":"relativity","ruzgar":"wind-tunnel","devre":"circuit-workshop","manyetizma":"magnetism-lab","roket":"rockets-orbits","karadelik":"black-hole","ses":"sound-strings"}, id = location.pathname.split("/").filter(Boolean)[0], k = (window.DENEYLER || []).find((d) => d.id === id);
+  const en = ILK[id] || (k && k.ad[1].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")); if (!en) return;
+  const a = document.createElement("a"), p = document.createElement("p"); p.style.cssText = "margin:4px 0 18px;font-size:14px"; a.style.color = "var(--accent)"; p.append(a);
+  const koy = () => { const y = [...document.querySelectorAll(".panel .about")].pop(); if (!y) return; const tr = (document.documentElement.lang || "").startsWith("tr"), m = tr ? "Bu konunun dersi ve çalışma kâğıdı" : "Lesson and worksheet for this topic"; a.href = tr ? "/ders/" + id + "/" : "/learn/" + en + "/"; if (a.dataset.m !== m) { a.dataset.m = m; a.textContent = m; } if (y.nextElementSibling !== p) y.after(p); };
+  koy(); new MutationObserver(koy).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); const pn = document.querySelector(".panel"); if (pn) new MutationObserver(koy).observe(pn, { childList: true });
+})();

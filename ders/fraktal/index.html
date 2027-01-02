@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<!-- araclar/ders-uret.mjs üretir, elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mandelbrot kümesinin kıyısına yaklaştıkça ne görürsün? · Enetherion</title>
+<meta name="description" content="Hep yeni ayrıntı. Bütün şekil tek bir kuraldan çıkar: karesini al, sayıyı ekle, tekrarla. Kıyısında ayrıntı hiç bitmez.">
+<link rel="canonical" href="https://enetherion.com/ders/fraktal/">
+<link rel="alternate" hreflang="tr" href="https://enetherion.com/ders/fraktal/">
+<link rel="alternate" hreflang="en" href="https://enetherion.com/learn/fractal-explorer/">
+<link rel="alternate" hreflang="x-default" href="https://enetherion.com/learn/fractal-explorer/">
+<meta property="og:site_name" content="Enetherion">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://enetherion.com/ders/fraktal/">
+<meta property="og:title" content="Mandelbrot kümesinin kıyısına yaklaştıkça ne görürsün?">
+<meta property="og:description" content="Hep yeni ayrıntı. Bütün şekil tek bir kuraldan çıkar: karesini al, sayıyı ekle, tekrarla. Kıyısında ayrıntı hiç bitmez.">
+<meta property="og:image" content="https://enetherion.com/kapak/fraktal.webp">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="400">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/sosyal/ders.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Mandelbrot kümesinin kıyısına yaklaştıkça ne görürsün?","alternateName":"Fraktal Gezgini","description":"Mandelbrot kümesine trilyonlarca kat yakınlaş.","url":"https://enetherion.com/ders/fraktal/","image":"https://enetherion.com/kapak/fraktal.webp","inLanguage":"tr","learningResourceType":"Lesson","typicalAgeRange":"11-","about":"Matematik","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"},"hasPart":{"@type":"LearningResource","name":"Fraktal Gezgini","url":"https://enetherion.com/fraktal/?lang=tr","learningResourceType":"Interactive simulation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dersler","item":"https://enetherion.com/ders/"},{"@type":"ListItem","position":2,"name":"Mandelbrot kümesinin kıyısına yaklaştıkça ne görürsün?","item":"https://enetherion.com/ders/fraktal/"}]}]}</script>
+<script src="/sosyal/hata.js" defer></script>
+</head>
+<body>
+<main class="ders">
+<div class="ust"><a class="marka" href="/?lang=tr"><img src="/favicon.svg" alt="" width="26" height="26">ENETHERION</a><a href="/learn/fractal-explorer/" hreflang="en" lang="en">English</a></div>
+<p class="etk">Matematik · Ortaokul ve üstü</p>
+<h1>Mandelbrot kümesinin kıyısına yaklaştıkça ne görürsün?</h1>
+<section class="sor" data-soru="0"><fieldset><legend>Önce tahmin et</legend>
+<button type="button" class="sik" disabled><b>A</b><span>Hep yeni ayrıntı</span></button>
+<button type="button" class="sik" disabled><b>B</b><span>Boşluk</span></button>
+<button type="button" class="sik" disabled><b>C</b><span>Düz bir çizgi</span></button>
+</fieldset><p class="cev" data-a="Bütün şekil tek bir kuraldan çıkar: karesini al, sayıyı ekle, tekrarla. Kıyısında ayrıntı hiç bitmez." aria-live="polite" hidden></p><details class="cvp"><summary>Cevabı göster</summary><b>Doğru cevap: Hep yeni ayrıntı.</b> Bütün şekil tek bir kuraldan çıkar: karesini al, sayıyı ekle, tekrarla. Kıyısında ayrıntı hiç bitmez.</details></section>
+<a class="sah" href="/fraktal/?lang=tr"><img src="/kapak/fraktal.webp" alt="Fraktal Gezgini: deneyinden bir görüntü" width="640" height="400"></a>
+<p class="gir"><b>Fraktal Gezgini.</b> Mandelbrot kümesine trilyonlarca kat yakınlaş.</p>
+<div class="dgm"><a class="bir" href="/fraktal/?lang=tr">Deneyi aç</a><button type="button" id="yazdir" hidden>Çalışma kâğıdını yazdır</button></div>
+<section class="met"><h2>Nasıl çalışır?</h2>
+<p>Bütün bu şekil tek bir kuraldan çıkar: bir sayının karesini al, başlangıç sayısını ekle, tekrarla. Sayı sonsuza kaçmıyorsa nokta siyahtır. Renkler, kaçmanın ne kadar sürdüğünü gösterir.</p>
+<p>Kıyıya ne kadar yaklaşırsan yaklaş yeni ayrıntı çıkar; küçük Mandelbrot kopyaları da. Kıyı şeritleri, ağaç dalları ve akciğerler de böyle kendine benzeyen yapılardır.</p>
+<p>Bilgisayarın sayı duyarlığı yaklaşık 10¹³ kat büyütmede biter; yakınlaşma orada durur. Benoit Mandelbrot bu kümeyi 1980'de bilgisayarla görünür kıldı.</p>
+</section>
+<section><h2>Kendin dene</h2><ol class="adm"><li><b>Deneyi aç.</b> Hesap ya da kurulum gerekmez, telefonda ve bilgisayarda çalışır.</li><li><b>Tek bir ayarı değiştir.</b> Ne olacağını önce tahmin et, sonra bak. Her seferinde yalnızca bir şeyi değiştir ki nedenini görebilesin.</li><li><b>Ölçümleri izle.</b> Sayılar tahminini destekliyor mu? Desteklemiyorsa yukarıdaki açıklamayı yeniden oku.</li></ol></section>
+<section><h2>Bunlara da bak</h2><div class="ben"><a href="/ders/galton/"><img src="/kapak/galton.webp" alt="" width="640" height="400" loading="lazy">Çivili bir tahtadan binlerce bilye bırakılırsa en çok nerede birikirler?</a><a href="/ders/birim-cember/"><img src="/kapak/birim-cember.webp" alt="" width="640" height="400" loading="lazy">Yarıçapı 1 olan çemberde dönen noktanın yüksekliği neye eşittir?</a><a href="/ders/turev-integral/"><img src="/kapak/turev-integral.webp" alt="" width="640" height="400" loading="lazy">Yol-zaman grafiğinde eğrinin dikliği neyi verir?</a></div></section>
+<section><h2>Kendi sitene ekle</h2><p class="gir">Bu deneyi blogunda, okul sitende ya da ders notunda ücretsiz gösterebilirsin. Kodu kopyalayıp sayfana yapıştır.</p><textarea class="kod" readonly spellcheck="false" aria-label="Kendi sitene ekle">&lt;iframe src=&quot;https://enetherion.com/fraktal/?lang=tr&amp;amp;gom=1&quot; title=&quot;Fraktal Gezgini&quot; width=&quot;100%&quot; height=&quot;600&quot; style=&quot;border:0;border-radius:10px&quot; loading=&quot;lazy&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://enetherion.com/ders/fraktal/&quot;&gt;Fraktal Gezgini · Enetherion&lt;/a&gt;&lt;/p&gt;</textarea><div class="dgm"><button type="button" id="kopya" hidden>Kodu kopyala</button></div></section>
+<nav class="alt"><a href="/?lang=tr">Ana sayfa</a><a href="/ders/">Dersler</a><a href="/soru/?lang=tr">Günün sorusu</a><a href="/ogretmen/">Öğretmenler için</a><a href="/sosyal/gizlilik.html?lang=tr">Gizlilik</a><a href="/sosyal/kosullar.html?lang=tr">Koşullar</a></nav>
+</main>
+<div class="kagit"><div class="kim"><span>Ad soyad:</span><span>Sınıf:</span><span>Tarih:</span></div><h1>Mandelbrot kümesinin kıyısına yaklaştıkça ne görürsün?</h1><h2>1. Tahminin</h2><ol><li>Hep yeni ayrıntı</li><li>Boşluk</li><li>Düz bir çizgi</li></ol><p>Neden böyle düşünüyorsun?</p><i></i><i></i><i></i><h2>2. Deneyi yap ve gördüğünü yaz</h2><i></i><i></i><i></i><i></i><i></i><h2>3. Tahminin tuttu mu? Kendi cümlelerinle açıkla</h2><i></i><i></i><i></i><i></i><i></i><p class="adr">Deneyin adresi: enetherion.com/ders/fraktal/</p></div>
+<script src="/sosyal/tema.js"></script>
+<script src="/sosyal/ders.js"></script>
+<script src="/sosyal/cerez.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+</body>
+</html>

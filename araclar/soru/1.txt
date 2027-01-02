@@ -1,0 +1,135 @@
+cift-sarkac
+İki çift sarkaç neredeyse aynı yerden bırakılırsa ne olur?|Hep birlikte sallanırlar|*Bir süre sonra bambaşka yollara giderler|İkisi de hemen durur|Binde bir radyanlık fark bile birkaç saniyede büyür. Kurallar kesindir, ama uzun vadede sonucu tahmin etmek pratikte imkânsızdır: kaos budur.
+Two double pendulums are released from almost the same position. What happens?|They keep swinging together|*After a while they take completely different paths|Both stop at once|Even a thousandth of a radian of difference grows within seconds. The rules are exact, yet the long-term result is practically impossible to predict: that is chaos.
+yorunge
+Gezegenleri Güneş'in çevresinde tutan nedir?|*Güneş'in kütleçekimi|Güneş'in ışığı|Uzaydaki hava|Kütleçekim gezegeni sürekli Güneş'e doğru çeker. Gezegen yana doğru hızlı gittiği için düşmek yerine çevresinde döner.
+What keeps the planets going around the Sun?|*The Sun's gravity|The Sun's light|The air in space|Gravity keeps pulling the planet towards the Sun. Because the planet also moves sideways fast, it goes around instead of falling in.
+dalgalar
+Bir dalganın tepesi, başka bir dalganın çukuruyla buluşursa ne olur?|Dalga iki kat büyür|Dalgalar geri döner|*Birbirlerini siler|Tepe yukarı, çukur aşağı iter; eşitseler toplam sıfır olur. İki tepe buluşunca ise dalga büyür. Buna girişim denir.
+What happens when the crest of one wave meets the trough of another?|The wave doubles|The waves turn back|*They cancel each other|A crest pushes up and a trough pushes down; if they are equal the sum is zero. Two crests together make a bigger wave. This is called interference.
+elektrik
+İki yük arasındaki uzaklık iki katına çıkarsa aralarındaki kuvvet ne olur?|Yarıya iner|*Dörtte bire iner|Değişmez|Kuvvet uzaklığın karesiyle azalır: 2 × 2 = 4. Buna Coulomb yasası denir.
+If the distance between two charges doubles, what happens to the force?|It halves|*It drops to a quarter|It stays the same|The force falls with the square of the distance: 2 × 2 = 4. This is Coulomb's law.
+gaz
+Bir gazın sıcaklığı aslında neyi ölçer?|Moleküllerin sayısını|Moleküllerin büyüklüğünü|*Moleküllerin ne kadar hızlı hareket ettiğini|Sıcak gazda moleküller ortalama olarak daha hızlıdır. Duvara daha sert çarptıkları için basınç da artar.
+What does the temperature of a gas really measure?|How many molecules there are|How big the molecules are|*How fast the molecules move|In a hot gas the molecules are faster on average. They also hit the walls harder, so the pressure rises.
+optik
+Cam prizma beyaz ışığı neden renklere ayırır?|*Her renk camda farklı miktarda kırılır|Cam ışığı boyar|Cam bazı renkleri üretir|Mor ışık kırmızıdan biraz daha çok kırılır. Renkler beyaz ışığın içinde zaten vardır, prizma yalnızca onları ayırır.
+Why does a glass prism split white light into colours?|*Each colour bends by a different amount|The glass dyes the light|The glass makes new colours|Violet light bends slightly more than red. The colours are already in the white light; the prism only separates them.
+kuantum
+Bir elektron, enerjisinin yetmediği bir duvarın öbür tarafında bulunabilir mi?|Hayır, hiçbir zaman|*Evet, küçük bir olasılıkla|Yalnızca duvar kırılırsa|Elektronun dalgası duvarın içinde hızla söner ama sıfırlanmaz. Buna tünelleme denir; flash bellekler bununla çalışır.
+Can an electron turn up behind a wall it has too little energy to cross?|No, never|*Yes, with a small probability|Only if the wall breaks|The electron's wave fades quickly inside the wall but never reaches zero. This is tunnelling, and flash memory relies on it.
+gorelilik
+Hızla giden bir saat, duran birine göre nasıl işler?|Daha hızlı|Aynı hızda|*Daha yavaş|Işık hızı herkes için aynı olduğundan zaman esner. GPS uydularının saatleri bu yüzden düzeltilir.
+How does a fast-moving clock run, seen by someone at rest?|Faster|At the same rate|*Slower|Because the speed of light is the same for everyone, time has to stretch. GPS satellite clocks are corrected for this.
+ruzgar
+Uçak kanadı uçağı nasıl havada tutar?|*Havayı aşağı iter, hava da onu yukarı iter|Havadan hafiftir|Altında sıcak hava birikir|Eğik duran kanat havayı aşağı yönlendirir. Çok fazla eğilirse akış kanattan kopar ve tutunamaz.
+How does a wing keep a plane in the air?|*It pushes air down, and the air pushes it up|It is lighter than air|Hot air collects beneath it|A tilted wing turns the air downwards. Tilt it too far and the flow breaks away: the wing stalls.
+devre
+Bir pile iki aynı ampul seri bağlanırsa, tek ampule göre nasıl yanarlar?|Daha parlak|*Daha sönük|Aynı parlaklıkta|Seri bağlamada pilin itişi ikisi arasında paylaşılır. Paralel bağlasaydın ikisi de parlak yanardı.
+Two identical bulbs are wired in series to a battery. Compared with one bulb, how do they glow?|Brighter|*Dimmer|The same|In series the bulbs share the battery's push. Wire them in parallel and both glow brightly.
+manyetizma
+Pusulanın kuzeyi gösteren ucu neden kuzeye döner?|Kuzey Yıldızı çeker|Kutuplar soğuktur|*Dünya dev bir mıknatıs gibi davranır|Zıt kutuplar çeker. Coğrafi kuzeyin yakınındaki kutup aslında manyetik güney kutbudur.
+Why does a compass needle point north?|The North Star pulls it|The poles are cold|*The Earth behaves like a giant magnet|Opposite poles attract. The pole near geographic north is in fact a magnetic south pole.
+roket
+Uzay istasyonu neden yere düşmez?|Orada yerçekimi yoktur|*Düşer, ama yan hızı o kadar büyüktür ki yeri ıskalar|Motorları sürekli çalışır|Saniyede yaklaşık 7,7 km hızla gider. O düştükçe Dünya'nın yüzeyi de altından kıvrılır: yörünge budur.
+Why doesn't the space station fall to the ground?|There is no gravity up there|*It does fall, but moves sideways so fast that it misses|Its engines run all the time|It travels at about 7.7 km per second. As it falls, the Earth's surface curves away beneath it: that is an orbit.
+karadelik
+Işık bir kara deliğin yakınından geçerken ne yapar?|*Yolu bükülür|Hızlanır|Hiç etkilenmez|Kütle uzayı büker, ışık da bükülmüş yolu izler. Çok yaklaşan ışık bir daha çıkamaz.
+What does light do as it passes near a black hole?|*Its path bends|It speeds up|Nothing at all|Mass bends space and light follows the bent path. Light that gets too close never comes out.
+ses
+Gitar telini ortasından tutup yarısını çalarsan nota ne olur?|Bir oktav kalınlaşır|*Bir oktav incelir|Değişmez|Tel yarıya inince titreşim iki kat hızlanır. İki kat frekans, bir oktav yukarısı demektir.
+You press a guitar string at its middle and play half of it. What happens to the note?|It drops an octave|*It rises an octave|It stays the same|Half the length vibrates twice as fast. Twice the frequency means one octave higher.
+egik-atis
+Hava direnci yoksa düz zeminde topu en uzağa hangi açı gönderir?|30 derece|*45 derece|60 derece|30 ve 60 derece aynı yere düşer, 45 ikisini de geçer. Hava direnci varsa en iyi açı 45'in altına iner.
+Without air resistance, which angle throws a ball farthest on flat ground?|30 degrees|*45 degrees|60 degrees|30 and 60 degrees land in the same spot, and 45 beats both. With air resistance the best angle is below 45.
+egik-duzlem
+Eğimi yavaş yavaş artan rampada hangi kutu önce kayar? Malzemeleri aynı.|Ağır olan|Hafif olan|*Aynı açıda kayarlar|Ağır kutu aşağı daha çok çekilir ama yüzeye de daha çok basar. İkisi birbirini götürür; açıyı yalnızca sürtünme katsayısı belirler.
+A ramp is tilted slowly. Which box slides first, if they are made of the same material?|The heavy one|The light one|*Both at the same angle|The heavy box is pulled down harder but also presses harder on the surface. The two cancel; only the friction coefficient sets the angle.
+carpisma
+Çarpışan iki araba birbirine yapışırsa hangisi değişmeden kalır?|Hareket enerjisi|*Toplam momentum|Her birinin hızı|Enerjinin bir kısmı ısıya, sese ve ezilmeye gider. Momentum ise dışarıdan itme olmadıkça her çarpışmada korunur.
+Two carts collide and stick together. What stays unchanged?|Kinetic energy|*Total momentum|The speed of each cart|Some of the energy turns into heat, sound and deformation. Momentum is conserved in every collision unless something outside pushes.
+newton-besigi
+Newton beşiğinde iki bilye bırakırsan karşıdan kaç bilye kalkar?|Bir bilye, iki kat hızla|*İki bilye, aynı hızla|Beş bilye, yavaşça|Bir bilye iki kat hızla çıksaydı momentum tutardı ama enerji iki katına çıkardı. İkisini birden koruyan yol budur.
+You release two balls on a Newton's cradle. How many swing out on the other side?|One ball, twice as fast|*Two balls, at the same speed|Five balls, slowly|One ball at double speed would keep the momentum but double the energy. This is the way to conserve both.
+yay
+Yayı daha çok çekip bırakırsan bir gidip gelme süresi ne olur?|Uzar|Kısalır|*Değişmez|Çok çekilen yay daha uzun yol alır ama daha güçlü geri çeker. Süre yalnızca kütleye ve yayın sertliğine bağlıdır.
+You stretch a spring further before letting go. What happens to the time of one swing?|It gets longer|It gets shorter|*It stays the same|The mass travels further but is pulled back harder. The time depends only on the mass and the stiffness of the spring.
+serbest-dusus
+Havasız bir odada tüy ile bovling topu aynı anda bırakılırsa hangisi önce düşer?|Bovling topu|Tüy|*Aynı anda düşerler|Ağır cisim daha çok çekilir ama hızlandırılması da o kadar zordur. 1971'de Ay'da çekiç ve tüyle denendi, birlikte düştüler.
+In a room with no air, a feather and a bowling ball are dropped together. Which lands first?|The bowling ball|The feather|*They land together|A heavy object is pulled harder but is also harder to speed up. It was tried on the Moon in 1971 with a hammer and a feather: they fell together.
+ipte-dalga
+İpin ucunu sallayınca dalga ilerler. Peki ipin parçaları ne yapar?|*Yalnızca aşağı yukarı oynar|Dalgayla birlikte ilerler|Hiç kıpırdamaz|İlerleyen şey ipin kendisi değil, şeklidir. Stadyumdaki Meksika dalgasında da kimse yerinden ayrılmaz.
+You shake the end of a rope and a wave travels along it. What do the pieces of rope do?|*They only move up and down|They travel with the wave|They do not move at all|What travels is the shape, not the rope itself. In a stadium wave nobody leaves their seat either.
+fourier
+Keman ile flüt aynı notayı çalınca neden farklı duyulur?|Biri daha yüksek sesle çalar|*Temel sese eşlik eden tiz seslerin miktarı farklıdır|Notaların frekansı farklıdır|Her nota, bir temel ses ile onun katlarının karışımıdır. Karışım çalgıdan çalgıya değişir.
+Why do a violin and a flute sound different on the same note?|One plays louder|*The mix of higher tones on top of the note differs|The notes have different frequencies|Every note is a mixture of a base tone and its multiples. The mixture changes from instrument to instrument.
+maddenin-halleri
+Katı bir maddenin tanecikleri ne yapar?|Hiç kıpırdamaz|Serbestçe uçar|*Yerinde titreşir|Katıda her tanecik komşularının arasında titrer. Isındıkça titreşim büyür, sonunda yerinden ayrılır ve madde erir.
+What do the particles of a solid do?|They do not move at all|They fly around freely|*They vibrate in place|In a solid each particle jiggles between its neighbours. Heating makes the jiggling stronger until they break loose and the solid melts.
+kaldirma-kuvveti
+Demir batarken demirden yapılmış gemi neden yüzer?|Geminin demiri özeldir|*İçindeki hava ortalama yoğunluğunu düşürür|Motoru onu yukarı iter|Bir cisim ortalama yoğunluğu suyunkinden küçükse yüzer. Geminin içi büyük ölçüde havadır.
+Iron sinks, so why does an iron ship float?|Ships use special iron|*The air inside lowers its average density|The engine pushes it up|An object floats if its average density is lower than that of water. A ship is mostly air inside.
+induksiyon
+Bobinin içinde duran bir mıknatıs elektrik üretir mi?|Evet, sürekli üretir|*Hayır, hareket etmesi gerekir|Yalnızca çok güçlüyse|Gerilimi doğuran, bobinden geçen alanın değişmesidir. Barajlardaki jeneratörler bu yüzden döner.
+Does a magnet sitting still inside a coil generate electricity?|Yes, all the time|*No, it has to move|Only if it is very strong|Voltage comes from a change in the magnetic field through the coil. That is why the generators in dams spin.
+fotoelektrik
+Kırmızı ışığı çok parlatırsan sodyumdan elektron kopar mı?|Evet, yeterince parlaksa|*Hayır, ne kadar parlak olursa olsun|Yalnızca karanlıkta|Işık enerjisini paketler hâlinde verir ve kırmızı ışığın paketi küçüktür. Parlaklık yalnızca paket sayısını artırır.
+If you make red light very bright, will it knock electrons out of sodium?|Yes, if it is bright enough|*No, however bright it is|Only in the dark|Light delivers its energy in packets, and a red packet is too small. Brightness only raises the number of packets.
+orbitaller
+Elektron çekirdeğin çevresinde nasıl bulunur?|Gezegen gibi bir çember çizer|Çekirdeğe yapışıktır|*Belli bir yolu yoktur, bir olasılık bulutu gibidir|Bulutun parlak yeri, elektronu bulma olasılığının yüksek olduğu yerdir.
+How does an electron exist around the nucleus?|It circles like a planet|It is stuck to the nucleus|*It has no fixed path; it is like a cloud of probability|The bright part of the cloud is where the electron is most likely to be found.
+yari-omur
+Yarı ömrü 10 yıl olan bir maddenin 20 yıl sonra ne kadarı kalır?|Hiçbiri|*Dörtte biri|Yarısı|İlk 10 yılda yarısı, sonraki 10 yılda kalanın yarısı bozunur: 1/2 × 1/2 = 1/4.
+A substance has a half-life of 10 years. How much is left after 20 years?|None|*A quarter|Half|Half decays in the first 10 years, and half of the rest in the next 10: 1/2 × 1/2 = 1/4.
+renk-karistirma
+Kırmızı ışık ile yeşil ışık üst üste gelirse hangi rengi görürsün?|Kahverengi|*Sarı|Mor|Işık karıştırmak boya karıştırmaya benzemez. Telefon ekranın da sarıyı kırmızı ve yeşil noktalarla yapar.
+Red light and green light overlap. Which colour do you see?|Brown|*Yellow|Purple|Mixing light is not like mixing paint. Your phone screen also makes yellow from red and green dots.
+gokkusagi
+Gökkuşağını görmek için Güneş nerede olmalı?|Tam önünde|*Arkanda|Tam tepende|Işık damlanın içinden yansıyıp sana geri döner. Bu yüzden Güneş arkanda, yağmur önünde olmalıdır.
+Where must the Sun be for you to see a rainbow?|Right in front of you|*Behind you|Directly overhead|Light bounces inside the raindrop and comes back to you. So the Sun must be behind you and the rain in front.
+ay-evreleri
+Ay neden bazen yarım görünür?|Dünya'nın gölgesi düşer|Bulutlar örter|*Aydınlık yarısının yalnızca bir kısmını görürüz|Ay'ın hep yarısı aydınlıktır, bakış açımız değişir. Dünya'nın gölgesi düşünce olan şey ay tutulmasıdır.
+Why does the Moon sometimes look like a half?|The Earth's shadow falls on it|Clouds cover it|*We see only part of its sunlit side|Half of the Moon is always lit; our viewing angle changes. When the Earth's shadow falls on it, that is a lunar eclipse.
+mevsimler
+Yaz neden sıcaktır?|Dünya Güneş'e yaklaşır|*Dünya'nın ekseni eğiktir|Güneş daha çok yanar|Dünya Güneş'e en çok ocak başında yaklaşır. Yazın ışık daha dik gelir ve gündüz uzundur.
+Why is summer warm?|The Earth gets closer to the Sun|*The Earth's axis is tilted|The Sun burns harder|The Earth is closest to the Sun in early January. In summer the light falls more steeply and the days are long.
+periyodik-tablo
+Periyodik tabloda aynı sütundaki elementlerin ortak yanı nedir?|Renkleri aynıdır|*Benzer davranırlar|Ağırlıkları aynıdır|En dış kabuklarında benzer sayıda elektron vardır. Kimyasal davranışı da bu elektronlar belirler.
+What do elements in the same column of the periodic table share?|The same colour|*Similar behaviour|The same weight|They have a similar number of electrons in the outermost shell, and those electrons decide the chemistry.
+molekul-sekilleri
+Su molekülünün şekli nasıldır?|Dümdüz|*Bükük|Halka|Oksijendeki bağ yapmayan elektron çiftleri hidrojenleri bir yana iter. Molekülün artı ve eksi ucu bu sayede oluşur.
+What shape is a water molecule?|Straight|*Bent|A ring|Unshared electron pairs on the oxygen push the hydrogens to one side. That is what gives the molecule a positive and a negative end.
+dogal-secilim
+İngiltere'de güveler 1800'lerde neden koyulaştı?|İs onları boyadı|*Açık renkliler daha çok avlandı|Kendileri renk değiştirmeyi seçti|Kararan ağaçlarda koyu güveler saklanabildi ve daha çok yavru bıraktı. Hava temizlenince süreç geri döndü.
+Why did moths in England become darker in the 1800s?|Soot dyed them|*More of the pale ones were eaten|They chose to change colour|On darkened trees the dark moths could hide and left more offspring. When the air cleared, the trend reversed.
+salgin
+Herkes aşılı olmasa da salgın nasıl durabilir?|Virüs yorulur|*Yeterince kişi bağışıksa hastalık yayılacak yol bulamaz|Hava ısınır|Bir hasta ortalama birden az kişiye bulaştırınca salgın söner. Buna sürü bağışıklığı denir.
+How can an epidemic stop even if not everyone is vaccinated?|The virus gets tired|*With enough immune people the disease finds no path|The weather warms up|Once each patient infects fewer than one person on average, the epidemic fades. This is herd immunity.
+birim-cember
+Yarıçapı 1 olan çemberde dönen noktanın yüksekliği neye eşittir?|*Açının sinüsüne|Açının tanjantına|Çemberin alanına|Yükseklik sinüs, yana uzaklık kosinüstür. Yüksekliği zamana göre çizersen sinüs dalgası çıkar.
+A point moves around a circle of radius 1. What is its height equal to?|*The sine of the angle|The tangent of the angle|The area of the circle|The height is the sine, the sideways distance the cosine. Plot the height over time and you get a sine wave.
+turev-integral
+Yol-zaman grafiğinde eğrinin dikliği neyi verir?|*Hızı|Uzaklığı|Kütleyi|Diklik, yolun ne kadar çabuk değiştiğidir. Buna türev denir ve yolun türevi hızdır.
+On a distance–time graph, what does the steepness of the curve tell you?|*The speed|The distance|The mass|Steepness is how quickly the distance changes. That is the derivative, and the derivative of distance is speed.
+fraktal
+Mandelbrot kümesinin kıyısına yaklaştıkça ne görürsün?|Düz bir çizgi|*Hep yeni ayrıntı|Boşluk|Bütün şekil tek bir kuraldan çıkar: karesini al, sayıyı ekle, tekrarla. Kıyısında ayrıntı hiç bitmez.
+What do you see as you zoom into the edge of the Mandelbrot set?|A straight line|*New detail, always|Empty space|The whole shape comes from one rule: square it, add the number, repeat. Its edge never runs out of detail.
+galton
+Çivili bir tahtadan binlerce bilye bırakılırsa en çok nerede birikirler?|*Ortada|Kenarlarda|Her yere eşit|Ortaya yüzlerce farklı yoldan, kenara ise tek yoldan gidilir. Ortaya çıkan şekle çan eğrisi denir.
+Thousands of balls fall through a board of pins. Where do most of them land?|*In the middle|At the edges|Evenly everywhere|Hundreds of different routes lead to the middle but only one to the edge. The shape that appears is the bell curve.
+siralama
+Yavaş bir sıralama yönteminde sayı adedi iki katına çıkarsa iş kaç katına çıkar?|İki|*Yaklaşık dört|On|Basit yöntemler hemen her sayıyı ötekilerle karşılaştırır: 2 × 2 = 4. Hızlı yöntemler bu yüzden önemlidir.
+With a slow sorting method, how much more work is twice as many numbers?|Twice|*About four times|Ten times|Simple methods compare almost every number with the others: 2 × 2 = 4. That is why fast methods matter.
+sinir-agi
+Yapay sinir ağı nasıl öğrenir?|Kuralları insan tek tek yazar|*Her yanlışta bağlantılarını biraz değiştirir|İnternetten cevabı bakar|Tahmin eder, hatasını ölçer ve ağırlıklarını azıcık düzeltir. Bunu binlerce kez yapar.
+How does an artificial neural network learn?|A person writes every rule|*It adjusts its connections a little after each mistake|It looks up the answer online|It guesses, measures its error and corrects its weights slightly. It does this thousands of times.
+kaykay-parki
+Sürtünme yoksa kaykaycı, başladığı yerden daha yükseğe çıkabilir mi?|Evet, hızlanırsa|*Hayır|Yalnızca hafifse|Yükseklik enerjisi hıza, hız yeniden yüksekliğe dönüşür. Toplam değişmediği için başlangıç yüksekliği aşılmaz.
+With no friction, can a skater roll higher than the starting point?|Yes, with enough speed|*No|Only if light|Height turns into speed and speed back into height. The total never changes, so the starting height cannot be beaten.
+cam-kirma
+Bir ses kadehi nasıl kırabilir?|Çok tiz olduğu için|*Kadehin kendi notasında çaldığı için|Camı ısıttığı için|Ses kadehin doğal frekansına uyarsa her itiş bir öncekine eklenir. Buna rezonans denir.
+How can a sound break a wine glass?|By being very high|*By matching the glass's own note|By heating the glass|If the sound matches the glass's natural frequency, each push adds to the last. This is resonance.
+isi-iletimi
+Metal kaşık sıcak çorbada neden tahta kaşıktan çabuk ısınır?|Metal daha ağırdır|*Metaldeki serbest elektronlar ısıyı hızla taşır|Tahta ısıyı yansıtır|Tahtada serbest elektron yoktur. Bakır ısıyı tahtadan iki bin kattan fazla iyi iletir.
+Why does a metal spoon heat up faster than a wooden one in hot soup?|Metal is heavier|*Free electrons in metal carry heat quickly|Wood reflects heat|Wood has no free electrons. Copper conducts heat more than two thousand times better than wood.

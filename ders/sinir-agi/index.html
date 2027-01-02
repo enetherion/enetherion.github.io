@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<!-- araclar/ders-uret.mjs üretir, elle değiştirme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yapay sinir ağı nasıl öğrenir? · Enetherion</title>
+<meta name="description" content="Her yanlışta bağlantılarını biraz değiştirir. Tahmin eder, hatasını ölçer ve ağırlıklarını azıcık düzeltir. Bunu binlerce kez yapar.">
+<link rel="canonical" href="https://enetherion.com/ders/sinir-agi/">
+<link rel="alternate" hreflang="tr" href="https://enetherion.com/ders/sinir-agi/">
+<link rel="alternate" hreflang="en" href="https://enetherion.com/learn/neural-network-playground/">
+<link rel="alternate" hreflang="x-default" href="https://enetherion.com/learn/neural-network-playground/">
+<meta property="og:site_name" content="Enetherion">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://enetherion.com/ders/sinir-agi/">
+<meta property="og:title" content="Yapay sinir ağı nasıl öğrenir?">
+<meta property="og:description" content="Her yanlışta bağlantılarını biraz değiştirir. Tahmin eder, hatasını ölçer ve ağırlıklarını azıcık düzeltir. Bunu binlerce kez yapar.">
+<meta property="og:image" content="https://enetherion.com/kapak/sinir-agi.webp">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="400">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/sosyal/ders.css">
+<link rel="stylesheet" href="/sosyal/tema.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Yapay sinir ağı nasıl öğrenir?","alternateName":"Sinir Ağı Oyun Alanı","description":"Nöron ekle, ağın iki rengi ayırmayı öğrenmesini izle.","url":"https://enetherion.com/ders/sinir-agi/","image":"https://enetherion.com/kapak/sinir-agi.webp","inLanguage":"tr","learningResourceType":"Lesson","typicalAgeRange":"15-","about":"Bilgisayar ve yapay zekâ","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Enetherion","url":"https://enetherion.com/","logo":"https://enetherion.com/ikon-512.png"},"hasPart":{"@type":"LearningResource","name":"Sinir Ağı Oyun Alanı","url":"https://enetherion.com/sinir-agi/?lang=tr","learningResourceType":"Interactive simulation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dersler","item":"https://enetherion.com/ders/"},{"@type":"ListItem","position":2,"name":"Yapay sinir ağı nasıl öğrenir?","item":"https://enetherion.com/ders/sinir-agi/"}]}]}</script>
+<script src="/sosyal/hata.js" defer></script>
+</head>
+<body>
+<main class="ders">
+<div class="ust"><a class="marka" href="/?lang=tr"><img src="/favicon.svg" alt="" width="26" height="26">ENETHERION</a><a href="/learn/neural-network-playground/" hreflang="en" lang="en">English</a></div>
+<p class="etk">Bilgisayar ve yapay zekâ · Lise ve üstü</p>
+<h1>Yapay sinir ağı nasıl öğrenir?</h1>
+<section class="sor" data-soru="1"><fieldset><legend>Önce tahmin et</legend>
+<button type="button" class="sik" disabled><b>A</b><span>Kuralları insan tek tek yazar</span></button>
+<button type="button" class="sik" disabled><b>B</b><span>Her yanlışta bağlantılarını biraz değiştirir</span></button>
+<button type="button" class="sik" disabled><b>C</b><span>İnternetten cevabı bakar</span></button>
+</fieldset><p class="cev" data-a="Tahmin eder, hatasını ölçer ve ağırlıklarını azıcık düzeltir. Bunu binlerce kez yapar." aria-live="polite" hidden></p><details class="cvp"><summary>Cevabı göster</summary><b>Doğru cevap: Her yanlışta bağlantılarını biraz değiştirir.</b> Tahmin eder, hatasını ölçer ve ağırlıklarını azıcık düzeltir. Bunu binlerce kez yapar.</details></section>
+<a class="sah" href="/sinir-agi/?lang=tr"><img src="/kapak/sinir-agi.webp" alt="Sinir Ağı Oyun Alanı: deneyinden bir görüntü" width="640" height="400"></a>
+<p class="gir"><b>Sinir Ağı Oyun Alanı.</b> Nöron ekle, ağın iki rengi ayırmayı öğrenmesini izle.</p>
+<div class="dgm"><a class="bir" href="/sinir-agi/?lang=tr">Deneyi aç</a><button type="button" id="yazdir" hidden>Çalışma kâğıdını yazdır</button></div>
+<section class="met"><h2>Nasıl çalışır?</h2>
+<p>Ağa iki sayı veriyoruz: noktanın yeri. O da altın mı mavi mi olduğunu tahmin ediyor. Her yanlışta çizgilerin kalınlığını (ağırlıkları) biraz değiştiriyor. Öğrenme dediğimiz bu.</p>
+<p>Tek nöron yalnızca düz bir çizgi çekebilir; halkayı ayıramaz. Birkaç nöron çizgilerini birleştirince kapalı bir şekil çıkar. Daha çok katman, daha karmaşık sınırlar demektir.</p>
+<p>Yazı yazan ve resim tanıyan yapay zekâlar da aynı yöntemi kullanır; yalnızca ayarlanan sayı onlarca değil, milyarlarcadır. Buradaki başarı, ağın hiç görmediği 200 nokta ile ölçülür.</p>
+</section>
+<section><h2>Kendin dene</h2><ol class="adm"><li><b>Deneyi aç.</b> Hesap ya da kurulum gerekmez, telefonda ve bilgisayarda çalışır.</li><li><b>Tek bir ayarı değiştir.</b> Ne olacağını önce tahmin et, sonra bak. Her seferinde yalnızca bir şeyi değiştir ki nedenini görebilesin.</li><li><b>Ölçümleri izle.</b> Sayılar tahminini destekliyor mu? Desteklemiyorsa yukarıdaki açıklamayı yeniden oku.</li></ol></section>
+<section><h2>Bunlara da bak</h2><div class="ben"><a href="/ders/genetik-roketler/"><img src="/kapak/genetik-roketler.webp" alt="" width="640" height="400" loading="lazy">Evrimleşen roketler hedefe giden yolu nasıl bulur?</a><a href="/ders/mantik-kapilari/"><img src="/kapak/mantik-kapilari.webp" alt="" width="640" height="400" loading="lazy">VE kapısı ne zaman 1 verir?</a><a href="/ders/siralama/"><img src="/kapak/siralama.webp" alt="" width="640" height="400" loading="lazy">Yavaş bir sıralama yönteminde sayı adedi iki katına çıkarsa iş kaç katına çıkar?</a></div></section>
+<section><h2>Kendi sitene ekle</h2><p class="gir">Bu deneyi blogunda, okul sitende ya da ders notunda ücretsiz gösterebilirsin. Kodu kopyalayıp sayfana yapıştır.</p><textarea class="kod" readonly spellcheck="false" aria-label="Kendi sitene ekle">&lt;iframe src=&quot;https://enetherion.com/sinir-agi/?lang=tr&amp;amp;gom=1&quot; title=&quot;Sinir Ağı Oyun Alanı&quot; width=&quot;100%&quot; height=&quot;600&quot; style=&quot;border:0;border-radius:10px&quot; loading=&quot;lazy&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://enetherion.com/ders/sinir-agi/&quot;&gt;Sinir Ağı Oyun Alanı · Enetherion&lt;/a&gt;&lt;/p&gt;</textarea><div class="dgm"><button type="button" id="kopya" hidden>Kodu kopyala</button></div></section>
+<nav class="alt"><a href="/?lang=tr">Ana sayfa</a><a href="/ders/">Dersler</a><a href="/soru/?lang=tr">Günün sorusu</a><a href="/ogretmen/">Öğretmenler için</a><a href="/sosyal/gizlilik.html?lang=tr">Gizlilik</a><a href="/sosyal/kosullar.html?lang=tr">Koşullar</a></nav>
+</main>
+<div class="kagit"><div class="kim"><span>Ad soyad:</span><span>Sınıf:</span><span>Tarih:</span></div><h1>Yapay sinir ağı nasıl öğrenir?</h1><h2>1. Tahminin</h2><ol><li>Kuralları insan tek tek yazar</li><li>Her yanlışta bağlantılarını biraz değiştirir</li><li>İnternetten cevabı bakar</li></ol><p>Neden böyle düşünüyorsun?</p><i></i><i></i><i></i><h2>2. Deneyi yap ve gördüğünü yaz</h2><i></i><i></i><i></i><i></i><i></i><h2>3. Tahminin tuttu mu? Kendi cümlelerinle açıkla</h2><i></i><i></i><i></i><i></i><i></i><p class="adr">Deneyin adresi: enetherion.com/ders/sinir-agi/</p></div>
+<script src="/sosyal/tema.js"></script>
+<script src="/sosyal/ders.js"></script>
+<script src="/sosyal/cerez.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+</body>
+</html>

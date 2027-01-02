@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Question of the day · Enetherion</title>
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="stylesheet" href="/sosyal/ders.css">
+<style>
+  .say { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:36px 0 0; }
+  .say div { padding:16px 0; } .say div + div { padding-left:18px; border-left:1px solid var(--line); }
+  .say b { display:block; font:600 28px/1.1 var(--serif); } .say span { font-size:13.5px; color:var(--muted); }
+  .hafta { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin:20px 0 0; } .hafta div { text-align:center; font-size:12.5px; color:var(--muted); }
+  .hafta i { display:block; height:8px; border-radius:2px; background:rgba(255,255,255,.09); margin-bottom:8px; } .hafta .d i { background:#6fbf8f; } .hafta .y i { background:#e5675a; } .hafta .b { color:var(--text); }
+  .son { margin-top:22px; min-height:0; } #kok { min-height:88vh; } .not2 { color:#8d9096; font-size:13.5px; margin:22px 0 0; }
+</style>
+<link rel="stylesheet" href="/sosyal/tema.css">
+<!--META-->
+<meta name="description" content="One science question a day. Predict, keep your streak, then run the experiment and see the answer yourself. Her gün bir bilim sorusu. Tahmin et, serini sürdür, sonra deneyi yapıp cevabı kendin gör.">
+<link rel="alternate" hreflang="tr" href="https://enetherion.com/soru/?lang=tr">
+<link rel="alternate" hreflang="en" href="https://enetherion.com/soru/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://enetherion.com/soru/">
+<script>(()=>{const l=/[?&]lang=(tr|en)/.exec(location.search),c=document.createElement("link");c.rel="canonical";c.href="https://enetherion.com/soru/"+(l?"?lang="+l[1]:"");document.head.append(c)})()</script>
+<meta property="og:site_name" content="Enetherion">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enetherion.com/soru/">
+<meta property="og:title" content="Question of the day · Günün sorusu">
+<meta property="og:description" content="One science question a day. Predict, keep your streak, then run the experiment and see the answer yourself.">
+<meta property="og:image" content="https://enetherion.com/kapak/paylas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/sosyal/yazi/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/sosyal/yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Question of the day","alternateName":"Günün sorusu","description":"One science question a day. Predict, keep your streak, then run the experiment and see the answer yourself.","url":"https://enetherion.com/soru/","inLanguage":["tr","en"],"isPartOf":{"@type":"WebSite","name":"Enetherion","url":"https://enetherion.com/"}}</script>
+<script src="/sosyal/hata.js" defer></script>
+<script src="/sosyal/dil.js?v=6"></script>
+<!--/META-->
+</head>
+<body>
+<!--NOS--><noscript><h1>Günün sorusu · Question of the day</h1><p>Her gün bir bilim sorusu. Tahmin et, serini sürdür, sonra deneyi yapıp cevabı kendin gör.</p><p>One science question a day. Predict, keep your streak, then run the experiment and see the answer yourself.</p><p>Bu sayfa için JavaScript açık olmalı. / This page needs JavaScript.</p></noscript><!--/NOS-->
+<main id="kok" class="ders" data-keep></main>
+<script src="/sosyal/deneyler.js"></script>
+<script src="/sosyal/sorular.js"></script>
+<script src="/sosyal/dersler.js"></script>
+<script src="/sosyal/gunun.js"></script>
+<script src="/sosyal/tema.js"></script>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search), M = document.querySelector("#kok");
+  let lang = q.get("lang") === "tr" || (!q.get("lang") && !window.DIL && (navigator.language || "").startsWith("tr")) ? "tr" : "en";
+  const T = { tr: { t: "Günün sorusu", ana: "Ana sayfa", dogru: "Doğru. ", yanlis: "Doğru cevap: ", ac: "Deneyi aç ve gör", pay: "Sonucu paylaş", kop: "Kopyalandı", oku: "Açıklamanın tamamı", seri: "gün üst üste", cev: "yanıtlanan", dog: "doğru", yarin: "Yeni soru gece yarısı gelir.", gec: "Kaçırdıkların", ders: "Bütün sorular", not: "Yanıtların yalnızca bu cihazda saklanır.", pm: (s) => "Enetherion günün sorusu, " + s, ps: (n) => n + " gündür üst üste" },
+    en: { t: "Question of the day", ana: "Home", dogru: "Correct. ", yanlis: "The answer: ", ac: "Open the experiment and see", pay: "Share your result", kop: "Copied", oku: "Full explanation", seri: "days in a row", cev: "answered", dog: "correct", yarin: "A new question arrives at midnight.", gec: "Ones you missed", ders: "All questions", not: "Your answers are stored on this device only.", pm: (s) => "Enetherion question of the day, " + s, ps: (n) => n + (n === 1 ? " day" : " days") + " in a row" } };
+  const el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const k in a) k === "class" ? (e.className = a[k]) : k.startsWith("on") ? (e[k] = a[k]) : e.setAttribute(k, a[k]); e.append(...c.filter((x) => x != null)); return e; };
+  const gunNo = (g) => Math.floor(Date.UTC(g.getFullYear(), g.getMonth(), g.getDate()) / 864e5), gun = (k) => { const g = new Date(); g.setHours(12, 0, 0, 0); g.setDate(g.getDate() - k); return g; };
+  const oku = () => { try { const v = JSON.parse(localStorage.getItem("soru") || "{}"); return v && typeof v === "object" ? v : {}; } catch { return {}; } }; // { günNo: seçilen şık }
+  const yaz = (v) => { try { localStorage.setItem("soru", JSON.stringify(v)); } catch {} };
+  const ders = (id) => (lang === "tr" ? "/ders/" + id + "/" : "/learn/" + DERS_EN[id] + "/");
+  function ciz() {
+    const i = lang === "tr" ? 0 : 1, u = T[lang], v = oku(), B = gun(0), n = gunNo(B), d = gununDeneyi(B), s = SORULAR[d.id], sec = v[n], yerel = lang === "tr" ? "tr-TR" : "en-GB";
+    document.documentElement.lang = lang; document.title = u.t + " · Enetherion";
+    const tarih = B.toLocaleDateString(yerel, { day: "numeric", month: "long" });
+    const dil = el("button", { id: "lang", class: "ghost", type: "button", onclick: () => { lang = lang === "tr" ? "en" : "tr"; q.set("lang", lang); history.replaceState(null, "", "?" + q); ciz(); } });
+    const dogruMu = (k) => v[gunNo(gun(k))] === SORULAR[gununDeneyi(gun(k)).id].d, var_ = (k) => v[gunNo(gun(k))] !== undefined;
+    let seri = 0; for (let k = sec === undefined ? 1 : 0; var_(k); k++) seri++;
+    const hep = Object.keys(v).length, dg = Object.keys(v).filter((g) => { const t = new Date(g * 864e5), y = new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), 12); return v[g] === SORULAR[gununDeneyi(y).id].d; }).length;
+    const cev = el("p", { class: "cev", "aria-live": "polite" });
+    if (sec !== undefined) cev.append(el("b", {}, sec === s.d ? u.dogru : u.yanlis + s.c[s.d][i] + ". "), s.a[i]);
+    const siklar = s.c.map((x, j) => { const b = el("button", { type: "button", class: "sik" + (sec !== undefined && j === s.d ? " dogru" : sec === j ? " yanlis" : ""), onclick: () => { const w = oku(); if (w[n] !== undefined) return ciz(); w[n] = j; yaz(w); ciz(); M.querySelector(".cev").scrollIntoView({ block: "nearest", behavior: "smooth" }); } }, el("b", {}, "ABC"[j]), el("span", {}, x[i])); b.disabled = sec !== undefined; return b; });
+    const paylas = async (e) => { const b = e.currentTarget, kare = [6, 5, 4, 3, 2, 1, 0].map((k) => (!var_(k) ? "⬜" : dogruMu(k) ? "🟩" : "🟥")).join(""), m = u.pm(tarih) + "\n" + kare + "\n" + u.ps(seri), url = "https://enetherion.com/soru/?lang=" + lang;
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ text: m, url }); } catch {} return; }
+      try { await navigator.clipboard.writeText(m + "\n" + url); b.textContent = u.kop; setTimeout(() => (b.textContent = u.pay), 1800); } catch { prompt("", m + "\n" + url); } };
+    const kac = [1, 2, 3, 4, 5, 6].filter((k) => !var_(k));
+    M.replaceChildren(...[
+      el("div", { class: "ust" }, el("a", { href: "/?lang=" + lang }, "← " + u.ana), dil),
+      el("p", { class: "etk" }, u.t + " · " + tarih), el("h1", {}, s.s[i]),
+      el("section", { class: "sor" }, el("fieldset", {}, ...siklar), cev),
+      ...(sec === undefined ? [] : [
+        el("a", { class: "sah", href: "/" + d.id + "/?lang=" + lang }, el("img", { src: "/kapak/" + d.id + ".webp", alt: d.ad[i], width: 640, height: 400 })),
+        el("div", { class: "dgm" }, el("a", { class: "bir", href: "/" + d.id + "/?lang=" + lang }, u.ac), el("button", { type: "button", onclick: paylas }, u.pay), el("a", { href: ders(d.id) }, u.oku))]),
+      el("div", { class: "say" }, ...[[seri, u.seri], [hep, u.cev], [hep ? "%" + Math.round((dg / hep) * 100) : "–", u.dog]].map(([a, b]) => el("div", {}, el("b", {}, lang === "en" && String(a)[0] === "%" ? String(a).slice(1) + "%" : String(a)), el("span", {}, b)))),
+      el("div", { class: "hafta" }, ...[6, 5, 4, 3, 2, 1, 0].map((k) => el("div", { class: (var_(k) ? (dogruMu(k) ? "d" : "y") : "") + (k ? "" : " b") }, el("i"), gun(k).toLocaleDateString(yerel, { weekday: "short" })))),
+      el("p", { class: "not2" }, u.yarin + " " + u.not),
+      kac.length ? el("h2", {}, u.gec) : null, kac.length ? el("ul", { class: "lst" }, ...kac.map((k) => { const x = gununDeneyi(gun(k)); return el("li", {}, el("a", { href: ders(x.id) }, el("b", {}, SORULAR[x.id].s[i]), el("span", {}, gun(k).toLocaleDateString(yerel, { weekday: "long", day: "numeric", month: "long" })))); })) : null,
+      el("div", { class: "dgm", style: "margin-top:24px" }, el("a", { href: lang === "tr" ? "/ders/" : "/learn/" }, u.ders))].filter(Boolean));
+  }
+  ciz();
+  let bas = gunNo(new Date()); document.addEventListener("visibilitychange", () => { const n = gunNo(new Date()); if (!document.hidden && n !== bas) { bas = n; ciz(); } });
+})();
+</script>
+<div data-legal></div>
+<script src="../sosyal/cerez.js"></script>
+<script src="/sosyal/uygulama.js"></script>
+</body>
+</html>

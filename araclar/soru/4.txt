@@ -1,0 +1,108 @@
+es-zamanlilik
+İki olay birine göre aynı anda olmuşsa, hareket eden başkasına göre de öyle midir?|Evet, zaman herkes için aynıdır|*Hayır, olmayabilir|Yalnızca geceleri|Işık herkes için aynı hızda gider. Bu yüzden evrenin her yerinde geçerli tek bir “şimdi” yoktur.
+Two events happen at the same time for one person. Is that so for someone moving?|Yes, time is the same for all|*No, not necessarily|Only at night|Light travels at the same speed for everyone. So there is no single “now” for the whole universe.
+hizlari-toplama
+Işık hızının %60'ı ile giden roketten ileri doğru yine %60 hızla bir kapsül atılırsa kapsülün hızı yaklaşık ne olur?|Işık hızının %120'si|*Işık hızının %88'i|Işık hızının %60'ı|Büyük hızlarda düz toplama bozulur: (0,6 + 0,6) ÷ (1 + 0,36) ≈ 0,88. Sonuç ışığı asla geçmez.
+A rocket at 60% of light speed fires a capsule forward at 60%. How fast is the capsule, roughly?|120% of light speed|*88% of light speed|60% of light speed|At high speeds plain addition fails: (0.6 + 0.6) ÷ (1 + 0.36) ≈ 0.88. The result never passes light.
+kutlecekim-zamani
+Dağın tepesindeki saat, deniz kıyısındakine göre nasıl işler?|*Azıcık hızlı|Azıcık yavaş|Tam aynı|Kütleye yakın olan saat yavaşlar. Fark çok küçüktür ama GPS düzeltilmeseydi yerin her gün kilometrelerce kayardı.
+How does a clock on a mountain run compared with one at the seaside?|*Slightly faster|Slightly slower|Exactly the same|Clocks closer to a mass run slower. The difference is tiny, but without correction GPS would drift by kilometres a day.
+merkur-yorungesi
+Merkür'ün yörüngesindeki küçük kaymayı ne açıkladı?|Gizli bir gezegen|*Einstein'ın genel göreliliği|Güneş rüzgârı|Yıllarca Vulcan adlı görünmez bir gezegen arandı. 1915'te Einstein tam 43 açı saniyesini hesapladı.
+What explained the small drift in Mercury's orbit?|A hidden planet|*Einstein's general relativity|The solar wind|For years people searched for an unseen planet called Vulcan. In 1915 Einstein calculated exactly the 43 arcseconds.
+genisleyen-evren
+Galaksiler bizden uzaklaşıyorsa evrenin merkezi biz miyiz?|Evet|*Hayır, hangi galaksiden bakarsan bak aynı görünür|Merkez Güneş'tir|Kabaran hamurdaki üzümler gibi her galaksi ötekilerden uzaklaşır. Uzayan şey aradaki uzaydır.
+Galaxies are moving away from us. Are we the centre of the universe?|Yes|*No, it looks the same from any galaxy|The Sun is the centre|Like raisins in rising dough, every galaxy moves away from the others. It is the space between them that stretches.
+kepler-yasalari
+Gezegen Güneş'e yakınken nasıl hareket eder?|*Daha hızlı|Daha yavaş|Hep aynı hızda|Gezegeni Güneş'e bağlayan çizgi eşit sürede eşit alan tarar. Yakındayken bunun için hızlanması gerekir.
+How does a planet move when it is close to the Sun?|*Faster|Slower|Always at the same speed|The line joining planet and Sun sweeps equal areas in equal times. Close in, that means going faster.
+yercekimi-sapani
+Uzay aracı bir gezegenin yanından geçerken nasıl hız kazanır?|Gezegenin havasından|*Gezegenin hareketinden küçük bir pay alarak|Işığı yansıtarak|Gezegen de ölçülemeyecek kadar yavaşlar. Voyager 2 dört dev gezegeni böyle gezdi.
+How does a spacecraft gain speed by passing a planet?|From the planet's air|*By taking a small share of the planet's motion|By reflecting light|The planet slows by an amount too small to measure. Voyager 2 visited four giant planets this way.
+lagrange-noktalari
+James Webb Uzay Teleskobu nerede durur?|Ay'ın yüzeyinde|*Güneş ile Dünya'nın L2 noktasının çevresinde|Dünya'nın hemen üstünde|Orada çekimler ve dönmenin savurması dengelenir. Araç Dünya ile birlikte Güneş'in çevresinde döner.
+Where is the James Webb Space Telescope?|On the Moon|*Around the L2 point of the Sun and Earth|Just above the Earth|There the pulls and the swing of the rotation balance. The telescope circles the Sun together with the Earth.
+aya-inis
+Ay'a inerken neden paraşüt kullanılmaz?|Çok ağırdır|*Ay'da hava yoktur|Çekim yoktur|Paraşüt havayı yakalayarak yavaşlatır. Ay'da tek fren motordur ve yakıt sınırlıdır.
+Why aren't parachutes used to land on the Moon?|They are too heavy|*The Moon has no air|There is no gravity|A parachute slows you by catching air. On the Moon the engine is the only brake, and fuel is limited.
+uydu-cesitleri
+Çanak anten neden hep aynı yöne bakabilir?|Uydu yere bağlıdır|*Uydu, Dünya ile aynı sürede bir tur atar|Uydular hiç hareket etmez|35.786 km yükseklikte bir tur, Dünya'nın bir dönüşü kadar sürer. Uydu bu yüzden gökte duruyor gibi görünür.
+Why can a TV dish always point the same way?|The satellite is tied down|*The satellite orbits in the time the Earth turns once|Satellites never move|At 35,786 km one orbit takes as long as one turn of the Earth. So the satellite seems to hang still.
+yildiz-sallanmasi
+Uzaktaki bir yıldızın gezegeni, görünmese bile nasıl bulunur?|Sesinden|*Yıldızı hafifçe sallamasından|Kokusundan|Yıldız yaklaşırken ışığı maviye, uzaklaşırken kırmızıya kayar. 51 Pegasi b 1995'te böyle bulundu.
+How can an unseen planet of a distant star be found?|By its sound|*By the slight wobble it gives its star|By its smell|The star's light shifts to blue as it approaches and to red as it recedes. 51 Pegasi b was found this way in 1995.
+roche-siniri
+Bir uydu gezegenine çok yaklaşırsa ne olabilir?|Hızla uzaklaşır|*Parçalanıp halkaya dönüşebilir|Işık saçar|Gezegen yakın yüzü uzak yüzden daha güçlü çeker. Bu fark, uyduyu bir arada tutan çekimi yenebilir.
+What can happen to a moon that gets too close to its planet?|It shoots away|*It can break up into a ring|It starts to shine|The planet pulls the near side harder than the far side. That difference can beat the gravity holding the moon together.
+kuyruklu-yildiz
+Kuyruklu yıldızın kuyruğu hangi yöne bakar?|Geldiği yöne|*Güneş'in tersine|Dünya'ya|Kuyruğu Güneş rüzgârı ve ışığı iter. Bu yüzden uzaklaşırken kuyruk önden gider.
+Which way does a comet's tail point?|Where it came from|*Away from the Sun|Towards the Earth|The solar wind and sunlight push the tail. So when the comet leaves, its tail goes in front.
+tepkime-hizi
+Yiyecekler buzdolabında neden daha geç bozulur?|Hava girmez|*Soğukta tepkimeler yavaşlar|Karanlıktır|Moleküllerin tepkimesi için yeterince sert çarpışması gerekir. Soğukta bu çarpışmalar çok azalır.
+Why does food keep longer in a fridge?|No air gets in|*Reactions slow down in the cold|It is dark|Molecules have to collide hard enough to react. In the cold such collisions become rare.
+kimyasal-denge
+Kimyasal dengede tepkimeler durmuş mudur?|Evet, tamamen|*Hayır, iki yön eşit hızda sürer|Yalnızca biri durur|Miktarlar değişmediği için durmuş gibi görünür. Denge bozulursa sistem bozana karşı koyar.
+Have the reactions stopped in chemical equilibrium?|Yes, completely|*No, both directions go on at equal rates|Only one has stopped|The amounts do not change, so it looks still. Disturb the balance and the system pushes back.
+aktiflesme-enerjisi
+Katalizör bir tepkimeyi nasıl hızlandırır?|Isı ekler|*Aşılması gereken enerji tepesini alçaltır|Daha çok enerji çıkarır|Açığa çıkan enerji aynı kalır ve katalizör harcanmaz. Vücudundaki enzimler de böyle çalışır.
+How does a catalyst speed up a reaction?|It adds heat|*It lowers the energy hill to climb|It releases more energy|The energy released stays the same and the catalyst is not used up. The enzymes in your body work this way.
+kimyasal-bag
+Sofra tuzunda sodyum ile kloru bir arada tutan nedir?|Yapışkan bir madde|Elektronları eşit paylaşmaları|*Zıt yüklerin çekimi|Sodyum bir elektronunu klora verir. Biri artı, öbürü eksi yüklü kalır: iyonik bağ.
+What holds sodium and chlorine together in table salt?|Something sticky|Sharing electrons equally|*The attraction of opposite charges|Sodium gives one electron to chlorine. One is left positive, the other negative: an ionic bond.
+tuzun-cozunmesi
+Tuz suda çözününce ne olur?|Yok olur|*İyonlarına ayrılıp suya dağılır|Suya dönüşür|Su molekülleri iyonları çevirip kristalden söker. Suyu buharlaştırırsan tuz geri gelir.
+What happens when salt dissolves in water?|It disappears|*It splits into ions that spread out|It turns into water|Water molecules surround the ions and pull them off the crystal. Evaporate the water and the salt comes back.
+alev-testi
+Havai fişeklerin renkleri nereden gelir?|Renkli camdan|Boyadan|*İçindeki metal tuzlarından|Isınan atomun elektronu basamak atlar, geri düşerken kendine özgü renkte ışık verir. Bakır yeşil, stronsiyum kırmızıdır.
+Where do the colours of fireworks come from?|Coloured glass|Paint|*Metal salts inside them|A heated atom's electron jumps up, then falls back and gives off light of its own colour. Copper is green, strontium red.
+gaz-yasalari
+Sıcaklığı değişmeyen gazın hacmini yarıya indirirsen basıncı ne olur?|Yarıya iner|*İki katına çıkar|Değişmez|Tanecikler duvara iki kat sık çarpar. Buna Boyle yasası denir.
+You squeeze a gas to half its volume at the same temperature. What happens to the pressure?|It halves|*It doubles|It stays the same|The particles hit the walls twice as often. This is Boyle's law.
+difuzyon-yarisi
+Parfüm molekülleri saniyede yüzlerce metre uçar. Koku neden hemen gelmez?|Koku ağırdır|*Yolda havaya sürekli çarpıp yön değiştirirler|Burnumuz yavaştır|Her molekül zikzak çizer. Hafif moleküller ağırlardan daha çabuk yayılır.
+Perfume molecules fly at hundreds of metres a second. Why doesn't the smell arrive at once?|Smell is heavy|*They keep hitting air molecules and changing direction|Our nose is slow|Each molecule zigzags. Light molecules spread faster than heavy ones.
+ozmoz
+Salatalığa tuz serpince neden suyunu bırakır?|Tuz onu ezer|*Su, tuzun çok olduğu tarafa geçer|Tuz suya dönüşür|Hücre zarından su geçer, tuz kolay geçemez. Deniz suyu içmenin susatması da bundandır.
+Why does a salted cucumber lose its water?|Salt crushes it|*Water moves to the saltier side|Salt turns into water|Water passes through the cell membrane but salt cannot easily. Drinking sea water makes you thirsty for the same reason.
+sabun
+Sabun yağı nasıl temizler?|Yağı eritir ve yok eder|*Bir ucuyla yağı, öbür ucuyla suyu tutar|Yağı ısıtır|Sabun molekülleri yağ damlasını sarar ve suyla birlikte akıtır. Birçok virüsün yağdan zarını da dağıtır.
+How does soap clean off grease?|It destroys the grease|*One end grips grease, the other grips water|It heats the grease|Soap molecules surround a drop of grease and it washes away with the water. They also break up the fatty coat of many viruses.
+ozon-tabakasi
+Ozon tabakası bizi neden korur?|Hava kirliliğinden|*Zararlı morötesi ışıktan|Göktaşlarından|Bütün ozon yere indirilse 3 milimetre kalınlığında olurdu. 1987'deki anlaşmadan sonra tabaka iyileşiyor.
+What does the ozone layer protect us from?|Air pollution|*Harmful ultraviolet light|Meteorites|All the ozone brought to the ground would be 3 millimetres thick. Since the 1987 agreement it has been healing.
+enzim
+Ateşimiz çok yükselirse enzimlerimiz neden zarar görür?|*Yapıları bozulur, parça oyuğa oturmaz|Çok hızlanırlar|Sayıları artar|Enzim bir proteindir ve biçimi işini belirler. Pişen yumurtanın katılaşması da protein bozulmasıdır.
+Why are enzymes damaged by too much heat?|*They lose their shape and nothing fits any more|They go too fast|There are too many of them|An enzyme is a protein whose shape decides its job. An egg setting as it cooks is also protein losing its shape.
+zar-gecisi
+Hücre, sodyumu az olan yerden çok olan yere nasıl taşır?|Kendiliğinden akar|*Enerji harcayan bir pompayla|Zarı yırtarak|Pompa her turda bir ATP harcar. Dinlenirken harcadığın enerjinin yaklaşık beşte biri buna gider.
+How does a cell move sodium from where there is little to where there is a lot?|It flows by itself|*With a pump that uses energy|By tearing the membrane|The pump spends one ATP per turn. About a fifth of the energy you use at rest goes into it.
+sinaps
+Sinir hücreleri sinyali birbirine nasıl iletir?|Birbirine dokunarak|*Aradaki boşluğa kimyasal salarak|Ses çıkararak|Boşluk yalnızca yaklaşık 20 nanometredir. Kafein ve birçok ilaç tam burada etki eder.
+How do nerve cells pass a signal to each other?|By touching|*By releasing chemicals into the gap|By making a sound|The gap is only about 20 nanometres. Caffeine and many medicines act right here.
+gorme-yolu
+Gözün arkasına düşen görüntü nasıldır?|*Ters ve küçük|Düz ve büyük|Siyah beyaz|Mercek görüntüyü ters düşürür. Beyin sinyalleri yorumlar; aslında hiçbir zaman ters bir resme bakmaz.
+What is the image on the back of your eye like?|*Upside down and small|Upright and large|Black and white|The lens turns the image over. The brain interprets signals; it never actually looks at an upside-down picture.
+kas-kayan-iplikler
+Kas kasılırken içindeki iplikler ne yapar?|Kısalır|*İç içe kayar|Kalınlaşır|Miyozinin minik kolları aktini tutup çeker. İpliklerin boyu değişmez, yalnızca daha çok üst üste binerler.
+What do the threads inside a muscle do when it contracts?|They get shorter|*They slide past each other|They get thicker|Tiny myosin arms grab and pull the actin. The threads keep their length and simply overlap more.
+baca-dumani
+Kışın şehirde hava kirliliği neden birikir?|Kar dumanı tutar|*Sıcak hava katmanı kapak gibi üstte kalır|Rüzgâr dumanı geri getirir|Soğuk hava yere çöker, üstündeki sıcak hava dumanın yükselmesini engeller. Buna evirme denir.
+Why does pollution build up in cities in winter?|Snow holds the smoke|*A layer of warm air sits on top like a lid|Wind brings it back|Cold air sinks to the ground and the warm air above stops smoke from rising. This is called an inversion.
+plastik-okyanus
+Büyük Pasifik Çöp Yaması nasıl bir yerdir?|Üstünde yürünen bir ada|*Geniş alana dağılmış, çoğu küçük parçalar|Batmış bir gemi|Dev akıntılar yüzen plastiği ortada toplar. En iyi çözüm, denize ulaşmadan durdurmaktır.
+What is the Great Pacific Garbage Patch like?|An island you can walk on|*Mostly small pieces spread over a huge area|A sunken ship|Giant currents gather floating plastic in the middle. The best solution is to stop it before it reaches the sea.
+genetik-roketler
+Evrimleşen roketler hedefe giden yolu nasıl bulur?|Biri yolu gösterir|*İyi uçanların planı karışıp çoğalır|Haritaya bakarlar|Hedefe yaklaşanlar daha çok çocuk bırakır, küçük hatalar yeni fikirler getirir. NASA 2006'da bir anteni böyle tasarladı.
+How do evolving rockets find the way to the target?|Someone shows them|*The plans of the best fliers are mixed and copied|They read a map|Those that get close leave more offspring, and small mistakes bring new ideas. NASA designed an antenna this way in 2006.
+radar
+Radar bir uçağın uzaklığını nasıl bulur?|Uçağın sesini dinler|*Yolladığı dalganın geri dönme süresini ölçer|Uçağın ışığına bakar|Dalga ışık hızıyla gider. 100 km ötedeki uçağın yankısı 667 mikrosaniyede döner.
+How does radar find the distance of a plane?|It listens to the engine|*It times how long its pulse takes to return|It looks at the plane's lights|The pulse travels at the speed of light. An echo from 100 km away returns in 667 microseconds.
+mikrodalga
+Mikrodalga fırında tabak neden döner?|Yemek karışsın diye|*Dalga bazı yerlerde güçlü, bazılarında zayıftır|Fırın soğusun diye|Duvarlardan seken dalgalar üst üste biner ve sabit sıcak noktalar oluşur. Dönen tabak ısıyı dağıtır.
+Why does the plate turn in a microwave oven?|To mix the food|*The waves are strong in some spots and weak in others|To cool the oven|Waves bouncing off the walls overlap and make fixed hot spots. Turning spreads the heat.
+dokunmatik-ekran
+Dokunmatik ekran kalın eldivenle neden çalışmaz?|Eldiven camı kirletir|*Eldiven elektriği iletmez|Parmak soğuk kalır|Ekran bastırmayı değil, parmağının elektrik alanını değiştirmesini algılar.
+Why doesn't a touch screen work with thick gloves?|They dirty the glass|*They don't conduct electricity|Your finger is cold|The screen does not feel pressure; it senses your finger changing an electric field.
+su-aritma
+Berrak görünen su içmek için her zaman güvenli midir?|Evet|*Hayır, mikroplar görünmez|Yalnızca soğuksa|Çamur çöktürülüp süzülür, mikropları ise klor öldürür. Klorlama tifoyu şehirlerden neredeyse sildi.
+Is clear-looking water always safe to drink?|Yes|*No, germs are invisible|Only if it is cold|Mud is settled and filtered out, but it takes chlorine to kill germs. Chlorination almost wiped out typhoid in cities.

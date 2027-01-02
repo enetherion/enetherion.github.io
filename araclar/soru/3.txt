@@ -1,0 +1,141 @@
+akis-turleri
+Musluğu çok açınca akan su neden pürüzlü görünür?|Su soğuktur|*Akış düzgünden çalkantılıya geçer|Suya hava karışması gerekir|Hız, çap ve yoğunluk ağdalılığa baskın gelince akış çalkantılı olur. Bunu Reynolds sayısı söyler.
+Why does water look rough when you open the tap wide?|The water is cold|*The flow changes from smooth to turbulent|It needs air mixed in|When speed, width and density win over viscosity, the flow turns turbulent. The Reynolds number tells you when.
+kan-akisi
+Damarın yarıçapı yarıya inerse, aynı basınçta kan akışı kaç kat azalır?|2|4|*16|Akış yarıçapın dördüncü kuvvetiyle değişir: 2 × 2 × 2 × 2 = 16.
+If an artery's radius halves, by how much does the flow drop at the same pressure?|2 times|4 times|*16 times|Flow goes with the fourth power of the radius: 2 × 2 × 2 × 2 = 16.
+transformator
+Transformatörün çıkışında sarım sayısı iki katıysa gerilim ne olur?|Yarıya iner|*İki katına çıkar|Değişmez|Her sarım aynı gerilimi verir. Bedava enerji yoktur: gerilim artınca akım aynı oranda azalır.
+A transformer has twice as many turns on its output. What happens to the voltage?|It halves|*It doubles|It stays the same|Each turn gives the same voltage. There is no free energy: as the voltage goes up, the current goes down.
+iletim-hatti
+Elektrik şehirler arasında neden çok yüksek gerilimle taşınır?|Daha hızlı gitsin diye|*Telde daha az enerji kaybolsun diye|Kuşlar konmasın diye|Yüksek gerilimde aynı güç için az akım yeter. Teli ısıtan akımdır ve kayıp akımın karesiyle büyür.
+Why is electricity sent between cities at very high voltage?|To make it faster|*To lose less energy in the wires|To keep birds away|At high voltage the same power needs less current. Current heats the wire, and the loss grows with its square.
+lc-devresi
+Bobin ile dolu bir kondansatör bağlanırsa enerji ne yapar?|Hemen yok olur|*İkisi arasında gidip gelir|Kondansatörde kalır|Enerji bir elektrik alanında, bir manyetik alanda bulunur: salıncak gibi. Tellerin direnci onu yavaşça ısıya çevirir.
+A charged capacitor is connected to a coil. What does the energy do?|It vanishes at once|*It swings back and forth between them|It stays in the capacitor|The energy sits first in an electric field, then in a magnetic one, like a swing. The wires slowly turn it into heat.
+radyo-ayari
+Radyo, onca istasyon arasından birini nasıl seçer?|Diğerlerini kapatır|*Devresini o istasyonun frekansına uydurur|En yakın olanı bulur|Anten hepsini yakalar. Bobin ve kondansatör ise yalnızca kendi ritmine uyan dalgayla güçlü salınır.
+How does a radio pick one station out of so many?|It switches the others off|*It matches its circuit to that station's frequency|It finds the nearest one|The antenna catches them all. The coil and capacitor only swing strongly with a wave that fits their own rhythm.
+kirchhoff
+Akım bir düğümde iki kola ayrılırsa kolların toplamı neye eşittir?|*Ana akıma|Ana akımın yarısına|Sıfıra|Akım yolda tükenmez: düğüme ne girerse o çıkar. Küçük dirençli koldan daha çok akım geçer.
+Current splits into two branches at a junction. What do the branches add up to?|*The main current|Half of it|Zero|Current is not used up on the way: what goes in comes out. More flows through the branch with less resistance.
+wheatstone
+Wheatstone köprüsü dengedeyken ortadaki ölçü aleti ne gösterir?|En yüksek değeri|*Sıfır|Pilin gerilimini|İki yolun ortası aynı gerilimdedir, aralarında akım geçmez. Banyo tartısı da dengenin bozulmasını ölçer.
+What does the meter in the middle read when a Wheatstone bridge is balanced?|Its highest value|*Zero|The battery voltage|Both midpoints are at the same voltage, so no current flows between them. Bathroom scales measure how far it is off balance.
+mantik-kapilari
+VE kapısı ne zaman 1 verir?|*İki girişi de 1 olunca|En az bir girişi 1 olunca|Girişler farklı olunca|En az biri yetseydi VEYA, yalnızca biri gerekseydi ÖZEL VEYA olurdu. Bilgisayarlar bu kapılardan kurulur.
+When does an AND gate output 1?|*When both inputs are 1|When at least one is 1|When the inputs differ|If one were enough it would be OR; if exactly one, XOR. Computers are built from these gates.
+gunes-paneli
+Güneş panelinin küçük bir köşesi gölgede kalırsa ne olabilir?|Hiçbir şey|Yalnızca o köşe kadar güç kaybolur|*Gücün çok daha büyük bir kısmı kaybolur|Hücreler zincir gibi bağlıdır, biri kısılınca akım da kısılır. Köprü diyotları kaybı bir bölümle sınırlar.
+A small corner of a solar panel is in shade. What can happen?|Nothing|Only that corner's power is lost|*A much larger part of the power is lost|The cells are linked like a chain, so one weak cell chokes the current. Bypass diodes limit the loss to one section.
+faraday-kafesi
+Yıldırımlı havada arabanın içi neden güvenlidir?|Lastikler yalıtır|*Metal gövde alanı dışarıda tutar|Camlar yıldırımı yansıtır|Metaldeki elektronlar kayıp içerideki alanı siler, akım gövdeden geçer. Koruyan lastikler değildir.
+Why is it safe inside a car during lightning?|The tyres insulate it|*The metal body keeps the field outside|The windows reflect it|Electrons in the metal shift and cancel the field inside, and the current runs over the body. It is not the tyres.
+katot-isini
+Eski tüplü televizyonda görüntüyü ne çizerdi?|Küçük lambalar|*Ekrana çarpan elektron demeti|Lazer|Demet ekranı satır satır tarar, çarptığı yer ışırdı. Thomson elektronu 1897'de böyle bir tüple keşfetti.
+What drew the picture in an old tube television?|Tiny lamps|*A beam of electrons hitting the screen|A laser|The beam scanned line by line and the screen glowed where it hit. Thomson discovered the electron with such a tube in 1897.
+kutle-spektrometresi
+Aynı gerilimle hızlandırılan iki iyondan hangisi manyetik alanda daha geniş döner?|*Ağır olan|Hafif olan|İkisi de aynı|Ağır iyonu döndürmek daha zordur. Düştüğü yer kütlesini söyler; doping testleri de bunu kullanır.
+Two ions are sped up by the same voltage. Which makes the wider curve in a magnetic field?|*The heavier one|The lighter one|Both the same|A heavy ion is harder to turn. Where it lands gives its mass, which is how doping tests work.
+siklotron
+Siklotronda hızlanan protonun bir tur süresi ne olur?|Kısalır|*Neredeyse aynı kalır|İki katına çıkar|Hızlandıkça çemberi de büyür, ikisi birbirini götürür. Ancak ışık hızına yaklaşınca geç kalmaya başlar.
+As a proton speeds up in a cyclotron, what happens to the time per turn?|It gets shorter|*It stays almost the same|It doubles|The circle grows as the proton speeds up, and the two cancel. Only near the speed of light does it start to lag.
+hall-etkisi
+Mıknatısın yanında akım taşıyan bir şeridin kenarları arasında ne oluşur?|Isı farkı|*Küçük bir gerilim|Işık|Yükler bir kenara itilip birikir. Telefonundaki pusula bu gerilimi ölçer.
+A strip carries current next to a magnet. What appears between its edges?|A heat difference|*A small voltage|Light|The charges are pushed to one edge and pile up. The compass in your phone measures this voltage.
+girdap-freni
+Mıknatıs, bakır borunun içinde neden ağır ağır düşer?|Bakır mıknatısı çeker|*Boruda oluşan akımlar düşüşe karşı koyar|Boru dardır|Bakır mıknatısa yapışmaz. Ama hareket eden mıknatıs boruda halka halka akım doğurur, onlar da fren yapar.
+Why does a magnet fall so slowly through a copper pipe?|Copper attracts it|*Currents in the pipe oppose its fall|The pipe is narrow|Copper is not magnetic. But a moving magnet sets up rings of current in the pipe, and they act as a brake.
+halbach
+Buzdolabı magnetinin neden yalnızca bir yüzü tutar?|Öbür yüzü boyalıdır|*İçindeki mıknatıslar bir yüzde alanı güçlendirir, öbüründe siler|Bir yüzü demirdir|Her parça yanındakine göre çeyrek tur dönüktür. Buna Halbach dizisi denir.
+Why does only one side of a fridge magnet stick?|The other side is painted|*Its magnets add up on one side and cancel on the other|One side is iron|Each section is turned a quarter turn from the next. This is called a Halbach array.
+aynalar
+Arabanın yan aynası neden cisimleri olduğundan küçük gösterir?|Ayna kirlidir|*Tümsek aynadır, daha geniş alan gösterir|Cisimler uzaklaşıyordur|Tümsek ayna ışığı dağıtır. Cisimler küçük göründüğü için gerçekte olduklarından uzak sanılır.
+Why does a car's side mirror make things look smaller?|It is dirty|*It is curved outwards to show a wider view|Things are moving away|An outward-curved mirror spreads light. Things look small, so they seem farther than they are.
+kaleydoskop
+Aralarındaki açı 45 derece olan iki ayna kaç dilimli bir desen yapar?|4|6|*8|Tam tur 360 derecedir: 360 ÷ 45 = 8. Yalnızca bir dilim gerçektir, kalanı yansımadır.
+Two mirrors meet at 45 degrees. How many slices does the pattern have?|4|6|*8|A full turn is 360 degrees: 360 ÷ 45 = 8. Only one slice is real, the rest are reflections.
+teleskop
+Teleskobun en önemli işi nedir?|Cisimleri yakınlaştırmak|*Çok ışık toplamak|Renkleri düzeltmek|Mercek ya da ayna genişledikçe daha sönük cisimler ve daha ince ayrıntılar görünür. Fazla büyütmek yalnızca bulanıklığı büyütür.
+What is a telescope's most important job?|Bringing things closer|*Collecting a lot of light|Correcting colours|A wider lens or mirror shows fainter objects and finer detail. Too much magnification only magnifies the blur.
+mikroskop-siniri
+Işık mikroskobuyla en küçük ne kadar ayrıntı görülebilir?|İstediğin kadar|*Yaklaşık ışığın dalga boyunun yarısı kadar|Bir milimetre|Işık dalga olduğu için her nokta küçük bir lekeye yayılır. Virüsler için elektron mikroskobu gerekir.
+What is the smallest detail a light microscope can show?|As small as you like|*About half the wavelength of light|One millimetre|Because light is a wave, every point spreads into a small spot. Viruses need an electron microscope.
+igne-deligi
+İğne deliği kamerada görüntü neden terstir?|*Işık düz gider, yukarıdan gelen aşağıya düşer|Delik ışığı çevirir|Kutu aynalıdır|Ağacın tepesinden gelen ışın delikten geçip duvarın altına varır. Mercek gerekmez.
+Why is the image in a pinhole camera upside down?|*Light travels straight, so light from above lands below|The hole turns the light|The box has mirrors|A ray from the treetop passes the hole and reaches the bottom of the wall. No lens is needed.
+serap
+Sıcak yolda gördüğün su birikintisi aslında nedir?|Buharlaşan su|*Kıvrılıp gözüne gelen gökyüzü ışığı|Hayal|Yola yakın sıcak hava ışığı yukarı büker. Fotoğraf makinesi de onu çeker, yani gerçek bir görüntüdür.
+What is the puddle you see on a hot road really?|Evaporating water|*Light from the sky, bent into your eye|Imagination|Hot air near the road bends the light upwards. A camera records it too, so it is a real image.
+batan-gunes
+Güneş ufka değdiğini gördüğün anda gerçekte nerededir?|Tam ufukta|*Ufkun altında|Ufkun epey üstünde|Atmosfer ışığı aşağı büker ve Güneş olduğundan yüksekte görünür. Her gün batımı bu yüzden birkaç dakika uzar.
+At the moment you see the Sun touch the horizon, where is it really?|Exactly on the horizon|*Below the horizon|Well above it|The atmosphere bends light downwards, so the Sun appears higher than it is. Every sunset lasts a few minutes longer because of it.
+fiber-optik
+Işık, kıvrılan fiber kablodan neden dışarı kaçmaz?|Kablo siyahtır|*Cama çok yatık çarptığı için tamamen geri yansır|Işık kabloya yapışır|Buna tam yansıma denir. Kablo keskin bükülürse ışık daha dik çarpar ve kaçar.
+Why doesn't light escape from a curved optical fibre?|The cable is black|*It hits the edge at such a shallow angle that it reflects completely|Light sticks to it|This is total internal reflection. Bend the cable sharply and light hits more steeply and escapes.
+kutuplanma
+Dik duran iki kutuplayıcı filtrenin arasına 45 derecelik üçüncüyü koyarsan ne olur?|Daha da kararır|*Biraz ışık geçmeye başlar|Hiçbir şey değişmez|Filtre yalnızca engellemez, ışığın titreşim yönünü de çevirir. Başlangıçtaki ışığın sekizde biri geçer.
+Two crossed polarising filters block all light. What if you slip a third between them at 45 degrees?|It gets darker still|*Some light gets through|Nothing changes|A filter does not only block; it also turns the direction of vibration. One eighth of the original light passes.
+isik-hizini-olcme
+Işığın hızı 1849'da yeryüzünde nasıl ölçüldü?|Kronometreyle|*Dönen dişli bir çarkla|Uyduyla|Fizeau ışığı dişlerin arasından 8,6 km ötedeki aynaya yolladı. Çark doğru hızdayken dönen ışık dişe çarpıp kayboldu.
+How was the speed of light measured on Earth in 1849?|With a stopwatch|*With a spinning toothed wheel|With a satellite|Fizeau sent light between the teeth to a mirror 8.6 km away. At the right speed the returning light hit a tooth and vanished.
+golge
+Gölgenin kenarı neden çoğu zaman bulanıktır?|Işık yavaşlar|*Lamba bir nokta değil, geniştir|Hava tozludur|Lambanın yalnızca bir kısmını gören yerler yarı aydınlıktır. Buna yarı gölge denir.
+Why is the edge of a shadow usually blurry?|Light slows down|*The lamp is wide, not a single point|The air is dusty|Places that see only part of the lamp are half lit. This is called the penumbra.
+renk-korlugu
+Renk körlüğü erkeklerde neden daha sık görülür?|Erkeklerin gözü küçüktür|*İlgili genler X kromozomundadır|Daha az renge bakarlar|Erkeklerde tek X vardır, yedeği yoktur. Yaklaşık 12 erkekten ve 200 kadından birinde görülür.
+Why is colour blindness more common in men?|Men have smaller eyes|*The genes involved are on the X chromosome|They look at fewer colours|Men have only one X and no spare. About 1 in 12 men and 1 in 200 women have some form of it.
+negatif-kirilma
+Işığı bilinen maddelerin tersine büken bir malzeme yapılabilir mi?|Hayır, imkânsızdır|*Evet, mikrodalgalarla başarıldı|Evet, sıradan camla|Işığın dalga boyundan küçük halka ve tellerden kurulan maddelere metamalzeme denir. Görünür ışıkta kayıpsız bir örneği henüz yok.
+Can a material bend light the opposite way to everything in nature?|No, impossible|*Yes, it has been done with microwaves|Yes, ordinary glass does|Materials built of rings and wires smaller than the wave are called metamaterials. No lossless version exists yet for visible light.
+gunes-firini
+Çok büyük bir ayna, hedefi Güneş'in yüzeyinden daha sıcak yapabilir mi?|Evet, yeterince büyükse|*Hayır|Yalnızca yazın|Güneş gökte bir disktir, görüntüsü noktaya inmez. Isı da kendiliğinden soğuktan sıcağa gitmez: sınır yaklaşık 5.500 °C'dir.
+Could a huge mirror make a target hotter than the Sun's surface?|Yes, if it is big enough|*No|Only in summer|The Sun is a disc, so its image never shrinks to a point. And heat does not flow from cold to hot by itself: the limit is about 5,500 °C.
+bohr-atomu
+Hidrojen neden yalnızca belirli renklerde ışır?|*Elektronu yalnızca belli enerji basamaklarında durabilir|Gazı renklidir|Işığı süzülür|Elektron bir basamak inince aradaki farkı tek bir foton olarak verir. Yıldızların neden yapıldığını bu çizgilerden biliriz.
+Why does hydrogen glow only in certain colours?|*Its electron can only sit on certain energy steps|The gas is coloured|Its light is filtered|When the electron drops a step it gives off the difference as one photon. These lines tell us what stars are made of.
+atom-modelleri
+Bilimde eski bir atom modeli neden değiştirilir?|Modası geçer|*Açıklayamadığı bir gözlem çıkar|Yeni bilim insanları sevmez|Her model bir öncekinin açıklayamadığını açıklar. Eskiler de bazı işlerde kullanılmaya devam eder.
+Why is an old model of the atom replaced?|It goes out of fashion|*An observation appears that it cannot explain|New scientists dislike it|Each model explains what the last one could not. Old ones remain useful for some jobs.
+rutherford
+Altın yaprağa gönderilen parçacıkların çok azı geri döndü. Bu neyi gösterdi?|Altın çok serttir|*Atomun kütlesi küçücük bir çekirdekte toplanmıştır|Atomun içi doludur|Çoğu düz geçti, çünkü atomun neredeyse tamamı boşluktur. Yaklaşık sekiz binde biri çekirdeğe yaklaşıp geri sekti.
+A few particles fired at gold foil bounced back. What did that show?|Gold is very hard|*The atom's mass is packed into a tiny nucleus|Atoms are solid all through|Most went straight through because atoms are mostly empty. About one in eight thousand came near a nucleus and bounced back.
+compton
+X ışını bir elektrona çarpıp saçılırsa dalga boyu ne olur?|*Uzar|Kısalır|Değişmez|Foton bir bilardo topu gibi enerjisinin bir kısmını elektrona bırakır. Enerjisi azalan ışığın dalga boyu uzar.
+An X-ray bounces off an electron. What happens to its wavelength?|*It gets longer|It gets shorter|It stays the same|The photon gives some energy to the electron, like a billiard ball. Light with less energy has a longer wavelength.
+franck-hertz
+Atomlar enerjiyi nasıl alır?|Azar azar, istediği kadar|*Belirli büyüklükte paketler hâlinde|Hiç almaz|Cıva atomu 4,9 volttan az enerjili elektronu kayıpsız sektirir, tam 4,9'da ise bütün paketi yutar.
+How do atoms take in energy?|Bit by bit, any amount|*In packets of a certain size|They never do|A mercury atom bounces electrons below 4.9 volts with no loss, but at exactly 4.9 it swallows the whole packet.
+stern-gerlach
+Gümüş atomları düzgün olmayan bir mıknatıstan geçince ekranda ne oluşur?|Kesintisiz bir şerit|*İki ayrı leke|Bir halka|Elektronun spini ölçülünce ya yukarı ya aşağı çıkar, arası yoktur. Kübit de bu iki durumdan kurulur.
+Silver atoms pass through an uneven magnet. What appears on the screen?|A continuous band|*Two separate spots|A ring|When measured, an electron's spin is either up or down, never in between. A qubit is built on these two states.
+belirsizlik
+Bir elektronun yerini çok kesin bilirsen neyi bilemezsin?|Yükünü|Kütlesini|*Hızını|Dar bir dalga paketi, çok farklı hızların karışımıdır. Bu, ölçü aletinin kusuru değil doğanın yapısıdır.
+If you know exactly where an electron is, what can't you know?|Its charge|Its mass|*Its speed|A narrow wave packet is a mixture of many different speeds. This is how nature works, not a flaw in the instrument.
+kuantum-halkasi
+Bakır yüzeydeki demir atomu halkasının içinde görülen dalgalar nedir?|Su|*Elektronların dalgası|Sesin izi|1993'te 48 demir atomu tek tek dizildi. İçeride kalan elektronlar, bardaktaki su gibi dairesel dalgalar yaptı.
+What are the ripples seen inside a ring of iron atoms on copper?|Water|*Electron waves|Traces of sound|In 1993, 48 iron atoms were placed one by one. The electrons trapped inside formed round waves, like water in a glass.
+kuantum-noktalari
+Aynı maddeden yapılan kuantum noktalarında küçük olan hangi renge yakın ışır?|Kırmızıya|*Maviye|Renk değişmez|Elektron ne kadar dar yere sıkışırsa enerjisi o kadar artar. Mavi ışık kırmızıdan daha enerjiktir.
+Two quantum dots are made of the same material. Which colour does the smaller one glow closer to?|Red|*Blue|The colour is the same|The tighter the electron is squeezed, the higher its energy. Blue light carries more energy than red.
+schrodinger-kedisi
+Schrödinger kedi örneğini neden yazdı?|Kedileri sevmediği için|*Kuantum kuramının ne kadar tuhaf olduğunu göstermek için|Gerçek bir deney yaptığı için|Gerçekte kedi, hava ve kutu sürekli etkileşir ve ikili durum hemen dağılır. Tek bir atomda ise gerçekten kurulabilir.
+Why did Schrödinger write about the cat?|He disliked cats|*To show how strange quantum theory is|He really did the experiment|In reality the cat, air and box interact constantly and the double state falls apart at once. In a single atom it can be real.
+kabuk-doldurma
+Bir orbitale en çok kaç elektron girer?|1|*2|8|İkisinin spini ters olmak zorundadır. Buna Pauli dışarlama ilkesi denir.
+How many electrons fit in one orbital at most?|1|*2|8|Their spins must be opposite. This is the Pauli exclusion principle.
+molekul-titresimi
+Havadaki azot ve oksijen neden sera gazı değildir?|Çok azdırlar|*Titreşirken yük dengeleri kaymaz, ısı ışığını yutmazlar|Çok ağırdırlar|Havanın %99'u ısı ışığına saydamdır. Karbondioksit ise bükülürken yükleri kayar ve ışığı yutar.
+Why aren't nitrogen and oxygen greenhouse gases?|There is too little of them|*Their charges stay balanced as they vibrate, so they don't absorb heat light|They are too heavy|99% of the air is transparent to heat light. When carbon dioxide bends, its charges shift and it absorbs.
+alfa-beta-gama
+Hangi ışımayı bir kâğıt yaprağı bile durdurur?|*Alfa|Beta|Gama|Alfa ağır ve yüklüdür, çabuk durur. Beta için alüminyum, gamayı azaltmak için kalın kurşun gerekir.
+Which radiation can be stopped by a sheet of paper?|*Alpha|Beta|Gamma|Alpha is heavy and charged, so it stops quickly. Beta needs aluminium, and weakening gamma takes thick lead.
+cekirdek-kurucu
+Artı yüklü protonlar çekirdekte neden birbirinden kaçmaz?|Elektronlar sıkıştırır|*Güçlü kuvvet onları bir arada tutar|Birbirlerini çekerler|Güçlü kuvvet yalnızca çok yakında etkilidir. Nötronlar hem bu kuvveti verir hem protonları ayırır.
+Why don't the positive protons in a nucleus fly apart?|Electrons squeeze them|*The strong force holds them together|They attract electrically|The strong force only works at very short range. Neutrons add to it and keep the protons apart.
+kaynasma
+Güneş enerjisini nereden alır?|Yanan gazdan|*Hidrojen çekirdeklerinin birleşmesinden|Uranyumdan|Birleşen çekirdeklerin kütlesi biraz azalır, aradaki fark enerjidir. Dünya'da bunun için 100 milyon derece gerekir.
+Where does the Sun get its energy?|From burning gas|*From hydrogen nuclei joining together|From uranium|The joined nuclei weigh slightly less, and the difference is energy. On Earth it takes 100 million degrees.
+kuark-kurucu
+Bir proton kaç kuarktan oluşur?|1|2|*3|İki yukarı, bir aşağı kuark. Kütlesinin yaklaşık %99'u ise aralarındaki enerjiden gelir.
+How many quarks make up a proton?|1|2|*3|Two up quarks and one down quark. About 99% of its mass comes from the energy between them.

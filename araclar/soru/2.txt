@@ -1,0 +1,129 @@
+isitma-egrisi
+Buz erirken ocak yanmaya devam ederse sıcaklığı ne olur?|Hızla artar|*0 derecede bekler|Düşer|Verilen ısı, buzdaki tanecik bağlarını koparmaya gider. Buz bitince sıcaklık yeniden yükselir.
+Ice is melting and the heater stays on. What does its temperature do?|Rises quickly|*Stays at 0 °C|Falls|The heat goes into breaking the bonds between the particles. Once the ice is gone the temperature rises again.
+venturi
+Boru daralınca içindeki suyun basıncı ne olur?|Artar|*Azalır|Değişmez|Su dar yerde hızlanmak zorundadır ve bunun enerjisini basıncından alır. Buna Bernoulli ilkesi denir.
+Water flows into a narrower part of a pipe. What happens to its pressure?|It rises|*It drops|It stays the same|Water has to speed up in the narrow part and takes the energy from its pressure. This is Bernoulli's principle.
+elektrik-motoru
+Elektrik motoru neden döner?|*Mıknatıs, akım geçen teli iter|Pil bobini ısıtır|Elektronlar ağırdır|Bobinin bir kenarı yukarı, öbür kenarı aşağı itilir. Komütatör akımı her yarım turda çevirir, motor hep aynı yöne döner.
+Why does an electric motor turn?|*A magnet pushes a wire that carries current|The battery heats the coil|Electrons are heavy|One side of the coil is pushed up, the other down. The commutator flips the current every half turn so it keeps turning the same way.
+statik-balon
+Saçına sürttüğün balon duvara neden yapışır?|Balon ısındığı için yapışır|*Balondaki fazla elektronlar duvarın yüklerini kaydırır|Havanın basıncı arttığı için|Eksi yüklü balon, duvardaki elektronları biraz geri iter. Öne kalan artılar balonu çeker.
+Why does a balloon rubbed on your hair stick to a wall?|It is warm|*Its extra electrons shift the charges in the wall|The air pressure rises|The negative balloon pushes the wall's electrons back a little. The positives left in front attract it.
+alternatif-akim
+Prizden gelen akım ile pilden gelen akım arasındaki fark nedir?|Prizdeki akım daha sıcaktır|*Prizdeki akım sürekli yön değiştirir|Prizde elektron yoktur|Türkiye ve Avrupa'da saniyede elli kez gidip gelir. Lamba iki yönde de ısındığı için bunu fark etmezsin.
+How does mains current differ from battery current?|It is hotter|*It keeps changing direction|It has no electrons|In Europe it goes back and forth fifty times a second. A bulb heats up either way, so you do not notice.
+goz
+Miyop bir gözde görüntü nerede oluşur?|Tam ağ tabakada|*Ağ tabakanın önünde|Göz merceğinin üstünde|Göz fazla uzun olduğu için ışık erken toplanır. Kenarı kalın gözlük camı odağı geri iter.
+Where does a short-sighted eye form the image?|Exactly on the retina|*In front of the retina|On the lens|The eye is too long, so the light comes together too early. Glasses with thick edges push the focus back.
+tek-tek-yarik
+Elektronlar iki yarığa tek tek gönderilirse ekranda ne birikir?|İki düz çizgi|*Birçok çizgiden oluşan dalga deseni|Tek bir leke|Her elektron tek bir nokta bırakır, ama binlercesi dalgalara özgü deseni çizer. Hangi yarıktan geçtiğini ölçersen desen kaybolur.
+Electrons are sent at two slits one by one. What builds up on the screen?|Two plain lines|*A wave pattern of many stripes|A single spot|Each electron leaves one dot, yet thousands draw a pattern only waves make. Measure which slit they use and it disappears.
+zincirleme-tepkime
+Nükleer santralde tepkimenin hızı nasıl ayarlanır?|Su kaynatılarak|*Fazla nötronlar yutularak|Uranyum dondurularak|Kontrol çubukları nötronları yutar. Her bölünme ortalama tam bir yeni bölünmeye yol açarsa tepkime dengededir.
+How is the reaction in a nuclear power plant controlled?|By boiling water|*By absorbing spare neutrons|By freezing the uranium|Control rods soak up neutrons. When each fission causes exactly one more on average, the reaction is steady.
+isik-hizinda
+Işık hızına yakın bir yolculuktan dönen kişi, Dünya'dakilere göre nasıldır?|Daha yaşlı|*Daha genç|Aynı yaşta|Hızlı giden saat yavaş işler. Yolcu bunu hissetmez, farkı ancak dönünce görür.
+Someone returns from a trip near the speed of light. Compared with people on Earth, they are…|older|*younger|the same age|A fast-moving clock runs slow. The traveller feels nothing unusual and only sees the difference on returning.
+bukulen-uzay
+Einstein'a göre gezegen neden Güneş'in çevresinde döner?|Güneş görünmez bir iple tutar|*Bükülmüş uzay-zamanda en düz yolu izler|Uzaydaki rüzgâr iter|Kütle uzayı ve zamanı büker. Merkür'ün yörüngesindeki küçük kayma bunun ilk kanıtıydı.
+According to Einstein, why does a planet go around the Sun?|The Sun holds it with an invisible string|*It follows the straightest path in curved spacetime|A wind in space pushes it|Mass bends space and time. A tiny drift in Mercury's orbit was the first evidence.
+tutulma
+Güneş tutulması neden her ay olmaz?|*Ay'ın yörüngesi biraz eğiktir|Ay bazen yok olur|Güneş çok uzaktadır|Yörünge yaklaşık 5 derece eğiktir. Ay çoğu zaman Güneş ile Dünya arasındaki hizanın üstünden ya da altından geçer.
+Why isn't there a solar eclipse every month?|*The Moon's orbit is slightly tilted|The Moon sometimes vanishes|The Sun is too far away|The orbit is tilted by about 5 degrees. Most months the Moon passes above or below the line between the Sun and the Earth.
+gunes-sistemi
+Güneş bir portakal kadar olsaydı Dünya ne kadar uzakta olurdu?|9 santimetre|*9 metre|900 metre|Dünya da toplu iğne başı kadar kalırdı. Kitaplardaki çizimler yanıltır: uzay neredeyse tamamen boşluktur.
+If the Sun were the size of an orange, how far away would the Earth be?|9 centimetres|*9 metres|900 metres|And the Earth would be a pinhead. Drawings in books mislead: space is almost entirely empty.
+yildiz-yasami
+Hangi yıldız daha uzun yaşar?|Büyük olan|*Küçük olan|Hepsi aynı|Büyük yıldızın yakıtı çoktur ama çok hızlı harcar, birkaç milyon yılda biter. Küçükler trilyonlarca yıl yanar.
+Which star lives longer?|The big one|*The small one|They all live equally long|A big star has more fuel but burns it so fast that it is gone in a few million years. Small ones last trillions.
+atom-kurucu
+Bir atomun hangi element olduğunu ne belirler?|*Proton sayısı|Nötron sayısı|Elektronların hızı|Altı proton karbon, yedi proton azottur. Nötron sayısı değişirse aynı elementin başka bir izotopu olur.
+What decides which element an atom is?|*The number of protons|The number of neutrons|The speed of its electrons|Six protons make carbon, seven make nitrogen. Change the neutrons and you get another isotope of the same element.
+ph-olcegi
+pH 3 olan bir sıvı, pH 5 olandan kaç kat daha asittir?|2 kat|20 kat|*100 kat|Ölçek onar kat ilerler: her basamak 10 kat demektir, iki basamak 10 × 10 = 100 eder.
+How much more acidic is a liquid of pH 3 than one of pH 5?|2 times|20 times|*100 times|The scale goes in factors of ten: each step is 10 times, so two steps make 10 × 10 = 100.
+denklestirme
+Kimyasal tepkimede atomlara ne olur?|Bir kısmı yok olur|Yenileri oluşur|*Yalnızca yerleri ve bağları değişir|Denklemin iki yanında her atomdan aynı sayıda olmalıdır. Denkleştirmenin nedeni budur.
+What happens to atoms in a chemical reaction?|Some disappear|New ones appear|*They only rearrange|There must be the same number of each atom on both sides. That is why equations have to be balanced.
+kalitim
+İki mor çiçekli bitkiden beyaz çiçekli yavru çıkabilir mi?|Hayır, olamaz|*Evet, ikisi de beyaz genini taşıyorsa|Yalnızca toprak değişirse|Mor baskın, beyaz çekiniktir. İki ebeveyn de gizli beyaz genini aktarırsa yavru beyaz olur: dörtte bir olasılık.
+Can two purple-flowered plants have a white-flowered offspring?|No, impossible|*Yes, if both carry the white gene|Only in different soil|Purple is dominant, white recessive. If both parents pass on the hidden white gene, the offspring is white: a one in four chance.
+kalp
+Kalp atışında duyduğumuz iki ses nereden gelir?|Kaslar birbirine sürter|*Kapakçıklar kapanır|Kan duvara çarpar|Kapakçıkları kaslar değil, basınç farkı açıp kapatır. İki vuruş, iki ayrı kapanma sesidir.
+Where do the two sounds of a heartbeat come from?|Muscles rubbing together|*Valves closing|Blood hitting the wall|Pressure differences, not muscles, open and close the valves. The two beats are two separate closings.
+hucre
+Bitki hücresinde olup hayvan hücresinde olmayan nedir?|Çekirdek|Mitokondri|*Kloroplast|Kloroplast güneş ışığıyla besin yapar. Bitkide ayrıca sert bir duvar ve büyük bir su deposu vardır.
+What does a plant cell have that an animal cell does not?|A nucleus|Mitochondria|*Chloroplasts|Chloroplasts use sunlight to make food. Plant cells also have a stiff wall and a large water store.
+su-dongusu
+Deniz suyu nasıl yağmura dönüşür?|*Buharlaşır, yükselince soğur ve damlalaşır|Rüzgâr denizi gökyüzüne taşır|Bulutlar suyu kendisi üretir|Dünya'daki su hep aynı sudur, yalnızca yer değiştirir. İçtiğin su bir zamanlar dinozorların içinden geçmiş olabilir.
+How does sea water turn into rain?|*It evaporates, cools as it rises and forms droplets|Wind carries the sea into the sky|Clouds make new water|The water on Earth is always the same water, only moving around. What you drink may once have passed through a dinosaur.
+sera-etkisi
+Sera etkisi hiç olmasaydı Dünya'nın ortalama sıcaklığı ne olurdu?|Bugünkü gibi|Yaklaşık 40 °C|*Yaklaşık −18 °C|Sera etkisi yaşam için gereklidir. Sorun, eklediğimiz karbondioksitle fazlalaşmasıdır.
+Without any greenhouse effect, what would the Earth's average temperature be?|The same as now|About 40 °C|*About −18 °C|The greenhouse effect is necessary for life. The problem is the extra carbon dioxide we add.
+levhalar
+Levhalar yaklaşık ne kadar hızlı hareket eder?|Yürüme hızında|*Tırnağının uzama hızında|Hiç hareket etmez|Yılda birkaç santimetre, milyonlarca yılda okyanus açar ve dağ yapar.
+Roughly how fast do tectonic plates move?|At walking speed|*As fast as your fingernails grow|They do not move|A few centimetres a year is enough to open oceans and raise mountains over millions of years.
+kopru
+Köprülerde neden bu kadar çok üçgen vardır?|Daha güzel görünür|*Üçgen, çubukları değişmedikçe yamulamaz|Daha az boya ister|Dört çubuklu kare kolayca yana yatar. Üçgenin biçimi, kenar uzunluklarıyla sabittir.
+Why are bridges full of triangles?|They look nicer|*A triangle cannot change shape unless a bar does|They need less paint|A square of four bars easily leans over. The shape of a triangle is fixed by the lengths of its sides.
+ruzgar-turbini
+Rüzgâr iki kat hızlanırsa türbinin alabileceği güç kaç katına çıkar?|2|4|*8|Güç hızın küpüyle artar: 2 × 2 × 2 = 8. Yine de rüzgârın enerjisinin en çok %59,3'ü alınabilir.
+If the wind doubles in speed, how much more power is available to a turbine?|2 times|4 times|*8 times|Power grows with the cube of the speed: 2 × 2 × 2 = 8. Even so, at most 59.3% of the wind's energy can be taken.
+ivmeolcer
+Düşen bir telefonun ivmeölçeri ne gösterir?|*Sıfıra yakın|1 g|10 g|Çipteki minik kütle de telefonla aynı hızda düşer, yay gerilmez. Masada duran telefon ise 1 g gösterir.
+What does the accelerometer in a falling phone read?|*Close to zero|1 g|10 g|The tiny mass in the chip falls at the same rate as the phone, so its spring is not stretched. A phone lying on a table reads 1 g.
+ses-tayfi
+Kulağın bir çalgıyı başka bir çalgıdan nasıl ayırt eder?|Sesin yüksekliğinden|*Nota içindeki üst seslerin güç dağılımından|Çalgının boyundan|Her nota temel sesin 2, 3, 4… katlarını da içerir. Hangisinin ne kadar güçlü olduğu çalgının parmak izidir.
+How does your ear tell one instrument from another?|By how loud it is|*By the strengths of the overtones in the note|By the size of the instrument|Every note also contains 2, 3, 4… times the base tone. How strong each one is forms the instrument's fingerprint.
+telefonla-g
+Sarkacın ucuna daha ağır bir cisim asarsan salınım süresi ne olur?|Uzar|Kısalır|*Değişmez|Süre yalnızca ipin boyuna ve yerçekimine bağlıdır. Bu yüzden bir ip ve kronometreyle yerçekimini ölçebilirsin.
+You hang a heavier object on a pendulum. What happens to the time of a swing?|It gets longer|It gets shorter|*It stays the same|The time depends only on the length of the string and on gravity. That is why string and a stopwatch can measure gravity.
+vuru
+440 ve 444 hertzlik iki ses birlikte çalarsa ne duyarsın?|İki ayrı nota|*Saniyede 4 kez şişip sönen tek ses|Sessizlik|Vuru sayısı iki frekansın farkına eşittir. Akortçular teli, vurular kaybolana kadar gerer.
+Two tones of 440 and 444 hertz play together. What do you hear?|Two separate notes|*One tone swelling and fading 4 times a second|Silence|The number of beats equals the difference of the two frequencies. Piano tuners tighten a string until the beats vanish.
+duran-dalga
+Duran dalgada hiç kıpırdamayan noktalara ne denir?|Tepe|*Düğüm|Yankı|Giden ve dönen dalga bu noktalarda birbirini hep siler. Borudaki toz da düğümlerde birikir.
+What are the points of a standing wave that never move called?|Crests|*Nodes|Echoes|At these points the outgoing and returning waves always cancel. Dust in a tube collects at the nodes.
+org-borusu
+Bir borunun üstünü kapatırsan sesi nasıl değişir?|*Bir oktav kalınlaşır|Bir oktav incelir|Hiç değişmez|Açık boruya en az yarım dalga, bir ucu kapalı boruya çeyrek dalga sığar. Yani dalga iki kat uzun olur.
+You close the top of an open pipe. How does its sound change?|*It drops an octave|It rises an octave|It does not change|At least half a wave fits an open pipe, but a quarter wave fits one closed at one end. So the wave becomes twice as long.
+ses-patlamasi
+Sesten hızlı uçan uçak ses patlamasını ne zaman yapar?|Yalnızca ses hızını aştığı an|*Sesten hızlı uçtuğu sürece|Yalnızca inerken|Dalgalar uçağın arkasında bir koni oluşturur ve koni yerde uçakla birlikte sürüklenir. Sana değdiği an duyarsın.
+When does a supersonic plane make a sonic boom?|Only at the moment it passes the speed of sound|*The whole time it flies faster than sound|Only when landing|The waves form a cone behind the plane that sweeps along the ground with it. You hear it when the cone reaches you.
+ses-hizi
+Hava ısınınca sesin hızı ne olur?|*Artar|Azalır|Değişmez|Sıcak havada moleküller daha hızlıdır ve sesi daha çabuk iletir. Her derece hıza yaklaşık 0,6 m/s ekler.
+What happens to the speed of sound when the air warms up?|*It increases|It decreases|It stays the same|Molecules in warm air are faster and pass the sound on sooner. Each degree adds about 0.6 m/s.
+fisilti-galerisi
+Eliptik bir salonda fısıltı neden uzaktan duyulur?|Duvarlar sesi yükseltir|*Bir odaktan çıkan bütün sesler öteki odakta toplanır|Hava orada incedir|Üstelik bütün yollar aynı uzunluktadır, sesler aynı anda varır. Ortadakiler ise hiçbir şey duymaz.
+Why can a whisper be heard across an elliptical hall?|The walls amplify sound|*All sound from one focus meets at the other|The air is thinner there|All the paths are equally long too, so the sounds arrive together. People in the middle hear nothing.
+gurultu-onleme
+Gürültü önleyen kulaklık gürültüyü nasıl azaltır?|Kulağı tamamen kapatır|*Gürültünün tersi olan bir ses üretir|Müziğin sesini açar|Gürültü yükselirken karşı ses alçalır, toplamları sıfıra yaklaşır. Motor uğultusu gibi pes seslerde çok iyi çalışır.
+How does a noise-cancelling headphone reduce noise?|It seals the ear completely|*It plays the opposite of the noise|It turns up the music|As the noise rises the anti-sound falls, and the sum comes close to zero. It works best on low sounds such as engine hum.
+desibel
+120 desibellik siren, 60 desibellik konuşmadan kaç kat fazla ses gücü taşır?|2 kat|60 kat|*Bir milyon kat|Her 10 desibel on kat demektir. Altı basamak, altı tane on çarpımıdır.
+How much more sound power does a 120 dB siren carry than 60 dB speech?|2 times|60 times|*A million times|Every 10 decibels means ten times more. Six steps is ten multiplied by itself six times.
+isitme-araligi
+Yaşlandıkça önce hangi sesleri duyamaz oluruz?|Pes sesleri|*Tiz sesleri|Hepsini birden|İç kulakta tizleri algılayan hücreler girişte durur. Bütün sesler üstlerinden geçtiği için önce onlar yıpranır.
+Which sounds do we lose first as we age?|Low ones|*High ones|All at once|The cells that sense high tones sit at the entrance of the inner ear. Every sound passes over them, so they wear out first.
+muzik-araliklari
+Bir oktav yukarıdaki nota kaç kat hızlı titreşir?|Bir buçuk|*Tam iki|On iki|Oran basit olunca iki dalga sık sık birlikte başa döner. Beşlide bu oran 3:2'dir.
+How much faster does a note one octave higher vibrate?|One and a half times|*Exactly twice|Twelve times|With a simple ratio the two waves often start over together. For a fifth the ratio is 3:2.
+tamperaman
+Piyanodaki aralıklar kusursuz basit oranlar mıdır?|Evet, hepsi|*Oktav dışında hepsi biraz kaydırılmıştır|Hayır, rastgeledir|On iki saf beşli yedi oktava tam denk gelmez. Piyano bu küçük farkı bütün notalara paylaştırır.
+Are the intervals on a piano perfect simple ratios?|Yes, all of them|*All but the octave are slightly adjusted|No, they are random|Twelve pure fifths do not quite equal seven octaves. The piano spreads that small error over all the notes.
+grup-hizi
+Suya atılan taşın halkalarında tek tek tepeler ne yapar?|Halkayla aynı hızda gider|*Arkada doğar, öne koşar ve kaybolur|Geriye doğru gider|Derin suda tepeler, içinde bulundukları gruptan iki kat hızlıdır. Enerjiyi taşıyan ise gruptur.
+What do the single crests do in the rings from a stone thrown in water?|Move at the speed of the ring|*Appear at the back, run forward and vanish|Move backwards|In deep water the crests are twice as fast as the group they belong to. The group carries the energy.
+ses-kirinimi
+Köşenin arkasındaki kişiyi neden duyarız ama göremeyiz?|Işık daha yavaştır|*Sesin dalga boyu kapı kadardır, ışığınki çok küçüktür|Ses duvardan geçer|Dalga, kendi boyuna yakın bir aralıktan geçince her yana yayılır. Işık için kapı çok büyüktür, dümdüz geçer.
+Why can we hear but not see someone around a corner?|Light is slower|*Sound waves are as long as a door is wide; light waves are tiny|Sound goes through the wall|A wave spreads out when it passes a gap close to its own length. For light the door is huge, so it goes straight.
+faz-dizisi
+Starlink çanağı uyduyu izlerken neden dönmek zorunda değildir?|Uydu hep tepededir|*Yüzlerce küçük anten sırayla çalışıp demeti çevirir|Dalgalar kendiliğinden uyduyu bulur|Her anten öncekinden azıcık geç başlarsa dalgalar başka yönde birbirini güçlendirir. Hiçbir parça kıpırdamaz.
+Why doesn't a Starlink dish need to turn to follow a satellite?|The satellite is always overhead|*Hundreds of small antennas are timed to steer the beam|The waves find it on their own|If each antenna starts slightly later than the last, the waves add up in another direction. Nothing moves.
+maxwell-cini
+Molekülleri ayıran bir cin, bedavaya ısı farkı yaratabilir mi?|Evet, yasa yanlıştır|*Hayır, bilgiyi silmek de ısı üretir|Evet, ama yalnızca soğukta|Cinin hızları ölçüp aklında tutması gerekir. Bu bilgiyi silmek, en az kazandığı kadar ısı çıkarır.
+Could a demon that sorts molecules create a temperature difference for free?|Yes, the law is wrong|*No, erasing the information makes heat too|Yes, but only when cold|The demon has to measure speeds and remember them. Erasing that memory gives off at least as much heat as it gained.
+kaynama
+Everest'in tepesinde su yaklaşık kaç derecede kaynar?|100|*70|120|Yukarıda hava basıncı üçte bire iner, buhar kabarcıkları daha düşük sıcaklıkta büyüyebilir. Makarna bu yüzden pişmez.
+At about what temperature does water boil on top of Everest?|100 °C|*70 °C|120 °C|The air pressure drops to a third, so steam bubbles can grow at a lower temperature. Pasta will not cook.
