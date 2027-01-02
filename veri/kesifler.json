@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-02T15:50:55Z",
+"guncellendi": "2027-01-02T17:48:51Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-gut-microbiota-extremely-preterm-infants.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Gut microbiota in extremely preterm infants varies between hospitals",
+"link": "https://medicalxpress.com/news/2026-12-gut-microbiota-extremely-preterm-infants.html",
+"tarih": "2027-01-02T17:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261221234548.htm",
 "kaynak": "sd-earth",
@@ -12974,18 +12986,6 @@
 "baslik": "Fitness trackers substitute scores for health goals—stressing users and undermining their judgment",
 "link": "https://medicalxpress.com/news/2026-12-trackers-substitute-scores-health-goals.html",
 "tarih": "2026-12-29T14:20:01Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-mechanism-severity-burkholderia-infections.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Researchers discover a novel mechanism that could reduce the severity of Burkholderia infections",
-"link": "https://medicalxpress.com/news/2026-12-mechanism-severity-burkholderia-infections.html",
-"tarih": "2026-12-29T14:00:10Z",
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
