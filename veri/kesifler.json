@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-02T13:58:43Z",
+"guncellendi": "2027-01-02T15:50:55Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -71,6 +71,42 @@
 },
 "ogeler": [
 {
+"id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261221234548.htm",
+"kaynak": "sd-earth",
+"kaynak_ad": "ScienceDaily · Earth & Climate",
+"tur": "haber",
+"baslik": "Scientists finally found the ocean’s missing plastic, and it’s worse than we thought",
+"link": "https://www.sciencedaily.com/releases/2026/12/261221234548.htm",
+"tarih": "2027-01-02T15:37:19Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-naturally-paying-attention.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Can you still blink naturally once you start paying attention?",
+"link": "https://medicalxpress.com/news/2026-12-naturally-paying-attention.html",
+"tarih": "2027-01-02T15:00:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261215225726.htm",
+"kaynak": "sd-earth",
+"kaynak_ad": "ScienceDaily · Earth & Climate",
+"tur": "haber",
+"baslik": "A 4.1-billion-year-old meteorite reveals a time when Mars was more like Earth",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215225726.htm",
+"tarih": "2027-01-02T14:41:40Z",
+"kredi": "ScienceDaily",
+"sim": "yorunge",
+"alan": "yer"
+},
+{
 "id": "medxpress:https://medicalxpress.com/news/2026-12-probiotic-blood-pressure-drug-preclinical.html",
 "kaynak": "medxpress",
 "kaynak_ad": "Medical Xpress",
@@ -81,6 +117,54 @@
 "kredi": "Medical Xpress",
 "sim": null,
 "alan": "tip"
+},
+{
+"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261215010448.htm",
+"kaynak": "sd-life",
+"kaynak_ad": "ScienceDaily · Plants & Animals",
+"tur": "haber",
+"baslik": "This tiny mouse lives where scientists thought mammals couldn’t survive",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215010448.htm",
+"tarih": "2027-01-02T13:00:09Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "sd-earth:https://www.sciencedaily.com/releases/2026/12/261215225741.htm",
+"kaynak": "sd-earth",
+"kaynak_ad": "ScienceDaily · Earth & Climate",
+"tur": "haber",
+"baslik": "Scientists may have cracked the mystery of a volcanic giant beneath the Pacific",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215225741.htm",
+"tarih": "2027-01-02T11:52:34Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "yer"
+},
+{
+"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261215225747.htm",
+"kaynak": "sd-health",
+"kaynak_ad": "ScienceDaily · Health",
+"tur": "haber",
+"baslik": "A radical new Alzheimer’s drug could restore memory by reprogramming brain cells",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215225747.htm",
+"tarih": "2027-01-02T10:13:10Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "tip"
+},
+{
+"id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261215225747.htm",
+"kaynak": "sd-mind",
+"kaynak_ad": "ScienceDaily · Mind & Brain",
+"tur": "haber",
+"baslik": "A radical new Alzheimer’s drug could restore memory by reprogramming brain cells",
+"link": "https://www.sciencedaily.com/releases/2026/12/261215225747.htm",
+"tarih": "2027-01-02T10:13:10Z",
+"kredi": "ScienceDaily",
+"sim": null,
+"alan": "beyin"
 },
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
@@ -12907,18 +12991,6 @@
 "alan": "tip"
 },
 {
-"id": "medxpress:https://medicalxpress.com/news/2026-12-reverse-aging-heart.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Is it possible to slow or reverse aging? When it comes to your heart, the answer is 'yes'",
-"link": "https://medicalxpress.com/news/2026-12-reverse-aging-heart.html",
-"tarih": "2026-12-29T14:00:08Z",
-"kredi": "Medical Xpress",
-"sim": "gaz",
-"alan": "tip"
-},
-{
 "id": "physorg-chem:https://phys.org/news/2026-12-sheep-blood-traditional-lime-mortars.html",
 "kaynak": "physorg-chem",
 "kaynak_ad": "Phys.org · Chemistry",
@@ -15340,18 +15412,6 @@
 "alan": "kimya"
 },
 {
-"id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261220024145.htm",
-"kaynak": "sd-health",
-"kaynak_ad": "ScienceDaily · Health",
-"tur": "haber",
-"baslik": "These 3 common sleep habits may be quietly aging your brain",
-"link": "https://www.sciencedaily.com/releases/2026/12/261220024145.htm",
-"tarih": "2026-12-21T01:24:24Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "tip"
-},
-{
 "id": "sd-mind:https://www.sciencedaily.com/releases/2026/12/261220024145.htm",
 "kaynak": "sd-mind",
 "kaynak_ad": "ScienceDaily · Mind & Brain",
@@ -16467,18 +16527,6 @@
 "kredi": "ScienceDaily",
 "sim": "elektrik",
 "alan": "kimya"
-},
-{
-"id": "sd-life:https://www.sciencedaily.com/releases/2026/12/261213004658.htm",
-"kaynak": "sd-life",
-"kaynak_ad": "ScienceDaily · Plants & Animals",
-"tur": "haber",
-"baslik": "45,000-year-old bones reveal we may have had ancient human diets all wrong",
-"link": "https://www.sciencedaily.com/releases/2026/12/261213004658.htm",
-"tarih": "2026-12-14T10:57:00Z",
-"kredi": "ScienceDaily",
-"sim": null,
-"alan": "biyoloji"
 },
 {
 "id": "sd-fossil:https://www.sciencedaily.com/releases/2026/12/261213004658.htm",
