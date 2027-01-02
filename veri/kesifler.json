@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-02T09:56:30Z",
+"guncellendi": "2027-01-02T13:58:43Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "medxpress:https://medicalxpress.com/news/2026-12-probiotic-blood-pressure-drug-preclinical.html",
+"kaynak": "medxpress",
+"kaynak_ad": "Medical Xpress",
+"tur": "haber",
+"baslik": "Probiotic helps blood pressure drug work better in preclinical study",
+"link": "https://medicalxpress.com/news/2026-12-probiotic-blood-pressure-drug-preclinical.html",
+"tarih": "2027-01-02T13:20:01Z",
+"kredi": "Medical Xpress",
+"sim": null,
+"alan": "tip"
+},
 {
 "id": "nasa:https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
 "kaynak": "nasa",
@@ -12941,18 +12953,6 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
-},
-{
-"id": "medxpress:https://medicalxpress.com/news/2026-12-strategy-treatment-resistance-breast-cancer.html",
-"kaynak": "medxpress",
-"kaynak_ad": "Medical Xpress",
-"tur": "haber",
-"baslik": "Study identifies new strategy to overcome treatment resistance in breast cancer",
-"link": "https://medicalxpress.com/news/2026-12-strategy-treatment-resistance-breast-cancer.html",
-"tarih": "2026-12-29T13:40:06Z",
-"kredi": "Medical Xpress",
-"sim": null,
-"alan": "tip"
 },
 {
 "id": "physorg-chem:https://phys.org/news/2026-12-pink-chemistry-christmas-ham.html",
