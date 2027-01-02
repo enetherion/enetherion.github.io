@@ -1,5 +1,5 @@
 {
-"guncellendi": "2027-01-02T01:23:33Z",
+"guncellendi": "2027-01-02T06:05:49Z",
 "kaynak_durumu": {
 "nasa": 8,
 "stsci": 20,
@@ -19,10 +19,10 @@
 "ras": 4,
 "arxiv-astro": 25,
 "arxiv-quant": 15,
-"arxiv-gr": 15,
-"arxiv-matter": 15,
+"arxiv-gr": 0,
+"arxiv-matter": 0,
 "arxiv-particle": 15,
-"arxiv-phys": 15,
+"arxiv-phys": 0,
 "sd-health": 20,
 "sd-life": 20,
 "sd-earth": 20,
@@ -44,8 +44,8 @@
 "arxiv-ai": 15,
 "arxiv-math": 15,
 "arxiv-bio": 15,
-"arxiv-earth": 12,
-"arxiv-mat": 12,
+"arxiv-earth": 0,
+"arxiv-mat": 0,
 "oa-tr": 6,
 "oa-asia": 6,
 "oa-mideast": 6,
@@ -70,6 +70,18 @@
 "oa-eng": 6
 },
 "ogeler": [
+{
+"id": "nasa:https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
+"kaynak": "nasa",
+"kaynak_ad": "NASA",
+"tur": "haber",
+"baslik": "APOD: 2027 January 2 – Galaxies in Space",
+"link": "https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
+"tarih": "2027-01-02T05:05:00Z",
+"kredi": "NASA",
+"sim": null,
+"alan": "uzay"
+},
 {
 "id": "sd-health:https://www.sciencedaily.com/releases/2026/12/261218221253.htm",
 "kaynak": "sd-health",
@@ -4164,8 +4176,8 @@
 },
 {
 "id": "arxiv:2612.51091",
-"kaynak": "arxiv-phys",
-"kaynak_ad": "arXiv · Physics",
+"kaynak": "arxiv-quant",
+"kaynak_ad": "arXiv · Quantum",
 "tur": "makale",
 "baslik": "Weather-Dependent Wavelength-Protocol Selection for Satellite Quantum Key Distribution",
 "link": "https://arxiv.org/abs/2612.51091",
@@ -4206,8 +4218,8 @@
 },
 {
 "id": "arxiv:2612.51083",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
 "tur": "makale",
 "baslik": "Stable time evolution of perturbations of rapidly rotating neutron stars in full general relativity",
 "link": "https://arxiv.org/abs/2612.51083",
@@ -4456,8 +4468,8 @@
 },
 {
 "id": "arxiv:2612.51003",
-"kaynak": "arxiv-gr",
-"kaynak_ad": "arXiv · Gravity & Cosmology",
+"kaynak": "arxiv-astro",
+"kaynak_ad": "arXiv · Astrophysics",
 "tur": "makale",
 "baslik": "Discrete teleparallel quantum cosmology",
 "link": "https://arxiv.org/abs/2612.51003",
@@ -7583,20 +7595,6 @@
 "alan": "fizik"
 },
 {
-"id": "arxiv:2612.50025",
-"kaynak": "arxiv-quant",
-"kaynak_ad": "arXiv · Quantum",
-"tur": "makale",
-"baslik": "Characterization of additive quantum Rényi divergences",
-"link": "https://arxiv.org/abs/2612.50025",
-"yazar": "Pratik Roy",
-"tarih": "2026-12-31T07:59:52Z",
-"ozet": "For faithful states on finite dimensional systems, we characterize all quantum extensions of the classical Rényi divergence that are additive under tensor products and monotone under quantum channels. We impose no continuity assumption. At every positive finite order αneq1, the extensions form a Bauer simplex, with…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "kuantum",
-"alan": "fizik"
-},
-{
 "id": "arxiv:2612.50023",
 "kaynak": "arxiv-phys",
 "kaynak_ad": "arXiv · Physics",
@@ -8415,20 +8413,6 @@
 "alan": "yer"
 },
 {
-"id": "arxiv:2612.49658",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Tracer Diffusion in Strongly Coupled Plasmas",
-"link": "https://arxiv.org/abs/2612.49658",
-"yazar": "Matt E Caplan, Nevin T Smith",
-"tarih": "2026-12-31T03:08:55Z",
-"ozet": "Diffusion coefficients of trace ions in dense plasmas are used for modeling transport in astrophysics and fusion, but no general theory exists at strong coupling. We argue that a practical solution follows from simple theory where an ion of charge Z is effectively a sphere of radius Z^{1/3}. High charge impurities…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "elektrik",
-"alan": "uzay"
-},
-{
 "id": "arxiv:2612.49652",
 "kaynak": "arxiv-ai",
 "kaynak_ad": "arXiv · AI & Machine Learning",
@@ -8567,20 +8551,6 @@
 "kredi": "arXiv (CC0 metadata)",
 "sim": "optik",
 "alan": "fizik"
-},
-{
-"id": "arxiv:2612.49562",
-"kaynak": "arxiv-astro",
-"kaynak_ad": "arXiv · Astrophysics",
-"tur": "makale",
-"baslik": "Producing Repeating Partial TDEs and Stellar EMRIs in Nuclear Star Clusters: Long-Term Orbital Evolution with Two-body Relaxation and Dynamical Tides",
-"link": "https://arxiv.org/abs/2612.49562",
-"yazar": "Tu Guo, Dong Lai",
-"tarih": "2026-12-31T01:47:57Z",
-"ozet": "A star passing within the tidal radius (r_t) of a supermassive black hole (SMBH) can be fully disrupted, producing an electromagnetic flare known as a tidal disruption event (TDE). On a bound orbit with a pericenter distance r_psimeq 2r_t, it may instead survive and produce repeating partial tidal disruption events…",
-"kredi": "arXiv (CC0 metadata)",
-"sim": "karadelik",
-"alan": "uzay"
 },
 {
 "id": "arxiv:2612.49539",
@@ -12286,6 +12256,19 @@
 "alan": "yer"
 },
 {
+"id": "elife:https://elifesciences.org/articles/113705",
+"kaynak": "elife",
+"kaynak_ad": "eLife",
+"tur": "makale",
+"baslik": "Social identity matters in mentoring",
+"link": "https://elifesciences.org/articles/113705",
+"tarih": "2026-12-30T00:00:00Z",
+"kredi": "eLife (CC BY 4.0)",
+"ozet": "While mentorship is widely recognized as a critical mechanism for supporting racially minoritized trainees in STEM, mentoring relationships can inadvertently reinforce rather than disrupt existing racial inequities. Academic societies, which hold unique influence over disciplinary norms, are particularly well…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
 "id": "physorg-earth:https://phys.org/news/2026-12-ai-method-scans-3d-manual.html",
 "kaynak": "physorg-earth",
 "kaynak_ad": "Phys.org · Earth",
@@ -12779,6 +12762,34 @@
 "kredi": "Phys.org",
 "sim": null,
 "alan": "yer"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015039",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Air travel and commuting data improve epidemic onset forecasts of fast-spreading pathogens in a continental scale model",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015039",
+"tarih": "2026-12-29T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Matteo Perini, Teresa K. Yamana, Jeffrey Shaman",
+"ozet": "by Matteo Perini, Teresa K. Yamana, Jeffrey Shaman For mathematical models of infectious disease, predictive skill depends on the fidelity and specificity of model representation of processes affecting transmission, including human mobility. We previously developed an SEIR-EAKF metapopulation model for simulation of…",
+"sim": null,
+"alan": "biyoloji"
+},
+{
+"id": "plos-comp:https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015031",
+"kaynak": "plos-comp",
+"kaynak_ad": "PLOS Computational Biology",
+"tur": "makale",
+"baslik": "Harnessing the power of small big data with machine learning to advance the 3Rs of animal research",
+"link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1015031",
+"tarih": "2026-12-29T14:00:00Z",
+"kredi": "PLOS (CC BY 4.0)",
+"yazar": "Jessica A. Belser, Troy J. Kieran, Taronna R. Maines",
+"ozet": "by Jessica A. Belser, Troy J. Kieran, Taronna R. Maines Machine learning represents a promising but underutilized opportunity to support the 3Rs (reduction, refinement, and replacement) governing animal research. We discuss how previously conducted in vivo studies may be leveraged to both improve the rigor of past…",
+"sim": null,
+"alan": "biyoloji"
 },
 {
 "id": "medxpress:https://medicalxpress.com/news/2026-12-strategy-treatment-resistance-breast-cancer.html",
@@ -15164,18 +15175,6 @@
 "kredi": "ScienceDaily",
 "sim": null,
 "alan": "biyoloji"
-},
-{
-"id": "nasa:https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
-"kaynak": "nasa",
-"kaynak_ad": "NASA",
-"tur": "haber",
-"baslik": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
-"link": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
-"tarih": "2026-12-21T05:05:00Z",
-"kredi": "NASA",
-"sim": null,
-"alan": "uzay"
 },
 {
 "id": "sd-matter:https://www.sciencedaily.com/releases/2026/12/261218015834.htm",
