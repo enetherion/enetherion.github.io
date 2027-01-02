@@ -1,14 +1,12 @@
 {
-  "surum": "0.13.1",
+  "surum": "0.13.2",
   "boyut": "63 MB",
   "tr": [
-    "Daha az titreşim",
-    "Köprüye zeminden destek",
-    "80 deneyde daha sahneyi sürükleyerek ayar"
+    "Anında bildirim yeni telefonlarda kendiliğinden bağlanır",
+    "Bağlanamazsa sebebini ve çözümünü yazar"
   ],
   "en": [
-    "Less vibration",
-    "Bridge piers from the ground",
-    "Drag the scene in 80 more experiments"
+    "Instant notifications link on new phones by themselves",
+    "If they cannot, the app says why and what to do"
   ]
 }
